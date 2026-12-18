@@ -77,10 +77,10 @@ return {
 	["{npc:218230}, a cook, is caged at the compound's western edge: take his quest now and keep it, his cage key and the fighter's uniform come on the 40-50 Stranglethorn guide, when the Subchiefs and Elites are your level. Headshrinkers stand deeper in the compound; the Commandos lurk stealthed around it and in the cave, and Herod's strongbox sits by the cave mouth. Pick up Green Hills pages as they drop.\nCareful: Kurzen Commandos are level 34-35, not elite, and often spawn stealthed; near death they use {spell:7964}. {npc:813}, an elite of 39-40, stands at the compound's north end: leave him be."] = "{npc:218230}, повар, сидит в клетке у западного края лагеря: возьмите его задание сейчас и сохраните его, ключ от клетки и форма бойца будут в гайде по Тернистой долине 40-50, когда вожаки и элита сравняются с вами по уровню. Охотники за головами стоят в глубине лагеря; коммандо Курцена в незаметности рыщут вокруг него и в пещере, а сундук Херода стоит у входа в пещеру. Подбирайте страницы «Зеленых холмов», когда они выпадают.\nОсторожно: коммандо Курцена 34-35-го уровня, не элита, и часто появляются в незаметности; при смерти они используют {spell:7964}. {npc:813}, элита 39-40-го уровня, стоит в северной части лагеря: не трогайте его.",
 	-- {npc:218230} Wendel Mathers
 	["{npc:218230}, in his cage"] = "{npc:218230} – в своей клетке",
-	-- {npc:941} Kurzen Headshrinker
-	["{npc:941}, below ground"] = "{npc:941}, под землей",
 	-- {object:288} Bookie Herod's Strongbox
 	["{object:288}, below ground"] = "",
+	-- {npc:941} Kurzen Headshrinker
+	["{npc:941}, below ground"] = "{npc:941}, под землей",
 
 	-- Step 12: The jungle ruins
 	["The jungle ruins"] = "Руины в джунглях",

@@ -92,10 +92,10 @@ step The Frightened Paladin
 step Night Web's Hollow
   tip Head west to the cave. The Young Night Web Spiders sit outside; the Night Web Spiders and the cocooned Webbed Forsaken are inside.
   tip Careful: A low-level character can die quickly if it pulls several Night Web Spiders in the cave at the same time.
-  kill 1504 quest 380.1
-  kill 1505 quest 380.2               -- Below ground
   goto 26.0,60.0 "Night Web's Hollow"
   kill 271961 quest 98389.1 "Free the Webbed Forsaken" -- attack the cocoons inside the cave to free them; below ground
+  kill 1505 quest 380.2               -- Below ground
+  kill 1504 quest 380.1
 
 step Back to Deathknell
   turnin 98389                        -- Aramis Hammerhand, inside
@@ -399,10 +399,10 @@ step Calvin Montague
 step Crusader's Outpost
   tip Scarlet Warriors guard the outpost north-west of the pumpkin fields. Bareth Dawnstone is held inside: talk to him and stay with him until he is out.
   tip Careful: Scarlet Warriors are level 6-7 and not elite. Once their health falls to 15% they run off to bring help, so more of them may join the fight.
-  kill 1535 quest 427.1
   accept 99144 @31.8,45.9             -- Bareth Dawnstone, on the top floor
   goto 32.0,46.3 "Crusader's Outpost" -- Escort Bareth out of the outpost
   complete 99144
+  kill 1535 quest 427.1
 
 step Brill
   tip Back east along the road to Brill. Cain Firesong (mages), Dark Cleric Beryl (priests), Rupert Boch (warlocks) and Marion Call (rogues) stand upstairs in the inn: take the stairs inside, the arrow cannot tell the floors apart.

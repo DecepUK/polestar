@@ -77,10 +77,10 @@ return {
 	["{npc:218230}, a cook, is caged at the compound's western edge: take his quest now and keep it, his cage key and the fighter's uniform come on the 40-50 Stranglethorn guide, when the Subchiefs and Elites are your level. Headshrinkers stand deeper in the compound; the Commandos lurk stealthed around it and in the cave, and Herod's strongbox sits by the cave mouth. Pick up Green Hills pages as they drop.\nCareful: Kurzen Commandos are level 34-35, not elite, and often spawn stealthed; near death they use {spell:7964}. {npc:813}, an elite of 39-40, stands at the compound's north end: leave him be."] = "요리사 {npc:218230}은(는) 주둔지 서쪽 끝에 갇혀 있습니다. 지금 퀘스트를 받아 두고 보관하세요. 우리 열쇠와 투사의 제복은 부족장과 정예가 레벨에 맞을 때 40-50 가시덤불 골짜기 가이드에서 진행합니다. 머리사냥꾼은 주둔지 더 안쪽에 있고, 특전사는 주둔지 주변과 동굴 안에서 은신한 채 숨어 있으며, 헤로드의 금고는 동굴 입구 옆에 있습니다. 푸른 언덕 페이지가 떨어지면 주우세요.\n주의: 쿠르젠 특전사는 34-35레벨로 정예는 아니지만 은신한 채 나타나는 일이 많고, 죽기 직전에 {spell:7964}을(를) 사용합니다. 39-40레벨 정예인 {npc:813}은(는) 주둔지 북쪽 끝에 서 있으니 건드리지 마세요.",
 	-- {npc:218230} Wendel Mathers
 	["{npc:218230}, in his cage"] = "{npc:218230}, 우리 안",
-	-- {npc:941} Kurzen Headshrinker
-	["{npc:941}, below ground"] = "{npc:941}, 지하",
 	-- {object:288} Bookie Herod's Strongbox
 	["{object:288}, below ground"] = "",
+	-- {npc:941} Kurzen Headshrinker
+	["{npc:941}, below ground"] = "{npc:941}, 지하",
 
 	-- Step 12: The jungle ruins
 	["The jungle ruins"] = "밀림의 폐허",

@@ -342,10 +342,10 @@ step Mosshoof Runners
 step Azshara: kill these as you meet them
   zone Azshara
   tip The Haldarr satyrs (45-47) hold the camp north-east of the shrine. Sentinel Keldara Sunblade is held inside the satyrs' camp: free her and walk her out.
+  accept 88857                        -- Sentinel Keldara Sunblade, in the camp
   kill 6127 quest 5536.3              -- Haldarr Felsworn
   kill 6126 quest 5536.2              -- Haldarr Trickster
   kill 6125 quest 5536.1              -- Haldarr Satyr
-  accept 88857                        -- Sentinel Keldara Sunblade, in the camp
 
 step The western shore
   zone Azshara

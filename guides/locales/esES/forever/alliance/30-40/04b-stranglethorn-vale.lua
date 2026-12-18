@@ -77,10 +77,10 @@ return {
 	["{npc:218230}, a cook, is caged at the compound's western edge: take his quest now and keep it, his cage key and the fighter's uniform come on the 40-50 Stranglethorn guide, when the Subchiefs and Elites are your level. Headshrinkers stand deeper in the compound; the Commandos lurk stealthed around it and in the cave, and Herod's strongbox sits by the cave mouth. Pick up Green Hills pages as they drop.\nCareful: Kurzen Commandos are level 34-35, not elite, and often spawn stealthed; near death they use {spell:7964}. {npc:813}, an elite of 39-40, stands at the compound's north end: leave him be."] = "{npc:218230}, un cocinero, está enjaulado en el borde oeste del complejo: acepta ahora su misión y guárdala; la llave de su jaula y el uniforme de luchador llegan en la guía de Tuercespina 40-50, cuando los subjefes y los élites sean de tu nivel. Los reductores de cabezas están más adentro del complejo; los Comandos acechan en sigilo a su alrededor y en la cueva, y el cofre de Herod está junto a la entrada de la cueva. Recoge las páginas de Colinas Verdes cuando caigan.\nCuidado: los Comandos Kurzen son de nivel 34-35, no élites, y suelen aparecer en sigilo; casi muertos usan {spell:7964}. {npc:813}, un élite de nivel 39-40, está en el extremo norte del complejo: déjalo en paz.",
 	-- {npc:218230} Wendel Mathers
 	["{npc:218230}, in his cage"] = "{npc:218230}, en su jaula",
-	-- {npc:941} Kurzen Headshrinker
-	["{npc:941}, below ground"] = "{npc:941}, bajo tierra",
 	-- {object:288} Bookie Herod's Strongbox
 	["{object:288}, below ground"] = "{object:288}, bajo tierra",
+	-- {npc:941} Kurzen Headshrinker
+	["{npc:941}, below ground"] = "{npc:941}, bajo tierra",
 
 	-- Step 12: The jungle ruins
 	["The jungle ruins"] = "Las ruinas de la selva",

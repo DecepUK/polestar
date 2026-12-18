@@ -113,6 +113,12 @@ step The Big Picture
   tip From level 5: Kelsey's The Big Picture. Shinyfinder Narf (3, elite) is two levels under you then.
   accept 91752                                -- Kelsey Fargo, outside the mine
 
+step Shinyfinder Narf
+  when level>=5
+  tip From level 5 Shinyfinder Narf, a level 3 elite, is two levels under you: he waits down the second turn on the right inside the mine. Kill Kobold Laborers on your way in and out.
+  tip Careful: clear the Laborers around him first and fight him at full health.
+  collect 247886 quest 91752                  -- Shinyfinder Narf
+
 step Inside Echo Ridge Mine
   tip Kobold Laborers work the tunnels inside the mine. Shinyfinder Narf waits down the second turn on the right.
   tip Now and then a Laborer drops a Nibbled-On Book: right-click it and hand it to Brother Paxton at the Abbey after the mine.
@@ -120,12 +126,6 @@ step Inside Echo Ridge Mine
   kill 80 quest 21                            -- Kobold Laborer walks around Echo Ridge Mine: look inside the circle on the map
   collect 247834 x1 optional -- Nibbled-On Book
   accept 91741 optional
-
-step Shinyfinder Narf
-  when level>=5
-  tip From level 5 Shinyfinder Narf, a level 3 elite, is two levels under you: he waits down the second turn on the right inside the mine.
-  tip Careful: clear the Laborers around him first and fight him at full health.
-  collect 247886 quest 91752                  -- Shinyfinder Narf
 
 step Northshire Abbey
   tip Mages: Khelden Bremen, the mage trainer, stands upstairs in the Abbey: take the stairs inside, the arrow cannot tell the floors apart.

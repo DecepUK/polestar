@@ -1040,9 +1040,9 @@ test(`${TIRISFAL}: Fitz's report (#1046): A Rogue's Deal is fought on the west l
 		const list = goals(TIRISFAL).filter(forClass(cls));
 		const report = at(list, `Gordo's report for a ${cls}`, collects(286202));
 		const duel = at(list, `accept 590 for a ${cls}`, is('accept', 590));
-		const warriors = at(list, `the Scarlet Warriors for a ${cls}`, (g) => g.t === 'kill' && g.quest === 427);
-		assert.ok(report < duel && duel < warriors, `a ${cls}: Gordo's report, then Calvin's duel, then the outpost`);
-		const between = list.slice(report + 1, warriors).filter(located).map(({ goal }) => goal.quest);
+		const outpost = at(list, `Crusader's Outpost (accept 99144) for a ${cls}`, is('accept', 99144));
+		assert.ok(report < duel && duel < outpost, `a ${cls}: Gordo's report, then Calvin's duel, then the outpost`);
+		const between = list.slice(report + 1, outpost).filter(located).map(({ goal }) => goal.quest);
 		assert.deepEqual([...new Set(between)], [590], `a ${cls}: nothing else between Gordo and the outpost`);
 	}
 });

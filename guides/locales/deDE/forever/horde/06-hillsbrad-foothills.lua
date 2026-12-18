@@ -47,8 +47,6 @@ return {
 	["{area:275}: kill these as you meet them"] = "{area:275}: Töte diese, wenn sie dir begegnen",
 	-- {npc:2238} Tog'thar · {area:275} Durnholde Keep · {npc:2427} Jailor Eston · {item:3467} Dull Iron Key · {npc:2428} Jailor Marlgen · {item:3499} Burnished Gold Key · {area:272} Tarren Mill
 	["Drull and {npc:2238} are chained inside {area:275}'s courtyard buildings. Their locks need keys: {npc:2427} carries the {item:3467} and {npc:2428} the {item:3499}, both in the keep. Kill them, then open both locks.\nFrom {area:272} go south-east into the hills on the way to {area:275}. Rogues and Watchmen hold the camps along the way."] = "Drull und {npc:2238} sind in Gebäuden im Hof der {area:275} angekettet. Für ihre Schlösser brauchst du Schlüssel: {npc:2427} trägt den {item:3467} und {npc:2428} den {item:3499}, beide in der Burg. Töte sie und öffne dann beide Schlösser.\nGeh von {area:272} nach Südosten in die Hügel auf dem Weg zur {area:275}. Schurken und Wachmänner des Syndikats halten die Lager unterwegs.",
-	-- {npc:2261} Syndicate Watchman
-	["{npc:2261} walks around here: look inside the circle on the map"] = "{npc:2261} läuft hier umher: Schau in den Kreis auf der Karte",
 	-- {item:3467} Dull Iron Key · {npc:2427} Jailor Eston
 	["{item:3467}, from {npc:2427}"] = "{item:3467}, von {npc:2427}",
 	-- {item:3499} Burnished Gold Key · {npc:2428} Jailor Marlgen
@@ -56,6 +54,8 @@ return {
 	-- {npc:2238} Tog'thar
 	["{npc:2238}'s ball and chain, beside the jailors"] = "Kugel und Kette von {npc:2238}, bei den Kerkermeistern",
 	["Drull's ball and chain, on the way back west"] = "Drulls Kugel und Kette, auf dem Rückweg nach Westen",
+	-- {npc:2261} Syndicate Watchman
+	["{npc:2261} walks around here: look inside the circle on the map"] = "{npc:2261} läuft hier umher: Schau in den Kreis auf der Karte",
 
 	-- Step 9: Stanley
 	-- {npc:2274} Stanley · {npc:232} Farmer Ray · {area:286} Hillsbrad Fields

@@ -307,10 +307,11 @@ return {
 	-- Step 51: Frostmane Hold
 	-- {area:135} Frostmane Hold · {area:137} Brewnall Village
 	-- plural, as words: Frostmane Hideskinners = {npc:1122} Frostmane Hideskinner
-	["{area:135} is the troll cave in the hills south-west of {area:137}. Kill Headhunters at its mouth, then walk through the cave to its far end: Fully explore {area:135} ticks only in there, not on the hill above it.\nCareful: the Frostmane Hideskinners inside the Hold are level 9-10 and stand in pairs: pull them one at a time back to the mouth."] = "{area:135}, {area:137} köyünün güneybatısındaki tepelerde bulunan trol mağarasıdır. Ağzında Headhunters öldür, sonra mağaranın içinden en uç noktasına kadar yürü: Fully explore {area:135} hedefi yalnızca orada tamamlanır, üstündeki tepede değil.\nDikkat: mağaradaki Frostmane Hideskinners 9-10. seviyededir ve ikişer durur: onları teker teker mağara ağzına doğru çek.",
+	-- was: ["{area:135} is the troll cave in the hills south-west of {area:137}. Kill Headhunters at its mouth, then walk through the cave to its far end: Fully explore {area:135} ticks only in there, not on the hill above it.\nCareful: the Frostmane Hideskinners inside the Hold are level 9-10 and stand in pairs: pull them one at a time back to the mouth."] = "{area:135}, {area:137} köyünün güneybatısındaki tepelerde bulunan trol mağarasıdır. Ağzında Headhunters öldür, sonra mağaranın içinden en uç noktasına kadar yürü: Fully explore {area:135} hedefi yalnızca orada tamamlanır, üstündeki tepede değil.\nDikkat: mağaradaki Frostmane Hideskinners 9-10. seviyededir ve ikişer durur: onları teker teker mağara ağzına doğru çek."
+	["{area:135} is the troll cave in the hills south-west of {area:137}. Walk through the cave to its far end — Fully explore {area:135} ticks only in there, not on the hill above it — and kill Headhunters on your way in and out.\nCareful: the Frostmane Hideskinners inside the Hold are level 9-10 and stand in pairs: pull them one at a time back to the mouth."] = "",
+	["walk to the back of the cave"] = "mağaranın arka tarafına yürü",
 	-- {npc:1123} Frostmane Headhunter
 	["{npc:1123}, below ground"] = "{npc:1123}, yer altında",
-	["walk to the back of the cave"] = "mağaranın arka tarafına yürü",
 
 	-- Step 52: Tundra MacGrann
 	-- {npc:1266} Tundra MacGrann · {area:801} Chill Breeze Valley · {area:131} Kharanos · {npc:1271} Old Icebeard
@@ -661,5 +662,6 @@ return {
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Upstairs"] = "Üst kat",
+	-- ["{area:135} is the troll cave in the hills south-west of {area:137}. Kill Headhunters at its mouth, then walk through the cave to its far end: Fully explore {area:135} ticks only in there, not on the hill above it.\nCareful: the Frostmane Hideskinners inside the Hold are level 9-10 and stand in pairs: pull them one at a time back to the mouth."] = "{area:135}, {area:137} köyünün güneybatısındaki tepelerde bulunan trol mağarasıdır. Ağzında Headhunters öldür, sonra mağaranın içinden en uç noktasına kadar yürü: Fully explore {area:135} hedefi yalnızca orada tamamlanır, üstündeki tepede değil.\nDikkat: mağaradaki Frostmane Hideskinners 9-10. seviyededir ve ikişer durur: onları teker teker mağara ağzına doğru çek.",
 	-- ["{item:3174}: Forest Lurkers"] = "{item:3174}: Forest Lurkers",
 }

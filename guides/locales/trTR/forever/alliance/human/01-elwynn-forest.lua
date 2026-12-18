@@ -85,7 +85,13 @@ return {
 	-- {npc:247226} Kelsey Fargo
 	["{npc:247226}, outside the mine"] = "{npc:247226}, madenin dışında",
 
-	-- Step 14: Inside Echo Ridge Mine
+	-- Step 14: Shinyfinder Narf
+	-- {npc:248362} Shinyfinder Narf
+	-- plural, as words: Kobold Laborers = {npc:80} Kobold Laborer
+	-- was: ["From level 5 {npc:248362}, a level 3 elite, is two levels under you: he waits down the second turn on the right inside the mine.\nCareful: clear the Laborers around him first and fight him at full health."] = "5. seviyeden itibaren 3. seviye elit {npc:248362} senden iki seviye aşağıdadır: madenin içinde sağdaki ikinci dönemeçten aşağıda bekler.\nDikkat: önce etrafındaki Laborer'ları temizle ve onunla canın tam doluyken dövüş."
+	["From level 5 {npc:248362}, a level 3 elite, is two levels under you: he waits down the second turn on the right inside the mine. Kill Kobold Laborers on your way in and out.\nCareful: clear the Laborers around him first and fight him at full health."] = "",
+
+	-- Step 15: Inside Echo Ridge Mine
 	-- {area:34} Echo Ridge Mine
 	["Inside {area:34}"] = "{area:34} içinde",
 	-- {npc:248362} Shinyfinder Narf · {quest:91741} Nibbled-On Book · {npc:951} Brother Paxton
@@ -93,10 +99,6 @@ return {
 	["Kobold Laborers work the tunnels inside the mine. {npc:248362} waits down the second turn on the right.\nNow and then a Laborer drops a {quest:91741}: right-click it and hand it to {npc:951} at the Abbey after the mine.\nCareful: {npc:248362} (3) is elite: below level 5, leave him be."] = "Kobold Laborers madenin içindeki tünellerde çalışır. {npc:248362} sağdaki ikinci dönemeçten aşağıda bekler.\nLaborer'lardan biri arada bir {quest:91741} düşürür: ona sağ tıkla ve madenden sonra Abbey'de {npc:951}'a ver.\nDikkat: {npc:248362} (3) elittir: 5. seviyenin altındaysan onu rahat bırak.",
 	-- {npc:80} Kobold Laborer · {area:34} Echo Ridge Mine
 	["{npc:80} walks around {area:34}: look inside the circle on the map"] = "{npc:80} {area:34} çevresinde dolaşır: haritadaki dairenin içine bak",
-
-	-- Step 15: Shinyfinder Narf
-	-- {npc:248362} Shinyfinder Narf
-	["From level 5 {npc:248362}, a level 3 elite, is two levels under you: he waits down the second turn on the right inside the mine.\nCareful: clear the Laborers around him first and fight him at full health."] = "5. seviyeden itibaren 3. seviye elit {npc:248362} senden iki seviye aşağıdadır: madenin içinde sağdaki ikinci dönemeçten aşağıda bekler.\nDikkat: önce etrafındaki Laborer'ları temizle ve onunla canın tam doluyken dövüş.",
 
 	-- Step 16: Northshire Abbey
 	-- {npc:823} Deputy Willem
@@ -532,4 +534,7 @@ return {
 	["Riverpaw Runts and Outrunners hold the hills south of the garrison, along the {zone:1436} border."] = "Riverpaw Runts ve Outrunners, garnizonun güneyindeki tepeleri, {zone:1436} sınırı boyunca tutar.",
 	-- plural, as words: Painted Gnoll Armbands = {item:782} Painted Gnoll Armband
 	["Painted Gnoll Armbands"] = "Painted Gnoll Armbands",
+
+	-- No longer in the guide (its English changed or it went away): reuse or delete.
+	-- ["From level 5 {npc:248362}, a level 3 elite, is two levels under you: he waits down the second turn on the right inside the mine.\nCareful: clear the Laborers around him first and fight him at full health."] = "5. seviyeden itibaren 3. seviye elit {npc:248362} senden iki seviye aşağıdadır: madenin içinde sağdaki ikinci dönemeçten aşağıda bekler.\nDikkat: önce etrafındaki Laborer'ları temizle ve onunla canın tam doluyken dövüş.",
 }

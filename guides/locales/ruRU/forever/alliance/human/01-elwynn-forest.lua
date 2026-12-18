@@ -85,7 +85,13 @@ return {
 	-- {npc:247226} Kelsey Fargo
 	["{npc:247226}, outside the mine"] = "{npc:247226}, у входа в рудник",
 
-	-- Step 14: Inside Echo Ridge Mine
+	-- Step 14: Shinyfinder Narf
+	-- {npc:248362} Shinyfinder Narf
+	-- plural, as words: Kobold Laborers = {npc:80} Kobold Laborer
+	-- was: ["From level 5 {npc:248362}, a level 3 elite, is two levels under you: he waits down the second turn on the right inside the mine.\nCareful: clear the Laborers around him first and fight him at full health."] = "С 5-го уровня {npc:248362}, элита 3-го уровня, на два уровня ниже вас: он ждет во втором повороте направо внутри рудника.\nОсторожно: сначала зачистите рабочих вокруг него и сражайтесь с полным здоровьем."
+	["From level 5 {npc:248362}, a level 3 elite, is two levels under you: he waits down the second turn on the right inside the mine. Kill Kobold Laborers on your way in and out.\nCareful: clear the Laborers around him first and fight him at full health."] = "",
+
+	-- Step 15: Inside Echo Ridge Mine
 	-- {area:34} Echo Ridge Mine
 	["Inside {area:34}"] = "Внутри: {area:34}",
 	-- {npc:248362} Shinyfinder Narf · {quest:91741} Nibbled-On Book · {npc:951} Brother Paxton
@@ -93,10 +99,6 @@ return {
 	["Kobold Laborers work the tunnels inside the mine. {npc:248362} waits down the second turn on the right.\nNow and then a Laborer drops a {quest:91741}: right-click it and hand it to {npc:951} at the Abbey after the mine.\nCareful: {npc:248362} (3) is elite: below level 5, leave him be."] = "Кобольды-землекопы ({npc:80}) работают в туннелях рудника. {npc:248362} ждет во втором повороте направо.\nИногда землекоп роняет {quest:91741}: щелкните по нему правой кнопкой и отдайте NPC {npc:951} в аббатстве после рудника.\nОсторожно: {npc:248362} (3) – элита: до 5-го уровня не трогайте его.",
 	-- {npc:80} Kobold Laborer · {area:34} Echo Ridge Mine
 	["{npc:80} walks around {area:34}: look inside the circle on the map"] = "{npc:80} ходит по месту {area:34}: ищите внутри круга на карте",
-
-	-- Step 15: Shinyfinder Narf
-	-- {npc:248362} Shinyfinder Narf
-	["From level 5 {npc:248362}, a level 3 elite, is two levels under you: he waits down the second turn on the right inside the mine.\nCareful: clear the Laborers around him first and fight him at full health."] = "С 5-го уровня {npc:248362}, элита 3-го уровня, на два уровня ниже вас: он ждет во втором повороте направо внутри рудника.\nОсторожно: сначала зачистите рабочих вокруг него и сражайтесь с полным здоровьем.",
 
 	-- Step 16: Northshire Abbey
 	-- {npc:823} Deputy Willem
@@ -549,6 +551,7 @@ return {
 	-- ["Follow the road west back to {area:87}; {npc:6306} and Jason stand on the lake shore before town."] = "Идите по дороге на запад обратно. Цель: {area:87}; {npc:6306} и Джейсон стоят на берегу озера перед городком.",
 	-- ["Follow the road west past Westbrook into {zone:1436}, then south along it to {area:108}. {npc:523}, the gryphon master, stands on the hill."] = "Идите по дороге на запад мимо гарнизона у Западного ручья в зону {zone:1436}, затем по ней на юг. Цель: {area:108}. Укротитель грифонов {npc:523} стоит на холме.",
 	-- ["Follow the road west to the {area:120}, on the way into {zone:1436}. {npc:963} stands outside the barracks."] = "Следуйте на запад по дороге к {area:120}, по пути в {zone:1436}. {npc:963} стоит снаружи казармы.",
+	-- ["From level 5 {npc:248362}, a level 3 elite, is two levels under you: he waits down the second turn on the right inside the mine.\nCareful: clear the Laborers around him first and fight him at full health."] = "С 5-го уровня {npc:248362}, элита 3-го уровня, на два уровня ниже вас: он ждет во втором повороте направо внутри рудника.\nОсторожно: сначала зачистите рабочих вокруг него и сражайтесь с полным здоровьем.",
 	-- ["From the {quest:2998} he gives you"] = "Из книги ({quest:2998}), которую он вам даст",
 	-- ["Head back out through {area:87} and east to {area:86}. {npc:6172} lies south of the lake: use the {item:6866} on him. The Defias Rogue Wizards around him carry the {item:6846}."] = "Возвращайтесь через {area:87} и на восток к {area:86}. {npc:6172} лежит к югу от озера: используйте на нём {item:6866}. Бесчестные маги Братства Справедливости вокруг него несут {item:6846}.",
 	-- ["Head north-west across the fields to the {quest:91736}, north of the {area:120}. Hand it four Shiny Red Apples for a {item:247824}."] = "Идите на северо-запад через поля. Цель: {quest:91736}, к северу от места {area:120}. Отдайте четыре спелых красных яблока и получите {item:247824}.",

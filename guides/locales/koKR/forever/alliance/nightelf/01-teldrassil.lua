@@ -325,8 +325,6 @@ return {
 	-- {npc:275744} Sentinel Lynessa Duskblossom · {npc:7317} Oben Rageclaw
 	-- plural, as words: Gnarlpine Defenders = {npc:2010} Gnarlpine Defender
 	["The barrow is south of the road. {npc:275744} is held inside, {npc:7317} sleeps in its depths, and the four relic chests sit in the lower rooms. Its furbolgs drop Shayla's fangs.\nCareful: the barrow's Gnarlpine Defenders, Augurs and Shamans (7-9) stand in threes in the narrow tunnels: pull each group back toward the entrance before you go deeper."] = "지하굴은 길 남쪽에 있습니다. 그곳의 펄볼그가 샤일라의 송곳니를 떨어뜨립니다.\n주의: 지하굴의 나무옹이일족 수비병, 점술가, 주술사(7-9)가 좁은 터널에 셋씩 서 있습니다. 더 깊이 들어가기 전에 무리마다 입구 쪽으로 끌어내십시오. {npc:275744}이(가) 안에 갇혀 있고, {npc:7317}은(는) 가장 깊은 곳에서 잠들어 있으며, 유물 상자 4개는 아래층 방에 있습니다.",
-	-- {item:5220} Gnarlpine Fang
-	["{item:5220}: any Gnarlpine furbolg"] = "",
 	-- {npc:7317} Oben Rageclaw
 	["{npc:7317}, below ground"] = "{npc:7317}, 지하",
 	-- plural, as words: Gnarlpine Shamans = {npc:2009} Gnarlpine Shaman
@@ -356,6 +354,8 @@ return {
 	-- {object:6751} Strange Fruited Plant
 	-- plural, as words: Gnarlpine Avengers = {npc:2013} Gnarlpine Avenger
 	["South of the pools. The {object:6751} grows by the Hold; the furbolgs around it drop the rest of the fangs.\nCareful: the Gnarlpine Avengers (9-10) and Augurs here stand close together and many players died at the Hold: pull them one at a time."] = "웅덩이 남쪽입니다. {object:6751}은(는) 나무옹이 요새 옆에 자랍니다. 그 주변의 펄볼그가 나머지 송곳니를 떨어뜨립니다.\n주의: 이곳의 나무옹이일족 복수자(9-10)와 점술사들이 서로 가까이 붙어 있어 많은 플레이어가 요새에서 죽었습니다. 한 마리씩 끌어오세요.",
+	-- {item:5220} Gnarlpine Fang
+	["{item:5220}: any Gnarlpine furbolg"] = "",
 
 	-- Step 57: Dolanaar
 	-- {npc:2151} Moon Priestess Amara · {area:264} Oracle Glade

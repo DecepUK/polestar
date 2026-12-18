@@ -105,6 +105,12 @@ The rest of this step is for hand-edited guides.
 - When the guide is wrong because the data is (a giver, a spawn, a drop),
   correct `forever-db/corrections/` as well, so Forge and the next
   route refresh see it.
+- In a cave, mine, building or multi-quest camp, order the deepest, escort,
+  single-target or scarcest objective first (right after the cave-mouth `goto`
+  when there is one), and put plentiful kill or drop goals after it — or in an
+  `along until` step before entering, with a finish step at the exit or
+  turn-in — so players kill along the way in and out rather than clearing the
+  entrance first.
 - Change only what the fix needs: no reformatting, and no "while I'm here"
   edits to other steps.
 

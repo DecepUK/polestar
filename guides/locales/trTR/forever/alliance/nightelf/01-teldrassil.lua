@@ -325,8 +325,6 @@ return {
 	-- {npc:275744} Sentinel Lynessa Duskblossom · {npc:7317} Oben Rageclaw
 	-- plural, as words: Gnarlpine Defenders = {npc:2010} Gnarlpine Defender
 	["The barrow is south of the road. {npc:275744} is held inside, {npc:7317} sleeps in its depths, and the four relic chests sit in the lower rooms. Its furbolgs drop Shayla's fangs.\nCareful: the barrow's Gnarlpine Defenders, Augurs and Shamans (7-9) stand in threes in the narrow tunnels: pull each group back toward the entrance before you go deeper."] = "Höyük yolun güneyindedir. {npc:275744} içeride tutsaktır, {npc:7317} derinliklerinde uyur ve dört kalıntı sandığı alt odalarda durur. Buradaki furbolg'lar Shayla'nın dişlerini düşürür.\nDikkat: höyüğün Gnarlpine Defenders, Augurs ve Shamans (7-9) yaratıkları dar tünellerde üçerli durur: daha derine inmeden önce her grubu girişe doğru çek.",
-	-- {item:5220} Gnarlpine Fang
-	["{item:5220}: any Gnarlpine furbolg"] = "{item:5220}: herhangi bir Gnarlpine furbolg'u",
 	-- {npc:7317} Oben Rageclaw
 	["{npc:7317}, below ground"] = "{npc:7317}, yer altında",
 	-- plural, as words: Gnarlpine Shamans = {npc:2009} Gnarlpine Shaman
@@ -356,6 +354,8 @@ return {
 	-- {object:6751} Strange Fruited Plant
 	-- plural, as words: Gnarlpine Avengers = {npc:2013} Gnarlpine Avenger
 	["South of the pools. The {object:6751} grows by the Hold; the furbolgs around it drop the rest of the fangs.\nCareful: the Gnarlpine Avengers (9-10) and Augurs here stand close together and many players died at the Hold: pull them one at a time."] = "Göletlerin güneyinde. {object:6751} Hold'un yanında yetişir; çevresindeki furbolg'lar dişlerin geri kalanını düşürür.\nDikkat: buradaki Gnarlpine Avengers (9-10) ve Augurs birbirine yakın durur ve Hold'da birçok oyuncu öldü: onları teker teker çek.",
+	-- {item:5220} Gnarlpine Fang
+	["{item:5220}: any Gnarlpine furbolg"] = "{item:5220}: herhangi bir Gnarlpine furbolg'u",
 
 	-- Step 57: Dolanaar
 	-- {npc:2151} Moon Priestess Amara · {area:264} Oracle Glade

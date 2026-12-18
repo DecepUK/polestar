@@ -325,8 +325,6 @@ return {
 	-- {npc:275744} Sentinel Lynessa Duskblossom · {npc:7317} Oben Rageclaw
 	-- plural, as words: Gnarlpine Defenders = {npc:2010} Gnarlpine Defender
 	["The barrow is south of the road. {npc:275744} is held inside, {npc:7317} sleeps in its depths, and the four relic chests sit in the lower rooms. Its furbolgs drop Shayla's fangs.\nCareful: the barrow's Gnarlpine Defenders, Augurs and Shamans (7-9) stand in threes in the narrow tunnels: pull each group back toward the entrance before you go deeper."] = "Обитель – к югу от дороги. Внутри держат в плену: {npc:275744}; в глубине спит {npc:7317}, а четыре сундука с реликвиями стоят в нижних залах. С ее фурболгов падают клыки для Шайлы.\nОсторожно: защитники, авгуры и шаманы из племени Кривой Сосны (7-9) стоят по трое в узких туннелях: отводите каждую группу назад ко входу, прежде чем идти глубже.",
-	-- {item:5220} Gnarlpine Fang
-	["{item:5220}: any Gnarlpine furbolg"] = "",
 	-- {npc:7317} Oben Rageclaw
 	["{npc:7317}, below ground"] = "{npc:7317}, под землей",
 	-- plural, as words: Gnarlpine Shamans = {npc:2009} Gnarlpine Shaman
@@ -356,6 +354,8 @@ return {
 	-- {object:6751} Strange Fruited Plant
 	-- plural, as words: Gnarlpine Avengers = {npc:2013} Gnarlpine Avenger
 	["South of the pools. The {object:6751} grows by the Hold; the furbolgs around it drop the rest of the fangs.\nCareful: the Gnarlpine Avengers (9-10) and Augurs here stand close together and many players died at the Hold: pull them one at a time."] = "К югу от озер. {object:6751} растет у лагеря; остальные клыки падают с фурболгов вокруг.\nОсторожно: мстители (9-10) и авгуры из племени Кривой Сосны стоят близко друг к другу, здесь погибло много игроков: выманивайте их по одному.",
+	-- {item:5220} Gnarlpine Fang
+	["{item:5220}: any Gnarlpine furbolg"] = "",
 
 	-- Step 57: Dolanaar
 	-- {npc:2151} Moon Priestess Amara · {area:264} Oracle Glade

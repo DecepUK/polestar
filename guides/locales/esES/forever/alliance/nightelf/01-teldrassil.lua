@@ -325,8 +325,6 @@ return {
 	-- {npc:275744} Sentinel Lynessa Duskblossom · {npc:7317} Oben Rageclaw
 	-- plural, as words: Gnarlpine Defenders = {npc:2010} Gnarlpine Defender
 	["The barrow is south of the road. {npc:275744} is held inside, {npc:7317} sleeps in its depths, and the four relic chests sit in the lower rooms. Its furbolgs drop Shayla's fangs.\nCareful: the barrow's Gnarlpine Defenders, Augurs and Shamans (7-9) stand in threes in the narrow tunnels: pull each group back toward the entrance before you go deeper."] = "El túmulo está al sur del camino. {npc:275744} está retenida dentro, {npc:7317} duerme en lo más hondo y los cuatro cofres de reliquias están en las salas inferiores. Sus fúrbolgs sueltan los colmillos de Shayla.\nCuidado: los Defensores, Augures y Chamanes Tuercepinos (7-9) del túmulo están en grupos de tres en los túneles estrechos: atrae cada grupo hacia la entrada antes de adentrarte más.",
-	-- {item:5220} Gnarlpine Fang
-	["{item:5220}: any Gnarlpine furbolg"] = "{item:5220}: cualquier fúrbolg Tuercepinos",
 	-- {npc:7317} Oben Rageclaw
 	["{npc:7317}, below ground"] = "{npc:7317}, bajo tierra",
 	-- plural, as words: Gnarlpine Shamans = {npc:2009} Gnarlpine Shaman
@@ -356,6 +354,8 @@ return {
 	-- {object:6751} Strange Fruited Plant
 	-- plural, as words: Gnarlpine Avengers = {npc:2013} Gnarlpine Avenger
 	["South of the pools. The {object:6751} grows by the Hold; the furbolgs around it drop the rest of the fangs.\nCareful: the Gnarlpine Avengers (9-10) and Augurs here stand close together and many players died at the Hold: pull them one at a time."] = "Al sur de las charcas. La {object:6751} crece junto al bastión; los fúrbolgs de alrededor sueltan el resto de los colmillos.\nCuidado: los Vengadores Tuercepinos (9-10) y los Augures están muy juntos y muchos jugadores han muerto en el bastión: atráelos de uno en uno.",
+	-- {item:5220} Gnarlpine Fang
+	["{item:5220}: any Gnarlpine furbolg"] = "{item:5220}: cualquier fúrbolg Tuercepinos",
 
 	-- Step 57: Dolanaar
 	-- {npc:2151} Moon Priestess Amara · {area:264} Oracle Glade

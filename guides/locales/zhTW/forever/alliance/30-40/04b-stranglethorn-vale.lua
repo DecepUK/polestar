@@ -77,10 +77,10 @@ return {
 	["{npc:218230}, a cook, is caged at the compound's western edge: take his quest now and keep it, his cage key and the fighter's uniform come on the 40-50 Stranglethorn guide, when the Subchiefs and Elites are your level. Headshrinkers stand deeper in the compound; the Commandos lurk stealthed around it and in the cave, and Herod's strongbox sits by the cave mouth. Pick up Green Hills pages as they drop.\nCareful: Kurzen Commandos are level 34-35, not elite, and often spawn stealthed; near death they use {spell:7964}. {npc:813}, an elite of 39-40, stands at the compound's north end: leave him be."] = "{npc:218230}是個廚師，被關在營地西緣的籠子裡：現在就接他的任務並保留著，他的籠子鑰匙和鬥士制服要等到40-50荊棘谷指南、副酋長和精英與你等級相當時再處理。縮頭術士站在營地深處；特種兵潛行在營地周圍和洞穴裡，赫洛德的保險箱就在洞口旁。綠丘書頁掉落時順手撿起。\n小心：庫爾森特種兵是34-35級，不是精英，常以潛行狀態出現；瀕死時會使用{spell:7964}。{npc:813}是39-40級精英，站在營地北端：別去惹他。",
 	-- {npc:218230} Wendel Mathers
 	["{npc:218230}, in his cage"] = "{npc:218230}，在他的籠子裡",
-	-- {npc:941} Kurzen Headshrinker
-	["{npc:941}, below ground"] = "{npc:941}，地下",
 	-- {object:288} Bookie Herod's Strongbox
 	["{object:288}, below ground"] = "{object:288}，地下",
+	-- {npc:941} Kurzen Headshrinker
+	["{npc:941}, below ground"] = "{npc:941}，地下",
 
 	-- Step 12: The jungle ruins
 	["The jungle ruins"] = "叢林廢墟",

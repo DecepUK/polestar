@@ -38,85 +38,90 @@ return {
 	-- {quest:6921} Amongst the Ruins · {item:16762} Fathom Core · {object:177964} Fathom Stone
 	["{quest:6921}: the {item:16762}, from the {object:177964}"] = "{quest:6921}: {item:16762}, aus {object:177964}",
 
-	-- Step 7: Thistlefur Village
-	["East of Zoram'gar, the Thistlefur furbolgs fill the village and the hills around their hold.\nCareful: A Shaman at 15% health or lower runs off to find help, which can pull extra furbolgs."] = "Östlich von Zoram'gar füllen die Furbolgs von Thistlefur das Dorf und die Hügel um ihre Feste.\nVorsicht: Ein Schamane mit 15% Gesundheit oder weniger rennt los, um Hilfe zu holen, was zusätzliche Furbolgs heranziehen kann.",
-
-	-- Step 8: Thistlefur Hold
-	["Thistlefur Hold"] = "Höhle der Distelfelle",
-	-- plural, as words: Troll Chests = {object:178144} Troll Chest
-	["Inside the hold, Troll Chests lie along the tunnels."] = "Im Inneren der Festung liegen Troll-Kisten entlang der Tunnel.",
+	-- Step 7: Thistlefur on the way
+	["Thistlefur on the way"] = "",
 	["Below ground"] = "Unter der Erde",
 
-	-- Step 9: Ruul Snowhoof
+	-- Step 8: Ruul Snowhoof
 	-- {npc:12818} Ruul Snowhoof · {area:428} Night Run · {npc:3987} Dal Bloodclaw
-	["{npc:12818} is held deep inside Thistlefur Hold: free him and protect him all the way out, then he runs home to {area:428}.\nCareful: Two scripted ambushes occur, each made up of three Thistlefurs (a Shaman, a Pathfinder and an Avenger, Ursa or Den Watcher): the first when you come back to the tunnel's fork inside the cave, the second just beyond the gate where {npc:3987} roams."] = "{npc:12818} wird tief in der Höhle der Distelfelle festgehalten: Befreie ihn und beschütze ihn den ganzen Weg hinaus, dann läuft er heim nach {area:428}.\nVorsicht: Es gibt zwei geskriptete Hinterhalte aus je drei Distelfellen (ein Schamane, ein Pfadfinder und ein Rächer, Ursa oder Höhlenwächter): der erste, wenn du zur Tunnelgabelung in der Höhle zurückkommst, der zweite direkt hinter dem Tor, wo {npc:3987} umherstreift.",
+	-- plural, as words: Troll Chests = {object:178144} Troll Chest
+	-- was: ["{npc:12818} is held deep inside Thistlefur Hold: free him and protect him all the way out, then he runs home to {area:428}.\nCareful: Two scripted ambushes occur, each made up of three Thistlefurs (a Shaman, a Pathfinder and an Avenger, Ursa or Den Watcher): the first when you come back to the tunnel's fork inside the cave, the second just beyond the gate where {npc:3987} roams."] = "{npc:12818} wird tief in der Höhle der Distelfelle festgehalten: Befreie ihn und beschütze ihn den ganzen Weg hinaus, dann läuft er heim nach {area:428}.\nVorsicht: Es gibt zwei geskriptete Hinterhalte aus je drei Distelfellen (ein Schamane, ein Pfadfinder und ein Rächer, Ursa oder Höhlenwächter): der erste, wenn du zur Tunnelgabelung in der Höhle zurückkommst, der zweite direkt hinter dem Tor, wo {npc:3987} umherstreift."
+	["{npc:12818} is held deep inside Thistlefur Hold: free him and protect him all the way out, then he runs home to {area:428}. Thistlefurs and Troll Chests along the way count for your other two quests.\nCareful: Two scripted ambushes occur, each made up of three Thistlefurs (a Shaman, a Pathfinder and an Avenger, Ursa or Den Watcher): the first when you come back to the tunnel's fork inside the cave, the second just beyond the gate where {npc:3987} roams."] = "",
 	-- {npc:12818} Ruul Snowhoof
 	["{npc:12818}, below ground"] = "{npc:12818}, unter Tage",
 
-	-- Step 10: Zoram'gar Outpost
+	-- Step 9: Thistlefur Hold
+	["Thistlefur Hold"] = "Höhle der Distelfelle",
+	-- plural, as words: Troll Chests = {object:178144} Troll Chest
+	["Inside the hold, Troll Chests lie along the tunnels."] = "Im Inneren der Festung liegen Troll-Kisten entlang der Tunnel.",
+
+	-- Step 10: Thistlefur Village
+	["East of Zoram'gar, the Thistlefur furbolgs fill the village and the hills around their hold.\nCareful: A Shaman at 15% health or lower runs off to find help, which can pull extra furbolgs."] = "Östlich von Zoram'gar füllen die Furbolgs von Thistlefur das Dorf und die Hügel um ihre Feste.\nVorsicht: Ein Schamane mit 15% Gesundheit oder weniger rennt los, um Hilfe zu holen, was zusätzliche Furbolgs heranziehen kann.",
+
+	-- Step 11: Zoram'gar Outpost
 	["Back west to Zoram'gar from Thistlefur before heading east for good."] = "Von Distelfell zurück nach Westen nach Zoram'gar, bevor es endgültig nach Osten geht.",
 	-- {npc:12736} Je'neu Sancrea · {area:2797} Blackfathom Deeps
 	["{npc:12736} offers a {area:2797} quest next; leave it unless you have a group."] = "{npc:12736} bietet als Nächstes eine Quest für die {area:2797} an; lass sie aus, außer du hast eine Gruppe.",
 	-- {npc:12757} Karang Amakkar · {area:421} Mystral Lake · {npc:12918} Chief Murgut
 	["{npc:12757}: a banner defence in the Foulweald, east of {area:421}: furbolg waves, then {npc:12918}"] = "{npc:12757}: eine Bannerverteidigung im Foulweald, östlich von {area:421}: Wellen von Furbolgs, dann {npc:12918}",
 
-	-- Step 13: Je'neu Sancrea
+	-- Step 14: Je'neu Sancrea
 	-- {npc:12736} Je'neu Sancrea · {quest:6564} Allegiance to the Old Gods
 	["{npc:12736} then offers the next part, {quest:6564}: it is for a second run, so leave it."] = "{npc:12736} bietet dann den nächsten Teil an, {quest:6564}: Er ist für einen zweiten Run gedacht, also lass ihn aus.",
 
-	-- Step 14: Ruins of Stardust fountain
+	-- Step 15: Ruins of Stardust fountain
 	-- {area:418} Ruins of Stardust
 	["{area:418} fountain"] = "Brunnen: {area:418}",
 	-- {npc:12678} Ursangous · {area:418} Ruins of Stardust
 	["{npc:12678} roams the {area:418}."] = "{npc:12678} streift durch {area:418}.",
 
-	-- Step 15: Ursangous
+	-- Step 16: Ursangous
 	-- {area:415} Astranaar · {npc:12678} Ursangous · {area:418} Ruins of Stardust · {area:421} Mystral Lake
 	["Follow the main road east past {area:415} (Alliance: keep to the road). {npc:12678}, a big grizzly, roams the {area:418} south of the road, west of {area:421}. His paw starts the next hunt quest."] = "Folge der Hauptstraße nach Osten an {area:415} vorbei (Allianz: bleib auf der Straße). {npc:12678}, ein großer Grizzly, streift durch die Ruinen ({area:418}) südlich der Straße, westlich von {area:421}. Seine Pranke startet die nächste Jagdquest.",
 
-	-- Step 16: King of the Foulweald
+	-- Step 17: King of the Foulweald
 	-- {area:421} Mystral Lake · {item:16972} Karang's Banner · {object:178206} Foulweald Totem Mound (no name in this language: may be words) · {npc:12918} Chief Murgut
 	["The Foulweald furbolgs hold the woods east of {area:421}, south of the road. Place {item:16972} on the {object:178206} and guard it: the furbolgs come to tear it down. {npc:12918} comes last; his totem drops in the basket."] = "Die Furbolgs der Fäulnisklauen halten die Wälder östlich von {area:421}, südlich der Straße. Stell {item:16972} auf den {object:178206} und bewache es: Die Furbolgs kommen, um es niederzureißen. {npc:12918} kommt zuletzt; sein Totem fällt in den Korb.",
 
-	-- Step 17: Torek's Assault
+	-- Step 18: Torek's Assault
 	-- {npc:12858} Torek · {area:2360} Silverwing Outpost · {npc:12860} Duriel Moonfire
 	["Keep east on the road. {npc:12858} waits south-west of the Warsong lumber camp. He and his grunts storm the {area:2360}: let them take aggro and stay with {npc:12858} until {npc:12860} is dead."] = "Bleib auf der Straße nach Osten. {npc:12858} wartet südwestlich vom Holzfällerlager der Warsong. Er und seine Grunzer stürmen den {area:2360}: Lass sie die Aggro ziehen und bleib bei {npc:12858}, bis {npc:12860} tot ist.",
 
-	-- Step 18: Warsong lumber camp
+	-- Step 19: Warsong lumber camp
 	["Warsong lumber camp"] = "Holzfällerlager der Warsong",
 	-- {area:2360} Silverwing Outpost · {npc:12867} Kuray'bin
 	["From the {area:2360} head north-east to the Warsong lumber camp on the road: {npc:12867} stands there."] = "Geh von {area:2360} nach Nordosten zum Holzfällerlager der Warsong an der Straße: {npc:12867} steht dort.",
 
-	-- Step 19: Ashenvale Outrunners
+	-- Step 20: Ashenvale Outrunners
 	-- {quest:6503} Ashenvale Outrunners · {npc:12676} Sharptalon
 	-- plural, as words: Severed Sleepers = {npc:3801} Severed Sleeper
 	["The night elf {quest:6503} (23-24) stalk the woods south-west of the lumber camp; stay west of {npc:12676}'s patrol and the Severed Sleepers further south-east, and watch for stealthed scouts."] = "",
 
-	-- Step 20: Warsong lumber camp
+	-- Step 21: Warsong lumber camp
 	-- {npc:12867} Kuray'bin
 	["Back to {npc:12867} at the lumber camp, on the road north to Splintertree."] = "Zurück zu {npc:12867} im Holzfällerlager, an der Straße nach Norden zum Splintertreeposten.",
 
-	-- Step 22: Senani Thunderheart
+	-- Step 23: Senani Thunderheart
 	-- {npc:12696} Senani Thunderheart · {area:428} Night Run · {quest:6383} The Ashenvale Hunt · {npc:12678} Ursangous · {npc:12676} Sharptalon · {npc:12677} Shadumbra
 	["{npc:12696} keeps the hunt board at {area:428}, by the flight master: take {quest:6383} and hand it straight back. {npc:12678}, {npc:12676} and {npc:12677} drop their trophies only after it."] = "{npc:12696} betreut das Jagdbrett in {area:428}, beim Flugmeister: Nimm {quest:6383} an und gib sie sofort wieder ab. {npc:12678}, {npc:12676} und {npc:12677} lassen ihre Trophäen erst danach fallen.",
 
-	-- Step 24: Splintertree Post
+	-- Step 25: Splintertree Post
 	-- {npc:12837} Yama Snowhoof
 	["{npc:12837}, inside the inn"] = "{npc:12837}, im Gasthaus",
 	-- {npc:12718} Gurda Ragescar
 	["{npc:12718}: only if you carry the manual pages"] = "{npc:12718}: nur, wenn du die Handbuchseiten dabeihast",
 
-	-- Step 25: Felmusk satyrs
+	-- Step 26: Felmusk satyrs
 	["Felmusk satyrs"] = "Satyrn der Teufelshufe",
 	-- plural, as words: Felmusk Rogues = {npc:3759} Felmusk Rogue
 	-- was: ["North-west of Splintertree, the Felmusk satyrs camp in the woods. Every satyr can drop horns. Careful: Felmusk Rogues and Shadowstalkers move in stealth and join fights without warning."] = "Nordwestlich vom Splintertreeposten lagern die Satyrn der Teufelshufe im Wald. Jeder Satyr kann Hörner fallen lassen. Vorsicht: Schurken und Schattenpirscher der Teufelshufe bewegen sich verstohlen und greifen ohne Vorwarnung in Kämpfe ein."
 	["North-west of Splintertree, the Felmusk satyrs (25-27) camp in the woods. Every satyr can drop horns. Careful: Felmusk Rogues and Shadowstalkers move in stealth and join fights without warning."] = "",
 
-	-- Step 26: Shadumbra
+	-- Step 27: Shadumbra
 	-- {npc:12677} Shadumbra · {area:426} Raynewood Retreat
 	["{npc:12677}, a shadow panther, stalks the woods around {area:426}, west of the Felmusk camp. Her head starts the next hunt quest."] = "{npc:12677}, ein Schattenpanther, pirscht durch die Wälder um {area:426}, westlich vom Lager der Teufelshufe. Ihr Kopf startet die nächste Jagdquest.",
 
-	-- Step 27: Laughing Sisters
+	-- Step 28: Laughing Sisters
 	-- plural, as words: Laughing Sisters = {npc:4054} Laughing Sister
 	["Laughing Sisters"] = "Lachende Schwestern",
 	-- {area:426} Raynewood Retreat · {npc:12677} Shadumbra · {npc:4721} Zangen Stonehoof · {item:5867} Etched Phial
@@ -125,41 +130,41 @@ return {
 	-- {item:5867} Etched Phial · {npc:4054} Laughing Sister
 	["{item:5867}, from a {npc:4054}"] = "{item:5867}, von einer {npc:4054}",
 
-	-- Step 28: Ashenvale Moonwell
+	-- Step 29: Ashenvale Moonwell
 	-- {area:421} Mystral Lake · {item:5867} Etched Phial
 	["South from Raynewood, the moonwell sits in a hollow west of the river, hard to see from the road; {area:421} is west of it. Use the {item:5867} at the moonwell to fill it."] = "Südlich von Raynewood liegt der Mondbrunnen in einer Senke westlich des Flusses, von der Straße aus schwer zu sehen; {area:421} liegt westlich davon. Benutze die {item:5867} am Mondbrunnen, um sie zu füllen.",
 	-- {item:5867} Etched Phial · {object:20806} Ashenvale Moonwell
 	["{item:5867}, at the {object:20806}"] = "{item:5867}, am {object:20806}",
 
-	-- Step 29: Tideress
+	-- Step 30: Tideress
 	-- {area:421} Mystral Lake · {npc:12759} Tideress · {item:16408} Befouled Water Globe · {quest:25} Stonetalon Standstill · {npc:12737} Mastok Wrilehiss
 	["Back south-west to {area:421}. {npc:12759}, a corrupted water elemental, drifts around the lake's island and under the water. She drops the {item:16408} only once you have {quest:25} from {npc:12737}; it starts a quest for Splintertree."] = "Zurück nach Südwesten zum {area:421}. {npc:12759}, ein verderbtes Wasserelementar, treibt um die Insel des Sees und unter Wasser. Sie lässt die {item:16408} nur fallen, wenn du {quest:25} von {npc:12737} hast; sie startet eine Quest für Splintertree.",
 
-	-- Step 30: Mystral Lake
+	-- Step 31: Mystral Lake
 	-- plural, as words: Befouled Water Elementals = {npc:3917} Befouled Water Elemental
 	["Befouled Water Elementals drift around the lake's shores; the gazebo stands on the island, overlooking the Alliance outpost."] = "Besudelte Wasserelementare treiben um die Ufer des Sees; der Pavillon steht auf der Insel, mit Blick auf den Außenposten der Allianz.",
 	["Underwater"] = "Unter Wasser",
 	["Gazebo"] = "Pavillon",
 
-	-- Step 31: Ursangous
+	-- Step 32: Ursangous
 	-- {npc:12678} Ursangous · {area:418} Ruins of Stardust
 	["West of Mystral Lake, {npc:12678}, a big grizzly, roams the {area:418}: his paw now drops for you."] = "Westlich vom Mystralsee streift {npc:12678}, ein großer Grizzly, durch die Ruinen ({area:418}): Seine Pranke fällt jetzt für dich.",
 
-	-- Step 32: Ordanus
+	-- Step 33: Ordanus
 	-- {area:426} Raynewood Retreat · {npc:4273} Keeper Ordanus · {area:460} Sun Rock Retreat · {zone:1443} Desolace
 	["With your group: on the way back north-east to Splintertree, stop at the tower in {area:426} for {npc:4273} (29) and his guards. Braelyn takes his head at {area:460} on the way into {zone:1443}."] = "",
 	-- {item:5686} Ordanus' Head · {area:426} Raynewood Retreat
 	["{item:5686}, in the tower at {area:426}"] = "",
 
-	-- Step 33: Sharptalon
+	-- Step 34: Sharptalon
 	-- {npc:12676} Sharptalon
 	["On the way back north-east to Splintertree: {npc:12676} prowls the woods south-east of the Warsong lumber camp. Her claw starts the next hunt quest. Careful: {npc:12676} is a level 31 nightsaber and hits hard: pull her alone, away from the Outrunners."] = "Auf dem Rückweg nach Nordosten zum Splintertreeposten: {npc:12676} streift durch die Wälder südöstlich des Holzfällerlagers der Kriegshymnen. Ihre Klaue startet die nächste Jagdquest. Vorsicht: {npc:12676} ist ein Nachtsäbler der Stufe 31 und schlägt hart zu: Zieh sie allein, weg von den Läufern.",
 
-	-- Step 36: Splintertree Post
+	-- Step 37: Splintertree Post
 	-- {npc:12696} Senani Thunderheart · {quest:247} The Hunt Completed · {quest:2} Sharptalon's Claw
 	["{npc:12696}: {quest:247}, once {quest:2} is in"] = "{npc:12696}: {quest:247}, sobald {quest:2} abgegeben ist",
 
-	-- Step 42: Fly to Thunder Bluff
+	-- Step 43: Fly to Thunder Bluff
 	-- {area:1638} Thunder Bluff
 	["Fly to {area:1638}"] = "Flieg nach {area:1638}",
 	-- {area:1638} Thunder Bluff · {area:378} Camp Taurajo · {zone:1412} Mulgore
@@ -167,19 +172,19 @@ return {
 	-- {area:2897} Zoram'gar Outpost
 	["{area:2897} flight master"] = "Flugmeister von {area:2897}",
 
-	-- Step 43: Skywatcher Plateau
+	-- Step 44: Skywatcher Plateau
 	-- {area:17045} Skywatcher Plateau · {zone:1456} Thunder Bluff
 	["The Earthen Ring camp and its three quests stand up on {area:17045}, north of {zone:1456}. Take a lift down from {zone:1456} and follow the arrow around to the plateau's north end and up the ramp onto it."] = "",
 	["North of Thunder Bluff"] = "Nördlich von Donnerfels",
 
-	-- Step 45: The Earthen Ring
+	-- Step 46: The Earthen Ring
 	["The Earthen Ring"] = "Der Irdene Ring",
 	-- {npc:264074} Mazu'kon · {npc:264072} Yorn Grimtotem · {npc:259118} Muln Earthfury · {zone:1456} Thunder Bluff · {area:378} Camp Taurajo
 	["The Earthen Ring camp stands north of the bluffs: {npc:264074}, {npc:264072} and {npc:259118}. From {zone:1456}, take a lift down; coming on foot from {area:378}, keep north past the bluffs."] = "Das Lager des Irdenen Rings steht nördlich der Felsen: {npc:264074}, {npc:264072} und {npc:259118}. Von {zone:1456} nimm einen Aufzug hinunter; wenn du zu Fuß von {area:378} kommst, halte dich nördlich an den Felsen vorbei.",
 	-- {npc:259118} Muln Earthfury · {quest:96261} The Broodmother
 	["{npc:259118}: {quest:96261} comes once this is handed in"] = "{npc:259118}: {quest:96261} kommt, sobald dies abgegeben ist",
 
-	-- Step 46: Gloomrise: kill these as you meet them
+	-- Step 47: Gloomrise: kill these as you meet them
 	-- {area:17044} Gloomrise
 	["{area:17044}: kill these as you meet them"] = "{area:17044}: Töte diese, wenn sie dir begegnen",
 	-- {npc:264082} Broodmother Valraxx · {area:17044} Gloomrise · {quest:96261} The Broodmother · {item:273658} Bloody Parchment · {quest:96294} A Darker Truth
@@ -190,32 +195,32 @@ return {
 	-- plural, as words: Gloomrise Toxin Samples = {item:273001} Gloomrise Toxin Sample · Gnawed Corpses = {npc:264096} Gnawed Corpse
 	["Gloomrise Toxin Samples, from the Gnawed Corpses"] = "Toxinproben der Düsteranhöhe, von den Angenagten Leichnamen",
 
-	-- Step 47: The Earthen Ring
+	-- Step 48: The Earthen Ring
 	-- {npc:259118} Muln Earthfury · {quest:96261} The Broodmother · {quest:96259} Defending the Dead
 	["{npc:259118} offers {quest:96261} only once {quest:96259} is handed in."] = "{npc:259118} bietet {quest:96261} erst an, wenn {quest:96259} abgegeben ist.",
 
-	-- Step 49: Broodmother Valraxx
+	-- Step 50: Broodmother Valraxx
 	-- {npc:264082} Broodmother Valraxx · {area:17044} Gloomrise · {item:273658} Bloody Parchment · {quest:96294} A Darker Truth
 	["{npc:264082} sits at the north end of {area:17044}; her {item:273658} starts {quest:96294}. {npc:264082} is elite: grouping up is advised."] = "{npc:264082} sitzt am Nordende von {area:17044}; ihr {item:273658} startet {quest:96294}. {npc:264082} ist Elite: Eine Gruppe wird empfohlen.",
 	-- {item:273658} Bloody Parchment · {npc:264082} Broodmother Valraxx
 	["{item:273658}, from {npc:264082}: it does not drop for everyone"] = "{item:273658}, von {npc:264082}: Es fällt nicht für jeden",
 
-	-- Step 50: The Earthen Ring
+	-- Step 51: The Earthen Ring
 	-- {zone:1456} Thunder Bluff · {area:378} Camp Taurajo
 	["Back south to the camp, then up into {zone:1456} for the flight to {area:378}."] = "Zurück nach Süden zum Lager, dann hinauf nach {zone:1456} für den Flug nach {area:378}.",
 
-	-- Step 51: Class trainer
+	-- Step 52: Class trainer
 	["Class trainer"] = "Klassenlehrer",
 
-	-- Step 52: Thunder Bluff
+	-- Step 53: Thunder Bluff
 	-- {zone:1456} Thunder Bluff
 	["{zone:1456}'s central rise"] = "Mittlere Anhöhe von {zone:1456}",
 
-	-- Step 53: Thunder Bluff
+	-- Step 54: Thunder Bluff
 	-- {area:1638} Thunder Bluff · {npc:2995} Tal
 	["Into {area:1638} by a lift: {npc:2995}, the wind rider master, stands on the central rise. Take his flight path if you don't know it yet."] = "Mit einem Aufzug nach {area:1638}: {npc:2995}, der Windreitermeister, steht auf der mittleren Anhöhe. Nimm seine Flugroute mit, wenn du sie noch nicht kennst.",
 
-	-- Step 54: Cairne Bloodhoof
+	-- Step 55: Cairne Bloodhoof
 	-- {npc:3057} Cairne Bloodhoof
 	["{npc:3057} stands in his tent on the central rise."] = "",
 	-- {npc:3057} Cairne Bloodhoof · {zone:1456} Thunder Bluff · {quest:93739} Exploring the Horde
@@ -224,69 +229,69 @@ return {
 	-- {npc:3057} Cairne Bloodhoof
 	["Talk to {npc:3057}"] = "Sprich mit {npc:3057}",
 
-	-- Step 55: Zangen Stonehoof
+	-- Step 56: Zangen Stonehoof
 	-- {npc:4721} Zangen Stonehoof · {npc:2995} Tal
 	["{npc:4721} stands a short walk east of {npc:2995}."] = "{npc:4721} steht ein kurzes Stück östlich von {npc:2995}.",
 	-- {npc:4721} Zangen Stonehoof · {npc:4722} Rau Cliffrunner · {area:484} Freewind Post
 	["{npc:4721}: {npc:4722} at {area:484}, later in this guide"] = "{npc:4721}: {npc:4722} am {area:484}, später in diesem Guide",
 
-	-- Step 56: Zangen Stonehoof
+	-- Step 57: Zangen Stonehoof
 	-- {npc:4721} Zangen Stonehoof · {quest:1195} The Sacred Flame · {npc:2995} Tal
 	["The phial is already with {npc:4721}: take {quest:1195} from him, a short walk east of {npc:2995}."] = "Das Amphorak ist bereits bei {npc:4721}: nimm {quest:1195} von ihm, einen kurzen Spaziergang östlich von {npc:2995}.",
 
-	-- Step 57: Tah Winterhoof
+	-- Step 58: Tah Winterhoof
 	-- {npc:3024} Tah Winterhoof · {npc:4721} Zangen Stonehoof · {npc:2995} Tal
 	["{npc:3024} stands beside {npc:4721}, east of {npc:2995}."] = "{npc:3024} steht neben {npc:4721}, östlich von {npc:2995}.",
 
-	-- Step 58: Ansekhwa
+	-- Step 59: Ansekhwa
 	-- {spell:199} Two-Handed Maces · {npc:11869} Ansekhwa
 	["While you're here: learn {spell:199} from {npc:11869} (10 silver); two-handers level a Warrior fastest."] = "Wenn du schon hier bist: Lerne {spell:199} bei {npc:11869} (10 Silber); Zweihandwaffen lassen einen Krieger am schnellsten leveln.",
 
-	-- Step 59: Melor Stonehoof
+	-- Step 60: Melor Stonehoof
 	-- {npc:3441} Melor Stonehoof · {area:1641} Hunter Rise · {quest:1131} Steelsnap · {zone:1441} Thousand Needles · {area:2237} Whitereach Post
 	["{npc:3441} stands on {area:1641}, the southern rise, beside the hunter trainers: {quest:1131} prowls the far north-west of {zone:1441}, beyond {area:2237}, later in this guide."] = "{npc:3441} steht auf {area:1641}, der südlichen Anhöhe, neben den Jägerlehrern: {quest:1131} streift durch den äußersten Nordwesten von {zone:1441}, jenseits von {area:2237}, später in diesem Guide.",
 
-	-- Step 60: Fly to Camp Taurajo
+	-- Step 61: Fly to Camp Taurajo
 	-- {area:378} Camp Taurajo
 	["Fly to {area:378}"] = "Flieg nach {area:378}",
 	-- {zone:1456} Thunder Bluff
 	["{zone:1456} flight master"] = "Flugmeister von {zone:1456}",
 
-	-- Step 61: Tatternack Steelforge
+	-- Step 62: Tatternack Steelforge
 	-- {npc:3433} Tatternack Steelforge · {area:2237} Whitereach Post
 	["{npc:3433} works at his forge a few steps from the flight master: his ore sample comes from the Gravelsnout kobolds west of {area:2237}, later in this guide."] = "{npc:3433} arbeitet an seiner Schmiede ein paar Schritte vom Flugmeister entfernt: seine Erzprobe stammt von den Gravelsnout-Kobolden westlich von {area:2237}, später in diesem Guide.",
 
-	-- Step 62: Brine
+	-- Step 63: Brine
 	-- {npc:5899} Brine · {area:378} Camp Taurajo · {area:485} Great Lift
 	["{npc:5899}'s hut stands on the ridge above the quilboar watering hole south of {area:378}, on the road to the {area:485}."] = "Die Hütte von {npc:5899} steht auf dem Kamm über der Tränke der Stacheleber südlich von {area:378}, an der Straße zum {area:485}.",
 	-- {npc:5901} Islen Waterseer · {area:392} Ratchet
 	["for {npc:5901}, south of {area:392}: next guide"] = "für {npc:5901}, südlich von {area:392}: nächster Guide",
 
-	-- Step 63: Feegly the Exiled
+	-- Step 64: Feegly the Exiled
 	-- {area:485} Great Lift · {npc:3421} Feegly the Exiled · {area:359} Bael Modan · {item:5038} Tear of the Moons · {object:3646} General Twinbraid's Strongbox · {area:2157} Bael'dun Keep
 	["Just east of the road to the {area:485}, {npc:3421} camps south of {area:359}: his {item:5038} sits in {object:3646} inside {area:2157}."] = "",
 
-	-- Step 64: The Tear of the Moons
+	-- Step 65: The Tear of the Moons
 	-- {area:2157} Bael'dun Keep · {npc:3414} General Twinbraid
 	["Inside {area:2157}'s central hall, {npc:3414} (30) stands beside his Strongbox. Clear the nearby Officers (26) and Riflemen (24-25) first, then fight Twinbraid alone and loot the Strongbox."] = "",
 	-- {item:5038} Tear of the Moons · {object:3646} General Twinbraid's Strongbox
 	["{item:5038}, from {object:3646}"] = "",
 
-	-- Step 65: Feegly the Exiled
+	-- Step 66: Feegly the Exiled
 	-- {npc:3421} Feegly the Exiled · {area:485} Great Lift
 	["Back south to {npc:3421}, then head west to the {area:485}."] = "",
 
-	-- Step 66: Great Lift
+	-- Step 67: Great Lift
 	-- {npc:12576} Grish Longrunner · {npc:10079} Brave Moonhorn · {area:485} Great Lift · {area:484} Freewind Post
 	["{npc:12576} and {npc:10079} wait at the top of the {area:485}: Maggran's letter is for {npc:12576}, and Moonhorn's message goes down to {area:484} with you."] = "{npc:12576} und {npc:10079} warten oben am {area:485}: Maggrans Brief ist für {npc:12576}, und Moonhorns Nachricht nimmst du mit hinunter zum {area:484}.",
 	-- {npc:10079} Brave Moonhorn · {npc:10537} Cliffwatcher Longhorn · {area:484} Freewind Post
 	["{npc:10079}, at the top of the lift: {npc:10537} at {area:484}"] = "{npc:10079}, oben am Aufzug: {npc:10537} am {area:484}",
 
-	-- Step 67: Freewind Post's lift
+	-- Step 68: Freewind Post's lift
 	-- {area:484} Freewind Post
 	["{area:484}'s lift"] = "Der Aufzug von {area:484}",
 
-	-- Step 68: Freewind Post
+	-- Step 69: Freewind Post
 	-- {area:484} Freewind Post
 	["Ride the lift down, then follow the road east through the canyons to {area:484}, a Tauren village on top of the mesas. Its lift is on the north side."] = "Fahr mit dem Aufzug hinunter und folge dann der Straße nach Osten durch die Schluchten zum {area:484}, einem Taurendorf oben auf den Tafelbergen. Sein Aufzug ist auf der Nordseite.",
 	-- {npc:10377} Elu
@@ -296,16 +301,16 @@ return {
 	-- {npc:4877} Jandia · {area:2237} Whitereach Post
 	["{npc:4877}'s two harpy quests come on the next Freewind stop; their den is on the way back from {area:2237}."] = "{npc:4877}s zwei Harpyien-Quests kommen beim nächsten Freewind-Stopp; ihre Höhle liegt auf dem Rückweg von {area:2237}.",
 
-	-- Step 69: Rau Cliffrunner
+	-- Step 70: Rau Cliffrunner
 	-- {npc:4722} Rau Cliffrunner · {area:484} Freewind Post · {npc:4721} Zangen Stonehoof
 	["{npc:4722} stands in {area:484}: {npc:4721}'s filled phial is for him."] = "{npc:4722} steht am {area:484}: Die gefüllte Phiole von {npc:4721} ist für ihn.",
 	-- {npc:4722} Rau Cliffrunner · {object:20807} Ancient Brazier · {area:1557} Splithoof Hold
 	["{npc:4722}: the {object:20807} in {area:1557}, among the Galak camps"] = "{npc:4722}: die {object:20807} in {area:1557}, zwischen den Lagern der Galak",
 
-	-- Step 70: Alien Egg
+	-- Step 71: Alien Egg
 	["Take the lift down. The egg lies in a nest on the canyon floor in one of three spots: south-east of the mesas (52.3,55.2), east (56.4,50.4) or south-west (37.6,56.1)."] = "Fahr mit dem Aufzug hinunter. Das Ei liegt in einem Nest am Schluchtboden an einer von drei Stellen: südöstlich der Tafelberge (52.3,55.2), östlich (56.4,50.4) oder südwestlich (37.6,56.1).",
 
-	-- Step 71: Galak centaurs
+	-- Step 72: Galak centaurs
 	["Galak centaurs"] = "Zentauren der Galak",
 	-- {npc:10617} Galak Messenger · {area:2237} Whitereach Post · {npc:216463} Ailgrha Splittusk
 	-- plural, as words: Ravaging Tempests = {npc:216474} Ravaging Tempest
@@ -313,7 +318,7 @@ return {
 	-- {npc:10617} Galak Messenger · {quest:4881} Assassination Plot
 	["{npc:10617}'s {quest:4881}, if you meet him"] = "{quest:4881} von {npc:10617}, falls du ihm begegnest",
 
-	-- Step 72: Splithoof Hold
+	-- Step 73: Splithoof Hold
 	-- {area:1557} Splithoof Hold · {object:20807} Ancient Brazier · {item:5868} Filled Etched Phial · {item:5869} Cloven Hoof · {npc:2986} Dorn Plainstalker
 	-- plural, as words: Galak Flame Guards = {npc:7404} Galak Flame Guard
 	["A short walk north of the Galak camps, the cave of {area:1557} leads down to its deepest chamber, where the {object:20807} burns. Use the {item:5868} on it, then loot the {item:5869} at once: the flame only stays out briefly, and if it relights the phial is gone. Then east to {npc:2986}'s mesa.\nCareful: Two Galak Flame Guards (30) stand by the brazier and a centaur guard walks the cave: pull them away one at a time before you douse the flame."] = "Ein kurzes Stück nördlich der Lager der Galak führt die Höhle von {area:1557} hinab in ihre tiefste Kammer, wo die {object:20807} brennt. Benutze die {item:5868} daran und plündere dann sofort den {item:5869}: Die Flamme bleibt nur kurz aus, und wenn sie wieder auflodert, ist die Phiole verloren. Dann nach Osten zum Tafelberg von {npc:2986}.\nVorsicht: Zwei Flammenwachen der Galak (30) stehen bei der Kohlenpfanne und eine Zentaurenwache läuft durch die Höhle: Zieh sie einzeln weg, bevor du die Flamme löschst.",
@@ -322,7 +327,7 @@ return {
 	-- {item:5869} Cloven Hoof · {object:20807} Ancient Brazier
 	["{item:5869}, from the {object:20807}"] = "{item:5869}, von der {object:20807}",
 
-	-- Step 73: Dorn Plainstalker
+	-- Step 74: Dorn Plainstalker
 	-- {npc:2986} Dorn Plainstalker · {quest:1149} Test of Faith
 	["{npc:2986} stands on a mesa top east of the Galak camps. Taking his {quest:1149} puts you on a high cliff far to the west: follow the stone path to the end of the wooden planks and step off there, and you land safely. Jump from anywhere else and you fall to your death."] = "{npc:2986} steht auf einem Mesatop östlich der Galak-Lager. {quest:1149} zu nehmen bringt dich auf eine hohe Klippe weit im Westen: Folge dem Steinpfad bis zum Ende der Holzplanken und spring dort ab, und du landest sicher. Springst du von irgendwoanders, stürzt du in den Tod.",
 	-- {npc:2986} Dorn Plainstalker
@@ -333,13 +338,13 @@ return {
 	-- {quest:1150} Test of Endurance · {npc:4490} Grenka Bloodscreech
 	["{quest:1150} ({npc:4490}, 31) waits for the next Freewind visit, at about 30: keep it."] = "{quest:1150} ({npc:4490}, 31) wartet auf den nächsten Besuch in Freiwindposten, etwa auf Stufe 30: Behalte sie.",
 
-	-- Step 74: Freewind Post
+	-- Step 75: Freewind Post
 	-- {npc:11116} Innkeeper Abeqwa · {npc:4877} Jandia
 	["{npc:11116}, beside {npc:4877}"] = "{npc:11116}, neben {npc:4877}",
 	-- {npc:4877} Jandia · {area:487} Roguefeather Den
 	["{npc:4877}, inside the inn: {area:487}, south-west of the post, on the way back from Whitereach"] = "{npc:4877}, im Gasthaus: {area:487}, südwestlich des Postens, auf dem Weg zurück von Whitereach",
 
-	-- Step 76: Darkcloud Pinnacle
+	-- Step 77: Darkcloud Pinnacle
 	-- {area:2097} Darkcloud Pinnacle
 	-- plural, as words: Document Chests = {object:176344} Document Chest
 	["West of Freewind, the Grimtotem camps below {area:2097}. The Secret Notes are in Document Chests at the south-east, south-west and north-west camps."] = "Westlich vom Freiwindposten liegen die Lager der Grimmtotem unterhalb vom {area:2097}. Die Geheimnotizen liegen in Dokumententruhen im südöstlichen, südwestlichen und nordwestlichen Lager.",
@@ -350,7 +355,7 @@ return {
 	-- {object:176344} Document Chest
 	["{object:176344}, north-west camp"] = "{object:176344}, nordwestliches Lager",
 
-	-- Step 77: Level 28
+	-- Step 78: Level 28
 	["Level 28"] = "Stufe 28",
 	-- {npc:10646} Lakota Windsong · {area:2797} Blackfathom Deeps
 	["Short of 28? The Grimtotem around these camps (25-28) are the right level: kill a few more before the climb to {npc:10646}. Past it, this step skips itself. Or, with a group, run the {area:2797} dungeon instead."] = "Noch nicht Stufe 28? Die Grimmtotem um diese Lager (25-28) haben die richtige Stufe: Töte noch ein paar, bevor du zu {npc:10646} hinaufsteigst. Danach überspringt sich dieser Schritt. Oder lauf mit einer Gruppe stattdessen den Dungeon {area:2797}.",
@@ -359,44 +364,44 @@ return {
 	-- {npc:10759} Grimtotem Stomper
 	["grind on {npc:10759}"] = "grinde an {npc:10759}",
 
-	-- Step 78: Lakota Windsong
+	-- Step 79: Lakota Windsong
 	-- {area:485} Great Lift · {area:2097} Darkcloud Pinnacle · {npc:10896} Arnak Grimtotem
 	["{area:485} detour warning: the arrow may miss the path up {area:2097}. If you are on the canyon floor, follow the path and rope bridges up {area:2097}. {npc:10896} (29) stands among his guards there: clear the guards, then {npc:10896}."] = "{area:485} Umgehungswarnung: Der Pfeil hat die Wegstiege nach {area:2097} übersehen. Wenn du auf der Canyon-Böden stehst, folge dem Pfad und nutze die Seilbrücken nach {area:2097}. {npc:10896} (29) steht unter seinen Wächtern: kläre die Wächter, dann {npc:10896}.",
 
-	-- Step 79: Escort Lakota Windsong
+	-- Step 80: Escort Lakota Windsong
 	-- {npc:10646} Lakota Windsong
 	["Escort {npc:10646}"] = "Begleite {npc:10646}",
 	-- {npc:10646} Lakota Windsong · {npc:10896} Arnak Grimtotem
 	["{npc:10646} is held captive beside where {npc:10896} stood: free her and protect her on the walk down; Grimtotem ambushers come at you on the way."] = "{npc:10646} ist gefangen gehalten neben dem Platz, wo {npc:10896} stand: Befreie sie und bewache sie auf dem Abstieg nach unten; Grimtotem-Häscher greifen dich auf dem Weg an.",
 
-	-- Step 80: Highperch
+	-- Step 81: Highperch
 	-- {area:482} Highperch
 	-- plural, as words: Highperch Patriarchs = {npc:4110} Highperch Patriarch
 	["West of Whitereach the wyverns nest on the {area:482} cliffs; the eggs lie in the nests.\nCareful: Wyverns at level 28-29 fly overhead and can be pulled without warning. A group of three wyverns can ambush you once you pass the first pillar at the bottom. Highperch Patriarchs (30-31) and the rare Heartrazor (32) nest here too: pull around them."] = "Westlich des Weißgipfelpostens nisten die Wyvern an den Klippen von {area:482}; die Eier liegen in den Nestern.\nVorsicht: Wyvern der Stufe 28-29 fliegen über dich hinweg und können ohne Vorwarnung gezogen werden. Eine Gruppe von drei Wyvern kann dich überfallen, sobald du den ersten Pfeiler unten passierst. Patriarchen (30-31) und der seltene Herzreißer (32) nisten hier auch: Geh um sie herum.",
 
-	-- Step 81: Escort Pao'ka Swiftmountain
+	-- Step 82: Escort Pao'ka Swiftmountain
 	-- {npc:10427} Pao'ka Swiftmountain
 	["Escort {npc:10427}"] = "Begleite {npc:10427}",
 	-- {npc:10427} Pao'ka Swiftmountain · {area:2237} Whitereach Post
 	["{npc:10427} waits on the east side of the nesting grounds: free him and keep him alive on the walk back to {area:2237}."] = "{npc:10427} wartet auf der östlichen Seite der Nestgelände: Befreie ihn und bewache ihn auf dem Rückweg nach {area:2237}.",
 
-	-- Step 82: Whitereach Post
+	-- Step 83: Whitereach Post
 	-- {npc:10428} Motega Firemane · {item:12732} Incendia Agave · {area:2097} Darkcloud Pinnacle
 	["{npc:10428}: the {item:12732} grows among the Grimtotem camps below {area:2097}, on the way back east"] = "{npc:10428}: {item:12732} wächst zwischen den Grimmtotem-Lagern unterhalb von {area:2097}, auf dem Weg zurück nach Osten",
 
-	-- Step 83: Kanati Greycloud
+	-- Step 84: Kanati Greycloud
 	-- {npc:10617} Galak Messenger · {npc:10638} Kanati Greycloud · {area:2237} Whitereach Post
 	["Only if the {npc:10617} dropped his plot for you: {npc:10638} stands at {area:2237}."] = "Nur wenn {npc:10617} dir seinen Plan hinterlassen hat: {npc:10638} steht bei {area:2237}.",
 
-	-- Step 85: Hypercapacitor Gizmo
+	-- Step 86: Hypercapacitor Gizmo
 	-- {npc:10992} Enraged Panther
 	["The {npc:10992} is a level 30 elite. Most classes can solo it at level 32, but some may need a group."] = "Der {npc:10992} ist eine Elite der Stufe 30. Die meisten Klassen können ihn auf Stufe 32 solo besiegen, manche brauchen vielleicht eine Gruppe.",
 
-	-- Step 86: Whitereach Post
+	-- Step 87: Whitereach Post
 	-- {npc:10720} Galak Assassin · {npc:10638} Kanati Greycloud
 	["Kill the {npc:10720} that comes for {npc:10638}"] = "Töte den {npc:10720}, der für {npc:10638} kommt",
 
-	-- Step 89: Gravelsnout kobolds and Steelsnap
+	-- Step 90: Gravelsnout kobolds and Steelsnap
 	-- {quest:1131} Steelsnap
 	["Gravelsnout kobolds and {quest:1131}"] = "Gravelsnout-Kobolde und {quest:1131}",
 	-- {quest:1131} Steelsnap · {npc:3441} Melor Stonehoof
@@ -405,17 +410,17 @@ return {
 	-- plural, as words: Gravelsnout Diggers = {npc:4113} Gravelsnout Digger
 	["Ore Sample, from the Gravelsnout Diggers and Surveyors"] = "Erzprobe, von den Buddlern der Bruchschnauzen und Surveyors",
 
-	-- Step 90: Incendia Agave
+	-- Step 91: Incendia Agave
 	-- {area:2237} Whitereach Post · {item:12732} Incendia Agave · {area:2097} Darkcloud Pinnacle · {npc:216463} Ailgrha Splittusk
 	["Back east past {area:2237}: the {item:12732} grows on the ground along the north-western edge of the Grimtotem camps below {area:2097}. Stay along these four north-western plants and let them respawn rather than pushing east.\nCareful: the Ravaging elementals (38-40) and {npc:216463} (38, elite) hold the ground south and east of the camps, from about 36,35: don't follow the agave past them."] = "",
 
-	-- Step 91: Roguefeather Den
+	-- Step 92: Roguefeather Den
 	-- {area:487} Roguefeather Den · {npc:4877} Jandia · {npc:4490} Grenka Bloodscreech · {npc:2986} Dorn Plainstalker · {quest:1150} Test of Endurance
 	["South of Darkcloud Pinnacle the Screeching harpies hold {area:487}; {npc:4877}'s stolen supplies lie on the ground around it.\nCareful: the harpies (28-29) stand in packs and the Windcallers cast from range: pull at the edge. {npc:4490} (31) waits deeper in the den: leave her for {npc:2986}'s {quest:1150} at about 30, in the next guide."] = "Südlich von Darkcloud Pinnacle halten die Schreienden Harpyien {area:487}; {npc:4877}s gestohlene Vorräte liegen auf dem Boden ringsum.\nVorsicht: Die Harpyien (28-29) stehen in Rudeln und die Windruferinnen wirken aus der Ferne: Ziehe am Rand. {npc:4490} (31) wartet tiefer in der Höhle: Heb sie dir für {npc:2986}s {quest:1150} mit etwa 30 im nächsten Guide auf.",
 	-- {quest:98069} Stolen Freewind Supplies
 	["{quest:98069}, on the ground around the den"] = "{quest:98069}, auf dem Boden um die Höhle",
 
-	-- Step 92: Freewind Post
+	-- Step 93: Freewind Post
 	-- {area:484} Freewind Post
 	["Back east to {area:484}."] = "Zurück nach Osten zum {area:484}.",
 	-- {npc:10645} Thalia Amberhide
@@ -425,25 +430,25 @@ return {
 	-- {npc:2986} Dorn Plainstalker · {quest:1150} Test of Endurance
 	["Keep {npc:2986}'s {quest:1150}: Grenka comes with the next Freewind visit, at about 30."] = "Behalte {npc:2986}s {quest:1150}: Grenka kommt mit dem nächsten Freewind-Besuch, bei etwa Stufe 30.",
 
-	-- Step 93: Fly to Camp Taurajo
+	-- Step 94: Fly to Camp Taurajo
 	-- {area:378} Camp Taurajo · {quest:1153} A New Ore Sample · {zone:1456} Thunder Bluff
 	["Fly to {area:378} to hand in {quest:1153} beside the flight master before flying on to {zone:1456}."] = "",
 	-- {area:484} Freewind Post
 	["{area:484} flight master"] = "Flugmeister von {area:484}",
 
-	-- Step 94: Tatternack Steelforge
+	-- Step 95: Tatternack Steelforge
 	-- {npc:3433} Tatternack Steelforge
 	["{npc:3433} takes the ore sample beside the flight master."] = "",
 
-	-- Step 95: Fly to Thunder Bluff
+	-- Step 96: Fly to Thunder Bluff
 	-- {area:378} Camp Taurajo
 	["{area:378} flight master"] = "Flugmeister von {area:378}",
 
-	-- Step 96: Melor Stonehoof
+	-- Step 97: Melor Stonehoof
 	-- {npc:3441} Melor Stonehoof · {area:1641} Hunter Rise · {quest:1131} Steelsnap · {zone:1456} Thunder Bluff · {zone:1417} Arathi Highlands
 	["{npc:3441} on {area:1641} takes {quest:1131}'s rib. Frostmaw waits for the {zone:1456} stop right before {zone:1417}."] = "",
 
-	-- Step 97: Magatha Grimtotem
+	-- Step 98: Magatha Grimtotem
 	-- {npc:4046} Magatha Grimtotem · {area:1639} Elder Rise · {area:2097} Darkcloud Pinnacle · {zone:1456} Thunder Bluff
 	-- was: ["{npc:4046} stands on the {area:1639}, east across the bridges. Her next quest, Arikara, goes back to {area:2097} and Whitereach: leave it, the route does not go back there."] = "{npc:4046} steht auf dem {area:1639}, östlich hinter den Brücken. Ihre nächste Quest, Arikara, geht zurück nach {area:2097} und Whitereach: Lass sie, die Route geht nicht dorthin zurück."
 	["{npc:4046} stands on the {area:1639}, east across the bridges. Her next quest, Arikara, goes back to {area:2097} and Whitereach: leave it, the route does not go back there. The next guide flies on from {zone:1456}."] = "",
@@ -528,6 +533,7 @@ return {
 	-- ["{npc:12717}: starts his escort at once"] = "{npc:12717}: Seine Eskorte beginnt sofort",
 	-- ["{npc:12736} stands in the outpost."] = "{npc:12736} steht im Außenposten.",
 	-- ["{npc:12759}, a corrupted water elemental, drifts in {area:421}. Her {item:16408} starts a quest for Splintertree."] = "{npc:12759}, ein verderbter Wasserelementar, treibt im {area:421}. Ihr {item:16408} startet eine Quest für den Splintertreeposten.",
+	-- ["{npc:12818} is held deep inside Thistlefur Hold: free him and protect him all the way out, then he runs home to {area:428}.\nCareful: Two scripted ambushes occur, each made up of three Thistlefurs (a Shaman, a Pathfinder and an Avenger, Ursa or Den Watcher): the first when you come back to the tunnel's fork inside the cave, the second just beyond the gate where {npc:3987} roams."] = "{npc:12818} wird tief in der Höhle der Distelfelle festgehalten: Befreie ihn und beschütze ihn den ganzen Weg hinaus, dann läuft er heim nach {area:428}.\nVorsicht: Es gibt zwei geskriptete Hinterhalte aus je drei Distelfellen (ein Schamane, ein Pfadfinder und ein Rächer, Ursa oder Höhlenwächter): der erste, wenn du zur Tunnelgabelung in der Höhle zurückkommst, der zweite direkt hinter dem Tor, wo {npc:3987} umherstreift.",
 	-- ["{npc:12867} stands at the lumber camp. The night elf Outrunners stalk the woods south-east of it; they stealth, so watch for them."] = "{npc:12867} steht im Holzfällerlager. Die Kundschafter von Ashenvale pirschen durch die Wälder südöstlich davon; sie sind getarnt, also halte nach ihnen Ausschau.",
 	-- ["{npc:210995} may not offer these to every class; if he doesn't, carry on."] = "{npc:210995} bietet diese vielleicht nicht jeder Klasse an; wenn nicht, mach weiter.",
 	-- ["{npc:210995} walks around the {area:1276}: the map marks where to look"] = "{npc:210995} läuft um den {area:1276} herum: Die Karte markiert, wo du suchen musst",

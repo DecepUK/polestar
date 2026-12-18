@@ -82,10 +82,10 @@ return {
 	-- {npc:271961} Webbed Forsaken
 	-- plural, as words: Young Night Web Spiders = {npc:1504} Young Night Web Spider · Night Web Spiders = {npc:1505} Night Web Spider
 	["Head west to the cave. The Young Night Web Spiders sit outside; the Night Web Spiders and the cocooned {npc:271961} are inside.\nCareful: A low-level character can die quickly if it pulls several Night Web Spiders in the cave at the same time."] = "向西前往洞穴。小夜行蜘蛛在洞外；夜行蜘蛛和被蛛茧包裹的 {npc:271961} 在洞内。\n小心：低等级角色如果在洞内同时引到多只夜行蜘蛛，很容易迅速死亡。",
-	["Below ground"] = "在地下",
 	["attack the cocoons inside the cave to free them; below ground"] = "攻击洞内的茧以释放他们；位于地下。",
 	-- {npc:271961} Webbed Forsaken
 	["Free the {npc:271961}"] = "救出 {npc:271961}",
+	["Below ground"] = "在地下",
 
 	-- Step 13: The Scarlet farm
 	["The Scarlet farm"] = "血色农场",

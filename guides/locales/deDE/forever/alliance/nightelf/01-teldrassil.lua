@@ -325,8 +325,6 @@ return {
 	-- {npc:275744} Sentinel Lynessa Duskblossom · {npc:7317} Oben Rageclaw
 	-- plural, as words: Gnarlpine Defenders = {npc:2010} Gnarlpine Defender
 	["The barrow is south of the road. {npc:275744} is held inside, {npc:7317} sleeps in its depths, and the four relic chests sit in the lower rooms. Its furbolgs drop Shayla's fangs.\nCareful: the barrow's Gnarlpine Defenders, Augurs and Shamans (7-9) stand in threes in the narrow tunnels: pull each group back toward the entrance before you go deeper."] = "Der Hügel liegt südlich der Straße. {npc:275744} wird drinnen gefangen gehalten, {npc:7317} schläft in der Tiefe, und die vier Relikttruhen stehen in den unteren Räumen. Die Furbolgs dort lassen Shaylas Reißzähne fallen.\nVorsicht: Die Verteidiger, Auguren und Schamanen der Gnarlpine (7-9) im Hügel stehen zu dritt in den engen Tunneln: Zieh jede Gruppe zurück Richtung Eingang, bevor du tiefer gehst.",
-	-- {item:5220} Gnarlpine Fang
-	["{item:5220}: any Gnarlpine furbolg"] = "{item:5220}: jeder Gnarlpine-Furbolg",
 	-- {npc:7317} Oben Rageclaw
 	["{npc:7317}, below ground"] = "{npc:7317}, unter der Erde",
 	-- plural, as words: Gnarlpine Shamans = {npc:2009} Gnarlpine Shaman
@@ -356,6 +354,8 @@ return {
 	-- {object:6751} Strange Fruited Plant
 	-- plural, as words: Gnarlpine Avengers = {npc:2013} Gnarlpine Avenger
 	["South of the pools. The {object:6751} grows by the Hold; the furbolgs around it drop the rest of the fangs.\nCareful: the Gnarlpine Avengers (9-10) and Augurs here stand close together and many players died at the Hold: pull them one at a time."] = "Südlich der Teiche. {object:6751} wächst beim Hold; die Furbolgs drumherum lassen den Rest der Reißzähne fallen.\nVorsicht: Die Rächer der Knarzklauen (9-10) und Auguren hier stehen dicht beieinander, und viele Spieler sind am Hold gestorben: Zieh sie einzeln.",
+	-- {item:5220} Gnarlpine Fang
+	["{item:5220}: any Gnarlpine furbolg"] = "{item:5220}: jeder Gnarlpine-Furbolg",
 
 	-- Step 57: Dolanaar
 	-- {npc:2151} Moon Priestess Amara · {area:264} Oracle Glade

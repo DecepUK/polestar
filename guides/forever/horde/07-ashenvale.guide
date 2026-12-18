@@ -108,21 +108,28 @@ step Blackfathom Deeps
   interact 177964 quest 6921
   complete 6921                       -- Amongst the Ruins: the Fathom Core, from the Fathom Stone
 
-step Thistlefur Village
-  tip East of Zoram'gar, the Thistlefur furbolgs fill the village and the hills around their hold.
-  tip Careful: A Shaman at 15% health or lower runs off to find help, which can pull extra furbolgs.
+step Thistlefur on the way
+  along until thistlefur-done
   kill 3925 quest 216.1
   kill 3924 quest 216.2
+  collect 16602 quest 6462            -- Below ground
+
+step Ruul Snowhoof
+  tip Ruul Snowhoof is held deep inside Thistlefur Hold: free him and protect him all the way out, then he runs home to Night Run. Thistlefurs and Troll Chests along the way count for your other two quests.
+  tip Careful: Two scripted ambushes occur, each made up of three Thistlefurs (a Shaman, a Pathfinder and an Avenger, Ursa or Den Watcher): the first when you come back to the tunnel's fork inside the cave, the second just beyond the gate where Dal Bloodclaw roams.
+  accept 6482                         -- Ruul Snowhoof, below ground
+  complete 6482
 
 step Thistlefur Hold
   tip Inside the hold, Troll Chests lie along the tunnels.
   collect 16602 quest 6462            -- Below ground
 
-step Ruul Snowhoof
-  tip Ruul Snowhoof is held deep inside Thistlefur Hold: free him and protect him all the way out, then he runs home to Night Run.
-  tip Careful: Two scripted ambushes occur, each made up of three Thistlefurs (a Shaman, a Pathfinder and an Avenger, Ursa or Den Watcher): the first when you come back to the tunnel's fork inside the cave, the second just beyond the gate where Dal Bloodclaw roams.
-  accept 6482                         -- Ruul Snowhoof, below ground
-  complete 6482
+step Thistlefur Village
+  label thistlefur-done
+  tip East of Zoram'gar, the Thistlefur furbolgs fill the village and the hills around their hold.
+  tip Careful: A Shaman at 15% health or lower runs off to find help, which can pull extra furbolgs.
+  kill 3925 quest 216.1
+  kill 3924 quest 216.2
 
 step Zoram'gar Outpost
   note Je'neu offers a Blackfathom Deeps quest next; leave it unless you have a group.

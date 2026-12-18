@@ -82,10 +82,10 @@ return {
 	-- {npc:271961} Webbed Forsaken
 	-- plural, as words: Young Night Web Spiders = {npc:1504} Young Night Web Spider · Night Web Spiders = {npc:1505} Night Web Spider
 	["Head west to the cave. The Young Night Web Spiders sit outside; the Night Web Spiders and the cocooned {npc:271961} are inside.\nCareful: A low-level character can die quickly if it pulls several Night Web Spiders in the cave at the same time."] = "서쪽으로 가 동굴로 들어가세요. 새끼 검은그물거미는 바깥에 앉아 있고, 검은그물거미와 명에 싸인 {npc:271961}은(는) 안에 있습니다.\n주의: 저레벨 캐릭터가 동굴에서 검은그물거미 여러 마리를 동시에 끌어당기면 빨리 죽을 수 있습니다.",
-	["Below ground"] = "지하",
 	["attack the cocoons inside the cave to free them; below ground"] = "동굴 안의 고치를 공격해 그들을 풀어 주세요; 지하",
 	-- {npc:271961} Webbed Forsaken
 	["Free the {npc:271961}"] = "{npc:271961} 풀어 주기",
+	["Below ground"] = "지하",
 
 	-- Step 13: The Scarlet farm
 	["The Scarlet farm"] = "붉은십자군 농장",

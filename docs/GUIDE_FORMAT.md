@@ -716,6 +716,21 @@ guides, a `background` record in `data/guide-fixes.json` writes all of this
 as the along step it is, so a pack with it is written in pack format 4, like
 `along`.
 
+### Caves and camps: deepest and scarcest first
+
+When a cave, mine, building or camp holds both a deep or single-target
+objective (an NPC to speak with or escort, a cave-exploration point, an object
+or named boss at the back, or a scarce mob) and plentiful kill or drop goals
+whose mobs guard the way in and out, put the deep or scarce objective **first**
+(immediately after the cave-mouth `goto`, when there is one) and the plentiful
+kills or drops after it — or in an `along until` step before entering, with a
+finish step at the exit or turn-in.
+
+That way the arrow leads the player straight to the back of the cave or camp
+while they kill the surrounding mobs on the way in and out, instead of holding
+them at the entrance to finish a kill count before fighting through the same
+mobs again.
+
 ## One of several
 
 `either` marks alternatives: the goals of a step that carry it are a set,

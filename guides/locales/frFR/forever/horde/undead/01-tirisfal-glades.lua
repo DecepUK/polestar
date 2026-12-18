@@ -82,10 +82,10 @@ return {
 	-- {npc:271961} Webbed Forsaken
 	-- plural, as words: Young Night Web Spiders = {npc:1504} Young Night Web Spider · Night Web Spiders = {npc:1505} Night Web Spider
 	["Head west to the cave. The Young Night Web Spiders sit outside; the Night Web Spiders and the cocooned {npc:271961} are inside.\nCareful: A low-level character can die quickly if it pulls several Night Web Spiders in the cave at the same time."] = "Allez vers l'ouest jusqu'à la grotte. Les Jeunes Tisse-nuit se tiennent dehors ; les Araignées Tisse-nuit et les {npc:271961} dans leurs cocons sont à l'intérieur.\nAttention : un personnage de bas niveau peut mourir vite s'il attire plusieurs Araignées Tisse-nuit à la fois dans la grotte.",
-	["Below ground"] = "Sous terre",
 	["attack the cocoons inside the cave to free them; below ground"] = "attaquez les cocons dans la grotte pour les libérer ; sous terre",
 	-- {npc:271961} Webbed Forsaken
 	["Free the {npc:271961}"] = "Libérez les {npc:271961}",
+	["Below ground"] = "Sous terre",
 
 	-- Step 13: The Scarlet farm
 	["The Scarlet farm"] = "La ferme écarlate",

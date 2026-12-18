@@ -82,10 +82,10 @@ return {
 	-- {npc:271961} Webbed Forsaken
 	-- plural, as words: Young Night Web Spiders = {npc:1504} Young Night Web Spider · Night Web Spiders = {npc:1505} Night Web Spider
 	["Head west to the cave. The Young Night Web Spiders sit outside; the Night Web Spiders and the cocooned {npc:271961} are inside.\nCareful: A low-level character can die quickly if it pulls several Night Web Spiders in the cave at the same time."] = "Siga para oeste até a caverna. As Trevateias Jovens ficam do lado de fora; as Trevateias e os {npc:271961} presos em casulos estão lá dentro.\nCuidado: personagem de nível baixo morre rapidinho se puxar várias Trevateias de uma vez na caverna.",
-	["Below ground"] = "No subterrâneo",
 	["attack the cocoons inside the cave to free them; below ground"] = "ataque os casulos dentro da caverna para soltá-los; no subterrâneo",
 	-- {npc:271961} Webbed Forsaken
 	["Free the {npc:271961}"] = "Liberte os {npc:271961}",
+	["Below ground"] = "No subterrâneo",
 
 	-- Step 13: The Scarlet farm
 	["The Scarlet farm"] = "A fazenda Escarlate",

@@ -82,10 +82,10 @@ return {
 	-- {npc:271961} Webbed Forsaken
 	-- plural, as words: Young Night Web Spiders = {npc:1504} Young Night Web Spider · Night Web Spiders = {npc:1505} Night Web Spider
 	["Head west to the cave. The Young Night Web Spiders sit outside; the Night Web Spiders and the cocooned {npc:271961} are inside.\nCareful: A low-level character can die quickly if it pulls several Night Web Spiders in the cave at the same time."] = "Batıya, mağaraya git. Young Night Web Spiders dışarıda; Night Web Spiders ve kozaya sarılmış {npc:271961} içeride.\nDikkat: Düşük seviyeli bir karakter mağarada aynı anda birkaç Night Web Spider çekerse çabucak ölebilir.",
-	["Below ground"] = "Yer altında",
 	["attack the cocoons inside the cave to free them; below ground"] = "onları kurtarmak için mağaranın içindeki kozalara saldır; yer altında",
 	-- {npc:271961} Webbed Forsaken
 	["Free the {npc:271961}"] = "{npc:271961}'ı kurtar",
+	["Below ground"] = "Yer altında",
 
 	-- Step 13: The Scarlet farm
 	["The Scarlet farm"] = "Scarlet çiftliği",

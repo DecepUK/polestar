@@ -38,84 +38,89 @@ return {
 	-- {quest:6921} Amongst the Ruins · {item:16762} Fathom Core · {object:177964} Fathom Stone
 	["{quest:6921}: the {item:16762}, from the {object:177964}"] = "{quest:6921}：{item:16762}，来自{object:177964}",
 
-	-- Step 7: Thistlefur Village
-	["East of Zoram'gar, the Thistlefur furbolgs fill the village and the hills around their hold.\nCareful: A Shaman at 15% health or lower runs off to find help, which can pull extra furbolgs."] = "佐拉姆加以东，蓟皮熊怪遍布村庄及其据点周围的山丘。\n注意：萨满祭司的生命值降到15%或以下时会逃跑求援，可能会引来更多熊怪。",
-
-	-- Step 8: Thistlefur Hold
-	["Thistlefur Hold"] = "蓟皮熊怪的巢穴",
-	-- plural, as words: Troll Chests = {object:178144} Troll Chest
-	["Inside the hold, Troll Chests lie along the tunnels."] = "进入巢穴后，沿隧道找巨魔的箱子。",
+	-- Step 7: Thistlefur on the way
+	["Thistlefur on the way"] = "",
 	["Below ground"] = "在地下",
 
-	-- Step 9: Ruul Snowhoof
+	-- Step 8: Ruul Snowhoof
 	-- {npc:12818} Ruul Snowhoof · {area:428} Night Run · {npc:3987} Dal Bloodclaw
-	["{npc:12818} is held deep inside Thistlefur Hold: free him and protect him all the way out, then he runs home to {area:428}.\nCareful: Two scripted ambushes occur, each made up of three Thistlefurs (a Shaman, a Pathfinder and an Avenger, Ursa or Den Watcher): the first when you come back to the tunnel's fork inside the cave, the second just beyond the gate where {npc:3987} roams."] = "{npc:12818}被关在蓟皮熊怪的巢穴深处：救出他，一路保护他出去，然后他会跑回{area:428}的家。\n小心：会有两次脚本伏击，每次三只蓟皮熊怪（一个萨满、一个探路者，以及一个复仇者、乌萨或巢穴守卫）：第一次在你回到洞穴内隧道岔口时，第二次就在{npc:3987}游荡的大门外。",
+	-- plural, as words: Troll Chests = {object:178144} Troll Chest
+	-- was: ["{npc:12818} is held deep inside Thistlefur Hold: free him and protect him all the way out, then he runs home to {area:428}.\nCareful: Two scripted ambushes occur, each made up of three Thistlefurs (a Shaman, a Pathfinder and an Avenger, Ursa or Den Watcher): the first when you come back to the tunnel's fork inside the cave, the second just beyond the gate where {npc:3987} roams."] = "{npc:12818}被关在蓟皮熊怪的巢穴深处：救出他，一路保护他出去，然后他会跑回{area:428}的家。\n小心：会有两次脚本伏击，每次三只蓟皮熊怪（一个萨满、一个探路者，以及一个复仇者、乌萨或巢穴守卫）：第一次在你回到洞穴内隧道岔口时，第二次就在{npc:3987}游荡的大门外。"
+	["{npc:12818} is held deep inside Thistlefur Hold: free him and protect him all the way out, then he runs home to {area:428}. Thistlefurs and Troll Chests along the way count for your other two quests.\nCareful: Two scripted ambushes occur, each made up of three Thistlefurs (a Shaman, a Pathfinder and an Avenger, Ursa or Den Watcher): the first when you come back to the tunnel's fork inside the cave, the second just beyond the gate where {npc:3987} roams."] = "",
 	-- {npc:12818} Ruul Snowhoof
 	["{npc:12818}, below ground"] = "{npc:12818}：在地下",
 
-	-- Step 10: Zoram'gar Outpost
+	-- Step 9: Thistlefur Hold
+	["Thistlefur Hold"] = "蓟皮熊怪的巢穴",
+	-- plural, as words: Troll Chests = {object:178144} Troll Chest
+	["Inside the hold, Troll Chests lie along the tunnels."] = "进入巢穴后，沿隧道找巨魔的箱子。",
+
+	-- Step 10: Thistlefur Village
+	["East of Zoram'gar, the Thistlefur furbolgs fill the village and the hills around their hold.\nCareful: A Shaman at 15% health or lower runs off to find help, which can pull extra furbolgs."] = "佐拉姆加以东，蓟皮熊怪遍布村庄及其据点周围的山丘。\n注意：萨满祭司的生命值降到15%或以下时会逃跑求援，可能会引来更多熊怪。",
+
+	-- Step 11: Zoram'gar Outpost
 	["Back west to Zoram'gar from Thistlefur before heading east for good."] = "从蓟皮营地向西回到佐拉姆加，然后再彻底向东出发。",
 	-- {npc:12736} Je'neu Sancrea · {area:2797} Blackfathom Deeps
 	["{npc:12736} offers a {area:2797} quest next; leave it unless you have a group."] = "{npc:12736}接下来会提供一个{area:2797}任务；除非你有队伍，否则别接。",
 	-- {npc:12757} Karang Amakkar · {area:421} Mystral Lake · {npc:12918} Chief Murgut
 	["{npc:12757}: a banner defence in the Foulweald, east of {area:421}: furbolg waves, then {npc:12918}"] = "{npc:12757}：在{area:421}东边的污林守护旗帜：几波熊怪，然后是{npc:12918}",
 
-	-- Step 13: Je'neu Sancrea
+	-- Step 14: Je'neu Sancrea
 	-- {npc:12736} Je'neu Sancrea · {quest:6564} Allegiance to the Old Gods
 	["{npc:12736} then offers the next part, {quest:6564}: it is for a second run, so leave it."] = "{npc:12736}接着会提供下一部分{quest:6564}：那是第二次地下城之行的任务，所以先不要接。",
 
-	-- Step 14: Ruins of Stardust fountain
+	-- Step 15: Ruins of Stardust fountain
 	-- {area:418} Ruins of Stardust
 	["{area:418} fountain"] = "{area:418}的喷泉",
 	-- {npc:12678} Ursangous · {area:418} Ruins of Stardust
 	["{npc:12678} roams the {area:418}."] = "{npc:12678} 在 {area:418} 游荡。",
 
-	-- Step 15: Ursangous
+	-- Step 16: Ursangous
 	-- {area:415} Astranaar · {npc:12678} Ursangous · {area:418} Ruins of Stardust · {area:421} Mystral Lake
 	["Follow the main road east past {area:415} (Alliance: keep to the road). {npc:12678}, a big grizzly, roams the {area:418} south of the road, west of {area:421}. His paw starts the next hunt quest."] = "沿主路向东经过{area:415}（联盟据点：别离开道路）。{npc:12678}是一头巨大的灰熊，在道路南边、{area:421}西边的{area:418}游荡。它的爪子可以开始下一个狩猎任务。",
 
-	-- Step 16: King of the Foulweald
+	-- Step 17: King of the Foulweald
 	-- {area:421} Mystral Lake · {item:16972} Karang's Banner · {object:178206} Foulweald Totem Mound (no name in this language: may be words) · {npc:12918} Chief Murgut
 	["The Foulweald furbolgs hold the woods east of {area:421}, south of the road. Place {item:16972} on the {object:178206} and guard it: the furbolgs come to tear it down. {npc:12918} comes last; his totem drops in the basket."] = "污林熊怪占据着{area:421}东边、道路南边的树林。把{item:16972}放在污林熊怪的图腾土堆上并守护它：熊怪会来摧毁它。{npc:12918}最后出现；他的图腾会掉进篮子里。",
 
-	-- Step 17: Torek's Assault
+	-- Step 18: Torek's Assault
 	-- {npc:12858} Torek · {area:2360} Silverwing Outpost · {npc:12860} Duriel Moonfire
 	["Keep east on the road. {npc:12858} waits south-west of the Warsong lumber camp. He and his grunts storm the {area:2360}: let them take aggro and stay with {npc:12858} until {npc:12860} is dead."] = "继续沿道路向东。{npc:12858}在战歌伐木营地西南等候。他和他的步兵会猛攻{area:2360}：让他们吸引仇恨，跟着{npc:12858}直到{npc:12860}死去。",
 
-	-- Step 18: Warsong lumber camp
+	-- Step 19: Warsong lumber camp
 	["Warsong lumber camp"] = "战歌伐木营地",
 	-- {area:2360} Silverwing Outpost · {npc:12867} Kuray'bin
 	["From the {area:2360} head north-east to the Warsong lumber camp on the road: {npc:12867} stands there."] = "从{area:2360}向东北前往路边的战歌伐木营地：{npc:12867}站在那里。",
 
-	-- Step 19: Ashenvale Outrunners
+	-- Step 20: Ashenvale Outrunners
 	-- {quest:6503} Ashenvale Outrunners · {npc:12676} Sharptalon
 	-- plural, as words: Severed Sleepers = {npc:3801} Severed Sleeper
 	["The night elf {quest:6503} (23-24) stalk the woods south-west of the lumber camp; stay west of {npc:12676}'s patrol and the Severed Sleepers further south-east, and watch for stealthed scouts."] = "暗夜精灵{quest:6503}（23-24级）潜伏在伐木营地西南边的树林里。留在{npc:12676}巡逻路线的西侧，避开东南方更远处的“痛苦的沉睡者”，并留意潜行的斥候。",
 
-	-- Step 20: Warsong lumber camp
+	-- Step 21: Warsong lumber camp
 	-- {npc:12867} Kuray'bin
 	["Back to {npc:12867} at the lumber camp, on the road north to Splintertree."] = "回到伐木营地的{npc:12867}处，就在向北通往碎木岗哨的路上。",
 
-	-- Step 22: Senani Thunderheart
+	-- Step 23: Senani Thunderheart
 	-- {npc:12696} Senani Thunderheart · {area:428} Night Run · {quest:6383} The Ashenvale Hunt · {npc:12678} Ursangous · {npc:12676} Sharptalon · {npc:12677} Shadumbra
 	["{npc:12696} keeps the hunt board at {area:428}, by the flight master: take {quest:6383} and hand it straight back. {npc:12678}, {npc:12676} and {npc:12677} drop their trophies only after it."] = "{npc:12696}在{area:428}的飞行管理员旁边管理狩猎告示板：接下{quest:6383}后立即交还。只有完成它之后，{npc:12678}、{npc:12676}和{npc:12677}才会掉落它们的战利品。",
 
-	-- Step 24: Splintertree Post
+	-- Step 25: Splintertree Post
 	-- {npc:12837} Yama Snowhoof
 	["{npc:12837}, inside the inn"] = "{npc:12837}，在旅店里",
 	-- {npc:12718} Gurda Ragescar
 	["{npc:12718}: only if you carry the manual pages"] = "{npc:12718}：仅当你带着手册书页时",
 
-	-- Step 25: Felmusk satyrs
+	-- Step 26: Felmusk satyrs
 	["Felmusk satyrs"] = "魔草萨特",
 	-- plural, as words: Felmusk Rogues = {npc:3759} Felmusk Rogue
 	["North-west of Splintertree, the Felmusk satyrs (25-27) camp in the woods. Every satyr can drop horns. Careful: Felmusk Rogues and Shadowstalkers move in stealth and join fights without warning."] = "魔草萨特（25-27级）在碎木岗哨西北边的树林里扎营。所有萨特都可能掉落萨特的角。小心，魔草潜行者和魔草巡影者会潜行，可能突然加入战斗。",
 
-	-- Step 26: Shadumbra
+	-- Step 27: Shadumbra
 	-- {npc:12677} Shadumbra · {area:426} Raynewood Retreat
 	["{npc:12677}, a shadow panther, stalks the woods around {area:426}, west of the Felmusk camp. Her head starts the next hunt quest."] = "{npc:12677}是一只暗影豹，在魔草萨特营地西边的{area:426}周围的树林里潜行。它的头颅可以开始下一个狩猎任务。",
 
-	-- Step 27: Laughing Sisters
+	-- Step 28: Laughing Sisters
 	-- plural, as words: Laughing Sisters = {npc:4054} Laughing Sister
 	["Laughing Sisters"] = "欢笑姐妹",
 	-- {area:426} Raynewood Retreat · {npc:12677} Shadumbra · {npc:4721} Zangen Stonehoof · {item:5867} Etched Phial
@@ -124,41 +129,41 @@ return {
 	-- {item:5867} Etched Phial · {npc:4054} Laughing Sister
 	["{item:5867}, from a {npc:4054}"] = "{item:5867}，从{npc:4054}获取",
 
-	-- Step 28: Ashenvale Moonwell
+	-- Step 29: Ashenvale Moonwell
 	-- {area:421} Mystral Lake · {item:5867} Etched Phial
 	["South from Raynewood, the moonwell sits in a hollow west of the river, hard to see from the road; {area:421} is west of it. Use the {item:5867} at the moonwell to fill it."] = "从雷恩森林向南，月亮井位于河西边的一处洼地里，从路上很难看到；{area:421}在它西边。在月亮井处使用{item:5867}将其灌满。",
 	-- {item:5867} Etched Phial · {object:20806} Ashenvale Moonwell
 	["{item:5867}, at the {object:20806}"] = "{item:5867}，在{object:20806}处使用",
 
-	-- Step 29: Tideress
+	-- Step 30: Tideress
 	-- {area:421} Mystral Lake · {npc:12759} Tideress · {item:16408} Befouled Water Globe · {quest:25} Stonetalon Standstill · {npc:12737} Mastok Wrilehiss
 	["Back south-west to {area:421}. {npc:12759}, a corrupted water elemental, drifts around the lake's island and under the water. She drops the {item:16408} only once you have {quest:25} from {npc:12737}; it starts a quest for Splintertree."] = "向西南返回{area:421}。{npc:12759}是被腐化的水元素，在湖心岛周围和水下游荡。只有从{npc:12737}处接到{quest:25}后，她才会掉落{item:16408}；它会开启一个需到碎木岗哨交还的任务。",
 
-	-- Step 30: Mystral Lake
+	-- Step 31: Mystral Lake
 	-- plural, as words: Befouled Water Elementals = {npc:3917} Befouled Water Elemental
 	["Befouled Water Elementals drift around the lake's shores; the gazebo stands on the island, overlooking the Alliance outpost."] = "污浊的水元素在湖岸周围游荡；凉亭在湖心岛上，俯瞰着联盟前哨。",
 	["Underwater"] = "在水下",
 	["Gazebo"] = "瞭望台",
 
-	-- Step 31: Ursangous
+	-- Step 32: Ursangous
 	-- {npc:12678} Ursangous · {area:418} Ruins of Stardust
 	["West of Mystral Lake, {npc:12678}, a big grizzly, roams the {area:418}: his paw now drops for you."] = "在密斯特拉湖西边，{npc:12678}是一头巨大的灰熊，在{area:418}游荡：现在你可以从它身上获得它的爪子了。",
 
-	-- Step 32: Ordanus
+	-- Step 33: Ordanus
 	-- {area:426} Raynewood Retreat · {npc:4273} Keeper Ordanus · {area:460} Sun Rock Retreat · {zone:1443} Desolace
 	["With your group: on the way back north-east to Splintertree, stop at the tower in {area:426} for {npc:4273} (29) and his guards. Braelyn takes his head at {area:460} on the way into {zone:1443}."] = "组队时，向东北返回碎木岗哨的路上，顺路去{area:426}的塔楼击杀{npc:4273}（29级）和他的守卫。前往{zone:1443}时，在{area:460}把他的头颅交给布莱林·火拳。",
 	-- {item:5686} Ordanus' Head · {area:426} Raynewood Retreat
 	["{item:5686}, in the tower at {area:426}"] = "{item:5686}，在{area:426}的塔楼里",
 
-	-- Step 33: Sharptalon
+	-- Step 34: Sharptalon
 	-- {npc:12676} Sharptalon
 	["On the way back north-east to Splintertree: {npc:12676} prowls the woods south-east of the Warsong lumber camp. Her claw starts the next hunt quest. Careful: {npc:12676} is a level 31 nightsaber and hits hard: pull her alone, away from the Outrunners."] = "向东北返回碎木岗哨的路上：{npc:12676}在战歌伐木营地东南边的树林里徘徊。她的爪子可以触发下一个狩猎任务。小心：{npc:12676}是一只31级的夜刃豹，攻击很重：单独把她引出来，远离灰谷先驱者。",
 
-	-- Step 36: Splintertree Post
+	-- Step 37: Splintertree Post
 	-- {npc:12696} Senani Thunderheart · {quest:247} The Hunt Completed · {quest:2} Sharptalon's Claw
 	["{npc:12696}: {quest:247}, once {quest:2} is in"] = "{npc:12696}：交还{quest:2}后接受{quest:247}",
 
-	-- Step 42: Fly to Thunder Bluff
+	-- Step 43: Fly to Thunder Bluff
 	-- {area:1638} Thunder Bluff
 	["Fly to {area:1638}"] = "飞往{area:1638}",
 	-- {area:1638} Thunder Bluff · {area:378} Camp Taurajo · {zone:1412} Mulgore
@@ -166,19 +171,19 @@ return {
 	-- {area:2897} Zoram'gar Outpost
 	["{area:2897} flight master"] = "{area:2897}的飞行管理员",
 
-	-- Step 43: Skywatcher Plateau
+	-- Step 44: Skywatcher Plateau
 	-- {area:17045} Skywatcher Plateau · {zone:1456} Thunder Bluff
 	["The Earthen Ring camp and its three quests stand up on {area:17045}, north of {zone:1456}. Take a lift down from {zone:1456} and follow the arrow around to the plateau's north end and up the ramp onto it."] = "",
 	["North of Thunder Bluff"] = "雷霆崖以北",
 
-	-- Step 45: The Earthen Ring
+	-- Step 46: The Earthen Ring
 	["The Earthen Ring"] = "大地之环",
 	-- {npc:264074} Mazu'kon · {npc:264072} Yorn Grimtotem · {npc:259118} Muln Earthfury · {zone:1456} Thunder Bluff · {area:378} Camp Taurajo
 	["The Earthen Ring camp stands north of the bluffs: {npc:264074}, {npc:264072} and {npc:259118}. From {zone:1456}, take a lift down; coming on foot from {area:378}, keep north past the bluffs."] = "大地之环营地在高地北面：{npc:264074}、{npc:264072}和{npc:259118}都在那里。从{zone:1456}来就乘升降梯下去；从{area:378}步行过来，则沿高地继续向北。",
 	-- {npc:259118} Muln Earthfury · {quest:96261} The Broodmother
 	["{npc:259118}: {quest:96261} comes once this is handed in"] = "{npc:259118}：交还这个任务后会提供{quest:96261}",
 
-	-- Step 46: Gloomrise: kill these as you meet them
+	-- Step 47: Gloomrise: kill these as you meet them
 	-- {area:17044} Gloomrise
 	["{area:17044}: kill these as you meet them"] = "{area:17044}：沿途遇到就击杀",
 	-- {npc:264082} Broodmother Valraxx · {area:17044} Gloomrise · {quest:96261} The Broodmother · {item:273658} Bloody Parchment · {quest:96294} A Darker Truth
@@ -189,32 +194,32 @@ return {
 	-- plural, as words: Gloomrise Toxin Samples = {item:273001} Gloomrise Toxin Sample · Gnawed Corpses = {npc:264096} Gnawed Corpse
 	["Gloomrise Toxin Samples, from the Gnawed Corpses"] = "暮升毒液样本，从{npc:264096}获取",
 
-	-- Step 47: The Earthen Ring
+	-- Step 48: The Earthen Ring
 	-- {npc:259118} Muln Earthfury · {quest:96261} The Broodmother · {quest:96259} Defending the Dead
 	["{npc:259118} offers {quest:96261} only once {quest:96259} is handed in."] = "{npc:259118}只有在{quest:96259}交还后才会提供{quest:96261}。",
 
-	-- Step 49: Broodmother Valraxx
+	-- Step 50: Broodmother Valraxx
 	-- {npc:264082} Broodmother Valraxx · {area:17044} Gloomrise · {item:273658} Bloody Parchment · {quest:96294} A Darker Truth
 	["{npc:264082} sits at the north end of {area:17044}; her {item:273658} starts {quest:96294}. {npc:264082} is elite: grouping up is advised."] = "{npc:264082} 位于 {area:17044} 北端；她的 {item:273658} 可以开启 {quest:96294}。{npc:264082} 是精英：建议组队。",
 	-- {item:273658} Bloody Parchment · {npc:264082} Broodmother Valraxx
 	["{item:273658}, from {npc:264082}: it does not drop for everyone"] = "{item:273658}，由{npc:264082}掉落：并非所有人都能拾取到",
 
-	-- Step 50: The Earthen Ring
+	-- Step 51: The Earthen Ring
 	-- {zone:1456} Thunder Bluff · {area:378} Camp Taurajo
 	["Back south to the camp, then up into {zone:1456} for the flight to {area:378}."] = "向南回到营地，然后上到{zone:1456}，飞往{area:378}。",
 
-	-- Step 51: Class trainer
+	-- Step 52: Class trainer
 	["Class trainer"] = "职业训练师",
 
-	-- Step 52: Thunder Bluff
+	-- Step 53: Thunder Bluff
 	-- {zone:1456} Thunder Bluff
 	["{zone:1456}'s central rise"] = "{zone:1456}的中央高台",
 
-	-- Step 53: Thunder Bluff
+	-- Step 54: Thunder Bluff
 	-- {area:1638} Thunder Bluff · {npc:2995} Tal
 	["Into {area:1638} by a lift: {npc:2995}, the wind rider master, stands on the central rise. Take his flight path if you don't know it yet."] = "乘升降梯进入{area:1638}。双足飞龙管理员{npc:2995}在中央高地；若尚未开通飞行点，先找他开通。",
 
-	-- Step 54: Cairne Bloodhoof
+	-- Step 55: Cairne Bloodhoof
 	-- {npc:3057} Cairne Bloodhoof
 	["{npc:3057} stands in his tent on the central rise."] = "",
 	-- {npc:3057} Cairne Bloodhoof · {zone:1456} Thunder Bluff · {quest:93739} Exploring the Horde
@@ -223,69 +228,69 @@ return {
 	-- {npc:3057} Cairne Bloodhoof
 	["Talk to {npc:3057}"] = "与{npc:3057}交谈",
 
-	-- Step 55: Zangen Stonehoof
+	-- Step 56: Zangen Stonehoof
 	-- {npc:4721} Zangen Stonehoof · {npc:2995} Tal
 	["{npc:4721} stands a short walk east of {npc:2995}."] = "{npc:4721}站在{npc:2995}东边不远处。",
 	-- {npc:4721} Zangen Stonehoof · {npc:4722} Rau Cliffrunner · {area:484} Freewind Post
 	["{npc:4721}: {npc:4722} at {area:484}, later in this guide"] = "{npc:4721}：交给{area:484}的{npc:4722}，在本指南后面",
 
-	-- Step 56: Zangen Stonehoof
+	-- Step 57: Zangen Stonehoof
 	-- {npc:4721} Zangen Stonehoof · {quest:1195} The Sacred Flame · {npc:2995} Tal
 	["The phial is already with {npc:4721}: take {quest:1195} from him, a short walk east of {npc:2995}."] = "药瓶已经交给{npc:4721}：从他那里接取{quest:1195}，在{npc:2995}东边不远处。",
 
-	-- Step 57: Tah Winterhoof
+	-- Step 58: Tah Winterhoof
 	-- {npc:3024} Tah Winterhoof · {npc:4721} Zangen Stonehoof · {npc:2995} Tal
 	["{npc:3024} stands beside {npc:4721}, east of {npc:2995}."] = "{npc:3024}站在{npc:4721}旁边，位于{npc:2995}东边。",
 
-	-- Step 58: Ansekhwa
+	-- Step 59: Ansekhwa
 	-- {spell:199} Two-Handed Maces · {npc:11869} Ansekhwa
 	["While you're here: learn {spell:199} from {npc:11869} (10 silver); two-handers level a Warrior fastest."] = "顺路提示：向{npc:11869}学习{spell:199}（10 银）；战士使用双手武器升级最快。",
 
-	-- Step 59: Melor Stonehoof
+	-- Step 60: Melor Stonehoof
 	-- {npc:3441} Melor Stonehoof · {area:1641} Hunter Rise · {quest:1131} Steelsnap · {zone:1441} Thousand Needles · {area:2237} Whitereach Post
 	["{npc:3441} stands on {area:1641}, the southern rise, beside the hunter trainers: {quest:1131} prowls the far north-west of {zone:1441}, beyond {area:2237}, later in this guide."] = "{npc:3441}站在南边的高地{area:1641}上，就在猎人训练师旁边。{quest:1131}在{zone:1441}最西北边游荡，要越过{area:2237}，本指南稍后会去。",
 
-	-- Step 60: Fly to Camp Taurajo
+	-- Step 61: Fly to Camp Taurajo
 	-- {area:378} Camp Taurajo
 	["Fly to {area:378}"] = "飞往{area:378}",
 	-- {zone:1456} Thunder Bluff
 	["{zone:1456} flight master"] = "{zone:1456}飞行管理员",
 
-	-- Step 61: Tatternack Steelforge
+	-- Step 62: Tatternack Steelforge
 	-- {npc:3433} Tatternack Steelforge · {area:2237} Whitereach Post
 	["{npc:3433} works at his forge a few steps from the flight master: his ore sample comes from the Gravelsnout kobolds west of {area:2237}, later in this guide."] = "{npc:3433}在离飞行管理员几步远的铁炉旁打铁。他要的矿石样本由{area:2237}以西的砂齿狗头人掉落，本指南稍后会去。",
 
-	-- Step 62: Brine
+	-- Step 63: Brine
 	-- {npc:5899} Brine · {area:378} Camp Taurajo · {area:485} Great Lift
 	["{npc:5899}'s hut stands on the ridge above the quilboar watering hole south of {area:378}, on the road to the {area:485}."] = "{npc:5899}的小屋在{area:378}南边野猪人水坑上方的山脊上，就在通往{area:485}的路上。",
 	-- {npc:5901} Islen Waterseer · {area:392} Ratchet
 	["for {npc:5901}, south of {area:392}: next guide"] = "交给{area:392}南边的{npc:5901}：见下一个指南",
 
-	-- Step 63: Feegly the Exiled
+	-- Step 64: Feegly the Exiled
 	-- {area:485} Great Lift · {npc:3421} Feegly the Exiled · {area:359} Bael Modan · {item:5038} Tear of the Moons · {object:3646} General Twinbraid's Strongbox · {area:2157} Bael'dun Keep
 	["Just east of the road to the {area:485}, {npc:3421} camps south of {area:359}: his {item:5038} sits in {object:3646} inside {area:2157}."] = "{npc:3421}在{area:359}南边扎营，就在通往{area:485}的大路东侧。他的{item:5038}放在{area:2157}内的{object:3646}里。",
 
-	-- Step 64: The Tear of the Moons
+	-- Step 65: The Tear of the Moons
 	-- {area:2157} Bael'dun Keep · {npc:3414} General Twinbraid
 	["Inside {area:2157}'s central hall, {npc:3414} (30) stands beside his Strongbox. Clear the nearby Officers (26) and Riflemen (24-25) first, then fight Twinbraid alone and loot the Strongbox."] = "{npc:3414}（30级）站在{area:2157}中央大厅的箱子旁。先清掉附近的巴尔丹军官（26级）和巴尔丹火枪手（24-25级），再单独击杀塔文布莱德将军，拾取箱中物品。",
 	-- {item:5038} Tear of the Moons · {object:3646} General Twinbraid's Strongbox
 	["{item:5038}, from {object:3646}"] = "{item:5038}，从{object:3646}中拾取",
 
-	-- Step 65: Feegly the Exiled
+	-- Step 66: Feegly the Exiled
 	-- {npc:3421} Feegly the Exiled · {area:485} Great Lift
 	["Back south to {npc:3421}, then head west to the {area:485}."] = "向南回到{npc:3421}身边，再向西前往{area:485}。",
 
-	-- Step 66: Great Lift
+	-- Step 67: Great Lift
 	-- {npc:12576} Grish Longrunner · {npc:10079} Brave Moonhorn · {area:485} Great Lift · {area:484} Freewind Post
 	["{npc:12576} and {npc:10079} wait at the top of the {area:485}: Maggran's letter is for {npc:12576}, and Moonhorn's message goes down to {area:484} with you."] = "{npc:12576}和{npc:10079}在{area:485}顶端等候：马格兰的信是给{npc:12576}的，月角的消息由你带下去交到{area:484}。",
 	-- {npc:10079} Brave Moonhorn · {npc:10537} Cliffwatcher Longhorn · {area:484} Freewind Post
 	["{npc:10079}, at the top of the lift: {npc:10537} at {area:484}"] = "{npc:10079}，在升降梯顶端：交给{area:484}的{npc:10537}",
 
-	-- Step 67: Freewind Post's lift
+	-- Step 68: Freewind Post's lift
 	-- {area:484} Freewind Post
 	["{area:484}'s lift"] = "{area:484}的升降梯",
 
-	-- Step 68: Freewind Post
+	-- Step 69: Freewind Post
 	-- {area:484} Freewind Post
 	["Ride the lift down, then follow the road east through the canyons to {area:484}, a Tauren village on top of the mesas. Its lift is on the north side."] = "乘升降梯下去，然后沿道路向东穿过峡谷前往{area:484}，那是一座建在石柱顶上的牛头人村庄。它的升降梯在北侧。",
 	-- {npc:10377} Elu
@@ -295,16 +300,16 @@ return {
 	-- {npc:4877} Jandia · {area:2237} Whitereach Post
 	["{npc:4877}'s two harpy quests come on the next Freewind stop; their den is on the way back from {area:2237}."] = "{npc:4877}的两个鹰身人任务留到下次来乱风岗时再做。它们的巢穴在从{area:2237}回来的路上。",
 
-	-- Step 69: Rau Cliffrunner
+	-- Step 70: Rau Cliffrunner
 	-- {npc:4722} Rau Cliffrunner · {area:484} Freewind Post · {npc:4721} Zangen Stonehoof
 	["{npc:4722} stands in {area:484}: {npc:4721}'s filled phial is for him."] = "{npc:4722}站在{area:484}：{npc:4721}装满的药瓶要交给他。",
 	-- {npc:4722} Rau Cliffrunner · {object:20807} Ancient Brazier · {area:1557} Splithoof Hold
 	["{npc:4722}: the {object:20807} in {area:1557}, among the Galak camps"] = "{npc:4722}：{area:1557}中的{object:20807}，在加拉克营地之间",
 
-	-- Step 70: Alien Egg
+	-- Step 71: Alien Egg
 	["Take the lift down. The egg lies in a nest on the canyon floor in one of three spots: south-east of the mesas (52.3,55.2), east (56.4,50.4) or south-west (37.6,56.1)."] = "乘升降梯下去。蛋在峡谷底部的一个巢里，位于三个地点之一：石柱东南（52.3,55.2）、东边（56.4,50.4）或西南（37.6,56.1）。",
 
-	-- Step 71: Galak centaurs
+	-- Step 72: Galak centaurs
 	["Galak centaurs"] = "加拉克半人马",
 	-- {npc:10617} Galak Messenger · {area:2237} Whitereach Post · {npc:216463} Ailgrha Splittusk
 	-- plural, as words: Ravaging Tempests = {npc:216474} Ravaging Tempest
@@ -312,7 +317,7 @@ return {
 	-- {npc:10617} Galak Messenger · {quest:4881} Assassination Plot
 	["{npc:10617}'s {quest:4881}, if you meet him"] = "{npc:10617}的{quest:4881}，如果你遇到他",
 
-	-- Step 72: Splithoof Hold
+	-- Step 73: Splithoof Hold
 	-- {area:1557} Splithoof Hold · {object:20807} Ancient Brazier · {item:5868} Filled Etched Phial · {item:5869} Cloven Hoof · {npc:2986} Dorn Plainstalker
 	-- plural, as words: Galak Flame Guards = {npc:7404} Galak Flame Guard
 	["A short walk north of the Galak camps, the cave of {area:1557} leads down to its deepest chamber, where the {object:20807} burns. Use the {item:5868} on it, then loot the {item:5869} at once: the flame only stays out briefly, and if it relights the phial is gone. Then east to {npc:2986}'s mesa.\nCareful: Two Galak Flame Guards (30) stand by the brazier and a centaur guard walks the cave: pull them away one at a time before you douse the flame."] = "从加拉克营地向北走一小段，{area:1557}的洞穴通往最深处的洞室，{object:20807}就在那里燃烧。对它使用{item:5868}，然后立刻拾取{item:5869}：火焰只会熄灭很短时间，如果重新燃起，药瓶就没了。然后向东前往{npc:2986}所在的石柱。\n小心：两名加拉克火焰卫士（30级）守在火盆旁，还有一名半人马守卫在洞内巡逻：熄灭火焰前，把它们一个个引开。",
@@ -321,7 +326,7 @@ return {
 	-- {item:5869} Cloven Hoof · {object:20807} Ancient Brazier
 	["{item:5869}, from the {object:20807}"] = "{item:5869}，从{object:20807}获取",
 
-	-- Step 73: Dorn Plainstalker
+	-- Step 74: Dorn Plainstalker
 	-- {npc:2986} Dorn Plainstalker · {quest:1149} Test of Faith
 	["{npc:2986} stands on a mesa top east of the Galak camps. Taking his {quest:1149} puts you on a high cliff far to the west: follow the stone path to the end of the wooden planks and step off there, and you land safely. Jump from anywhere else and you fall to your death."] = "{npc:2986}站在加拉克营地东边的高原顶上。接他的{quest:1149}会把你送到西边远处的高崖上：沿石径走到木板尽头，从那里跳下，就能安全落地。从别处跳会摔死。",
 	-- {npc:2986} Dorn Plainstalker
@@ -332,13 +337,13 @@ return {
 	-- {quest:1150} Test of Endurance · {npc:4490} Grenka Bloodscreech
 	["{quest:1150} ({npc:4490}, 31) waits for the next Freewind visit, at about 30: keep it."] = "{quest:1150}（{npc:4490}，31级）留到下次来乱风岗时完成，约30级：先保留。",
 
-	-- Step 74: Freewind Post
+	-- Step 75: Freewind Post
 	-- {npc:11116} Innkeeper Abeqwa · {npc:4877} Jandia
 	["{npc:11116}, beside {npc:4877}"] = "{npc:11116}，在{npc:4877}旁边",
 	-- {npc:4877} Jandia · {area:487} Roguefeather Den
 	["{npc:4877}, inside the inn: {area:487}, south-west of the post, on the way back from Whitereach"] = "{npc:4877}在旅店里。{area:487}在岗哨西南边，从白沙岗哨回来时顺路经过",
 
-	-- Step 76: Darkcloud Pinnacle
+	-- Step 77: Darkcloud Pinnacle
 	-- {area:2097} Darkcloud Pinnacle
 	-- plural, as words: Document Chests = {object:176344} Document Chest
 	["West of Freewind, the Grimtotem camps below {area:2097}. The Secret Notes are in Document Chests at the south-east, south-west and north-west camps."] = "在乱风岗西边，恐怖图腾的营地在{area:2097}下方。密信在东南、西南和西北营地的文件箱里。",
@@ -349,7 +354,7 @@ return {
 	-- {object:176344} Document Chest
 	["{object:176344}, north-west camp"] = "{object:176344}，西北营地",
 
-	-- Step 77: Level 28
+	-- Step 78: Level 28
 	["Level 28"] = "28级",
 	-- {npc:10646} Lakota Windsong · {area:2797} Blackfathom Deeps
 	["Short of 28? The Grimtotem around these camps (25-28) are the right level: kill a few more before the climb to {npc:10646}. Past it, this step skips itself. Or, with a group, run the {area:2797} dungeon instead."] = "还没到28级？这些营地周围的恐怖图腾（25-28级）等级正合适：爬上去找{npc:10646}之前，再杀一些。达到要求后，本步骤会自动跳过。也可组队挑战{area:2797}地下城。",
@@ -358,44 +363,44 @@ return {
 	-- {npc:10759} Grimtotem Stomper
 	["grind on {npc:10759}"] = "击杀{npc:10759}刷经验",
 
-	-- Step 78: Lakota Windsong
+	-- Step 79: Lakota Windsong
 	-- {area:485} Great Lift · {area:2097} Darkcloud Pinnacle · {npc:10896} Arnak Grimtotem
 	["{area:485} detour warning: the arrow may miss the path up {area:2097}. If you are on the canyon floor, follow the path and rope bridges up {area:2097}. {npc:10896} (29) stands among his guards there: clear the guards, then {npc:10896}."] = "{area:485}绕路警告：箭头可能会错过通往{area:2097}的小路。如果你在峡谷底部，沿着小路和绳桥上到{area:2097}。{npc:10896}（29）站在他的卫兵中间：先清掉卫兵，再打{npc:10896}。",
 
-	-- Step 79: Escort Lakota Windsong
+	-- Step 80: Escort Lakota Windsong
 	-- {npc:10646} Lakota Windsong
 	["Escort {npc:10646}"] = "护送{npc:10646}",
 	-- {npc:10646} Lakota Windsong · {npc:10896} Arnak Grimtotem
 	["{npc:10646} is held captive beside where {npc:10896} stood: free her and protect her on the walk down; Grimtotem ambushers come at you on the way."] = "{npc:10646}被关在{npc:10896}原先所站的位置旁：救出她，在下山的路上保护她；恐怖图腾伏兵会在途中来袭。",
 
-	-- Step 80: Highperch
+	-- Step 81: Highperch
 	-- {area:482} Highperch
 	-- plural, as words: Highperch Patriarchs = {npc:4110} Highperch Patriarch
 	["West of Whitereach the wyverns nest on the {area:482} cliffs; the eggs lie in the nests.\nCareful: Wyverns at level 28-29 fly overhead and can be pulled without warning. A group of three wyverns can ambush you once you pass the first pillar at the bottom. Highperch Patriarchs (30-31) and the rare Heartrazor (32) nest here too: pull around them."] = "白沙岗哨以西，双足飞龙在{area:482}的悬崖上筑巢；蛋在巢里。\n小心：28-29级的双足飞龙在头顶飞过，可能毫无预警地被拉到。经过底部第一根柱子后，三只双足飞龙可能会一起伏击你。高崖族长（30-31）和稀有的裂心者（32）也在这里筑巢：绕开它们。",
 
-	-- Step 81: Escort Pao'ka Swiftmountain
+	-- Step 82: Escort Pao'ka Swiftmountain
 	-- {npc:10427} Pao'ka Swiftmountain
 	["Escort {npc:10427}"] = "护送{npc:10427}",
 	-- {npc:10427} Pao'ka Swiftmountain · {area:2237} Whitereach Post
 	["{npc:10427} waits on the east side of the nesting grounds: free him and keep him alive on the walk back to {area:2237}."] = "{npc:10427}在筑巢地东侧等候：救出他，在回{area:2237}的路上保护他活着。",
 
-	-- Step 82: Whitereach Post
+	-- Step 83: Whitereach Post
 	-- {npc:10428} Motega Firemane · {item:12732} Incendia Agave · {area:2097} Darkcloud Pinnacle
 	["{npc:10428}: the {item:12732} grows among the Grimtotem camps below {area:2097}, on the way back east"] = "{npc:10428}：{item:12732}长在{area:2097}下方的恐怖图腾营地里，向东返回时顺路采集",
 
-	-- Step 83: Kanati Greycloud
+	-- Step 84: Kanati Greycloud
 	-- {npc:10617} Galak Messenger · {npc:10638} Kanati Greycloud · {area:2237} Whitereach Post
 	["Only if the {npc:10617} dropped his plot for you: {npc:10638} stands at {area:2237}."] = "仅当{npc:10617}给你掉落了他的阴谋书时：{npc:10638}站在{area:2237}。",
 
-	-- Step 85: Hypercapacitor Gizmo
+	-- Step 86: Hypercapacitor Gizmo
 	-- {npc:10992} Enraged Panther
 	["The {npc:10992} is a level 30 elite. Most classes can solo it at level 32, but some may need a group."] = "{npc:10992} 是30级精英。大多数职业到32级可以单挑，部分职业可能需要组队。",
 
-	-- Step 86: Whitereach Post
+	-- Step 87: Whitereach Post
 	-- {npc:10720} Galak Assassin · {npc:10638} Kanati Greycloud
 	["Kill the {npc:10720} that comes for {npc:10638}"] = "杀死前来袭击{npc:10638}的{npc:10720}",
 
-	-- Step 89: Gravelsnout kobolds and Steelsnap
+	-- Step 90: Gravelsnout kobolds and Steelsnap
 	-- {quest:1131} Steelsnap
 	["Gravelsnout kobolds and {quest:1131}"] = "砂齿狗头人和{quest:1131}",
 	-- {quest:1131} Steelsnap · {npc:3441} Melor Stonehoof
@@ -404,17 +409,17 @@ return {
 	-- plural, as words: Gravelsnout Diggers = {npc:4113} Gravelsnout Digger
 	["Ore Sample, from the Gravelsnout Diggers and Surveyors"] = "未精炼的矿石样本，由砂齿掘地工和砂齿勘探员掉落",
 
-	-- Step 90: Incendia Agave
+	-- Step 91: Incendia Agave
 	-- {area:2237} Whitereach Post · {item:12732} Incendia Agave · {area:2097} Darkcloud Pinnacle · {npc:216463} Ailgrha Splittusk
 	["Back east past {area:2237}: the {item:12732} grows on the ground along the north-western edge of the Grimtotem camps below {area:2097}. Stay along these four north-western plants and let them respawn rather than pushing east.\nCareful: the Ravaging elementals (38-40) and {npc:216463} (38, elite) hold the ground south and east of the camps, from about 36,35: don't follow the agave past them."] = "向东返回，经过{area:2237}。{item:12732}长在{area:2097}下方恐怖图腾营地西北边缘的地上。只采西北边这四株，采完等它们刷新，别再往东走。\n小心，从坐标约（36,35）起，营地南边和东边有肆虐的元素生物（38-40级）和{npc:216463}（38级精英）。别为了采龙舌兰越过它们。",
 
-	-- Step 91: Roguefeather Den
+	-- Step 92: Roguefeather Den
 	-- {area:487} Roguefeather Den · {npc:4877} Jandia · {npc:4490} Grenka Bloodscreech · {npc:2986} Dorn Plainstalker · {quest:1150} Test of Endurance
 	["South of Darkcloud Pinnacle the Screeching harpies hold {area:487}; {npc:4877}'s stolen supplies lie on the ground around it.\nCareful: the harpies (28-29) stand in packs and the Windcallers cast from range: pull at the edge. {npc:4490} (31) waits deeper in the den: leave her for {npc:2986}'s {quest:1150} at about 30, in the next guide."] = "黑云峰南边，尖啸鹰身人占据着{area:487}，{npc:4877}被偷走的补给品就在巢穴周围的地上。\n小心，鹰身人（28至29级）成群站在一起，尖啸的唤风者会远程施法，从边缘引怪。{npc:4490}（31级）在巢穴深处，留到约30级做下一篇指南里{npc:2986}的{quest:1150}时再打。",
 	-- {quest:98069} Stolen Freewind Supplies
 	["{quest:98069}, on the ground around the den"] = "{quest:98069}，在巢穴周围的地面上",
 
-	-- Step 92: Freewind Post
+	-- Step 93: Freewind Post
 	-- {area:484} Freewind Post
 	["Back east to {area:484}."] = "向东返回{area:484}。",
 	-- {npc:10645} Thalia Amberhide
@@ -424,26 +429,26 @@ return {
 	-- {npc:2986} Dorn Plainstalker · {quest:1150} Test of Endurance
 	["Keep {npc:2986}'s {quest:1150}: Grenka comes with the next Freewind visit, at about 30."] = "先留着{npc:2986}的{quest:1150}，约30级下次来乱风岗时再打格林卡。",
 
-	-- Step 93: Fly to Camp Taurajo
+	-- Step 94: Fly to Camp Taurajo
 	-- {area:378} Camp Taurajo · {quest:1153} A New Ore Sample · {zone:1456} Thunder Bluff
 	-- was: ["Fly to {area:378} to hand in {quest:1153} beside the flight master."] = "飞往{area:378}，在飞行管理员旁交还{quest:1153}。"
 	["Fly to {area:378} to hand in {quest:1153} beside the flight master before flying on to {zone:1456}."] = "",
 	-- {area:484} Freewind Post
 	["{area:484} flight master"] = "{area:484}的飞行管理员",
 
-	-- Step 94: Tatternack Steelforge
+	-- Step 95: Tatternack Steelforge
 	-- {npc:3433} Tatternack Steelforge
 	["{npc:3433} takes the ore sample beside the flight master."] = "",
 
-	-- Step 95: Fly to Thunder Bluff
+	-- Step 96: Fly to Thunder Bluff
 	-- {area:378} Camp Taurajo
 	["{area:378} flight master"] = "{area:378}的飞行管理员",
 
-	-- Step 96: Melor Stonehoof
+	-- Step 97: Melor Stonehoof
 	-- {npc:3441} Melor Stonehoof · {area:1641} Hunter Rise · {quest:1131} Steelsnap · {zone:1456} Thunder Bluff · {zone:1417} Arathi Highlands
 	["{npc:3441} on {area:1641} takes {quest:1131}'s rib. Frostmaw waits for the {zone:1456} stop right before {zone:1417}."] = "",
 
-	-- Step 97: Magatha Grimtotem
+	-- Step 98: Magatha Grimtotem
 	-- {npc:4046} Magatha Grimtotem · {area:1639} Elder Rise · {area:2097} Darkcloud Pinnacle · {zone:1456} Thunder Bluff
 	-- was: ["{npc:4046} stands on the {area:1639}, east across the bridges. Her next quest, Arikara, goes back to {area:2097} and Whitereach: leave it, the route does not go back there."] = "向东过桥到{area:1639}找{npc:4046}。她的后续任务《阿利卡拉》要返回{area:2097}和白沙岗哨，后面的路线不会再去，跳过这个任务。"
 	["{npc:4046} stands on the {area:1639}, east across the bridges. Her next quest, Arikara, goes back to {area:2097} and Whitereach: leave it, the route does not go back there. The next guide flies on from {zone:1456}."] = "",
@@ -538,6 +543,7 @@ return {
 	-- ["{npc:12717}: starts his escort at once"] = "{npc:12717}：立即开始护送",
 	-- ["{npc:12736} stands in the outpost."] = "{npc:12736} 站在前哨站内。",
 	-- ["{npc:12759}, a corrupted water elemental, drifts in {area:421}. Her {item:16408} starts a quest for Splintertree."] = "{npc:12759}是一个被腐化的水元素，在{area:421}里漂浮。它掉落的{item:16408}可以开始一个碎木岗哨的任务。",
+	-- ["{npc:12818} is held deep inside Thistlefur Hold: free him and protect him all the way out, then he runs home to {area:428}.\nCareful: Two scripted ambushes occur, each made up of three Thistlefurs (a Shaman, a Pathfinder and an Avenger, Ursa or Den Watcher): the first when you come back to the tunnel's fork inside the cave, the second just beyond the gate where {npc:3987} roams."] = "{npc:12818}被关在蓟皮熊怪的巢穴深处：救出他，一路保护他出去，然后他会跑回{area:428}的家。\n小心：会有两次脚本伏击，每次三只蓟皮熊怪（一个萨满、一个探路者，以及一个复仇者、乌萨或巢穴守卫）：第一次在你回到洞穴内隧道岔口时，第二次就在{npc:3987}游荡的大门外。",
 	-- ["{npc:12837}, inside the inn"] = "{npc:12837}，在旅店里",
 	-- ["{npc:12867} stands at the lumber camp. The night elf Outrunners stalk the woods south-east of it; they stealth, so watch for them."] = "{npc:12867}站在伐木营地。暗夜精灵灰谷先驱者在营地东南的树林里潜伏；他们会潜行，所以留意他们。",
 	-- ["{npc:210995} may not offer these to every class; if he doesn't, carry on."] = "{npc:210995}可能不会向所有职业提供这些任务；如果没有，就继续路线。",

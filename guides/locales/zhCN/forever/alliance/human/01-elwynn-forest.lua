@@ -85,7 +85,13 @@ return {
 	-- {npc:247226} Kelsey Fargo
 	["{npc:247226}, outside the mine"] = "{npc:247226}，在矿洞外",
 
-	-- Step 14: Inside Echo Ridge Mine
+	-- Step 14: Shinyfinder Narf
+	-- {npc:248362} Shinyfinder Narf
+	-- plural, as words: Kobold Laborers = {npc:80} Kobold Laborer
+	-- was: ["From level 5 {npc:248362}, a level 3 elite, is two levels under you: he waits down the second turn on the right inside the mine.\nCareful: clear the Laborers around him first and fight him at full health."] = "从5级起，3级精英{npc:248362}比你低两级：他在矿洞内右手第二个拐角处等着。\n小心：先清掉他周围的苦工，满血再和他战斗。"
+	["From level 5 {npc:248362}, a level 3 elite, is two levels under you: he waits down the second turn on the right inside the mine. Kill Kobold Laborers on your way in and out.\nCareful: clear the Laborers around him first and fight him at full health."] = "",
+
+	-- Step 15: Inside Echo Ridge Mine
 	-- {area:34} Echo Ridge Mine
 	["Inside {area:34}"] = "{area:34}里面",
 	-- {npc:248362} Shinyfinder Narf · {quest:91741} Nibbled-On Book · {npc:951} Brother Paxton
@@ -93,10 +99,6 @@ return {
 	["Kobold Laborers work the tunnels inside the mine. {npc:248362} waits down the second turn on the right.\nNow and then a Laborer drops a {quest:91741}: right-click it and hand it to {npc:951} at the Abbey after the mine.\nCareful: {npc:248362} (3) is elite: below level 5, leave him be."] = "{npc:80}在矿洞的隧道里干活。{npc:248362}在右手第二个拐角处等着。\n它们偶尔会掉落{quest:91741}：右键点击它，离开矿洞后在修道院交给{npc:951}。\n小心：{npc:248362}是 3 级精英，5 级前别惹他。",
 	-- {npc:80} Kobold Laborer · {area:34} Echo Ridge Mine
 	["{npc:80} walks around {area:34}: look inside the circle on the map"] = "{npc:80}在{area:34}附近走动：查看地图上的圆圈范围内",
-
-	-- Step 15: Shinyfinder Narf
-	-- {npc:248362} Shinyfinder Narf
-	["From level 5 {npc:248362}, a level 3 elite, is two levels under you: he waits down the second turn on the right inside the mine.\nCareful: clear the Laborers around him first and fight him at full health."] = "从5级起，3级精英{npc:248362}比你低两级：他在矿洞内右手第二个拐角处等着。\n小心：先清掉他周围的苦工，满血再和他战斗。",
 
 	-- Step 16: Northshire Abbey
 	-- {npc:823} Deputy Willem
@@ -549,6 +551,7 @@ return {
 	-- ["Follow the road west back to {area:87}; {npc:6306} and Jason stand on the lake shore before town."] = "沿道路向西返回{area:87}；到镇子前，{npc:6306}和贾森·玛瑟斯站在湖岸上。",
 	-- ["Follow the road west past Westbrook into {zone:1436}, then south along it to {area:108}. {npc:523}, the gryphon master, stands on the hill."] = "沿道路向西经过西泉要塞进入{zone:1436}，再沿路向南到{area:108}。狮鹫管理员{npc:523}站在山丘上。",
 	-- ["Follow the road west to the {area:120}, on the way into {zone:1436}. {npc:963} stands outside the barracks."] = "沿路向西前往{area:120}，这里位于通往{zone:1436}的路上。{npc:963}站在兵营外。",
+	-- ["From level 5 {npc:248362}, a level 3 elite, is two levels under you: he waits down the second turn on the right inside the mine.\nCareful: clear the Laborers around him first and fight him at full health."] = "从5级起，3级精英{npc:248362}比你低两级：他在矿洞内右手第二个拐角处等着。\n小心：先清掉他周围的苦工，满血再和他战斗。",
 	-- ["From the {quest:2998} he gives you"] = "从他给你的{quest:2998}获得",
 	-- ["Head back out through {area:87} and east to {area:86}. {npc:6172} lies south of the lake: use the {item:6866} on him. The Defias Rogue Wizards around him carry the {item:6846}."] = "穿过{area:87}返回，向东到{area:86}。{npc:6172}躺在湖南边：对他使用{item:6866}。他周围的{npc:474}带着{item:6846}。",
 	-- ["Head north-west across the fields to the {quest:91736}, north of the {area:120}. Hand it four Shiny Red Apples for a {item:247824}."] = "向西北穿过田野到{area:120}北边的{quest:91736}。交给它四个{item:4536}，换一瓶{item:247824}。",

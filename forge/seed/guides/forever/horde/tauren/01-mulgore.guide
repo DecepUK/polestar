@@ -75,10 +75,10 @@ step Red Cloud Mesa: kill these as you meet them
   tip Battleboars graze north of the shrine; the Bristleback quilboar hold the ravine to the north-east. Chief Sharptusk Thornmantle stands at its eastern end, and the Dirt-stained Map lies on the ground in the camp.
   collect 4848 quest 780.1            -- Battleboar Snout
   collect 4849 quest 780.2            -- Battleboar Flank
-  collect 4770 quest 757.1            -- Bristleback Belt
   collect 10459 quest 3376.1          -- Chief Sharptusk Thornmantle's Head
   collect 4851                        -- Below ground
   accept 781
+  collect 4770 quest 757.1            -- Bristleback Belt
 
 step Deathskip to Red Cloud Mesa
   zone Mulgore
@@ -312,11 +312,11 @@ step Dwarven Digging
 
 step Sharing the Land
   tip South of the digsite, the Palemane gnolls (level 5-8) hold Palemane Rock. Perith Stormhoof is held in their camp: lead him out.
+  accept 98430
+  complete 98430
   kill 2949 quest 745.1               -- Palemane Tanner
   kill 2950 quest 745.2               -- Palemane Skinner walks around Bristleback Retreat: look inside the circle on the map
   kill 2951 quest 745.3               -- Palemane Poacher, below ground
-  accept 98430
-  complete 98430
 
 step Bloodhoof Village
   train class

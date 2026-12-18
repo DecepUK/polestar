@@ -48,8 +48,6 @@ return {
 	-- {npc:2238} Tog'thar · {area:275} Durnholde Keep · {npc:2427} Jailor Eston · {item:3467} Dull Iron Key · {npc:2428} Jailor Marlgen · {item:3499} Burnished Gold Key · {area:272} Tarren Mill
 	-- was: ["Drull and {npc:2238} are chained inside {area:275}'s courtyard buildings. Their locks need keys: {npc:2427} carries the {item:3467} and {npc:2428} the {item:3499}, both in the keep. Kill them, then open both locks.\nFrom {area:272} go south-east into the hills on the way to {area:275}. Rogues, Watchmen and Shadow Mages hold the camps along the way; the Shadow Mages carry Lydon's Vials of Innocent Blood."] = "Drull ve {npc:2238}, {area:275} kalesinin avlu binalarında zincirlidir. Kilitleri için anahtar gerekir: {npc:2427} {item:3467} eşyasını, {npc:2428} de {item:3499} eşyasını taşır; ikisi de kalededir. Onları öldür, sonra iki kilidi de aç.\n{area:272} kasabasından {area:275} kalesine giderken güneydoğuya, tepelere doğru git. Yol boyunca kampları Rogue, Watchman ve Shadow Mage'ler tutar; Lydon'un Vials of Innocent Blood şişeleri Shadow Mage'lerdedir."
 	["Drull and {npc:2238} are chained inside {area:275}'s courtyard buildings. Their locks need keys: {npc:2427} carries the {item:3467} and {npc:2428} the {item:3499}, both in the keep. Kill them, then open both locks.\nFrom {area:272} go south-east into the hills on the way to {area:275}. Rogues and Watchmen hold the camps along the way."] = "",
-	-- {npc:2261} Syndicate Watchman
-	["{npc:2261} walks around here: look inside the circle on the map"] = "{npc:2261} burada dolaşır: haritadaki dairenin içine bak",
 	-- {item:3467} Dull Iron Key · {npc:2427} Jailor Eston
 	["{item:3467}, from {npc:2427}"] = "{item:3467}, {npc:2427} düşürür",
 	-- {item:3499} Burnished Gold Key · {npc:2428} Jailor Marlgen
@@ -57,6 +55,8 @@ return {
 	-- {npc:2238} Tog'thar
 	["{npc:2238}'s ball and chain, beside the jailors"] = "",
 	["Drull's ball and chain, on the way back west"] = "",
+	-- {npc:2261} Syndicate Watchman
+	["{npc:2261} walks around here: look inside the circle on the map"] = "{npc:2261} burada dolaşır: haritadaki dairenin içine bak",
 
 	-- Step 9: Stanley
 	-- {npc:2274} Stanley · {npc:232} Farmer Ray · {area:286} Hillsbrad Fields

@@ -85,7 +85,13 @@ return {
 	-- {npc:247226} Kelsey Fargo
 	["{npc:247226}, outside the mine"] = "{npc:247226}, do lado de fora da mina",
 
-	-- Step 14: Inside Echo Ridge Mine
+	-- Step 14: Shinyfinder Narf
+	-- {npc:248362} Shinyfinder Narf
+	-- plural, as words: Kobold Laborers = {npc:80} Kobold Laborer
+	-- was: ["From level 5 {npc:248362}, a level 3 elite, is two levels under you: he waits down the second turn on the right inside the mine.\nCareful: clear the Laborers around him first and fight him at full health."] = "A partir do nível 5, {npc:248362}, um elite de nível 3, está dois níveis abaixo de você: ele espera na segunda curva à direita dentro da mina.\nCuidado: limpe primeiro os trabalhadores ao redor dele e lute com a vida cheia."
+	["From level 5 {npc:248362}, a level 3 elite, is two levels under you: he waits down the second turn on the right inside the mine. Kill Kobold Laborers on your way in and out.\nCareful: clear the Laborers around him first and fight him at full health."] = "",
+
+	-- Step 15: Inside Echo Ridge Mine
 	-- {area:34} Echo Ridge Mine
 	["Inside {area:34}"] = "Dentro de {area:34}",
 	-- {npc:248362} Shinyfinder Narf · {quest:91741} Nibbled-On Book · {npc:951} Brother Paxton
@@ -93,10 +99,6 @@ return {
 	["Kobold Laborers work the tunnels inside the mine. {npc:248362} waits down the second turn on the right.\nNow and then a Laborer drops a {quest:91741}: right-click it and hand it to {npc:951} at the Abbey after the mine.\nCareful: {npc:248362} (3) is elite: below level 5, leave him be."] = "Trabalhadores Kobold ({npc:80}) trabalham nos túneis da mina. {npc:248362} espera na segunda curva à direita.\nDe vez em quando um trabalhador solta {quest:91741}: clique com o botão direito nele e entregue a {npc:951} na abadia depois da mina.\nCuidado: {npc:248362} (3) é elite: abaixo do nível 5, deixe-o em paz.",
 	-- {npc:80} Kobold Laborer · {area:34} Echo Ridge Mine
 	["{npc:80} walks around {area:34}: look inside the circle on the map"] = "{npc:80} anda por {area:34}: procure dentro do círculo no mapa",
-
-	-- Step 15: Shinyfinder Narf
-	-- {npc:248362} Shinyfinder Narf
-	["From level 5 {npc:248362}, a level 3 elite, is two levels under you: he waits down the second turn on the right inside the mine.\nCareful: clear the Laborers around him first and fight him at full health."] = "A partir do nível 5, {npc:248362}, um elite de nível 3, está dois níveis abaixo de você: ele espera na segunda curva à direita dentro da mina.\nCuidado: limpe primeiro os trabalhadores ao redor dele e lute com a vida cheia.",
 
 	-- Step 16: Northshire Abbey
 	-- {npc:823} Deputy Willem
@@ -549,6 +551,7 @@ return {
 	-- ["Follow the road west back to {area:87}; {npc:6306} and Jason stand on the lake shore before town."] = "Siga a estrada para o oeste de volta a {area:87}; {npc:6306} e Jasão ficam na margem do lago antes da cidade.",
 	-- ["Follow the road west past Westbrook into {zone:1436}, then south along it to {area:108}. {npc:523}, the gryphon master, stands on the hill."] = "Siga a estrada para o oeste, passando pela Ribeira d'Oeste, até {zone:1436}; depois, para o sul por ela até {area:108}. {npc:523}, o mestre de grifos, fica no morro.",
 	-- ["Follow the road west to the {area:120}, on the way into {zone:1436}. {npc:963} stands outside the barracks."] = "Siga a estrada para oeste até o {area:120}, no caminho para {zone:1436}. {npc:963} fica do lado de fora do quartel.",
+	-- ["From level 5 {npc:248362}, a level 3 elite, is two levels under you: he waits down the second turn on the right inside the mine.\nCareful: clear the Laborers around him first and fight him at full health."] = "A partir do nível 5, {npc:248362}, um elite de nível 3, está dois níveis abaixo de você: ele espera na segunda curva à direita dentro da mina.\nCuidado: limpe primeiro os trabalhadores ao redor dele e lute com a vida cheia.",
 	-- ["From the {quest:2998} he gives you"] = "Do {quest:2998} que ele lhe dá",
 	-- ["Head back out through {area:87} and east to {area:86}. {npc:6172} lies south of the lake: use the {item:6866} on him. The Defias Rogue Wizards around him carry the {item:6846}."] = "Volte por {area:87} e siga para leste até {area:86}. {npc:6172} está ao sul do lago: use o {item:6866} nele. Os Magos Desonestos Defias ao redor carregam o {item:6846}.",
 	-- ["Head north-west across the fields to the {quest:91736}, north of the {area:120}. Hand it four Shiny Red Apples for a {item:247824}."] = "Siga para o noroeste pelos campos até {quest:91736}, ao norte de {area:120}. Coloque nele quatro Maçãs Vermelhas Brilhantes para obter um {item:247824}.",

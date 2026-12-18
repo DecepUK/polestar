@@ -4634,12 +4634,12 @@ do
 					title = "{area:275}: kill these as you meet them",
 					note = "Drull and {npc:2238} are chained inside {area:275}'s courtyard buildings. Their locks need keys: {npc:2427} carries the {item:3467} and {npc:2428} the {item:3499}, both in the keep. Kill them, then open both locks.\nFrom {area:272} go south-east into the hills on the way to {area:275}. Rogues and Watchmen hold the camps along the way.",
 					goals = {
-						{ t = "kill", quest = 549, title = "WANTED: Syndicate Personnel", target = "Syndicate Rogue", npc = 2260, count = 10, oi = 1, map = 1424, x = 66.08, y = 45.6, z = 60.7, f = "e", spotsPacked = "65.9,47.3,64.5,40,4;67.1,50.9,54.1,40,1;75.3,41.5,53.7,40,2;78.2,43,52.9,40,2;80.7,45.8,53.7,48,6;82.2,42.4,52.6,40,1", spread = true, lvl = 22 },
-						{ t = "kill", quest = 549, title = "WANTED: Syndicate Personnel", target = "Syndicate Watchman", npc = 2261, count = 10, oi = 2, map = 1424, x = 67.05, y = 46.24, z = 65.8, f = "e", spotsPacked = "66.9,48,65.8,49,5;77.1,45.1,65.3,54,8;79.9,45.3,52.6,62,10;79.5,40.4,92.4,44,6;82.3,41.4,52.9,68,9;76.1,40.5,53.2,63,12;81.7,47.5,64.6,15,1,1", spread = true, lvl = 21, note = "{npc:2261} walks around here: look inside the circle on the map" },
 						{ t = "collect", item = 3467, itemName = "Dull Iron Key", map = 1424, x = 75.29, y = 41.73, f = "e", spotsPacked = "75.29,41.73,,0;79.6,41.83,88.1,0", lvl = 24, note = "{item:3467}, from {npc:2427}", from = "Jailor Eston", fromKind = "npc", fromId = 2427, fromNpcs = { { npc = 2427, npcName = "Jailor Eston" } } },
 						{ t = "collect", item = 3499, itemName = "Burnished Gold Key", map = 1424, x = 78, y = 40.16, f = "e", spotsPacked = "78.7,40.4,90.2,26,2", lvl = 24, note = "{item:3499}, from {npc:2428}", from = "Jailor Marlgen", fromKind = "npc", fromId = 2428, fromNpcs = { { npc = 2428, npcName = "Jailor Marlgen" } } },
 						{ t = "interact", quest = 498, title = "The Rescue", object = 1722, objName = "Locked ball and chain", oi = 2, map = 1424, x = 79.79, y = 39.65, z = 92.1, f = "e", note = "{npc:2238}'s ball and chain, beside the jailors" },
 						{ t = "interact", quest = 498, title = "The Rescue", object = 1721, objName = "Locked ball and chain", oi = 1, map = 1424, x = 75.33, y = 41.5, z = 53.7, f = "e", note = "Drull's ball and chain, on the way back west" },
+						{ t = "kill", quest = 549, title = "WANTED: Syndicate Personnel", target = "Syndicate Rogue", npc = 2260, count = 10, oi = 1, map = 1424, x = 75.52, y = 42.28, z = 53.7, f = "e", spotsPacked = "75.3,41.5,53.7,40,2;78.2,43,52.9,40,2;80.7,45.8,53.7,48,6;82.2,42.4,52.6,40,1;67.1,50.9,54.1,40,1;65.9,47.3,64.5,40,4", spread = true, lvl = 22 },
+						{ t = "kill", quest = 549, title = "WANTED: Syndicate Personnel", target = "Syndicate Watchman", npc = 2261, count = 10, oi = 2, map = 1424, x = 75.23, y = 42.07, z = 53.5, f = "e", spotsPacked = "76.1,40.5,53.2,63,12;77.1,45.1,65.3,54,8;79.9,45.3,52.6,62,10;79.5,40.4,92.4,44,6;82.3,41.4,52.9,68,9;66.9,48,65.8,49,5;81.7,47.5,64.6,15,1,1", spread = true, lvl = 21, note = "{npc:2261} walks around here: look inside the circle on the map" },
 					},
 				},
 				{
@@ -5032,26 +5032,36 @@ do
 					},
 				},
 				{
-					title = "{area:2301}",
-					note = "East of Zoram'gar, the Thistlefur furbolgs fill the village and the hills around their hold.\nCareful: A Shaman at 15% health or lower runs off to find help, which can pull extra furbolgs.",
+					title = "Thistlefur on the way",
+					along = "thistlefur-done",
 					goals = {
 						{ t = "kill", quest = 216, title = "Between a Rock and a Thistlefur", target = "Thistlefur Avenger", npc = 3925, count = 12, oi = 1, map = 1440, x = 31.74, y = 38, z = 106.2, f = "e", spotsPacked = "32.1,38.9,101,41,3,,24;33.4,37.1,117.8,40,2,,24;36.7,36.1,150,40,3,,24;37.7,34.2,154.3,40,3,,24;36,32.5,134.2,41,3,,24;39.92,31.96,,15;39.5,37.2,158.4,40,4,,24;32.3,42.7,100.8,40,2,,24;31.5,45.5,99.5,40,2,,24", spread = true },
 						{ t = "kill", quest = 216, title = "Between a Rock and a Thistlefur", target = "Thistlefur Shaman", npc = 3924, count = 12, oi = 2, map = 1440, x = 32.1, y = 38.93, z = 104.9, f = "e", spotsPacked = "31.6,39.6,101.1,45,3,,24;33.9,38.9,118.6,40,5,,24;35.9,36.9,153.2,40,3,,24;38,35,155.2,40,4,,24;39.6,36.6,157.2,40,2,,24;39.92,32.01,,15;35.7,32.3,135.1,45,4,,24;32.6,42.8,103.5,40,1,,24;31,43.4,99.7,61,4,,24;31,44.7,97.7,40,2,,24", spread = true },
+						{ t = "collect", quest = 6462, title = "Troll Charm", item = 16602, itemName = "Troll Charm", count = 8, oi = 1, map = 1440, x = 39.4, y = 33.5, f = "e", spotsPacked = "39.4,33.5,,0;39.61,32.91,188.2,0;39.84,34.09,181.8,0;39.85,33.76,,0;39.91,32.98,183,0;39.96,32.45,,0;40.19,30.99,183.4,0;40.32,33.21,179.3,0;40.36,34.46,178.2,0;40.43,32.23,167,0;40.76,32.81,175.7,0;40.79,33.54,162.9,0;40.89,31.72,178.4,0;41.18,35.2,163.5,0;41.26,34.12,161.1,0;41.28,32.24,,0;41.45,34.88,162.4,0;41.61,35.68,161.4,0;41.68,32.91,,0;41.68,33.6,,0;41.72,34.48,167.4,0;41.97,34.11,,0;42.29,33.63,,0;42.6,34.85,,0;42.78,34.06,,0", note = "Below ground", from = "Troll Chest", fromKind = "object", fromId = 178144 },
+					},
+				},
+				{
+					title = "{npc:12818}",
+					note = "{npc:12818} is held deep inside Thistlefur Hold: free him and protect him all the way out, then he runs home to {area:428}. Thistlefurs and Troll Chests along the way count for your other two quests.\nCareful: Two scripted ambushes occur, each made up of three Thistlefurs (a Shaman, a Pathfinder and an Avenger, Ursa or Den Watcher): the first when you come back to the tunnel's fork inside the cave, the second just beyond the gate where {npc:3987} roams.",
+					goals = {
+						{ t = "accept", quest = 6482, title = "Freedom to Ruul", npc = 12818, npcName = "Ruul Snowhoof", minLevel = 19, qlvl = 24, map = 1440, x = 41.43, y = 34.49, z = 159.9, note = "{npc:12818}, below ground", escort = true },
+						{ t = "complete", quest = 6482, title = "Freedom to Ruul", escort = true, objs = { { text = "Escort Ruul from the Thistlefurs.", count = 1 } } },
 					},
 				},
 				{
 					title = "Thistlefur Hold",
 					note = "Inside the hold, Troll Chests lie along the tunnels.",
 					goals = {
-						{ t = "collect", quest = 6462, title = "Troll Charm", item = 16602, itemName = "Troll Charm", count = 8, oi = 1, map = 1440, x = 39.4, y = 33.5, f = "e", spotsPacked = "39.4,33.5,,0;39.61,32.91,188.2,0;39.84,34.09,181.8,0;39.85,33.76,,0;39.91,32.98,183,0;39.96,32.45,,0;40.19,30.99,183.4,0;40.32,33.21,179.3,0;40.36,34.46,178.2,0;40.43,32.23,167,0;40.76,32.81,175.7,0;40.79,33.54,162.9,0;40.89,31.72,178.4,0;41.18,35.2,163.5,0;41.26,34.12,161.1,0;41.28,32.24,,0;41.45,34.88,162.4,0;41.61,35.68,161.4,0;41.68,32.91,,0;41.68,33.6,,0;41.72,34.48,167.4,0;41.97,34.11,,0;42.29,33.63,,0;42.6,34.85,,0;42.78,34.06,,0", note = "Below ground", from = "Troll Chest", fromKind = "object", fromId = 178144 },
+						{ t = "collect", quest = 6462, title = "Troll Charm", item = 16602, itemName = "Troll Charm", count = 8, oi = 1, map = 1440, x = 41.45, y = 34.88, z = 162.4, f = "e", spotsPacked = "39.4,33.5,,0;39.61,32.91,188.2,0;39.84,34.09,181.8,0;39.85,33.76,,0;39.91,32.98,183,0;39.96,32.45,,0;40.19,30.99,183.4,0;40.32,33.21,179.3,0;40.36,34.46,178.2,0;40.43,32.23,167,0;40.76,32.81,175.7,0;40.79,33.54,162.9,0;40.89,31.72,178.4,0;41.18,35.2,163.5,0;41.26,34.12,161.1,0;41.28,32.24,,0;41.45,34.88,162.4,0;41.61,35.68,161.4,0;41.68,32.91,,0;41.68,33.6,,0;41.72,34.48,167.4,0;41.97,34.11,,0;42.29,33.63,,0;42.6,34.85,,0;42.78,34.06,,0", note = "Below ground", from = "Troll Chest", fromKind = "object", fromId = 178144 },
 					},
 				},
 				{
-					title = "{npc:12818}",
-					note = "{npc:12818} is held deep inside Thistlefur Hold: free him and protect him all the way out, then he runs home to {area:428}.\nCareful: Two scripted ambushes occur, each made up of three Thistlefurs (a Shaman, a Pathfinder and an Avenger, Ursa or Den Watcher): the first when you come back to the tunnel's fork inside the cave, the second just beyond the gate where {npc:3987} roams.",
+					title = "{area:2301}",
+					note = "East of Zoram'gar, the Thistlefur furbolgs fill the village and the hills around their hold.\nCareful: A Shaman at 15% health or lower runs off to find help, which can pull extra furbolgs.",
+					label = "thistlefur-done",
 					goals = {
-						{ t = "accept", quest = 6482, title = "Freedom to Ruul", npc = 12818, npcName = "Ruul Snowhoof", minLevel = 19, qlvl = 24, map = 1440, x = 41.43, y = 34.49, z = 159.9, note = "{npc:12818}, below ground", escort = true },
-						{ t = "complete", quest = 6482, title = "Freedom to Ruul", escort = true, objs = { { text = "Escort Ruul from the Thistlefurs.", count = 1 } } },
+						{ t = "kill", quest = 216, title = "Between a Rock and a Thistlefur", target = "Thistlefur Avenger", npc = 3925, count = 12, oi = 1, map = 1440, x = 39.26, y = 36.28, z = 156.1, f = "e", spotsPacked = "39.5,37.2,158.4,40,4,,24;37.7,34.2,154.3,40,3,,24;36.7,36.1,150,40,3,,24;36,32.5,134.2,41,3,,24;39.92,31.96,,15;33.4,37.1,117.8,40,2,,24;32.1,38.9,101,41,3,,24;32.3,42.7,100.8,40,2,,24;31.5,45.5,99.5,40,2,,24", spread = true },
+						{ t = "kill", quest = 216, title = "Between a Rock and a Thistlefur", target = "Thistlefur Shaman", npc = 3924, count = 12, oi = 2, map = 1440, x = 39.54, y = 36.42, z = 157.2, f = "e", spotsPacked = "39.6,36.6,157.2,40,2,,24;38,35,155.2,40,4,,24;35.9,36.9,153.2,40,3,,24;33.9,38.9,118.6,40,5,,24;31.6,39.6,101.1,45,3,,24;32.6,42.8,103.5,40,1,,24;31,43.4,99.7,61,4,,24;31,44.7,97.7,40,2,,24;35.7,32.3,135.1,45,4,,24;39.92,32.01,,15", spread = true },
 					},
 				},
 				{
@@ -6186,11 +6196,11 @@ do
 					note = "On to {area:287} town, south-west of the yeti caves. The town hall is on the town's west side: {npc:2335} (30) and {npc:2448} are inside with the Town Registry; the Proclamation is pinned up beside it. Councilmen walk the town. Every {area:287} human you kill from here on can drop a skull for Samsa: keep them.",
 					when = { { k = "onquest", q = { 532 } } },
 					goals = {
-						{ t = "kill", quest = 532, title = "Battle of Hillsbrad", target = "Hillsbrad Councilman", npc = 2387, npcFaction = "A", count = 5, oi = 2, map = 1424, x = 32.06, y = 42.43, z = 51.1, f = "e", spotsPacked = "29.9,41.9,59.1,48,7;32.1,42.4,51.1,15,1,1;32.4,46.4,48,15,1,1", lvl = 26 },
 						{ t = "interact", quest = 532, title = "Battle of Hillsbrad", object = 1761, objName = "Hillsbrad Proclamation", oi = 3, map = 1424, x = 29.73, y = 41.75, z = 61.5, f = "e", note = "{object:1761}, inside" },
 						{ t = "collect", quest = 532, title = "Battle of Hillsbrad", item = 3657, itemName = "Hillsbrad Town Registry", count = 1, oi = 4, map = 1424, x = 29.52, y = 41.53, z = 60.4, f = "e", note = "Inside", from = "Hillsbrad Town Registry", fromKind = "object", fromId = 1759 },
 						{ t = "kill", quest = 567, title = "Dangerous!", target = "Clerk Horrace Whitesteed", npc = 2448, npcFaction = "A", count = 1, oi = 1, map = 1424, x = 29.51, y = 42.41, z = 59.1, f = "e", note = "Inside" },
 						{ t = "kill", quest = 532, title = "Battle of Hillsbrad", target = "Magistrate Burnside", npc = 2335, npcFaction = "A", count = 1, oi = 1, map = 1424, x = 29.67, y = 41.64, z = 60.5, f = "e", note = "Inside" },
+						{ t = "kill", quest = 532, title = "Battle of Hillsbrad", target = "Hillsbrad Councilman", npc = 2387, npcFaction = "A", count = 5, oi = 2, map = 1424, x = 30.15, y = 41.12, z = 57, f = "e", spotsPacked = "29.9,41.9,59.1,48,7;32.1,42.4,51.1,15,1,1;32.4,46.4,48,15,1,1", lvl = 26 },
 					},
 				},
 				{
@@ -20502,10 +20512,10 @@ do
 					goals = {
 						{ t = "collect", quest = 780, title = "The Battleboars", item = 4848, itemName = "Battleboar Snout", count = 8, oi = 1, map = 1412, x = 50.3, y = 77.59, z = 50.9, spotsPacked = "51.2,77.1,46.8,51,5;51.1,79.6,35.8,40,3;52.7,80.7,53.2,50,7;53.8,81.6,55.4,40,3;53.6,84.4,43.5,66,8;54.4,86.5,54.7,49,5;55.4,87.8,73.6,49,5;56.8,87.7,95,40,3;57.9,84.8,69.7,40,2,,5;60.2,81.4,87,40,1,,5;58.5,79.9,58.1,40,2,,5;60.21,78.28,62.9,37,4,,5;61.8,78.2,88.2,40,1,,5;58.9,76.5,88.8,40,2,,5;56.6,78.1,55.9,40,2,,5;53,77.1,54.9,42,5", spread = true, lvl = 4, from = "Battleboar", fromKind = "npc", fromAlso = "Bristleback Battleboar", fromId = 2966, fromAlsoId = 2954, fromNpcs = { { npc = 2966, npcName = "Battleboar" }, { npc = 2954, npcName = "Bristleback Battleboar" } } },
 						{ t = "collect", quest = 780, title = "The Battleboars", item = 4849, itemName = "Battleboar Flank", count = 8, oi = 2, map = 1412, x = 50.3, y = 77.59, z = 50.9, spotsPacked = "51.2,77.1,46.8,51,5;51.1,79.6,35.8,40,3;52.7,80.7,53.2,50,7;53.8,81.6,55.4,40,3;53.6,84.4,43.5,66,8;54.4,86.5,54.7,49,5;55.4,87.8,73.6,49,5;56.8,87.7,95,40,3;57.9,84.8,69.7,40,2,,5;60.2,81.4,87,40,1,,5;58.5,79.9,58.1,40,2,,5;60.19,78.28,62.9,37,4,,5;61.8,78.2,88.2,40,1,,5;58.9,76.5,88.8,40,2,,5;56.6,78.1,55.9,40,2,,5;53,77.1,54.9,42,5", spread = true, lvl = 4, from = "Battleboar", fromKind = "npc", fromAlso = "Bristleback Battleboar", fromId = 2966, fromAlsoId = 2954, fromNpcs = { { npc = 2966, npcName = "Battleboar" }, { npc = 2954, npcName = "Bristleback Battleboar" } } },
-						{ t = "collect", quest = 757, title = "Rite of Strength", item = 4770, itemName = "Bristleback Belt", count = 12, oi = 1, map = 1412, x = 55.76, y = 78.56, z = 55.8, spotsPacked = "56.5,78.7,55,50,9;56.6,81.2,53,70,6;57.7,76.7,56.4,76,9;58.7,81.3,61.7,59,7;57.1,83.4,57.5,42,5;60.1,77.4,68.3,30,4;60.5,78.9,66,43,8;60.1,81.6,,29,2;61.8,78.2,87.7,33,5,1", lvl = 4, from = "Bristleback Quilboar", fromKind = "npc", fromAlso = "Bristleback Shaman", fromId = 2952, fromAlsoId = 2953, fromNpcs = { { npc = 2952, npcName = "Bristleback Quilboar" }, { npc = 2953, npcName = "Bristleback Shaman" } } },
 						{ t = "collect", quest = 3376, title = "Break Sharptusk!", item = 10459, itemName = "Chief Sharptusk Thornmantle's Head", count = 1, oi = 1, map = 1412, x = 61.02, y = 78, z = 72.3, from = "Chief Sharptusk Thornmantle", fromKind = "npc", fromId = 8554, fromNpcs = { { npc = 8554, npcName = "Chief Sharptusk Thornmantle" } } },
 						{ t = "collect", item = 4851, itemName = "Dirt-stained Map", map = 1412, x = 59.77, y = 82.13, z = 85.2, note = "Below ground", from = "Dirt-stained Map", fromKind = "object", fromId = 3076 },
 						{ t = "accept", quest = 781, title = "Attack on Camp Narache", item = 4851, itemName = "Dirt-stained Map", minLevel = 1, qlvl = 4 },
+						{ t = "collect", quest = 757, title = "Rite of Strength", item = 4770, itemName = "Bristleback Belt", count = 12, oi = 1, map = 1412, x = 59.83, y = 82.33, z = 85.5, spotsPacked = "60.1,81.6,,29,2;58.7,81.3,61.7,59,7;60.5,78.9,66,43,8;57.1,83.4,57.5,42,5;60.1,77.4,68.3,30,4;56.6,81.2,53,70,6;56.5,78.7,55,50,9;57.7,76.7,56.4,76,9;61.8,78.2,87.7,33,5,1", lvl = 4, from = "Bristleback Quilboar", fromKind = "npc", fromAlso = "Bristleback Shaman", fromId = 2952, fromAlsoId = 2953, fromNpcs = { { npc = 2953, npcName = "Bristleback Shaman" }, { npc = 2952, npcName = "Bristleback Quilboar" } } },
 					},
 				},
 				{
@@ -20815,11 +20825,11 @@ do
 					title = "{quest:745}",
 					note = "South of the digsite, the Palemane gnolls (level 5-8) hold {area:818}. {npc:272203} is held in their camp: lead him out.",
 					goals = {
-						{ t = "kill", quest = 745, title = "Sharing the Land", target = "Palemane Tanner", npc = 2949, count = 10, oi = 1, map = 1412, x = 33.75, y = 63.07, z = 54.3, spotsPacked = "34.3,64.1,64.8,50,7;36.71,65.23,48.8,38,4;47.65,72.92,-5.4,38,5;52,73.7,2.9,61,6", spread = true, lvl = 6 },
-						{ t = "kill", quest = 745, title = "Sharing the Land", target = "Palemane Skinner", npc = 2950, count = 8, oi = 2, map = 1412, x = 33.42, y = 63.29, z = 50.6, spotsPacked = "34,64.1,66,40,4;32.5,63.6,46.4,49,6;36.3,65.4,51.3,40,2;47.44,73.11,-4.3,38,3;51.3,74.5,6.7,40,3;53,73,-5.2,40,2", spread = true, lvl = 7, note = "{npc:2950} walks around {area:16677}: look inside the circle on the map" },
-						{ t = "kill", quest = 745, title = "Sharing the Land", target = "Palemane Poacher", npc = 2951, count = 5, oi = 3, map = 1412, x = 33.03, y = 64.24, z = 66.8, spotsPacked = "32.6,63.69,46.5,38,6;51.9,73.8,3.7,50,5", spread = true, lvl = 8, note = "{npc:2951}, below ground" },
 						{ t = "accept", quest = 98430, title = "The Longwalkers", npc = 272203, npcName = "Perith Stormhoof", minLevel = 1, qlvl = 8, map = 1412, x = 33.08, y = 65.84, escort = true },
 						{ t = "complete", quest = 98430, title = "The Longwalkers", escort = true, objs = { { text = "Escort Perith Stormhoof out of Palemane Rock", count = 1 } } },
+						{ t = "kill", quest = 745, title = "Sharing the Land", target = "Palemane Tanner", npc = 2949, count = 10, oi = 1, map = 1412, x = 34.37, y = 64.78, z = 65.4, spotsPacked = "34.3,64.1,64.8,50,7;36.71,65.23,48.8,38,4;47.65,72.92,-5.4,38,5;52,73.7,2.9,61,6", spread = true, lvl = 6 },
+						{ t = "kill", quest = 745, title = "Sharing the Land", target = "Palemane Skinner", npc = 2950, count = 8, oi = 2, map = 1412, x = 34.56, y = 64.64, z = 64.8, spotsPacked = "34,64.1,66,40,4;32.5,63.6,46.4,49,6;36.3,65.4,51.3,40,2;47.44,73.11,-4.3,38,3;51.3,74.5,6.7,40,3;53,73,-5.2,40,2", spread = true, lvl = 7, note = "{npc:2950} walks around {area:16677}: look inside the circle on the map" },
+						{ t = "kill", quest = 745, title = "Sharing the Land", target = "Palemane Poacher", npc = 2951, count = 5, oi = 3, map = 1412, x = 33.17, y = 64.65, z = 64.6, spotsPacked = "32.6,63.69,46.5,38,6;51.9,73.8,3.7,50,5", spread = true, lvl = 8, note = "{npc:2951}, below ground" },
 					},
 				},
 				{
@@ -22637,10 +22647,10 @@ do
 					title = "{area:155}",
 					note = "Head west to the cave. The Young Night Web Spiders sit outside; the Night Web Spiders and the cocooned {npc:271961} are inside.\nCareful: A low-level character can die quickly if it pulls several Night Web Spiders in the cave at the same time.",
 					goals = {
-						{ t = "kill", quest = 380, title = "Night Web's Hollow", target = "Young Night Web Spider", npc = 1504, count = 10, oi = 1, map = 1420, x = 27.94, y = 60.46, z = 105.3, f = "e", spotsPacked = "28.2,59.3,87,55,10,,3;29.6,57.5,71.6,54,7,,3;27.8,56.5,93.4,48,10,,3;30.94,60.78,,21;29.4,55.9,93.4,18,3,,3" },
-						{ t = "kill", quest = 380, title = "Night Web's Hollow", target = "Night Web Spider", npc = 1505, count = 8, oi = 2, map = 1420, x = 26.6, y = 59.5, z = 107.8, f = "e", spotsPacked = "25.8,59.8,102.7,38,8;24,59.7,107.1,47,12", lvl = 4, note = "Below ground" },
 						{ t = "goto", text = "{area:155}", area = 155, map = 1420, x = 26, y = 60, z = 102.8, f = "e" },
 						{ t = "kill", quest = 98389, title = "A Light in the Darkness", target = "Webbed Forsaken", npc = 271961, npcFaction = "H", count = 6, oi = 1, text = "Free the {npc:271961}", map = 1420, x = 26.22, y = 60.26, z = 102.8, f = "e", spotsPacked = "26.2,59.8,103.7,35,4;27.9,59,,15,2;24.1,59.4,107,47,9", lvl = 3, note = "attack the cocoons inside the cave to free them; below ground" },
+						{ t = "kill", quest = 380, title = "Night Web's Hollow", target = "Night Web Spider", npc = 1505, count = 8, oi = 2, map = 1420, x = 26.13, y = 60.42, z = 102.7, f = "e", spotsPacked = "25.8,59.8,102.7,38,8;24,59.7,107.1,47,12", lvl = 4, note = "Below ground" },
+						{ t = "kill", quest = 380, title = "Night Web's Hollow", target = "Young Night Web Spider", npc = 1504, count = 10, oi = 1, map = 1420, x = 27.1, y = 59.18, z = 103.2, f = "e", spotsPacked = "28.2,59.3,87,55,10,,3;27.8,56.5,93.4,48,10,,3;29.6,57.5,71.6,54,7,,3;29.4,55.9,93.4,18,3,,3;30.94,60.78,,21" },
 					},
 				},
 				{
@@ -23031,10 +23041,10 @@ do
 					title = "Crusader's Outpost",
 					note = "Scarlet Warriors guard the outpost north-west of the pumpkin fields. {npc:275954} is held inside: talk to him and stay with him until he is out.\nCareful: Scarlet Warriors are level 6-7 and not elite. Once their health falls to 15% they run off to bring help, so more of them may join the fight.",
 					goals = {
-						{ t = "kill", quest = 427, title = "At War With The Scarlet Crusade", target = "Scarlet Warrior", npc = 1535, count = 10, oi = 1, map = 1420, x = 34.14, y = 51.4, z = 32.9, f = "e", spotsPacked = "33.7,48.4,36,47,6;32,50.5,39.8,36,4;36.8,47.8,34.5,31,3;33.3,46,34.5,26,2;30.4,49.7,34.5,56,5;31.6,46.4,37.2,57,9;34.1,51.4,32.9,15,1,1", lvl = 7 },
 						{ t = "accept", quest = 99144, title = "Seeking Refuge", npc = 275954, npcName = "Bareth Dawnstone", minLevel = 5, qlvl = 7, map = 1420, x = 31.8, y = 45.9, z = 40.3, f = "e", note = "{npc:275954}, on the top floor", escort = true },
 						{ t = "goto", text = "Crusader's Outpost", map = 1420, x = 32, y = 46.3, f = "e", note = "Escort {npc:275954} out of the outpost" },
 						{ t = "complete", quest = 99144, title = "Seeking Refuge", escort = true, objs = { { text = "Escort Bareth Dawnstone out of Crusader's Outpost", count = 1 } } },
+						{ t = "kill", quest = 427, title = "At War With The Scarlet Crusade", target = "Scarlet Warrior", npc = 1535, count = 10, oi = 1, map = 1420, x = 32.21, y = 46.72, z = 37.2, f = "e", spotsPacked = "31.6,46.4,37.2,57,9;33.3,46,34.5,26,2;33.7,48.4,36,47,6;32,50.5,39.8,36,4;30.4,49.7,34.5,56,5;36.8,47.8,34.5,31,3;34.1,51.4,32.9,15,1,1", lvl = 7 },
 					},
 				},
 				{

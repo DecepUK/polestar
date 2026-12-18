@@ -33,7 +33,5 @@
 Guides.lua
 Legs.lua
 Legs_Orc.lua
-Legs_Scourge.lua
 Legs_Skyborne.lua
-Legs_Tauren.lua
 Legs_Troll.lua

@@ -7686,10 +7686,10 @@ do
 					note = "{npc:218230}, a cook, is caged at the compound's western edge: take his quest now and keep it, his cage key and the fighter's uniform come on the 40-50 Stranglethorn guide, when the Subchiefs and Elites are your level. Headshrinkers stand deeper in the compound; the Commandos lurk stealthed around it and in the cave, and Herod's strongbox sits by the cave mouth. Pick up Green Hills pages as they drop.\nCareful: Kurzen Commandos are level 34-35, not elite, and often spawn stealthed; near death they use {spell:7964}. {npc:813}, an elite of 39-40, stands at the compound's north end: leave him be.",
 					goals = {
 						{ t = "accept", quest = 97047, title = "The Cook in the Cage", npc = 218230, npcName = "Wendel Mathers", minLevel = 30, qlvl = 38, map = 1434, x = 44.3, y = 7.9, z = 36.3, f = "e", note = "{npc:218230}, in his cage", carriedTo = "forever/alliance/40-50/01-stranglethorn-vale" },
-						{ t = "kill", quest = 574, title = "Special Forces", target = "Kurzen Commando", npc = 938, count = 10, oi = 1, map = 1434, x = 46.3, y = 7.8, z = 31.8, f = "e", spotsPacked = "46.3,7.8,31.8,71,6;47.3,7.6,32.1,15,1,1;44.4,8.2,36.3,21,2,1;48.4,7.1,36.9,15,1,1", lvl = 35 },
-						{ t = "kill", quest = 574, title = "Special Forces", target = "Kurzen Headshrinker", npc = 941, count = 6, oi = 2, map = 1434, x = 46.4, y = 7.9, z = 29.9, f = "e", spotsPacked = "46.4,7.9,29.9,51,3;48.1,7.7,36,30,4", lvl = 35, note = "{npc:941}, below ground" },
 						{ t = "turnin", quest = 328, title = "The Hidden Key", object = 288, objName = "Bookie Herod's Strongbox", map = 1434, x = 49.57, y = 7.58, z = 29.4, note = "{object:288}, below ground" },
 						{ t = "accept", quest = 329, title = "The Spy Revealed!", object = 288, objName = "Bookie Herod's Strongbox", minLevel = 30, qlvl = 37, pre = { 328 }, preTitles = { [328] = "The Hidden Key" }, map = 1434, x = 49.57, y = 7.58, z = 29.4 },
+						{ t = "kill", quest = 574, title = "Special Forces", target = "Kurzen Commando", npc = 938, count = 10, oi = 1, map = 1434, x = 46.3, y = 7.8, z = 31.8, f = "e", spotsPacked = "46.3,7.8,31.8,71,6;47.3,7.6,32.1,15,1,1;44.4,8.2,36.3,21,2,1;48.4,7.1,36.9,15,1,1", lvl = 35 },
+						{ t = "kill", quest = 574, title = "Special Forces", target = "Kurzen Headshrinker", npc = 941, count = 6, oi = 2, map = 1434, x = 46.4, y = 7.9, z = 29.9, f = "e", spotsPacked = "46.4,7.9,29.9,51,3;48.1,7.7,36,30,4", lvl = 35, note = "{npc:941}, below ground" },
 					},
 				},
 				{
@@ -12303,10 +12303,10 @@ do
 					title = "{zone:1447}: kill these as you meet them",
 					note = "The Haldarr satyrs (45-47) hold the camp north-east of the shrine. {npc:222478} is held inside the satyrs' camp: free her and walk her out.",
 					goals = {
-						{ t = "kill", quest = 5536, title = "A Land Filled with Hatred", target = "Haldarr Felsworn", npc = 6127, count = 2, oi = 3, map = 1447, x = 19.1, y = 64.04, z = 98.3, f = "e", spotsPacked = "19.1,64,98.3,15,1;20,60.9,131.1,39,3", lvl = 47 },
-						{ t = "kill", quest = 5536, title = "A Land Filled with Hatred", target = "Haldarr Trickster", npc = 6126, count = 2, oi = 2, map = 1447, x = 19.69, y = 63.84, z = 100.4, f = "e", spotsPacked = "19.7,63.8,100.4,15,1;19.8,62,116.5,26,2;20.9,59.9,131.3,15,1", lvl = 47 },
-						{ t = "kill", quest = 5536, title = "A Land Filled with Hatred", target = "Haldarr Satyr", npc = 6125, count = 6, oi = 1, map = 1447, x = 20.4, y = 63.69, z = 104.5, f = "e", spotsPacked = "20.4,63.7,104.5,15,1;19.6,61.9,127,37,3;21,61,131.1,27,3", lvl = 46 },
 						{ t = "accept", quest = 88857, title = "Saving a Sentinel", npc = 222478, npcName = "Sentinel Keldara Sunblade", minLevel = 45, qlvl = 47, map = 1447, x = 20.53, y = 61.94, z = 132.3, note = "{npc:222478}, in the camp" },
+						{ t = "kill", quest = 5536, title = "A Land Filled with Hatred", target = "Haldarr Felsworn", npc = 6127, count = 2, oi = 3, map = 1447, x = 20.54, y = 61.2, z = 132.3, f = "e", spotsPacked = "20,60.9,131.1,39,3;19.1,64,98.3,15,1", lvl = 47 },
+						{ t = "kill", quest = 5536, title = "A Land Filled with Hatred", target = "Haldarr Trickster", npc = 6126, count = 2, oi = 2, map = 1447, x = 20.27, y = 62.23, z = 131, f = "e", spotsPacked = "19.8,62,116.5,26,2;19.7,63.8,100.4,15,1;20.9,59.9,131.3,15,1", lvl = 47 },
+						{ t = "kill", quest = 5536, title = "A Land Filled with Hatred", target = "Haldarr Satyr", npc = 6125, count = 6, oi = 1, map = 1447, x = 19.76, y = 62.16, z = 127, f = "e", spotsPacked = "19.6,61.9,127,37,3;20.4,63.7,104.5,15,1;21,61,131.1,27,3", lvl = 46 },
 					},
 				},
 				{
@@ -18375,11 +18375,11 @@ do
 					note = "Back to the {area:136}, the wendigo cave south-west of {area:131} where {npc:271546} camps. Flintfire's shipments lie on the cave floor, {npc:278166} is missing deep inside, and {quest:98326} (level 9) keeps the {item:280426} at the back.\nCareful: Wendigos, Elder Wendigos and Wendigo Shamans (up to level 8) stand close together inside the cave, so fights easily pull several at once; drawing them out one at a time with ranged attacks avoids this.",
 					goals = {
 						{ t = "goto", text = "{area:136}", area = 136, map = 1426, x = 42.42, y = 54.45 },
-						{ t = "collect", quest = 98321, title = "Flintfire's Shipment", item = 280413, itemName = "Flintfire's Shipment", count = 8, oi = 1, map = 1426, x = 41.69, y = 52.87, z = 366.5, f = "e", spotsPacked = "38.81,47.03,,0;38.81,47.62,,0;39.14,46.51,,0;39.94,47.08,,0;40,47.79,,0;40.26,46.36,,0;40.32,47.79,,0;40.55,46.75,,0;40.61,45.27,,0;40.76,49.18,,0;40.93,46.91,,0;40.98,50.77,,0;41,47.23,,0;41.38,45.55,,0;41.69,52.87,366.5,0;41.91,45.05,,0;41.92,49.27,354.2,0;41.94,46.32,,0;42.07,48.44,354.1,0;42.31,47.47,,0;42.48,50.59,360.6,0;42.88,51.67,362.4,0;43.47,49.43,354.7,0", from = "Flintfire's Shipment", fromKind = "object", fromId = 672508 },
-						{ t = "collect", quest = 98326, title = "Frosthowl", item = 280426, itemName = "Sack of Fish", count = 1, oi = 1, map = 1426, x = 39.33, y = 48.79, z = 347, f = "e", note = "{item:280426}: {quest:98326}, at the back", from = "Frosthowl", fromKind = "npc", fromId = 271587, fromNpcs = { { npc = 271587, npcName = "Frosthowl" } } },
-						{ t = "collect", quest = 313, title = "The Grizzled Den", item = 2671, itemName = "Wendigo Mane", count = 8, oi = 1, map = 1426, x = 39.33, y = 48.79, z = 346.8, f = "e", spotsPacked = "39.6,47.8,351.4,64,24,,9;41.5,49.5,353.8,53,16,,9;41.8,46.4,363.1,65,19;40.2,53.3,365.8,15,1,,7;42.6,51.2,364.8,53,9;43.1,49.4,355.8,46,12,,9;42.3,54.4,371.2,61,21", lvl = 8, fromNpcs = { { npc = 271587, npcName = "Frosthowl" }, { npc = 1134, npcName = "Young Wendigo" }, { npc = 1137, npcName = "Edan the Howler" }, { npc = 271530, npcName = "Elder Wendigo" }, { npc = 1135, npcName = "Wendigo" } } },
 						{ t = "goto", text = "{npc:278166}", map = 1426, x = 42.9, y = 49.6, z = 352, f = "e" },
 						{ t = "complete", quest = 98319, title = "Secure the Mountain", objs = { { text = "Mountaineer Cornelius found", count = 1 } } },
+						{ t = "collect", quest = 98326, title = "Frosthowl", item = 280426, itemName = "Sack of Fish", count = 1, oi = 1, map = 1426, x = 39.33, y = 48.79, z = 347, f = "e", note = "{item:280426}: {quest:98326}, at the back", from = "Frosthowl", fromKind = "npc", fromId = 271587, fromNpcs = { { npc = 271587, npcName = "Frosthowl" } } },
+						{ t = "collect", quest = 98321, title = "Flintfire's Shipment", item = 280413, itemName = "Flintfire's Shipment", count = 8, oi = 1, map = 1426, x = 38.81, y = 47.62, f = "e", spotsPacked = "38.81,47.03,,0;38.81,47.62,,0;39.14,46.51,,0;39.94,47.08,,0;40,47.79,,0;40.26,46.36,,0;40.32,47.79,,0;40.55,46.75,,0;40.61,45.27,,0;40.76,49.18,,0;40.93,46.91,,0;40.98,50.77,,0;41,47.23,,0;41.38,45.55,,0;41.69,52.87,366.5,0;41.91,45.05,,0;41.92,49.27,354.2,0;41.94,46.32,,0;42.07,48.44,354.1,0;42.31,47.47,,0;42.48,50.59,360.6,0;42.88,51.67,362.4,0;43.47,49.43,354.7,0", from = "Flintfire's Shipment", fromKind = "object", fromId = 672508 },
+						{ t = "collect", quest = 313, title = "The Grizzled Den", item = 2671, itemName = "Wendigo Mane", count = 8, oi = 1, map = 1426, x = 38.98, y = 47.48, z = 347.8, f = "e", spotsPacked = "39.6,47.8,351.4,64,24,,9;41.5,49.5,353.8,53,16,,9;41.8,46.4,363.1,65,19;40.2,53.3,365.8,15,1,,7;43.1,49.4,355.8,46,12,,9;42.6,51.2,364.8,53,9;42.3,54.4,371.2,61,21", lvl = 8, fromNpcs = { { npc = 1137, npcName = "Edan the Howler" }, { npc = 271587, npcName = "Frosthowl" }, { npc = 1134, npcName = "Young Wendigo" }, { npc = 271530, npcName = "Elder Wendigo" }, { npc = 1135, npcName = "Wendigo" } } },
 					},
 				},
 				{
@@ -18439,11 +18439,11 @@ do
 				},
 				{
 					title = "{area:135}",
-					note = "{area:135} is the troll cave in the hills south-west of {area:137}. Kill Headhunters at its mouth, then walk through the cave to its far end: Fully explore {area:135} ticks only in there, not on the hill above it.\nCareful: the Frostmane Hideskinners inside the Hold are level 9-10 and stand in pairs: pull them one at a time back to the mouth.",
+					note = "{area:135} is the troll cave in the hills south-west of {area:137}. Walk through the cave to its far end — Fully explore {area:135} ticks only in there, not on the hill above it — and kill Headhunters on your way in and out.\nCareful: the Frostmane Hideskinners inside the Hold are level 9-10 and stand in pairs: pull them one at a time back to the mouth.",
 					goals = {
-						{ t = "kill", quest = 287, title = "Frostmane Hold", target = "Frostmane Headhunter", npc = 1123, count = 5, oi = 1, map = 1426, x = 25.5, y = 50.86, z = 391.6, f = "e", spotsPacked = "25.8,51.5,381.4,40,3;23.8,51,399.2,40,5;23.9,53.3,386,40,1;21.7,51.1,384.1,40,4;21.9,54.6,389.5,40,2;40.9,43.8,441.1,40,1,1;39.3,35.9,428.5,40,1,1", lvl = 9, note = "{npc:1123}, below ground" },
 						{ t = "goto", text = "{area:135}", area = 135, map = 1426, x = 21.3, y = 54.2, z = 400, f = "e" },
 						{ t = "complete", quest = 287, title = "Frostmane Hold", map = 1426, x = 21.3, y = 54.2, z = 400, f = "e", note = "walk to the back of the cave", objs = { { text = "Frostmane Headhunter", count = 5 }, { text = "Fully explore Frostmane Hold", count = 1 } } },
+						{ t = "kill", quest = 287, title = "Frostmane Hold", target = "Frostmane Headhunter", npc = 1123, count = 5, oi = 1, map = 1426, x = 21.25, y = 54.48, z = 389.5, f = "e", spotsPacked = "21.9,54.6,389.5,40,2;21.7,51.1,384.1,40,4;23.9,53.3,386,40,1;23.8,51,399.2,40,5;25.8,51.5,381.4,40,3;40.9,43.8,441.1,40,1,1;39.3,35.9,428.5,40,1,1", lvl = 9, note = "{npc:1123}, below ground" },
 					},
 				},
 				{
@@ -19721,11 +19721,11 @@ do
 					note = "Back to the {area:136}, the wendigo cave south-west of {area:131} where {npc:271546} camps. Flintfire's shipments lie on the cave floor, {npc:278166} is missing deep inside, and {quest:98326} (level 9) keeps the {item:280426} at the back.\nCareful: Wendigos, Elder Wendigos and Wendigo Shamans (up to level 8) stand close together inside the cave, so fights easily pull several at once; drawing them out one at a time with ranged attacks avoids this.",
 					goals = {
 						{ t = "goto", text = "{area:136}", area = 136, map = 1426, x = 42.42, y = 54.45 },
-						{ t = "collect", quest = 98321, title = "Flintfire's Shipment", item = 280413, itemName = "Flintfire's Shipment", count = 8, oi = 1, map = 1426, x = 41.69, y = 52.87, z = 366.5, f = "e", spotsPacked = "38.81,47.03,,0;38.81,47.62,,0;39.14,46.51,,0;39.94,47.08,,0;40,47.79,,0;40.26,46.36,,0;40.32,47.79,,0;40.55,46.75,,0;40.61,45.27,,0;40.76,49.18,,0;40.93,46.91,,0;40.98,50.77,,0;41,47.23,,0;41.38,45.55,,0;41.69,52.87,366.5,0;41.91,45.05,,0;41.92,49.27,354.2,0;41.94,46.32,,0;42.07,48.44,354.1,0;42.31,47.47,,0;42.48,50.59,360.6,0;42.88,51.67,362.4,0;43.47,49.43,354.7,0", from = "Flintfire's Shipment", fromKind = "object", fromId = 672508 },
-						{ t = "collect", quest = 98326, title = "Frosthowl", item = 280426, itemName = "Sack of Fish", count = 1, oi = 1, map = 1426, x = 39.33, y = 48.79, z = 347, f = "e", note = "{item:280426}: {quest:98326}, at the back", from = "Frosthowl", fromKind = "npc", fromId = 271587, fromNpcs = { { npc = 271587, npcName = "Frosthowl" } } },
-						{ t = "collect", quest = 313, title = "The Grizzled Den", item = 2671, itemName = "Wendigo Mane", count = 8, oi = 1, map = 1426, x = 39.33, y = 48.79, z = 346.8, f = "e", spotsPacked = "39.6,47.8,351.4,64,24,,9;41.5,49.5,353.8,53,16,,9;41.8,46.4,363.1,65,19;40.2,53.3,365.8,15,1,,7;42.6,51.2,364.8,53,9;43.1,49.4,355.8,46,12,,9;42.3,54.4,371.2,61,21", lvl = 8, fromNpcs = { { npc = 271587, npcName = "Frosthowl" }, { npc = 1134, npcName = "Young Wendigo" }, { npc = 1137, npcName = "Edan the Howler" }, { npc = 271530, npcName = "Elder Wendigo" }, { npc = 1135, npcName = "Wendigo" } } },
 						{ t = "goto", text = "{npc:278166}", map = 1426, x = 42.9, y = 49.6, z = 352, f = "e" },
 						{ t = "complete", quest = 98319, title = "Secure the Mountain", objs = { { text = "Mountaineer Cornelius found", count = 1 } } },
+						{ t = "collect", quest = 98326, title = "Frosthowl", item = 280426, itemName = "Sack of Fish", count = 1, oi = 1, map = 1426, x = 39.33, y = 48.79, z = 347, f = "e", note = "{item:280426}: {quest:98326}, at the back", from = "Frosthowl", fromKind = "npc", fromId = 271587, fromNpcs = { { npc = 271587, npcName = "Frosthowl" } } },
+						{ t = "collect", quest = 98321, title = "Flintfire's Shipment", item = 280413, itemName = "Flintfire's Shipment", count = 8, oi = 1, map = 1426, x = 38.81, y = 47.62, f = "e", spotsPacked = "38.81,47.03,,0;38.81,47.62,,0;39.14,46.51,,0;39.94,47.08,,0;40,47.79,,0;40.26,46.36,,0;40.32,47.79,,0;40.55,46.75,,0;40.61,45.27,,0;40.76,49.18,,0;40.93,46.91,,0;40.98,50.77,,0;41,47.23,,0;41.38,45.55,,0;41.69,52.87,366.5,0;41.91,45.05,,0;41.92,49.27,354.2,0;41.94,46.32,,0;42.07,48.44,354.1,0;42.31,47.47,,0;42.48,50.59,360.6,0;42.88,51.67,362.4,0;43.47,49.43,354.7,0", from = "Flintfire's Shipment", fromKind = "object", fromId = 672508 },
+						{ t = "collect", quest = 313, title = "The Grizzled Den", item = 2671, itemName = "Wendigo Mane", count = 8, oi = 1, map = 1426, x = 38.98, y = 47.48, z = 347.8, f = "e", spotsPacked = "39.6,47.8,351.4,64,24,,9;41.5,49.5,353.8,53,16,,9;41.8,46.4,363.1,65,19;40.2,53.3,365.8,15,1,,7;43.1,49.4,355.8,46,12,,9;42.6,51.2,364.8,53,9;42.3,54.4,371.2,61,21", lvl = 8, fromNpcs = { { npc = 1137, npcName = "Edan the Howler" }, { npc = 271587, npcName = "Frosthowl" }, { npc = 1134, npcName = "Young Wendigo" }, { npc = 271530, npcName = "Elder Wendigo" }, { npc = 1135, npcName = "Wendigo" } } },
 					},
 				},
 				{
@@ -19785,11 +19785,11 @@ do
 				},
 				{
 					title = "{area:135}",
-					note = "{area:135} is the troll cave in the hills south-west of {area:137}. Kill Headhunters at its mouth, then walk through the cave to its far end: Fully explore {area:135} ticks only in there, not on the hill above it.\nCareful: the Frostmane Hideskinners inside the Hold are level 9-10 and stand in pairs: pull them one at a time back to the mouth.",
+					note = "{area:135} is the troll cave in the hills south-west of {area:137}. Walk through the cave to its far end — Fully explore {area:135} ticks only in there, not on the hill above it — and kill Headhunters on your way in and out.\nCareful: the Frostmane Hideskinners inside the Hold are level 9-10 and stand in pairs: pull them one at a time back to the mouth.",
 					goals = {
-						{ t = "kill", quest = 287, title = "Frostmane Hold", target = "Frostmane Headhunter", npc = 1123, count = 5, oi = 1, map = 1426, x = 25.5, y = 50.86, z = 391.6, f = "e", spotsPacked = "25.8,51.5,381.4,40,3;23.8,51,399.2,40,5;23.9,53.3,386,40,1;21.7,51.1,384.1,40,4;21.9,54.6,389.5,40,2;40.9,43.8,441.1,40,1,1;39.3,35.9,428.5,40,1,1", lvl = 9, note = "{npc:1123}, below ground" },
 						{ t = "goto", text = "{area:135}", area = 135, map = 1426, x = 21.3, y = 54.2, z = 400, f = "e" },
 						{ t = "complete", quest = 287, title = "Frostmane Hold", map = 1426, x = 21.3, y = 54.2, z = 400, f = "e", note = "walk to the back of the cave", objs = { { text = "Frostmane Headhunter", count = 5 }, { text = "Fully explore Frostmane Hold", count = 1 } } },
+						{ t = "kill", quest = 287, title = "Frostmane Hold", target = "Frostmane Headhunter", npc = 1123, count = 5, oi = 1, map = 1426, x = 21.25, y = 54.48, z = 389.5, f = "e", spotsPacked = "21.9,54.6,389.5,40,2;21.7,51.1,384.1,40,4;23.9,53.3,386,40,1;23.8,51,399.2,40,5;25.8,51.5,381.4,40,3;40.9,43.8,441.1,40,1,1;39.3,35.9,428.5,40,1,1", lvl = 9, note = "{npc:1123}, below ground" },
 					},
 				},
 				{
@@ -20742,20 +20742,20 @@ do
 					},
 				},
 				{
-					title = "Inside {area:34}",
-					note = "Kobold Laborers work the tunnels inside the mine. {npc:248362} waits down the second turn on the right.\nNow and then a Laborer drops a {quest:91741}: right-click it and hand it to {npc:951} at the Abbey after the mine.\nCareful: {npc:248362} (3) is elite: below level 5, leave him be.",
-					goals = {
-						{ t = "kill", quest = 21, title = "Skirmish at Echo Ridge", target = "Kobold Laborer", npc = 80, count = 12, oi = 1, map = 1429, x = 47.79, y = 31.64, z = 92.1, f = "e", spotsPacked = "48.3,29.7,86.3,49,11;49.5,26.8,84,35,10", lvl = 4, note = "{npc:80} walks around {area:34}: look inside the circle on the map" },
-						{ t = "collect", item = 247834, itemName = "Nibbled-On Book", count = 1, map = 1429, x = 47.79, y = 31.64, z = 92.1, f = "e", spotsPacked = "47.5,34.3,86.2,66,32;48.5,29.1,86.1,52,13;49.5,34.6,85.6,47,15,,3;49.6,26.3,84,39,7;50.8,36.8,82.9,67,24,,3", lvl = 4, optional = true, fromNpcs = { { npc = 80, npcName = "Kobold Laborer" }, { npc = 6, npcName = "Kobold Vermin" }, { npc = 257, npcName = "Kobold Worker" } } },
-						{ t = "accept", quest = 91741, title = "Nibbled-On Book", item = 247834, itemName = "Nibbled-On Book", minLevel = 1, qlvl = 2, optional = true },
-					},
-				},
-				{
 					title = "{npc:248362}",
-					note = "From level 5 {npc:248362}, a level 3 elite, is two levels under you: he waits down the second turn on the right inside the mine.\nCareful: clear the Laborers around him first and fight him at full health.",
+					note = "From level 5 {npc:248362}, a level 3 elite, is two levels under you: he waits down the second turn on the right inside the mine. Kill Kobold Laborers on your way in and out.\nCareful: clear the Laborers around him first and fight him at full health.",
 					when = { { k = "level", op = ">=", n = 5 } },
 					goals = {
 						{ t = "collect", quest = 91752, title = "The Big Picture", item = 247886, itemName = "Sack of \"Picture\" Books", count = 1, oi = 1, map = 1429, x = 49.22, y = 28.01, z = 91.2, f = "e", from = "Shinyfinder Narf", fromKind = "npc", fromRank = 1, fromId = 248362, fromNpcs = { { npc = 248362, npcName = "Shinyfinder Narf" } }, group = { kind = "elite", lvl = 3, rank = 1 } },
+					},
+				},
+				{
+					title = "Inside {area:34}",
+					note = "Kobold Laborers work the tunnels inside the mine. {npc:248362} waits down the second turn on the right.\nNow and then a Laborer drops a {quest:91741}: right-click it and hand it to {npc:951} at the Abbey after the mine.\nCareful: {npc:248362} (3) is elite: below level 5, leave him be.",
+					goals = {
+						{ t = "kill", quest = 21, title = "Skirmish at Echo Ridge", target = "Kobold Laborer", npc = 80, count = 12, oi = 1, map = 1429, x = 49.15, y = 27.75, z = 91.1, f = "e", spotsPacked = "49.5,26.8,84,35,10;48.3,29.7,86.3,49,11", lvl = 4, note = "{npc:80} walks around {area:34}: look inside the circle on the map" },
+						{ t = "collect", item = 247834, itemName = "Nibbled-On Book", count = 1, map = 1429, x = 49.15, y = 27.75, z = 91.1, f = "e", spotsPacked = "49.6,26.3,84,39,7;48.5,29.1,86.1,52,13;49.5,34.6,85.6,47,15,,3;47.5,34.3,86.2,66,32;50.8,36.8,82.9,67,24,,3", lvl = 4, optional = true, fromNpcs = { { npc = 80, npcName = "Kobold Laborer" }, { npc = 6, npcName = "Kobold Vermin" }, { npc = 257, npcName = "Kobold Worker" } } },
+						{ t = "accept", quest = 91741, title = "Nibbled-On Book", item = 247834, itemName = "Nibbled-On Book", minLevel = 1, qlvl = 2, optional = true },
 					},
 				},
 				{
@@ -22125,7 +22125,6 @@ do
 					title = "{area:262}",
 					note = "The barrow is south of the road. {npc:275744} is held inside, {npc:7317} sleeps in its depths, and the four relic chests sit in the lower rooms. Its furbolgs drop Shayla's fangs.\nCareful: the barrow's Gnarlpine Defenders, Augurs and Shamans (7-9) stand in threes in the narrow tunnels: pull each group back toward the entrance before you go deeper.",
 					goals = {
-						{ t = "collect", quest = 490, title = "Bounty: Gnarlpine Furbolg", item = 5220, itemName = "Gnarlpine Fang", count = 15, oi = 1, map = 1438, x = 44.36, y = 58.54, z = 1291, f = "e", spotsPacked = "44.4,57.4,1328.3,53,15,,8;45.4,58.7,1263,50,10,,8;43.8,60.5,1289.9,64,19,,8;48.2,53.6,1283.1,40,3,,7;50.05,66.63,1293.7,40,7,,8;46.9,77.7,1313.2,58,7,,8;42.5,79.4,1320.2,44,4,,10;40.8,79.6,1319.2,56,8,,10;41.3,77.5,1317,40,2,,10;41.36,73.52,,46;38.7,80,1327.6,61,12,,11;38.3,66.7,1309.6,54,11,,8;56.3,76,1320.6,75,7,,8;65.34,63.82,1309.6,35,9,,7;65.8,58.4,1306.1,63,10,,7;67,56.7,1305.2,49,5,,7;68.2,58.8,1311.8,40,4,,7;68.49,52.45,1324.7,36,8,,7;70.2,52.8,1327.1,40,4,,7;46,53.8,1285.9,50,8,1,7;46.3,52.1,1277,40,4,1,7;50.2,62.3,1289.1,40,9,1,8;48.5,77.9,1318.3,44,6,1,8;66.9,59.9,1307.8,49,7,1,7;69.7,54.6,1325.6,40,2,1,7", spread = true, note = "{item:5220}: any Gnarlpine furbolg", fromNpcs = { { npc = 2009, npcName = "Gnarlpine Shaman" }, { npc = 2007, npcName = "Gnarlpine Gardener" }, { npc = 2012, npcName = "Gnarlpine Pathfinder" }, { npc = 2152, npcName = "Gnarlpine Ambusher" }, { npc = 2008, npcName = "Gnarlpine Warrior" }, { npc = 2010, npcName = "Gnarlpine Defender" }, { npc = 2013, npcName = "Gnarlpine Avenger" }, { npc = 2006, npcName = "Gnarlpine Ursa" }, { npc = 7235, npcName = "Gnarlpine Mystic" }, { npc = 2014, npcName = "Gnarlpine Totemic" }, { npc = 14428, npcName = "Uruson" } }, fromNpcsAt = "6,1,4,3,7,5,10;1,6,4,3,7,5,10;1,6,4,3,7,5,10;4,6,1,3,7,5,10;5,6,1,4,3,7,10;1,6,4,3,7,5,10;3,7,6,1,4,5,10;7,3,6,1,4,5,10;3,7,6,1,4,5,10;;3,10,7,6,1,4,5;6,1,4,3,7,5,10;1,6;2,8,5,9,11;5,2,8,9,11;5,2,8,9,11;8,5,11,2,9;9,5,2,8,11;5,9,2,8,11;4,6,1,3,7,5,10;4,6,1,3,7,5,10;5,6,1,4,3,7,10;1,6,4,3,7,5,10;5,2,8,9,11;5,9,2,8,11" },
 						{ t = "collect", quest = 483, title = "The Relics of Wakening", item = 3405, itemName = "Raven Claw Talisman", count = 1, oi = 1, map = 1438, x = 45.61, y = 57.35, z = 1278.8, f = "e", note = "Below ground", from = "Chest of the Raven Claw", fromKind = "object", fromId = 2740 },
 						{ t = "accept", quest = 2541, title = "The Sleeping Druid", npc = 7317, npcName = "Oben Rageclaw", minLevel = 3, qlvl = 8, map = 1438, x = 44.89, y = 61.45, z = 1280.4, note = "{npc:7317}, below ground" },
 						{ t = "collect", quest = 483, title = "The Relics of Wakening", item = 3406, itemName = "Black Feather Quill", count = 1, oi = 2, map = 1438, x = 43.64, y = 61.24, z = 1300.4, f = "e", note = "Below ground", from = "Chest of the Black Feather", fromKind = "object", fromId = 2739 },

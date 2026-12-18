@@ -152,9 +152,9 @@ const CAVES = [
 		// height from the game counted as arrived on the hill above (#5266); now the reporter's mouth, 42.42,54.45, on
 		// the den's own floors. Since the level tidy (0.4.0) Frosthowl's fish, at the back of the same den, is taken on
 		// this one visit (no second visit from Brewnall).
-		{ cave: 'the Grizzled Den', guide, target: (g) => g.t === 'collect' && g.item === 280413, mouth: { map: 1426, x: 42.42, y: 54.45 } },
-		// Frostmane Hold's mouth as marked in game (thmastin); its Headhunters guard the way in.
-		{ cave: 'Frostmane Hold', guide, target: (g) => g.t === 'kill' && g.quest === 287, mouth: { map: 1426, x: 25.1, y: 50.94 } },
+		{ cave: 'the Grizzled Den', guide, target: (g) => g.t === 'goto' && Math.abs(g.x - 42.9) < 0.2 && Math.abs(g.y - 49.6) < 0.2, mouth: { map: 1426, x: 42.42, y: 54.45 } },
+		// Frostmane Hold's mouth as marked in game (thmastin); the exploration point deep inside comes first now.
+		{ cave: 'Frostmane Hold', guide, target: (g) => g.t === 'goto' && Math.abs(g.x - 21.3) < 0.2 && Math.abs(g.y - 54.2) < 0.2, mouth: { map: 1426, x: 25.1, y: 50.94 } },
 	]),
 	// The Mining Tools lie along the tunnel from the entrance: the first goal inside (#612).
 	{ cave: 'the Jasperlode Mine', guide: ELWYNN, target: (g) => g.t === 'collect' && g.item === 247816, mouth: { map: 1429, x: 61.6, y: 54.1 } },

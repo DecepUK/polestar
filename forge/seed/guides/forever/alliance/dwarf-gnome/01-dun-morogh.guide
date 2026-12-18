@@ -381,11 +381,11 @@ step The Grizzled Den
   tip Back to the Grizzled Den, the wendigo cave south-west of Kharanos where Mountaineer Gretchen camps. Flintfire's shipments lie on the cave floor, Mountaineer Cornelius is missing deep inside, and Frosthowl (level 9) keeps the Sack of Fish at the back.
   tip Careful: Wendigos, Elder Wendigos and Wendigo Shamans (up to level 8) stand close together inside the cave, so fights easily pull several at once; drawing them out one at a time with ranged attacks avoids this.
   goto 42.42,54.45 live "The Grizzled Den"
-  collect 280413 quest 98321.1                -- Flintfire's Shipment
-  collect 280426 quest 98326.1                -- Sack of Fish: Frosthowl, at the back
-  collect 2671 quest 313.1                    -- Wendigo Mane
   goto 42.9,49.6 "Mountaineer Cornelius"
   complete 98319
+  collect 280426 quest 98326.1                -- Sack of Fish: Frosthowl, at the back
+  collect 280413 quest 98321.1                -- Flintfire's Shipment
+  collect 2671 quest 313.1                    -- Wendigo Mane
 
 step Mountaineer Gretchen
   turnin 98319
@@ -425,10 +425,10 @@ step The Gnomeregan road
   goto 25.1,50.94 live "Frostmane Hold"
 
 step Frostmane Hold
-  tip Frostmane Hold is the troll cave in the hills south-west of Brewnall Village. Kill Headhunters at its mouth and walk through to its far end.
-  kill 1123 quest 287                         -- Frostmane Headhunter
+  tip Frostmane Hold is the troll cave in the hills south-west of Brewnall Village. Walk through the cave to its far end and kill Headhunters on your way in and out.
   goto 21.3,54.2 "Frostmane Hold"
   complete 287 @21.3,54.2                     -- walk to the back of the cave
+  kill 1123 quest 287                         -- Frostmane Headhunter
 
 # ---------------------------------------------------------------- Old Icebeard
 

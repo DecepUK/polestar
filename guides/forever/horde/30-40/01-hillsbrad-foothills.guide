@@ -367,11 +367,11 @@ step Town hall
   when onquest 532
   zone Hillsbrad Foothills
   tip On to Hillsbrad town, south-west of the yeti caves. The town hall is on the town's west side: Magistrate Burnside (30) and Clerk Horrace Whitesteed are inside with the Town Registry; the Proclamation is pinned up beside it. Councilmen walk the town. Every Hillsbrad human you kill from here on can drop a skull for Samsa: keep them.
-  kill 2387 quest 532.2
   interact 1761 quest 532.3           -- Hillsbrad Proclamation, inside
   collect 3657 quest 532.4            -- Inside
   kill 2448 quest 567.1               -- Inside
   kill 2335 quest 532.1               -- Inside
+  kill 2387 quest 532.2
 
 step Clerk Horrace Whitesteed
   when !onquest 532

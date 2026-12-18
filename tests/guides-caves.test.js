@@ -228,3 +228,109 @@ test("forever/horde/30-40/01-hillsbrad-foothills.guide: Helcular's flames are no
 	const goals = compiled('forever/horde/30-40/01-hillsbrad-foothills.guide').steps.flatMap((step) => step.goals);
 	assert.ok(!goals.some((g) => g.quest === 553), "no Helcular's Revenge goal");
 });
+
+// Caves and multi-quest camps: put the deepest, escort, single-target or scarcest objective first
+// (after the cave-mouth goto when there is one), with plentiful kill/drop goals after it or tracked
+// in an `along` step so players fight through mobs on the way in and out instead of clearing the
+// entrance before entering.
+const DEEP_FIRST = [
+	{
+		name: "Night Web's Hollow: cave mouth and Webbed Forsaken before Young Night Web Spiders",
+		guide: 'forever/horde/undead/01-tirisfal-glades.guide',
+		first: (g) => g.t === 'kill' && g.npc === 271961, // Webbed Forsaken cocoons inside the cave
+		after: (g) => g.t === 'kill' && g.npc === 1504,   // Young Night Web Spiders outside
+	},
+	{
+		name: "Crusader's Outpost: Bareth Dawnstone escort before Scarlet Warriors",
+		guide: 'forever/horde/undead/01-tirisfal-glades.guide',
+		first: (g) => g.t === 'accept' && g.quest === 99144, // Bareth Dawnstone upstairs
+		after: (g) => g.t === 'kill' && g.npc === 1535 && g.quest === 427, // Scarlet Warriors
+	},
+	...['dwarf', 'gnome'].flatMap((race) => [
+		{
+			name: `The Grizzled Den (${race}): Mountaineer Cornelius and Frosthowl before Shipments and Wendigo Manes`,
+			guide: `forever/alliance/${race}/01-dun-morogh.guide`,
+			first: (g) => g.t === 'complete' && g.quest === 98319, // Mountaineer Cornelius deep inside
+			after: (g) => g.t === 'collect' && g.item === 280413,  // Flintfire's Shipment
+		},
+		{
+			name: `Frostmane Hold (${race}): cave exploration before Frostmane Headhunters`,
+			guide: `forever/alliance/${race}/01-dun-morogh.guide`,
+			first: (g) => g.t === 'complete' && g.quest === 287, // Fully explore Frostmane Hold
+			after: (g) => g.t === 'kill' && g.npc === 1123 && g.quest === 287, // Frostmane Headhunter
+		},
+	]),
+	{
+		name: 'Echo Ridge Mine: Shinyfinder Narf before finishing Kobold Laborers',
+		guide: 'forever/alliance/human/01-elwynn-forest.guide',
+		first: (g) => g.t === 'collect' && g.item === 247886 && g.quest === 91752, // Shinyfinder Narf
+		after: (g) => g.t === 'kill' && g.npc === 80 && g.quest === 21, // Kobold Laborer finish step
+	},
+	{
+		name: 'Jasperlode Mine: mine exploration before Kobold Geomancers',
+		guide: 'forever/alliance/human/01-elwynn-forest.guide',
+		first: (g) => g.t === 'complete' && g.quest === 76, // Scout through the Jasperlode Mine
+		after: (g) => g.t === 'kill' && g.npc === 476 && g.quest === 91723, // Kobold Geomancers
+	},
+	{
+		name: "Ban'ethil Barrow Den: barrow objectives before finishing Gnarlpine Fangs",
+		guide: 'forever/alliance/nightelf/01-teldrassil.guide',
+		first: (g) => g.t === 'accept' && g.quest === 2541, // Oben Rageclaw in the barrow depths
+		after: (g) => g.t === 'collect' && g.item === 5220 && g.quest === 490, // Gnarlpine Fang finish step
+	},
+	{
+		name: 'Red Cloud Mesa: Chief Sharptusk before Bristleback Belts',
+		guide: 'forever/horde/tauren/01-mulgore.guide',
+		first: (g) => g.t === 'collect' && g.item === 10459 && g.quest === 3376, // Chief Sharptusk Thornmantle
+		after: (g) => g.t === 'collect' && g.item === 4770 && g.quest === 757,   // Bristleback Belt
+	},
+	{
+		name: 'Palemane Rock: Perith Stormhoof escort before Palemane gnoll kills',
+		guide: 'forever/horde/tauren/01-mulgore.guide',
+		first: (g) => g.t === 'accept' && g.quest === 98430, // Perith Stormhoof escort
+		after: (g) => g.t === 'kill' && g.npc === 2949 && g.quest === 745, // Palemane Tanner
+	},
+	{
+		name: 'Thistlefur Hold: Ruul Snowhoof escort before finishing Thistlefur kills and Troll Charms',
+		guide: 'forever/horde/07-ashenvale.guide',
+		first: (g) => g.t === 'accept' && g.quest === 6482, // Ruul Snowhoof deep in Thistlefur Hold
+		after: (g) => g.t === 'kill' && g.npc === 3925 && g.quest === 216, // Thistlefur Avenger finish step
+	},
+	{
+		name: 'Durnholde Keep: jailors and prisoner chains before Syndicate kills',
+		guide: 'forever/horde/06-hillsbrad-foothills.guide',
+		first: (g) => g.t === 'collect' && g.item === 3467, // Dull Iron Key (Jailor Eston)
+		after: (g) => g.t === 'kill' && g.npc === 2260 && g.quest === 549, // Syndicate Rogue
+	},
+	{
+		name: 'Hillsbrad Town Hall: interior objectives before Hillsbrad Councilmen',
+		guide: 'forever/horde/30-40/01-hillsbrad-foothills.guide',
+		first: (g) => g.t === 'interact' && g.object === 1761 && g.quest === 532, // Hillsbrad Proclamation inside
+		after: (g) => g.t === 'kill' && g.npc === 2387 && g.quest === 532, // Hillsbrad Councilman
+	},
+	{
+		name: "Kurzen's Compound: Bookie Herod's Strongbox before Kurzen kills",
+		guide: 'forever/alliance/30-40/04b-stranglethorn-vale.guide',
+		first: (g) => g.t === 'turnin' && g.quest === 328, // Bookie Herod's Strongbox
+		after: (g) => g.t === 'kill' && g.npc === 938 && g.quest === 574, // Kurzen Commando
+	},
+	{
+		name: 'Azshara Haldarr camp: Sentinel Keldara Sunblade before Haldarr satyr kills',
+		guide: 'forever/alliance/40-50/04-tanaris.guide',
+		first: (g) => g.t === 'accept' && g.quest === 88857, // Sentinel Keldara Sunblade
+		after: (g) => g.t === 'kill' && g.npc === 6125 && g.quest === 5536, // Haldarr Satyr
+	},
+];
+
+for (const c of DEEP_FIRST) {
+	test(`${c.guide}: ${c.name}`, { skip }, () => {
+		const blocking = compiled(c.guide).steps
+			.filter((step) => !step.along)
+			.flatMap((step) => step.goals);
+		const iFirst = blocking.findIndex(c.first);
+		const iAfter = blocking.findIndex(c.after);
+		assert.ok(iFirst >= 0, 'deep/escort/scarce goal is present in a blocking step');
+		assert.ok(iAfter >= 0, 'plentiful kill/drop goal is present in a blocking step');
+		assert.ok(iFirst < iAfter, `expected deep goal (${iFirst}) before plentiful goal (${iAfter})`);
+	});
+}

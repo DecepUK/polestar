@@ -20032,10 +20032,10 @@
 			"issue": 4467
 		},
 		{
-			"id": "4467-keep-01-teldrassil-490-objective",
+			"id": "4467-keep-01-teldrassil-483-objective",
 			"faction": "Alliance",
 			"at": {
-				"quest": 490,
+				"quest": 483,
 				"goal": "objective",
 				"objective": 1,
 				"guide": "forever/alliance/nightelf/01-teldrassil"
