@@ -6169,10 +6169,18 @@ Travel.TakePrices = takePrices
 function Travel.KeepFinish(fresh, target, pc, px, py, route, index)
 	route, index = route or legs, index or ci
 	local cur, W = route and route[index], Nav.walk
-	if not (cur and index == #route and legsFor == target and cur.to and cur.kind == "walk" and not cur.parent
-		and not cur.waypoint and not (cur.hubs and #cur.hubs > 0) and W and W.CheckedLeft and W.Progress
-		and fresh[2] and fresh[2].crossing and pc == cur.to.c) then return false end
-	local to, goal = cur.to, fresh[#fresh].to
+	if not (cur and legsFor == target and W and W.CheckedLeft and W.Progress
+		and fresh[2] and fresh[2].crossing) then return false end
+	-- A pass marker can split one checked walk into several directions.
+	-- Its remaining distance still covers the whole walk, never a lift or a later leg.
+	if index < #route and not cur.parent then return false end
+	for i = index, #route do
+		local piece = route[i]
+		if piece.parent ~= cur.parent or piece.kind ~= "walk" or (piece.hubs and #piece.hubs > 0) then return false end
+	end
+	local whole = cur.parent and cur.parent.leg or cur
+	if whole.waypoint or not whole.to or pc ~= whole.to.c then return false end
+	local to, goal = whole.to, fresh[#fresh].to
 	if not samePoint(to, goal) or to.z ~= goal.z then return false end
 	local left = W.CheckedLeft(pc, to.wx, to.wy, to.z, px, py)
 	if not left then return false end

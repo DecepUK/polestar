@@ -803,6 +803,14 @@ function finishClimb(refresh) {
 					return function(_,_,_,here) if here then return false end end
 				end
 			end
+			if mode == "split" or mode == "lift" or mode == "newWalk" then
+				local parent = {leg=first}
+				local pieces = {{kind="walk",parent=parent,to={c=0}}, {kind="walk",parent=parent,to=first.to}}
+				if mode == "lift" then table.insert(pieces,2,{kind="lift",parent=parent}) end
+				if mode == "newWalk" then pieces[2].parent = nil end
+				local other = {{kind="walk",seconds=400}, {kind="walk",crossing="pass",to=first.to,seconds=10}}
+				return T.KeepFinish(other,target,p.c,p.wx,p.wy,pieces,1)
+			end
 			if mode == "close" then
 				local other = {{kind="walk",seconds=1500/T.walkSpeed}, {kind="walk",crossing="pass",to=first.to,seconds=10}}
 				return T.KeepFinish(other,target,p.c,p.wx,p.wy)
@@ -810,9 +818,9 @@ function finishClimb(refresh) {
 			${refresh}
 			return count() == 1 and T.CurrentLeg() == first
 		end
-		emit({walk("live"), walk("unverified"), walk("faster"), walk("away"), walk("floor"), walk("hostile"), walk("refused"), walk("close")})
+		emit({walk("live"), walk("unverified"), walk("faster"), walk("away"), walk("floor"), walk("hostile"), walk("refused"), walk("close"), walk("split"), walk("lift"), walk("newWalk")})
 	`);
-	assert.deepEqual(result, [true, false, false, false, false, false, false, false]);
+	assert.deepEqual(result, [true, false, false, false, false, false, false, false, true, false, false]);
 }
 
 test('a late walking price cannot replace the last checked climb with a longer tour through other passes', () => {
