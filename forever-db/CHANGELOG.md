@@ -3,6 +3,86 @@
 All notable changes to this data set. The format follows Keep a Changelog
 (https://keepachangelog.com/en/1.1.0/); versions are CalVer (YYYY.MM.N).
 
+## [2026.12.2] - 2026-12-21
+
+Compared with release 2026.12.1.
+
+### Added
+
+- mechanic: 1 rows
+- object: 1 rows
+- quest: 2 rows
+- quest_end: 2 rows
+- quest_objective: 2 rows
+- quest_prereq: 1 rows
+- quest_start: 2 rows
+- spawn: 1192 rows
+
+### Removed
+
+- npc: 1 rows
+- quest_objective: 1 rows
+- quest_prereq: 2 rows
+- spawn: 327 rows
+
+### Changed
+
+- item.name: 1656 values
+- item.quest_item: 2 values
+- npc.level_min: 1 values
+- object.name: 1 values
+- quest.classes: 2 values
+- quest.min_level: 3 values
+- quest.races: 15 values
+- quest.repeatable: 158 values
+- quest.side: 13 values
+- quest.xp: 2 values
+- quest.zone_area: 50 values
+- quest_objective.count: 7 values
+- quest_objective.kind: 3 values
+- quest_objective.target: 1 values
+- quest_reward.count: 1 values
+- spawn.x: 11640 values
+- spawn.y: 11705 values
+- spawn.z: 299 values
+
+### Coverage
+
+- quests published: 6067 of 6197 (97.9%)
+- quests with giver: 5829 of 6197 (94.1%)
+- quests with turn-in: 5905 of 6197 (95.3%)
+- quests with objectives: 3915 of 6197 (63.2%)
+- quest title: 6053 of 6197 (97.7%)
+- quest level: 6046 of 6197 (97.6%)
+- quest min_level: 5949 of 6197 (96.0%)
+- quest races: 6065 of 6197 (97.9%)
+- quest classes: 6065 of 6197 (97.9%)
+- quest side: 6067 of 6197 (97.9%)
+- quest xp: 4845 of 6197 (78.2%)
+- quest zone_area: 4634 of 6197 (74.8%)
+- quest type: 4527 of 6197 (73.1%)
+- quest money_copper: 815 of 6197 (13.2%)
+- quests with prerequisites (known chain links): 3413 of 3463 (98.6%)
+- npcs published: 15309 of 15830 (96.7%)
+- npc faction_template: 10758 of 15830 (68.0%)
+- npc level: 12961 of 15830 (81.9%)
+- npcs with spawns (of npcs with a known spawn): 9447 of 9494 (99.5%)
+- objects with spawns (of objects with a known spawn): 7116 of 7147 (99.6%)
+- items with drop sources (of items with a known dropper): 1771 of 10915 (16.2%)
+
+### Not published (no independent source holds the value)
+
+- npc.name: 1 values
+- quest.classes: 2 values
+- quest.end: 45 values
+- quest.level: 11 values
+- quest.min_level: 11 values
+- quest.objectives: 24 values
+- quest.races: 2 values
+- quest.start: 109 values
+- quest.title: 11 values
+- quest.xp: 59 values
+
 ## [2026.12.1] - 2026-12-09
 
 Compared with release 2026.11.2.

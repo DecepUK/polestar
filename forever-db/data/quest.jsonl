@@ -1189,7 +1189,7 @@
 {"classes":0,"id":1285,"level":38,"min_level":30,"races":4294967373,"side":1,"title":"Daelin's Men","type":0,"xp":290,"zone_area":15}
 {"classes":0,"id":1286,"level":38,"min_level":30,"races":4294967373,"side":1,"title":"The Deserters","type":0,"xp":2850,"zone_area":15}
 {"classes":0,"id":1287,"level":38,"min_level":30,"races":4294967373,"side":1,"title":"The Deserters","type":0,"xp":2850,"zone_area":15}
-{"classes":0,"id":1288,"level":38,"min_level":30,"races":0,"side":0,"title":"Vimes's Report"}
+{"classes":0,"id":1288,"level":38,"min_level":30,"races":4294967373,"side":1,"title":"Vimes's Report"}
 {"classes":0,"id":1289,"level":38,"min_level":30,"races":77,"side":1,"title":"Vimes's Report"}
 {"classes":0,"id":1301,"level":35,"min_level":30,"races":4294967373,"side":1,"title":"James Hyal","type":0,"xp":700,"zone_area":1519}
 {"classes":0,"id":1302,"level":35,"min_level":30,"races":4294967373,"side":1,"title":"James Hyal","type":0,"xp":700,"zone_area":11}
@@ -1667,7 +1667,7 @@
 {"classes":0,"id":2821,"level":46,"min_level":40,"races":4294967373,"side":1,"title":"The Mark of Quality","type":0,"xp":4050,"zone_area":357}
 {"classes":0,"id":2822,"level":46,"min_level":40,"races":8589934770,"side":2,"title":"The Mark of Quality","type":0,"xp":4050,"zone_area":357}
 {"classes":0,"id":2841,"level":35,"min_level":25,"races":8589934770,"side":2,"title":"Rig Wars","type":81,"xp":8446,"zone_area":133}
-{"classes":0,"id":2842,"level":35,"min_level":20,"races":8589934770,"side":2,"title":"Chief Engineer Scooty","type":81,"xp":280,"zone_area":133}
+{"classes":0,"id":2842,"level":35,"min_level":25,"races":8589934770,"side":2,"title":"Chief Engineer Scooty","type":81,"xp":280,"zone_area":133}
 {"classes":0,"id":2843,"level":35,"min_level":20,"races":8589934770,"side":2,"title":"Gnomer-gooooone!","type":81,"zone_area":133}
 {"classes":0,"id":2844,"level":49,"min_level":44,"races":4294967373,"side":1,"title":"The Giant Guardian","type":0,"xp":3400,"zone_area":357}
 {"classes":0,"id":2845,"level":49,"min_level":44,"races":4294967373,"side":1,"title":"Wandering Shay","type":0,"xp":4550,"zone_area":357}
@@ -2814,7 +2814,7 @@
 {"classes":0,"id":6603,"level":56,"min_level":52,"races":0,"side":0,"title":"Trouble in Winterspring!","type":0,"xp":575,"zone_area":618}
 {"classes":0,"id":6604,"level":59,"min_level":53,"races":4294967373,"side":1,"title":"Enraged Wildkin","type":0,"xp":650,"zone_area":618}
 {"classes":0,"id":6605,"level":54,"min_level":49,"races":8589934770,"side":2,"title":"A Strange One","type":0,"xp":550,"zone_area":618}
-{"classes":0,"id":6606,"level":60,"min_level":55,"races":0,"side":0,"title":"A Little Luck","type":0,"xp":650,"zone_area":618}
+{"classes":0,"id":6606,"level":60,"min_level":55,"races":8589934770,"side":2,"title":"A Little Luck","type":0,"xp":650,"zone_area":618}
 {"classes":0,"id":6607,"level":45,"min_level":35,"races":0,"side":0,"title":"Nat Pagle, Angler Extreme","type":0,"xp":3900}
 {"classes":0,"id":6608,"level":45,"min_level":35,"races":8589934770,"side":2,"title":"You Too Good.","type":0,"xp":975}
 {"classes":0,"id":6609,"level":45,"min_level":35,"races":4294967373,"side":1,"title":"I Got Nothin' Left!","type":0,"xp":975}
@@ -2952,7 +2952,7 @@
 {"classes":0,"id":7385,"level":60,"min_level":51,"races":8589934770,"repeatable":true,"side":2,"title":"A Gallon of Blood","type":41,"zone_area":2597}
 {"classes":0,"id":7386,"level":60,"min_level":51,"races":4294967373,"repeatable":true,"side":1,"title":"Crystal Cluster","type":41,"zone_area":2597}
 {"classes":0,"id":7401,"level":60,"min_level":51,"money_copper":18000,"races":8589934770,"side":2,"title":"Wanted: DWARVES!","type":41,"xp":9950,"zone_area":2597}
-{"classes":0,"id":7402,"level":60,"min_level":51,"money_copper":18000,"races":0,"side":0,"title":"Wanted: ORCS!","type":41,"xp":9950,"zone_area":2597}
+{"classes":0,"id":7402,"level":60,"min_level":51,"money_copper":18000,"races":4294967373,"side":1,"title":"Wanted: ORCS!","type":41,"xp":9950,"zone_area":2597}
 {"classes":0,"id":7421,"level":60,"min_level":55,"money_copper":2000,"races":8589934770,"repeatable":true,"side":2,"title":"Darkspear Defense","type":41,"zone_area":2597}
 {"classes":0,"id":7422,"level":60,"min_level":55,"money_copper":2000,"races":8589934770,"repeatable":true,"side":2,"title":"Tuft it Out","type":41,"zone_area":2597}
 {"classes":0,"id":7423,"level":60,"min_level":55,"money_copper":2000,"races":8589934770,"repeatable":true,"side":2,"title":"I've Got A Fever For More Bone Chips","type":41,"zone_area":2597}
@@ -3331,7 +3331,7 @@
 {"classes":0,"id":8169,"level":45,"min_level":40,"money_copper":13000,"races":8589934770,"repeatable":true,"side":2,"title":"The Battle for Arathi Basin!","type":41,"xp":3900,"zone_area":3358}
 {"classes":0,"id":8170,"level":35,"min_level":30,"money_copper":7500,"races":8589934770,"repeatable":true,"side":2,"title":"The Battle for Arathi Basin!","type":41,"xp":2750,"zone_area":3358}
 {"classes":0,"id":8171,"level":25,"min_level":20,"money_copper":3500,"races":8589934770,"repeatable":true,"side":2,"title":"The Battle for Arathi Basin!","type":41,"xp":2000,"zone_area":3358}
-{"classes":0,"id":8181,"level":58,"min_level":40,"races":0,"side":0,"title":"Confront Yeh'kinya","type":62,"xp":6200,"zone_area":1977}
+{"classes":0,"id":8181,"level":58,"min_level":40,"races":0,"side":0,"title":"Confront Yeh'kinya","type":62,"xp":6200,"zone_area":19}
 {"classes":0,"id":8182,"level":58,"min_level":40,"races":0,"side":0,"title":"The Hand of Rastakhan","type":62,"xp":9300,"zone_area":440}
 {"classes":0,"id":8183,"level":60,"min_level":58,"races":0,"side":0,"title":"The Heart of Hakkar","type":0,"xp":9950,"zone_area":1977}
 {"classes":1,"id":8184,"level":60,"min_level":58,"races":0,"repeatable":true,"side":0,"title":"Presence of Might","type":62,"zone_area":1977}
@@ -3387,9 +3387,9 @@
 {"classes":0,"id":8263,"level":34,"min_level":25,"races":8589934770,"side":2,"title":"Defiler's Basic Care Package","type":0,"xp":270,"zone_area":3358}
 {"classes":0,"id":8264,"level":44,"min_level":35,"races":8589934770,"side":2,"title":"Defiler's Standard Care Package","type":0,"xp":380,"zone_area":3358}
 {"classes":0,"id":8265,"level":60,"min_level":45,"races":8589934770,"side":2,"title":"Defiler's Advanced Care Package","type":0,"xp":650,"zone_area":3358}
-{"classes":0,"id":8266,"level":60,"min_level":10,"races":8589934770,"side":2,"title":"Ribbons of Sacrifice","type":0,"xp":650,"zone_area":3277}
+{"classes":0,"id":8266,"level":60,"min_level":10,"races":4294967373,"side":1,"title":"Ribbons of Sacrifice","type":0,"xp":650,"zone_area":3277}
 {"classes":0,"id":8267,"level":60,"min_level":40,"races":8589934770,"side":2,"title":"Ribbons of Sacrifice","type":0,"zone_area":3277}
-{"classes":0,"id":8268,"level":60,"min_level":10,"races":4294967373,"side":1,"title":"Ribbons of Sacrifice","type":0,"xp":650,"zone_area":3277}
+{"classes":0,"id":8268,"level":60,"min_level":10,"races":8589934770,"side":2,"title":"Ribbons of Sacrifice","type":0,"xp":650,"zone_area":3277}
 {"classes":0,"id":8269,"level":60,"min_level":40,"races":4294967373,"side":1,"title":"Ribbons of Sacrifice","type":0,"zone_area":3277}
 {"classes":0,"id":8271,"level":60,"min_level":51,"races":4294967373,"side":1,"title":"Hero of the Stormpike","type":41,"xp":650,"zone_area":2597}
 {"classes":0,"id":8272,"level":60,"min_level":51,"races":8589934770,"side":2,"title":"Hero of the Frostwolf","type":41,"xp":650,"zone_area":2597}
@@ -3416,7 +3416,7 @@
 {"classes":0,"id":8293,"level":60,"min_level":60,"races":8589934770,"repeatable":true,"side":2,"title":"Mark of Honor","type":41,"zone_area":3277}
 {"classes":0,"id":8294,"level":60,"min_level":60,"money_copper":27000,"races":8589934770,"repeatable":true,"side":2,"title":"Quell the Silverwing Usurpers","type":41,"xp":9950,"zone_area":3277}
 {"classes":0,"id":8295,"level":15,"min_level":10,"money_copper":2000,"races":8589934770,"repeatable":true,"side":2,"title":"Quell the Silverwing Usurpers","type":41,"xp":1050,"zone_area":3277}
-{"classes":0,"id":8296,"level":15,"min_level":10,"races":8589934770,"side":2,"title":"Mark of Honor","type":41,"zone_area":3277}
+{"classes":0,"id":8296,"level":15,"min_level":10,"races":4294967373,"side":1,"title":"Mark of Honor","type":41,"zone_area":3277}
 {"classes":0,"id":8297,"level":60,"min_level":60,"money_copper":27000,"races":4294967373,"side":1,"title":"Arathi Basin Resources!","type":41,"xp":9950,"zone_area":3358}
 {"classes":0,"id":8298,"level":60,"min_level":60,"races":4294967373,"repeatable":true,"side":1,"title":"More Resource Crates","type":41,"zone_area":3358}
 {"classes":0,"id":8299,"level":60,"min_level":60,"money_copper":27000,"races":8589934770,"side":2,"title":"Cut Arathor Supply Lines","type":41,"xp":9950,"zone_area":3358}
@@ -4281,7 +4281,7 @@
 {"classes":0,"id":79007,"level":22,"min_level":14,"races":8589934770,"side":2,"title":"... and that note you found","type":0,"xp":1750,"zone_area":17}
 {"classes":0,"id":79008,"level":22,"min_level":14,"races":4294967373,"side":1,"title":"... and that note you found","xp":1750,"zone_area":40}
 {"classes":0,"id":79090,"level":60,"min_level":18,"races":4294967373,"side":1,"title":"Repelling Invaders","zone_area":331}
-{"classes":0,"id":79091,"level":20,"min_level":1,"races":0,"side":0,"title":"Archmage Antonidas: The Unabridged Autobiography","xp":160}
+{"classes":0,"id":79091,"level":20,"min_level":1,"races":4294967373,"side":1,"title":"Archmage Antonidas: The Unabridged Autobiography","xp":160}
 {"classes":0,"id":79092,"level":20,"min_level":1,"races":0,"side":0,"title":"Archmage Theocritus' Research Journal","xp":160}
 {"classes":0,"id":79093,"level":20,"min_level":1,"races":0,"side":0,"title":"Rumi of Gnomeregan: The Collected Works","xp":160}
 {"classes":0,"id":79094,"level":20,"min_level":1,"races":0,"side":0,"title":"The Lessons of Ta'zo","xp":160}
@@ -4422,7 +4422,7 @@
 {"classes":0,"id":82656,"level":45,"min_level":30,"races":8589934770,"side":2,"title":"Wild Leather Vest"}
 {"classes":1036,"id":82657,"level":45,"min_level":30,"races":4294967373,"side":1,"title":"Wild Leather Vest"}
 {"classes":0,"id":82662,"level":40,"min_level":40,"races":13,"side":1,"title":"The Way of the Weaponsmith"}
-{"classes":0,"id":83934,"level":60,"min_level":55,"races":0,"side":0,"title":"Show Me the Money!","xp":8300,"zone_area":33}
+{"classes":0,"id":83934,"level":60,"min_level":55,"races":0,"side":0,"title":"Show Me the Money!","xp":8300,"zone_area":35}
 {"classes":1,"id":84124,"level":60,"min_level":55,"races":0,"side":0,"title":"Legacy of Valor"}
 {"classes":1,"id":84135,"level":60,"min_level":55,"races":0,"side":0,"title":"Beach Bot","xp":1650,"zone_area":987}
 {"classes":0,"id":84137,"level":60,"min_level":55,"races":0,"side":0,"title":"Mechanical Romance","xp":4950,"zone_area":2317}
@@ -4496,7 +4496,7 @@
 {"classes":0,"id":84212,"level":60,"min_level":58,"races":0,"side":0,"title":"Bookin' it Back","zone_area":618}
 {"classes":1,"id":84213,"level":62,"min_level":58,"races":0,"side":0,"title":"Rift Away","zone_area":2317}
 {"classes":2,"id":84318,"level":57,"min_level":54,"races":5,"side":1,"title":"Oi!","xp":6000}
-{"classes":0,"id":84319,"level":58,"races":0,"side":0,"title":"Oh No Ye Don't!","xp":6200}
+{"classes":2,"id":84319,"level":58,"min_level":54,"races":21,"side":0,"title":"Oh No Ye Don't!","xp":6200}
 {"classes":2,"id":84330,"level":59,"min_level":54,"races":5,"side":1,"title":"A Wee Bit O' Necromancy"}
 {"classes":2,"id":84332,"level":59,"min_level":54,"races":21,"side":0,"title":"A Thane's Gratitude"}
 {"classes":0,"id":84377,"level":60,"min_level":60,"races":4294967373,"side":1,"title":"End of the Dark Horde","zone_area":1519}
@@ -4575,7 +4575,7 @@
 {"classes":0,"id":90647,"level":57,"min_level":54,"races":0,"side":0,"title":"The Staff of the Mountain","xp":6000,"zone_area":616}
 {"classes":0,"id":90702,"level":58,"min_level":54,"races":4294967373,"side":1,"title":"Disturbed Grave","xp":6200,"zone_area":616}
 {"classes":0,"id":90750,"level":55,"races":4294967373,"side":1,"title":"More Work?","xp":550,"zone_area":616}
-{"classes":0,"id":90789,"level":60,"races":0,"side":0,"title":"Scalebeard"}
+{"classes":128,"id":90789,"level":60,"min_level":60,"races":4294967507,"side":0,"title":"Scalebeard","xp":6600}
 {"classes":0,"id":90813,"level":53,"min_level":50,"races":4294967373,"side":1,"title":"Pay Dirt!","xp":6550,"zone_area":16}
 {"classes":0,"id":90854,"level":57,"min_level":54,"races":8589934770,"side":2,"title":"Leather for Inclement Weather","xp":4500,"zone_area":616}
 {"classes":0,"id":90865,"level":58,"min_level":54,"races":0,"side":0,"title":"Eyes of the Watchers","xp":6200,"zone_area":616}
@@ -4617,18 +4617,18 @@
 {"classes":0,"id":91737,"level":52,"min_level":44,"races":8589934770,"side":2,"title":"Remote Contact","xp":500,"zone_area":16}
 {"classes":0,"id":91738,"level":10,"min_level":7,"races":4294967373,"side":1,"title":"An Apple Treat","xp":625,"zone_area":12}
 {"classes":0,"id":91740,"level":11,"min_level":7,"races":4294967373,"side":1,"title":"Croaky's Head","xp":875,"zone_area":12}
-{"classes":0,"id":91741,"level":2,"min_level":1,"races":4294967373,"side":1,"title":"Nibbled-On Book","type":0,"xp":85,"zone_area":12}
-{"classes":0,"id":91743,"level":2,"min_level":1,"races":4294967373,"side":1,"title":"Rascally Rodents","type":0,"xp":170,"zone_area":12}
-{"classes":0,"id":91745,"level":3,"min_level":1,"races":4294967373,"side":1,"title":"Mining Consultant","type":0,"xp":25,"zone_area":12}
+{"classes":0,"id":91741,"level":2,"min_level":1,"races":4294967373,"side":1,"title":"Nibbled-On Book","type":0,"xp":85,"zone_area":24}
+{"classes":0,"id":91743,"level":2,"min_level":1,"races":4294967373,"side":1,"title":"Rascally Rodents","type":0,"xp":170,"zone_area":9}
+{"classes":0,"id":91745,"level":3,"min_level":1,"races":4294967373,"side":1,"title":"Mining Consultant","type":0,"xp":25,"zone_area":9}
 {"classes":0,"id":91746,"level":12,"min_level":7,"races":4294967373,"side":1,"title":"Elmpaw's Head","xp":900,"zone_area":12}
 {"classes":0,"id":91751,"level":8,"min_level":5,"races":4294967373,"side":1,"title":"Rough Wolf Pelts","xp":700,"zone_area":12}
-{"classes":0,"id":91752,"level":3,"min_level":1,"races":4294967373,"side":1,"title":"The Big Picture","type":1,"xp":320,"zone_area":12}
+{"classes":0,"id":91752,"level":3,"min_level":1,"races":4294967373,"side":1,"title":"The Big Picture","type":1,"xp":320,"zone_area":9}
 {"classes":0,"id":91753,"level":7,"min_level":5,"races":4294967373,"side":1,"title":"An Enchanting Lesson","xp":480,"zone_area":12}
 {"classes":0,"id":91754,"level":56,"races":0,"side":0,"title":"Rub Some Dirt In It","xp":2900,"zone_area":616}
 {"classes":0,"id":91755,"level":56,"min_level":54,"races":0,"side":0,"title":"Leaves to Ligatures","xp":5800,"zone_area":616}
-{"classes":0,"id":91758,"level":4,"min_level":1,"races":4294967373,"side":1,"title":"Follow That Kobold!","type":0,"xp":35,"zone_area":12}
+{"classes":0,"id":91758,"level":4,"min_level":1,"races":4294967373,"side":1,"title":"Follow That Kobold!","type":0,"xp":35,"zone_area":9}
 {"classes":0,"id":91770,"level":56,"races":0,"side":0,"title":"Bark Bite","xp":575,"zone_area":616}
-{"classes":0,"id":91772,"level":4,"min_level":1,"races":4294967373,"side":1,"title":"Shhh! We're Hunting Kobolds","type":0,"xp":360,"zone_area":12}
+{"classes":0,"id":91772,"level":4,"min_level":1,"races":4294967373,"side":1,"title":"Shhh! We're Hunting Kobolds","type":0,"xp":360,"zone_area":9}
 {"classes":0,"id":91775,"level":6,"min_level":1,"races":4294967373,"side":1,"title":"Book Return","type":1,"xp":675,"zone_area":12}
 {"classes":0,"id":91777,"level":7,"min_level":1,"races":4294967373,"side":1,"title":"Rare Books","type":1,"xp":800,"zone_area":12}
 {"classes":0,"id":91794,"level":59,"min_level":54,"races":8589934770,"side":2,"title":"Flags of Our Forebears","xp":8050,"zone_area":616}
@@ -4639,7 +4639,7 @@
 {"classes":2,"id":91862,"level":22,"min_level":18,"races":16,"side":2,"title":"Lumina Windsinger","xp":1750}
 {"classes":0,"id":91877,"level":55,"races":0,"side":0,"title":"Demon Hunter's Hunter","xp":550,"zone_area":16}
 {"classes":0,"id":91881,"level":57,"min_level":54,"races":4294967373,"side":1,"title":"The Western Post","xp":600,"zone_area":616}
-{"classes":0,"id":91882,"level":55,"races":0,"side":0,"title":"The Grand Alliance","xp":550,"zone_area":4}
+{"classes":0,"id":91882,"level":55,"races":4294967373,"side":1,"title":"The Grand Alliance","xp":550,"zone_area":4}
 {"classes":0,"id":91883,"level":59,"min_level":55,"races":0,"side":0,"title":"Spear of the Skylord","xp":4800,"zone_area":616}
 {"classes":0,"id":91899,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"A Sealed Crate","type":0}
 {"classes":0,"id":91900,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"A Sealed Crate"}
@@ -4665,7 +4665,7 @@
 {"classes":0,"id":92064,"level":56,"min_level":54,"races":4294967373,"side":1,"title":"Tree Free","xp":575,"zone_area":616}
 {"classes":0,"id":92065,"level":60,"min_level":47,"races":0,"side":0,"title":"Blackmaw Reclamation","zone_area":16554}
 {"classes":0,"id":92066,"level":55,"min_level":47,"races":0,"side":0,"title":"The Twin Bears","zone_area":16554}
-{"classes":0,"id":92067,"races":0,"side":0,"title":"Feeding Time!","zone_area":16554}
+{"classes":0,"id":92067,"races":0,"repeatable":true,"side":0,"title":"Feeding Time!","zone_area":16554}
 {"classes":0,"id":92069,"level":58,"races":0,"side":0,"title":"Claws That Rend, Tusks that Gore","xp":12400,"zone_area":16554}
 {"classes":0,"id":92070,"level":55,"min_level":47,"races":0,"side":0,"title":"A Lost Memento","zone_area":16554}
 {"classes":0,"id":92094,"level":57,"min_level":52,"races":0,"side":0,"title":"Rocket Gnomes","zone_area":616}
@@ -4675,7 +4675,7 @@
 {"classes":0,"id":92109,"level":10,"min_level":10,"races":4294967373,"side":1,"title":"My First Alchemy Set","xp":420,"zone_area":40}
 {"classes":0,"id":92110,"level":10,"min_level":10,"races":4294967373,"side":1,"title":"My First Real Potion","xp":420,"zone_area":40}
 {"classes":0,"id":92111,"level":57,"races":0,"side":0,"title":"Of Friend and Fur","xp":600,"zone_area":616}
-{"classes":0,"id":92124,"level":2,"min_level":1,"races":4294967373,"side":1,"title":"Book Inventory","type":0,"xp":15,"zone_area":12}
+{"classes":0,"id":92124,"level":2,"min_level":1,"races":4294967373,"side":1,"title":"Book Inventory","type":0,"xp":15,"zone_area":9}
 {"classes":0,"id":92147,"level":58,"races":0,"side":0,"title":"Highfeather Helper","xp":6200,"zone_area":616}
 {"classes":0,"id":92169,"level":59,"min_level":54,"races":0,"side":0,"title":"Paying Back the Pact","xp":8050,"zone_area":616}
 {"classes":0,"id":92171,"level":58,"min_level":54,"races":0,"side":0,"title":"Taking to New Heights","xp":625,"zone_area":616}
@@ -4688,19 +4688,19 @@
 {"classes":0,"id":92344,"level":55,"min_level":45,"races":4294967373,"side":1,"title":"Get to the Roots of It","xp":11300,"zone_area":16554}
 {"classes":0,"id":92345,"level":55,"min_level":45,"races":4294967373,"side":1,"title":"Beneath Nordrassil","xp":550,"zone_area":16}
 {"classes":0,"id":92346,"level":55,"min_level":45,"races":8589934770,"side":2,"title":"Beneath Nordrassil","xp":550,"zone_area":16}
-{"classes":0,"id":92401,"level":22,"min_level":15,"races":8589934770,"side":2,"title":"A Frightened Request","type":81,"xp":4600,"zone_area":16611}
-{"classes":0,"id":92415,"level":22,"min_level":15,"races":4294967373,"side":1,"title":"Remember That I Love You","xp":6200,"zone_area":16611}
-{"classes":0,"id":92421,"level":22,"min_level":15,"races":8589934770,"side":2,"title":"Light's Justice","type":81,"xp":4600,"zone_area":16611}
-{"classes":0,"id":92422,"level":22,"min_level":15,"races":8589934770,"side":2,"title":"The Wrath of Rath'mael","type":81,"xp":4600,"zone_area":16611}
-{"classes":0,"id":92432,"level":33,"min_level":30,"races":4294967373,"side":1,"title":"An Alarming Request","xp":650,"zone_area":36}
+{"classes":0,"id":92401,"level":22,"min_level":15,"races":8589934770,"side":2,"title":"A Frightened Request","type":81,"xp":4600,"zone_area":153}
+{"classes":0,"id":92415,"level":22,"min_level":15,"races":4294967373,"side":1,"title":"Remember That I Love You","xp":6200,"zone_area":153}
+{"classes":0,"id":92421,"level":22,"min_level":15,"races":8589934770,"side":2,"title":"Light's Justice","type":81,"xp":4600,"zone_area":153}
+{"classes":0,"id":92422,"level":22,"min_level":15,"races":8589934770,"side":2,"title":"The Wrath of Rath'mael","type":81,"xp":4600,"zone_area":153}
+{"classes":0,"id":92432,"level":33,"min_level":30,"races":4294967373,"side":1,"title":"An Alarming Request","xp":650,"zone_area":279}
 {"classes":0,"id":92433,"level":57,"min_level":54,"races":4294967373,"side":1,"title":"Now We're Cooking","xp":3000,"zone_area":616}
-{"classes":0,"id":92434,"level":34,"min_level":30,"races":8589934770,"side":2,"title":"Blood in the Streets","xp":270,"zone_area":36}
+{"classes":0,"id":92434,"level":34,"min_level":30,"races":8589934770,"side":2,"title":"Blood in the Streets","xp":270,"zone_area":279}
 {"classes":0,"id":92446,"level":60,"min_level":54,"races":8589934770,"side":2,"title":"Head Scratcher","xp":8300,"zone_area":616}
 {"classes":0,"id":92449,"level":58,"min_level":54,"races":4294967373,"side":1,"title":"Blight No More","xp":6200,"zone_area":616}
 {"classes":0,"id":92456,"level":33,"min_level":24,"races":4294967373,"side":1,"title":"A Green Sample","xp":9400,"zone_area":16544}
 {"classes":0,"id":92457,"level":33,"min_level":24,"races":4294967373,"side":1,"title":"Starving Arcane","xp":9400,"zone_area":16544}
 {"classes":0,"id":92458,"level":33,"min_level":24,"races":4294967373,"side":1,"title":"Heart of Disruption","xp":9400,"zone_area":16544}
-{"classes":0,"id":92459,"level":33,"min_level":24,"races":4294967373,"side":1,"title":"Friend of the Kirin Tor","xp":270,"zone_area":36}
+{"classes":0,"id":92459,"level":33,"min_level":24,"races":4294967373,"side":1,"title":"Friend of the Kirin Tor","xp":270,"zone_area":279}
 {"classes":0,"id":92460,"level":1,"min_level":1,"races":0,"side":0,"title":"Coming of Age","type":0,"xp":40,"zone_area":16593}
 {"classes":0,"id":92461,"level":1,"min_level":1,"races":0,"side":0,"title":"Harmony in Balance","type":0,"xp":80,"zone_area":16593}
 {"classes":0,"id":92462,"level":2,"min_level":1,"races":0,"side":0,"title":"Infestation Investigation","type":0,"xp":170,"zone_area":16593}
@@ -4786,7 +4786,7 @@
 {"classes":0,"id":92754,"level":35,"min_level":30,"races":0,"side":0,"title":"A New Need for Shadow Protection","xp":2050,"zone_area":405}
 {"classes":0,"id":92755,"level":35,"min_level":30,"races":0,"side":0,"title":"Mysterious Mysticism","xp":2050,"zone_area":405}
 {"classes":0,"id":92811,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Economic Warfare","zone_area":405}
-{"classes":0,"id":92812,"level":60,"min_level":1,"races":8589934770,"repeatable":true,"side":2,"title":"Economic Warfare","zone_area":405}
+{"classes":0,"id":92812,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Economic Warfare","zone_area":405}
 {"classes":0,"id":92814,"level":35,"min_level":30,"races":0,"side":0,"title":"I Need a Tailor","xp":2050,"zone_area":405}
 {"classes":0,"id":92817,"level":35,"min_level":30,"races":0,"side":0,"title":"Leather Technique","xp":2050,"zone_area":405}
 {"classes":0,"id":92818,"level":35,"min_level":30,"races":0,"side":0,"title":"Big, No, MASSIVE Iron Axes","xp":2050,"zone_area":405}
@@ -4795,7 +4795,7 @@
 {"classes":0,"id":92834,"level":11,"min_level":6,"races":4294967373,"side":1,"title":"Avenged Tenfold","type":0,"xp":875,"zone_area":16593}
 {"classes":0,"id":92840,"level":11,"min_level":5,"races":4294967373,"side":1,"title":"Catching Wind","type":0,"xp":875,"zone_area":16593}
 {"classes":0,"id":92841,"level":40,"min_level":35,"races":0,"side":0,"title":"Valley of Bones","xp":320,"zone_area":16651}
-{"classes":0,"id":92842,"level":55,"min_level":55,"races":0,"side":0,"title":"A Cousin Abroad","xp":550,"zone_area":28}
+{"classes":0,"id":92842,"level":55,"min_level":55,"races":4294967373,"side":1,"title":"A Cousin Abroad","xp":550,"zone_area":28}
 {"classes":0,"id":92844,"level":42,"min_level":35,"races":0,"side":0,"title":"Mountain of Bones","xp":3450,"zone_area":16651}
 {"classes":0,"id":92846,"level":40,"min_level":35,"races":0,"side":0,"title":"Outcast Necromancers","xp":2350,"zone_area":16651}
 {"classes":0,"id":92847,"level":42,"min_level":35,"races":0,"side":0,"title":"Corrupting Tears","xp":3450,"zone_area":16651}
@@ -4900,7 +4900,7 @@
 {"classes":0,"id":93663,"level":35,"min_level":30,"races":8589934770,"side":2,"title":"Lost in Transit","xp":1350,"zone_area":8}
 {"classes":0,"id":93678,"level":40,"min_level":30,"races":0,"side":0,"title":"Abridged Notes on Draenethyst","xp":1550,"zone_area":405}
 {"classes":0,"id":93679,"level":55,"races":0,"side":0,"title":"Visions of Another","xp":550,"zone_area":8}
-{"classes":0,"id":93680,"level":33,"min_level":30,"races":8589934770,"side":2,"title":"Key to the City","zone_area":36}
+{"classes":0,"id":93680,"level":33,"min_level":30,"races":8589934770,"side":2,"title":"Key to the City","zone_area":279}
 {"classes":0,"id":93684,"level":55,"races":0,"side":0,"title":"The Found One","xp":2800,"zone_area":4}
 {"classes":0,"id":93685,"level":55,"races":0,"side":0,"title":"To Serve Kum'isha","xp":8450,"zone_area":4}
 {"classes":0,"id":93686,"level":55,"races":0,"repeatable":true,"side":0,"title":"Kum'isha's Endeavors","xp":5650,"zone_area":4}
@@ -4931,11 +4931,11 @@
 {"classes":0,"id":93835,"level":12,"min_level":7,"races":4294967373,"side":1,"title":"Confront Lorthuna","type":0,"xp":460,"zone_area":16593}
 {"classes":0,"id":93836,"level":12,"min_level":7,"races":8589934770,"side":2,"title":"The Fate of Zephras","type":0,"xp":460,"zone_area":16593}
 {"classes":0,"id":93848,"level":60,"min_level":54,"races":0,"side":0,"title":"Work Well Done","xp":6600,"zone_area":616}
-{"classes":0,"id":93862,"level":60,"min_level":1,"races":0,"side":0,"title":"Crate Return"}
+{"classes":0,"id":93862,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Crate Return"}
 {"classes":0,"id":93925,"races":0,"repeatable":true,"side":0,"title":"Beads for Brerufa","xp":618,"zone_area":361}
 {"classes":0,"id":93926,"level":8,"min_level":5,"races":0,"side":0,"title":"The Western Watch","type":0,"xp":350,"zone_area":16593}
 {"classes":0,"id":93927,"level":8,"min_level":5,"races":0,"side":0,"title":"A Last Request","type":0,"xp":525,"zone_area":16593}
-{"classes":0,"id":93928,"level":15,"min_level":15,"races":4294967373,"side":1,"title":"Of Mice and Milk","xp":110,"zone_area":40}
+{"classes":0,"id":93928,"level":15,"min_level":15,"races":4294967373,"side":1,"title":"Of Mice and Milk","xp":110,"zone_area":33}
 {"classes":0,"id":93948,"level":9,"min_level":6,"races":0,"side":0,"title":"Deliver the Signet","type":0,"xp":390,"zone_area":16593}
 {"classes":0,"id":93949,"level":8,"min_level":6,"races":0,"side":0,"title":"Bugged","type":0,"xp":700,"zone_area":16593}
 {"classes":0,"id":93951,"level":7,"min_level":4,"races":0,"side":0,"title":"A Little Beauty","type":0,"xp":480,"zone_area":16593}
@@ -4945,165 +4945,165 @@
 {"classes":0,"id":93971,"level":45,"min_level":36,"races":8589934770,"side":2,"title":"Farholde Scouting Report","xp":4850,"zone_area":16591}
 {"classes":0,"id":93976,"level":36,"min_level":36,"races":8589934770,"side":2,"title":"The Goblin Trader","xp":280,"zone_area":16591}
 {"classes":1,"id":94003,"level":10,"min_level":10,"races":12884901888,"side":0,"title":"The Skybreaker Bulwark","type":0,"xp":850}
-{"classes":0,"id":94004,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Elixir of Ogre's Strength","zone_area":16941}
+{"classes":0,"id":94004,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Elixir of Ogre's Strength","zone_area":16941}
 {"classes":1024,"id":94006,"level":10,"min_level":10,"races":12884901888,"side":0,"title":"The Great Ursera Spirit","type":0,"xp":850}
 {"classes":4,"id":94007,"level":10,"min_level":10,"races":12884901888,"side":0,"title":"Taming the Beast","xp":210}
 {"classes":4,"id":94013,"level":10,"min_level":10,"races":12884901888,"side":1,"title":"Taming the Beast","type":0,"xp":850}
 {"classes":4,"id":94050,"level":10,"min_level":10,"races":12884901888,"side":1,"title":"Training the Beast","type":0,"xp":420}
-{"classes":0,"id":94212,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Elixir of Wisdom","zone_area":16941}
-{"classes":0,"id":94213,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Lesser Mana Potion","zone_area":16941}
-{"classes":0,"id":94214,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Shadow Protection Potion","zone_area":16941}
-{"classes":0,"id":94215,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Free Action Potion","zone_area":16941}
-{"classes":0,"id":94216,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Elixir of Lesser Agility","zone_area":16941}
-{"classes":0,"id":94217,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Lesser Troll's Blood Elixir","zone_area":16941}
-{"classes":0,"id":94218,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Elixir of Defense","zone_area":16941}
-{"classes":0,"id":94219,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Draught of Water Breathing","zone_area":16941}
-{"classes":0,"id":94220,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Pearl-Handled Dagger","zone_area":16941}
-{"classes":0,"id":94221,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Golden Rod","zone_area":16941}
-{"classes":0,"id":94222,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Iridescent Hammer","zone_area":16941}
-{"classes":0,"id":94223,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Silver Skeleton Key","zone_area":16941}
-{"classes":0,"id":94224,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Heavy Bronze Mace","zone_area":16941}
-{"classes":0,"id":94225,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Rough Bronze Leggings","zone_area":16941}
-{"classes":0,"id":94226,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Green Iron Gauntlets","zone_area":16941}
-{"classes":0,"id":94227,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Big Bronze Knife","zone_area":16941}
-{"classes":0,"id":94228,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Green Iron Boots","zone_area":16941}
-{"classes":0,"id":94229,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Ornate Spyglass","zone_area":16941}
-{"classes":0,"id":94230,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Explosive Sheep","zone_area":16941}
-{"classes":0,"id":94231,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Moonsight Rifle","zone_area":16941}
-{"classes":0,"id":94232,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Minor Recombobulator","zone_area":16941}
-{"classes":0,"id":94233,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Practice Lock","zone_area":16941}
-{"classes":0,"id":94234,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Shadow Goggles","zone_area":16941}
-{"classes":0,"id":94235,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Gnomish Universal Remote","zone_area":16941}
-{"classes":0,"id":94236,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Big Bronze Bomb","zone_area":16941}
-{"classes":0,"id":94237,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Crafted Solid Shot","zone_area":16941}
-{"classes":0,"id":94238,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Heavy Leather Ball","zone_area":16941}
-{"classes":0,"id":94239,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Fine Leather Pants","zone_area":16941}
-{"classes":0,"id":94240,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Herbalist's Gloves","zone_area":16941}
-{"classes":0,"id":94241,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Dark Leather Tunic","zone_area":16941}
-{"classes":0,"id":94242,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Pilferer's Gloves","zone_area":16941}
-{"classes":0,"id":94243,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Heavy Quiver","zone_area":16941}
-{"classes":0,"id":94244,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Dark Leather Shoulders","zone_area":16941}
-{"classes":0,"id":94245,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Barbaric Gloves","zone_area":16941}
-{"classes":0,"id":94246,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Red Whelp Gloves","zone_area":16941}
-{"classes":0,"id":94247,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Lesser Wizard's Robe","zone_area":16941}
-{"classes":0,"id":94248,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Blue Overalls","zone_area":16941}
-{"classes":0,"id":94249,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Azure Silk Hood","zone_area":16941}
-{"classes":0,"id":94250,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Small Silk Pack","zone_area":16941}
-{"classes":0,"id":94251,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Phoenix Pants","zone_area":16941}
-{"classes":0,"id":94252,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Red Woolen Boots","zone_area":16941}
-{"classes":0,"id":94253,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Colorful Kilt","zone_area":16941}
-{"classes":0,"id":94254,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Greater Adept's Robe","zone_area":16941}
-{"classes":0,"id":94255,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Spider Silk Slippers","zone_area":16941}
-{"classes":0,"id":94256,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Frost Protection Potion","zone_area":16941}
-{"classes":0,"id":94257,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Lesser Invisibility Potion","zone_area":16941}
-{"classes":0,"id":94258,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Lesser Stoneshield Potion","zone_area":16941}
-{"classes":0,"id":94259,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Nature Protection Potion","zone_area":16941}
-{"classes":0,"id":94260,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Catseye Draught","zone_area":16941}
-{"classes":0,"id":94261,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Great Rage Potion","zone_area":16941}
-{"classes":0,"id":94262,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Mana Potion","zone_area":16941}
-{"classes":0,"id":94263,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Fire Protection Potion","zone_area":16941}
-{"classes":0,"id":94264,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Shadow Oil","zone_area":16941}
-{"classes":0,"id":94265,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Goblin Rocket Fuel","zone_area":16941}
-{"classes":0,"id":94266,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Elixir of Agility","zone_area":16941}
-{"classes":0,"id":94267,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Wildvine Potion","zone_area":16941}
-{"classes":0,"id":94268,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Steel Plate Helm","zone_area":16941}
-{"classes":0,"id":94269,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Inlaid Mithril Cylinder","zone_area":16941}
-{"classes":0,"id":94270,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Steel Weapon Chain","zone_area":16941}
-{"classes":0,"id":94271,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Ornate Mithril Shoulders","zone_area":16941}
-{"classes":0,"id":94272,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Blue Glittering Axe","zone_area":16941}
-{"classes":0,"id":94273,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Moonsteel Broadsword","zone_area":16941}
-{"classes":0,"id":94274,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Golden Scale Coif","zone_area":16941}
-{"classes":0,"id":94275,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Solid Sharpening Stone","zone_area":16941}
-{"classes":0,"id":94276,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Wicked Mithril Blade","zone_area":16941}
-{"classes":0,"id":94277,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Truesilver Rod","zone_area":16941}
-{"classes":0,"id":94278,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Golden Scale Gauntlets","zone_area":16941}
-{"classes":0,"id":94279,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Heavy Mithril Axe","zone_area":16941}
-{"classes":0,"id":94280,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Mechanical Dragonling","zone_area":16941}
-{"classes":0,"id":94281,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Advanced Target Dummy","zone_area":16941}
-{"classes":0,"id":94282,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Craftsman's Monocle","zone_area":16941}
-{"classes":0,"id":94283,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Goblin Land Mine","zone_area":16941}
-{"classes":0,"id":94284,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Catseye Ultra Goggles","zone_area":16941}
-{"classes":0,"id":94285,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Unstable Trigger","zone_area":16941}
-{"classes":0,"id":94286,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Flash Bomb","zone_area":16941}
-{"classes":0,"id":94287,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Fire Goggles","zone_area":16941}
-{"classes":0,"id":94288,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Mithril Frag Bomb","zone_area":16941}
-{"classes":0,"id":94289,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Gyromatic Micro-Adjuster","zone_area":16941}
-{"classes":0,"id":94290,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Mechanical Repair Kit","zone_area":16941}
-{"classes":0,"id":94291,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Dark Iron Bomb","zone_area":16941}
-{"classes":0,"id":94292,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Comfortable Leather Hat","zone_area":16941}
-{"classes":0,"id":94293,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Guardian Cloak","zone_area":16941}
-{"classes":0,"id":94294,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Dusky Bracers","zone_area":16941}
-{"classes":0,"id":94295,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Wild Leather Helmet","zone_area":16941}
-{"classes":0,"id":94296,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Wild Leather Shoulders","zone_area":16941}
-{"classes":0,"id":94297,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Quickdraw Quiver","zone_area":16941}
-{"classes":0,"id":94298,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Swift Boots","zone_area":16941}
-{"classes":0,"id":94299,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Nightscape Shoulders","zone_area":16941}
-{"classes":0,"id":94300,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Big Voodoo Mask","zone_area":16941}
-{"classes":0,"id":94301,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Big Voodoo Robe","zone_area":16941}
-{"classes":0,"id":94302,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Turtle Scale Breastplate","zone_area":16941}
-{"classes":0,"id":94303,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Thick Leather Ammo Pouch","zone_area":16941}
-{"classes":0,"id":94304,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Mageweave Bag","zone_area":16941}
-{"classes":0,"id":94305,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Shadoweave Gloves","zone_area":16941}
-{"classes":0,"id":94306,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Crimson Silk Robe","zone_area":16941}
-{"classes":0,"id":94307,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Shadoweave Robe","zone_area":16941}
-{"classes":0,"id":94308,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Enchanted Mageweave Pouch","zone_area":16941}
-{"classes":0,"id":94309,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Star Belt","zone_area":16941}
-{"classes":0,"id":94310,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Black Mageweave Vest","zone_area":16941}
-{"classes":0,"id":94311,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Red Mageweave Pants","zone_area":16941}
-{"classes":0,"id":94312,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Orange Martial Shirt","zone_area":16941}
-{"classes":0,"id":94313,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: White Bandit Mask","zone_area":16941}
-{"classes":0,"id":94314,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Cindercloth Robe","zone_area":16941}
-{"classes":0,"id":94315,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Earthen Silk Belt","zone_area":16941}
-{"classes":0,"id":94316,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Potion of Demonslaying","zone_area":16941}
-{"classes":0,"id":94317,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Dreamless Sleep Potion","zone_area":16941}
-{"classes":0,"id":94318,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Greater Fire Protection Potion","zone_area":16941}
-{"classes":0,"id":94319,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Draught of Detect Demon","zone_area":16941}
-{"classes":0,"id":94320,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Gift of Arthas","zone_area":16941}
-{"classes":0,"id":94321,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Flask of Chromatic Resistance","zone_area":16941}
-{"classes":0,"id":94322,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Limited Invulnerability Potion","zone_area":16941}
-{"classes":0,"id":94323,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Major Rejuvenation Potion","zone_area":16941}
-{"classes":0,"id":94324,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Distilled Firewater","zone_area":16941}
-{"classes":0,"id":94325,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Radiant Circlet","zone_area":16941}
-{"classes":0,"id":94326,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Radiant Belt","zone_area":16941}
-{"classes":0,"id":94327,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Orcish War Leggings","zone_area":16941}
-{"classes":0,"id":94328,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Mithril Spurs","zone_area":16941}
-{"classes":0,"id":94329,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Imperial Plate Chest","zone_area":16941}
-{"classes":0,"id":94330,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Darkrune Gauntlets","zone_area":16941}
-{"classes":0,"id":94331,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Huge Thorium Battleaxe","zone_area":16941}
-{"classes":0,"id":94332,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Arcanite Skeleton Key","zone_area":16941}
-{"classes":0,"id":94333,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Ebon Shiv","zone_area":16941}
-{"classes":0,"id":94334,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Masterwork Target Dummy","zone_area":16941}
-{"classes":0,"id":94335,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Green Lens","zone_area":16941}
-{"classes":0,"id":94336,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Lifelike Mechanical Toad","zone_area":16941}
-{"classes":0,"id":94337,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Gnomish Alarm-O-Bot","zone_area":16941}
-{"classes":0,"id":94338,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Goblin Jumper Cables XL","zone_area":16941}
-{"classes":0,"id":94339,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Field Repair Bot 74A","zone_area":16941}
-{"classes":0,"id":94340,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Truesilver Transformer","zone_area":16941}
-{"classes":0,"id":94341,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Sniper Scope","zone_area":16941}
-{"classes":0,"id":94342,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Tranquil Mechanical Yeti","zone_area":16941}
-{"classes":0,"id":94343,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Wicked Leather Pants","zone_area":16941}
-{"classes":0,"id":94344,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Gordok Ogre Suit","zone_area":16941}
-{"classes":0,"id":94345,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Volcanic Breastplate","zone_area":16941}
-{"classes":0,"id":94346,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Runic Leather Headband","zone_area":16941}
-{"classes":0,"id":94347,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Wicked Leather Bracers","zone_area":16941}
-{"classes":0,"id":94348,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Chimeric Vest","zone_area":16941}
-{"classes":0,"id":94349,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Heavy Scorpid Helm","zone_area":16941}
-{"classes":0,"id":94350,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Runic Leather Bracers","zone_area":16941}
-{"classes":0,"id":94351,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Frostsaber Boots","zone_area":16941}
-{"classes":0,"id":94352,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Wizardweave Turban","zone_area":16941}
-{"classes":0,"id":94353,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Runecloth Bag","zone_area":16941}
-{"classes":0,"id":94354,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Runecloth Boots","zone_area":16941}
-{"classes":0,"id":94355,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Tuxedo Jacket","zone_area":16941}
-{"classes":0,"id":94356,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Felcloth Boots","zone_area":16941}
-{"classes":0,"id":94357,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Cenarion Herb Bag","zone_area":16941}
-{"classes":0,"id":94358,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Shadoweave Mask","zone_area":16941}
-{"classes":0,"id":94359,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Ghostweave Vest","zone_area":16941}
-{"classes":0,"id":94360,"level":60,"min_level":1,"races":0,"repeatable":true,"side":0,"title":"Craftsman's Writ: Soul Pouch","zone_area":16941}
+{"classes":0,"id":94212,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Elixir of Wisdom","zone_area":16941}
+{"classes":0,"id":94213,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Lesser Mana Potion","zone_area":16941}
+{"classes":0,"id":94214,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Shadow Protection Potion","zone_area":16941}
+{"classes":0,"id":94215,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Free Action Potion","zone_area":16941}
+{"classes":0,"id":94216,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Elixir of Lesser Agility","zone_area":16941}
+{"classes":0,"id":94217,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Lesser Troll's Blood Elixir","zone_area":16941}
+{"classes":0,"id":94218,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Elixir of Defense","zone_area":16941}
+{"classes":0,"id":94219,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Draught of Water Breathing","zone_area":16941}
+{"classes":0,"id":94220,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Pearl-Handled Dagger","zone_area":16941}
+{"classes":0,"id":94221,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Golden Rod","zone_area":16941}
+{"classes":0,"id":94222,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Iridescent Hammer","zone_area":16941}
+{"classes":0,"id":94223,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Silver Skeleton Key","zone_area":16941}
+{"classes":0,"id":94224,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Heavy Bronze Mace","zone_area":16941}
+{"classes":0,"id":94225,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Rough Bronze Leggings","zone_area":16941}
+{"classes":0,"id":94226,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Green Iron Gauntlets","zone_area":16941}
+{"classes":0,"id":94227,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Big Bronze Knife","zone_area":16941}
+{"classes":0,"id":94228,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Green Iron Boots","zone_area":16941}
+{"classes":0,"id":94229,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Ornate Spyglass","zone_area":16941}
+{"classes":0,"id":94230,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Explosive Sheep","zone_area":16941}
+{"classes":0,"id":94231,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Moonsight Rifle","zone_area":16941}
+{"classes":0,"id":94232,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Minor Recombobulator","zone_area":16941}
+{"classes":0,"id":94233,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Practice Lock","zone_area":16941}
+{"classes":0,"id":94234,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Shadow Goggles","zone_area":16941}
+{"classes":0,"id":94235,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Gnomish Universal Remote","zone_area":16941}
+{"classes":0,"id":94236,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Big Bronze Bomb","zone_area":16941}
+{"classes":0,"id":94237,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Crafted Solid Shot","zone_area":16941}
+{"classes":0,"id":94238,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Heavy Leather Ball","zone_area":16941}
+{"classes":0,"id":94239,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Fine Leather Pants","zone_area":16941}
+{"classes":0,"id":94240,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Herbalist's Gloves","zone_area":16941}
+{"classes":0,"id":94241,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Dark Leather Tunic","zone_area":16941}
+{"classes":0,"id":94242,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Pilferer's Gloves","zone_area":16941}
+{"classes":0,"id":94243,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Heavy Quiver","zone_area":16941}
+{"classes":0,"id":94244,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Dark Leather Shoulders","zone_area":16941}
+{"classes":0,"id":94245,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Barbaric Gloves","zone_area":16941}
+{"classes":0,"id":94246,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Red Whelp Gloves","zone_area":16941}
+{"classes":0,"id":94247,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Lesser Wizard's Robe","zone_area":16941}
+{"classes":0,"id":94248,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Blue Overalls","zone_area":16941}
+{"classes":0,"id":94249,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Azure Silk Hood","zone_area":16941}
+{"classes":0,"id":94250,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Small Silk Pack","zone_area":16941}
+{"classes":0,"id":94251,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Phoenix Pants","zone_area":16941}
+{"classes":0,"id":94252,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Red Woolen Boots","zone_area":16941}
+{"classes":0,"id":94253,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Colorful Kilt","zone_area":16941}
+{"classes":0,"id":94254,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Greater Adept's Robe","zone_area":16941}
+{"classes":0,"id":94255,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Spider Silk Slippers","zone_area":16941}
+{"classes":0,"id":94256,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Frost Protection Potion","zone_area":16941}
+{"classes":0,"id":94257,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Lesser Invisibility Potion","zone_area":16941}
+{"classes":0,"id":94258,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Lesser Stoneshield Potion","zone_area":16941}
+{"classes":0,"id":94259,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Nature Protection Potion","zone_area":16941}
+{"classes":0,"id":94260,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Catseye Draught","zone_area":16941}
+{"classes":0,"id":94261,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Great Rage Potion","zone_area":16941}
+{"classes":0,"id":94262,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Mana Potion","zone_area":16941}
+{"classes":0,"id":94263,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Fire Protection Potion","zone_area":16941}
+{"classes":0,"id":94264,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Shadow Oil","zone_area":16941}
+{"classes":0,"id":94265,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Goblin Rocket Fuel","zone_area":16941}
+{"classes":0,"id":94266,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Elixir of Agility","zone_area":16941}
+{"classes":0,"id":94267,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Wildvine Potion","zone_area":16941}
+{"classes":0,"id":94268,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Steel Plate Helm","zone_area":16941}
+{"classes":0,"id":94269,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Inlaid Mithril Cylinder","zone_area":16941}
+{"classes":0,"id":94270,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Steel Weapon Chain","zone_area":16941}
+{"classes":0,"id":94271,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Ornate Mithril Shoulders","zone_area":16941}
+{"classes":0,"id":94272,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Blue Glittering Axe","zone_area":16941}
+{"classes":0,"id":94273,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Moonsteel Broadsword","zone_area":16941}
+{"classes":0,"id":94274,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Golden Scale Coif","zone_area":16941}
+{"classes":0,"id":94275,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Solid Sharpening Stone","zone_area":16941}
+{"classes":0,"id":94276,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Wicked Mithril Blade","zone_area":16941}
+{"classes":0,"id":94277,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Truesilver Rod","zone_area":16941}
+{"classes":0,"id":94278,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Golden Scale Gauntlets","zone_area":16941}
+{"classes":0,"id":94279,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Heavy Mithril Axe","zone_area":16941}
+{"classes":0,"id":94280,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Mechanical Dragonling","zone_area":16941}
+{"classes":0,"id":94281,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Advanced Target Dummy","zone_area":16941}
+{"classes":0,"id":94282,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Craftsman's Monocle","zone_area":16941}
+{"classes":0,"id":94283,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Goblin Land Mine","zone_area":16941}
+{"classes":0,"id":94284,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Catseye Ultra Goggles","zone_area":16941}
+{"classes":0,"id":94285,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Unstable Trigger","zone_area":16941}
+{"classes":0,"id":94286,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Flash Bomb","zone_area":16941}
+{"classes":0,"id":94287,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Fire Goggles","zone_area":16941}
+{"classes":0,"id":94288,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Mithril Frag Bomb","zone_area":16941}
+{"classes":0,"id":94289,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Gyromatic Micro-Adjuster","zone_area":16941}
+{"classes":0,"id":94290,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Mechanical Repair Kit","zone_area":16941}
+{"classes":0,"id":94291,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Dark Iron Bomb","zone_area":16941}
+{"classes":0,"id":94292,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Comfortable Leather Hat","zone_area":16941}
+{"classes":0,"id":94293,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Guardian Cloak","zone_area":16941}
+{"classes":0,"id":94294,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Dusky Bracers","zone_area":16941}
+{"classes":0,"id":94295,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Wild Leather Helmet","zone_area":16941}
+{"classes":0,"id":94296,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Wild Leather Shoulders","zone_area":16941}
+{"classes":0,"id":94297,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Quickdraw Quiver","zone_area":16941}
+{"classes":0,"id":94298,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Swift Boots","zone_area":16941}
+{"classes":0,"id":94299,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Nightscape Shoulders","zone_area":16941}
+{"classes":0,"id":94300,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Big Voodoo Mask","zone_area":16941}
+{"classes":0,"id":94301,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Big Voodoo Robe","zone_area":16941}
+{"classes":0,"id":94302,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Turtle Scale Breastplate","zone_area":16941}
+{"classes":0,"id":94303,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Thick Leather Ammo Pouch","zone_area":16941}
+{"classes":0,"id":94304,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Mageweave Bag","zone_area":16941}
+{"classes":0,"id":94305,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Shadoweave Gloves","zone_area":16941}
+{"classes":0,"id":94306,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Crimson Silk Robe","zone_area":16941}
+{"classes":0,"id":94307,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Shadoweave Robe","zone_area":16941}
+{"classes":0,"id":94308,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Enchanted Mageweave Pouch","zone_area":16941}
+{"classes":0,"id":94309,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Star Belt","zone_area":16941}
+{"classes":0,"id":94310,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Black Mageweave Vest","zone_area":16941}
+{"classes":0,"id":94311,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Red Mageweave Pants","zone_area":16941}
+{"classes":0,"id":94312,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Orange Martial Shirt","zone_area":16941}
+{"classes":0,"id":94313,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: White Bandit Mask","zone_area":16941}
+{"classes":0,"id":94314,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Cindercloth Robe","zone_area":16941}
+{"classes":0,"id":94315,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Earthen Silk Belt","zone_area":16941}
+{"classes":0,"id":94316,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Potion of Demonslaying","zone_area":16941}
+{"classes":0,"id":94317,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Dreamless Sleep Potion","zone_area":16941}
+{"classes":0,"id":94318,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Greater Fire Protection Potion","zone_area":16941}
+{"classes":0,"id":94319,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Draught of Detect Demon","zone_area":16941}
+{"classes":0,"id":94320,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Gift of Arthas","zone_area":16941}
+{"classes":0,"id":94321,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Flask of Chromatic Resistance","zone_area":16941}
+{"classes":0,"id":94322,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Limited Invulnerability Potion","zone_area":16941}
+{"classes":0,"id":94323,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Major Rejuvenation Potion","zone_area":16941}
+{"classes":0,"id":94324,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Distilled Firewater","zone_area":16941}
+{"classes":0,"id":94325,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Radiant Circlet","zone_area":16941}
+{"classes":0,"id":94326,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Radiant Belt","zone_area":16941}
+{"classes":0,"id":94327,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Orcish War Leggings","zone_area":16941}
+{"classes":0,"id":94328,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Mithril Spurs","zone_area":16941}
+{"classes":0,"id":94329,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Imperial Plate Chest","zone_area":16941}
+{"classes":0,"id":94330,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Darkrune Gauntlets","zone_area":16941}
+{"classes":0,"id":94331,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Huge Thorium Battleaxe","zone_area":16941}
+{"classes":0,"id":94332,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Arcanite Skeleton Key","zone_area":16941}
+{"classes":0,"id":94333,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Ebon Shiv","zone_area":16941}
+{"classes":0,"id":94334,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Masterwork Target Dummy","zone_area":16941}
+{"classes":0,"id":94335,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Green Lens","zone_area":16941}
+{"classes":0,"id":94336,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Lifelike Mechanical Toad","zone_area":16941}
+{"classes":0,"id":94337,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Gnomish Alarm-O-Bot","zone_area":16941}
+{"classes":0,"id":94338,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Goblin Jumper Cables XL","zone_area":16941}
+{"classes":0,"id":94339,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Field Repair Bot 74A","zone_area":16941}
+{"classes":0,"id":94340,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Truesilver Transformer","zone_area":16941}
+{"classes":0,"id":94341,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Sniper Scope","zone_area":16941}
+{"classes":0,"id":94342,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Tranquil Mechanical Yeti","zone_area":16941}
+{"classes":0,"id":94343,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Wicked Leather Pants","zone_area":16941}
+{"classes":0,"id":94344,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Gordok Ogre Suit","zone_area":16941}
+{"classes":0,"id":94345,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Volcanic Breastplate","zone_area":16941}
+{"classes":0,"id":94346,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Runic Leather Headband","zone_area":16941}
+{"classes":0,"id":94347,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Wicked Leather Bracers","zone_area":16941}
+{"classes":0,"id":94348,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Chimeric Vest","zone_area":16941}
+{"classes":0,"id":94349,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Heavy Scorpid Helm","zone_area":16941}
+{"classes":0,"id":94350,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Runic Leather Bracers","zone_area":16941}
+{"classes":0,"id":94351,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Frostsaber Boots","zone_area":16941}
+{"classes":0,"id":94352,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Wizardweave Turban","zone_area":16941}
+{"classes":0,"id":94353,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Runecloth Bag","zone_area":16941}
+{"classes":0,"id":94354,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Runecloth Boots","zone_area":16941}
+{"classes":0,"id":94355,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Tuxedo Jacket","zone_area":16941}
+{"classes":0,"id":94356,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Felcloth Boots","zone_area":16941}
+{"classes":0,"id":94357,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Cenarion Herb Bag","zone_area":16941}
+{"classes":0,"id":94358,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Shadoweave Mask","zone_area":16941}
+{"classes":0,"id":94359,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Ghostweave Vest","zone_area":16941}
+{"classes":0,"id":94360,"level":60,"min_level":1,"races":0,"side":0,"title":"Craftsman's Writ: Soul Pouch","zone_area":16941}
 {"classes":0,"id":94369,"level":12,"min_level":7,"races":4294967373,"side":1,"title":"The Fate of Zephras","type":0,"xp":90,"zone_area":16593}
 {"classes":64,"id":94373,"level":4,"min_level":4,"races":4,"side":1,"title":"Call of Earth","type":0,"xp":270}
 {"classes":64,"id":94374,"level":4,"min_level":4,"races":4,"side":1,"title":"Call of Earth","type":0,"xp":270}
 {"classes":64,"id":94375,"level":4,"min_level":4,"races":4,"side":1,"title":"Call of Earth","type":0,"xp":450}
-{"classes":0,"id":94399,"level":60,"min_level":58,"races":8589934770,"side":2,"title":"Ravasaur Provisions","zone_area":490}
+{"classes":0,"id":94399,"level":60,"min_level":58,"races":8589934770,"repeatable":true,"side":2,"title":"Ravasaur Provisions","zone_area":490}
 {"classes":0,"id":94411,"level":6,"min_level":4,"races":8589934770,"side":2,"title":"Meddlesome Mages","type":0,"xp":410,"zone_area":16593}
 {"classes":0,"id":94413,"level":6,"min_level":4,"races":4294967373,"side":1,"title":"A Magical Affront","type":0,"xp":550,"zone_area":16593}
 {"classes":0,"id":94414,"level":2,"min_level":2,"races":0,"side":0,"title":"The Anchors of Zephras","type":0,"xp":85,"zone_area":16593}
@@ -5302,21 +5302,21 @@
 {"classes":0,"id":95181,"level":42,"min_level":36,"races":8589934770,"side":2,"title":"Twilight Scouting Report","zone_area":16591}
 {"classes":0,"id":95183,"level":41,"min_level":38,"races":8589934770,"side":2,"title":"Step One: Rock","xp":1650,"zone_area":16591}
 {"classes":0,"id":95184,"level":38,"min_level":36,"races":4294967373,"side":1,"title":"The Sharpest of Blades","xp":2850,"zone_area":16591}
-{"classes":0,"id":95189,"level":22,"min_level":15,"races":4294967373,"side":1,"title":"Crest of Lordaeron","xp":6200,"zone_area":16611}
+{"classes":0,"id":95189,"level":22,"min_level":15,"races":4294967373,"side":1,"title":"Crest of Lordaeron","xp":6200,"zone_area":153}
 {"classes":0,"id":95194,"level":53,"min_level":48,"races":4294967373,"side":1,"title":"Our Man in Theramore","xp":1300,"zone_area":15}
-{"classes":0,"id":95195,"level":22,"min_level":15,"races":4294967373,"side":1,"title":"Bloodied Insignia","type":81,"xp":6200,"zone_area":16611}
+{"classes":0,"id":95195,"level":22,"min_level":15,"races":4294967373,"side":1,"title":"Bloodied Insignia","type":81,"xp":6200,"zone_area":153}
 {"classes":0,"id":95196,"level":53,"min_level":48,"races":4294967373,"side":1,"title":"Watch Yer Back","xp":1300,"zone_area":15}
 {"classes":0,"id":95198,"level":53,"min_level":48,"races":4294967373,"side":1,"title":"The Return of the King?","xp":1300,"zone_area":15}
-{"classes":0,"id":95204,"level":22,"min_level":15,"races":8589934770,"side":2,"title":"Crest of Lordaeron","type":81,"xp":5450,"zone_area":16611}
+{"classes":0,"id":95204,"level":22,"min_level":15,"races":8589934770,"side":2,"title":"Crest of Lordaeron","type":81,"xp":5450,"zone_area":153}
 {"classes":0,"id":95212,"level":10,"min_level":7,"races":4294967373,"side":1,"title":"Never Saddle on Quality","type":0,"xp":625,"zone_area":1}
 {"classes":0,"id":95213,"level":10,"min_level":7,"races":4294967373,"side":1,"title":"Stolen Blasting Powder","type":0,"xp":85,"zone_area":1}
 {"classes":0,"id":95214,"level":10,"min_level":7,"races":4294967373,"side":1,"title":"Stolen Blasting Powder","type":0,"xp":850,"zone_area":1}
-{"classes":0,"id":95216,"level":22,"min_level":15,"races":8589934770,"side":2,"title":"The New Plague","type":81,"xp":5450,"zone_area":16611}
+{"classes":0,"id":95216,"level":22,"min_level":15,"races":8589934770,"side":2,"title":"The New Plague","type":81,"xp":5450,"zone_area":153}
 {"classes":0,"id":95217,"level":10,"min_level":7,"races":4294967373,"side":1,"title":"The Quarry's Smith","xp":625,"zone_area":1}
 {"classes":0,"id":95218,"level":56,"min_level":54,"races":4294967373,"side":1,"title":"More of the Same","xp":575,"zone_area":616}
 {"classes":0,"id":95219,"level":41,"min_level":40,"races":4294967373,"side":1,"title":"From Port to Port","xp":330,"zone_area":16591}
 {"classes":0,"id":95248,"level":59,"min_level":54,"races":8589934770,"side":2,"title":"To the Summit of Eternity","xp":650,"zone_area":616}
-{"classes":0,"id":95250,"level":21,"min_level":15,"races":4294967373,"side":1,"title":"Abominable Creatures","xp":3900,"zone_area":16611}
+{"classes":0,"id":95250,"level":21,"min_level":15,"races":4294967373,"side":1,"title":"Abominable Creatures","xp":3900,"zone_area":153}
 {"classes":0,"id":95254,"level":42,"min_level":36,"races":0,"side":0,"title":"WANTED: Trapclaw","xp":3450,"zone_area":16591}
 {"classes":0,"id":95260,"level":42,"races":0,"side":0,"title":"Terrors From the Deep","xp":350,"zone_area":16591}
 {"classes":0,"id":95261,"races":0,"side":0,"zone_area":16591}
@@ -5414,15 +5414,15 @@
 {"classes":0,"id":95787,"level":40,"min_level":30,"races":4294967373,"side":1,"title":"Take Two With Water","xp":8450,"zone_area":16550}
 {"classes":0,"id":95788,"level":40,"min_level":30,"races":4294967373,"side":1,"title":"Magics of the Drowned City","xp":8450,"zone_area":16550}
 {"classes":0,"id":95789,"level":40,"min_level":33,"races":0,"side":0,"title":"Shady Saltseers","xp":10450,"zone_area":16550}
-{"classes":0,"id":95790,"level":60,"min_level":55,"races":4294967373,"side":1,"title":"Digestible Research","zone_area":16985}
+{"classes":0,"id":95790,"level":60,"min_level":55,"races":4294967373,"side":1,"title":"Digestible Research","zone_area":16667}
 {"classes":0,"id":95791,"level":40,"min_level":33,"races":0,"side":0,"title":"The Saltseer Captain","xp":10450,"zone_area":16550}
 {"classes":0,"id":95792,"races":0,"side":0,"zone_area":16591}
 {"classes":0,"id":95793,"level":59,"races":0,"side":0,"title":"Stemming the Demon Tide","xp":6400,"zone_area":616}
 {"classes":0,"id":95795,"level":31,"min_level":24,"races":4294967373,"side":1,"title":"Fallen in the Fen","xp":6150,"zone_area":16732}
-{"classes":0,"id":95798,"level":40,"min_level":30,"races":4294967373,"side":1,"title":"The Web of Magic","xp":2350,"zone_area":36}
+{"classes":0,"id":95798,"level":40,"min_level":30,"races":4294967373,"side":1,"title":"The Web of Magic","xp":2350,"zone_area":279}
 {"classes":0,"id":95799,"level":40,"min_level":30,"races":4294967373,"side":1,"title":"Findings for the Explorer's League","xp":2350,"zone_area":1537}
 {"classes":2,"id":95803,"level":12,"min_level":9,"races":16,"side":2,"title":"A Token of Good Faith","xp":900}
-{"classes":0,"id":95805,"level":4,"min_level":1,"races":8589934770,"side":2,"title":"Grace of An'she and Mu'sha","xp":360,"zone_area":215}
+{"classes":0,"id":95805,"level":4,"min_level":1,"races":8589934770,"side":2,"title":"Grace of An'she and Mu'sha","xp":360,"zone_area":220}
 {"classes":0,"id":95809,"level":31,"min_level":24,"races":4294967373,"side":1,"title":"Heartwoven","xp":6150,"zone_area":16732}
 {"classes":0,"id":95810,"level":31,"min_level":24,"races":4294967373,"side":1,"title":"Lost Relic Carry","xp":1250,"zone_area":16732}
 {"classes":0,"id":95816,"level":60,"min_level":1,"races":4294967373,"side":1,"title":"Sign Me Up!","xp":650,"zone_area":44}
@@ -5434,10 +5434,10 @@
 {"classes":0,"id":95885,"level":23,"min_level":20,"races":8589934770,"side":2,"title":"The Offering of Blood","xp":1850,"zone_area":130}
 {"classes":0,"id":95912,"level":42,"min_level":38,"races":4294967373,"side":1,"title":"WANTED: Blademaster Kaijo","xp":4300,"zone_area":16591}
 {"classes":0,"id":95913,"level":38,"min_level":36,"races":4294967373,"side":1,"title":"Fit for a Princess","xp":2850,"zone_area":16591}
-{"classes":0,"id":95924,"level":60,"min_level":55,"races":4294967373,"side":1,"title":"Panic at the Digsite","zone_area":16985}
-{"classes":0,"id":95925,"level":60,"min_level":55,"races":4294967373,"side":1,"title":"Mapping the Way Forward","zone_area":16985}
-{"classes":0,"id":95926,"level":60,"min_level":55,"races":8589934770,"side":2,"title":"The Dark Crystal","zone_area":16985}
-{"classes":0,"id":95928,"level":60,"min_level":55,"races":8589934770,"side":2,"title":"Crystalline Elements","zone_area":16985}
+{"classes":0,"id":95924,"level":60,"min_level":55,"races":4294967373,"side":1,"title":"Panic at the Digsite","zone_area":16667}
+{"classes":0,"id":95925,"level":60,"min_level":55,"races":4294967373,"side":1,"title":"Mapping the Way Forward","zone_area":16667}
+{"classes":0,"id":95926,"level":60,"min_level":55,"races":8589934770,"side":2,"title":"The Dark Crystal","zone_area":16667}
+{"classes":0,"id":95928,"level":60,"min_level":55,"races":8589934770,"side":2,"title":"Crystalline Elements","zone_area":16667}
 {"classes":0,"id":95934,"races":0,"side":0,"zone_area":16591}
 {"classes":0,"id":95935,"level":43,"min_level":36,"races":4294967373,"side":1,"title":"Hail the Dragonslayer","xp":4450,"zone_area":16591}
 {"classes":0,"id":95936,"level":43,"min_level":36,"races":8589934770,"side":2,"title":"Hail the Dragonslayer","xp":4450,"zone_area":16591}
@@ -5481,8 +5481,8 @@
 {"classes":0,"id":96060,"level":42,"min_level":35,"races":0,"side":0,"title":"Tempered Expectations","xp":3450,"zone_area":16651}
 {"classes":0,"id":96063,"races":0,"side":0,"zone_area":16591}
 {"classes":0,"id":96067,"level":40,"min_level":36,"races":0,"side":0,"title":"Rock 'em and Sock 'em","xp":2350,"zone_area":16591}
-{"classes":0,"id":96075,"level":60,"min_level":60,"races":0,"side":0,"title":"In Demand - Blackrock Legal Records","zone_area":33}
-{"classes":0,"id":96076,"level":60,"min_level":60,"races":0,"side":0,"title":"In Demand - Ancient Elven Curiosities","zone_area":33}
+{"classes":0,"id":96075,"level":60,"min_level":60,"races":0,"repeatable":true,"side":0,"title":"In Demand - Blackrock Legal Records","zone_area":35}
+{"classes":0,"id":96076,"level":60,"min_level":60,"races":0,"repeatable":true,"side":0,"title":"In Demand - Ancient Elven Curiosities","zone_area":35}
 {"classes":0,"id":96077,"level":58,"min_level":54,"races":4294967373,"side":1,"title":"Belle's Ring","xp":6200,"zone_area":616}
 {"classes":0,"id":96078,"level":40,"min_level":30,"races":8589934770,"side":2,"title":"A Tale Spun Around the Fire","xp":2350,"zone_area":33}
 {"classes":0,"id":96081,"level":40,"min_level":36,"races":4294967373,"side":1,"title":"Wound Dressings","xp":1550,"zone_area":16591}
@@ -5491,7 +5491,7 @@
 {"classes":0,"id":96084,"level":40,"min_level":36,"races":4294967373,"side":1,"title":"Something's in the Water","xp":3150,"zone_area":16591}
 {"classes":0,"id":96085,"level":42,"min_level":36,"races":4294967373,"side":1,"title":"Upstream Contamination","xp":4300,"zone_area":16591}
 {"classes":0,"id":96087,"level":60,"min_level":60,"races":0,"side":0,"title":"In Demand - Plague Records"}
-{"classes":0,"id":96088,"level":60,"min_level":60,"races":0,"side":0,"title":"In Demand - Titan Relics","zone_area":33}
+{"classes":0,"id":96088,"level":60,"min_level":60,"races":0,"repeatable":true,"side":0,"title":"In Demand - Titan Relics","zone_area":33}
 {"classes":0,"id":96101,"level":6,"min_level":4,"races":0,"side":0,"title":"The Great Outdoors","type":0,"xp":410}
 {"classes":0,"id":96102,"level":6,"min_level":4,"races":8589934770,"side":2,"title":"Camping 101: Tailoring","type":0,"xp":270}
 {"classes":0,"id":96103,"level":38,"min_level":36,"races":8589934770,"side":2,"title":"A Feast for Buzzards","xp":700,"zone_area":16591}
@@ -5515,7 +5515,7 @@
 {"classes":0,"id":96222,"level":42,"min_level":35,"races":0,"side":0,"title":"Khan Hratha","xp":4300,"zone_area":405}
 {"classes":0,"id":96241,"level":29,"min_level":23,"races":8589934770,"side":2,"title":"Talkin' bout Toxins, Mon","type":0,"xp":2350,"zone_area":215}
 {"classes":64,"id":96243,"level":4,"min_level":4,"races":4,"side":1,"title":"Call of Earth","xp":420}
-{"classes":0,"id":96246,"level":60,"min_level":55,"races":0,"side":0,"title":"Blackmaw Pouches","zone_area":16554}
+{"classes":0,"id":96246,"level":60,"min_level":55,"races":0,"repeatable":true,"side":0,"title":"Blackmaw Pouches","zone_area":16554}
 {"classes":0,"id":96252,"level":58,"min_level":55,"races":0,"side":0,"title":"Tarnished Treasures","xp":3100,"zone_area":616}
 {"classes":0,"id":96255,"level":58,"min_level":54,"races":0,"side":0,"title":"Amalgamated Marrow","xp":7750,"zone_area":616}
 {"classes":0,"id":96259,"level":29,"min_level":23,"races":8589934770,"side":2,"title":"Defending the Dead","xp":2350,"zone_area":215}
@@ -5560,13 +5560,13 @@
 {"classes":0,"id":96559,"level":57,"min_level":54,"races":4294967373,"side":1,"title":"Supply Drop","xp":3000,"zone_area":616}
 {"classes":0,"id":96561,"level":60,"races":0,"side":0,"title":"Last Wishes","xp":3300,"zone_area":616}
 {"classes":0,"id":96602,"level":58,"min_level":48,"races":4294967373,"repeatable":true,"side":1,"title":"More Unstable Magic","zone_area":16560}
-{"classes":0,"id":96603,"level":60,"min_level":48,"races":4294967373,"side":1,"title":"Unstable Magic","xp":14550,"zone_area":16560}
+{"classes":0,"id":96603,"level":60,"min_level":48,"races":4294967373,"side":1,"title":"Unstable Magic","xp":14550,"zone_area":16544}
 {"classes":0,"id":96604,"level":6,"min_level":4,"races":8589934770,"side":2,"title":"The Great Outdoors","type":0,"xp":410}
 {"classes":0,"id":96605,"level":6,"min_level":4,"races":8589934770,"side":2,"title":"The Great Outdoors","type":0,"xp":410}
 {"classes":0,"id":96606,"level":6,"min_level":4,"races":4294967373,"side":1,"title":"The Great Outdoors","xp":410}
 {"classes":0,"id":96607,"level":6,"min_level":4,"races":8589934770,"side":2,"title":"The Great Outdoors","type":0,"xp":410}
 {"classes":0,"id":96608,"level":6,"min_level":4,"races":4294967373,"side":1,"title":"The Great Outdoors","type":0,"xp":410}
-{"classes":0,"id":96609,"level":52,"min_level":44,"races":4294967373,"side":1,"title":"A Taste of Home","xp":5100,"zone_area":16560}
+{"classes":0,"id":96609,"level":52,"min_level":44,"races":4294967373,"side":1,"title":"A Taste of Home","xp":5100,"zone_area":16544}
 {"classes":0,"id":96616,"level":57,"min_level":54,"races":8589934770,"side":2,"title":"Herbs for the Bruised and Weary","xp":4500,"zone_area":616}
 {"classes":0,"id":96622,"level":57,"min_level":54,"races":8589934770,"side":2,"title":"A Rest Without Pain","xp":600,"zone_area":16848}
 {"classes":0,"id":96626,"level":6,"min_level":4,"races":4294967373,"side":1,"title":"Camping 101: Cooking","type":0,"xp":270}
@@ -5586,12 +5586,12 @@
 {"classes":0,"id":96666,"level":57,"min_level":54,"races":0,"side":0,"title":"Burrow Bonding","xp":3000,"zone_area":616}
 {"classes":0,"id":96674,"level":56,"min_level":54,"races":4294967373,"side":1,"title":"Ewe Wandered Off","xp":2900,"zone_area":16848}
 {"classes":0,"id":96676,"level":59,"min_level":54,"races":4294967373,"side":1,"title":"Unsealing Blackthorne Pact","xp":8050,"zone_area":616}
-{"classes":0,"id":96770,"level":46,"min_level":39,"races":4294967373,"side":1,"title":"The Witch Doctor's Head","xp":10100,"zone_area":1176}
+{"classes":0,"id":96770,"level":46,"min_level":39,"races":4294967373,"side":1,"title":"The Witch Doctor's Head","xp":10100,"zone_area":978}
 {"classes":0,"id":96771,"level":45,"min_level":37,"races":4294967373,"side":1,"title":"Vengeance of the Highborne","xp":11500,"zone_area":16842}
 {"classes":0,"id":96772,"level":53,"min_level":46,"races":4294967373,"side":1,"title":"The Dragon's Journal","xp":14400,"zone_area":16620}
 {"classes":0,"id":96773,"level":41,"min_level":34,"races":4294967373,"side":1,"title":"The Coldbringer's Eye","xp":8600,"zone_area":722}
 {"classes":0,"id":96774,"level":40,"min_level":30,"races":8589934770,"side":2,"title":"Ancient Gurubashi Idol","xp":8800,"zone_area":16550}
-{"classes":0,"id":96775,"level":46,"min_level":42,"races":8589934770,"side":2,"title":"Zum'rah's Head","xp":10100,"zone_area":1176}
+{"classes":0,"id":96775,"level":46,"min_level":42,"races":8589934770,"side":2,"title":"Zum'rah's Head","xp":10100,"zone_area":978}
 {"classes":0,"id":96776,"level":51,"min_level":43,"races":8589934770,"side":2,"title":"An'she's Radiance","xp":11900,"zone_area":2100}
 {"classes":8,"id":96779,"level":24,"min_level":24,"races":12884902111,"side":0,"title":"Syndicate Sabotage","xp":1950}
 {"classes":8,"id":96781,"level":36,"min_level":24,"races":12884902111,"side":0,"title":"What's the Big Idea?","xp":2800}
@@ -5606,7 +5606,7 @@
 {"classes":0,"id":96799,"level":54,"min_level":45,"races":4294967373,"side":1,"title":"A Heavy Responsibility","xp":2700,"zone_area":4}
 {"classes":0,"id":96800,"level":38,"min_level":30,"races":4294967373,"side":1,"title":"Past Due","xp":6750,"zone_area":796}
 {"classes":0,"id":96811,"level":54,"min_level":45,"races":4294967373,"side":1,"title":"Escaping the Shadows","xp":5450,"zone_area":4}
-{"classes":0,"id":96812,"level":54,"min_level":45,"races":4294967373,"side":1,"title":"Thicker Than Water","xp":5450,"zone_area":16560}
+{"classes":0,"id":96812,"level":54,"min_level":45,"races":4294967373,"side":1,"title":"Thicker Than Water","xp":5450,"zone_area":16544}
 {"classes":0,"id":96821,"level":6,"min_level":1,"races":8589934770,"side":2,"title":"Legging It","type":0,"xp":550,"zone_area":14}
 {"classes":0,"id":96822,"level":7,"min_level":3,"races":8589934770,"side":2,"title":"For Honor","type":0,"xp":480,"zone_area":14}
 {"classes":0,"id":96825,"level":6,"min_level":3,"races":8589934770,"side":2,"title":"This Fruit Could Bite Back","type":0,"xp":550,"zone_area":14}
@@ -5664,7 +5664,7 @@
 {"classes":0,"id":97046,"level":40,"min_level":40,"races":4294967373,"side":1,"title":"Your First Mechanostrider","xp":1550,"zone_area":1}
 {"classes":0,"id":97047,"level":38,"min_level":30,"races":0,"side":0,"title":"The Cook in the Cage","xp":2850,"zone_area":33}
 {"classes":0,"id":97048,"level":38,"min_level":30,"races":0,"side":0,"title":"Returning to Port","xp":2850,"zone_area":33}
-{"classes":0,"id":97049,"level":60,"min_level":55,"races":8589934770,"side":2,"title":"Essence of Seeping Slimes","zone_area":16985}
+{"classes":0,"id":97049,"level":60,"min_level":55,"races":8589934770,"side":2,"title":"Essence of Seeping Slimes","zone_area":16667}
 {"classes":0,"id":97065,"level":60,"races":0,"repeatable":true,"side":0,"title":"Tip the Scales - Keefer's Angelfish"}
 {"classes":0,"id":97066,"level":60,"races":0,"repeatable":true,"side":0,"title":"Tip the Scales - Brownell's Blue Striped Racer"}
 {"classes":0,"id":97067,"level":60,"races":0,"repeatable":true,"side":0,"title":"Tip the Scales - Dezian Queenfish"}
@@ -5684,7 +5684,7 @@
 {"classes":2,"id":97179,"level":60,"min_level":60,"races":16,"side":2,"title":"Collection of Goods"}
 {"classes":2,"id":97180,"level":60,"min_level":60,"races":16,"side":2,"title":"Ott's Finest Work"}
 {"classes":2,"id":97182,"level":60,"min_level":60,"races":16,"side":2,"title":"An Offering of Vengeance"}
-{"classes":2,"id":97183,"level":60,"min_level":60,"races":21,"side":0,"title":"Blessed Arcanite Barding"}
+{"classes":2,"id":97183,"level":60,"min_level":60,"races":16,"side":2,"title":"Blessed Arcanite Barding"}
 {"classes":2,"id":97184,"level":60,"min_level":60,"races":16,"side":2,"title":"The Divination Scryer"}
 {"classes":2,"id":97185,"level":60,"min_level":60,"races":16,"side":2,"title":"Justice and Retribution"}
 {"classes":2,"id":97186,"level":60,"min_level":60,"races":16,"side":2,"title":"Manna-Enriched Horse Feed"}
@@ -5702,7 +5702,7 @@
 {"classes":0,"id":97223,"level":9,"min_level":5,"races":8589934770,"side":2,"title":"Bloodtalon Matriarch","type":0,"xp":775,"zone_area":14}
 {"classes":0,"id":97225,"level":9,"min_level":4,"races":8589934770,"side":2,"title":"Forgotten Loa Idols","type":0,"xp":775,"zone_area":14}
 {"classes":0,"id":97234,"level":18,"min_level":13,"races":4294967373,"side":1,"title":"Reading Room","xp":675,"zone_area":1519}
-{"classes":0,"id":97236,"level":5,"min_level":1,"races":4294967373,"side":1,"title":"Fang of Githyiss","xp":450,"zone_area":141}
+{"classes":0,"id":97236,"level":5,"min_level":1,"races":4294967373,"side":1,"title":"Fang of Githyiss","xp":450,"zone_area":188}
 {"classes":0,"id":97237,"level":18,"min_level":13,"races":4294967373,"side":1,"title":"Shelf Picked","type":0,"xp":675,"zone_area":1519}
 {"classes":0,"id":97242,"level":15,"min_level":9,"races":8589934770,"side":2,"title":"Yelmak's Medley","type":0,"xp":110,"zone_area":1637}
 {"classes":64,"id":97243,"level":10,"min_level":10,"races":8589934592,"side":2,"title":"Call of Fire","type":0,"xp":420}
@@ -5720,17 +5720,17 @@
 {"classes":0,"id":97271,"races":0,"side":0,"title":"Maul or Nothing!","zone_area":3217}
 {"classes":0,"id":97275,"level":15,"min_level":9,"races":8589934770,"side":2,"title":"Whuut's the Rush","xp":800,"zone_area":1637}
 {"classes":0,"id":97277,"level":6,"min_level":4,"races":4294967373,"side":1,"title":"Grund and Gozwin","type":0,"xp":410,"zone_area":77}
-{"classes":0,"id":97279,"level":2,"min_level":1,"races":8589934770,"side":2,"title":"Wayward Weapons","type":0,"xp":170,"zone_area":14}
+{"classes":0,"id":97279,"level":2,"min_level":1,"races":8589934770,"side":2,"title":"Wayward Weapons","type":0,"xp":170,"zone_area":363}
 {"classes":0,"id":97281,"level":11,"min_level":7,"races":8589934770,"side":2,"title":"A Simmering Storm","type":0,"xp":875,"zone_area":14}
 {"classes":0,"id":97282,"level":10,"min_level":6,"races":8589934770,"side":2,"title":"Stormy Potential","type":0,"xp":850,"zone_area":14}
 {"classes":0,"id":97284,"level":33,"min_level":30,"races":4294967373,"side":1,"title":"Vahlarriel's Vengeance","xp":2650,"zone_area":405}
 {"classes":128,"id":97286,"level":20,"min_level":1,"races":4294967507,"side":0,"title":"Research Access"}
-{"classes":0,"id":97287,"level":33,"min_level":24,"races":8589934770,"side":2,"title":"Shrewd Negotiations","xp":270,"zone_area":36}
-{"classes":0,"id":97288,"level":21,"min_level":15,"races":8589934770,"side":2,"title":"Unending Torment","type":81,"xp":3450,"zone_area":16611}
-{"classes":0,"id":97289,"level":21,"min_level":15,"races":8589934770,"side":2,"title":"Unending Torment","type":0,"xp":1650,"zone_area":16611}
+{"classes":0,"id":97287,"level":33,"min_level":24,"races":8589934770,"side":2,"title":"Shrewd Negotiations","xp":270,"zone_area":279}
+{"classes":0,"id":97288,"level":21,"min_level":15,"races":8589934770,"side":2,"title":"Unending Torment","type":81,"xp":3450,"zone_area":153}
+{"classes":0,"id":97289,"level":21,"min_level":15,"races":8589934770,"side":2,"title":"Unending Torment","type":0,"xp":1650,"zone_area":153}
 {"classes":0,"id":97290,"level":21,"min_level":15,"races":8589934770,"side":2,"title":"Unending Torment","type":0,"xp":1650,"zone_area":1497}
-{"classes":0,"id":97291,"level":21,"min_level":15,"races":8589934770,"side":2,"title":"Unending Torment","type":0,"xp":1650,"zone_area":16611}
-{"classes":0,"id":97292,"level":21,"min_level":15,"races":8589934770,"side":2,"title":"Unending Torment","type":0,"xp":1650,"zone_area":16611}
+{"classes":0,"id":97291,"level":21,"min_level":15,"races":8589934770,"side":2,"title":"Unending Torment","type":0,"xp":1650,"zone_area":153}
+{"classes":0,"id":97292,"level":21,"min_level":15,"races":8589934770,"side":2,"title":"Unending Torment","type":0,"xp":1650,"zone_area":153}
 {"classes":0,"id":97319,"level":55,"min_level":55,"races":8589934770,"side":2,"title":"A Cousin Abroad","xp":550,"zone_area":28}
 {"classes":0,"id":97326,"level":15,"min_level":5,"races":8589934770,"side":2,"title":"Rocks to Rests","type":0,"xp":550,"zone_area":1637}
 {"classes":0,"id":97327,"level":60,"min_level":55,"races":0,"side":0,"title":"Blackmaw Pouches","xp":13200,"zone_area":16554}
@@ -5837,7 +5837,7 @@
 {"classes":0,"id":97971,"level":6,"min_level":4,"races":0,"side":0,"title":"Camping 101: Skinning","type":0,"xp":270}
 {"classes":0,"id":97972,"level":6,"min_level":4,"races":8589934770,"side":2,"title":"Camping 101: Tailoring","type":0,"xp":270}
 {"classes":0,"id":97973,"level":6,"min_level":4,"races":4294967373,"side":1,"title":"Camping 101: Tailoring","type":0,"xp":270}
-{"classes":0,"id":97977,"level":3,"min_level":1,"races":4294967373,"side":1,"title":"Nature's Call","xp":250,"zone_area":141}
+{"classes":0,"id":97977,"level":3,"min_level":1,"races":4294967373,"side":1,"title":"Nature's Call","xp":250,"zone_area":188}
 {"classes":0,"id":97979,"level":1,"min_level":1,"races":8,"side":1,"title":"The Goddess Provides","xp":40}
 {"classes":0,"id":97985,"level":33,"min_level":25,"races":8589934770,"side":2,"title":"Thundering Hearts","xp":3300,"zone_area":1497}
 {"classes":0,"id":97986,"level":57,"races":0,"side":0,"title":"Argent Arbiter","xp":600,"zone_area":139}
@@ -5873,7 +5873,7 @@
 {"classes":0,"id":98197,"level":22,"min_level":18,"races":4294967373,"side":1,"title":"Spoils of War","xp":1750,"zone_area":11}
 {"classes":0,"id":98203,"level":49,"min_level":45,"races":8589934770,"side":2,"title":"Witch Doctor Ti'ik","xp":5700,"zone_area":47}
 {"classes":0,"id":98205,"level":44,"min_level":39,"races":0,"side":0,"title":"Whelps are the Worst!","xp":3750,"zone_area":15}
-{"classes":0,"id":98208,"level":29,"min_level":22,"races":4294967373,"side":1,"title":"Bloom of the Heavens","xp":1750}
+{"classes":0,"id":98208,"level":29,"min_level":22,"races":4294967373,"side":1,"title":"Bloom of the Heavens","xp":1750,"zone_area":11}
 {"classes":0,"id":98209,"level":29,"min_level":22,"races":4294967373,"side":1,"title":"Bloom of the Heavens","xp":1200,"zone_area":11}
 {"classes":0,"id":98215,"level":44,"min_level":39,"races":0,"side":0,"title":"Dragon Scales, Post Burnt Tails","xp":3750,"zone_area":15}
 {"classes":0,"id":98216,"level":31,"min_level":23,"races":4294967373,"side":1,"title":"Understanding Our Present","xp":3150,"zone_area":11}
@@ -5889,7 +5889,7 @@
 {"classes":0,"id":98247,"level":60,"min_level":10,"races":4294967373,"side":1,"title":"Shipping Label","xp":650,"zone_area":44}
 {"classes":0,"id":98248,"level":60,"min_level":10,"races":8589934770,"side":2,"title":"Shipping Label","xp":650,"zone_area":17}
 {"classes":0,"id":98251,"level":23,"min_level":18,"races":8589934770,"side":2,"title":"Never Coming Back","xp":1400,"zone_area":1638}
-{"classes":0,"id":98252,"level":23,"min_level":18,"races":8589934770,"side":2,"title":"A Void Path","xp":925,"zone_area":16169}
+{"classes":0,"id":98252,"level":23,"min_level":18,"races":8589934770,"side":2,"title":"A Void Path","xp":925,"zone_area":331}
 {"classes":0,"id":98282,"level":22,"min_level":20,"races":4294967373,"side":1,"title":"Alchemical Hazards","xp":1750,"zone_area":11}
 {"classes":0,"id":98283,"level":30,"min_level":22,"races":4294967373,"side":1,"title":"Carnage","xp":3050,"zone_area":11}
 {"classes":0,"id":98284,"level":6,"min_level":4,"races":8589934770,"side":2,"title":"Camping 101: Enchanting","type":0,"xp":270}
@@ -5917,7 +5917,7 @@
 {"classes":0,"id":98372,"level":60,"min_level":1,"races":0,"side":0,"title":"An Unfortunate End","zone_area":10}
 {"classes":0,"id":98386,"level":21,"min_level":15,"races":4294967373,"side":1,"title":"Alther's Mill","type":0,"xp":1650,"zone_area":44}
 {"classes":0,"id":98387,"level":21,"min_level":18,"races":4294967373,"side":1,"title":"Blackrock Blockade","xp":1650,"zone_area":44}
-{"classes":0,"id":98389,"level":4,"min_level":3,"races":8589934770,"side":2,"title":"A Light in the Darkness","type":0,"xp":360,"zone_area":85}
+{"classes":0,"id":98389,"level":4,"min_level":3,"races":8589934770,"side":2,"title":"A Light in the Darkness","type":0,"xp":360,"zone_area":154}
 {"classes":0,"id":98391,"level":10,"min_level":5,"races":4294967373,"side":1,"title":"The Sisterhood of Elune","xp":85,"zone_area":1657}
 {"classes":0,"id":98392,"level":12,"min_level":6,"races":4294967373,"side":1,"title":"Darkness in the Glade","xp":900,"zone_area":141}
 {"classes":1024,"id":98393,"level":20,"min_level":20,"races":4294967304,"side":1,"title":"The Great Cat Spirit","xp":390}
@@ -5939,7 +5939,7 @@
 {"classes":0,"id":98435,"level":10,"min_level":4,"races":8589934770,"side":2,"title":"Thunderhorn's Report","type":0,"xp":85,"zone_area":215}
 {"classes":0,"id":98459,"level":21,"min_level":18,"races":4294967373,"side":1,"title":"A Lack of Virtue","xp":170,"zone_area":11}
 {"classes":0,"id":98461,"level":21,"min_level":18,"races":4294967373,"side":1,"title":"Unrequited Love","xp":170,"zone_area":11}
-{"classes":0,"id":98462,"level":60,"min_level":55,"races":0,"side":0,"title":"Shroud of the Winter Wilds","zone_area":618}
+{"classes":0,"id":98462,"level":60,"min_level":55,"races":0,"repeatable":true,"side":0,"title":"Shroud of the Winter Wilds","zone_area":618}
 {"classes":0,"id":98463,"level":33,"min_level":28,"races":4294967373,"side":1,"title":"Talk of the Town","xp":270,"zone_area":33}
 {"classes":0,"id":98471,"level":35,"min_level":30,"races":4294967296,"side":1,"title":"Message from the Supreme Magister","xp":1350}
 {"classes":0,"id":98476,"level":58,"min_level":48,"races":8589934770,"repeatable":true,"side":2,"title":"More Unstable Magic","zone_area":215}
@@ -6025,7 +6025,7 @@
 {"classes":0,"id":99161,"level":8,"min_level":5,"races":4294967373,"side":1,"title":"Rime's Wrath","type":0,"xp":700,"zone_area":1}
 {"classes":0,"id":99162,"level":8,"min_level":5,"races":4294967373,"side":1,"title":"Treacherous Cold","type":0,"xp":700,"zone_area":1}
 {"classes":2,"id":99187,"level":58,"min_level":50,"races":16,"side":2,"title":"The Reliquary of Tyr"}
-{"classes":0,"id":99191,"level":60,"min_level":12,"races":4294967373,"side":1,"title":"A Donation of Wool","type":0,"xp":650,"zone_area":36}
+{"classes":0,"id":99191,"level":60,"min_level":12,"races":4294967373,"side":1,"title":"A Donation of Wool","type":0,"xp":650,"zone_area":279}
 {"classes":0,"id":99192,"level":60,"min_level":26,"races":4294967373,"side":1,"title":"A Donation of Silk","xp":1650,"zone_area":36}
 {"classes":0,"id":99193,"level":60,"min_level":40,"races":4294967373,"side":1,"title":"A Donation of Mageweave","zone_area":36}
 {"classes":0,"id":99194,"level":60,"min_level":50,"races":4294967373,"side":1,"title":"A Donation of Runecloth","zone_area":36}
@@ -6033,8 +6033,8 @@
 {"classes":0,"id":99196,"level":60,"min_level":12,"races":8589934770,"side":2,"title":"A Donation of Wool","type":0,"xp":650,"zone_area":215}
 {"classes":0,"id":99197,"level":60,"min_level":26,"races":8589934770,"side":2,"title":"A Donation of Silk","xp":1650,"zone_area":215}
 {"classes":0,"id":99198,"level":60,"min_level":40,"races":8589934770,"side":2,"title":"A Donation of Mageweave","zone_area":215}
-{"classes":0,"id":99199,"level":60,"min_level":50,"races":4294967373,"side":1,"title":"A Donation of Runecloth","zone_area":215}
-{"classes":0,"id":99200,"level":60,"min_level":50,"races":4294967373,"repeatable":true,"side":1,"title":"Additional Runecloth","zone_area":215}
+{"classes":0,"id":99199,"level":60,"min_level":50,"races":8589934770,"side":2,"title":"A Donation of Runecloth","xp":6600,"zone_area":215}
+{"classes":0,"id":99200,"level":60,"min_level":50,"races":8589934770,"repeatable":true,"side":2,"title":"Additional Runecloth","zone_area":215}
 {"classes":0,"id":99201,"level":60,"min_level":60,"races":8589934770,"side":2,"title":"Swift as the Wind","zone_area":1637}
 {"classes":0,"id":99202,"level":60,"min_level":60,"races":8589934770,"side":2,"title":"Swift as the Wind","zone_area":215}
 {"classes":0,"id":99203,"level":60,"min_level":60,"races":0,"side":0,"title":"Swift as the Wind","zone_area":16593}
@@ -6063,3 +6063,5 @@
 {"classes":0,"id":99411,"level":7,"min_level":5,"races":8589934770,"side":2,"title":"Kyle's Gone Missing!","xp":625,"zone_area":215}
 {"classes":0,"id":99435,"level":60,"races":4294967373,"side":1,"title":"The Great Masquerade","xp":9950,"zone_area":1519}
 {"classes":0,"id":99670,"level":60,"min_level":54,"races":0,"side":0,"title":"Return to Jereman","xp":650,"zone_area":616}
+{"classes":0,"id":100362,"level":60,"min_level":1,"races":4294967373,"side":1,"title":"Special Deliveries","zone_area":44}
+{"classes":0,"id":100363,"level":60,"min_level":1,"races":8589934770,"side":2,"title":"Special Deliveries","zone_area":44}

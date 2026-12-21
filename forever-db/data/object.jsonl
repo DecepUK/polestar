@@ -6826,7 +6826,7 @@
 {"id":176202,"name":"Campfire","type":8}
 {"id":176203,"name":"Campfire","type":8}
 {"id":176204,"name":"Campfire","type":8}
-{"id":176206,"name":"Davil's Libram","type":3}
+{"id":176206,"name":"Chair","type":3}
 {"id":176207,"name":"Redpath's Shield","type":3}
 {"id":176208,"name":"Horgus' Skull","type":3}
 {"id":176209,"name":"Shattered Sword of Marduk","type":3}
@@ -10572,6 +10572,7 @@
 {"id":645233,"name":"Fresh Apple"}
 {"id":645449,"name":"Foreman's Crate"}
 {"id":645516,"name":"Bundle of Wood"}
+{"id":648579,"name":"Drained Crystal Fragment"}
 {"id":648590,"name":"Cubic Draconia"}
 {"id":648994,"name":"Wildflower"}
 {"id":649051,"name":"Wanted: Incinerator Gar'im"}

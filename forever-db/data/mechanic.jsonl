@@ -3026,6 +3026,7 @@
 {"kind":"object-click","params":{"drives_route":true},"quest":92840}
 {"kind":"group/elite","params":{"drives_route":true},"quest":92867}
 {"kind":"other","params":{"drives_route":false},"quest":92911}
+{"kind":"crafted","params":{"drives_route":true},"quest":93045}
 {"kind":"object-click","params":{"drives_route":true},"quest":93160}
 {"kind":"group/elite","params":{"drives_route":true},"quest":93318}
 {"kind":"object-click","params":{"drives_route":true},"quest":93552}

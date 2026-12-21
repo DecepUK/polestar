@@ -1,106 +1,106 @@
 {
   "dataset": "polestar-data-forever",
-  "clientBuild": "1.60.1.71346",
+  "clientBuild": "1.60.1.71542",
   "schemaVersion": 1,
-  "version": "2026.12.1",
-  "producerCommit": "5308aec7e79de87e0d6fcff13ac9e8c612c8cdbb",
+  "version": "2026.12.2",
+  "producerCommit": "41ab473ec380369a461208876a50605488685b63",
   "counts": {
-    "quest": 6065,
-    "quest_start": 6053,
-    "quest_end": 5990,
-    "quest_objective": 6114,
-    "quest_prereq": 4684,
+    "quest": 6067,
+    "quest_start": 6055,
+    "quest_end": 5992,
+    "quest_objective": 6115,
+    "quest_prereq": 4683,
     "quest_reward": 6058,
-    "npc": 15310,
-    "object": 10917,
-    "spawn": 99745,
+    "npc": 15309,
+    "object": 10918,
+    "spawn": 100610,
     "item": 26039,
     "item_source": 38105,
     "ui_map": 59,
-    "mechanic": 3290,
+    "mechanic": 3291,
     "step": 2345,
     "note": 0
   },
   "coverage": [
     {
-      "of": 6195,
+      "of": 6197,
       "what": "quests published",
-      "with": 6065
+      "with": 6067
     },
     {
-      "of": 6195,
+      "of": 6197,
       "what": "quests with giver",
-      "with": 5827
+      "with": 5829
     },
     {
-      "of": 6195,
+      "of": 6197,
       "what": "quests with turn-in",
-      "with": 5903
+      "with": 5905
     },
     {
-      "of": 6195,
+      "of": 6197,
       "what": "quests with objectives",
-      "with": 3913
+      "with": 3915
     },
     {
-      "of": 6195,
+      "of": 6197,
       "what": "quest title",
-      "with": 6051
+      "with": 6053
     },
     {
-      "of": 6195,
+      "of": 6197,
       "what": "quest level",
-      "with": 6044
+      "with": 6046
     },
     {
-      "of": 6195,
+      "of": 6197,
       "what": "quest min_level",
-      "with": 5945
+      "with": 5949
     },
     {
-      "of": 6195,
+      "of": 6197,
       "what": "quest races",
-      "with": 6063
-    },
-    {
-      "of": 6195,
-      "what": "quest classes",
-      "with": 6063
-    },
-    {
-      "of": 6195,
-      "what": "quest side",
       "with": 6065
     },
     {
-      "of": 6195,
+      "of": 6197,
+      "what": "quest classes",
+      "with": 6065
+    },
+    {
+      "of": 6197,
+      "what": "quest side",
+      "with": 6067
+    },
+    {
+      "of": 6197,
       "what": "quest xp",
-      "with": 4843
+      "with": 4845
     },
     {
-      "of": 6195,
+      "of": 6197,
       "what": "quest zone_area",
-      "with": 4631
+      "with": 4634
     },
     {
-      "of": 6195,
+      "of": 6197,
       "what": "quest type",
       "with": 4527
     },
     {
-      "of": 6195,
+      "of": 6197,
       "what": "quest money_copper",
       "with": 815
     },
     {
-      "of": 3460,
+      "of": 3463,
       "what": "quests with prerequisites (known chain links)",
-      "with": 3412
+      "with": 3413
     },
     {
       "of": 15830,
       "what": "npcs published",
-      "with": 15310
+      "with": 15309
     },
     {
       "of": 15830,
@@ -115,7 +115,7 @@
     {
       "of": 9494,
       "what": "npcs with spawns (of npcs with a known spawn)",
-      "with": 9451
+      "with": 9447
     },
     {
       "of": 7147,

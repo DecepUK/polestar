@@ -3490,7 +3490,7 @@
 {"count":1,"kind":"kill","n":1,"quest":8740,"target":15541}
 {"count":5,"kind":"kill","n":2,"quest":8740,"target":15542}
 {"count":1,"kind":"item","n":1,"quest":8743,"target":21175}
-{"count":1,"kind":"kill","n":1,"quest":8746,"target":15664}
+{"count":1,"kind":"talk","n":1,"quest":8746,"target":15664}
 {"count":1,"kind":"item","n":2,"quest":8746,"target":21211}
 {"count":1,"kind":"item","n":1,"quest":8748,"target":21196}
 {"count":1,"kind":"item","n":1,"quest":8749,"target":21197}
@@ -3504,7 +3504,7 @@
 {"count":1,"kind":"item","n":1,"quest":8759,"target":21207}
 {"count":1,"kind":"item","n":1,"quest":8760,"target":21208}
 {"count":1,"kind":"item","n":1,"quest":8761,"target":21209}
-{"count":1,"kind":"kill","n":1,"quest":8762,"target":15664}
+{"count":1,"kind":"talk","n":1,"quest":8762,"target":15664}
 {"count":1,"kind":"item","n":2,"quest":8762,"target":21211}
 {"count":1,"kind":"item","n":1,"quest":8763,"target":8150}
 {"count":1,"kind":"item","n":1,"quest":8764,"target":21200}
@@ -4780,7 +4780,7 @@
 {"count":3,"kind":"item","n":1,"quest":92755,"target":11135}
 {"count":3000,"kind":"talk","n":2,"quest":92755,"target":92}
 {"kind":"item","n":1,"quest":92811,"target":254432}
-{"kind":"item","n":1,"quest":92812,"target":254432}
+{"count":5,"kind":"item","n":1,"quest":92812,"target":254432}
 {"count":1,"kind":"item","n":1,"quest":92814,"target":10008}
 {"count":3000,"kind":"talk","n":2,"quest":92814,"target":92}
 {"count":1,"kind":"item","n":1,"quest":92817,"target":5739}
@@ -4838,9 +4838,8 @@
 {"count":9000,"kind":"talk","n":2,"quest":93037,"target":92}
 {"count":1,"kind":"item","n":1,"quest":93041,"target":255945}
 {"count":9000,"kind":"talk","n":2,"quest":93041,"target":92}
-{"count":1,"kind":"kill","n":1,"quest":93044,"target":254930}
+{"count":1,"kind":"talk","n":1,"quest":93044,"target":253713}
 {"count":3,"kind":"item","n":2,"quest":93044,"target":255878}
-{"count":9000,"kind":"talk","n":3,"quest":93044,"target":92}
 {"count":1,"kind":"item","n":1,"quest":93045,"target":256061}
 {"count":1,"kind":"kill","n":2,"quest":93045,"target":253754}
 {"count":9000,"kind":"talk","n":3,"quest":93045,"target":92}
@@ -5399,9 +5398,9 @@
 {"count":3,"kind":"item","n":1,"quest":95156,"target":268536}
 {"count":10,"kind":"item","n":1,"quest":95162,"target":769}
 {"count":10,"kind":"event","n":1,"quest":95163}
-{"kind":"event","n":1,"quest":95165}
-{"kind":"event","n":2,"quest":95165}
-{"kind":"event","n":3,"quest":95165}
+{"count":1,"kind":"event","n":1,"quest":95165}
+{"count":1,"kind":"event","n":2,"quest":95165}
+{"count":1,"kind":"event","n":3,"quest":95165}
 {"count":10,"kind":"item","n":1,"quest":95183,"target":271892}
 {"count":8,"kind":"item","n":1,"quest":95184,"target":7964}
 {"count":1,"kind":"talk","n":1,"quest":95194,"target":260146}
@@ -5594,7 +5593,7 @@
 {"kind":"event","n":2,"quest":96204}
 {"count":1,"kind":"item","n":1,"quest":96222,"target":6077}
 {"count":5,"kind":"item","n":1,"quest":96241,"target":273001}
-{"kind":"item","n":1,"quest":96246,"target":273050}
+{"count":5,"kind":"item","n":1,"quest":96246,"target":273050}
 {"count":8,"kind":"item","n":1,"quest":96252,"target":273164}
 {"count":1,"kind":"kill","n":1,"quest":96255,"target":264306}
 {"count":10,"kind":"kill","n":1,"quest":96259,"target":264079}
@@ -6083,8 +6082,8 @@
 {"count":60,"kind":"item","n":1,"quest":99196,"target":2592}
 {"count":60,"kind":"item","n":1,"quest":99197,"target":4306}
 {"kind":"item","n":1,"quest":99198,"target":4338}
-{"kind":"item","n":1,"quest":99199,"target":14047}
-{"kind":"item","n":1,"quest":99200,"target":14047}
+{"count":60,"kind":"item","n":1,"quest":99199,"target":14047}
+{"count":20,"kind":"item","n":1,"quest":99200,"target":14047}
 {"count":1,"kind":"talk","n":1,"quest":99210,"target":276737}
 {"count":1,"kind":"talk","n":2,"quest":99210,"target":276779}
 {"count":1,"kind":"talk","n":3,"quest":99210,"target":276783}
@@ -6112,3 +6111,5 @@
 {"count":1,"kind":"item","n":1,"quest":99257,"target":286647}
 {"count":1,"kind":"kill","n":1,"quest":99258,"target":276401}
 {"count":1,"kind":"kill","n":1,"quest":99411,"target":277154}
+{"count":3,"kind":"event","n":1,"quest":100362}
+{"count":3,"kind":"event","n":1,"quest":100363}

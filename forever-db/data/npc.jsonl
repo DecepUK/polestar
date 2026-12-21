@@ -332,7 +332,7 @@
 {"faction_template":80,"id":543,"level_max":40,"level_min":40,"name":"Nalesette Wildbringer","rank":0,"subname":"Pet Trainer"}
 {"faction_template":18,"id":544,"level_max":22,"level_min":21,"name":"Murloc Nightcrawler","rank":0}
 {"faction_template":18,"id":545,"level_max":20,"level_min":19,"name":"Murloc Tidecaller","rank":0}
-{"faction_template":189,"id":547,"level_max":17,"level_min":15,"name":"Great Goretusk","rank":0}
+{"faction_template":189,"id":547,"level_max":17,"level_min":16,"name":"Great Goretusk","rank":0}
 {"faction_template":18,"id":548,"level_max":18,"level_min":17,"name":"Murloc Minor Tidecaller","rank":0}
 {"faction_template":34,"id":550,"level_max":15,"level_min":14,"name":"Defias Messenger","rank":0}
 {"faction_template":26,"id":564,"level_max":11,"level_min":10,"name":"Kobold Slave","rank":0}
@@ -13044,7 +13044,6 @@
 {"id":254826,"name":"Tattered Parachute"}
 {"id":254856,"name":"Angry Tome"}
 {"id":254915,"level_max":60,"level_min":60,"name":"Thisalee Crow","subname":"Druid of the Talon"}
-{"id":254930,"name":"[DNT] Kill Credit: Mulara spoken with"}
 {"id":254987,"name":"Horde Adventurer"}
 {"faction_template":35,"id":255002,"level_max":6,"level_min":5,"name":"Ryff","rank":0,"subname":"Hunter Trainer"}
 {"id":255003,"level_max":40,"level_min":40,"name":"Gimashi"}
