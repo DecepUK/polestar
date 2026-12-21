@@ -54,10 +54,10 @@ The release repack enables this option. --spawns on carries the heights of the N
 quest object spawns (<root>/data/forever spawnz.json, quests.json) that stand within a cell of
 another floor (the spawn field: a goal with no height beside one ends on its floor).
 
-usage: forge nav pack-mesh --mesh <dir> [--maps 0,1,2991] [--layers <dir>] [--grid <dir>] [--out <dir>] [--pmsh-out <dir>] [--telemetry <json>] [--overrides <json>] [--tier v4|v5] [--merge] [--no-drops] [--date YYYY-MM-DD] [--threads N] [--root <dir>]
+usage: forge nav pack-mesh --mesh <dir> [--maps 0,1,2991] [--layers <dir>] [--grid <dir>] [--out <dir>] [--pmsh-out <dir>] [--telemetry <json>] [--overrides <json>] [--tier v4|v5] [--merge] [--date YYYY-MM-DD] [--threads N] [--root <dir>]
 
 Compiles verified 3D navigation meshes (.wrng) and Polestar's clean overlays (roads, hubs, zones,
-WMO subzones, lifts, curated overrides, safe drops, Tier-2 Pareto macro portal graph + ALT) into
+WMO subzones, lifts, curated overrides, recorded drops, Tier-2 Pareto macro portal graph + ALT) into
 format-6 Polestar_Nav* Lua packs and optional .pmsh binary caches.
 
 usage: forge nav check [--out <addon dir>] [--root <dir>]
@@ -330,12 +330,12 @@ fn pack(args: &[String]) -> Result<(), Fail> {
 fn pack_mesh(args: &[String]) -> Result<(), Fail> {
 	let mut o = std::collections::HashMap::<String, String>::new();
 	let mut merge = false;
-	let mut synthesize_drops = true;
 	let mut it = args.iter();
 	while let Some(a) = it.next() {
 		match a.as_str() {
 			"--merge" => merge = true,
-			"--no-drops" => synthesize_drops = false,
+			// Older scripts explicitly disabled inferred drops. This is now unconditional.
+			"--no-drops" => {}
 			"--mesh" | "--maps" | "--layers" | "--grid" | "--out" | "--pmsh-out" | "--telemetry" | "--overrides" | "--tier" | "--date" | "--threads" | "--root" => {
 				let v = it.next().ok_or_else(|| usage(format!("{a} needs a value")))?;
 				o.insert(a.clone(), v.clone());
@@ -393,7 +393,6 @@ fn pack_mesh(args: &[String]) -> Result<(), Fail> {
 		maps: &maps,
 		tier,
 		merge,
-		synthesize_drops,
 		date: &date,
 		log: &log,
 	})?;

@@ -62,8 +62,14 @@ test('every shipped mesh drop has a safe direction, height and landing range', (
 	const fs = require('node:fs');
 	const { inflateSync } = require('node:zlib');
 	const nav = path.join(ADDONS, 'Polestar_Nav');
-	if (JSON.parse(fs.readFileSync(path.join(nav, 'PACK.json'))).format !== 6) return;
+	const pack = JSON.parse(fs.readFileSync(path.join(nav, 'PACK.json')));
+	if (pack.format !== 6) return;
+	const { overrides } = require('../data/navmesh-overrides.json');
 	for (const [map, dir] of [[0, nav + '_EK'], [1, nav + '_Kalimdor'], [2991, path.join(nav, 'Nav')]]) {
+		const stats = pack.maps[map].offMesh;
+		assert.equal(stats.dryDrops, 0, 'no inferred landings on dry ground');
+		assert.equal(stats.waterDrops, 0, 'no inferred landings in water');
+		const reviewed = overrides.filter(e => e.map === map && e.kind === 'drop_crowd');
 		let drops = 0;
 		for (const file of fs.readdirSync(dir).filter(name => name.startsWith(`Nav${map}_`) && name.endsWith('.lua'))) {
 			const match = /data\.packed\.offMesh = "([^"]*)"/.exec(fs.readFileSync(path.join(dir, file), 'latin1'));
@@ -78,6 +84,13 @@ test('every shipped mesh drop has a safe direction, height and landing range', (
 				const fall = links.readFloatLE(i+20) - links.readFloatLE(i+32);
 				const cap = type === 2 ? 14.57 : type === 3 ? 50 : (flags & 2) ? 58 : 52;
 				const at = `map ${map}, link ${i / 42}`;
+				// Hand-set high drops lack the recorded-player allowance.
+				// Both ends must match the same reviewed move within the packer's projection limits.
+				if (!(flags & 2)) {
+					const matches = (offset, [x, y, z]) => Math.hypot(links.readFloatLE(i+offset)-x, links.readFloatLE(i+offset+4)-y) <= 5.01
+						&& Math.abs(links.readFloatLE(i+offset+8)-z) <= 3.01;
+					assert.ok(type === 4 && reviewed.some(e => matches(12, e.from) && matches(24, e.to)), `${at} lacks a reviewed or recorded drop`);
+				}
 				assert.equal(flags & 1, 0, at);
 				assert.equal(Boolean(flags & 4), fall <= 5, at);
 				assert.ok(fall >= 2 && fall <= cap, `${at} falls ${fall} yd`);

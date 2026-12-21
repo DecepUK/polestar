@@ -58,7 +58,6 @@ pub struct PackMeshOpts<'a> {
 	pub maps: &'a [u32],
 	pub tier: PruneTier,
 	pub merge: bool,
-	pub synthesize_drops: bool,
 	pub date: &'a str,
 	pub log: &'a (dyn Fn(&str) + Sync),
 }
@@ -153,14 +152,12 @@ pub fn compile_continent(opts: &PackMeshOpts, map_id: u32, telemetry_doc: Option
 	let chokes = build_continent_chokepoints(opts.root, opts.grid_dir, area_table_path, map_id);
 
 	// Stage 5: Synthesize 100% Polestar-owned 42-byte off-mesh links.
-	let (offmesh_links, offmesh_stats) = build_offmesh(&mut mesh, opts.root, opts.grid_dir, area_table_path, opts.overrides_path, &chokes, tel, opts.synthesize_drops)?;
+	let (offmesh_links, offmesh_stats) = build_offmesh(&mut mesh, opts.root, opts.grid_dir, area_table_path, opts.overrides_path, &chokes, tel)?;
 	log(&format!(
-		"map {map_id}: off-mesh {} total (lifts={}, overrides={}, dryDrops={}, waterDrops={}, telStitches={}, telDrops={}) [{:.1}s]",
+		"map {map_id}: off-mesh {} total (lifts={}, overrides={}, telStitches={}, telDrops={}) [{:.1}s]",
 		offmesh_stats.total,
 		offmesh_stats.lifts,
 		offmesh_stats.overrides,
-		offmesh_stats.dry_drops,
-		offmesh_stats.water_drops,
 		offmesh_stats.telemetry_stitches,
 		offmesh_stats.telemetry_drops,
 		t0.elapsed().as_secs_f64()
@@ -582,7 +579,6 @@ mod tests {
 			maps: &[2991],
 			tier: PruneTier::V5,
 			merge: false,
-			synthesize_drops: true,
 			date: "2026-12-17",
 			log: &log,
 		};

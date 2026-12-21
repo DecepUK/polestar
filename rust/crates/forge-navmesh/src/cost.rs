@@ -27,7 +27,7 @@ pub const DEFAULT_SWIM_FACTOR: f64 = 3.0;
 pub const SAFE_FALL: f64 = 14.57;
 /// Non-lethal drop ceiling for player-recorded crowd drops (~80% HP max, strictly below ~65-69 yd lethal).
 pub const FALL_MAX: f64 = 58.0;
-/// Non-lethal drop ceiling for geometric auto-drops (~69% HP max, strictly below lethal).
+/// Non-lethal drop ceiling for hand-set high drops (~69% HP max, strictly below lethal).
 pub const GEO_DROP_MAX: f64 = 52.0;
 pub const FALL_MAX_WATER: f64 = 50.0;
 pub const FALL_COMFORT_FREE: f64 = 5.0;

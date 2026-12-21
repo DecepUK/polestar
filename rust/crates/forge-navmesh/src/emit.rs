@@ -354,8 +354,9 @@ pub fn emit_addon_pack(continents: &[CompiledContinent], opts: &crate::PackMeshO
 				"total": c.offmesh_stats.total,
 				"lifts": c.offmesh_stats.lifts,
 				"overrides": c.offmesh_stats.overrides,
-				"dryDrops": c.offmesh_stats.dry_drops,
-				"waterDrops": c.offmesh_stats.water_drops,
+				// Keep the format-6 counters for older pack readers. Both count inferred links only.
+				"dryDrops": 0,
+				"waterDrops": 0,
 				"telemetryStitches": c.offmesh_stats.telemetry_stitches,
 				"telemetryDrops": c.offmesh_stats.telemetry_drops,
 			}),
