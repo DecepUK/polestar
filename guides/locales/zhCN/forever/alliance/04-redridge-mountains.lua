@@ -39,7 +39,6 @@ return {
 
 	-- Step 6: Brother Paxton
 	-- {area:24} Northshire Abbey · {npc:1440} Milton Sheaf · {quest:344} Brother Paxton · {area:91} Tower of Azora
-	-- was: ["Quick stop north in {area:24} to hand {npc:1440}'s message to {quest:344} before heading east to Redridge."] = "先往北去一趟{area:24}，把{npc:1440}的口信带给{quest:344}，再向东前往赤脊山。"
 	["Quick stop north in {area:24} to hand {npc:1440}'s message to {quest:344} before heading east to the {area:91} and Redridge."] = "先往北到{area:24}，把{npc:1440}的口信带给{quest:344}，再往东去{area:91}和赤脊山。",
 	-- {quest:344} Brother Paxton · {area:24} Northshire Abbey
 	["{quest:344}, inside {area:24}"] = "{quest:344}，在{area:24}内",
@@ -241,38 +240,42 @@ return {
 	-- {object:31} Old Lion Statue
 	["The {object:31} stands at the valley's east edge."] = "{object:31}位于山谷东缘。",
 
-	-- Step 39: Looking Further
+	-- Step 39: Old Lion Statue: Looking Further
+	-- {quest:248} Looking Further · {area:2099} Stonewatch Keep
+	["{quest:248} is a group quest: level 24-27 Blackrock elites guard {area:2099} and the watch tower stairs. Skip it if you are alone."] = "",
+
+	-- Step 40: Looking Further
 	-- {area:2099} Stonewatch Keep
 	["West to the intact watch tower beside {area:2099} to leave the Glyph in the empty jar at the top. Careful: level 24-27 Blackrock elites guard the keep and the tower stairs — bring a friend or slip past carefully."] = "往西到{area:2099}旁那座完好的哨塔，把阿祖拉的铭文饰品放进塔顶的空罐子里。小心！堡垒和哨塔楼梯都有24-27级的黑石精英守卫，找个同伴一起去，或小心绕过去。",
 
-	-- Step 40: Stonewatch Keep
+	-- Step 41: Stonewatch Keep
 	-- {npc:334} Gath'Ilzogg
 	-- plural, as words: Blackrock Shadowcasters = {npc:436} Blackrock Shadowcaster
 	["The keep stands beside the tower. {npc:334} (elite) waits in the keep's top room with two guards and a dragon; Blackrock Shadowcasters (elite) and Sentries stand on its west side, so pull one at a time on the way in, and hug the right wall as you enter his room so you don't pull him at once. Elite: group up if you can."] = "要塞就在塔旁。{npc:334}（精英）与两名卫兵、一条龙待在要塞顶层房间里；黑石暗影法师（精英）和黑石哨兵分布在要塞西侧。进入时逐只引怪，进他的房间时紧贴右墙，免得立即引到他。这是精英任务，尽量组队。",
 
-	-- Step 41: Yowler
+	-- Step 42: Yowler
 	-- {area:95} Redridge Canyons · {area:997} Render's Valley · {npc:518} Yowler
 	-- plural, as words: Redridge Alphas = {npc:445} Redridge Alpha
 	["From the keep head back west along the lake's north shore and north up the {area:95}. Just south of {area:997}, {npc:518}, a level 25 gnoll, walks among the Redridge Alphas and Mystics."] = "从要塞沿湖北岸往西返回，再沿{area:95}向北。就在{area:997}南边，{npc:518}（25级豺狼人）在赤脊山兽王和赤脊山秘法师中间游荡。",
 
-	-- Step 42: Render's Valley
+	-- Step 43: Render's Valley
 	-- {area:95} Redridge Canyons · {area:997} Render's Valley · {area:69} Lakeshire
 	-- plural, as words: Blackrock Champions = {npc:435} Blackrock Champion
 	["From the keep head back west along the lake's north shore and north up the {area:95} to {area:997}; {area:69}'s hand-ins wait for Keeshan's escort, which ends there. Blackrock Champions camp in the valley."] = "从要塞沿湖北岸向西返回，再向北沿{area:95}进入{area:997}。{area:69}的任务留到护送基沙恩后再交，护送会在镇上结束。黑石勇士在山谷里扎营。",
 	-- {npc:435} Blackrock Champion
 	["{npc:435}, below ground"] = "{npc:435}：在地下",
 
-	-- Step 43: Corporal Keeshan
+	-- Step 44: Corporal Keeshan
 	-- {zone:1428} Burning Steppes · {area:69} Lakeshire
 	["Keeshan hides at the very north end of the valley, by the {zone:1428} border. Escort him down to {area:69}; Blackrock orcs ambush you on the way."] = "基沙恩下士躲在山谷最北端，靠近{zone:1428}边界。护送他下山回到{area:69}；途中会遭到黑石兽人伏击。",
 	-- {npc:349} Corporal Keeshan
 	["{npc:349}, below ground"] = "{npc:349}：在地下",
 
-	-- Step 44: Magistrate Solomon: Gath'Ilzogg
+	-- Step 45: Magistrate Solomon: Gath'Ilzogg
 	-- {npc:344} Magistrate Solomon
 	["{npc:344}, in the town hall"] = "{npc:344}，在市政厅",
 
-	-- Step 46: Back to Lakeshire
+	-- Step 47: Back to Lakeshire
 	-- {area:69} Lakeshire
 	["Back to {area:69}"] = "回到{area:69}",
 	-- {area:69} Lakeshire · {npc:900} Bailiff Conacher · {npc:344} Magistrate Solomon · {npc:382} Marshal Marris · {npc:341} Foreman Oslow · {npc:903} Guard Howe

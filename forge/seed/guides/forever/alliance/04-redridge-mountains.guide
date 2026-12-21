@@ -382,9 +382,15 @@ step Galardell Valley
 step A Watchful Eye
   tip The Old Lion Statue stands at the valley's east edge.
   turnin 94
+
+step Old Lion Statue: Looking Further
+  when group 248
+  tip Looking Further is a group quest: level 24-27 Blackrock elites guard Stonewatch Keep and the watch tower stairs. Skip it if you are alone.
   accept 248
 
 step Looking Further
+  when group 248
+  when onquest 248
   tip West to the intact watch tower beside Stonewatch Keep to leave the Glyph in the empty jar at the top. Careful: level 24-27 Blackrock elites guard the keep and the tower stairs — bring a friend or slip past carefully.
   turnin 248
 

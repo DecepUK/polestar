@@ -240,38 +240,42 @@ return {
 	-- {object:31} Old Lion Statue
 	["The {object:31} stands at the valley's east edge."] = "A {object:31} fica na borda leste do vale.",
 
-	-- Step 39: Looking Further
+	-- Step 39: Old Lion Statue: Looking Further
+	-- {quest:248} Looking Further · {area:2099} Stonewatch Keep
+	["{quest:248} is a group quest: level 24-27 Blackrock elites guard {area:2099} and the watch tower stairs. Skip it if you are alone."] = "",
+
+	-- Step 40: Looking Further
 	-- {area:2099} Stonewatch Keep
 	["West to the intact watch tower beside {area:2099} to leave the Glyph in the empty jar at the top. Careful: level 24-27 Blackrock elites guard the keep and the tower stairs — bring a friend or slip past carefully."] = "",
 
-	-- Step 40: Stonewatch Keep
+	-- Step 41: Stonewatch Keep
 	-- {npc:334} Gath'Ilzogg
 	-- plural, as words: Blackrock Shadowcasters = {npc:436} Blackrock Shadowcaster
 	["The keep stands beside the tower. {npc:334} (elite) waits in the keep's top room with two guards and a dragon; Blackrock Shadowcasters (elite) and Sentries stand on its west side, so pull one at a time on the way in, and hug the right wall as you enter his room so you don't pull him at once. Elite: group up if you can."] = "A fortaleza fica ao lado da torre. {npc:334} (elite) espera na sala do alto da fortaleza com dois guardas e um dragão; Lança-sombras Rocha Negra (elite) e Sentinelas Rocha Negra ficam no lado oeste, então puxe um de cada vez na subida e vá rente à parede direita ao entrar na sala dele para não puxá-lo de uma vez. Elite: forme grupo se puder.",
 
-	-- Step 41: Yowler
+	-- Step 42: Yowler
 	-- {area:95} Redridge Canyons · {area:997} Render's Valley · {npc:518} Yowler
 	-- plural, as words: Redridge Alphas = {npc:445} Redridge Alpha
 	["From the keep head back west along the lake's north shore and north up the {area:95}. Just south of {area:997}, {npc:518}, a level 25 gnoll, walks among the Redridge Alphas and Mystics."] = "Da fortaleza, volte para oeste pela margem norte do lago e ao norte pelo {area:95}. Logo ao sul de {area:997}, {npc:518}, um gnoll de nível 25, anda entre os Machos-alfa e os Místicos de Cristarrubra.",
 
-	-- Step 42: Render's Valley
+	-- Step 43: Render's Valley
 	-- {area:95} Redridge Canyons · {area:997} Render's Valley · {area:69} Lakeshire
 	-- plural, as words: Blackrock Champions = {npc:435} Blackrock Champion
 	["From the keep head back west along the lake's north shore and north up the {area:95} to {area:997}; {area:69}'s hand-ins wait for Keeshan's escort, which ends there. Blackrock Champions camp in the valley."] = "Da fortaleza, volte para oeste pela margem norte do lago e ao norte pelo {area:95} até {area:997}; as entregas de {area:69} esperam a escolta de Keeshan, que termina lá. Campeões Rocha Negra acampam no vale.",
 	-- {npc:435} Blackrock Champion
 	["{npc:435}, below ground"] = "{npc:435}, no subterrâneo",
 
-	-- Step 43: Corporal Keeshan
+	-- Step 44: Corporal Keeshan
 	-- {zone:1428} Burning Steppes · {area:69} Lakeshire
 	["Keeshan hides at the very north end of the valley, by the {zone:1428} border. Escort him down to {area:69}; Blackrock orcs ambush you on the way."] = "Keeshan se esconde no extremo norte do vale, na divisa com {zone:1428}. Escolte-o até {area:69}; orcs Rocha Negra emboscam vocês no caminho.",
 	-- {npc:349} Corporal Keeshan
 	["{npc:349}, below ground"] = "{npc:349}, no subterrâneo",
 
-	-- Step 44: Magistrate Solomon: Gath'Ilzogg
+	-- Step 45: Magistrate Solomon: Gath'Ilzogg
 	-- {npc:344} Magistrate Solomon
 	["{npc:344}, in the town hall"] = "{npc:344}, na prefeitura",
 
-	-- Step 46: Back to Lakeshire
+	-- Step 47: Back to Lakeshire
 	-- {area:69} Lakeshire
 	["Back to {area:69}"] = "De volta a {area:69}",
 	-- {area:69} Lakeshire · {npc:900} Bailiff Conacher · {npc:344} Magistrate Solomon · {npc:382} Marshal Marris · {npc:341} Foreman Oslow · {npc:903} Guard Howe

@@ -4024,3 +4024,25 @@ test('Dun Morogh (#6683): Frostmane Hold complete 287 carries explicit cave-inte
 	);
 	assert.match(seedText, /complete 287 @21\.3,54\.2/, 'seed 01-dun-morogh.guide should pin complete 287 to @21.3,54.2');
 });
+
+// Redridge Mountains: Looking Further (248, type 1 group quest) hands in at the top of Stonewatch Keep's
+// watch tower among level 24-27 Blackrock elites; gate both its accept and hand-in behind `when group 248`
+// so solo players with Group Quests off are not routed into Stonewatch Keep.
+test('04-redridge-mountains: Looking Further (248) is gated behind when group 248', () => {
+	const files = [
+		path.join(OFFICIAL_DIR, 'forever', 'alliance', '04-redridge-mountains.guide'),
+		path.join(__dirname, '..', 'forge', 'seed', 'guides', 'forever', 'alliance', '04-redridge-mountains.guide'),
+	];
+	for (const file of files) {
+		const steps = fs.readFileSync(file, 'utf8').split(/\n(?=step )/);
+		const acceptStep = steps.find((s) => /^\s+accept 248\b/m.test(s));
+		const turninStep = steps.find((s) => /^\s+turnin 248\b/m.test(s));
+		assert.ok(acceptStep, `${file}: has accept 248`);
+		assert.ok(turninStep, `${file}: has turnin 248`);
+		assert.match(acceptStep, /^\s+when group 248\b/m, `${file}: accept 248 step is gated by when group 248`);
+		assert.match(turninStep, /^\s+when group 248\b/m, `${file}: turnin 248 step is gated by when group 248`);
+		assert.match(turninStep, /^\s+when onquest 248\b/m, `${file}: turnin 248 step checks when onquest 248`);
+	}
+	const rf = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'route-fixes.json'), 'utf8'));
+	assert.ok(rf.deliberate.group.some((r) => r.q === 248 && r.size >= 2), 'route-fixes deliberate.group records quest 248');
+});

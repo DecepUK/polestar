@@ -9762,6 +9762,11 @@
 				"q": 872,
 				"size": 3,
 				"why": "Horde 0.4.3 route round (#3145): The Disruption Ends sends players of about 16-17 back into the Razormane camp's eastern half, where Kreenig Snarlsnout has 7 elite Flesheater and Berserker (18-19) spawns within a map unit and every Defender and Geomancer spawn is 0.1-1.0 units from an elite. Players' recordings: of 19 people on 0.4.x who handed it in, 5 died in the camp while following the guide (3 of them at 19-20, on the quest's own step). A group choice with the house's elite tip (1050 XP, no follow-up); Disrupt the Attacks (871, the western half) stays solo with its tip."
+			},
+			{
+				"q": 248,
+				"size": 2,
+				"why": "Alliance Redridge Mountains (04-redridge-mountains): Forever's quest data marks Looking Further (248) as a group quest (type 1), and its hand-in jar stands at the top of the intact watch tower inside Stonewatch Keep among level 24-27 Blackrock elites (#6021). Gate both its accept at the Old Lion Statue and its hand-in behind `when group 248` so solo players with Group Quests turned off are not routed through Stonewatch Keep."
 			}
 		]
 	},
