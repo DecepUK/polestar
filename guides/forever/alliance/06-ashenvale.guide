@@ -116,7 +116,7 @@ step The Ruins of Stardust
   collect 5494 quest 1034 @33.3,67.7      -- Handful of Stardust
 
 step Ilkrud Magthrull
-  tip From the Ruins of Stardust head north-west to the Fire Scar Shrine and go in from the east side: Ilkrud and his guards hold a hill inside it. Pull his guards first.
+  tip From the Ruins of Stardust head north-west to the Fire Scar Shrine and go in from the east side: Ilkrud and his guards hold a hill inside it. Careful: two Felslayers (22-23) stand right beside Ilkrud (24), a caster who summons voidwalkers once he is below half health. Pull the Felslayers away one at a time first, then interrupt Ilkrud or kill him fast. If your class struggles at this level, bring a friend.
   collect 5533 quest 973                  -- Ilkrud Magthrull's Tome
 
 step Shrine of Aessina
@@ -152,6 +152,7 @@ step Ruuzel
 
 step Blackfathom Deeps
   when dungeon "Blackfathom Deeps"
+  when level>=25.2
   when onquest 1275
   zone Ashenvale
   tip Blackfathom Deeps is a dungeon for a group of five, about levels 22 to 30, and a full run takes about an hour. The way in is the sunken ruins at the north end of the strand: go down the stairs into the pit, swim through the tunnels under the wall, past the blue crystals, to the portal.
@@ -370,6 +371,14 @@ step Thelgen Rock
   tip Cave Stalkers and Leech Stalkers fill Thelgen Rock, the cave south-east of the excavation site. Careful: Highland Lurkers and Horrors, level 28 elites, walk the same cave among them: pull the stalkers one at a time and keep clear of the elites.
   collect 280319 quest 98282              -- Unruptured Stalker Gland
 
+step The Algaz Gauntlet
+  when onquest 455
+  zone Wetlands
+  tip South from Thelgen Rock to the Dun Algaz pass for Dragonmaw Scouts and Grunts (19-21), then head north-east to the Mosshide gnolls. Valstag Ironjaw takes the hand-in back in Menethil Keep.
+  kill 2103 quest 455.1 @47.8,75.8 map 1437 -- Dragonmaw Scout
+  kill 2102 quest 455.2 @47.5,75.5 map 1437 -- Dragonmaw Grunt
+  complete 455 @53.7,70.3 map 1437        -- Traverse Dun Algaz
+
 step The Mosshide gnolls
   tip Mosshide Gnolls and Mongrels hold the hills south-east of the Green Belt.
   kill 1007 quest 276                     -- Mosshide Gnoll
@@ -398,6 +407,12 @@ step Menethil
   turnin 484                              -- James Halloran
   turnin 279                              -- Karl Boran, on the pier
   vendor nearest
+
+step Valstag Ironjaw
+  when complete 455
+  zone Wetlands
+  tip Valstag Ironjaw stands inside Menethil Keep, right beside your Spoils of War hand-in.
+  turnin 455                              -- Valstag Ironjaw
 
 # ---------------------------------------------------------------- Ironforge
 

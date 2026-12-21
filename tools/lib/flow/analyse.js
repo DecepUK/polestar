@@ -22,7 +22,11 @@ const REVISIT_S = 20 * 60;   // hub revisits
 const EARLY_S = 60 * 60;          // a pick-up made this long before the quest's first work is early
 const CARRY_FAR_S = 120 * 60;     // a quest held across a guide's end this long is carried far ...
 const CARRY_FAR_SPAN = 3;         // ... and so is one held through a whole guide (accepted and handed in 3+ guides apart)
+const UNNECESSARY_CARRY_SPAN = 4; // carried across 3+ guide transitions with giver revisited before work or turn-in
+const EXTREME_CARRY_SPAN = 6;     // carried across 5+ guide transitions
 const DETOUR_YD = 60.0;           // a stop whose detour is longer than this is a trip of its own
+const THIN_ROUND_TRIP_YD = 150.0; // origin and exit destination within this count as a round-trip
+const ZONE_BOUNCE_YD = 1000.0;    // walk-only A -> B -> A bounce threshold (excludes border straddling)
 
 // Python-like text of a value (None for a missing one), so labels read the same as the audit's earlier output.
 const py = (v) => (v == null ? 'None' : String(v));
@@ -563,9 +567,150 @@ function analyse(w, quests, proj) {
 		reversals: revs, retrace_g: retraceG, walked_g: walkedG, hubv, log_max: logMax, log_by_gid: logByGid, stops: stops.length,
 		stop_list: stops,
 	};
+	res.thin_transport = transportVisits(w);
+	const zb = zoneBounces(w);
+	res.zone_bounces = zb.bounces;
+	res.zone_hops = zb.hops;
 	res.org = organise(w, quests);
 	res.dng = dungeonFlow(w, res);
 	return res;
+}
+
+// Transport-bounded thin visits: segments entered via fly/tele and exited via fly/tele that touch
+// exactly one distinct non-optional quest (pure 0-quest transit hubs or training-only stops are
+// excluded). A return to the same hub (within THIN_ROUND_TRIP_YD) or same zone is flagged as a
+// thin round-trip.
+function transportVisits(w) {
+	const E = w.entries;
+	const bounds = [];
+	for (let i = 1; i < E.length; i++) {
+		const e = E[i];
+		if ((e.mode === 'fly' || e.mode === 'tele') && e.goal.t !== 'die' && (e.move_s || 0) > 0) bounds.push(i);
+	}
+	const out = [];
+	for (let k = 0; k < bounds.length - 1; k++) {
+		const a = bounds[k], b = bounds[k + 1];
+		const qSet = new Set();
+		let firstQ = null;
+		for (let i = a; i < b; i++) {
+			const e = E[i];
+			if (e.goal.quest != null && !e.goal.optional) {
+				qSet.add(e.goal.quest);
+				if (!firstQ) firstQ = e;
+			}
+		}
+		if (qSet.size !== 1) continue;
+		let originPos = null, originZone = null;
+		for (let p = a - 1; p >= 0; p--) {
+			if (E[p].pos != null) {
+				originPos = E[p].pos;
+				if (E[p].zone != null) originZone = E[p].zone;
+				break;
+			}
+		}
+		if (originZone == null) {
+			for (let p = a - 1; p >= 0; p--) if (E[p].zone != null) { originZone = E[p].zone; break; }
+		}
+		const midPos = firstQ.pos || E[a].pos;
+		const midZone = firstQ.zone || E[a].zone;
+		let destPos = E[b].pos;
+		if (destPos == null) {
+			const nextBound = k + 2 < bounds.length ? bounds[k + 2] : E.length;
+			for (let m = b + 1; m < nextBound; m++) if (E[m].pos != null) { destPos = E[m].pos; break; }
+		}
+		let destZone = E[b].goal.map != null && E[b].zone != null ? E[b].zone : null;
+		if (destZone == null && b + 1 < E.length && E[b + 1].zone != null && (E[b + 1].mode === 'walk' || (E[b].pos != null && E[b + 1].pos != null && dist(E[b].pos, E[b + 1].pos) <= 250))) {
+			destZone = E[b + 1].zone;
+		}
+		if (destZone == null) destZone = E[b].zone || null;
+		const leftOrigin = (originPos != null && midPos != null && dist(originPos, midPos) > THIN_ROUND_TRIP_YD) ||
+			(originZone != null && midZone != null && originZone !== midZone);
+		const roundTrip = leftOrigin && (
+			(originPos != null && destPos != null && dist(originPos, destPos) <= THIN_ROUND_TRIP_YD) ||
+			(originZone != null && destZone != null && midZone != null && originZone === destZone && midZone !== originZone)
+		);
+		const costMin = pyRound(((E[a].move_s || 0) + (E[b].move_s || 0)) / 60, 1);
+		out.push({
+			type: roundTrip ? 'thin-round-trip' : 'thin-transport-visit',
+			gid: firstQ.gid,
+			step: firstQ.step,
+			zone: firstQ.zone,
+			quest: firstQ.goal.quest,
+			title: firstQ.goal.title ?? null,
+			entry_mode: E[a].mode,
+			exit_mode: E[b].mode,
+			origin_zone: originZone || null,
+			dest_zone: destZone || null,
+			round_trip: roundTrip,
+			cost_min: costMin,
+			_entry_idx: a,
+			_exit_idx: b,
+			_entry_s: E[a].move_s || 0,
+			_exit_s: E[b].move_s || 0,
+		});
+	}
+	return out;
+}
+
+// Zone transitions (`hops`) and A -> B -> A triples (`bounces`) within a single guide: counts when
+// entering/exiting B uses fly/tele, or when B touches <= 2 distinct quests and travel into + out
+// of B exceeds ZONE_BOUNCE_YD (excluding natural border straddling).
+function zoneBounces(w) {
+	const E = w.entries;
+	const hops = new Counter();
+	const bounces = [];
+	const byGuide = new Map();
+	for (const e of E) {
+		if (!byGuide.has(e.gid)) byGuide.set(e.gid, []);
+		byGuide.get(e.gid).push(e);
+	}
+	const legYd = (u, v) => {
+		let walkYd = 0;
+		for (let m = u + 1; m <= v; m++) if (E[m].mode === 'walk') walkYd += (E[m].move_s || 0) * WALK_YPS;
+		const straight = E[u].pos != null && E[v].pos != null ? dist(E[u].pos, E[v].pos) : 0;
+		return Math.max(walkYd, straight);
+	};
+	for (const [gid, ge] of byGuide) {
+		const runs = [];
+		for (const e of ge) {
+			if (e.zone == null || e.pos == null || e.goal.t === 'fly' || e.goal.t === 'hearth') continue;
+			const last = runs[runs.length - 1];
+			if (last && last.zone === e.zone) {
+				last.lastIdx = e.i;
+				last.lastStep = e.step;
+				if (e.goal.quest != null && !e.goal.optional) last.quests.add(e.goal.quest);
+			} else {
+				const qs = new Set();
+				if (e.goal.quest != null && !e.goal.optional) qs.add(e.goal.quest);
+				runs.push({ zone: e.zone, firstIdx: e.i, lastIdx: e.i, firstStep: e.step, lastStep: e.step, quests: qs });
+			}
+		}
+		if (runs.length > 1) hops.add(gid, runs.length - 1);
+		for (let t = 1; t < runs.length - 1; t++) {
+			const A = runs[t - 1], B = runs[t], A2 = runs[t + 1];
+			if (A.zone !== A2.zone || B.zone === A.zone) continue;
+			let viaTransport = false;
+			for (let m = A.lastIdx + 1; m <= B.firstIdx; m++) if (E[m].mode === 'fly' || E[m].mode === 'tele') { viaTransport = true; break; }
+			if (!viaTransport) {
+				for (let m = B.lastIdx + 1; m <= A2.firstIdx; m++) if (E[m].mode === 'fly' || E[m].mode === 'tele') { viaTransport = true; break; }
+			}
+			const travelYd = legYd(A.lastIdx, B.firstIdx) + legYd(B.lastIdx, A2.firstIdx);
+			if (viaTransport || (B.quests.size <= 2 && travelYd > ZONE_BOUNCE_YD)) {
+				bounces.push({
+					type: 'zone-bounce',
+					gid,
+					step: B.firstStep,
+					return_step: A2.firstStep,
+					zone: A.zone,
+					bounce_zone: B.zone,
+					via_transport: viaTransport,
+					quests: B.quests.size,
+					yd: Number.isFinite(travelYd) ? pyRound(travelYd) : null,
+				});
+			}
+		}
+	}
+	return { bounces, hops };
 }
 
 // How organised the branch's quests are. Per quest taken: where it was picked up, first worked (its first objective
@@ -584,24 +729,53 @@ function organise(w, quests) {
 		const q = e.goal.quest;
 		if (q != null && OBJ_TYPES.has(e.goal.t) && !firstWork.has(q)) firstWork.set(q, e.i);
 	}
-	const carried = [], early = [], never = [];
+	const carried = [], early = [], never = [], unnecessary = [];
+	let maxCarrySpan = 0;
 	for (const [q, ia] of w.acceptAt) {
 		const ea = E[ia];
 		const qd = quests[String(q)] || {};
 		const base = { quest: q, title: ea.goal.title ?? null, gid: ea.gid, step: ea.step, zone: ea.zone, dng: ea.dng || null, lv: ea.lv ?? null };
 		const it = w.turninAt.get(q);
+		const iw = firstWork.get(q);
 		if (it === undefined) {
 			never.push(base);
 		} else if (E[it].gid !== ea.gid) {
 			const et = E[it];
 			const span = order.get(et.gid) - order.get(ea.gid) + 1;
 			const held = et.t0 - ea.t1;
+			if (span > maxCarrySpan) maxCarrySpan = span;
 			carried.push({
 				...base, to_gid: et.gid, to_step: et.step, span, min: pyRound(held / 60, 1),
-				far: span >= CARRY_FAR_SPAN || held >= CARRY_FAR_S, crumb: !truthy(qd.objectives) && !firstWork.has(q),
+				far: span >= CARRY_FAR_SPAN || held >= CARRY_FAR_S, extreme: span >= EXTREME_CARRY_SPAN,
+				crumb: !truthy(qd.objectives) && !firstWork.has(q),
 			});
+			if (span >= UNNECESSARY_CARRY_SPAN) {
+				const limitIdx = iw !== undefined && iw > ia && iw < it ? iw : it;
+				const eaOrd = order.get(ea.gid);
+				const limOrd = order.get(E[limitIdx].gid);
+				let revisit = null;
+				for (let k = ia + 1; k < limitIdx; k++) {
+					const ek = E[k];
+					const ekOrd = order.get(ek.gid);
+					if (ekOrd <= eaOrd || ekOrd > limOrd) continue;
+					const sameNpc = ea.goal.npc != null && ek.goal.npc === ea.goal.npc;
+					const nearGiver = ea.pos != null && ek.pos != null && dist(ea.pos, ek.pos) <= HUB;
+					if (sameNpc || nearGiver) revisit = ek;
+				}
+				if (revisit) {
+					unnecessary.push({
+						...base,
+						to_gid: et.gid,
+						to_step: et.step,
+						revisit_gid: revisit.gid,
+						revisit_step: revisit.step,
+						span,
+						min: pyRound(held / 60, 1),
+						same_npc: ea.goal.npc != null && revisit.goal.npc === ea.goal.npc,
+					});
+				}
+			}
 		}
-		const iw = firstWork.get(q);
 		if (iw !== undefined && iw > ia && E[iw].t0 - ea.t1 >= EARLY_S) {
 			early.push({
 				...base, work_gid: E[iw].gid, work_step: E[iw].step, min: pyRound((E[iw].t0 - ea.t1) / 60, 1),
@@ -637,7 +811,7 @@ function organise(w, quests) {
 	const t0 = ev.length ? ev[0][0] : 0.0;
 	const logMeanG = {};
 	for (const [gid, [a, b]] of spanG) logMeanG[gid] = pyRound(meanOver(a, b), 1);
-	return { carried, early, never, log_mean: pyRound(meanOver(t0, w.endT), 1), log_mean_g: logMeanG };
+	return { carried, early, never, unnecessary, max_carry_span: maxCarrySpan, log_mean: pyRound(meanOver(t0, w.endT), 1), log_mean_g: logMeanG };
 }
 
 // With dungeons in the route (`dungeons`), what the dungeon steps (`when dungeon`) cost the walk.
@@ -723,4 +897,4 @@ function dungeonFlow(w, r) {
 	return { excursions: exc, carry };
 }
 
-module.exports = { analyse, organise, dungeonFlow, goalLabel, openPath, cluster, Grid, samples, EARLY_S, CARRY_FAR_S, CARRY_FAR_SPAN, DETOUR_YD, WALK_YPS };
+module.exports = { analyse, organise, dungeonFlow, transportVisits, zoneBounces, goalLabel, openPath, cluster, Grid, samples, EARLY_S, CARRY_FAR_S, CARRY_FAR_SPAN, UNNECESSARY_CARRY_SPAN, EXTREME_CARRY_SPAN, DETOUR_YD, THIN_ROUND_TRIP_YD, ZONE_BOUNCE_YD, WALK_YPS };

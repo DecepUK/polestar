@@ -136,13 +136,28 @@ function placeName(goal) {
 }
 
 // A goal's area ID, or undefined: the one area its place name stands for, in
-// the zone of its map when it has one.
+// the zone of its map when it has one. For `enter`, when an instance map holds
+// two areas with the same name (City of Dalaran: 16544 RuinsofDalaran, which
+// owns the dungeon's subareas, vs 16560 CityofDalaran), take the parent area.
 function goalArea(data, goal) {
 	const name = placeName(goal);
 	if (!name || !data.areas) return undefined;
 	const zone = goal.map !== undefined ? data.zone(goal.map) : null;
 	const area = areaNamed(data.areas, name, zone && zone.areaId);
-	return area ? area.id : undefined;
+	if (area) return area.id;
+	if (goal.t === 'enter') {
+		const list = data.areas.byName.get(name.trim().toLowerCase()) || [];
+		if (list.length > 1) {
+			const c = list[0].c;
+			if (c !== 0 && c !== 1 && list.every((a) => a.c === c)) {
+				const parents = new Set();
+				for (const a of data.areas.byId.values()) if (a.parent) parents.add(a.parent);
+				const primary = list.filter((a) => parents.has(a.id));
+				if (primary.length === 1) return primary[0].id;
+			}
+		}
+	}
+	return undefined;
 }
 
 // A getfp's or fly's taxi node ID, or undefined: the node of its flight master
@@ -162,15 +177,20 @@ function goalNode(data, goal, sides) {
 }
 
 // The one learnable taxi node whose name or town is `location` (ignoring
-// case) and that serves every faction in `sides`, or null.
+// case) and that serves every faction in `sides`, or null. With none, the
+// one whose town starts with it as whole words: imported guides write
+// "Chillwind" for "Chillwind Camp, Western Plaguelands".
 function namedNode(nodes, location, sides) {
 	const want = location.trim().toLowerCase();
 	const mask = (sides || []).reduce((m, s) => m | (SIDE_MASK[s] || 0), 0);
-	const named = nodes.filter((n) => {
+	const usable = nodes.filter((n) => learnable(n) && (n.faction & mask) === mask);
+	const named = usable.filter((n) => {
 		const full = String(n.name).toLowerCase();
-		return learnable(n) && (full === want || town(full) === want) && (n.faction & mask) === mask;
+		return full === want || town(full) === want;
 	});
-	return named.length === 1 ? named[0] : null;
+	if (named.length) return named.length === 1 ? named[0] : null;
+	const words = usable.filter((n) => town(String(n.name).toLowerCase()).startsWith(`${want} `));
+	return words.length === 1 ? words[0] : null;
 }
 
 // A getfp's flight master, or null: the npc of the one taxi node (travel.json)

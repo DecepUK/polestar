@@ -121,19 +121,22 @@ and finer evidence for local walks. Thank you, Leffe.
 Use the reviewed **derived** format-5 pack, not an installed copy of the
 regional addons. Its `Polestar_Nav/PACK.json` is the input manifest. The two
 continent folders and `Polestar_Nav/Nav` each also contain a derived
-`TerminalGround.lua`. Keep that input outside the checkout. No client archives,
-unprocessed navigation maps, recordings or router scripts are import inputs.
+`TerminalGround.lua`. Keep that input outside the checkout. Set `NAV_GRID`
+to the matching walking grid used to pack the maps.
 
 From a checkout with the destination addon's TOC headers present, run:
 
 ```sh
-node tools/lib/nav/import-regions.js "$DERIVED_ADDONS" addon
+node tools/lib/nav/import-regions.js "$DERIVED_ADDONS" addon "$NAV_GRID"
 forge nav check
 ```
 
 The importer pins the source manifest and all three sidecars by SHA-256 and
 checks every source part against the manifest. It groups existing compressed
-pages by region without rebaking geometry. `Polestar_Nav/PACK.json` records
+pages by region. The grid supplies the smaller walking cells used to trace
+turns onto and off the lift landings and to check room around walls in
+passes and at zone crossings. An import without the grid argument
+omits both additions. `Polestar_Nav/PACK.json` records
 the pins, resulting data hashes and loader hashes. Run over a 0.4.2 checkout,
 it also deletes that release's 127 `Polestar_Nav_R*` region folders once each
 matches the hashes 0.4.2's `PACK.json` pinned.
@@ -151,6 +154,27 @@ string in its continent's folder: `Region<map>_<row>_<col>.lua` in
 `Polestar_Nav/Nav`. The router unpacks a region into its pages the first time
 a walk needs one of them and drops the string; a cost search need not unpack
 both of a sector's regions.
+
+## Sefu's Swiftpath 3D navigation meshes (maps format 6)
+
+Polestar's format-6 3D convex-polygon navigation router (`Nav3D/*.lua`,
+`Routing/Backend.lua`) and offline mesh compiler (`rust/crates/forge-navmesh/`,
+`forge nav pack-mesh`) compile walkable 3D polygon surfaces from the
+[Swiftpath](https://github.com/Sefurio/swiftpath-opensource) `v1.0-navmesh-maps`
+release by **Sefu / Joey** ([Sefurio](https://github.com/Sefurio), commit
+`3b7443b312d357923e8834931f9c6f4934cc07c4`, GPL-3.0, Copyright (C) 2026 Joey),
+used with permission under GPL-3.0. Thank you, Sefu.
+
+Only the three SHA-256-pinned `.wrng` geometry binaries (`karte_0_alle.wrng`,
+`karte_1_alle.wrng` and `karte_2991_alle.wrng`, pinned in
+`rust/crates/forge-navmesh/src/verify.rs`) are consumed as build inputs. All
+raw off-mesh jumps are stripped on ingest; roads, hostile hubs, indoor/WMO
+areas, zone grids, lifts, safe ledge drops, overrides
+(`data/navmesh-overrides.json`), macro portal graphs and aggregate player
+telemetry overlays are built solely by Polestar. Nothing from Swiftpath's
+guides, quests, items, JSON data tables or Lua router is copied or shipped.
+The underlying Recast/Detour convex polygon navigation mesh representation is
+by Mikko Mononen (zlib licence).
 
 ## With Shortest Path Forever installed too
 

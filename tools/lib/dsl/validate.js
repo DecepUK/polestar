@@ -483,6 +483,44 @@ function checkChosenAllOptional(g, diag) {
 	}
 }
 
+// A single step with two or more non-optional flights for the same character
+// and at most one distinct quest: a thin flight round-trip or hop that
+// usually belongs combined with another visit. A warning.
+function checkSameStepRoundTripFlights(g, diag) {
+	const gl = guideLayer(g);
+	for (const step of g.steps) {
+		const flies = step.goals.filter((goal) => goal.t === 'fly' && !goal.optional);
+		if (flies.length < 2) continue;
+		const flyChars = flies.map((goal) => ({ goal, chars: characters([gl, step._only, goal._only]) }));
+		const counts = new Map();
+		for (const f of flyChars) for (const k of f.chars) counts.set(k, (counts.get(k) || 0) + 1);
+		const shared = new Set([...counts].filter(([, n]) => n >= 2).map(([k]) => k));
+		if (!shared.size) continue;
+		let thinFlies = 0;
+		let thinQuests = Infinity;
+		const questGoals = step.goals
+			.filter((goal) => goal.quest !== undefined && !goal.optional)
+			.map((goal) => ({ quest: goal.quest, chars: characters([gl, step._only, goal._only]) }));
+		for (const k of shared) {
+			const qs = new Set();
+			for (const qg of questGoals) if (qg.chars.has(k)) qs.add(qg.quest);
+			if (qs.size <= 1 && (qs.size < thinQuests || (qs.size === thinQuests && counts.get(k) > thinFlies))) {
+				thinQuests = qs.size;
+				thinFlies = counts.get(k);
+			}
+		}
+		if (thinQuests <= 1) {
+			const first = flyChars.find((f) => meets(shared, f.chars)).goal;
+			diag.warn(
+				g._ast.file,
+				first._line,
+				`step "${step.title || ''}" has ${thinFlies} \`fly\` goals with only ${thinQuests} quest${thinQuests === 1 ? '' : 's'}: thin flight round-trip`,
+				'combine this stop with another visit to that hub or defer the hand-in to a later pass',
+			);
+		}
+	}
+}
+
 function validateGuides(guides, data, diag) {
 	const byId = new Map();
 	for (const g of guides) {
@@ -585,6 +623,9 @@ function validateGuides(guides, data, diag) {
 	// An abandon ends the quest for the guide like a turn-in, but leaves it neither in the log nor done.
 	const QUEST_ENDS = new Set(['accept', 'turnin', 'abandon']);
 	const closes = (goal) => goal.t === 'turnin' || goal.t === 'abandon';
+	const HARD_CLOSE_GATES = new Set(['rep', 'group', 'dungeon']);
+	const hardGatesOf = (step) => new Set((step.when || []).filter((w) => !w.neg && HARD_CLOSE_GATES.has(w.k)).map((w) => w.k));
+	const whenCompleteOf = (step, q) => (step.when || []).some((w) => !w.neg && w.k === 'complete' && [].concat(w.q).map(Number).includes(q));
 	const questGoalMemo = new Map();
 	const questGoals = (g) => {
 		if (!questGoalMemo.has(g.id)) {
@@ -592,15 +633,56 @@ function validateGuides(guides, data, diag) {
 			const list = [];
 			for (const { step, goal } of goalsOf(g)) {
 				if (goal.quest === undefined || !QUEST_ENDS.has(goal.t)) continue;
-				list.push({ goal, chars: characters([gl, step._only, goal._only], data.quest(goal.quest)) });
+				list.push({ step, goal, chars: characters([gl, step._only, goal._only], data.quest(goal.quest)) });
 			}
 			questGoalMemo.set(g.id, list);
 		}
 		return questGoalMemo.get(g.id);
 	};
+	const objGoalMemo = new Map();
+	const objGoals = (g) => {
+		if (!objGoalMemo.has(g.id)) {
+			const gl = guideLayer(g);
+			const map = new Map();
+			for (const { step, goal } of goalsOf(g)) {
+				if (goal.quest === undefined || !(goal.t === 'complete' || OBJECTIVE_VERBS.has(goal.t))) continue;
+				if (!map.has(goal.quest)) map.set(goal.quest, []);
+				map.get(goal.quest).push({
+					step,
+					goal,
+					optional: Boolean(goal.optional || step.optional),
+					chars: characters([gl, step._only, goal._only], data.quest(goal.quest)),
+				});
+			}
+			objGoalMemo.set(g.id, map);
+		}
+		return objGoalMemo.get(g.id);
+	};
 	const successors = (g) => (g.nextChoices || (g.next ? [g.next] : [])).map((id) => byId.get(id)).filter(Boolean);
+	const descendants = (g) => {
+		const out = [];
+		const seen = new Set([g.id]);
+		const stack = [...successors(g)];
+		while (stack.length) {
+			const cur = stack.pop();
+			if (seen.has(cur.id)) continue;
+			seen.add(cur.id);
+			out.push(cur);
+			stack.push(...successors(cur));
+		}
+		return out;
+	};
 	// Characters for whom every route from the start of guide h turns quest q
 	// in (null: every character, for a loop back into a guide being walked).
+	// The characters that can follow guide g (its faction, races and classes), cached per guide.
+	const followMemo = new Map();
+	const followers = (g) => {
+		if (!followMemo.has(g.id)) followMemo.set(g.id, characters([guideLayer(g)]));
+		return followMemo.get(g.id);
+	};
+	// Characters for whom every route from the start of guide h turns quest q in (null: every character,
+	// for a loop back into a guide being walked). A character's routes go on only through the guides after h
+	// it can follow (a guide for both factions handing each one on to its own next guide).
 	const coveredMemo = new Map();
 	const covered = (h, q, visiting = new Set()) => {
 		const key = `${h.id}|${q}`;
@@ -609,10 +691,18 @@ function validateGuides(guides, data, diag) {
 		visiting.add(h.id);
 		const next = successors(h);
 		let after = next.length ? null : new Set();
+		const missed = new Set();
 		for (const s of next) {
 			const c = covered(s, q, visiting);
-			if (c) after = after ? new Set([...after].filter((k) => c.has(k))) : c;
+			if (c) {
+				if (!after) after = new Set();
+				for (const f of followers(s)) {
+					if (c.has(f)) after.add(f);
+					else missed.add(f);
+				}
+			}
 		}
+		if (after) after = minus(after, missed);
 		visiting.delete(h.id);
 		let out = null;
 		if (after) {
@@ -622,11 +712,46 @@ function validateGuides(guides, data, diag) {
 		coveredMemo.set(key, out);
 		return out;
 	};
-	// The characters that can follow guide g (its faction, races and classes), cached per guide.
-	const followMemo = new Map();
-	const followers = (g) => {
-		if (!followMemo.has(g.id)) followMemo.set(g.id, characters([guideLayer(g)]));
-		return followMemo.get(g.id);
+	// Characters strongly closed by goal t: excludes optional closes, closes behind a harder
+	// `when rep`/`group`/`dungeon` gate the accept did not share, and `when complete Q`
+	// turn-ins for characters whose only written objectives for Q are `optional`.
+	const strongCloseChars = (t, q, aGates, optOnlyChars) => {
+		if (!closes(t.goal) || t.goal.quest !== q) return null;
+		if (t.goal.optional || t.step.optional) return null;
+		for (const gate of hardGatesOf(t.step)) if (!aGates.has(gate)) return null;
+		if (t.goal.t === 'turnin' && optOnlyChars.size && whenCompleteOf(t.step, q)) {
+			const kept = minus(t.chars, optOnlyChars);
+			return kept.size ? kept : null;
+		}
+		return t.chars;
+	};
+	const strongCovered = (h, q, aGates, optOnlyChars, visiting = new Set()) => {
+		if (visiting.has(h.id)) return null;
+		visiting.add(h.id);
+		const next = successors(h);
+		let after = next.length ? null : new Set();
+		const missed = new Set();
+		for (const s of next) {
+			const c = strongCovered(s, q, aGates, optOnlyChars, visiting);
+			if (c) {
+				if (!after) after = new Set();
+				for (const f of followers(s)) {
+					if (c.has(f)) after.add(f);
+					else missed.add(f);
+				}
+			}
+		}
+		if (after) after = minus(after, missed);
+		visiting.delete(h.id);
+		let out = null;
+		if (after) {
+			out = new Set(after);
+			for (const t of questGoals(h)) {
+				const sc = strongCloseChars(t, q, aGates, optOnlyChars);
+				if (sc) for (const k of sc) out.add(k);
+			}
+		}
+		return out;
 	};
 	// Where character k, entering guide h, hands quest q in on every route
 	// from there: the id of the guide, or null when a route never does (it
@@ -656,20 +781,22 @@ function validateGuides(guides, data, diag) {
 		}
 		return { to: found, cut };
 	};
-	// Quest work carried to a later guide: each objective or `complete` goal
-	// of a quest this guide does not turn in (or abandon) after it gets
-	// `carriedTo`, the id of the guide after it that hands the quest in, when
-	// that is one and the same guide on every route for every character the
+	// Quest accepts and work carried to a later guide: each accept, objective or
+	// `complete` goal of a quest this guide does not turn in (or abandon) after
+	// it gets `carriedTo`, the id of the guide after it that hands the quest in,
+	// when that is one and the same guide on every route for every character the
 	// goal applies to. The Engine says to keep it, and lists the quests still
 	// in the log at the guide's end.
 	const markCarried = (g) => {
 		const gl = guideLayer(g);
 		const goals = goalsOf(g);
 		goals.forEach(({ step, goal }, i) => {
-			if (goal.quest === undefined || !(goal.t === 'complete' || OBJECTIVE_VERBS.has(goal.t))) return;
-			if (goals.slice(i + 1).some((later) => closes(later.goal) && later.goal.quest === goal.quest)) return;
+			if (goal.quest === undefined || !(goal.t === 'accept' || goal.t === 'complete' || OBJECTIVE_VERBS.has(goal.t))) return;
+			const qd = data.quest(goal.quest);
+			const chars = characters([gl, step._only, goal._only], qd);
+			if (goals.slice(i + 1).some((later) => closes(later.goal) && later.goal.quest === goal.quest && meets(chars, characters([gl, later.step._only, later.goal._only], qd)))) return;
 			let to = null;
-			for (const k of characters([gl, step._only, goal._only], data.quest(goal.quest))) {
+			for (const k of chars) {
 				const r = handInAfter(g, goal.quest, k, new Set([g.id])).to;
 				if (r === null || (to !== null && to !== r)) {
 					to = null;
@@ -689,6 +816,7 @@ function validateGuides(guides, data, diag) {
 		checkBareCompletes(g, data, diag);
 		checkBareUses(g, diag);
 		checkChosenAllOptional(g, diag);
+		checkSameStepRoundTripFlights(g, diag);
 		markCarried(g);
 		const accepted = new Set();
 		const turnedIn = new Set();
@@ -753,10 +881,11 @@ function validateGuides(guides, data, diag) {
 						const pq = data.quest(p);
 						return pq && pq.title ? `${p} (${pq.title})` : String(p);
 					};
-					for (const p of all.filter((p) => !turnedIn.has(p) && takeable(p))) {
+					const gatedOn = (p) => (step.when || []).some((w) => !w.neg && w.k === 'turnedin' && [].concat(w.q).map(Number).includes(p));
+					for (const p of all.filter((p) => !turnedIn.has(p) && !gatedOn(p) && takeable(p))) {
 						diag.warn(file, ln, `quest ${goal.quest} needs ${name(p)} turned in first, but the chain never turns it in`);
 					}
-					if (any.length && !any.some((p) => turnedIn.has(p))) {
+					if (any.length && !any.some((p) => turnedIn.has(p) || gatedOn(p))) {
 						const open = any.filter(takeable).map(name);
 						if (open.length === 1) {
 							diag.warn(file, ln, `quest ${goal.quest} needs ${open[0]} turned in first, but the chain never turns it in`);
@@ -844,32 +973,99 @@ function validateGuides(guides, data, diag) {
 		// Accepts (not `optional`) the route never turns in: later in this guide,
 		// else on every route after it, checked per route choice.
 		const qg = questGoals(g);
+		const anc = ancestors(g);
+		const desc = descendants(g);
 		qg.forEach((a, i) => {
-			if (a.goal.t !== 'accept' || a.goal.optional || !a.chars.size) return;
+			if (a.goal.t !== 'accept' || a.goal.optional || a.step.optional || !a.chars.size) return;
+			const q = a.goal.quest;
 			let open = a.chars;
-			for (const t of qg.slice(i + 1)) if (closes(t.goal) && t.goal.quest === a.goal.quest) open = minus(open, t.chars);
-			if (!open.size) return;
-			const name = questName(data, a.goal.quest, a.goal.title);
+			for (const t of qg.slice(i + 1)) if (closes(t.goal) && t.goal.quest === q) open = minus(open, t.chars);
+			const name = questName(data, q, a.goal.title);
 			const some = (left) => (left.size < a.chars.size ? ' for some of the characters it applies to' : '');
-			const routes = successors(g).map((s) => {
-				const c = covered(s, a.goal.quest);
-				return { s, left: c ? minus(open, c) : new Set() };
-			});
-			// A next guide whose race, class or faction leaves out every character
-			// still holding the quest: its turn-ins never count for them.
-			const outside = (r) => !meets(r.left, characters([guideLayer(r.s)]));
-			const why = (r, it) => (outside(r) ? ` (${it} is for ${whoLabel(r.s)} only, so its turn-ins do not count)` : '');
-			const hint = (excluded) =>
-				`turn it in later in this guide${excluded ? ', or pick a `next` guide these characters can follow' : ' or in a guide after it'}, or make the accept \`optional\` when the player may leave it`;
-			const failing = routes.filter((r) => r.left.size);
-			if (!routes.length || failing.length === routes.length) {
-				const left = new Set(routes.length ? failing.flatMap((r) => [...r.left]) : open);
-				const reasons = failing.filter(outside).map((r) => why(r, `"${r.s.id}"`).slice(2, -1));
+			const next = successors(g);
+			if (open.size) {
+				const routes = next.map((s) => {
+					const follow = followers(s);
+					const c = covered(s, q);
+					const left = c ? new Set([...open].filter((k) => follow.has(k) && !c.has(k))) : new Set();
+					return { s, follow, left };
+				});
+				const stranded = next.length ? new Set([...open].filter((k) => !next.some((s) => followers(s).has(k)))) : new Set();
+				const hint = (excluded) =>
+					`turn it in later in this guide${excluded ? ', or pick a `next` guide these characters can follow' : ' or in a guide after it'}, or make the accept \`optional\` when the player may leave it`;
+				const reasons = stranded.size ? next.map((s) => `"${s.id}" is for ${whoLabel(s)} only, so its turn-ins do not count`) : [];
 				const because = reasons.length ? ` (${reasons.join('; ')})` : '';
-				diag.warn(file, a.goal._line, `quest ${name} is accepted but never turned in later in this guide or a guide after it${some(left)}${because}`, hint(reasons.length > 0));
-				return;
+				const taken = routes.filter((r) => meets(open, r.follow));
+				const failing = taken.filter((r) => r.left.size);
+				if (!next.length || failing.length === taken.length) {
+					const left = next.length ? new Set([...failing.flatMap((r) => [...r.left]), ...stranded]) : open;
+					diag.warn(file, a.goal._line, `quest ${name} is accepted but never turned in later in this guide or a guide after it${some(left)}${because}`, hint(reasons.length > 0));
+					return;
+				}
+				for (const r of failing) diag.warn(file, a.goal._line, `quest ${name} is accepted but never turned in on the route through "${r.s.id}"${some(r.left)}`, hint(false));
+				if (stranded.size) {
+					diag.warn(file, a.goal._line, `quest ${name} is accepted but never turned in later in this guide or a guide after it${some(stranded)}${because}`, hint(true));
+				}
 			}
-			for (const r of failing) diag.warn(file, a.goal._line, `quest ${name} is accepted but never turned in on the route through "${r.s.id}"${some(r.left)}${why(r, 'it')}`, hint(outside(r)));
+
+			// Mandatory solo accepts in leveling guides closed ONLY by an `optional` turn-in,
+			// a `when complete` turn-in backed by `optional`-only objectives, or a `when rep`/`group`/`dungeon`
+			// gate the accept did not share: semi-orphans that stick in a normal follower's log.
+			if ((g.category && g.category !== 'Leveling') || groupStep(a.step)) return;
+			const aGates = hardGatesOf(a.step);
+			const reqObjChars = new Set();
+			const optObjChars = new Set();
+			const checkObjs = (list, afterLine) => {
+				for (const o of list || []) {
+					if (!meets(o.chars, a.chars)) continue;
+					if (afterLine != null && o.goal._line <= afterLine) continue;
+					const dst = o.optional ? optObjChars : reqObjChars;
+					for (const k of o.chars) if (a.chars.has(k)) dst.add(k);
+				}
+			};
+			for (const h of anc) checkObjs(objGoals(h).get(q));
+			checkObjs(objGoals(g).get(q), a.goal._line);
+			for (const h of desc) checkObjs(objGoals(h).get(q));
+			const qd = data.quest(q);
+			const hasQuestObjs = !qd || !Array.isArray(qd.objectives) || qd.objectives.length > 0;
+			const optOnlyChars = hasQuestObjs ? minus(optObjChars, reqObjChars) : new Set();
+			let strongOpen = a.chars;
+			for (const t of qg.slice(i + 1)) {
+				const sc = strongCloseChars(t, q, aGates, optOnlyChars);
+				if (sc) strongOpen = minus(strongOpen, sc);
+			}
+			if (!strongOpen.size) return;
+			const succData = next.map((s) => ({
+				s,
+				follow: followers(s),
+				sc: strongCovered(s, q, aGates, optOnlyChars),
+				wc: covered(s, q),
+			}));
+			const semiLeft = new Set();
+			for (const k of strongOpen) {
+				const eligible = succData.filter((r) => r.follow.has(k));
+				if (!open.has(k)) {
+					// Weakly closed locally in this guide; rescued only if every eligible successor strongly closes k.
+					const rescued = eligible.length > 0 && eligible.every((r) => !r.sc || r.sc.has(k));
+					if (!rescued) semiLeft.add(k);
+				} else {
+					// Open leaving this guide; semi-orphan if an eligible successor weakly closes k without strongly closing k.
+					if (eligible.some((r) => (!r.wc || r.wc.has(k)) && r.sc && !r.sc.has(k))) semiLeft.add(k);
+				}
+			}
+			if (!semiLeft.size) return;
+			const hasWhenCompleteTurnin =
+				qg.slice(i + 1).some((t) => t.goal.t === 'turnin' && t.goal.quest === q && !t.goal.optional && !t.step.optional && whenCompleteOf(t.step, q) && meets(t.chars, semiLeft)) ||
+				desc.some((h) => questGoals(h).some((t) => t.goal.t === 'turnin' && t.goal.quest === q && !t.goal.optional && !t.step.optional && whenCompleteOf(t.step, q) && meets(t.chars, semiLeft)));
+			const reason = meets(optOnlyChars, semiLeft) && hasWhenCompleteTurnin
+				? 'its only downstream turn-in is `when complete` backed by `optional`-only objectives'
+				: 'its only downstream turn-in is `optional` or behind a `when rep`/`group`/`dungeon` gate the accept does not share';
+			houseRule(diag, g)(
+				file,
+				a.goal._line,
+				`mandatory accept for quest ${name} has no mandatory close${some(semiLeft)}: ${reason}`,
+				'make the accept `optional`, drop `optional` on its work/turn-in, or add an explicit `abandon`',
+			);
 		});
 
 		// The route's level at each goal (when XP data exists): accepts above

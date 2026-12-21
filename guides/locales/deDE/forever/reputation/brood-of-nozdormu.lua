@@ -125,8 +125,7 @@ return {
 	["{quest:8597}, Volume II"] = "{quest:8597}, Band II",
 	-- {quest:8620} The Only Prescription · {quest:8597} Draconic for Dummies · {npc:15552} Doctor Weavil · {area:2079} Alcaz Island · {zone:1419} Blasted Lands · {area:2255} Everlook · {zone:1458} Undercity
 	-- plural, as words: Felguard Elites = {npc:8717} Felguard Elite · Doomguard Commanders = {npc:12396} Doomguard Commander
-	-- was: ["{quest:8620} needs the eight chapters of {quest:8597}, Volume II: from {npc:15552} in his house on {area:2079} (a level 63 elite with guards, raid), the Felguard Elites, Doomguard Commanders and Dreadlords of the {zone:1419}, the Hederine south of {area:2255}, and a book in the {zone:1458}. {npc:11811} hands out the binding when you accept."] = "{quest:8620} braucht die acht Kapitel von {quest:8597}, Band II: von {npc:15552} in seinem Haus auf {area:2079} (eine Elite der Stufe 63 mit Wachen, Schlachtzug), den Eliteteufelswachen, Kommandanten der Verdammniswache und Schreckenslords der {zone:1419}, der Hederine südlich von {area:2255} und einem Buch in der {zone:1458}. {npc:11811} gibt dir beim Annehmen den Einband."
-	["{quest:8620} needs the eight chapters of {quest:8597}, Volume II. They come from {npc:15552} in his house on {area:2079} (a level 63 elite with guards, raid content), the Felguard Elites, Doomguard Commanders and Dreadlords of the {zone:1419}, the Hederine south of {area:2255}, and a book in the {zone:1458}."] = "",
+	["{quest:8620} needs the eight chapters of {quest:8597}, Volume II. They come from {npc:15552} in his house on {area:2079} (a level 63 elite with guards, raid content), the Felguard Elites, Doomguard Commanders and Dreadlords of the {zone:1419}, the Hederine south of {area:2255}, and a book in the {zone:1458}."] = "{quest:8620} braucht die acht Kapitel von {quest:8597}, Band II. Sie kommen von {npc:15552} in seinem Haus auf {area:2079} (ein Elite der Stufe 63 mit Wachen, Schlachtzugsinhalt), den Elite-Teufelswachen, Kommandanten der Verdammniswachen und Schreckenslords der {zone:1419}, den Hederinen südlich von {area:2255} und einem Buch in der {zone:1458}.",
 	-- {quest:8597} Draconic for Dummies
 	["{quest:8597}: Volume II"] = "{quest:8597}: Band II",
 
@@ -196,6 +195,8 @@ return {
 	-- Step 33: Scarab Gong
 	-- {object:180717} Scarab Gong · {area:3428} Ahn'Qiraj · {npc:15693} Jonathan the Revelator · {quest:8745} Treasure of the Timeless One
 	["{object:180717} hangs before the gates of {area:3428}. {npc:15693} appears beside it once the gong has been rung, with {quest:8745}: a weapon and 200 reputation."] = "Der {object:180717} hängt vor den Toren von {area:3428}. {npc:15693} erscheint daneben, sobald der Gong geläutet wurde, mit {quest:8745}: einer Waffe und 200 Ruf.",
+	-- {object:180717} Scarab Gong
+	["{object:180717}: 200 (and 200 Cenarion Circle)"] = "",
 
 	-- Step 34: Neutral to Friendly in the Temple
 	["Neutral to Friendly in the Temple"] = "Von Neutral bis Freundlich im Tempel",

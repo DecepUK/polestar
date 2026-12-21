@@ -2,11 +2,10 @@
 -- scores from Forever Leveling BiS by Timearc when it is installed, through
 -- its public API. Nothing of that addon is copied into Polestar: every answer
 -- is asked of the copy the player runs, while gear advice and gear.useFlbis
--- are on (Settings > Questing > Rewards & gear > Gear advice); Gear.lua uses
--- the answers only while Stat weights is Automatic (Gear.UsesFLB). Every call
--- is guarded (pcall, a type check of each answer), so an API that changes or
--- errors leaves Polestar's own advice, and a value it does not know (a spec,
--- a weapon setup, a stat, a weights source) is left aside, as its terms ask.
+-- are on (Settings > Questing > Rewards & gear > Gear advice). Every call is
+-- guarded (pcall, a type check of each answer), so an API that changes or
+-- errors leaves no broken advice, and a value it does not know (a spec, a
+-- weapon setup, a stat, a weights source) is left aside, as its terms ask.
 --
 -- The API (its reference: https://github.com/thunder426/ForeverLevelingBiS-API,
 -- also its API.md), by its `version` field (none: 1):
@@ -184,9 +183,10 @@ end
 -- to crit and hit for the rest; spell power splits into damage (sp) and
 -- healing (heal); expertise is per point of rating, which Polestar counts per
 -- 1% (Gear.RATING_RATE: 10 points, gametables/combatratings.txt). Feral
--- attack power, spell penetration, bonus armor and the weapon speed weights
--- are not read from items by Polestar (it scores weapons by their DPS), and a
--- stat it adds later is not known here: those stay its own.
+-- attack power, bonus armor and the weapon speed weights are not read from
+-- items by Polestar (it scores weapons by their DPS), its spell penetration
+-- weight is not taken over (Polestar's spellPen, #4301, is the player's own),
+-- and a stat it adds later is not known here: those stay its own.
 local NAMES = {
 	str = "str", agi = "agi", sta = "sta", int = "int", spi = "spi", armor = "armor",
 	atkpwr = "ap", rgdatkpwr = "rap",
@@ -229,7 +229,7 @@ function FLB.Weights(class, spec, level, setup)
 			elseif k == "hitPct" then
 				put(spells and "spellHit" or "hit", v)
 			elseif k == "exprtng" then
-				put("expertise", v * (Gear.RATING_RATE and Gear.RATING_RATE.expertise or 10))
+				put("expertise", v * 10)
 			end
 		end
 	end

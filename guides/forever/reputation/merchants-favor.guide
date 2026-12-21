@@ -19,9 +19,8 @@ why Forever's trade camps: their best recipes, the Minimule and the Pack Kodo ne
 # 98247/98248 2000 once; Crate Return 93862 50; the 150 Craftsman's Writs
 # 94004-94360, all daily, 45 at 75, 60 at 125 and 45 at 200; the four
 # "A Sealed Crate" quests give no reputation, only Merchant's Favor), the
-# pages' writ customers (43 of the 45 Journeyman writs and one Expert writ;
-# the other Expert and Artisan customers are not in the data, the beta
-# stopped at level 30), npcs.json for the camps, the drop data for the writ
+# pages' writ customers (133 of the 150 writs now have verified customers:
+# all 45 Journeyman writs, all 60 Expert writs and 28 Artisan writs), npcs.json for the camps, the drop data for the writ
 # envelopes (Sealed Journeyman's Writ from 173 world mobs of level 11-31),
 # and Forever's client item table for the rewards it gates by standing
 # (Advertising License Application Honored, the tabards Exalted).
@@ -94,6 +93,20 @@ step Hand in the Sealed Apprentice Crate · Dokimi, outside the Crossroads, The 
   when has 248765
   turnin 91899 direct npc 256386
 
+step Hand in the green Sealed Apprentice Crate · Marcy Baker, Three Corners, Redridge
+  tip Merchant's Favor and silver (twice a white crate); crates give no reputation.
+  only Alliance
+  zone Redridge Mountains
+  when has 248770
+  turnin 91904 direct npc 256390
+
+step Hand in the green Sealed Apprentice Crate · Dokimi, outside the Crossroads, The Barrens
+  tip Merchant's Favor and silver (twice a white crate); crates give no reputation.
+  only Horde
+  zone The Barrens
+  when has 248770
+  turnin 91904 direct npc 256386
+
 step Get a Sealed Journeyman's Writ
   tip Mobs of about level 11 to 31 drop them; the Auction House sells writs too.
   collect 262888 x1 anywhere
@@ -114,6 +127,12 @@ step Bring your writ to Kzixx · north of Darkshire, Duskwood
   turnin 94232 npc 3134       -- Minor Recombobulator, 75 reputation
   turnin 94241 npc 3134       -- Dark Leather Tunic, 75 reputation
   turnin 94250 npc 3134       -- Small Silk Pack, 75 reputation
+
+step Bring your writ to the Battered Trunk · Duskwood
+  tip No quest mark: hand in your writ here.
+  when onquest 94223
+  zone Duskwood
+  turnin 94223 object 642320  -- Silver Skeleton Key, 75 reputation
 
 step Bring your writ to "Sea Wolf" MacKinley · Booty Bay inn, top floor
   tip No quest mark: right-click them. MacKinley is on the top floor of the inn.
@@ -268,12 +287,13 @@ step Get the Heavy Quiver for your writ
 
 step Bring your writ to Ziz Fizziks · east of Sun Rock Retreat, Stonetalon Mountains
   tip No quest mark: right-click them.
-  when onquest 94216,94225,94234,94243
+  when onquest 94216,94225,94234,94243,94252
   zone Stonetalon Mountains
   turnin 94216 npc 4201       -- Elixir of Lesser Agility, 75 reputation
   turnin 94225 npc 4201       -- Rough Bronze Leggings, 75 reputation
   turnin 94234 npc 4201       -- Shadow Goggles, 75 reputation
   turnin 94243 npc 4201       -- Heavy Quiver, 75 reputation
+  turnin 94252 npc 4201       -- Red Woolen Boots, 75 reputation
 
 step Get the Elixir of Defense for your writ
   tip Any player's craft counts, so the Auction House works; you need not know the profession.
@@ -310,11 +330,6 @@ step Bring your writ to Magus Tirth · Mirage Raceway, Thousand Needles
   zone Thousand Needles
   turnin 94254 npc 6548       -- Greater Adept's Robe, 75 reputation
 
-step Bring your writ to Lotwil Veriatus · east of Kargath, Badlands
-  tip No quest mark: right-click them.
-  when onquest 94256
-  zone Badlands
-  turnin 94256 npc 2921       -- Frost Protection Potion, 125 reputation
 
 step Reach Friendly
   tip After the Shipping Label, about 14 Journeyman writs, 8 Expert or 5 Artisan.
@@ -355,239 +370,516 @@ step Hand in the Notarized Shipping Container · Dokimi, outside the Crossroads,
   when has 262917
   turnin 93862 direct npc 256386
 
-step Get a Sealed Journeyman's Writ
-  tip Mobs of about level 11 to 31 drop them; the Auction House sells writs too.
-  collect 262888 x1 anywhere
+step Get a Sealed Expert's Writ
+  tip Expert writs pay 125 reputation each (about 48 writs from Friendly to Honored). Mobs drop them from mid-level zones, or buy writs on the Auction House. Journeyman writs (75) and crate returns (50) also keep counting.
+  collect 262889 x1 anywhere
 
-step Open the Sealed Journeyman's Writ
-  tip Inside is one Craftsman's Writ for a crafted item.
-  use 262888 anywhere
+step Open the Sealed Expert's Writ
+  tip Inside is one Expert Craftsman's Writ for a crafted item.
+  use 262889 anywhere
 
-step Start the quest on your Craftsman's Writ
+step Start the quest on your Expert Craftsman's Writ
   tip Each writ once a day; as many different writs a day as you like.
   task "Right-click the Craftsman's Writ in your bags"
 
-step Bring your writ to Kzixx · north of Darkshire, Duskwood
+step Bring your writ to Furious Shadowforge Digger · Badlands
   tip No quest mark: right-click them.
-  when onquest 94214,94232,94241,94250
-  zone Duskwood
-  turnin 94214 npc 3134       -- Shadow Protection Potion, 75 reputation
-  turnin 94232 npc 3134       -- Minor Recombobulator, 75 reputation
-  turnin 94241 npc 3134       -- Dark Leather Tunic, 75 reputation
-  turnin 94250 npc 3134       -- Small Silk Pack, 75 reputation
+  when onquest 94268
+  zone Badlands
+  turnin 94268 npc 257429 -- Steel Plate Helm, 125 reputation
 
-step Bring your writ to "Sea Wolf" MacKinley · Booty Bay inn, top floor
-  tip No quest mark: right-click them. MacKinley is on the top floor of the inn.
-  when onquest 94226
-  zone Stranglethorn Vale
-  turnin 94226 npc 2501       -- Green Iron Gauntlets, 75 reputation
-
-step Bring your writ to Scooty · Booty Bay's goblin transporter
+step Bring your writ to Garek · Badlands
   tip No quest mark: right-click them.
-  when onquest 94235
-  zone Stranglethorn Vale
-  turnin 94235 npc 7853       -- Gnomish Universal Remote, 75 reputation
+  when onquest 94292
+  zone Badlands
+  turnin 94292 npc 2888 -- Comfortable Leather Hat, 125 reputation
 
-step Bring your writ to Narkk · Booty Bay
+step Bring your writ to Garyanne Fleezlebop · Badlands
   tip No quest mark: right-click them.
-  when onquest 94244
-  zone Stranglethorn Vale
-  turnin 94244 npc 2663       -- Dark Leather Shoulders, 75 reputation
+  when onquest 94280
+  zone Badlands
+  turnin 94280 npc 257437 -- Mechanical Dragonling, 125 reputation
 
-step Bring your writ to Short John Mithril · Gurubashi Arena, Stranglethorn Vale
-  tip No quest mark: right-click them.
-  when onquest 94217
-  zone Stranglethorn Vale
-  turnin 94217 npc 14508      -- {item:3388}, 75 reputation
-
-step Bring your writ to Hekshi · northern Stranglethorn Vale
-  tip No quest mark: right-click them.
-  when onquest 94253
-  zone Stranglethorn Vale
-  turnin 94253 npc 261961     -- Colorful Kilt, 75 reputation
-
-step Bring your writ to Kixxle · south of Dun Modr, Wetlands
-  tip No quest mark: right-click them.
-  when onquest 94219,94228,94237,94246,94255
-  zone Wetlands
-  turnin 94219 npc 8305       -- {item:5996}, 75 reputation
-  turnin 94228 npc 8305       -- Green Iron Boots, 75 reputation
-  turnin 94237 npc 8305       -- Crafted Solid Shot, 75 reputation
-  turnin 94246 npc 8305       -- Red Whelp Gloves, 75 reputation
-  turnin 94255 npc 8305       -- Spider Silk Slippers, 75 reputation
-
-step Bring your writ to Muggol Breezebeard · south of Refuge Pointe, Arathi Highlands
-  tip No quest mark: right-click them.
-  when onquest 94212,94221
-  zone Arathi Highlands
-  turnin 94212 npc 257296     -- Elixir of Wisdom, 75 reputation
-  turnin 94221 npc 257296     -- Golden Rod, 75 reputation
-
-step Get the Explosive Sheep for your writ
-  tip Any player's craft counts, so the Auction House works; you need not know the profession.
-  when onquest 94230
-  collect 4384 quest 94230.2 @34,23.2
-
-step Bring your writ to Alyce · north-west of Refuge Pointe, Arathi Highlands
-  tip No quest mark: right-click them.
-  when onquest 94230,94239,94248
-  zone Arathi Highlands
-  turnin 94230 npc 257304     -- Explosive Sheep, 75 reputation
-  turnin 94239 npc 257304     -- Fine Leather Pants, 75 reputation
-  turnin 94248 npc 257304     -- Blue Overalls, 75 reputation
-
-step Get the Practice Lock for your writ
-  tip Any player's craft counts, so the Auction House works; you need not know the profession.
-  when onquest 94233
-  collect 6712 quest 94233.2
-
-step Bring your writ to Gorgrash · eastern Hillsbrad Foothills
-  tip No quest mark: right-click them.
-  when onquest 94224,94233
-  zone Hillsbrad Foothills
-  turnin 94224 npc 261932     -- Heavy Bronze Mace, 75 reputation
-  turnin 94233 npc 261932     -- Practice Lock, 75 reputation
-
-step Bring your writ to Kris Legace · eastern Hillsbrad Foothills
-  tip No quest mark: right-click them.
-  when onquest 94242
-  zone Hillsbrad Foothills
-  turnin 94242 npc 3536       -- Pilferer's Gloves, 75 reputation
-
-step Bring your writ to Webbed Mudsnout Gnoll · a spider cocoon south-east of Southshore
-  tip No quest mark: right-click them.
-  when onquest 94215
-  zone Hillsbrad Foothills
-  turnin 94215 npc 261928     -- Free Action Potion, 75 reputation
-
-step Get the Heavy Leather Ball for your writ
-  tip Any player's craft counts, so the Auction House works; you need not know the profession.
-  when onquest 94238
-  collect 18662 quest 94238.2 @38.34,61.15
-
-step Bring your writ to Sos'mol · south-west Alterac Mountains
-  tip No quest mark: right-click them.
-  when onquest 94004,94238
-  zone Alterac Mountains
-  turnin 94004 npc 257281     -- {item:3391}, 75 reputation
-  turnin 94238 npc 257281     -- Heavy Leather Ball, 75 reputation
-
-step Bring your writ to Alan Sneeks · south-west Alterac Mountains
-  tip No quest mark: right-click them. Syndicate thugs roam around him.
-  when onquest 94220,94229,94247
-  zone Alterac Mountains
-  turnin 94220 npc 257282     -- Pearl-handled Dagger, 75 reputation
-  turnin 94229 npc 257282     -- Ornate Spyglass, 75 reputation
-  turnin 94247 npc 257282     -- Lesser Wizard's Robe, 75 reputation
-
-step Bring your writ to Bath'rah the Windwatcher · above Tarren Mill, Alterac Mountains
-  tip No quest mark: right-click them.
-  when onquest 94251
-  zone Alterac Mountains
-  turnin 94251 npc 6176       -- Phoenix Pants, 75 reputation
-
-step Get the Lesser Mana Potion for your writ
-  tip Any player's craft counts, so the Auction House works; you need not know the profession.
-  when onquest 94213
-  collect 3385 quest 94213.2
-
-step Bring your writ to Ash'alari · south-west of Splintertree Post, Ashenvale
-  tip No quest mark: right-click them.
-  when onquest 94213
-  zone Ashenvale
-  turnin 94213 npc 257315     -- Lesser Mana Potion, 75 reputation
-
-step Bring your writ to Murache · south of Splintertree Post, Ashenvale
-  tip No quest mark: right-click them.
-  when onquest 94240
-  zone Ashenvale
-  turnin 94240 npc 257322     -- Herbalist's Gloves, 75 reputation
-
-step Bring your writ to Cowardly Peon · south-east of Splintertree Post, Ashenvale
-  tip No quest mark: right-click them.
-  when onquest 94222,94249
-  zone Ashenvale
-  turnin 94222 npc 257316     -- Iridescent Hammer, 75 reputation
-  turnin 94249 npc 257316     -- Azure Silk Hood, 75 reputation
-
-step Bring your writ to Grembly · north-east of Splintertree Post, Ashenvale
-  tip No quest mark: right-click them.
-  when onquest 94231
-  zone Ashenvale
-  turnin 94231 npc 257317     -- Moonsight Rifle, 75 reputation
-
-step Buy the Heavy Quiver for your writ
-  tip Vendors in Stormwind, Ironforge and the Undercity sell it; leatherworkers make it; the Auction House has it.
-  when onquest 94243
-  when !has 7371
-  buy 7371 nearest            -- Heavy Quiver
-
-step Get the Heavy Quiver for your writ
-  tip Any player's craft counts, so the Auction House works; you need not know the profession.
-  when onquest 94243
-  collect 7371 quest 94243.2 @58.99,62.6
-
-step Bring your writ to Ziz Fizziks · east of Sun Rock Retreat, Stonetalon Mountains
-  tip No quest mark: right-click them.
-  when onquest 94216,94225,94234,94243
-  zone Stonetalon Mountains
-  turnin 94216 npc 4201       -- Elixir of Lesser Agility, 75 reputation
-  turnin 94225 npc 4201       -- Rough Bronze Leggings, 75 reputation
-  turnin 94234 npc 4201       -- Shadow Goggles, 75 reputation
-  turnin 94243 npc 4201       -- Heavy Quiver, 75 reputation
-
-step Get the Elixir of Defense for your writ
-  tip Any player's craft counts, so the Auction House works; you need not know the profession.
-  when onquest 94218
-  collect 8951 quest 94218.2 @77.22,77.4
-
-step Bring your writ to Rizzle Brassbolts · Mirage Raceway, Thousand Needles
-  tip No quest mark: right-click them.
-  when onquest 94218
-  zone Thousand Needles
-  turnin 94218 npc 4720       -- {item:8951}, 75 reputation
-
-step Bring your writ to "Plucky" Johnson · Mirage Raceway, Thousand Needles
-  tip No quest mark: right-click them.
-  when onquest 94227
-  zone Thousand Needles
-  turnin 94227 npc 6626       -- Big Bronze Knife, 75 reputation
-
-step Bring your writ to Razzeric · Mirage Raceway, Thousand Needles
-  tip No quest mark: right-click them.
-  when onquest 94236
-  zone Thousand Needles
-  turnin 94236 npc 4706       -- Big Bronze Bomb, 75 reputation
-
-step Bring your writ to Goblin Pit Boss · Mirage Raceway, Thousand Needles
-  tip No quest mark: right-click them.
-  when onquest 94245
-  zone Thousand Needles
-  turnin 94245 npc 4496       -- Barbaric Gloves, 75 reputation
-
-step Bring your writ to Magus Tirth · Mirage Raceway, Thousand Needles
-  tip No quest mark: right-click them.
-  when onquest 94254
-  zone Thousand Needles
-  turnin 94254 npc 6548       -- Greater Adept's Robe, 75 reputation
-
-step Bring your writ to Lotwil Veriatus · east of Kargath, Badlands
+step Bring your writ to Lotwil Veriatus · Badlands
   tip No quest mark: right-click them.
   when onquest 94256
   zone Badlands
-  turnin 94256 npc 2921       -- Frost Protection Potion, 125 reputation
+  turnin 94256 npc 2921 -- Frost Protection Potion, 125 reputation
 
-step Bring your writ to Lotwil Veriatus · east of Kargath, Badlands
-  tip No quest mark: right-click them. The one Expert customer in the data.
-  when onquest 94256
+step Bring your writ to Rigglefuzz · Badlands
+  tip No quest mark: right-click them.
+  when onquest 94304
   zone Badlands
-  turnin 94256 npc 2921                       -- Frost Protection Potion, 125 reputation
+  turnin 94304 npc 2817 -- Mageweave Bag, 125 reputation
 
+step Bring your writ to Azore Aldamort · Desolace
+  tip No quest mark: right-click them.
+  when onquest 94293
+  zone Desolace
+  turnin 94293 npc 11863 -- Guardian Cloak, 125 reputation
+
+step Get the Inlaid Mithril Cylinder for your writ
+  tip Any player's craft counts, so the Auction House works; you need not know the profession.
+  when onquest 94269
+  level 40
+  collect 9060 quest 94269.2
+
+step Bring your writ to Bibbly F'utzbuckle · Desolace
+  tip No quest mark: right-click them.
+  when onquest 94269,94281
+  zone Desolace
+  turnin 94269 npc 11438 -- Inlaid Mithril Cylinder, 125 reputation
+  turnin 94281 npc 11438 -- Advanced Target Dummy, 125 reputation
+
+step Bring your writ to Centaur Pariah · Desolace
+  tip No quest mark: right-click them.
+  when onquest 94257
+  zone Desolace
+  turnin 94257 npc 13717 -- Lesser Invisibility Potion, 125 reputation
+
+step Bring your writ to Willow · Desolace
+  tip No quest mark: right-click them.
+  when onquest 94305
+  zone Desolace
+  turnin 94305 npc 13656 -- Shadoweave Gloves, 125 reputation
+
+step Get the Lesser Stoneshield Potion for your writ
+  tip Any player's craft counts, so the Auction House works; you need not know the profession.
+  when onquest 94258
+  zone Dustwallow Marsh
+  collect 4623 quest 94258.2 @35.06,38.25 live
+
+step Bring your writ to Mudcrush Durtfeet · Dustwallow Marsh
+  tip No quest mark: right-click them.
+  when onquest 94258
+  zone Dustwallow Marsh
+  turnin 94258 npc 4503 -- Lesser Stoneshield Potion, 125 reputation
+
+step Bring your writ to Tabetha · Dustwallow Marsh
+  tip No quest mark: right-click them.
+  when onquest 94306
+  zone Dustwallow Marsh
+  turnin 94306 npc 6546 -- Crimson Silk Robe, 125 reputation
+
+step Bring your writ to The Ravenous · Dustwallow Marsh
+  tip No quest mark: right-click them.
+  when onquest 94282,94294
+  zone Dustwallow Marsh
+  turnin 94282 npc 262072 -- Craftsman's Monocle, 125 reputation
+  turnin 94294 npc 262072 -- Dusky Bracers, 125 reputation
+
+step Bring your writ to Ugbert · Dustwallow Marsh
+  tip No quest mark: right-click them.
+  when onquest 94270
+  zone Dustwallow Marsh
+  turnin 94270 npc 270919 -- Steel Weapon Chain, 125 reputation
+
+step Bring your writ to Eridan Bluewind · Felwood
+  tip No quest mark: right-click them.
+  when onquest 94307
+  zone Felwood
+  turnin 94307 npc 9116 -- Shadoweave Robe, 125 reputation
+
+step Bring your writ to Greta Mosshoof · Felwood
+  tip No quest mark: right-click them.
+  when onquest 94259
+  zone Felwood
+  turnin 94259 npc 10922 -- Nature Protection Potion, 125 reputation
+
+step Bring your writ to Impsy · Felwood
+  tip No quest mark: right-click them.
+  when onquest 94308
+  zone Felwood
+  turnin 94308 npc 14470 -- Enchanted Mageweave Pouch, 125 reputation
+
+step Bring your writ to Ivy Leafrunner · Felwood
+  tip No quest mark: right-click them.
+  when onquest 94295
+  zone Felwood
+  turnin 94295 npc 10924 -- Wild Leather Helmet, 125 reputation
+
+step Bring your writ to Jessir Moonbow · Felwood
+  tip No quest mark: right-click them.
+  when onquest 94283
+  zone Felwood
+  turnin 94283 npc 11019 -- Goblin Land Mine, 125 reputation
+
+step Bring your writ to Taronn Redfeather · Felwood
+  tip No quest mark: right-click them.
+  when onquest 94271
+  zone Felwood
+  turnin 94271 npc 10921 -- Ornate Mithril Shoulders, 125 reputation
+
+step Get the Catseye Draught for your writ
+  tip Any player's craft counts, so the Auction House works; you need not know the profession.
+  when onquest 94260
+  zone Feralas
+  collect 10592 quest 94260.2 @72.41,52.47
+
+step Bring your writ to Scout Raroul · Feralas
+  tip No quest mark: right-click them.
+  when onquest 94260,94272,94284,94296
+  zone Feralas
+  turnin 94260 npc 262143 -- Catseye Draught, 125 reputation
+  turnin 94272 npc 262143 -- Blue Glittering Axe, 125 reputation
+  turnin 94284 npc 262143 -- Catseye Ultra Goggles, 125 reputation
+  turnin 94296 npc 262143 -- Wild Leather Shoulders, 125 reputation
+
+step Bring your writ to Dendrite Starblaze · Moonglade
+  tip Dendrite Starblaze stands upstairs in Nighthaven. No quest mark: right-click them.
+  when onquest 94261
+  zone Moonglade
+  turnin 94261 npc 11802 -- Great Rage Potion, 125 reputation
+
+step Bring your writ to Meliri · Moonglade
+  tip No quest mark: right-click them.
+  when onquest 94273
+  zone Moonglade
+  turnin 94273 npc 12024 -- Moonsteel Broadsword, 125 reputation
+
+step Bring your writ to Mylentha Riverbend · Moonglade
+  tip No quest mark: right-click them.
+  when onquest 94309
+  zone Moonglade
+  turnin 94309 npc 11795 -- Star Belt, 125 reputation
+
+step Get the Unstable Trigger for your writ
+  tip Any player's craft counts, so the Auction House works; you need not know the profession.
+  when onquest 94285
+  zone Moonglade
+  collect 10560 quest 94285.2 @53.34,42.7
+
+step Bring your writ to Narianna · Moonglade
+  tip No quest mark: right-click them.
+  when onquest 94285,94297
+  zone Moonglade
+  turnin 94285 npc 12029 -- Unstable Trigger, 125 reputation
+  turnin 94297 npc 12029 -- Quickdraw Quiver, 125 reputation
+
+step Get the Mana Potion for your writ
+  tip Any player's craft counts, so the Auction House works; you need not know the profession.
+  when onquest 94262
+  collect 3827 quest 94262.2
+
+step Bring your writ to Spek · Riverglades
+  tip No quest mark: right-click them.
+  when onquest 94262,94274,94286,94298,94310
+  zone Riverglades
+  turnin 94262 npc 262284 -- Mana Potion, 125 reputation
+  turnin 94274 npc 262284 -- Golden Scale Coif, 125 reputation
+  turnin 94286 npc 262284 -- Flash Bomb, 125 reputation
+  turnin 94298 npc 262284 -- Swift Boots, 125 reputation
+  turnin 94310 npc 262284 -- Black Mageweave Vest, 125 reputation
+
+step Bring your writ to Durganon · Searing Gorge
+  tip No quest mark: right-click them.
+  when onquest 94263,94287
+  zone Searing Gorge
+  turnin 94263 npc 262294 -- Fire Protection Potion, 125 reputation
+  turnin 94287 npc 262294 -- Fire Goggles, 125 reputation
+
+step Bring your writ to Evonice Sootsmoker · Searing Gorge
+  tip No quest mark: right-click them.
+  when onquest 94299
+  zone Searing Gorge
+  turnin 94299 npc 14628 -- Nightscape Shoulders, 125 reputation
+
+step Bring your writ to Lookout Captain Lolo Longstriker · Searing Gorge
+  tip No quest mark: right-click them.
+  when onquest 94311
+  zone Searing Gorge
+  turnin 94311 npc 14634 -- Red Mageweave Pants, 125 reputation
+
+step Bring your writ to Master Smith Burninate · Searing Gorge
+  tip No quest mark: right-click them.
+  when onquest 94275
+  zone Searing Gorge
+  turnin 94275 npc 14624 -- Solid Sharpening Stone, 125 reputation
+
+step Get the Mithril Frag Bomb for your writ
+  tip Any player's craft counts, so the Auction House works; you need not know the profession.
+  when onquest 94288
+  zone Swamp of Sorrows
+  collect 10514 quest 94288.2 @69.9,41.43 live
+
+step Bring your writ to Bullets Bigblast · Swamp of Sorrows
+  tip No quest mark: right-click them.
+  when onquest 94288,94312
+  zone Swamp of Sorrows
+  turnin 94288 npc 262379 -- Mithril Frag Bomb, 125 reputation
+  turnin 94312 npc 262379 -- Orange Martial Shirt, 125 reputation
+
+step Bring your writ to Mukomonji · Swamp of Sorrows
+  tip No quest mark: right-click them.
+  when onquest 94264,94276,94300
+  zone Swamp of Sorrows
+  turnin 94264 npc 262306 -- Shadow Oil, 125 reputation
+  turnin 94276 npc 262306 -- Wicked Mithril Blade, 125 reputation
+  turnin 94300 npc 262306 -- Big Voodoo Mask, 125 reputation
+
+step Get the Goblin Rocket Fuel for your writ
+  tip Any player's craft counts, so the Auction House works; you need not know the profession.
+  when onquest 94265
+  level 40
+  collect 9061 quest 94265.2
+
+step Bring your writ to Alchemist Pestlezugg · Tanaris
+  tip No quest mark: right-click them.
+  when onquest 94265
+  zone Tanaris
+  turnin 94265 npc 5594 -- Goblin Rocket Fuel, 125 reputation
+
+step Bring your writ to Jhordy Lapforge · Tanaris
+  tip No quest mark: right-click them.
+  when onquest 94289
+  zone Tanaris
+  turnin 94289 npc 14743 -- Gyromatic Micro-Adjustor, 125 reputation
+
+step Bring your writ to Spigot Operator Luglunket · Tanaris
+  tip No quest mark: right-click them.
+  when onquest 94277
+  zone Tanaris
+  turnin 94277 npc 7408 -- Truesilver Rod, 125 reputation
+
+step Bring your writ to Vizzklick · Tanaris
+  tip No quest mark: right-click them.
+  when onquest 94313
+  zone Tanaris
+  turnin 94313 npc 6568 -- White Bandit Mask, 125 reputation
+
+step Bring your writ to Yeh'kinya · Tanaris
+  tip No quest mark: right-click them.
+  when onquest 94301
+  zone Tanaris
+  turnin 94301 npc 8579 -- Big Voodoo Robe, 125 reputation
+
+step Bring your writ to Atal'ai Exile · The Hinterlands
+  tip No quest mark: right-click them.
+  when onquest 94314
+  zone The Hinterlands
+  turnin 94314 npc 5598 -- Cindercloth Robe, 125 reputation
+
+step Bring your writ to Gilveradin Sunchaser · The Hinterlands
+  tip No quest mark: right-click them.
+  when onquest 94278
+  zone The Hinterlands
+  turnin 94278 npc 7801 -- Golden Scale Gauntlets, 125 reputation
+
+step Bring your writ to Juo · The Hinterlands
+  tip No quest mark: right-click them.
+  when onquest 94266,94302
+  zone The Hinterlands
+  turnin 94266 npc 262388 -- Elixir of Agility, 125 reputation
+  turnin 94302 npc 262388 -- Turtle Scale Breastplate, 125 reputation
+
+step Bring your writ to Rhapsody Shindigger · The Hinterlands
+  tip No quest mark: right-click them.
+  when onquest 94290
+  zone The Hinterlands
+  turnin 94290 npc 5634 -- Mechanical Repair Kit, 125 reputation
+
+step Bring your writ to Gibbert · Un'Goro Crater
+  tip No quest mark: right-click them.
+  when onquest 94291
+  zone Un'Goro Crater
+  turnin 94291 npc 3000 -- Dark Iron Bomb, 125 reputation
+
+step Bring your writ to Nergal · Un'Goro Crater
+  tip No quest mark: right-click them.
+  when onquest 94303
+  zone Un'Goro Crater
+  turnin 94303 npc 12959 -- Thick Leather Ammo Pouch, 125 reputation
+
+step Bring your writ to Petra Grossen · Un'Goro Crater
+  tip No quest mark: right-click them.
+  when onquest 94315
+  zone Un'Goro Crater
+  turnin 94315 npc 9273 -- Earthen Silk Belt, 125 reputation
+
+step Get the Wildvine Potion for your writ
+  tip Any player's craft counts, so the Auction House works; you need not know the profession.
+  when onquest 94267
+  zone Un'Goro Crater
+  collect 9144 quest 94267.2 @43.43,7.54 live
+
+step Bring your writ to Spark Nilminer · Un'Goro Crater
+  tip No quest mark: right-click them.
+  when onquest 94267
+  zone Un'Goro Crater
+  turnin 94267 npc 9272 -- Wildvine Potion, 125 reputation
+
+step Bring your writ to Torwa Pathfinder · Un'Goro Crater
+  tip No quest mark: right-click them.
+  when onquest 94279
+  zone Un'Goro Crater
+  turnin 94279 npc 9619 -- Heavy Mithril Axe, 125 reputation
 step Reach Honored
   tip Writs and crate returns, as before; Honored opens the Forger's Quill and the last recipes.
   rep 2586 Honored only Alliance
   rep 2587 Honored only Horde
 
+step Get a Sealed Artisan's Writ
+  tip Artisan writs pay 200 reputation each (about 60 writs from Honored to Revered, or 105 from Revered to Exalted). Mobs in level 50-60 zones drop them, or buy writs on the Auction House. Journeyman (75), Expert (125) and crate returns (50) also keep counting.
+  collect 262890 x1 anywhere
+
+step Open the Sealed Artisan's Writ
+  tip Inside is one Artisan Craftsman's Writ for a crafted item.
+  use 262890 anywhere
+
+step Start the quest on your Artisan Craftsman's Writ
+  tip Each writ once a day; as many different writs a day as you like.
+  task "Right-click the Craftsman's Writ in your bags"
+
+step Get the Potion of Demon Slaying for your writ
+  tip Any player's craft counts, so the Auction House works; you need not know the profession.
+  when onquest 94316
+  zone Azshara
+  collect 9224 quest 94316.2 @29.27,40.26 live
+
+step Bring your writ to Archmage Xylem · Azshara
+  tip No quest mark: right-click them.
+  when onquest 94316
+  zone Azshara
+  turnin 94316 npc 8379 -- Potion of Demon Slaying, 200 reputation
+
+step Bring your writ to Rayan Dawnrisen · Azshara
+  tip No quest mark: right-click them.
+  when onquest 94334
+  zone Azshara
+  turnin 94334 npc 11705 -- Masterwork Target Dummy, 200 reputation
+
+step Bring your writ to Kum'isha the Collector · Blasted Lands
+  tip No quest mark: right-click them.
+  when onquest 94317,94326,94335,94353
+  zone Blasted Lands
+  turnin 94317 npc 7363 -- Dreamless Sleep Potion, 200 reputation
+  turnin 94326 npc 7363 -- Radiant Belt, 200 reputation
+  turnin 94335 npc 7363 -- Green Lens, 200 reputation
+  turnin 94353 npc 7363 -- Runecloth Bag, 200 reputation
+
+step Get the Greater Fire Protection Potion for your writ
+  tip Any player's craft counts, so the Auction House works; you need not know the profession.
+  when onquest 94318
+  zone Burning Steppes
+  collect 13457 quest 94318.2 @12.44,31.63
+
+step Bring your writ to Gorzeeki Wildeyes · Burning Steppes
+  tip No quest mark: right-click them.
+  when onquest 94318,94354
+  zone Burning Steppes
+  turnin 94318 npc 14437 -- Greater Fire Protection Potion, 200 reputation
+  turnin 94354 npc 14437 -- Runecloth Boots, 200 reputation
+
+step Bring your writ to Ugkragg · Burning Steppes
+  tip No quest mark: right-click them.
+  when onquest 94336
+  zone Burning Steppes
+  turnin 94336 npc 257673 -- Lifelike Mechanical Toad, 200 reputation
+
+step Bring your writ to Calliard · Deadwind Pass
+  tip No quest mark: right-click them.
+  when onquest 94328
+  zone Deadwind Pass
+  turnin 94328 npc 257750 -- Mithril Spurs, 200 reputation
+
+step Bring your writ to Hastings · Deadwind Pass
+  tip No quest mark: right-click them.
+  when onquest 94319,94337,94346,94355
+  zone Deadwind Pass
+  turnin 94319 npc 257743 -- Draught of Detect Demon, 200 reputation
+  turnin 94337 npc 257743 -- Gnomish Alarm-O-Bot, 200 reputation
+  turnin 94346 npc 257743 -- Runic Leather Headband, 200 reputation
+  turnin 94355 npc 257743 -- Tuxedo Jacket, 200 reputation
+
+step Bring your writ to Adon · Eastern Plaguelands
+  tip No quest mark: right-click them.
+  when onquest 94320
+  zone Eastern Plaguelands
+  turnin 94320 npc 11706 -- Gift of Arthas, 200 reputation
+
+step Bring your writ to Quartermaster Miranda Breechlock · Eastern Plaguelands
+  tip No quest mark: right-click them.
+  when onquest 94347
+  zone Eastern Plaguelands
+  turnin 94347 npc 11536 -- Wicked Leather Bracers, 200 reputation
+
+step Bring your writ to Hermit Ortell · Silithus
+  tip No quest mark: right-click them.
+  when onquest 94358
+  zone Silithus
+  turnin 94358 npc 15194 -- Shadoweave Mask, 200 reputation
+
+step Bring your writ to Jarund Stoutstrider · Silithus
+  tip No quest mark: right-click them.
+  when onquest 94322
+  zone Silithus
+  turnin 94322 npc 11805 -- Limited Invulnerability Potion, 200 reputation
+
+step Get the Truesilver Transformer for your writ
+  tip Any player's craft counts, so the Auction House works; you need not know the profession.
+  when onquest 94340
+  zone Silithus
+  collect 18631 quest 94340.2 @48.67,37
+
+step Bring your writ to Khur Hornstriker · Silithus
+  tip No quest mark: right-click them.
+  when onquest 94340
+  zone Silithus
+  turnin 94340 npc 15175 -- Truesilver Transformer, 200 reputation
+
+step Bring your writ to the An Old Tombstone · Western Plaguelands
+  tip No quest mark: hand in your writ here.
+  when onquest 94359
+  zone Western Plaguelands
+  turnin 94359 object 642497 -- Ghostweave Vest, 200 reputation
+
+step Bring your writ to Fallen Adventurer · Western Plaguelands
+  tip No quest mark: right-click them.
+  when onquest 94350
+  zone Western Plaguelands
+  turnin 94350 npc 262016 -- Runic Leather Bracers, 200 reputation
+
+step Bring your writ to Kirala Fairgrass · Western Plaguelands
+  tip No quest mark: right-click them.
+  when onquest 94323
+  zone Western Plaguelands
+  turnin 94323 npc 262024 -- Major Rejuvenation Potion, 200 reputation
+
+step Bring your writ to Suspicious Adventurer · Western Plaguelands
+  tip No quest mark: right-click them.
+  when onquest 94341
+  zone Western Plaguelands
+  turnin 94341 npc 262033 -- Sniper Scope, 200 reputation
+
+step Bring your writ to Blixxrak · Winterspring
+  tip No quest mark: right-click them.
+  when onquest 94351
+  zone Winterspring
+  turnin 94351 npc 11183 -- Frostsaber Boots, 200 reputation
+
+step Bring your writ to Bor'dorc · Winterspring
+  tip No quest mark: right-click them.
+  when onquest 94324
+  zone Winterspring
+  turnin 94324 npc 262041 -- Distilled Firewater, 200 reputation
+
+step Bring your writ to Earthcaller Franzahl · Winterspring
+  tip No quest mark: right-click them.
+  when onquest 94348
+  zone Winterspring
+  turnin 94348 npc 14348 -- Chimeric Vest, 200 reputation
+
+step Bring your writ to Xizzer Fizzbolt · Winterspring
+  tip No quest mark: right-click them.
+  when onquest 94333
+  zone Winterspring
+  turnin 94333 npc 11185 -- Ebon Shiv, 200 reputation
+
+step Bring your writ to Zelizax · Winterspring
+  tip No quest mark: right-click them.
+  when onquest 94360
+  zone Winterspring
+  turnin 94360 npc 262044 -- Soul Pouch, 200 reputation
 step Reach Revered
   tip Writs and crate returns, as before.
   rep 2586 Revered only Alliance
@@ -606,7 +898,7 @@ step Buy the Packmule Treat · Gishah, outside the Crossroads, The Barrens
   buy 284664 x1 npc 256384
 
 step Reach Exalted
-  tip 21,000 more: about 280 Journeyman writs or 420 crate returns.
+  tip 21,000 more: about 105 Artisan writs, 168 Expert writs, 280 Journeyman writs or 420 crate returns.
   rep 2586 Exalted only Alliance
   rep 2587 Exalted only Horde
 

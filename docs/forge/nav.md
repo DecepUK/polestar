@@ -657,8 +657,8 @@ forge nav prepare --dir data/local/nav4
   continent's CCH bundle (`<c>-0-<graph sha>.cch`) and, for the Alliance and Horde walk profiles, each edge's
   yards and zone cells (`<bundle>.<ground key>.yards` and `.cells`). Without these files, walks take the slow
   per-row path.
-- Every file is byte-identical to the Node builders' output (router.js prepare, cch.js prepare and
-  prepareYards). `forge build` runs it as its `prepare` stage, keyed by the grid and layers.
+- Every file is byte-identical to the Node builders' output (router.js prepare, and prepare and
+  prepareYards of the removed cch.js). `forge build` runs it as its `prepare` stage, keyed by the grid and layers.
 - Times on 6 threads, under 8 GB, for Eastern Kingdoms and Kalimdor:
   - walk graphs: about 18 minutes;
   - bundles: about 2 minutes each;
@@ -755,7 +755,7 @@ import: one command, `tools/nav/repack.sh`, with `--check` to repack and check t
   ported): a walk is followed from every fixed place (flight masters and inns by their NPC's spawn in
   `data/forever/spawnz.json`, boat, zeppelin, tram and lift landings and portal ends from `travel.json`, the travel
   chains' nodes in `data/crossings.json`, and the two ends of each grid join's ways, where the join leads into ground
-  his maps cut off), the way the router walks (steps, links, arcs, ledge drops, the graph's
+  his maps cut off), the way the router walks (steps, links, original arcs, the graph's
   kept edges), and a surface it never reaches goes: a floor is dropped, a base cell loses its surface, an entrance on
   it goes. PACK.json's `leffe` entry counts them (`places`, `unplaced`, `unreachedFloors`, `unreachedBases`,
   `unreachedEntrances`). By default (`--ground cities`) only in the capitals (a surface whose cell lies in a
@@ -765,16 +765,22 @@ import: one command, `tools/nav/repack.sh`, with `--check` to repack and check t
   and nothing changes outside the cities. Measured on the city gate's held-out recorded walks (2026-11-18): the
   addon's walks failing 95 -> 63 of 1,000 with the joins of that day, no walk newly failing. `--ground reached` drops
   it everywhere (off: 8 of 2,000 walks of the broad sample lost where a goal's ledge goes), `--ground all` nowhere.
-- Ledge drops (`pack/drops.rs`, Shortest Path Forever v1.31's rule on our grid's falls): a fall of our grid of 2 to
-  14.57 yd (the height a fall starts to hurt) into the ledge's cell or one beside it, inside one tile, becomes a
-  one-way arc between his surfaces nearest the two heights (within 3.5 yd), priced as the walk across plus the time
-  free fall takes at run speed, where his maps have no step or link between them (`ledgeDrops` in PACK.json).
-  On with `--ledges on` (off by default until measured).
+- With `--ledges on`, the packer checks short one-way descents on all maps. The release repack enables
+  this option. Both ends must be on exposed terrain in one tile. The grid builder checks the slide for
+  walls and overhead clearance and looks for stable ground at the landing. The fall must measure 2 to
+  14.57 yards on both grids. Each end must be within two yards of its packed height, on dry ground with
+  an ordinary walk beside it. Reject overlapping height ranges on retained floors and consecutive
+  drops through a shared landing. If the closest floor was removed, leave the drop out.
+  The local search pays for the ground distance and the fall time. It can use the descent in a starting
+  or ending tile without adding a way up. Long trips still use the existing costs between tile entrances.
+  The manifest records the number of added arcs under `ledgeDrops`.
 - Spawn heights where floors overlap (`pack/spawns.rs`, Shortest Path Forever v1.30's rule): every NPC spawn and
   every spawn of an object a quest starts at, ends at or names (`data/forever/spawnz.json`, `quests.json`) whose
   surface has another more than 10 yd above or below within a cell gets its height in the maps' `spawn` field (per
-  cluster "x y z ..." in whole yards; `spawnHeights` in PACK.json); `Routing/Path.lua` walks a goal without a height
-  within 8 yd of one to that spawn's floor first. On with `--spawns on` (off by default until measured).
+  cluster "x y z ..." in whole yards, `spawnHeights` in PACK.json). The release repack enables `--spawns on`.
+  For a goal without a height, `Routing/Path.lua` tries that floor only when all entries within 1.5 yd agree,
+  the goal cell has a floor within one yard of the height and there is a separate floor. An incomplete approach
+  falls back to the original search. A supplied destination height always takes precedence.
 - `--dir` is the grid (format 4: it needs each surface's slope), `--layers` the ground layers
   (default `data/local/nav-layers`, below), `--out` the addon folder (default `addon/Polestar_Nav`),
   `--cells` the cells per ADT tile (default 128, 4.17 yd), `--date` the date in the generated headers

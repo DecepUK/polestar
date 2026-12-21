@@ -4,8 +4,11 @@
 -- (background, opacity, fading when away, border), how it behaves (combat,
 -- dungeons, flights, growing up, motion) and where it sits. Parts, as
 -- the window stacks them: the bars, the step card (text sizes, glyphs,
--- spacing, tick boxes, the target bar), then the tip, Up next and the
--- progress bar. Every setting is applied by the window itself
+-- spacing, tick boxes, the target bar), then the tip, Up next, the panels
+-- and cards round the step (While you're here, Optional, Along the way,
+-- Party, and where Atlas stands its cards) and the progress bar. The
+-- popups the guide puts up outside the window are on Alerts & toasts' Guide
+-- window tab (Looks/Toasts.lua). Every setting is applied by the window itself
 -- (UI/GuideFrame.lua: readMetrics, GF.LOOK, GF.ApplyLook) and shows on it at
 -- once.
 --
@@ -54,6 +57,13 @@ local function GF() return UI.GuideFrame end
 local function transparent() return ns.Get("ui.style") == "transparent" end
 local function notTransparent() return not transparent() end
 local function look(key) return ns.Get("guideWindow." .. key) end
+-- A part's "In compact mode" child (ui.compactTip and the rest): compact mode leaves the part out unless it is
+-- on (UI/GuideFrame.lua compactKeeps); its parent still turns the part off everywhere. `label`: its own words
+-- where another part's child shares the card (Journey style, under Up next).
+local function inCompact(key, search, label)
+	return { kind = "toggle", key = key, label = label or L["In compact mode"], new = "0.5.1",
+		help = L["Compact mode leaves this part out; on, it shows there too."], search = "compact, compact mode, " .. search }
+end
 
 ---------------------------------------------------------------------------
 -- The preview
@@ -207,7 +217,9 @@ function UI.GuideWindowScene(band)
 		paintFade(self.Fade)
 	end
 	local G = UI.GuideFrame.Copy(c, SAMPLE)
-	c.Copy, c.Window = G, G.frame
+	local box = CreateFrame("Frame", nil, c)
+	box:EnableMouse(false)
+	c.Copy, c.Window, c.WindowBox = G, G.frame, box
 
 	-- Every setting applied to the copy anew and its sample drawn; the parts
 	-- it made since take their hotspots and lights.
@@ -230,10 +242,10 @@ function UI.GuideWindowScene(band)
 		local F = G.frame
 		-- What a layout hangs under the window (G.Below) is in the box too.
 		local w, y = F:GetWidth(), F:GetHeight() + (G.Below and G.Below() or 0)
-		-- Tabs drawn outside the window (guideWindow.tabStyle "edge", "strip") keep their room in the box.
-		local ol, ot = G.TabsOutside()
+		-- Tabs drawn outside the window (guideWindow.tabStyle "edge", "strip", "stripRight") keep their room in the box.
+		local ol, ot, oR = G.TabsOutside()
 		local s = (tonumber(ns.Get("ui.scale")) or 1) * band:TrueScale()
-		local k = s * min(1, (width - 32) / ((w + ol) * s))
+		local k = s * min(1, (width - 32) / ((w + ol + oR) * s))
 		local room = (self.psHeight - 8) / k - ot
 		local placed = G.Placed()
 		local at, rowsFoot = {}, 0
@@ -250,9 +262,16 @@ function UI.GuideWindowScene(band)
 			drop = rawget(self, "psTopAligned") and 0 or (room - y) / 2
 		end
 		local snap = ns.UI.Preview.Snap
+		local fx = snap(F, (width / k - w - ol - oR) / 2 + ol)
+		local fy = snap(F, scroll - drop - ot)
 		F:SetScale(k)
 		F:ClearAllPoints()
-		F:SetPoint("TOPLEFT", self, "TOPLEFT", snap(F, (width / k - w - ol) / 2 + ol), snap(F, scroll - drop - ot))
+		F:SetPoint("TOPLEFT", self, "TOPLEFT", fx, fy)
+		local top = min(0, fy * k)
+		local bottom = max(-self.psHeight, fy * k - F:GetHeight() * k)
+		box:ClearAllPoints()
+		box:SetPoint("TOPLEFT", self, "TOPLEFT", fx * k, top)
+		box:SetSize(max(1, w * k), max(1, top - bottom))
 		self.psScale, self.psScroll = k, scroll
 		local seen = scroll + self.psHeight / k
 		for _, p in ipairs(placed) do
@@ -328,7 +347,7 @@ function UI.GuideWindowScene(band)
 			bars[#bars + 1] = b.Label
 			bars[#bars + 1] = b.Range
 		end
-		local window, moving = { F }, { person }
+		local window, moving = { c.WindowBox or F }, { person }
 		for _, r in ipairs(rows) do moving[#moving + 1] = r end
 		local details = { P.after.Text }
 		for _, s in ipairs(subs) do details[#details + 1] = s end
@@ -342,7 +361,7 @@ function UI.GuideWindowScene(band)
 		for key, parts in pairs({
 			["ui.style"] = window, ["ui.backing"] = window, ["guideWindow.veil"] = window, ["guideWindow.shade"] = window,
 			["guideWindow.outline"] = window, ["ui.barShown"] = { P.strip, nav }, ["ui.scale"] = window, ["ui.guideTextSize"] = window, ["ui.width"] = window,
-			["ui.maxHeight"] = window, ["ui.heightMode"] = window, ["ui.footAt"] = window, ["guideWindow.padding"] = rows, ["ui.compact"] = window, ["guideWindow.bgOpacity"] = window,
+			["ui.maxHeight"] = window, ["ui.heightMode"] = window, ["ui.footAt"] = window, ["guideWindow.padding"] = rows, ["ui.compact"] = window, ["ui.compactParty"] = window, ["ui.compactThen"] = { P.after }, ["ui.minimal"] = window, ["ui.minimalPill"] = window, ["ui.minimalDetailTip"] = rows, ["ui.minimalGoals"] = window, ["ui.minimalPanels"] = window, ["ui.minimalOrder"] = window, ["guideWindow.bgOpacity"] = window,
 			["guideWindow.bgColor"] = window, ["ui.opacity"] = window, ["guideWindow.idleAlpha"] = window, ["guideWindow.border"] = window,
 			["guideWindow.rules"] = { P.strip.Rule, nav.Rule, up.Toggle.Rule, G.xp.Rule }, ["ui.combat"] = window,
 			["guideWindow.combatAlpha"] = window, ["ui.instance"] = window, ["guideWindow.hideTaxi"] = window, ["ui.growUp"] = window,
@@ -356,18 +375,23 @@ function UI.GuideWindowScene(band)
 			["guideWindow.lookupButton"] = { nav.Lookup }, ["guideWindow.settingsButton"] = { nav.Settings },
 			["guideWindow.quickSettingsButton"] = { nav.QuickSettings }, ["guideWindow.handInButton"] = { nav.HandIn },
 			["guideWindow.chooseGuideButton"] = { nav.ChooseGuide }, ["nav.nearbyButton"] = { nav.Nearby },
-			["guideWindow.titleSize"] = { person.Name }, ["guideWindow.lastSteps"] = { person, P.last }, ["guideWindow.goalSize"] = texts, ["guideWindow.detailSize"] = details,
+			["guideWindow.titleSize"] = { person.Name }, ["guideWindow.lastSteps"] = { person, P.last }, ["ui.compactBefore"] = { P.last }, ["guideWindow.goalSize"] = texts, ["guideWindow.detailSize"] = details,
 			["guideWindow.glyphSize"] = icons, ["guideWindow.rowSpacing"] = rows, ["guideWindow.lineSpacing"] = spacing,
 			["guideWindow.checkSize"] = checks, ["guideWindow.targetBar"] = marks, ["guideWindow.targetBarWidth"] = marks,
-			["guideWindow.targetBarColor"] = marks, ["guideWindow.noteSize"] = { P.tip }, ["ui.showNotes"] = { P.tip },
-			["ui.upcoming"] = { up }, ["guideWindow.upSize"] = { up }, ["guideWindow.progress"] = { foot },
-			["guideWindow.journeyStyle"] = { journey }, ["nav.journeySteps"] = { journey },
+			["guideWindow.targetBarColor"] = marks, ["guideWindow.noteSize"] = { P.tip }, ["ui.showNotes"] = { P.tip }, ["ui.compactTip"] = { P.tip },
+			["ui.upcoming"] = { up }, ["ui.compactUpNext"] = { up }, ["guideWindow.upSize"] = { up }, ["guideWindow.progress"] = { foot },
+			["guideWindow.journeyStyle"] = { journey }, ["nav.journeySteps"] = { journey }, ["ui.compactJourney"] = { journey },
 			["guideWindow.progressHeight"] = { foot }, ["guideWindow.progressColor"] = { foot.Line }, ["guideWindow.progressPct"] = { foot.Pct },
-			["guideWindow.pace"] = { G.xp }, ["guideWindow.xpLine"] = { G.xp }, ["guideWindow.stillToDo"] = { P.along },
+			["guideWindow.pace"] = { G.xp }, ["guideWindow.xpLine"] = { G.xp }, ["ui.compactXp"] = { G.xp }, ["guideWindow.stillToDo"] = { P.along },
 			["guideWindow.questLogNotices"] = { G.lines[1] or person, P.along }, ["guideWindow.offRouteDungeons"] = { G.lines[1] or person },
 			-- The window itself shown and held in place; the step's goals, whole or one person's; the tip and Up next open.
-			["ui.shown"] = window, ["ui.locked"] = window, ["ui.wholeStep"] = moving, ["ui.notesOpen"] = { P.tip },
+			["ui.shown"] = window, ["ui.locked"] = window, ["ui.wholeStep"] = moving, ["ui.goalDropChance"] = details, ["ui.notesOpen"] = { P.tip },
 			["ui.upcomingOpen"] = { up },
+			-- The cards stand round the window: the window lights.
+			["guideWindow.cardsPlace"] = window,
+			-- The parts Panels & cards switches (Default's panels, Atlas's cards): the window lights.
+			["guideWindow.whileHere"] = window, ["guideWindow.optional"] = window, ["guideWindow.alongTheWay"] = { P.along }, ["ui.compactAlong"] = { P.along },
+			["guideWindow.party"] = window,
 		}) do
 			light(key, parts)
 		end
@@ -425,9 +449,9 @@ local function buildPreview(view)
 		local s = (tonumber(ns.Get("ui.scale")) or 1) * self:TrueScale()
 		-- Drawn first: its natural size at its own scale.
 		G:Draw()
-		local ol, ot = G.Copy.TabsOutside()
+		local ol, ot, oR = G.Copy.TabsOutside()
 		local below = G.Copy.Below and G.Copy.Below() or 0
-		local winW, winH = (G.Window:GetWidth() + ol) * s, (G.Window:GetHeight() + ot + below) * s
+		local winW, winH = (G.Window:GetWidth() + ol + oR) * s, (G.Window:GetHeight() + ot + below) * s
 		local room = self.psRoom and max(60, self.psRoom - 2 * P.BAND_PAD - P.LINE_GAP - P.LINE_H) or winH + 8
 		-- Whole: its height and the 8 its crop keeps under it, smaller to fit
 		-- the room (the band scales it, down to 60%); taller still, the room, cut.
@@ -474,7 +498,6 @@ local SPECS = {
 	-- Every setting of the guide window lives on this page; its first row links to what Polestar does while you
 	-- play (Guide). The first Look page: players size the window before they reskin.
 	{ page = PAGE, key = "guidewindow", icon = "window", order = 20, group = "look", tab = L["Window"], section = L["Window"],
-		preview = buildPreview,
 		subtitle = L["The guide window's frame, bars, step card, tips and progress bar."],
 		link = { text = L["Dynamic Questing and pause:"], page = "guide", tab = L["While you play"],
 			to = L["Guiding"] .. " \226\128\186 " .. L["Guide"] },
@@ -509,7 +532,7 @@ local SPECS = {
 		{ kind = "slider", key = "ui.scale", label = L["Scale"], min = 0.6, max = 1.6, step = 0.05, format = percent,
 			help = L["The whole guide window, text and all."],
 			search = "size, bigger, smaller, zoom, scale, huge, tiny, window scale" },
-		{ kind = "slider", key = "ui.guideTextSize", label = L["Text size"], min = 0.8, max = 1.4, step = 0.05, format = percent, new = NEW,
+		{ kind = "slider", key = "ui.guideTextSize", label = L["Text size"], min = 0.5, max = 1.5, step = 0.05, format = percent, new = NEW,
 			help = L["The size of the guide window's text, apart from its scale and the rest of Polestar's text (Theme > Text). The class quest card keeps that general size. Changes at once. Right-click to reset."],
 			search = "text size, font size, bigger text, smaller text, readability, larger, huge, tiny, guide text" },
 		{ kind = "slider", key = "ui.width", label = L["Width"], min = 260, max = 560, step = 10, format = "%d",
@@ -519,7 +542,7 @@ local SPECS = {
 			help = L["Fixed: the window is always the height below; drag its grip to resize it like any window. Follows the step: it grows with the step up to that height. Automatic: it grows into all the free room on screen."],
 			choices = { { value = "fixed", label = L["Fixed"] }, { value = "fit", label = L["Follows the step"] }, { value = "auto", label = L["Automatic"] } } },
 		{ kind = "slider", key = "ui.maxHeight", label = L["Height"], min = 0.3, max = 1, step = 0.01, format = heightText, parse = heightParse,
-			help = L["In pixels and as a share of the screen: click the number to type the pixels, or drag the grip at the window's corner. Changing it under Automatic switches to Fixed. A longer step scrolls."],
+			help = L["In pixels and as a share of the screen: click the number to type the pixels, or drag the grip at the window's corner. Changing it under Automatic switches to Fixed. The whole window stays within it: a longer step scrolls."],
 			search = "height, tall, taller, shorter, cap, scroll, size, maximum height, pixels, px, resize" },
 		{ kind = "dropdown", key = "ui.footAt", label = L["Progress bar"], child = true, disabled = notFixed, new = "0.4.3",
 			help = L["With a Fixed height: right under the last goal, the free room past it (above the goals with Grow upward), or on the window's edge."],
@@ -528,8 +551,47 @@ local SPECS = {
 		{ kind = "slider", key = "guideWindow.padding", label = L["Padding"], min = -6, max = 16, step = 1, format = signedPx, new = NEW,
 			help = L["Room between the window's edges and its text, on top of the skin's."],
 			search = "padding, margin, inset, edge, room, tight, roomy, inner padding" },
-		{ kind = "toggle", key = "ui.compact", label = L["Compact window"], help = L["Only the header and the current step's goals."],
-			search = "minimal, small, smaller window, simple, mini nav, compact mode" },
+	} },
+	-- Compact, the smaller window, a tab of its own after Parts: a section per mode, then what both share. The
+	-- mode itself is picked on the Layout tab's mode cards and the window's menu, not here.
+	{ page = PAGE, tab = L["Compact"], after = L["Parts"], tabIcon = "compact", section = L["Compact"], controls = {
+		{ kind = "toggle", key = "ui.compactThen", label = L["Then: line"], new = "0.5.1",
+			help = L["In compact mode the line naming who comes next (Then:) stays under the step."],
+			search = "then, next person, next step, who comes next, compact mode, then line" },
+	} },
+	{ page = PAGE, tab = L["Compact"], section = L["Super compact"], controls = {
+		{ kind = "toggle", key = "ui.minimalPill", label = L["Pill bar"], new = "0.4.5",
+			help = L["In super compact the goal's bar is rounded into a pill; off, its corners are square."],
+			search = "super compact, super compact window, minimal, mini, smallest, one line, current step only, no tabs, no skip, hide step bar, pill, capsule, rounded, bar, super compact, no window, no background, floating" },
+		{ kind = "toggle", key = "ui.minimalDetailTip", label = L["Hide details"], new = "0.4.5",
+			help = L["In super compact the dim line under the goal (the quest it starts or is for, where its item drops, its drop chance, the guide's note) moves into the goal's tooltip, so the bar holds the goal alone. Warnings stay on the bar."],
+			search = "details, detail line, second line, sub line, subline, note, hover, tooltip, hide, clean, super compact" },
+		{ kind = "toggle", key = "ui.minimalGoals", label = L["All objectives"], new = "0.4.5",
+			help = L["In super compact every objective you can work on now shows, together on the goal's bar, for example both mobs of a quest that needs two kinds killed. Off, only the one in front of you."],
+			search = "all objectives, every goal, all goals, multiple, several, both, kill, objectives, super compact" },
+		{ kind = "toggle", key = "ui.minimalPanels", label = L["Journey and While you're here on a bar"], new = "0.4.5",
+			help = L["In super compact the Journey and While you're here get the goal's background in your theme, so they read over the world. Off, they are plain text. The Transparent style draws no background."],
+			search = "journey, while you're here, background, backdrop, readable, theme, transparent, pill, bar, super compact" },
+		{ kind = "order", key = "ui.minimalOrder", label = L["Order"], new = "0.4.5", wide = true,
+			help = L["What the super compact window shows over and under the goal, top to bottom. The goal stays put: drag a line or use its arrows to move it over or under the goal; its eye hides it or shows it again. A notice the guide waits on still shows. Growing upward puts everything over the goal, the lines under it mirrored."],
+			items = {
+				{ value = "otherTab", text = L["Other tab"],
+					tip = L["Another of your open guides has a step close by, for example a profession tab's trainer in this town, a dungeon tab's pick-up, or a second leveling tab's quest giver. A click switches to it."] },
+				{ value = "notice", text = L["Notices"],
+					tip = L["One line over the step when something needs a word, for example: training is due, your bags are full, or you are looking ahead at another step. A notice the guide waits on (a quest that left your log) still shows when hidden."] },
+				{ value = "goal", text = L["The goal"], fixed = true,
+					tip = L["What to do now. It stays put: the other lines go over or under it."] },
+				{ value = "here", text = L["While you're here"],
+					tip = L["Things worth doing on the spot, for example a mob nearby that another quest needs, an item to loot on the way, or a timed quest's countdown."] },
+				{ value = "journey", text = L["Journey"],
+					tip = L["The way to the goal leg by leg, for example walk to the docks, take the boat, then fly to Ironforge, with the time and distance left."] },
+			},
+			search = "order, reorder, arrange, sort, move up, move down, drag, hide, show, eye, notice, goal, while you're here, journey, other tab, super compact" },
+	} },
+	{ page = PAGE, tab = L["Compact"], section = L["Both modes"], controls = {
+		{ kind = "toggle", key = "ui.compactParty", label = L["Party line"], new = "0.4.5",
+			help = L["In compact and super compact the party line stays under the step. Off, it shows only while your group holds the step."],
+			search = "party, group, sync, wait, go on without them, compact mode, compact window, super compact, minimal, small, smaller window, simple, mini nav, party line" },
 	} },
 	{ page = PAGE, tab = L["Window"], section = L["Behaviour"], controls = {
 		{ kind = "dropdown", key = "ui.combat", label = L["In combat"], help = L["What the window does while you fight."],
@@ -589,6 +651,7 @@ local SPECS = {
 			needs = function() return ns.SetHideKeepsArrow ~= nil end,
 			get = function() return ns.HideKeepsArrow() end, set = function(on) ns.SetHideKeepsArrow(on) end },
 		{ kind = "toggle", key = "ui.lockHud", label = L["Lock arrow and buttons"],
+			search = "lock, lock hud, lock arrow, lock buttons, prevent drag, freeze, stop moving",
 			help = L["Stops stray drags on the arrow, the action buttons and the flight and instance timers. Shift-drag still moves them."] },
 		{ kind = "toggle", key = "ui.chatMessages", label = L["Chat messages"],
 			help = L["Lines in chat about what Polestar did for you, such as \"Choose a reward to finish the turn-in\" or upgraded action buttons. Errors and command replies always show."],
@@ -631,7 +694,7 @@ local SPECS = {
 	} },
 
 	-- Parts, top to bottom as the window stacks them.
-	{ page = PAGE, tab = L["Parts"], section = L["Bars"], preview = buildPreview, controls = {
+	{ page = PAGE, tab = L["Parts"], section = L["Bars"], controls = {
 		{ kind = "toggle", key = "guideWindow.tabs", label = L["Tabs"], new = NEW,
 			help = L["The tabs of the open guides above the step bar. Off: the step bar names the guide, and the guide menu switches guides."],
 			search = "tabs, tab bar, header, strip, hide tabs, guides",
@@ -643,13 +706,13 @@ local SPECS = {
 			help = L["When another open tab's next step is close, a card above the step names that tab. Click it to switch."],
 			search = "other tab, nearby, close, switch tab, tabs, alert, card" },
 		{ kind = "dropdown", key = "guideWindow.tabStyle", label = L["Tab style"], new = "0.4.0", disabled = offKey("tabs"),
-			help = L["How the tabs of the open guides show: a strip above the step bar, a menu on the guide's title, small tabs on the window's top edge, or a column down its left side. Default follows the layout."],
-			search = "tab style, tabs, switcher, dropdown, edge tabs, side strip, vertical tabs, title menu, default",
+			help = L["How the tabs of the open guides show: a strip above the step bar, a menu on the guide's title, small tabs on the window's top edge, or a column down its left or right side. Default follows the layout."],
+			search = "tab style, tabs, switcher, dropdown, edge tabs, side strip, vertical tabs, title menu, right side, left side, default",
 			-- Default: nothing saved, so the layout's style shows (Atlas: down the
 			-- left side) and follows the layout when it changes.
 			get = function()
 				local s = ns.GetStored("guideWindow.tabStyle")
-				return s == nil and "default" or s
+				return (s == nil or s == ns.GetDefault("guideWindow.tabStyle")) and "default" or s
 			end,
 			set = function(v)
 				ns.Set("guideWindow.tabStyle", v ~= "default" and v or nil)
@@ -657,14 +720,14 @@ local SPECS = {
 			choices = function()
 				local names = {
 					underline = L["Above the step bar"], switcher = L["Title menu"],
-					edge = L["On the top edge"], strip = L["Down the left side"],
+					edge = L["On the top edge"], strip = L["Down the left side"], stripRight = L["Down the right side"],
 				}
 				local def = ns.GetDefault("guideWindow.tabStyle")
 				local d = names[def]
 				-- The default's own style is Default: picked by name it would save
 				-- nothing (ns.Set keeps no default) and read back as Default.
 				local list = { { value = "default", label = d and string.format(L["Default (%s)"], d) or L["Default"] } }
-				for _, v in ipairs({ "underline", "switcher", "edge", "strip" }) do
+				for _, v in ipairs({ "underline", "switcher", "edge", "strip", "stripRight" }) do
 					if v ~= def then list[#list + 1] = { value = v, label = names[v] } end
 				end
 				return list
@@ -706,6 +769,9 @@ local SPECS = {
 		{ kind = "toggle", key = "ui.wholeStep", label = L["Show the whole step"],
 			help = L["Every goal of the step at once, finished ones kept, instead of one person at a time with the others on one line each."],
 			search = "whole step, every goal, all goals, one person at a time, hub, expand" },
+		{ kind = "toggle", key = "ui.goalDropChance", label = L["Drop chance on goals"],
+			help = L["A goal to collect a quest item says how often the item drops, on the line under it: \"Found all over this area: 39 spots · drops 20%\"."],
+			search = "drop chance, drop rate, loot chance, percent, collect, quest item" },
 		{ kind = "toggle", key = "guideWindow.foldDone", label = L["Fold finished goals"], new = "0.4.4",
 			-- Only a layout that keeps finished goals in place (its defaults name it) offers it.
 			disabled = function()
@@ -714,12 +780,14 @@ local SPECS = {
 				local info = id and T.LayoutInfo and T.LayoutInfo(id)
 				return not (info and info.defaults and info.defaults["guideWindow.foldDone"] ~= nil)
 			end,
-			offWhy = L["Polestar's layout always folds finished goals into one line. Pick a layout that keeps them, such as Atlas, in Presets."],
-			help = L["Finished goals fold into one \"✓ N done\" line, as in compact mode, instead of staying in place."],
+			offWhy = L["Polestar's layout always folds finished goals into one line. Pick a layout that keeps them, such as Atlas, under Layout."],
+			help = L["Finished goals fold into one \"N done\" line, as in compact mode, instead of staying in place."],
 			search = "fold, done goals, finished goals, completed objectives, compact, collapse, hide done, atlas" },
 		{ kind = "slider", key = "guideWindow.lastSteps", label = L["Steps before"], min = 0, max = 5, step = 1, format = "%d", new = NEW,
 			help = L["How many of the steps before this one show over it, one dimmed line each, done or skipped; 0 turns them off. Click one to go back to it."],
-			search = "steps before, last step, previous steps, step before, done steps, history, back" },
+			search = "steps before, last step, previous steps, step before, done steps, history, back",
+			open = function() return (tonumber(ns.Get("guideWindow.lastSteps")) or 0) > 0 end,
+			children = { inCompact("ui.compactBefore", "steps before, previous steps, history") } },
 		textSize("titleSize", L["Name size"], L["The name of the person to talk to now, or the step's place, at the top of the card."],
 			"title, step title, name, header, npc name, person"),
 		textSize("goalSize", L["Goal size"], L["The goal lines of the step and of While you're here."], "goal, goals, objectives, step text, lines, text size"),
@@ -766,6 +834,7 @@ local SPECS = {
 					search = "tip, tips, note, notes, author" .. TEXT_SEARCH },
 				{ kind = "toggle", key = "ui.notesOpen", label = L["Expand step tips"], help = L["Start each step with its tip in full instead of one line."],
 					search = "tips, expand, open, full, one line" },
+				inCompact("ui.compactTip", "tips, notes, author, step tips"),
 			} },
 	} },
 	{ page = PAGE, tab = L["Parts"], section = L["Up next"], controls = {
@@ -774,7 +843,9 @@ local SPECS = {
 			more = {
 				{ kind = "toggle", key = "ui.upcomingOpen", label = L["Expand Up next"], help = L["Start with the upcoming steps listed instead of collapsed."],
 					search = "up next, upcoming, expand, collapsed, listed" },
-			} },
+			},
+			open = function() return (tonumber(ns.Get("ui.upcoming")) or 0) > 0 end,
+			children = { inCompact("ui.compactUpNext", "up next, upcoming, later steps") } },
 		textSize("upSize", L["Up next size"], L["Up next and Along the way: their rows and their headers; the rows grow with the text."],
 			"up next, upcoming, along the way, later steps, list, rows"),
 		{ kind = "dropdown", key = "guideWindow.journeyStyle", label = L["Journey style"], new = "0.4.0",
@@ -785,7 +856,7 @@ local SPECS = {
 				local info = id and T.LayoutInfo and T.LayoutInfo(id)
 				return not (info and info.defaults and info.defaults["guideWindow.journeyStyle"])
 			end,
-			offWhy = L["Polestar's layout draws the Journey under the step. Pick a layout with more Journey styles, such as Atlas, in Presets."],
+			offWhy = L["Polestar's layout draws the Journey under the step. Pick a layout with more Journey styles, such as Atlas, under Layout."],
 			help = L["Where the travel route shows while you travel: under the step, in a card under the window, folded to the leg you are on, as nodes on the timeline, or as chips in the window's foot."],
 			search = "journey, travel, route, legs, flight, boat, folded, chips, timeline, under the window",
 			choices = {
@@ -794,6 +865,48 @@ local SPECS = {
 				{ value = "folded", label = L["Under the window, folded"] },
 				{ value = "rail", label = L["On the timeline"] },
 				{ value = "foot", label = L["In the foot"] },
+			},
+			open = function() return ns.Get("nav.journeySteps") and true or false end,
+			children = { inCompact("ui.compactJourney", "journey, travel, route", L["Journey in compact mode"]) } },
+	} },
+	-- The panels and cards round the step (Default's panels, Atlas's cards),
+	-- each with its switch, and where Atlas stands its cards.
+	{ page = PAGE, tab = L["Parts"], section = L["Panels & cards"], controls = {
+		{ kind = "toggle", key = "guideWindow.whileHere", label = L["While you're here"], new = "0.4.5",
+			help = L["The quests close by you can do on the way, in the window (Atlas: their card). Off, they still show on the arrow and the map."],
+			search = "while you're here, suggestions, nearby quests, dynamic questing, card, panel, hide while you're here, popups" },
+		{ kind = "toggle", key = "guideWindow.optional", label = L["Optional"], new = "0.4.5",
+			-- Only a layout that takes them onto a card of their own (its defaults name it) offers it.
+			disabled = function()
+				local T = ns.Theme
+				local id = T and T.LayoutId and T.LayoutId()
+				local info = id and T.LayoutInfo and T.LayoutInfo(id)
+				return not (info and info.defaults and info.defaults["guideWindow.optional"] ~= nil)
+			end,
+			offWhy = L["Polestar's layout shows optional goals in the step. Pick a layout with cards, such as Atlas, under Layout."],
+			help = L["The step's optional goals on a card of their own (Atlas). Off, they stay in the step's rows."],
+			search = "optional, optional goals, bonus, card, hide optional, popups" },
+		{ kind = "toggle", key = "guideWindow.alongTheWay", label = L["Along the way"], new = "0.4.5",
+			help = L["Quests of later steps you can pick up or hand in on your way, under the step (Atlas: their card)."],
+			search = "along the way, on the way, later steps, pick up, hand in, card, hide along the way, popups",
+			children = { inCompact("ui.compactAlong", "along the way, on the way, later steps") } },
+		{ kind = "toggle", key = "guideWindow.party", label = L["Party"], new = "0.4.5",
+			help = L["Your group's progress on the step's quests, under the step (Atlas: their card)."],
+			search = "party, group, party progress, members, card, hide party, popups" },
+		{ kind = "dropdown", key = "guideWindow.cardsPlace", label = L["Cards"], new = "0.4.5",
+			-- Only a layout that stacks cards round the window (its defaults name it) offers it.
+			disabled = function()
+				local T = ns.Theme
+				local id = T and T.LayoutId and T.LayoutId()
+				local info = id and T.LayoutInfo and T.LayoutInfo(id)
+				return not (info and info.defaults and info.defaults["guideWindow.cardsPlace"])
+			end,
+			offWhy = L["Polestar's layout keeps its notices on the window. Pick a layout with cards, such as Atlas, under Layout."],
+			help = L["Where the cards round the window stand (Optional, While you're here, Along the way, notices): above the window or below it."],
+			search = "cards, popups, notices, optional, while you're here, along the way, above, below, under the window",
+			choices = {
+				{ value = "above", label = L["Above the window"] },
+				{ value = "below", label = L["Below the window"] },
 			} },
 	} },
 	-- The Still to do rows over Along the way (#3303).
@@ -828,7 +941,8 @@ local SPECS = {
 			} },
 		{ kind = "toggle", key = "guideWindow.xpLine", label = L["XP line"], new = "0.4.3",
 			help = L["The line under the steps: XP per hour, time to level and your pace. Boosted Rest keeps its own line."],
-			search = "xp line, xp per hour, xp/h, experience, time to level, hide xp" },
+			search = "xp line, xp per hour, xp/h, experience, time to level, hide xp",
+			children = { inCompact("ui.compactXp", "xp line, xp per hour, experience") } },
 		{ kind = "toggle", key = "guideWindow.pace", label = L["Pace line"], new = "0.4.1",
 			help = L["The line above the progress bar: on pace for a level by a step, or how far behind the route you are."],
 			search = "pace, on pace, behind, level by step, xp line, progress text, hide pace" },
@@ -836,108 +950,24 @@ local SPECS = {
 }
 
 ---------------------------------------------------------------------------
--- Essentials (the page's lead tab): four looks as picture cards (and a card
--- for each installed layout with a preset), then the ten settings players
--- change most, each a reference to its row on Window or Parts.
+-- Essentials (the page's lead tab), the window from the outside in: its
+-- layout (Polestar's own, Default, or an installed one such as Atlas, as
+-- picture cards) and under it its mode (full, compact, super compact where
+-- the window has it); the saved setups, with Save this setup; then the
+-- settings players change most, each a reference to its row on Window. The
+-- look is Theme's.
 ---------------------------------------------------------------------------
 
 local O = UI.Options
 if O and O.PresetCards and O.Ref then
 	local R = O.Ref
-	-- A string of the miniature at its role's size times its group's setting
-	-- (and the transparent style's outline), not following the theme's text
-	-- size changes: the card is drawn once, with the preset's values.
-	local function sized(fs, role, k, outline)
-		local path, size, flags = Theme.FontSpec(role)
-		if outline then flags = GF().Outline() == "thick" and "THICKOUTLINE" or "OUTLINE" end
-		fs:SetFont(path, (size or 13) * (k or 1), flags or "")
-	end
-	-- A preset's card: the guide window in miniature with the preset's values
-	-- (its width, style, padding, the person's name, three goals with their
-	-- tick boxes and spacing, the progress bar), from the window's own metrics
-	-- (GF.Metrics, read again after for the live window), scaled to the card.
-	local function drawWindowCard(art, _, values)
-		local cw, ch = art:GetWidth(), art:GetHeight()
-		if not (cw and cw > 0) then cw = W.CARD_W - 2 end
-		if not (ch and ch > 0) then ch = W.CARD_ART end
-		local m = art.psMini
-		if not m then
-			local sky = Theme.Band(art, "BACKGROUND", -6)
-			sky:SetAllPoints(art)
-			m = CreateFrame("Frame", nil, art)
-			m.Ground = CreateFrame("Frame", nil, m)
-			m.Ground:SetAllPoints(m)
-			-- The guide window's paint, not a big window's (title bar, drag
-			-- strip and metal over the card, #1802).
-			m.Ground.psGuide = true
-			Theme.Skin(m.Ground, "window")
-			-- The text, ticks and bar over the window's ground (a child frame
-			-- draws over its parent's own regions).
-			local top = CreateFrame("Frame", nil, m)
-			top:SetAllPoints(m)
-			top:SetFrameLevel(m.Ground:GetFrameLevel() + 2)
-			m.Name = top:CreateFontString(nil, "OVERLAY")
-			m.Goals, m.Ticks = {}, {}
-			for i = 1, 3 do
-				m.Goals[i] = top:CreateFontString(nil, "OVERLAY")
-				m.Ticks[i] = W.Tex(top, "ARTWORK", i == 1 and "check" or "circle", i == 1 and "success" or "textMuted")
-			end
-			m.Bar = W.Tex(top, "ARTWORK", nil, "accent")
-			art.psMini = m
-		end
-		local G = GF()
-		O.WithSettings(values, function()
-			local mt = G and G.Metrics and G.Metrics() or { pad = 14, check = 18, rowMin = 24 }
-			local width = tonumber(ns.Get("ui.width")) or 340
-			local clear = ns.Get("ui.style") == "transparent"
-			local pad = mt.pad or 14
-			local gap = tonumber(ns.Get("guideWindow.rowSpacing")) or 0
-			m.Ground:SetShown(not clear)
-			local y = pad
-			sized(m.Name, "title", G and G.Num("titleSize") or 1, clear)
-			W.Color(m.Name, "text")
-			m.Name:SetText(L["Marshal Dughan"])
-			m.Name:ClearAllPoints()
-			m.Name:SetPoint("TOPLEFT", m, "TOPLEFT", pad, -y)
-			y = y + (m.Name:GetStringHeight() or 16) + 8
-			local goalK = G and G.Num("goalSize") or 1
-			local check = (mt.check or 18) * (G and G.Num("checkSize") or 1)
-			local lines = { L["Kill"] .. " " .. ns.Names.Or("npc", 6, "Kobold Vermin"), L["Kill"] .. " " .. ns.Names.Or("npc", 257, "Kobold Worker"), L["Collect"] .. " " .. ns.Names.Or("item", 773, "Gold Dust") }
-			for i, fs in ipairs(m.Goals) do
-				sized(fs, "goal", goalK, clear)
-				W.Color(fs, i == 1 and "textMuted" or "text")
-				fs:SetText(lines[i])
-				local tick = m.Ticks[i]
-				tick:SetSize(check * 0.7, check * 0.7)
-				tick:ClearAllPoints()
-				tick:SetPoint("TOPLEFT", m, "TOPLEFT", pad, -(y + 1))
-				fs:ClearAllPoints()
-				fs:SetPoint("TOPLEFT", m, "TOPLEFT", pad + check + 4, -y)
-				y = y + max(check, fs:GetStringHeight() or 14) + 4 + gap
-			end
-			local bar = G and G.On("progress") and (tonumber(ns.Get("guideWindow.progressHeight")) or 3) or 0
-			m.Bar:SetShown(bar > 0)
-			y = y + 4
-			m.Bar:ClearAllPoints()
-			m.Bar:SetPoint("TOPLEFT", m, "TOPLEFT", 1, -y)
-			m.Bar:SetSize(max(1, (width - 2) * 0.62), max(1, bar))
-			local height = y + bar + (clear and 0 or 2)
-			m:SetSize(width, height)
-			local k = min((cw - 16) / width, (ch - 12) / height)
-			m:SetScale(max(0.05, k))
-			m:ClearAllPoints()
-			m:SetPoint("CENTER", art, "CENTER", 0, 0)
-		end)
-		if G and G.Metrics then G.Metrics() end
-	end
-	-- A layout's card (Theme.LayoutPresets, the layout's own spec.preset):
-	-- the guide window itself, a copy drawn with that layout's hooks whatever
-	-- the layout in use (GF.Copy's opts.layout) and fed SAMPLE, with the
-	-- card's values and, where the player keeps the default in use, the
-	-- layout's own defaults; its width fills the card, its foot cut there.
-	-- A layout whose addon is not loaded yet shows its name alone: drawing
-	-- the card never loads it (picking it does, and the card draws again).
-	local function drawLayoutCard(art, p, values)
+	-- The guide window itself on a card: a copy drawn with layout `layout`
+	-- (false: Polestar's own, nil: the one in use, an id: that layout's
+	-- hooks, GF.Copy's opts.layout) and fed SAMPLE, under `with`; its width
+	-- fills the card, a short window sits in its middle, a tall one is cut at
+	-- the foot. A copy is made once per card. below: the copy starts at least
+	-- that far down (a stage tag over the picture's top-left corner).
+	local function drawCopy(art, layout, with, below)
 		local cw, ch = art:GetWidth(), art:GetHeight()
 		if not (cw and cw > 0) then cw = W.CARD_W - 2 end
 		if not (ch and ch > 0) then ch = W.CARD_ART end
@@ -945,66 +975,127 @@ if O and O.PresetCards and O.Ref then
 			art.psSky = Theme.Band(art, "BACKGROUND", -6)
 			art.psSky:SetAllPoints(art)
 		end
-		local info = Theme.LayoutInfo and Theme.LayoutInfo(p.layout)
-		if not info then
-			if not art.psLabel then
-				art.psLabel = W.Text(art, "title", "textDim")
-				art.psLabel:SetPoint("CENTER", art, "CENTER", 0, 0)
-			end
-			art.psLabel:SetText(p.label)
-			art.psLabel:Show()
-			if art.psCopy then art.psCopy.frame:Hide() end
-			return
-		end
 		if art.psLabel then art.psLabel:Hide() end
 		local G = art.psCopy
 		if not G then
-			G = UI.GuideFrame.Copy(art, SAMPLE, { layout = p.layout })
+			G = UI.GuideFrame.Copy(art, SAMPLE, { layout = layout, noMouse = true })
 			art.psCopy = G
 		end
+		O.WithSettings(with, G.Draw)
+		local F = G.frame
+		local w, h = F:GetWidth(), F:GetHeight()
+		if not (w and w > 0) then w = 340 end
+		local k = max(0.05, (cw - 12) / w)
+		local top = 8
+		if h and h > 0 and h * k < ch - 16 then top = (ch - h * k) / 2 end
+		top = max(top, below or 0)
+		F:SetScale(k)
+		F:ClearAllPoints()
+		F:SetPoint("TOPLEFT", art, "TOPLEFT", (cw / k - w) / 2, -top / k)
+		F:Show()
+	end
+	-- A card that names what it would show: a layout whose addon is not
+	-- loaded yet (drawing the card never loads it; picking it does, and the
+	-- card draws again).
+	local function drawName(art, text)
+		if not art.psLabel then
+			art.psLabel = W.Text(art, "title", "textDim")
+			art.psLabel:SetPoint("CENTER", art, "CENTER", 0, 0)
+		end
+		art.psLabel:SetText(text)
+		art.psLabel:Show()
+		if art.psCopy then art.psCopy.frame:Hide() end
+	end
+	-- What the player keeps at its default and the layout in use gives its
+	-- own default for: Polestar's own value, so Default's card shows
+	-- Polestar's layout as it is without that layout.
+	local function ownDefaults(with)
+		local id = Theme.LayoutId and Theme.LayoutId()
+		local info = id and Theme.LayoutInfo and Theme.LayoutInfo(id)
+		for k in pairs(info and info.defaults or {}) do
+			if with[k] == nil and O.Same(ns.Get(k), ns.GetDefault(k)) then with[k] = ns.GetBaseDefault(k) end
+		end
+		return with
+	end
+	-- A layout's card: Default is Polestar's own layout, whatever the layout
+	-- in use; a layout's (Theme.LayoutPresets, the layout's own spec.preset)
+	-- is drawn with its hooks and, where the player keeps the default in use,
+	-- the layout's own defaults, its preset's values over them.
+	local function drawLayoutCard(art, p, values)
 		local with = {}
 		for k, v in pairs(values or {}) do with[k] = v end
+		if not p.layout then return drawCopy(art, false, ownDefaults(with)) end
+		local info = Theme.LayoutInfo and Theme.LayoutInfo(p.layout)
+		if not info then return drawName(art, p.label) end
 		for k, v in pairs(info.defaults or {}) do
 			if O.Same(ns.Get(k), ns.GetDefault(k)) then with[k] = v end
 		end
 		for k, v in pairs(info.preset and info.preset.set or {}) do with[k] = v end
-		O.WithSettings(with, G.Draw)
-		local F = G.frame
-		local w = F:GetWidth()
-		if not (w and w > 0) then w = 340 end
-		local k = max(0.05, (cw - 12) / w)
-		F:SetScale(k)
-		F:ClearAllPoints()
-		F:SetPoint("TOPLEFT", art, "TOPLEFT", (cw / k - w) / 2, -8 / k)
-		F:Show()
+		drawCopy(art, p.layout, with)
 	end
-	local LARGE = 1.2
-	local PRESETS = {
-		{ value = "standard", label = L["Standard"], set = {}, draw = drawWindowCard },
-		{ value = "compact", label = L["Compact"], draw = drawWindowCard,
-			help = L["Only the header and the step's goals, narrower and closer together."],
-			set = { ["ui.compact"] = true, ["ui.width"] = 300, ["guideWindow.padding"] = 8, ["guideWindow.rowSpacing"] = 2 } },
-		{ value = "transparent", label = L["Transparent"], draw = drawWindowCard,
-			help = L["No background or border: outlined text over the world, a soft shade behind each line."],
-			set = { ["ui.style"] = "transparent", ["ui.backing"] = "soft" } },
-		{ value = "large", label = L["Large text"], draw = drawWindowCard,
-			help = L["Every text of the window bigger, the window wider to hold it."],
-			set = { ["guideWindow.titleSize"] = 1.25, ["guideWindow.goalSize"] = 1.25, ["guideWindow.detailSize"] = LARGE, ["guideWindow.noteSize"] = LARGE,
-				["guideWindow.upSize"] = LARGE, ["guideWindow.glyphSize"] = LARGE, ["guideWindow.checkSize"] = LARGE, ["guideWindow.barTextSize"] = 1.15,
-				["ui.width"] = 400 } },
+	-- A mode's card: the window in the layout in use, in that mode; a stage tag's card (Super compact's Alpha) has its
+	-- copy start under the tag.
+	local function drawModeCard(art, p, values) drawCopy(art, nil, values or {}, p and p.tag and 26 or nil) end
+	-- A saved setup's card: the window in the layout it was saved with, its values.
+	local function drawSetupCard(art, _, values)
+		local id = values and values["ui.layout"]
+		if id and not (Theme.LayoutInfo and Theme.LayoutInfo(id)) then id = false end
+		drawCopy(art, id or false, values or {})
+	end
+	local LAYOUTS = {
+		{ value = "standard", label = L["Default"], set = {}, draw = drawLayoutCard,
+			help = L["Polestar's own layout: the step, its parts and Up next in one window."] },
 	}
-	local ESSENTIALS = L["Essentials"]
+	local MODES = {
+		{ value = "full", label = L["Full"], set = {}, draw = drawModeCard,
+			help = L["The whole window: the tabs, the step bar, the step and its parts, Up next and the progress bar."] },
+		{ value = "compact", label = L["Compact"], set = { ["ui.compact"] = true }, draw = drawModeCard,
+			help = L["Only the header and the current step's goals."] },
+	}
+	-- Super compact, while the window has that mode: its Pill bar row (ui.minimalPill) on the Compact tab.
+	local function hasRow(key)
+		for _, spec in ipairs(SPECS) do
+			if spec.toggle and spec.toggle.key == key then return true end
+			for _, c in ipairs(spec.controls or {}) do
+				if c.key == key then return true end
+			end
+		end
+		return false
+	end
+	-- Super compact is still in alpha: its card carries the Alpha tag.
+	if hasRow("ui.minimalPill") then
+		MODES[#MODES + 1] = { value = "minimal", label = L["Super compact"], set = { ["ui.minimal"] = true }, draw = drawModeCard,
+			tag = L["Alpha"], tagTip = L["Alpha: super compact is new and may still change."],
+			help = L["Only what to do now: the step's goals and While you're here, in one slim bar with no tabs, step bar or progress bar. The gear opens the window's menu; drag the window anywhere to move it."] }
+	end
+	local LAYOUT_TAB = L["Layout"]
 	local list = {
-		{ page = PAGE, tab = ESSENTIALS, lead = true, section = L["Presets"], preview = buildPreview,
-			controls = { O.PresetCards({ presets = PRESETS, layouts = { draw = drawLayoutCard } }) } },
-		{ page = PAGE, tab = ESSENTIALS, section = L["Window"], jump = { tab = L["Window"], section = L["Window"] },
-			controls = { R("slider", "ui.scale"), R("slider", "ui.width"), R("slider", "guideWindow.bgOpacity"), R("slider", "guideWindow.idleAlpha"),
-				R("dropdown", "ui.combat"), R("dropdown", "ui.instance") } },
-		{ page = PAGE, tab = ESSENTIALS, section = L["Step"], jump = { tab = L["Parts"], section = L["Step text"] },
-			controls = { R("slider", "guideWindow.goalSize"), R("slider", "ui.upcoming"), R("toggle", "ui.showNotes", { label = L["Step tips"] }),
-				R("toggle", "guideWindow.progress", { label = L["Progress bar"] }) } },
+		{ page = PAGE, tab = LAYOUT_TAB, lead = true, section = L["Layout"],
+			controls = {
+				O.PresetCards({ label = L["Layout"], presets = LAYOUTS, layouts = { draw = drawLayoutCard }, snapshots = false,
+					help = L["How the window is put together. Your mode, skin and settings stay as they are; a layout you leave gives the window back as it was."] }),
+				O.PresetCards({ label = L["Mode"], presets = MODES, watch = { "guideWindow." },
+					help = L["How much of the window shows, in any layout. Right-click goes back to Full."],
+					search = "mode, full, compact, super compact, minimal, smaller window, smallest, one line, transparent" }),
+			} },
+		{ page = PAGE, tab = LAYOUT_TAB, section = L["Saved setups"], controls = { O.SetupCards({ draw = drawSetupCard }) } },
 	}
 	for _, spec in ipairs(list) do SPECS[#SPECS + 1] = spec end
+	-- Atlas, right after Layout and only while Atlas is the layout: the
+	-- settings only it (or a layout like it) offers, each a reference to its
+	-- row on Parts.
+	local function atlasOn()
+		local T = ns.Theme
+		return T and T.LayoutId and T.LayoutId() == "atlas" or false
+	end
+	local ATLAS = L["Atlas"]
+	SPECS[#SPECS + 1] = { page = PAGE, tab = ATLAS, after = LAYOUT_TAB, tabIcon = "layers", section = L["Cards"], shown = atlasOn,
+		jump = { tab = L["Parts"], section = L["Panels & cards"] },
+		controls = { R("dropdown", "guideWindow.cardsPlace"), R("toggle", "guideWindow.optional"), R("toggle", "guideWindow.whileHere"),
+			R("toggle", "guideWindow.alongTheWay"), R("toggle", "guideWindow.party") } }
+	SPECS[#SPECS + 1] = { page = PAGE, tab = ATLAS, section = L["Step & journey"], shown = atlasOn,
+		controls = { R("toggle", "guideWindow.foldDone"), R("slider", "guideWindow.lastSteps"), R("dropdown", "guideWindow.journeyStyle"),
+			R("dropdown", "guideWindow.tabStyle") } }
 end
 
 for _, spec in ipairs(SPECS) do

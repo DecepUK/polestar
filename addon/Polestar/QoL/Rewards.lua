@@ -55,8 +55,9 @@ local ICON = 39  -- LargeItemButtonTemplate's icon, for buttons without .Icon
 
 local function gear()
 	local G = ns.Gear
-	if not (G and G.IsUpgrade) then return nil end
-	if G.IsEnabled and not G.IsEnabled() then return nil end
+	if not (G and G.IsUpgrade) then return nil, "gear scoring unavailable" end
+	if G.IsEnabled and not G.IsEnabled() then return nil, "gear advice off" end
+	if G.CanScore and not G.CanScore() then return nil, "gear scoring unavailable" end
 	return G
 end
 
@@ -136,7 +137,8 @@ end
 function Rewards.ReadChoices(fromLog)
 	local n = numChoices(fromLog)
 	local list, complete, priced = {}, true, true
-	local G = gear()
+	local G, gearStatus = gear()
+	local itemPending, hasGain = false, false
 	for i = 1, n do
 		local link, count, itemID = choiceInfo(i, fromLog)
 		local price = Client.SellPrice(link or itemID)
@@ -148,9 +150,11 @@ function Rewards.ReadChoices(fromLog)
 		if G and probe then
 			local up, delta = G.IsUpgrade(probe)
 			c.upgrade, c.delta = up and true or false, delta
+			hasGain = hasGain or delta ~= nil
 			-- false,nil means both "not usable" and "not loaded yet" in
 			-- IsUpgrade. Only a settled comparison distinguishes the two.
 			local verdict = G.CompareToEquipped and G.CompareToEquipped(probe)
+			itemPending = itemPending or (verdict and verdict.pending) or false
 			if (not verdict and not unscored(G, probe, itemID)) or (verdict and verdict.usable and delta == nil) then
 				complete = false
 			end
@@ -159,7 +163,7 @@ function Rewards.ReadChoices(fromLog)
 		end
 		list[i] = c
 	end
-	return list, complete, priced
+	return list, complete, priced, gearStatus, itemPending, hasGain
 end
 
 ---------------------------------------------------------------------------
@@ -280,7 +284,7 @@ local function scoredTip(self)
 	local G = ns.Gear
 	local W = ns.Widgets
 	local text = G and G.ScoredFor and G.ScoredFor()
-	if text and W and W.Tooltip then W.Tooltip(self, "ANCHOR_TOP", text, { L["Click: choose the stat weights"] }) end
+	if text and W and W.Tooltip then W.Tooltip(self, "ANCHOR_TOP", text, { L["Click: open Gear advice settings"] }) end
 end
 
 -- Made under the rewards frame it first shows on (listed in hide-all.rs's
@@ -300,10 +304,10 @@ local function scoredButton(frame)
 	b.Text:SetWordWrap(false)
 	b:SetScript("OnEnter", scoredTip)
 	b:SetScript("OnLeave", function(self) if W.HideTooltip then W.HideTooltip(self) end end)
-	b:SetScript("OnClick", function()
+	b:SetScript("OnClick", ns.Hook("click Rewards b", function()
 		local G = ns.Gear
 		if G and G.ShowWeightsSetting then G.ShowWeightsSetting() end
-	end)
+	end))
 	scored = b
 	return b
 end
@@ -371,6 +375,55 @@ end
 local generation = 0
 Rewards.best, Rewards.reason = nil, nil
 
+local function questID()
+	local q = GetQuestID and ns.Compat.Readable(GetQuestID())
+	return type(q) == "number" and q > 0 and q or nil
+end
+
+local function panelQuest(fromLog)
+	if fromLog then return C_QuestLog and C_QuestLog.GetSelectedQuest and C_QuestLog.GetSelectedQuest() end
+	return questID()
+end
+
+-- Keep only the reason from the work the panel already does. Opening the
+-- report must not ask the gear provider again or run the reward flow.
+local reportPick
+local function rankedPanel(fromLog, frame)
+	local choices, complete, priced, gearStatus, itemPending, hasGain = Rewards.ReadChoices(fromLog)
+	local order, reason
+	if #choices >= 2 then
+		local summary
+		if complete then
+			order, reason = Rewards.Rank(choices)
+			if reason == "upgrade" then
+				summary = "upgrade · gain meets threshold"
+			else
+				summary = "vendor price · " .. (gearStatus or (hasGain and "no eligible upgrade" or "no gear gain available"))
+			end
+		else
+			summary = (not priced or itemPending) and "item data pending" or "gear verdict pending"
+			if gearStatus then summary = summary .. " · " .. gearStatus end
+		end
+		reportPick = { frame = frame, quest = panelQuest(fromLog), fromLog = fromLog, summary = summary }
+	else
+		reportPick = nil
+	end
+	return choices, complete, priced, order, reason
+end
+
+function Rewards.ReportPick()
+	if ns.LiteMode and ns.LiteMode() then return nil end
+	local frame = rewardsFrame()
+	if not frame or (frame.IsVisible and not frame:IsVisible()) then return nil end
+	local fromLog = QuestInfoFrame and QuestInfoFrame.questLog and true or false
+	if numChoices(fromLog) < 2 or not next(choiceButtons(frame)) then return nil end
+	local pick = reportPick
+	if not (pick and pick.frame == frame and pick.fromLog == fromLog and pick.quest == panelQuest(fromLog)) then
+		return "Reward pick: not evaluated"
+	end
+	return "Reward pick: " .. pick.summary
+end
+
 -- Draw the marks on the shown reward panel (none while Polestar is hidden).
 -- -> whether the best choice is marked, or nil when there is no best to mark.
 function Rewards.Mark()
@@ -379,14 +432,12 @@ function Rewards.Mark()
 	local frame = rewardsFrame()
 	if not frame then return nil end
 	local fromLog = QuestInfoFrame and QuestInfoFrame.questLog and true or false
-	local choices, complete, priced = Rewards.ReadChoices(fromLog)
+	local choices, complete, priced, order, reason = rankedPanel(fromLog, frame)
 	if #choices == 0 then return nil end
 	-- The best waits for complete item data, or for auto-pick's settled answer.
-	local best, reason
+	local best
 	if #choices >= 2 then
 		if complete then
-			local order
-			order, reason = Rewards.Rank(choices)
 			best = order[1]
 		elseif not fromLog and Rewards.best then
 			best, reason = Rewards.best, Rewards.reason
@@ -434,11 +485,6 @@ local function schedule()
 end
 Rewards.ScheduleMarks = schedule
 
-local function questID()
-	local q = GetQuestID and ns.Compat.Readable(GetQuestID())
-	return type(q) == "number" and q > 0 and q or nil
-end
-
 -- Whether auto-pick may take a reward from the panel of `quest` now.
 local function mayTake(gen, quest)
 	-- Not while the pause holds the quest automation (pause.automation).
@@ -448,7 +494,7 @@ end
 local function evaluate(gen, tries, quest)
 	if gen ~= generation then return end
 	if quest and questID() ~= quest then return end
-	local choices, complete = Rewards.ReadChoices(false)
+	local choices, complete, _, order, reason = rankedPanel(false, rewardsFrame())
 	if #choices < 2 then
 		Rewards.Mark()
 		return
@@ -462,7 +508,6 @@ local function evaluate(gen, tries, quest)
 	-- A retry deadline is not evidence that the missing choice is worse.
 	-- Leave an incomplete ranking to the player instead of committing it.
 	if not complete then Rewards.Mark(); return end
-	local order, reason = Rewards.Rank(choices)
 	local best = order[1]
 	Rewards.best, Rewards.reason, Rewards.order = best, reason, order
 	local why = reason == "upgrade" and L["upgrade"] or L["best vendor value"]
@@ -488,6 +533,7 @@ end
 
 local function reset()
 	generation = generation + 1
+	reportPick = nil
 	Rewards.best, Rewards.reason, Rewards.order = nil, nil, nil
 	Rewards.HideMarks()
 end
@@ -507,11 +553,19 @@ end
 local hooked = false
 local function hook()
 	if hooked or not (hooksecurefunc and QuestInfo_Display) then return end
-	hooksecurefunc("QuestInfo_Display", schedule)
+	hooksecurefunc("QuestInfo_Display", ns.Hook("hook QuestInfo_Display Rewards", function()
+		reportPick = nil
+		schedule()
+	end))
 	hooked = true
 end
 hook()
-ns.OnLogin(hook)
+ns.OnLogin(function()
+	if not (ns.LiteMode and ns.LiteMode()) then hook() end
+end)
+ns.On("MODE_CHANGED", function(lite)
+	if not lite and ns.IsLoggedIn() then hook() end
+end)
 
 local function shown() return rewardsFrame() ~= nil end
 

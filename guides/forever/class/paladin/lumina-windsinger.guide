@@ -151,7 +151,7 @@ step Ott
   turnin 95111                        -- Ott, Tarren Mill
   level 24
   accept 95125
-  complete 95125                      -- Watch Ott forge the blade
+  complete 95125 @60.3,26.1 live      -- Watch Ott forge the blade
   turnin 95125
   accept 95126                        -- Ott gives you Ott's Masterwork
 

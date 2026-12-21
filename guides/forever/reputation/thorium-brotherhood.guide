@@ -86,23 +86,14 @@ step Imperial Plate, for Blacksmiths
   when level>=50
   zone Tanaris
   tip Blacksmiths with 265 skill can buy their way up with Thorium Bars: Derotain Mudsipper in Gadgetzan trades the Imperial Plate plans for bars, and each pays Brotherhood reputation. A Blue Light Bargain opens them (100). Belt 20 bars (100), Bracer 20 (100), Shoulders 20 (100), Boots 40 (150), Helm 50 (200), Chest 60 (200), Leggings 60 (200): 1,150 reputation for 270 Thorium Bars. They count at any standing, so do them before Burninate's turn-ins.
-  level 50
-  accept 7652 optional
-  turnin 7652 optional
-  accept 7653 optional
-  turnin 7653 optional                -- Belt, 20 Thorium Bars
-  accept 7655 optional
-  turnin 7655 optional                -- Bracer, 20 Thorium Bars
-  accept 7659 optional
-  turnin 7659 optional                -- Shoulders, 20 Thorium Bars
-  accept 7654 optional
-  turnin 7654 optional                -- Boots, 40 Thorium Bars
-  accept 7657 optional
-  turnin 7657 optional                -- Helm, 50 Thorium Bars
-  accept 7656 optional
-  turnin 7656 optional                -- Chest, 60 Thorium Bars
-  accept 7658 optional
-  turnin 7658 optional                -- Leggings, 60 Thorium Bars
+  turnin 7652 direct optional
+  turnin 7653 direct optional         -- Belt, 20 Thorium Bars
+  turnin 7655 direct optional         -- Bracer, 20 Thorium Bars
+  turnin 7659 direct optional         -- Shoulders, 20 Thorium Bars
+  turnin 7654 direct optional         -- Boots, 40 Thorium Bars
+  turnin 7657 direct optional         -- Helm, 50 Thorium Bars
+  turnin 7656 direct optional         -- Chest, 60 Thorium Bars
+  turnin 7658 direct optional         -- Leggings, 60 Thorium Bars
 
 step Heavy Leather, if you skin (Alliance)
   only Alliance
@@ -118,7 +109,7 @@ step Heavy Leather, if you skin (Horde)
 
 step Fiery Flux to Friendly
   zone Searing Gorge
-  tip Neutral to Friendly is 3,000 reputation. Burninate takes Restoring Fiery Flux Supplies only while you are Neutral: 25 reputation for 2 Incendosaur Scales, 1 Coal and either 4 Iron Bars, 4 Kingsblood or 10 Heavy Leather. These are level 60 quests, so they always pay in full. After the 700 from the Thorium Point quests that is 92 turn-ins: 184 scales (about 60 Incendosaurs), 92 Coal (Burninate sells it at 5 silver: 4g 60s) and 368 Iron Bars, 368 Kingsblood or 920 Heavy Leather. If those quests paid you only 140 at 60, it is 115 turn-ins: 230 scales, 115 Coal (5g 75s) and 460 bars or Kingsblood or 1,150 Heavy Leather. Miners smelt the bars from Iron Ore, herbalists pick Kingsblood, skinners get Heavy Leather from beasts of level 28 to 40; all three sell on the Auction House. Pick whichever is cheapest for you, or mix them. Blacksmiths who did the Imperial Plate quests need 46 fewer turn-ins.
+  tip Neutral to Friendly is 3,000 reputation. Burninate takes Restoring Fiery Flux Supplies only while you are Neutral: 25 reputation for 2 Incendosaur Scales, 1 Coal and either 4 Iron Bars, 4 Kingsblood or 10 Heavy Leather. Forever pays the Thorium Point quests in full at any level (700 reputation), leaving 92 turn-ins: 184 scales (about 60 Incendosaurs), 92 Coal (Burninate sells it at 5 silver: 4g 60s) and 368 Iron Bars, 368 Kingsblood or 920 Heavy Leather. Miners smelt the bars from Iron Ore, herbalists pick Kingsblood, skinners get Heavy Leather from beasts of level 28 to 40; all three sell on the Auction House. Pick whichever is cheapest for you, or mix them. Blacksmiths who did the Imperial Plate quests need 46 fewer turn-ins.
   collect 18944 x20 optional          -- Incendosaur Scale, 2 per turn-in
   buy 3857 x10 optional npc 14624     -- Coal, 1 per turn-in
   turnin 8241 direct optional         -- via Iron: 4 Iron Bars

@@ -119,6 +119,7 @@ return {
 		["maps.serviceFilters.stablemaster"] = service("stablemaster"),
 		["maps.serviceFilters.transmogrifier"] = service("transmogrifier"),
 		["maps.serviceFilters.trainer"] = service("trainer"),
+		["maps.serviceKnownProfessions"] = { with = { ["maps.servicePins"] = true, ["maps.serviceFilters.trainer"] = true }, probe = function() return drawn("maps.services", "trainer") end },
 		["maps.serviceFilters.vendor"] = service("vendor"),
 		["maps.reveal"] = revealed,
 		["maps.zoneLevels"] = continent,

@@ -60,6 +60,7 @@ why Opens Ravenholdt Manor, the hidden rogue house in the Alterac hills, and Myr
 step The Elegant Letter
   tip At 24 any capital's rogue trainer (Master Mathias Shaw or Osborne the Night Man in Stormwind, Gest or Ormok in Orgrimmar, and the others) has an Elegant Letter from Ravenholdt for you: ask for it in their talk window. Open it: the quest gives you the Seal of Ravenholdt for Fahrad. Learn Detect Traps from your trainer first if you have not; the way in is a test of it.
   level 24
+  train class optional
   accept 6681 item 17126                      -- Elegant Letter
 
 step Ravenholdt Manor

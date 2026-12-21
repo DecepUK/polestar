@@ -265,20 +265,12 @@ mod gamepad;
 #[path = "gamepad-ui.rs"]
 mod gamepad_ui;
 mod gear;
-#[path = "gear-adjust.rs"]
-mod gear_adjust;
 #[path = "gear-bags.rs"]
 mod gear_bags;
 #[path = "gear-flbis.rs"]
 mod gear_flbis;
-#[path = "gear-forever.rs"]
-mod gear_forever;
-#[path = "gear-pawn.rs"]
-mod gear_pawn;
 #[path = "gear-upgrades.rs"]
 mod gear_upgrades;
-#[path = "gear-weights.rs"]
-mod gear_weights;
 #[path = "guide-end-quests.rs"]
 mod guide_end_quests;
 #[path = "guides-compiled.rs"]
@@ -352,20 +344,30 @@ mod nav_crossings;
 mod nav_e2e;
 #[path = "nav-escort.rs"]
 mod nav_escort;
+#[path = "nav-floor-tie.rs"]
+mod nav_floor_tie;
+#[path = "nav-goto.rs"]
+mod nav_goto;
 #[path = "nav-handoff.rs"]
 mod nav_handoff;
 #[path = "nav-hearth.rs"]
 mod nav_hearth;
 #[path = "nav-journey.rs"]
 mod nav_journey;
+#[path = "nav-liminal-scroll.rs"]
+mod nav_liminal_scroll;
 #[path = "nav-load.rs"]
 mod nav_load;
 #[path = "nav-mapcanvas.rs"]
 mod nav_mapcanvas;
 #[path = "nav-maps.rs"]
 mod nav_maps;
+#[path = "nav-measure-pocket.rs"]
+mod nav_measure_pocket;
 #[path = "nav-memory.rs"]
 mod nav_memory;
+#[path = "nav-mesh3d.rs"]
+mod nav_mesh3d;
 #[path = "nav-pack.rs"]
 mod nav_pack;
 #[path = "nav-pins.rs"]
@@ -390,6 +392,8 @@ mod nav_rune_stop;
 mod nav_spf;
 #[path = "nav-trail.rs"]
 mod nav_trail;
+#[path = "nav-trail-slope.rs"]
+mod nav_trail_slope;
 #[path = "nav-transit.rs"]
 mod nav_transit;
 #[path = "new-in-forever.rs"]
@@ -445,6 +449,8 @@ mod qol;
 mod qol_bagglow;
 #[path = "qol-disenchant.rs"]
 mod qol_disenchant;
+#[path = "qol-dock.rs"]
+mod qol_dock;
 #[path = "qol-items.rs"]
 mod qol_items;
 #[path = "qol-loot-track.rs"]
@@ -526,6 +532,7 @@ mod skins_login;
 mod skins_sweep;
 mod stranded;
 mod syntax;
+mod taint;
 mod talents;
 mod tetris;
 mod theme;
@@ -561,6 +568,8 @@ mod ui_layers;
 mod ui_layout_card;
 #[path = "ui-left-out.rs"]
 mod ui_left_out;
+#[path = "ui-liminal-card.rs"]
+mod ui_liminal_card;
 #[path = "ui-long-translations.rs"]
 mod ui_long_translations;
 #[path = "ui-look-buttons.rs"]
@@ -619,6 +628,8 @@ mod ui_steplist;
 mod ui_switch;
 #[path = "ui-thanks.rs"]
 mod ui_thanks;
+#[path = "ui-train-row-faction.rs"]
+mod ui_train_row_faction;
 #[path = "ui-transparent.rs"]
 mod ui_transparent;
 #[path = "ui-update.rs"]

@@ -87,8 +87,7 @@ function DB.Eligible(bag, slot, rank)
 	local Cm = C()
 	local quality = info.quality or Cm.GetItemQuality(id)
 	if quality ~= 2 then return nil, "quality" end
-	local class = Cm.ItemKind(id)
-	if class ~= 2 and class ~= 4 then return nil, "kind" end
+	if not QoL.DisenchantKind(id) then return nil, "kind" end
 	local link = info.hyperlink
 	local level = Cm.ItemLevel(type(link) == "string" and link or id)
 	local bind = Cm.ItemBinding(id)
@@ -115,19 +114,20 @@ end
 local list -- the last scan, until something changes
 function DB.Scan()
 	if list then return list end
-	list = {}
+	local entries = {}
+	list = entries -- An item-data event can invalidate the cache while Eligible runs.
 	local rank = rankNow()
-	if not rank then return list end
+	if not rank then return entries end
 	for bag = 0, Client.NumBags() do
 		if not Client.IsReagentBag(bag) then
 			for slot = 1, Client.NumSlots(bag) do
 				local e = DB.Eligible(bag, slot, rank)
-				if e then list[#list + 1] = e end
+				if e then entries[#entries + 1] = e end
 			end
 		end
 	end
-	sort(list, before)
-	return list
+	sort(entries, before)
+	return entries
 end
 
 -- Only a list someone read is dropped and announced: away from a disenchanting step nothing scans, so the bag, gear,

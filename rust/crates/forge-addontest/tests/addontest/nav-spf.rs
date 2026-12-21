@@ -1702,7 +1702,15 @@ fn issue_3734_a_walk_up_a_ramp_from_a_lifts_top_landing_rides_nothing_from_the_b
 		job.callback(pts, 100, job)
 		local legs, ci = N.GetRoute()
 		local out = {{}}
-		for i = ci or 1, legs and #legs or 0 do out[#out + 1] = legs[i].kind .. "|" .. legs[i].label end
+		for i = ci or 1, legs and #legs or 0 do
+			local leg = legs[i]
+			out[#out + 1] = leg.kind .. "|" .. leg.label
+			if leg.kind == "lift" then
+				local entry = legs[i-1].entry
+				assert(entry.liftEnd == leg.side and entry.wy == leg.from.wy, "walk ends at the other landing")
+				assert(leg.to.wy == PolestarNavChokepoints[0][entry.pair].wy, "ride ends on the wrong side")
+			end
+		end
 		emit(out)"#
 		)
 	};
@@ -1710,6 +1718,16 @@ fn issue_3734_a_walk_up_a_ramp_from_a_lifts_top_landing_rides_nothing_from_the_b
 	assert_eq!(top, json!(["walk|Target"]), "off the lift at the top: on to the target");
 	let bottom = run(&script("0, 6", "{ 0, 6, 247.6 }, { 0, 5, 247.6 }, { 0, 0, 348.3 }, { 0, -40, 366 }, { 0, -60, 370 }, { 0, -600, 409 }"));
 	assert_eq!(bottom, json!(["walk|Walk to Vator, Bottom", "lift|Ride the elevator up", "walk|Target"]), "at the bottom: the ride up");
+	// A projected stop in the middle of a walk used to add a ride even when
+	// the walking line went past the shaft on just one of its two levels.
+	let under = run(&script("0, 100", "{ 0, 100, 242 }, { 0, 20, 248 }, { 0, -20, 247 }, { 0, -60, 246 }, { 0, -600, 240 }"));
+	assert_eq!(under, json!(["walk|Target"]), "walk past the bottom without coming down from the top");
+	let missing = run(&script("0, 100", "{ 0, 100, 242 }, { 0, 20, 248 }, { 0, -20, 247 }, { 0, -60 }, { 0, -600, 240 }"));
+	assert_eq!(missing, json!(["walk|Target"]), "an unknown point after the shaft cannot imply a ride");
+	let above = run(&script("0, 100", "{ 0, 100, 348 }, { 0, 20, 348 }, { 0, -20, 351 }, { 0, -60, 370 }, { 0, -600, 375 }"));
+	assert_eq!(above, json!(["walk|Target"]), "keep climbing the ramp past the top");
+	let down = run(&script("0, 100", "{ 0, 100, 352 }, { 0, 20, 348 }, { 0, 6, 248 }, { 0, -60, 246 }, { 0, -600, 240 }"));
+	assert_eq!(down, json!(["walk|Walk to Vator, Top", "lift|Ride the elevator down", "walk|Target"]), "a real descent");
 }
 
 // A cave or building mouth whose name starts with "The" read "Walk to the The Screeching Canyon cave mouth".
@@ -1848,6 +1866,65 @@ fn k3_k6_walk_steps_carry_no_wait_and_their_times_sum_exactly_to_the_walk_a_lift
 	assert_eq!(out["asked"], json!(["lift", 7, "bottom"]));
 	assert_eq!(out["total"], round(600.0 / 7.0) + 60);
 	assert_eq!(out["caption"], "Ride the elevator up\nLeaves in about 0:40");
+}
+
+#[test]
+fn a_delayed_walk_still_ends_at_the_boarding_point_even_when_it_is_the_first_vertex() {
+	let out = run(r#"
+		nav.useTravelWorld()
+		local results = {}
+		for _, typed in ipairs({true, false}) do
+			for _, y in ipairs({6, 40}) do
+				N.ClearTarget()
+				local deck = { wx=0, wy=6, z=247.6, r=6, kind="lift", name="Vator", liftEnd="bottom", lift="Vator", pair=2 }
+				local top = { wx=0, wy=0, z=348.3, r=6, kind="lift", name="Vator", liftEnd="top", lift="Vator", pair=1 }
+				PolestarNavChokepoints = { [0]={deck, top} }
+				nav.place(0, y)
+				target(0, -600)
+				N.Sample()
+				local job, pts = fake.last(), {}
+				local function add(w, h) pts[#pts+1] = {map=job.map, x=0, y=w, z=h} end
+				if y == 40 then add(40, 247.6) end
+				add(6, 247.6)
+				add(0, 348.3)
+				if typed then pts[#pts].boarding, pts[#pts].rideFrom = deck, pts[#pts-1] end
+				add(-60, 348)
+				add(-600, 350)
+				nav.place(9, 6)
+				job.yards, job.hubs, job.avoided = 620, {}, {}
+				job.callback(pts, 100, job)
+				results[#results+1] = aim()
+			end
+		end
+		emit(results)"#);
+	assert_eq!(out, json!([["travel", 9, 0, 6], ["travel", 9, 0, 6], ["travel", 9, 0, 6], ["travel", 9, 0, 6]]));
+}
+
+#[test]
+fn a_lift_approach_reaches_the_last_vertex_when_the_deck_projects_just_short_of_it() {
+	let out = run(r#"
+		nav.useTravelWorld()
+		local deck = { wx=0, wy=7, z=247.6, r=6, kind="lift", name="Vator", liftEnd="bottom", lift="Vator", pair=2 }
+		local top = { wx=0, wy=0, z=348.3, r=6, kind="lift", name="Vator", liftEnd="top", lift="Vator", pair=1 }
+		PolestarNavChokepoints = { [0]={deck, top} }
+		nav.place(0, 60)
+		target(0, -600)
+		N.Sample()
+		local job, pts = fake.last(), {}
+		local function add(w, h) pts[#pts+1] = {map=job.map, x=0, y=w, z=h} end
+		add(60, 242)
+		add(40, 242)
+		add(6, 247.6)
+		add(0, 348.3)
+		add(-60, 348)
+		add(-600, 350)
+		nav.place(0, 40)
+		job.yards, job.hubs, job.avoided = 660, {}, {}
+		job.callback(pts, 100, job)
+		local down, ahead = N.GetRoute(), aim()
+		local leg = down[1]
+		emit({leg.stop, leg.to.wy, ahead[1], ahead[4]})"#);
+	assert_eq!(out, json!([3, 7, "travel", 6]));
 }
 
 #[test]
@@ -2393,6 +2470,111 @@ fn terrain_nothing_is_measured_in_combat_owed_until_it_ends_or_while_shortest_pa
 	assert_eq!(out["handedOff"], 1, "nothing more while handed off");
 }
 
+// #4841: Polestar hidden with its arrow (nothing of its way on screen) searches nothing while the player walks on: no
+// measure, no walk for the arrow, no later walk or shape. Shown again, the walks to the target are measured once,
+// and the route is the one a Polestar never hidden takes. With "Keep the arrow when hidden" the arrow's way is
+// measured as before, and turning it on while hidden asks for it at once.
+#[test]
+fn hidden_with_its_arrow_nothing_is_searched_while_walking_shown_again_the_target_is_measured_once() {
+	let out = run_many(
+		&[
+			TERRAIN,
+			r#"
+		local r = {}
+		Polestar.SetHidden(true)
+		nav.place(900, 900)
+		target(0, 0)
+		-- A minute of walking: the once-a-second tick, and the Engine's arrival poll sampling the target.
+		for i = 1, 60 do
+			nav.place(900 - i * 2, 900)
+			N.Sample()
+			N.Refresh()
+			stub.advance(1)
+		end
+		r.hidden = #fake.calls
+		r.hiddenLegs = N.GetRoute() ~= nil
+		nav.place(900, 900)
+		Polestar.SetHidden(false)
+		N.Refresh()
+		r.shown = #fake.of(true)
+		fake.settle(fake.of(true)[1], terrain)
+		r.after = route()
+		emit(r)"#,
+		]
+		.concat(),
+	);
+	assert_eq!(out["hidden"], 0, "nothing searched while hidden: {out}");
+	assert_eq!(out["hiddenLegs"], true, "a route is still planned while hidden (on its estimates): {out}");
+	assert_eq!(out["shown"], 1, "shown again: one measure of the target: {out}");
+	assert_eq!(out["after"], json!({ "lands": "Road Roost, Testshire", "yards": 750, "seconds": 107, "engine": "cost" }), "the route a Polestar never hidden takes: {out}");
+}
+
+#[test]
+fn hidden_keeping_the_arrow_measures_the_arrow_s_target_and_keeping_it_while_hidden_asks_at_once() {
+	let out = run_many(
+		&[
+			TERRAIN,
+			r#"
+		local r = {}
+		Polestar.SetHidden(true)
+		Polestar.SetHideKeepsArrow(true)
+		nav.place(900, 900)
+		target(0, 0)
+		N.Refresh()
+		r.kept = #fake.of(true)
+		-- Each measure answered before the target moves on: a measure cut short holds the next one until the targets
+		-- have held still (Walk.measureQuiet).
+		fake.settle(fake.of(true)[1], terrain)
+		Polestar.SetHideKeepsArrow(false)
+		target(0, 50)
+		N.Refresh()
+		r.idle = #fake.of(true)
+		Polestar.SetHideKeepsArrow(true)
+		r.keptLater = #fake.of(true)
+		fake.settle(fake.of(true)[2], terrain)
+		-- Another addon following the target (Polestar.Nav.API.Follow) shows the way: its target is measured too.
+		Polestar.SetHideKeepsArrow(false)
+		target(0, -1000)
+		N.Refresh()
+		r.unfollowed = #fake.of(true)
+		N.API.Follow("Test", function() end)
+		N.Refresh()
+		r.followed = #fake.of(true)
+		emit(r)"#,
+		]
+		.concat(),
+	);
+	assert_eq!(out["kept"], 1, "the kept arrow's target is measured: {out}");
+	assert_eq!(out["idle"], 1, "the arrow hidden again: the new target is not: {out}");
+	assert_eq!(out["keptLater"], 2, "keeping the arrow while hidden measures it at once: {out}");
+	assert_eq!(out["unfollowed"], 2, "hidden with its arrow: the next target is not measured: {out}");
+	assert_eq!(out["followed"], 3, "a follower shows the way: its target is measured: {out}");
+}
+
+// #4841: while the flight map takes the route's flight by itself (qol.flightAutoTake), hidden Polestar keeps measuring:
+// the route is acted on, and a flight picked on straight estimates can land at the wrong roost (#1728).
+#[test]
+fn hidden_with_the_flight_taken_by_itself_the_target_is_still_measured() {
+	let out = run_many(
+		&[
+			TERRAIN,
+			r#"
+		local r = {}
+		Polestar.Set("qol.flightAutoTake", true)
+		Polestar.SetHidden(true)
+		nav.place(900, 900)
+		target(0, 0)
+		N.Refresh()
+		r.idle = N.Idle()
+		r.measured = #fake.of(true)
+		emit(r)"#,
+		]
+		.concat(),
+	);
+	assert_eq!(out["idle"], false, "not idle while flights are taken by themselves: {out}");
+	assert_eq!(out["measured"], 1, "the target is measured as when shown: {out}");
+}
+
 #[test]
 fn terrain_a_new_target_cancels_the_stale_measure_a_measured_target_is_kept_and_not_asked_again() {
 	let out = run_many(
@@ -2537,7 +2719,7 @@ fn crossings_later_walks_are_searched_after_the_arrow_s_own_drawn_and_priced_by_
 	assert_eq!(out["waiting"], true, "no flight before the onward price");
 	assert_eq!(out["order"], json!(["many"]), "the measure alone while the ticket waits (#3369)");
 	assert_eq!(out["direct"], 0, "no walk straight to the target meanwhile");
-	assert_eq!(out["places"], 5, "the player, both flight masters and both crossing ends");
+	assert_eq!(out["places"], 2, "the player and the far crossing end (West Vale is across a closed border)");
 	assert_eq!(out["waitOwn"], json!([1, true]), "then the flight-master walk; no later search yet");
 	assert_eq!(out["leg"], json!([2, 400, 300, 600, 20]), "then Gate Roost to the gate is searched");
 	assert_eq!(tail(&out["straight"], 2), json!([["walk", 2], ["walk", 2], ["walk", 2]]), "straight until its path is in");
@@ -2812,6 +2994,9 @@ fn review_2_a_measure_that_sends_the_route_through_another_crossing_replaces_it_
 		N.Sample()
 		r.before = crossing()
 		fake.settle(fake.of(true)[1], function(x, y)
+			-- The ridge also blocks the straight line from the player. A short
+			-- measured walk here would bypass both gates altogether (#6004).
+			if math.abs(x) < 1 and math.abs(y - 500) < 1 then return false end
 			if math.abs(x - 600) < 1 and math.abs(y + 20) < 1 then return 2400 end
 			return math.floor(math.sqrt((x - 100) ^ 2 + (y + 500) ^ 2) * 1.1)
 		end)
@@ -3979,7 +4164,7 @@ fn detours_a_split_walk_shows_the_detour_on_the_one_piece_that_passes_the_town_e
 		"{}{}{}",
 		r#"
 		fake.hubs = { { id = 13, name = "Tarren Mill" } }
-		fake.avoided = { { id = 12, name = "Southshore", x = 0, y = -300 } }
+		fake.avoided = { { id = 12, name = "Southshore", x = 0, y = -300, seg = { 0, -280, 0, -320 } } }
 		"#,
 		split(),
 		r#"
@@ -3994,10 +4179,24 @@ fn detours_a_split_walk_shows_the_detour_on_the_one_piece_that_passes_the_town_e
 				if T.HubText(legs[i]) then entered = entered + 1 end
 			end
 		end
-		emit({ walks = walks, shown = shown, entered = entered, text = T.AvoidText(legs[shown[1] or 1]) or false, label = shown[1] and legs[shown[1]].label or false })"#
+		-- The route lines' red dashes: the same one piece carries the town's straight stretch.
+		local danger, drawn = {}, nil
+		local geometry = N.GetRouteGeometry()
+		for i, g in ipairs(geometry and geometry.legs or {}) do
+			if g.danger then
+				danger[#danger + 1] = i
+				drawn = g.danger[1]
+			end
+		end
+		emit({ walks = walks, shown = shown, entered = entered, text = T.AvoidText(legs[shown[1] or 1]) or false, label = shown[1] and legs[shown[1]].label or false,
+			geometry = geometry ~= nil, danger = danger, drawn = drawn or false })"#
 	));
 	assert_eq!(out["walks"], 4, "the bridge, the cave, the lift's foot and the target");
 	assert_eq!(out["shown"], json!([2]), "once, on the piece from the bridge to the cave mouth, which passes (0, -300)");
+	assert_eq!(out["geometry"], true);
+	assert_eq!(out["danger"].as_array().map(|d| d.len()), Some(1), "the route lines draw the stretch once, on one piece");
+	assert_eq!(out["drawn"]["name"], "Southshore");
+	assert_eq!((&out["drawn"]["x1"], &out["drawn"]["y1"], &out["drawn"]["x2"], &out["drawn"]["y2"]), (&json!(0), &json!(-280), &json!(0), &json!(-320)));
 	assert_eq!(out["text"], "Detour around Southshore");
 	assert_eq!(out["entered"], 4, "the town the path enters stays on every piece");
 }
@@ -5793,9 +5992,11 @@ end
 // Phase A1 (CityPaths, 2026-11-18): with no height (a loading screen into the city, a cell whose levels lie apart) a
 // walk in a capital started on whichever surface was cheapest at the spot: 33-66% of recorded city walks started or
 // ended on another floor or under the city. There the floor people walk on (the trail floor within 4 yd) picks the
-// surface; outside the capitals nothing changes.
+// surface. Outside the capitals so does a building's the trail layer holds (nav city's areas, #4960), where it holds one
+// level there: with another 5-25 yd above or below and no NPC's height to choose by, nothing; where it has none,
+// nothing changes.
 #[test]
-fn city_a1_in_a_capital_a_walk_from_an_unknown_floor_starts_on_the_trail_floor_outside_the_capitals_as_before() {
+fn city_a1_a_walk_from_an_unknown_floor_starts_on_the_trail_floor_in_a_capital_and_in_a_building_with_one_level() {
 	let out = run(&[
 		FLOORS,
 		CITY,
@@ -5803,14 +6004,33 @@ fn city_a1_in_a_capital_a_walk_from_an_unknown_floor_starts_on_the_trail_floor_o
 		local r = {}
 		-- The street (72) over the ground it was built on (40), 32 yd apart everywhere: seed cannot tell.
 		fake.surfaces = function() return { 40, 72 } end
-		fake.trail = function() return 72.5, 3 end
+		fake.trail = function(map, x, y) if x > 500 then return nil end return 72.5, 3 end
 		nav.place(0, 50)
 		r.city = startZ()
 		r.reach = fake.trailAsks[1] and fake.trailAsks[1].reach or false
-		-- Outside the capital (the trails have nothing there either way): unknown, searched without a height.
+		-- Outside the capital, where the trails have nothing: unknown, searched without a height.
 		nav.place(600, 50)
 		stub.advance(3)
 		r.outside = startZ()
+		-- A building outside the capitals the trail layer holds on one level: its trail floor, as in a capital.
+		local function levels(list)
+			return function(map, x, y, reach, near)
+				local best
+				for _, z in ipairs(list) do
+					if (not near or math.abs(z - near) <= 10) and not best then best = z end
+				end
+				return best, best and 3 or nil
+			end
+		end
+		fake.trail = levels({ 72.5 })
+		nav.place(640, 50)
+		stub.advance(3)
+		r.building = startZ()
+		-- One whose trails hold two levels 14 yd apart (a shop under a gallery): no guess.
+		fake.trail = levels({ 72.5, 86.5 })
+		nav.place(680, 50)
+		stub.advance(3)
+		r.twoLevels = startZ()
 		-- The trails silent in the capital: as before.
 		fake.trail = nil
 		nav.place(0, 60)
@@ -5822,6 +6042,8 @@ fn city_a1_in_a_capital_a_walk_from_an_unknown_floor_starts_on_the_trail_floor_o
 	assert_eq!(out["city"], 72.5, "the surface the trail floor (72.5) says, the search from the trail floor itself");
 	assert_eq!(out["reach"], 4, "the floor people walk on within 4 yd");
 	assert_eq!(out["outside"], "none");
+	assert_eq!(out["building"], 72, "outside the capitals, a building's one trail level (72.5) seeds the floor on the surface at it");
+	assert_eq!(out["twoLevels"], "none", "two levels and no NPC to choose by: no hint");
 	assert_eq!(out["silent"], "none");
 }
 
@@ -6400,4 +6622,20 @@ fn a_walk_past_its_budget_points_straight_and_is_not_asked_again_for_a_minute() 
 	assert_eq!(out["at20"], 1, "not asked again after 20 s: {out}");
 	assert_eq!(out["at50"], 1, "nor after 50 s: {out}");
 	assert_eq!(out["at65"], 2, "asked again once the hold is over and the player has moved: {out}");
+}
+
+#[test]
+fn goldshire_a_heightless_retry_on_another_floor_only_prices_the_approach() {
+	let out = run(r#"
+		local x,y = -9417.70833,117.70833
+		nav.place(x,y)
+		N.walk.Probe(0,x,y,x,y,86.16292,function(d,_,_,line) emit({along=d,checked=line~=nil}) end,true,60.0489)
+		local job = fake.last()
+		job.callback(nil,"no safe walking route",job)
+		job = fake.last()
+		assert(job.to.z == nil)
+		job.walkChecked = true
+		job.callback({{x=x,y=y,z=60.0489},{x=x,y=y,z=59.991}},0,job)
+	"#);
+	assert_eq!(out, json!({"along":0,"checked":false}));
 }

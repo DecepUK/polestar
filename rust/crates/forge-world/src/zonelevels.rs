@@ -12,18 +12,29 @@ use forge_core::{js_round, round1};
 use std::collections::BTreeMap;
 
 /// (uiMapID, danger floor, why). The low-pocket sweep flags a zone whose ground (the area-weighted
-/// median of 400 yd squares' own P10) sits 4 or more levels above its P10; a floor is set where the
-/// client's sub-zone levels (AreaTable ExplorationLevel, lower quartile) agree and walks cross the
-/// zone on the way elsewhere. Swept 2026-11-09 over every zone with a range: Alterac Mountains only
+/// median of 400 yd squares' own P10) sits 4 or more levels above its P10, or where inter-zone passes
+/// cross a higher-level gauntlet hidden by lower-level wildlife elsewhere in the zone.
+/// Swept over every zone with a range:
+/// - Alterac Mountains (1416): low pocket at Lordamere Lake / Hillsbrad border under 30-40 ground.
+/// - Riverglades (2548): P10 36-37 from southern/central wildlife under the 41-46 Twilight passes to Badlands.
+///
 /// (Stranglethorn Vale's rise from 32 in the north is the zone's entry, not a pocket; Tirisfal Glades'
 /// and Zephras Isle's matter only at levels 1-3 inside their own start zones; Moonglade's sub-zones say
 /// 15, so the two sources disagree there).
-pub const DANGER_FLOORS: &[(u32, f64, &str)] = &[(
-	1416,
-	30.0,
-	"Alterac Mountains: P10 24 from the Lordamere Lake murlocs (15-19) and the bears on the Hillsbrad border (20-26); \
-	 Strahnbrad, the Crushridge ogres and the Syndicate are 30-40. Ground 30, sub-zones' lower quartile 30.",
-)];
+pub const DANGER_FLOORS: &[(u32, f64, &str)] = &[
+	(
+		1416,
+		30.0,
+		"Alterac Mountains: P10 24 from the Lordamere Lake murlocs (15-19) and the bears on the Hillsbrad border (20-26); \
+		 Strahnbrad, the Crushridge ogres and the Syndicate are 30-40. Ground 30, sub-zones' lower quartile 30.",
+	),
+	(
+		2548,
+		41.0,
+		"Riverglades: P10 36-37 from southern and central wildlife, while both inter-zone passes to Badlands \
+		 (from Swamp of Sorrows and Redridge Mountains) cross the level 41-44 Twilight's Hammer camp and level 45-46 elites.",
+	),
+];
 
 pub struct ZoneLevel {
 	pub id: u32,
@@ -73,7 +84,7 @@ pub fn zone_levels(npcs: &BTreeMap<u32, Entity>, zones: &BTreeMap<u32, Zone>, sp
 	let mut hostile: BTreeMap<u32, f64> = BTreeMap::new();
 	for npc in npcs.values() {
 		let lo = npc.level.unwrap_or(0.0);
-		let eligible = npc.faction.is_none() && npc.rank.is_none() && lo > 0.0;
+		let eligible = npc.faction.is_none() && npc.rank.unwrap_or(0.0) == 0.0 && lo > 0.0;
 		let lmax = npc.level_max.filter(|x| *x != 0.0 && !x.is_nan()).unwrap_or(lo);
 		let hi = lo.max(lmax);
 		for (&map, spawn) in &npc.spawns {

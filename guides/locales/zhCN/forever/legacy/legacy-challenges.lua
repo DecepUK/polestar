@@ -117,8 +117,8 @@ return {
 	["{area:2437}: {npc:11519} (or {area:16919})"] = "{area:2437}：{npc:11519}（或 {area:16919}）",
 	-- {area:16919} Hall of Thanes · {npc:261319} Durgen Dirgehammer · {area:2437} Ragefire Chasm
 	["{area:16919}: {npc:261319} (or {area:2437})"] = "{area:16919}：{npc:261319}（或 {area:2437}）",
-	-- {area:153} Ruins of Lordaeron · {zone:1420} Tirisfal Glades · {npc:256035} Viktor the Vile
-	["{area:153} (Forever's, {zone:1420}): {npc:256035}"] = "{area:153}（无限版本，{zone:1420}）：{npc:256035}",
+	-- {area:153} Ruins of Lordaeron · {zone:1420} Tirisfal Glades · {npc:250657} Rath'mael
+	["{area:153} (Forever's, {zone:1420}): {npc:250657}"] = "{area:153}（无限服，{zone:1420}）：{npc:250657}",
 	-- {area:718} Wailing Caverns · {npc:3678} Disciple of Naralex
 	["{area:718} (appears after the {npc:3678}'s event)"] = "{area:718}（在{npc:3678}的事件之后出现）",
 	-- {area:17732} Excavation Site: Wetlands · {npc:260326} Relic Guardian
@@ -126,12 +126,12 @@ return {
 
 	-- Step 19: Dungeons: level 26-45
 	["Dungeons: level 26-45"] = "地下城：26-45级",
-	-- {area:16550} The Drowned City · {area:17780} Krol'dok Stronghold · {zone:2548} Riverglades
-	["The final boss of every level 26-45 dungeon earns one point together. {area:16550} and {area:17780} (in the {zone:2548}) are new in Forever and not in our data: tick them off yourself."] = "所有26-45级地下城的最终首领全部击败后，共计一点。{area:16550}和{area:17780}（位于{zone:2548}）是无限服新增内容，未收录在我们的数据中：请自行勾选完成。",
+	-- {area:17780} Krol'dok Stronghold
+	["The final boss of every level 26-45 dungeon earns one point together. {area:17780}'s final boss (Overseer Mugg) is not in our data yet: tick it off yourself."] = "击败所有26-45级地下城的尾王，合计可得1点。{area:17780}的尾王监工莫格尚未收录，击败后请手动勾选。",
 	-- {zone:1416} Alterac Mountains · {npc:246020} Shade of the Archmage
 	["City of Dalaran (Forever's, {zone:1416}): {npc:246020}"] = "达拉然城（无限版本，{zone:1416}）：{npc:246020}",
-	-- {area:16550} The Drowned City
-	["the final boss of the {area:16550}"] = "{area:16550}的最终首领",
+	-- {area:16550} The Drowned City · {npc:260243} Min'loth the Serpent
+	["{area:16550} (Forever's): {npc:260243}"] = "{area:16550}（无限服）：{npc:260243}",
 	-- {area:796} Scarlet Monastery
 	["{area:796}: Graveyard"] = "{area:796}：墓地",
 	-- {area:796} Scarlet Monastery
@@ -141,16 +141,15 @@ return {
 	-- {area:796} Scarlet Monastery
 	["{area:796}: Cathedral"] = "{area:796}：大教堂",
 	-- {area:17780} Krol'dok Stronghold
-	["the final boss of {area:17780}"] = "{area:17780} 的最终首领",
+	["Overseer Mugg ({area:17780})"] = "监工莫格（{area:17780}）",
 
 	-- Step 20: Dungeons: level 46-60
 	["Dungeons: level 46-60"] = "地下城：46-60级",
-	-- {area:16620} Alcaz Prison · {area:1216} Blackmaw Hold · {area:16985} Shaper's Terrace
-	["The final boss of every level 46-60 dungeon earns one point together. {area:16620}, {area:1216} and the {area:16985} are new in Forever and not in our data: tick them off yourself."] = "击败所有 46-60 级地下城的最终首领，合计获得一点。{area:16620}、{area:1216} 和 {area:16985} 是无限新增内容，尚未收录在我们的数据中：请自行勾选。",
-	-- {area:16620} Alcaz Prison
-	["the final boss of {area:16620}"] = "{area:16620} 的最终首领",
-	-- {area:1216} Blackmaw Hold
-	["the final boss of {area:1216}"] = "{area:1216} 的最终首领",
+	["The final boss of every level 46-60 dungeon earns one point together."] = "每个46-60级地下城的最终首领合计1点。",
+	-- {area:16620} Alcaz Prison · {npc:255702} Blazeroar
+	["{area:16620} (Forever's): {npc:255702}"] = "{area:16620}（无限服）：{npc:255702}",
+	-- {area:1216} Blackmaw Hold · {npc:247231} Unbound Spirit
+	["{area:1216} (Forever's): {npc:247231}"] = "{area:1216}（无限服）：{npc:247231}",
 	-- {area:1583} Blackrock Spire
 	["Lower {area:1583}"] = "{area:1583}下层",
 	-- {area:1583} Blackrock Spire
@@ -162,25 +161,25 @@ return {
 	["Dire Maul East"] = "厄运之槌（东）",
 	["Dire Maul North"] = "厄运之槌（北）",
 	["Dire Maul West"] = "厄运之槌（西）",
-	-- {area:16985} Shaper's Terrace
-	["the final boss of the {area:16985}"] = "{area:16985}的最终首领",
+	-- {area:16985} The Shaper's Terrace · {npc:261809} Nanaya
+	["{area:16985} (Forever's): {npc:261809}"] = "{area:16985}（无限服）：{npc:261809}",
 
 	-- Step 21: Raids: Onyxia
 	-- {npc:10184} Onyxia
 	["Raids: {npc:10184}"] = "团队副本：{npc:10184}",
 	-- {npc:10184} Onyxia · {area:2159} Onyxia's Lair · {zone:1445} Dustwallow Marsh · {item:16309} Drakefire Amulet · {zone:1428} Burning Steppes · {area:340} Kargath · {zone:1418} Badlands · {npc:10363} General Drakkisath
-	["Killing {npc:10184} is a point. {area:2159} is a 40-player raid in {zone:1445}, open from 9 December. Every raider needs the {item:16309} in the bags: the Alliance chain starts with Dragonkin Menace in the {zone:1428}, the Horde chain with Blood and Thunder in {area:340} ({zone:1418}); both end in Upper Blackrock Spire with {npc:10363}."] = "击杀{npc:10184}可获得一点。{area:2159}是{zone:1445}的40人团队副本，12月9日起开放。每名团队成员背包中都必须有{item:16309}：联盟任务链从{zone:1428}的“黑龙的威胁”开始，部落任务链从{area:340}（{zone:1418}）的“鲜血与雷鸣”开始；两条任务链最终都要在黑石塔上层对付{npc:10363}。",
+	["Killing {npc:10184} is a point. {area:2159} is a 40-player raid in {zone:1445}. Every raider needs the {item:16309} in the bags: the Alliance chain starts with Dragonkin Menace in the {zone:1428}, the Horde chain with Blood and Thunder in {area:340} ({zone:1418}); both end in Upper Blackrock Spire with {npc:10363}."] = "击杀{npc:10184}可得1点。{area:2159}是位于{zone:1445}的40人团队副本。每位团员的背包里都必须有{item:16309}。联盟从{zone:1428}的“黑龙的威胁”开始做开门任务，部落则从{zone:1418}的{area:340}接取“鲜血与雷鸣”。两条任务链最后都要到黑石塔上层击杀{npc:10363}。",
 
 	-- Step 22: Raids: Hyjal Summit
 	["Raids: Hyjal Summit"] = "团队副本：海加尔峰",
 	-- {zone:2482} Mount Hyjal
-	["All 13 Hyjal Summit bosses are a point. Hyjal Summit is a new 20-player Forever raid at the top of {zone:2482}, near Nordrassil, open from 9 December; its bosses are not in our data, so tick it off once all 13 are down."] = "击败海加尔峰全部13名首领可得一点。海加尔峰是无限服新增的20人团队副本，位于 {zone:2482} 山顶、诺达希尔附近，12月9日开放；我们的数据中尚无这些首领，因此击败全部13名后请手动勾选。",
+	["All 13 Hyjal Summit bosses are a point. Hyjal Summit is a new 20-player Forever raid at the top of {zone:2482}, near Nordrassil; its bosses are not in our data, so tick it off once all 13 are down."] = "击败海加尔峰全部13名首领，合计可得1点。海加尔峰是无限服新增的20人团队副本，位于{zone:2482}山顶的诺达希尔附近。指南尚未收录这些首领，击败全部13名首领后请手动勾选。",
 	["all 13 Hyjal Summit bosses"] = "海加尔峰的全部13个首领",
 
 	-- Step 23: Raids: Barrow Deeps
 	["Raids: Barrow Deeps"] = "团队副本：古墓深渊",
 	-- {zone:2482} Mount Hyjal · {zone:1452} Winterspring · {area:1216} Blackmaw Hold
-	["All 8 Barrow Deeps bosses are a point. Barrow Deeps is a new 10-player Forever raid beneath {zone:2482}, entered from {zone:2482}, {zone:1452} or {area:1216} and open from 9 December; its bosses are not in our data, so tick it off once all 8 are down."] = "击败 深穴 的全部 8 名首领可获得一点。深穴 是无限新增的 10 人团队副本，位于 {zone:2482} 下方，可从 {zone:2482}、{zone:1452} 或 {area:1216} 进入，12 月 9 日开放；我们的数据尚未收录其首领，因此全部击败 8 名后请自行勾选。",
+	["All 8 Barrow Deeps bosses are a point. Barrow Deeps is a new 10-player Forever raid beneath {zone:2482}, entered from {zone:2482}, {zone:1452} or {area:1216}; its bosses are not in our data, so tick it off once all 8 are down."] = "击败深穴全部8名首领，合计可得1点。深穴是无限服新增的10人团队副本，位于{zone:2482}地下，可从{zone:2482}、{zone:1452}或{area:1216}进入。指南尚未收录这些首领，击败全部8名首领后请手动勾选。",
 	["all 8 Barrow Deeps bosses"] = "古墓深渊的全部8个首领",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
@@ -188,7 +187,9 @@ return {
 	-- ["Adventure: {quest:8998} (Horde)"] = "冒险：{quest:8998}（部落）",
 	-- ["Adventure: {quest:8999} (Alliance)"] = "冒险：{quest:8999}（联盟）",
 	-- ["Adventure: {quest:9007} (Horde)"] = "冒险：{quest:9007}（部落）",
+	-- ["All 13 Hyjal Summit bosses are a point. Hyjal Summit is a new 20-player Forever raid at the top of {zone:2482}, near Nordrassil, open from 9 December; its bosses are not in our data, so tick it off once all 13 are down."] = "击败海加尔峰全部13名首领可得一点。海加尔峰是无限服新增的20人团队副本，位于 {zone:2482} 山顶、诺达希尔附近，12月9日开放；我们的数据中尚无这些首领，因此击败全部13名后请手动勾选。",
 	-- ["All 13 Hyjal Summit bosses are a point. Hyjal Summit is a new Forever raid; its bosses are not in our data, so tick it off once all 13 are down."] = "击败 Hyjal Summit 全部13个首领计1点。Hyjal Summit 是 Forever 新增的团队副本；它的首领不在我们的数据中，所以全部13个都击败后请自行勾选。",
+	-- ["All 8 Barrow Deeps bosses are a point. Barrow Deeps is a new 10-player Forever raid beneath {zone:2482}, entered from {zone:2482}, {zone:1452} or {area:1216} and open from 9 December; its bosses are not in our data, so tick it off once all 8 are down."] = "击败 深穴 的全部 8 名首领可获得一点。深穴 是无限新增的 10 人团队副本，位于 {zone:2482} 下方，可从 {zone:2482}、{zone:1452} 或 {area:1216} 进入，12 月 9 日开放；我们的数据尚未收录其首领，因此全部击败 8 名后请自行勾选。",
 	-- ["All 8 Barrow Deeps bosses are a point. Barrow Deeps is a new Forever raid; its bosses are not in our data, so tick it off once all 8 are down."] = "击败 Barrow Deeps 全部8个首领计1点。Barrow Deeps 是 Forever 新增的团队副本；它的首领不在我们的数据中，所以全部8个都击败后请自行勾选。",
 	-- ["Blizzard counts four battleground reputations, but our faction data has three per side ({zone:1460}, {zone:1461}, {zone:1459}). The fourth is likely tied to Forever's new PvP content; check the in-game Legacy panel."] = "暴雪计算了四个战场声望，但我们的阵营数据中每方只有三个（{zone:1460}、{zone:1461}、{zone:1459}）。第四个可能与 Forever 新的PvP内容有关；请查看游戏内的传承面板。",
 	-- ["Exalted with each battleground faction is worth a point (4 in all; this page shows three, see the note). Follow the Polestar Reputation guides Warsong Gulch Reputation, Arathi Basin Reputation and Alterac Valley Reputation. The Diplomat Legacy perk increases reputation gains."] = "每个战场阵营达到崇拜可获得1点（共4点；本页显示三个，见备注）。按照 Polestar 声望指南：战歌峡谷声望、阿拉希盆地声望和奥特兰克山谷声望。传承外交官特权可提高声望获取。",
@@ -198,17 +199,26 @@ return {
 	-- ["Forever adds the dungeons {area:16919} and {area:153}; their bosses and brackets are not in our data yet."] = "Forever 新增了地下城{area:16919}和{area:153}；它们的首领和等级段还不在我们的数据中。",
 	-- ["Forever's new dungeons"] = "Forever 的新地下城",
 	-- ["Killing {npc:10184} is a point. In Classic her lair needs an attunement: {item:16309} for the Alliance, {item:16663} for the Horde."] = "击杀{npc:10184}计1点。在经典版中，她的巢穴需要进入资格：联盟需要{item:16309}，部落需要{item:16663}。",
+	-- ["Killing {npc:10184} is a point. {area:2159} is a 40-player raid in {zone:1445}, open from 9 December. Every raider needs the {item:16309} in the bags: the Alliance chain starts with Dragonkin Menace in the {zone:1428}, the Horde chain with Blood and Thunder in {area:340} ({zone:1418}); both end in Upper Blackrock Spire with {npc:10363}."] = "击杀{npc:10184}可获得一点。{area:2159}是{zone:1445}的40人团队副本，12月9日起开放。每名团队成员背包中都必须有{item:16309}：联盟任务链从{zone:1428}的“黑龙的威胁”开始，部落任务链从{area:340}（{zone:1418}）的“鲜血与雷鸣”开始；两条任务链最终都要在黑石塔上层对付{npc:10363}。",
 	-- ["The final boss of every level 15-25 dungeon earns one point together. Tick each boss off when you kill it; the grouping follows the usual Classic level ranges, so check the in-game Legacy panel for the exact list."] = "每个15-25级地下城的最终首领合计1点。击杀每个首领后勾选；分组按照经典版常见的等级范围，具体名单请查看游戏内的传承面板。",
 	-- ["The final boss of every level 26-45 dungeon earns one point together."] = "每个26-45级地下城的最终首领合计1点。",
+	-- ["The final boss of every level 26-45 dungeon earns one point together. {area:16550} and {area:17780} (in the {zone:2548}) are new in Forever and not in our data: tick them off yourself."] = "所有26-45级地下城的最终首领全部击败后，共计一点。{area:16550}和{area:17780}（位于{zone:2548}）是无限服新增内容，未收录在我们的数据中：请自行勾选完成。",
 	-- ["The final boss of every level 46-60 dungeon earns one point together."] = "每个46-60级地下城的最终首领合计1点。",
+	-- ["The final boss of every level 46-60 dungeon earns one point together. {area:16620}, {area:1216} and the {area:16985} are new in Forever and not in our data: tick them off yourself."] = "击败所有 46-60 级地下城的最终首领，合计获得一点。{area:16620}、{area:1216} 和 {area:16985} 是无限新增内容，尚未收录在我们的数据中：请自行勾选。",
 	-- ["The {npc:16042} questline is a point. It is the level 60 dungeon-set chain, from An Earnest Proposition to your class's {quest:8999}: {npc:16013} ({zone:1455}) or {npc:16012} ({zone:1454}) send you through In Search of Anthion and Anthion's Parting Words to {npc:16033} at {area:254}, whose Three Kings of Flame, the Left and Right Pieces of Lord Valthalak's Amulet, Final Preparations and {quest:8995} end with {quest:8996}. {quest:8997} then leads to {quest:8999}."] = "完成 {npc:16042} 任务线可获得一点。这是 60 级地下城套装任务链，从“热心的建议”一直到你所属职业的 {quest:8999}：{npc:16013}（{zone:1455}）或 {npc:16012}（{zone:1454}）会让你依次完成“寻找安泰恩”和“告别安泰恩”，前往 {area:254} 的 {npc:16033} 处；他提供的“烈焰之王”、瓦塔拉克饰品的左半部分和右半部分、“最后的准备”及 {quest:8995}，最终通向 {quest:8996}。随后 {quest:8997} 会引向 {quest:8999}。",
 	-- ["The {npc:16042} questline is a point. It is the level 60 dungeon-set chain: {npc:16013} ({zone:1455}) or {npc:16012} ({zone:1454}) send you through In Search of Anthion and Anthion's Parting Words to {npc:16033} at {area:254}, whose Three Kings of Flame, the Left and Right Pieces of Lord Valthalak's Amulet, Final Preparations and Mea Culpa, {npc:16042} end with {quest:8996}. {quest:8997} then leads to the class Saving the Best for Last quests."] = "{npc:16042}任务线计1点。这是60级地下城套装任务链：{npc:16013}（{zone:1455}）或{npc:16012}（{zone:1454}）通过“寻找安泰恩”和“告别安泰恩”把你送到{area:254}的{npc:16033}处，他的“烈焰之王”、瓦塔拉克公爵的护符左瓣和右瓣、“最后的准备”和“{npc:16042}”，最终以{quest:8996}结束。之后{quest:8997}会引向各职业的最终套装升级任务。",
 	-- ["The {npc:16042} questline is a point. It is the level 60 dungeon-set chain: {npc:16013} ({zone:1455}) or {npc:16012} ({zone:1454}) send you through In Search of Anthion and Anthion's Parting Words to {npc:16033} at {area:254}, whose Three Kings of Flame, the Left and Right Pieces of Lord Valthalak's Amulet, Final Preparations and {quest:8995} end with {quest:8996}. {quest:8997} then leads to the class Saving the Best for Last quests."] = "{npc:16042}任务线计1点。这是60级地下城套装任务链：{npc:16013}（{zone:1455}）或{npc:16012}（{zone:1454}）通过“寻找安泰恩”和“告别安泰恩”把你送到{area:254}的{npc:16033}处，他的“烈焰之王”、瓦塔拉克饰品的左瓣和右瓣、“最后的准备”和{quest:8995}，最终以{quest:8996}结束。之后{quest:8997}会引向各职业的“最后的奖赏”任务。",
 	-- ["The {npc:16042} questline is a point. It is the level 60 dungeon-set chain: {npc:16013} ({zone:1455}) or {npc:16012} ({zone:1454}) send you through In Search of Anthion and Anthion's Parting Words to {npc:16033} at {area:254}, whose Three Kings of Flame, the Left and Right Pieces of {item:22048}, Final Preparations and Mea Culpa, {npc:16042} end with {quest:8996}. {quest:8997} then leads to the class Saving the Best for Last quests."] = "{npc:16042}任务线计1点。这是60级地下城套装任务链：{npc:16013}（{zone:1455}）或{npc:16012}（{zone:1454}）通过“寻找安泰恩”和“告别安泰恩”把你送到{area:254}的{npc:16033}处，他的“烈焰之王”、{item:22048}的左瓣和右瓣、“最后的准备”和“{npc:16042}”，最终以{quest:8996}结束。之后{quest:8997}会引向各职业的最终套装升级任务。",
 	-- ["Which quest Blizzard counts as the end of the questline ({quest:8996} or your class's Saving the Best for Last) is unconfirmed until the Legacy data is recorded."] = "暴雪把哪个任务算作任务线的终点（{quest:8996}还是你职业的最终升级任务）尚未确认，需等记录下传承数据。",
+	-- ["the final boss of the {area:16550}"] = "{area:16550}的最终首领",
+	-- ["the final boss of the {area:16985}"] = "{area:16985}的最终首领",
+	-- ["the final boss of {area:1216}"] = "{area:1216} 的最终首领",
 	-- ["the final boss of {area:153}"] = "{area:153}的最终首领",
+	-- ["the final boss of {area:16620}"] = "{area:16620} 的最终首领",
 	-- ["the final boss of {area:16919}"] = "{area:16919}的最终首领",
+	-- ["the final boss of {area:17780}"] = "{area:17780} 的最终首领",
 	-- ["{area:1517} (level 41-51; may count in the 46-60 bracket)"] = "{area:1517}（41-51级；可能算在46-60级段）",
+	-- ["{area:153} (Forever's, {zone:1420}): {npc:256035}"] = "{area:153}（无限版本，{zone:1420}）：{npc:256035}",
 	-- ["{area:16919} and {area:153} are new in Forever. Their bosses, levels and Legacy bracket are not in our data, so tick them off yourself."] = "{area:16919}和{area:153}是 Forever 新增的。它们的首领、等级和传承等级段不在我们的数据中，所以请自行勾选。",
 	-- ["{area:717}: the usual last kill; the {area:717} has no fixed final boss"] = "{area:717}：通常的最后一个击杀；{area:717}没有固定的最终首领",
 	-- ["{npc:16012} then offers your class's Saving the Best for Last, the final upgrade of the dungeon set."] = "随后{npc:16012}会提供你职业的最终升级任务，即地下城套装的最后一次升级。",

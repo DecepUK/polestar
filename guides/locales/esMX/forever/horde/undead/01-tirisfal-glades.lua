@@ -47,7 +47,7 @@ return {
 	["{area:154}: kill these as you meet them"] = "{area:154}: mata a estos según te los encuentres",
 	-- {area:154} Deathknell · {npc:1661} Novice Elreth
 	-- plural, as words: Rattlecage Skeletons = {npc:1890} Rattlecage Skeleton · Young Scavengers = {npc:1508} Young Scavenger · Ragged Scavengers = {npc:1509} Ragged Scavenger · Mangy Duskbats = {npc:1513} Mangy Duskbat
-	["Rattlecage Skeletons wander the ruined houses in the north half of {area:154}. Young Scavengers and Duskbats roam all around the village; the Ragged Scavengers and Mangy Duskbats are on its east side. {npc:1661} wants their paws and wings: kill them as you meet them while you clear the skeletons."] = "Los esqueletos Jaularraída deambulan por las casas en ruinas de la mitad norte de {area:154}. Los carroñeros jóvenes y los murciélagos crepusculares recorren toda la aldea; los carroñeros harapientos y los murciélagos crepusculares sarnosos están en el lado este. {npc:1661} quiere sus zarpas y alas: mátalos según te los encuentres mientras despejas a los esqueletos.",
+	["Rattlecage Skeletons wander the ruined houses in the north half of {area:154}. Young Scavengers and Duskbats roam all around the village; the Ragged Scavengers and Mangy Duskbats are on its east side. {npc:1661} wants their paws and wings: kill them as you meet them while you clear the skeletons."] = "Los esqueletos armadóseos deambulan por las casas en ruinas de la mitad norte de {area:154}. Los carroñeros jóvenes y los murciumbríos recorren toda la aldea; los carroñeros pulgosos y los murciumbríos sarnosos están en el lado este. {npc:1661} quiere sus zarpas y alas: mátalos según te los encuentres mientras despejas a los esqueletos.",
 
 	-- Step 7: Back to the church
 	["Back to the church"] = "De vuelta a la iglesia",
@@ -81,7 +81,7 @@ return {
 	-- Step 11: Night Web's Hollow
 	-- {npc:271961} Webbed Forsaken
 	-- plural, as words: Young Night Web Spiders = {npc:1504} Young Night Web Spider · Night Web Spiders = {npc:1505} Night Web Spider
-	["Head west to the cave. The Young Night Web Spiders sit outside; the Night Web Spiders and the cocooned {npc:271961} are inside.\nCareful: A low-level character can die quickly if it pulls several Night Web Spiders in the cave at the same time."] = "Ve al oeste hasta la cueva. Las arañas Red Nocturna jóvenes están afuera; las arañas Red Nocturna y los {npc:271961} envueltos en capullos están adentro.\nCuidado: Un personaje de nivel bajo puede morir rápido si atrae a varias arañas Red Nocturna en la cueva al mismo tiempo.",
+	["Head west to the cave. The Young Night Web Spiders sit outside; the Night Web Spiders and the cocooned {npc:271961} are inside.\nCareful: A low-level character can die quickly if it pulls several Night Web Spiders in the cave at the same time."] = "Ve al oeste hasta la cueva. Las nocturácnidas jóvenes están afuera; las arañas nocturácnidas y los {npc:271961} envueltos en capullos están adentro.\nCuidado: Un personaje de nivel bajo puede morir rápido si atrae a varias arañas nocturácnidas en la cueva al mismo tiempo.",
 	["Below ground"] = "Bajo tierra",
 	["attack the cocoons inside the cave to free them; below ground"] = "ataca los capullos dentro de la cueva para liberarlos; bajo tierra",
 	-- {npc:271961} Webbed Forsaken
@@ -144,8 +144,8 @@ return {
 
 	-- Step 25: Dry Branches
 	["Dry Branches"] = "Ramas secas",
-	-- {area:159} Brill
-	["The Dry Branches lie on the ground around the south-west edge of {area:159}."] = "Las ramas secas están en el suelo alrededor del borde suroeste de {area:159}.",
+	-- {area:159} Brill · {npc:36} Harvest Golem
+	["The Dry Branches lie on the ground around the west edge of {area:159} — stay along this north-west loop clear of the {npc:36} to the south."] = "",
 
 	-- Step 26: Eleanor Shackleton
 	-- {area:159} Brill · {zone:1458} Undercity
@@ -301,7 +301,7 @@ return {
 	["{area:166}: kill these as you meet them"] = "{area:166}: mata a estos según te los encuentres",
 	-- {npc:1525} Rotting Dead · {area:159} Brill · {npc:10666} Gordo · {npc:3549} Shelene Rhobart
 	-- plural, as words: Ravaged Corpses = {npc:1526} Ravaged Corpse · Decrepit Darkhounds = {npc:1547} Decrepit Darkhound
-	["{npc:1525} and Ravaged Corpses shamble through the fields just west of {area:159}; Decrepit Darkhounds roam there and on west along the road toward {npc:10666}. Johaan wants their blood, {npc:3549} their hides."] = "{npc:1525} y los cadáveres destrozados se arrastran por los campos justo al oeste de {area:159}; los canes oscuros decrépitos rondan ahí y más al oeste por el camino hacia {npc:10666}. Johaan quiere su sangre, {npc:3549} sus pieles.",
+	["{npc:1525} and Ravaged Corpses shamble through the fields just west of {area:159}; Decrepit Darkhounds roam there and on west along the road toward {npc:10666}. Johaan wants their blood, {npc:3549} their hides."] = "{npc:1525} y los cuerpos devastados se arrastran por los campos justo al oeste de {area:159}; los canes oscuros decrépitos rondan ahí y más al oeste por el camino hacia {npc:10666}. Johaan quiere su sangre, {npc:3549} sus pieles.",
 
 	-- Step 55: Bowen Brisboise
 	-- {npc:3523} Bowen Brisboise · {area:159} Brill · {quest:97961} Camping 101: Tailoring
@@ -382,7 +382,7 @@ return {
 	-- Step 67: Agamand Mills
 	-- {area:157} Agamand Mills · {npc:1657} Devlin Agamand · {npc:1656} Thurman Agamand · {item:2839} A Letter to Yvette
 	-- plural, as words: Cracked Skull Soldiers = {npc:1523} Cracked Skull Soldier · Darkeye Bonecasters = {npc:1522} Darkeye Bonecaster
-	["Follow the road north-west to {area:157}. {npc:1657} walks the graveyard south of the mills; Nissa, Gregor and {npc:1656} haunt the mills themselves. Rattlecage and Cracked Skull Soldiers drop the ribs, Darkeye Bonecasters the skulls, and any of them may drop {item:2839}.\nCareful: Rotting undead and Darkeye Bonecasters near the Agamands can join a fight as adds."] = "Sigue el camino al noroeste hasta {area:157}. {npc:1657} recorre el cementerio al sur de los molinos; Nissa, Gregor y {npc:1656} rondan los molinos. Los soldados Jaularraída y Cráneo Rajado sueltan las costillas, los lanzahuesos Ojoscuro los cráneos, y cualquiera puede soltar {item:2839}.\nCuidado: Los no-muertos podridos y los lanzahuesos Ojoscuro cerca de los Agamand pueden unirse a una pelea.",
+	["Follow the road north-west to {area:157}. {npc:1657} walks the graveyard south of the mills; Nissa, Gregor and {npc:1656} haunt the mills themselves. Rattlecage and Cracked Skull Soldiers drop the ribs, Darkeye Bonecasters the skulls, and any of them may drop {item:2839}.\nCareful: Rotting undead and Darkeye Bonecasters near the Agamands can join a fight as adds."] = "Sigue el camino al noroeste hasta {area:157}. {npc:1657} recorre el cementerio al sur de los molinos; Nissa, Gregor y {npc:1656} rondan los molinos. Los soldados armadóseos y testapartida sueltan las costillas, los tirahuesos Ojosombra los cráneos, y cualquiera puede soltar {item:2839}.\nCuidado: Los no-muertos podridos y los tirahuesos Ojosombra cerca de los Agamand pueden unirse a una pelea.",
 	-- {npc:1655} Nissa Agamand
 	["{npc:1655}; upstairs"] = "{npc:1655}; en el piso de arriba",
 	-- {item:2839} A Letter to Yvette
@@ -402,12 +402,14 @@ return {
 	["{npc:2128}: {npc:4568} in the {zone:1458} takes it"] = "{npc:2128}: {npc:4568} en {zone:1458} la recibe",
 	-- {npc:5724} Ageron Kargal · {npc:5675} Carendin Halgar · {zone:1458} Undercity
 	["{npc:5724}: {npc:5675} in the {zone:1458} takes it"] = "{npc:5724}: {npc:5675} en {zone:1458} la recibe",
+	-- {npc:1499} Magistrate Sevren · {area:158} Agamand Family Crypt
+	["{npc:1499}: {area:158}, on the way to Leonid"] = "",
 	-- {npc:1738} Deathguard Terrence · {area:159} Brill
 	["{npc:1738}, if you were below 10 on the last {area:159} visit"] = "{npc:1738}, si estabas por debajo de 10 en la última visita a {area:159}",
 
 	-- Step 70: Ulag the Cleaver
 	-- {npc:6390} Ulag the Cleaver
-	["{npc:6390} waits in the mausoleum on the hill just north of town, and the gate's trigger lets him out."] = "",
+	["{npc:6390} waits in the mausoleum on the hill just north of town, and the gate's trigger lets him out."] = "{npc:6390} espera en el mausoleo de la colina justo al norte del pueblo, y el mecanismo de la reja lo deja salir.",
 
 	-- Step 71: Carendin Halgar
 	-- {area:159} Brill · {area:153} Ruins of Lordaeron · {area:1497} Undercity · {npc:5675} Carendin Halgar · {object:36082} Magic Quarter
@@ -445,7 +447,7 @@ return {
 	["{area:165}: kill these as you meet them"] = "{area:165}: mata a estos según te los encuentres",
 	-- {quest:99142} Tomb Weed · {npc:1664} Captain Vachon
 	-- plural, as words: Bleeding Horrors = {npc:1529} Bleeding Horror · Wandering Spirits = {npc:1532} Wandering Spirit · Scarlet Friars = {npc:1538} Scarlet Friar
-	["Follow the road east past the cult's farm. Bleeding Horrors and Wandering Spirits haunt the graves on the east side of the farmstead, where the {quest:99142} grows: Linnea wants eight of each.\nThe Scarlet Friars camp just north-east of the graves; {npc:1664} stands among them.\nThe spiders lurk in the woods at the far east end of the glades.\nCareful: Riptear (13) is elite and prowls west and north of the Scarlet Friars' camp: watch for him before you pull."] = "Sigue el camino al este pasando la granja del culto. Los horrores sangrantes y los espíritus deambulantes rondan las tumbas en el lado este de la granja, donde crece {quest:99142}: Linnea quiere ocho de cada uno.\nLos frailes Escarlata acampan justo al noreste de las tumbas; {npc:1664} está entre ellos.\nLas arañas acechan en el bosque del extremo este de los claros.\nCuidado: Riptear (13) es élite y merodea al oeste y al norte del campamento de los frailes Escarlata: ubícalo antes de atraer.",
+	["Follow the road east past the cult's farm. Bleeding Horrors and Wandering Spirits haunt the graves on the east side of the farmstead, where the {quest:99142} grows: Linnea wants eight of each.\nThe Scarlet Friars camp just north-east of the graves; {npc:1664} stands among them.\nThe spiders lurk in the woods at the far east end of the glades.\nCareful: Riptear (13) is elite and prowls west and north of the Scarlet Friars' camp: watch for him before you pull."] = "Sigue el camino al este pasando la granja del culto. Los horrores sangrantes y los espíritus deambulantes rondan las tumbas en el lado este de la granja, donde crece {quest:99142}: Linnea quiere ocho de cada uno.\nLos frailes Escarlata acampan justo al noreste de las tumbas; {npc:1664} está entre ellos.\nLas arañas acechan en el bosque del extremo este de los claros.\nCuidado: Rasgallanto (13) es élite y merodea al oeste y al norte del campamento de los frailes Escarlata: ubícalo antes de atraer.",
 	-- {item:7227} Balnir Snapdragons
 	["{item:7227}, in the farmstead's garden"] = "{item:7227}, en el huerto de la hacienda",
 
@@ -466,19 +468,24 @@ return {
 	-- {npc:5690} Clyde Kellen · {area:159} Brill · {quest:97956} Camping 101: Fishing
 	["{npc:5690}, east of {area:159}: {quest:97956}"] = "{npc:5690}, al este de {area:159}: {quest:97956}",
 
-	-- Step 83: Leonid Barthalomew the Revered
+	-- Step 83: The Family Crypt
+	-- {area:157} Agamand Mills · {npc:1658} Captain Dargol
+	-- plural, as words: Rotting Ancestors = {npc:1530} Rotting Ancestor
+	["On the way north-west past {area:157} toward Leonid: enter the Family Crypt north of the mills. Clear the Wailing and Rotting Ancestors (9-11) on the way in, then defeat {npc:1658} (13) inside for his skull."] = "",
+
+	-- Step 84: Leonid Barthalomew the Revered
 	-- {area:159} Brill · {area:157} Agamand Mills · {area:16616} Whispering Forest · {npc:246389} Hilda the Breaker · {npc:259190} Ephram Barbaro · {quest:96896} A Righteous Cause · {area:16881} Shadowvale
 	["North-west from {area:159} past {area:157} to the {area:16616}. Leonid stands just north of {npc:246389}'s camp.\n{npc:246389} and {npc:259190} camp at the forest's edge just south of Leonid. Every class can take both quests once {quest:96896} is handed in (level 10). They send you into the cellar under {area:16881}, the next stop."] = "Al noroeste desde {area:159}, pasando {area:157}, hasta {area:16616}. Leonid está justo al norte del campamento de {npc:246389}.\n{npc:246389} y {npc:259190} acampan en el borde del bosque, justo al sur de Leonid. Todas las clases pueden tomar ambas misiones una vez entregada {quest:96896} (nivel 10). Te mandan al sótano debajo de {area:16881}, la próxima parada.",
 	-- {npc:246378} Danitha Morr
 	["Listen to Leonid and {npc:246378}, then talk to him again"] = "Escucha a Leonid y a {npc:246378}; luego habla con él de nuevo",
 
-	-- Step 84: Paladin: Bandarion Keep
+	-- Step 85: Paladin: Bandarion Keep
 	-- {quest:96899} Bandarion Keep
 	["Paladin: {quest:96899}"] = "Paladín: {quest:96899}",
 	-- {npc:246349} Breton Samuels
 	["{npc:246349} waits at the keep's gate beside Leonid."] = "{npc:246349} espera en la puerta del bastión, junto a Leonid.",
 
-	-- Step 85: Paladin: Murlocs at the Gates
+	-- Step 86: Paladin: Murlocs at the Gates
 	-- {quest:91285} Murlocs at the Gates
 	["Paladin: {quest:91285}"] = "Paladín: {quest:91285}",
 	-- {area:16881} Shadowvale
@@ -488,37 +495,38 @@ return {
 	-- plural, as words: Vile Fin Seers = {npc:250282} Vile Fin Seer
 	["Vile Fin Seers"] = "Videntes Anca Vil",
 
-	-- Step 86: Shadowvale
+	-- Step 87: Shadowvale
 	-- {area:16881} Shadowvale · {area:16616} Whispering Forest
 	-- plural, as words: Shadowvale Lurchers = {npc:260428} Shadowvale Lurcher
-	["{area:16881} is the hollow at the west edge of the glades, south-west of the {area:16616}. Go down into the big basement under the ruined house (only a floor and a few pillars left, not the two-storey house): the bottles lie on its floor among the Shadowvale Lurchers and Mystics."] = "{area:16881} es la hondonada en el borde oeste de los claros, al suroeste de {area:16616}. Baja al gran sótano debajo de la casa en ruinas (solo queda un piso y unos pilares, no la casa de dos plantas): las botellas están en el suelo entre los tambaleantes y místicos de Valle Umbrío.",
+	["{area:16881} is the hollow at the west edge of the glades, south-west of the {area:16616}. Go down into the big basement under the ruined house (only a floor and a few pillars left, not the two-storey house): the bottles lie on its floor among the Shadowvale Lurchers and Mystics."] = "{area:16881} es la hondonada en el borde oeste de los claros, al suroeste de {area:16616}. Baja al gran sótano debajo de la casa en ruinas (solo queda un piso y unos pilares, no la casa de dos plantas): las botellas están en el suelo entre los merodeadores y místicos vallesombra.",
 	["the basement under the ruined house"] = "el sótano debajo de la casa en ruinas",
 	-- {item:286269} Glowing Crystal Fragment
 	["the {item:286269}, at the basement's south end"] = "{item:286269}, en el extremo sur del sótano",
 	-- plural, as words: Shadowvale Lurchers = {npc:260428} Shadowvale Lurcher
-	["the Shadowvale Lurchers and Mystics drop the bones; below ground"] = "los tambaleantes y místicos de Valle Umbrío sueltan los huesos; bajo tierra",
+	["the Shadowvale Lurchers and Mystics drop the bones; below ground"] = "los merodeadores y místicos vallesombra sueltan los huesos; bajo tierra",
 
-	-- Step 87: Hilda the Breaker and Ephram Barbaro
+	-- Step 88: Hilda the Breaker and Ephram Barbaro
 	-- {npc:246389} Hilda the Breaker · {npc:259190} Ephram Barbaro
 	["{npc:246389} and {npc:259190}"] = "{npc:246389} y {npc:259190}",
 	-- {npc:246389} Hilda the Breaker · {npc:259190} Ephram Barbaro
 	["Back up to the forest's edge south of the keep's gate: {npc:246389} and {npc:259190} take the bones and the crystal."] = "Vuelve a subir al borde del bosque al sur de la puerta del bastión: {npc:246389} y {npc:259190} reciben los huesos y el cristal.",
 
-	-- Step 88: Paladin: Bandarion Keep
+	-- Step 89: Paladin: Bandarion Keep
 	-- {npc:259190} Ephram Barbaro · {npc:246389} Hilda the Breaker · {npc:246349} Breton Samuels · {npc:246393} Jorin Croge · {npc:246394} Ander Solliden · {npc:246378} Danitha Morr
 	["{npc:259190} and {npc:246389} at the forest's edge, {npc:246349} at the gate, {npc:246393} and {npc:246394} nearby, {npc:246378} inside."] = "{npc:259190} y {npc:246389} en el borde del bosque, {npc:246349} en la puerta, {npc:246393} y {npc:246394} cerca, y {npc:246378} adentro.",
 	-- {npc:246378} Danitha Morr
 	["{npc:246378}, inside the keep"] = "{npc:246378}, dentro del bastión",
 
-	-- Step 89: The Undercity
-	-- {object:1661} The Undercity · {area:153} Ruins of Lordaeron · {npc:5675} Carendin Halgar · {object:36082} Magic Quarter · {item:6284} Runes of Summoning · {npc:4606} Aelthalyste · {object:36070} War Quarter · {npc:4568} Anastasia Hartwell
-	["{object:1661} is under the {area:153}, beside the zeppelin towers. {npc:5675} is in the {object:36082}: use the {item:6284} on the summoning circle beside him and defeat the voidwalker. {npc:4606} is in the {object:36070}. {npc:4568} is in the {object:36082} too."] = "{object:1661} está bajo {area:153}, junto a las torres de zepelín. {npc:5675} está en {object:36082}: usa {item:6284} en el círculo de invocación a su lado y derrota al abisario. {npc:4606} está en {object:36070}. {npc:4568} también está en {object:36082}.",
-
-	-- Step 91: Brill
+	-- Step 90: Brill
 	-- {npc:2132} Carolai Anise
 	["{npc:2132}, inside"] = "{npc:2132}, adentro",
-	-- {area:159} Brill · {zone:1421} Silverpine Forest
-	["The next guide walks south from {area:159} into {zone:1421}."] = "La siguiente guía va caminando al sur desde {area:159} hacia {zone:1421}.",
+
+	-- Step 91: The Undercity
+	-- {object:1661} The Undercity · {area:153} Ruins of Lordaeron · {zone:1421} Silverpine Forest · {npc:5675} Carendin Halgar · {object:36082} Magic Quarter · {item:6284} Runes of Summoning · {npc:4606} Aelthalyste · {object:36070} War Quarter · {npc:4568} Anastasia Hartwell
+	-- was: ["{object:1661} is under the {area:153}, beside the zeppelin towers. {npc:5675} is in the {object:36082}: use the {item:6284} on the summoning circle beside him and defeat the voidwalker. {npc:4606} is in the {object:36070}. {npc:4568} is in the {object:36082} too."] = "{object:1661} está bajo {area:153}, junto a las torres de zepelín. {npc:5675} está en {object:36082}: usa {item:6284} en el círculo de invocación a su lado y derrota al abisario. {npc:4606} está en {object:36070}. {npc:4568} también está en {object:36082}."
+	["{object:1661} is under the {area:153}, beside the zeppelin towers, on the way south into {zone:1421}. {npc:5675} is in the {object:36082}: use the {item:6284} on the summoning circle beside him and defeat the voidwalker. {npc:4606} is in the {object:36070}. {npc:4568} is in the {object:36082} too."] = "",
+	-- {area:1497} Undercity · {zone:1421} Silverpine Forest
+	["The next guide walks south from the {area:1497} into {zone:1421}."] = "",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Back to {area:159}."] = "De vuelta a {area:159}.",
@@ -558,12 +566,14 @@ return {
 	-- ["Scarlet Warriors guard the outpost just west of the pumpkin fields. {npc:275954} is held inside: talk to him and stay with him until he is out."] = "Los Guerreros Escarlata ({npc:1535}) custodian la avanzada justo al oeste de los campos de calabazas. {npc:275954} está cautivo adentro: habla con él y quédate a su lado hasta que salga.",
 	-- ["Take the road south-east out of {area:159}; Terrence stands on it short of the zeppelin towers."] = "Toma el camino al sureste desde {area:159}; Terrence está en él, antes de las torres de zepelín.",
 	-- ["Talk to {npc:265944}"] = "Habla con {npc:265944}",
+	-- ["The Dry Branches lie on the ground around the south-west edge of {area:159}."] = "Las ramas secas están en el suelo alrededor del borde suroeste de {area:159}.",
 	-- ["The Rattlecage Skeletons in the ruined houses drop the skulls."] = "Los Esqueletos armadóseos ({npc:1890}) de las casas en ruinas sueltan los cráneos.",
 	-- ["The Rot Hide Graverobbers dig through the graveyards north of {area:159}; all the Rot Hides drop the ichor."] = "Los Asaltatumbas Putrepellejo ({npc:1941}) excavan en los cementerios al norte de {area:159}; todos los Putrepellejo sueltan el icor.",
 	-- ["The Rot Hide Mongrels hold the hills further north. {npc:1753} (level 11) stands in their camp on the hill south of the shore: clear the gnolls around him first."] = "Los Bastardos Putrepellejo ({npc:1675}) ocupan las colinas más al norte. {npc:1753} (nivel 11) está en su campamento, en la colina al sur de la orilla: primero acaba con los gnolls a su alrededor.",
 	-- ["The Scarlet Friars camp just north-east of the graves; {npc:1664} stands among them."] = "Los Frailes Escarlata ({npc:1538}) acampan justo al noreste de las tumbas; {npc:1664} está entre ellos.",
 	-- ["The Vile Fin murlocs line the north shore."] = "Los múrlocs Anca Vil se alinean en la orilla norte.",
 	-- ["The Wanted poster by the inn"] = "El cartel de Se busca junto a la posada",
+	-- ["The next guide walks south from {area:159} into {zone:1421}."] = "La siguiente guía va caminando al sur desde {area:159} hacia {zone:1421}.",
 	-- ["The pumpkins grow in the Scarlet-held fields just north-west of the farmhouse.\nCareful: Farmers stand close to the pumpkins, so you can pull more than one at once. Scarlet mobs are found around the edges of the farm and a bit to the northwest."] = "Las calabazas crecen en los campos en manos de los Escarlata, justo al noroeste de la granja.\nCuidado: Los granjeros están cerca de las calabazas, así que puedes atraer a más de uno a la vez. Hay enemigos Escarlata en los bordes de la granja y un poco al noroeste.",
 	-- ["The pumpkins grow in the Scarlet-held fields north-west of Solliden."] = "Las calabazas crecen en los campos tomados por la Cruzada Escarlata, al noroeste de Solliden.",
 	-- ["The spiders lurk in the woods at the far east end of the glades."] = "Las arañas acechan en el bosque del extremo este de los claros.",
@@ -613,6 +623,7 @@ return {
 	-- ["{npc:5675}: he offers {quest:1473} only once this is handed in"] = "{npc:5675}: solo ofrece {quest:1473} cuando hayas entregado esta",
 	-- ["{npc:5724}: {npc:5675} in the {zone:1458} takes it"] = "{npc:5724}: {npc:5675} en {zone:1458} la recibe",
 	-- ["{npc:6390} waits in the mausoleum on the hill just north of town: open the gate and fight him."] = "{npc:6390} espera en el mausoleo de la colina justo al norte del pueblo: abre la reja y pelea con él.",
+	-- ["{object:1661} is under the {area:153}, beside the zeppelin towers. {npc:5675} is in the {object:36082}: use the {item:6284} on the summoning circle beside him and defeat the voidwalker. {npc:4606} is in the {object:36070}. {npc:4568} is in the {object:36082} too."] = "{object:1661} está bajo {area:153}, junto a las torres de zepelín. {npc:5675} está en {object:36082}: usa {item:6284} en el círculo de invocación a su lado y derrota al abisario. {npc:4606} está en {object:36070}. {npc:4568} también está en {object:36082}.",
 	-- ["{quest:91208}: the {npc:246143} fled into the hills just west of the church."] = "{quest:91208}: el {npc:246143} huyó a las colinas justo al oeste de la iglesia.",
 	-- ["{quest:96897} holds the farm just south-east of the camp. The Necrotic Crystal Fragments lie on the ground among the cultists, and the cultists carry some too."] = "{quest:96897} ocupa la granja justo al sureste del campamento. Los fragmentos de cristal necrótico ({item:275851}) están en el suelo entre los sectarios, y los sectarios también llevan algunos.",
 }

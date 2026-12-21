@@ -109,6 +109,16 @@ const base: Snapshot = {
 				progress: null,
 			},
 			{
+				id: 'arcade',
+				name: 'Polestar Arcade',
+				blurb: 'Optional minigames for flights and waits: Freedoom Arcade, Sky Jewels and Tetris',
+				installed: null,
+				latest: { version: '0.5.0', tag: 'v0.5.0', title: 'Polestar Arcade 0.5.0', pageUrl: 'https://github.com/Polestar-Guides/polestar-arcade/releases/tag/v0.5.0', publishedAt: new Date(now - 3 * 86_400_000).toISOString(), prerelease: false },
+				status: 'install',
+				busy: null,
+				progress: null,
+			},
+			{
 				id: 'libforeverdata',
 				name: 'LibForeverData',
 				blurb: "WoW: Forever's quests, NPCs and items as a library for other addons",
@@ -522,7 +532,7 @@ const commands: Record<string, (args: Record<string, unknown>) => unknown> = {
 		await sleep(1500);
 		throw 'Could not download the update: the connection was reset.';
 	},
-	diagnostics: () => ({ renderer: 'browser (vite dev, mock backend)', frameMeter: params.has('meter') }),
+	diagnostics: () => ({ renderer: 'browser (vite dev, mock backend)', frameMeter: params.has('meter'), os: 'linux x86_64' }),
 	window_ready: () => true,
 	client_log: (a) => void console.debug(a.line),
 	smoke_fault: () => undefined,

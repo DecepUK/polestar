@@ -24,6 +24,9 @@ pub const AREA_CSV: &str = "ID,ZoneName,AreaName_lang,ContinentID,ParentAreaID
 90001,FargodeepMine,\"Fargodeep Mine\",1,14
 90002,CrystalLake,\"Crystal Lake\",0,12
 90003,CrystalLake,\"Crystal Lake\",0,12
+16544,RuinsofDalaran,\"City of Dalaran\",2959,0
+16558,RuinsofDalaranDalaran,Dalaran,2959,16544
+16560,CityofDalaran,\"City of Dalaran\",2959,0
 ";
 
 fn nodes() -> Vec<Value> {
@@ -292,4 +295,11 @@ fn a_getfp_never_resolves_to_a_classs_own_flight_master() {
 	let r = compile_with(both, &data);
 	assert!(r.errors.is_empty(), "{}", r.text);
 	assert_eq!(masters(&r), vec![json!(["Moonglade", 49, 10897, "Sindrayl", 1450, 48.1, 67.34]), json!(["Moonglade", 69, 12740, "Faustron", 1450, 32.15, 66.33])]);
+}
+
+#[test]
+fn enter_disambiguates_city_of_dalaran_to_the_parent_dungeon_area() {
+	let r = compile_with(&guide_text(&["step City of Dalaran", "  enter \"City of Dalaran\" @42.1,65.9", "  goto 42.1,65.9 \"City of Dalaran\""]), &place_data("dalaran-enter", true, true));
+	assert!(r.errors.is_empty(), "{}", r.text);
+	assert_eq!(ids(&r), vec![json!(["enter", "City of Dalaran", 16544, null]), json!(["goto", "City of Dalaran", null, null])]);
 }

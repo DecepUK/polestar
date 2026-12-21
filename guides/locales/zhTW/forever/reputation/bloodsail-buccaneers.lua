@@ -25,7 +25,8 @@ return {
 
 	-- Step 3: Dressing the Part
 	-- {npc:2546} Fleet Master Firallon · {area:1757} Crimson Veil · {area:35} Booty Bay · {item:22746} Buccaneer's Uniform · {item:22742} Bloodsail Shirt
-	["At Neutral the Bloodsail crew stop attacking you. {npc:2546} is aboard the {area:1757}, the pirate ship anchored south of {area:35}, on its middle deck. Swim out; take the quest and hand it in on the spot for the {item:22746}: the {item:22742}, Sash, Pants and Boots."] = "到中立後，血帆船員不再攻擊你。{npc:2546}在{area:1757}上，那是停泊在{area:35}以南的海盜船，他在中層甲板。游過去；接任務並當場交回，換取{item:22746}：{item:22742}、腰帶、褲子和靴子。",
+	-- was: ["At Neutral the Bloodsail crew stop attacking you. {npc:2546} is aboard the {area:1757}, the pirate ship anchored south of {area:35}, on its middle deck. Swim out; take the quest and hand it in on the spot for the {item:22746}: the {item:22742}, Sash, Pants and Boots."] = "到中立後，血帆船員不再攻擊你。{npc:2546}在{area:1757}上，那是停泊在{area:35}以南的海盜船，他在中層甲板。游過去；接任務並當場交回，換取{item:22746}：{item:22742}、腰帶、褲子和靴子。"
+	["At Neutral the Bloodsail crew stop attacking you. {npc:2546} is aboard the {area:1757}, the pirate ship anchored south of {area:35}, on its middle deck. Swim out and hand it in on the spot for the {item:22746}: the {item:22742}, Sash, Pants and Boots."] = "",
 	-- {npc:2546} Fleet Master Firallon · {item:22746} Buccaneer's Uniform
 	["{npc:2546}: the {item:22746}"] = "{npc:2546}：{item:22746}",
 
@@ -55,4 +56,7 @@ return {
 	["Every goblin town is now Hated. Forever's quest data takes the town reputation off the four goblin amends quests outside {area:392}, {area:35}, {area:976} and {area:2255}, so the climb back is the Cartel's own: {npc:14637} in {zone:1444} serves everyone, and his Zapped Giants quests pay 25 to every town at once; Bloodsail pirates give {area:35} 5 each up to the end of Neutral (and cost Bloodsail 25); Southsea pirates and the Venture Co. in Stranglethorn give the towns 5 each. The Steamwheedle Cartel guide has the details. Expect it to take longer than the war did."] = "現在所有哥布林城鎮都是仇恨。Forever的任務資料把城鎮聲望從{area:392}、{area:35}、{area:976}和{area:2255}外的四個哥布林補償任務中移除了，所以挽回之路只能靠財團自己：{zone:1444}的{npc:14637}面向所有人服務，他的“電擊巨人”任務會一次性給每個城鎮25點；血帆海盜在中立結束前每次給{area:35} 5點（並扣血帆25點）；荊棘谷的南海海盜和風險投資公司每次給各城鎮5點。熱砂財團指南有詳細說明。做好它比那場戰爭花的時間更長的準備。",
 	-- {npc:14637} Zorbin Fandazzle
 	["{npc:14637}: Zapped Giants, open to the Hated"] = "{npc:14637}：“電擊巨人”，對仇恨者開放",
+
+	-- No longer in the guide (its English changed or it went away): reuse or delete.
+	-- ["At Neutral the Bloodsail crew stop attacking you. {npc:2546} is aboard the {area:1757}, the pirate ship anchored south of {area:35}, on its middle deck. Swim out; take the quest and hand it in on the spot for the {item:22746}: the {item:22742}, Sash, Pants and Boots."] = "到中立後，血帆船員不再攻擊你。{npc:2546}在{area:1757}上，那是停泊在{area:35}以南的海盜船，他在中層甲板。游過去；接任務並當場交回，換取{item:22746}：{item:22742}、腰帶、褲子和靴子。",
 }

@@ -79,6 +79,25 @@ const bird = (cx, cy, s = 1) =>
 
 const chevron = (deg) => rotate(polyline([[7, 9.5], [12, 14.5], [17, 9.5]], 2.5), deg);
 
+// A pushpin, upright: the flat cap, the body narrowing under it and the
+// wide collar over the needle. The body runs on into the cap and the collar
+// (from their middles), so the parts meet without a seam. Its outline
+// (`open`): the head's inside cut out as one hollow, each part shrunk on its
+// own.
+function pushpin(open) {
+	const cap = box(12, 4.2, 5.4, 2.4, 1);
+	const collar = box(12, 12.8, 7, 2.2, 1);
+	// The body's sides run from 8.8-15.2 wide at 6.4 down to 9.8-14.2 at 11.2.
+	const side = (y) => 8.8 + (y - 6.4) / 4.8;
+	const body = poly([[side(4.2), 4.2], [24 - side(4.2), 4.2], [24 - side(12.8), 12.8], [side(12.8), 12.8]]);
+	let head = union(cap, body, collar);
+	if (open) {
+		const w = g(1.5);
+		head = subtract(head, union(sdf.offset(cap, -w), sdf.offset(body, -w), sdf.offset(collar, -w)));
+	}
+	return union(head, line(12, 15, 12, 22, 1.8));
+}
+
 const GLYPHS = {
 	// Quest verbs follow the game's own vocabulary where it has one: "!" offers a
 	// quest, "?" takes it back.
@@ -411,12 +430,29 @@ const GLYPHS = {
 	info: subtract(dot(12, 12, 9.5), union(line(12, 10.6, 12, 17, 2.5), dot(12, 7.1, 1.6))),
 	plus: union(line(12, 5, 12, 19, 2.4), line(5, 12, 19, 12, 2.4)),
 	reload: union(arc(12, 12.5, 7.2, -60, 250, 2.4), poly([[19.6, 2.6], [20.4, 10], [13.2, 8.2]])),
+	// Turn off (Free mode's Turn off Free mode): a power mark, the ring open at the top round the bar.
+	power: union(arc(12, 13, 7.6, -50, 230, 2.4), line(12, 3, 12, 11.4, 2.4)),
 	// A speaker and two waves: a sound you can hear before you pick it.
 	speaker: union(
 		box(5.4, 12, 2.6, 3.4, 0.6),
 		poly([[7.6, 8.6], [13, 4.4], [13, 19.6], [7.6, 15.4]]),
 		arc(13.4, 12, 4.4, -48, 48, 2.2),
 		arc(13.4, 12, 8.2, -50, 50, 2.2),
+	),
+	// A bell, its knob on top and its clapper under the rim: the alerts and
+	// toasts the guide puts up (the settings' Guide window tab on Alerts & toasts).
+	bell: union(
+		dot(12, 3.6, 1.4),
+		dot(12, 9.6, 5.8),
+		poly([[6.2, 9.6], [17.8, 9.6], [18.4, 15.2], [20, 17], [4, 17], [5.6, 15.2]]),
+		dot(12, 19.6, 2.1),
+	),
+	// A bin, its lid and handle over a tapered body with two slots: delete
+	// (a saved setup's card in the settings).
+	trash: union(
+		line(4.6, 6.6, 19.4, 6.6, 2.2),
+		polyline([[9.4, 6.6], [9.4, 3.8], [14.6, 3.8], [14.6, 6.6]], 2),
+		subtract(poly([[6.4, 9], [17.6, 9], [16.6, 20.6], [7.4, 20.6]]), union(line(10.2, 11.8, 10.2, 17.8, 1.6), line(13.8, 11.8, 13.8, 17.8, 1.6))),
 	),
 	// An eye: look through (the settings window's Peek).
 	eye: union(
@@ -451,10 +487,22 @@ const GLYPHS = {
 	'pad-circle': ring(12, 12, 6.6, 2.6),
 	'pad-square': subtract(box(12, 12, 6.8, 6.8), box(12, 12, 4.2, 4.2)),
 	'pad-triangle': polyline([[12, 4.6], [19.4, 17.6], [4.6, 17.6], [12, 4.6]], 2.6),
+	// A pushpin, leaning right (Free mode's pin: the quest it takes first),
+	// its head, body and collar over the needle. Filled: pinned; its outline:
+	// not pinned. Not the location pin of a place (icon-goto).
+	pin: rotate(pushpin(false), 35),
+	'pin-open': rotate(pushpin(true), 35),
 };
 
 function glyph(shape) {
 	return new Canvas(SIZE, SIZE).fill(shape, [1, 1, 1, 1]);
+}
+
+// A glyph with a dark rim baked in, for art over the game world (the nameplate
+// icons): the rim stays dark under SetVertexColor, so the tinted glyph reads
+// on bright ground (snow, sand, sky) as well as dark.
+function outlined(shape) {
+	return new Canvas(SIZE, SIZE).fill(sdf.offset(shape, 1.7), [0.04, 0.03, 0.02, 0.9]).fill(shape, [1, 1, 1, 1]);
 }
 
 // The Discord mark, only ever beside the link to the Polestar Discord: the
@@ -596,6 +644,15 @@ function emblem() {
 	const n = 128, c = 64;
 	const ring = sdf.subtract(sdf.ring(c, c, 44, 4), sdf.box(c, c, 10.5, 60));
 	return new Canvas(n, n).fill(sdf.union(ring, guideStar(c, c, 34, 60, 10)), [1, 1, 1, 1]);
+}
+
+// Inline small emblem (emblem-small.tga): the same four-point guiding star
+// and ring optically boldened on a 64x64 tintable mask so it stays crisp at
+// 12-16px next to quest titles in the quest log, tracker, details, and gossip.
+function emblemSmall() {
+	const n = 64, c = 32;
+	const ring = sdf.subtract(sdf.ring(c, c, 22.5, 4.2), sdf.box(c, c, 7.2, 31));
+	return new Canvas(n, n).fill(sdf.union(ring, guideStar(c, c, 17.5, 31, 6.2)), [1, 1, 1, 1]);
 }
 
 // The emblem's hot centre: the small bright star the website and the app
@@ -817,6 +874,86 @@ function engrave({ capH, bold, tracking, W = 256, H = 32 }) {
 const wordmark = () => engrave({ capH: 22, bold: 0.8, tracking: 0.15 });
 const wordmarkSmall = () => engrave({ capH: 15, bold: 0.6, tracking: 0.16 });
 
+// The angled "LITE MODE" stamp shown beside the sidebar wordmark while Lite
+// Mode is active: bold uppercase Inter inside a rounded stamp frame tilted
+// -9 degrees, white-on-transparent so SetVertexColor(Theme.Accent()) tints it
+// to match every skin. Drawn 256x128 with 4x4 supersampling so diagonals and
+// small caps stay crisp across UI scales 0.64, 1.0 and 1.5.
+function liteStamp(addonRoot) {
+	const { Font } = require('../preview/font');
+	const font = new Font(path.join(addonRoot || path.join(__dirname, '..', '..', 'addon', 'Polestar'), 'Media', 'Fonts', 'Inter-SemiBold.ttf'));
+	const W = 256, H = 128;
+	const text = 'LITE MODE';
+	const capH = 24.5, bold = 0.9, tracking = 0.12;
+	const scale = capH / 1490; // Inter cap height in 2048 UPM
+	const track = tracking * capH;
+	let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+	let cx = 0;
+	const rawEdges = [];
+	for (const ch of text) {
+		const gid = font.glyphId(ch.codePointAt(0));
+		const adv = font.advance(gid) * scale;
+		if (ch !== ' ') {
+			const e = flatten(font.contours(gid), scale, cx, 0);
+			for (const [x0, y0, x1, y1] of e) {
+				if (x0 < minX) minX = x0; if (x0 > maxX) maxX = x0;
+				if (x1 < minX) minX = x1; if (x1 > maxX) maxX = x1;
+				if (y0 < minY) minY = y0; if (y0 > maxY) maxY = y0;
+				if (y1 < minY) minY = y1; if (y1 > maxY) maxY = y1;
+			}
+			rawEdges.push(...e);
+		}
+		cx += adv + track;
+	}
+	const midX = (minX + maxX) / 2, midY = (minY + maxY) / 2;
+	const textW = maxX - minX, textH = maxY - minY;
+	const localEdges = rawEdges.map(([x0, y0, x1, y1]) => [x0 - midX, y0 - midY, x1 - midX, y1 - midY]);
+
+	const hw = textW / 2 + capH * 0.62;
+	const hh = textH / 2 + capH * 0.44;
+	const borderW = 4.4, radius = 9.5, fillA = 0.16;
+	const boxOuter = sdf.box(0, 0, hw, hh, radius);
+	const boxInner = sdf.box(0, 0, hw - borderW, hh - borderW, radius - borderW);
+
+	const ang = (-9 * Math.PI) / 180;
+	const cosA = Math.cos(ang), sinA = Math.sin(ang);
+	const ox = W / 2, oy = H / 2;
+	const txLim = textW / 2 + bold + 2, tyLim = textH / 2 + bold + 2;
+
+	const c = new Canvas(W, H);
+	const S = 4, invS2 = 1 / (S * S);
+	for (let py = 0; py < H; py++) {
+		for (let px = 0; px < W; px++) {
+			let acc = 0;
+			for (let sy = 0; sy < S; sy++) {
+				for (let sx = 0; sx < S; sx++) {
+					const qx = px + (sx + 0.5) / S - ox;
+					const qy = py + (sy + 0.5) / S - oy;
+					const lx = qx * cosA + qy * sinA;
+					const ly = -qx * sinA + qy * cosA;
+					const dOut = boxOuter(lx, ly);
+					if (dOut > 0.5) continue;
+					let a = 0;
+					if (dOut <= 0) a = boxInner(lx, ly) >= 0 ? 0.92 : fillA;
+					if (lx >= -txLim && lx <= txLim && ly >= -tyLim && ly <= tyLim) {
+						if (winding(localEdges, lx, ly) !== 0 || nearEdge(localEdges, lx, ly, bold)) a = 1;
+					}
+					acc += a;
+				}
+			}
+			const alpha = acc * invS2;
+			if (alpha > 0.001) {
+				const i = (py * W + px) * 4;
+				c.px[i] = 1;
+				c.px[i + 1] = 1;
+				c.px[i + 2] = 1;
+				c.px[i + 3] = alpha > 1 ? 1 : alpha;
+			}
+		}
+	}
+	return c;
+}
+
 // The catch-up's hourglass, in place of the arrow while the guide window goes
 // over the steps (Nav/Arrow.lua, Arrow.SetBusy): two white masks on a 64-unit
 // grid drawn at 128 px, the glass tinted in text and its sand in the accent.
@@ -879,6 +1016,8 @@ function generate(addonRoot) {
 	}
 	written.push(knobShadow().write(path.join(dir, 'knob-shadow.tga')));
 	for (const [name, shape] of Object.entries(GLYPHS)) written.push(glyph(shape).write(path.join(dir, `${name}.tga`)));
+	written.push(outlined(GLYPHS['icon-kill']).write(path.join(dir, 'plate-kill.tga')));
+	written.push(outlined(GLYPHS['icon-collect']).write(path.join(dir, 'plate-collect.tga')));
 	written.push(glyph(discordMark()).write(path.join(dir, 'discord.tga')));
 	written.push(glow().write(path.join(dir, 'glow.tga')));
 	written.push(shadow().write(path.join(dir, 'shadow.tga')));
@@ -887,6 +1026,7 @@ function generate(addonRoot) {
 	written.push(hourglassSand().write(path.join(dir, 'hourglass-sand.tga')));
 	written.push(logo().write(path.join(dir, 'logo.tga')));
 	written.push(emblem().write(path.join(dir, 'emblem.tga')));
+	written.push(emblemSmall().write(path.join(dir, 'emblem-small.tga')));
 	written.push(emblemHot().write(path.join(dir, 'emblem-hot.tga')));
 	written.push(forever().write(path.join(dir, 'icon-forever.tga')));
 	written.push(watermark().write(path.join(dir, 'watermark.tga')));
@@ -894,6 +1034,7 @@ function generate(addonRoot) {
 	written.push(bandStars().write(path.join(dir, 'band-stars.tga')));
 	written.push(wordmark().write(path.join(dir, 'wordmark.tga')));
 	written.push(wordmarkSmall().write(path.join(dir, 'wordmark-small.tga')));
+	written.push(liteStamp(addonRoot).write(path.join(dir, 'lite-stamp.tga')));
 	return written;
 }
 

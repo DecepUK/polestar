@@ -29,15 +29,21 @@ next forever/alliance/06-ashenvale
 
 step Auberdine
   zone Darkshore
-  tip From the dock (or the inn, if you used your Hearthstone), up to the north end of the village first (Thundris Windweaver, Alanndarian Nightsong by the moonwell, Archaeologist Hollee), then down the main street: the WANTED poster outside the inn, Terenthis at its east end, where the road leaves south. Sentinel Selarin (Trek to Ashenvale) is beside Terenthis only for a few minutes at a time: she comes shortly after someone hands in Volcor's escort and leaves again about 5 minutes later. If she isn't there, don't wait: the guide offers her quest again when you hand in Volcor's escort to Terenthis yourself. Changing layer can also find her.
+  tip From the dock (or the inn, if you used your Hearthstone), up to the north end of the village first (Thundris Windweaver, Alanndarian Nightsong, Archaeologist Hollee), then down the main street to the inn and the WANTED poster, and east to Terenthis. Sentinel Selarin (Trek to Ashenvale) is beside Terenthis only for a few minutes at a time: she comes shortly after someone hands in Volcor's escort and leaves again about 5 minutes later. If she isn't there, don't wait: the guide offers her quest again when you hand in Volcor's escort to Terenthis yourself. Changing layer can also find her.
   turnin 97926 optional                       -- Thundris Windweaver, north end of the village: Baros Alexston's reply
   accept 6123 only NightElf,Skyborne,Druid             -- Alanndarian Nightsong
   accept 729                                  -- Archaeologist Hollee
   vendor nearest optional
   accept 4740                                 -- The WANTED poster
-  turnin 3765                                 -- Gershala Nightwhisper, a short walk west of Terenthis: Argos's message from Stormwind
+  sethome "Auberdine"
   accept 986                                  -- Terenthis
   accept 990 optional                         -- Sentinel Selarin, beside Terenthis if she is there: for Raene Wolfrunner in Astranaar, in the next guide
+
+step Gershala Nightwhisper
+  when onquest 3765
+  zone Darkshore
+  tip Gershala Nightwhisper stands a short walk west of Terenthis.
+  turnin 3765                                 -- Gershala Nightwhisper: Argos's message from Stormwind
 
 step Lunar Fungus and Earthroot
   only NightElf,Skyborne,Druid
@@ -128,6 +134,7 @@ step Auberdine
 
 step Gershala Nightwhisper
   when dungeon "Blackfathom Deeps"
+  when level>=21
   zone Darkshore
   tip For your Blackfathom Deeps run, on the Zoram Strand in the next guide: Gershala Nightwhisper stands a short walk west of Terenthis.
   accept 1275                         -- Gershala Nightwhisper

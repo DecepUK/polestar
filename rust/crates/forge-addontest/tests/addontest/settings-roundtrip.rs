@@ -15,7 +15,9 @@ use serde_json::Value;
 // Every row of the settings window there: a guide with a group quest and a dungeon, open on a level 1 Human in
 // Elwynn Forest (none with NOGUIDE set: the guides' own rows wait for one); Shortest Path Forever; every addon
 // Polestar works with (EllesmereUI itself as BEFORE brings it, before Polestar loads); a skin with variants in use
-// (unless a reload brings a saved one: KEEP set). The guides are two: the audit's, open, and a second to change to.
+// (unless a reload brings a saved one: KEEP set) and a second addon skin, so Theme > Skin's More looks has another
+// card to pick; a layout with a preset card, installed as a layout's addon is (its TOC names it), so Guide window >
+// Essentials' Layout has a card beside Standard. The guides are two: the audit's, open, and a second to change to.
 pub(crate) const ENV: &str = r#"
 stub.advance(1)
 local w = stub.world
@@ -40,9 +42,15 @@ if not NOGUIDE then
 end
 _G.ShortestPathForever = { API = { version = 1, Cancel = function() end, Navigate = function() end, NavigateRoute = function() end } }
 assert(Polestar.UI.LoadOptions())
+-- The ground trail's folder (Polestar_GroundTrail, on demand): its page's Look row lists the looks it holds.
+assert(Polestar.WorldTrail.Load())
 local T = Polestar.Theme
 C_AddOns.IsAddOnLoaded = function() return true end
 assert(T.RegisterSkin("audit", { name = "Audit", addon = "Test_Audit", variants = { { id = "a", name = "A" }, { id = "b", name = "B" } } }))
+assert(T.RegisterSkin("audit2", { name = "Audit 2", addon = "Test_Audit" }))
+stub.addons[#stub.addons + 1] = { name = "Test_Audit", title = "Test Audit" }
+stub.addonMeta["Test_Audit"] = { ["X-Polestar-Layout"] = "audit" }
+assert(T.RegisterLayout("audit", { api = 2, name = "Audit", addon = "Test_Audit", preset = { label = "Audit" } }))
 if not KEEP then Polestar.Set("ui.skin", "audit") end
 stub.advance(0.2)
 "#;
@@ -93,6 +101,16 @@ function other(c, cur)
 		if type(cur) == "table" and cur[1] == 1 and (cur[2] or 0) == 0 then return { 0, 1, 0, 1 } end
 		return { 1, 0, 0, 1 }
 	end
+	-- A line typed (the group finder's messages): another line than the one it holds.
+	if c.kind == "text" then return cur == "A line" and "B line" or "A line" end
+	-- An order of parts (Super compact's): the first two swapped.
+	if c.kind == "order" then
+		local list = {}
+		for part in tostring(cur or ""):gmatch("[^,]+") do list[#list + 1] = part end
+		if #list < 2 then return nil end
+		list[1], list[2] = list[2], list[1]
+		return table.concat(list, ",")
+	end
 end
 function write(c, v)
 	if c.set then c.set(v) elseif c.key then Polestar.Set(c.key, v) end
@@ -126,17 +144,22 @@ function ser(v)
 	end
 	return "{ " .. table.concat(out, ", ") .. " }"
 end
--- Every home control holding a setting or a state (no button, binding or reference).
+-- A row of actions that holds no state (Guide window > Essentials > Saved setups: a saved setup's card puts its keys
+-- back, Save this setup asks for a name, and no card is ever lit): no value it writes reads back. Its cards are
+-- settings-effects' guidewindow check and ui_layout_card's.
+NO_STATE = { ["Guide window:Saved setups"] = true }
+-- Every home control holding a setting or a state (no button, binding, reference or row of actions).
 function settingControls()
 	local out = {}
 	for _, c in ipairs(O.AllControls()) do
-		if c.kind ~= "button" and c.kind ~= "binding" and (c.key or (c.get and c.set)) then out[#out + 1] = c end
+		if c.kind ~= "button" and c.kind ~= "binding" and (c.key or (c.get and c.set)) and not NO_STATE[idOf(c)] then out[#out + 1] = c end
 	end
 	return out
 end
 -- Every value a control can take: both states of a switch, a slider's ends and middle, every choice, colours
 -- (opaque, half seen, without alpha).
 function values(c)
+	if NO_STATE[idOf(c)] then return {} end
 	if c.kind == "toggle" then return { true, false } end
 	if c.kind == "slider" then
 		local lo, hi, st = c.min or 0, c.max or 1, c.step or 0.1
@@ -152,12 +175,16 @@ function values(c)
 		return out
 	end
 	if c.kind == "color" then return { { 1, 0, 0, 1 }, { 0, 1, 0, 0.5 }, { 0.2, 0.4, 0.6 } } end
+	if c.kind == "text" then return { "A line", "", "B {quests}" } end
 	return {}
 end
 -- Kept outside the settings, so a reload of PolestarDB alone does not bring them back: the game's image sharpening
 -- (the game's own CVar, which no reset writes and the game keeps, settings-game.rs) and the Language (#3643: its own
 -- saved variable, PolestarLanguage, read once at load; ui_options and locale_load check it across a reload).
 GAME = { ["Quality of Life:Increase game image quality"] = true, ["General:Language"] = true }
+-- A row that shows which look the settings beside it make and writes them all (the Ground trail page's Look, as the
+-- cards of the Look pages): it holds no state of its own, so a reset of those settings is its reset.
+DERIVED = { ["Ground trail:Look"] = true }
 "#;
 
 fn run_saved(saved: Option<String>, script: &str) -> Value {
@@ -188,8 +215,10 @@ fn list(v: &Value) -> Vec<String> {
 fn every_control_reads_back_what_it_writes_and_keeps_it_through_a_reload() {
 	let first = run(r#"
 		local bad, list = {}, settingControls()
-		-- The skin last: the variant row writes the variant of the skin in use.
-		table.sort(list, function(a, b) return (a.key == "ui.skin" and 1 or 0) < (b.key == "ui.skin" and 1 or 0) end)
+		-- The skin last (its row and More looks, which picks an addon's): the variant row writes the variant of the
+		-- skin in use.
+		local function skin(c) return (c.key == "ui.skin" or idOf(c) == "Theme:More looks") and 1 or 0 end
+		table.sort(list, function(a, b) return skin(a) < skin(b) end)
 		for _, c in ipairs(list) do
 			local v = other(c)
 			if v == nil then bad[#bad + 1] = idOf(c) .. ": no other value to write" else
@@ -237,7 +266,7 @@ fn a_profile_string_carries_every_setting_every_frame_s_place_and_the_skin_varia
 			if c.key and c.key ~= "ui.skin" then write(c, other(c)) end
 			if idOf(c) == "Theme:Variant" then variant = c end
 		end
-		-- The skin's variant (Theme > Colour > Variant: per skin, ui.skinVariants.<id>).
+		-- The skin's variant (Theme > Skin > Skin > Variant: per skin, ui.skinVariants.<id>).
 		write(variant, other(variant))
 		-- Every frame Move frames places, somewhere of its own: the alerts each on their own, then their line; the
 		-- heads-up card on a spot of its own.
@@ -273,17 +302,19 @@ fn a_profile_string_carries_every_setting_every_frame_s_place_and_the_skin_varia
 		assert(pv, why)
 		P.Apply(pv)
 		stub.advance(0.1)
-		local lost, n = {}, 0
+		-- What a profile string never carries (Profiles.lua's NOT_SHARED: whether the window shows, the group
+		-- finder's switches that act or speak for the player and its texts) is not counted lost.
+		local lost, n, unshared = {}, 0, P.Parts.NOT_SHARED
 		for path, v in pairs(stored) do
 			n = n + 1
-			if not same(Polestar.Get(path), v) then lost[#lost + 1] = path .. ": " .. show(v) .. ", after the import " .. show(Polestar.Get(path)) end
+			if not unshared[path] and not same(Polestar.Get(path), v) then lost[#lost + 1] = path .. ": " .. show(v) .. ", after the import " .. show(Polestar.Get(path)) end
 		end
 		table.sort(lost)
 		emit({ n = n, lost = lost, dropped = pv.dropped, variant = Polestar.Get("ui.skinVariants.audit"), movers = #M.Keys() })"#);
 	assert!(out["n"].as_f64().unwrap() >= 450.0, "every setting stored: {}", out["n"]);
 	assert!(out["movers"].as_f64().unwrap() >= 12.0, "every frame Move frames places: {}", out["movers"]);
 	assert_eq!(list(&out["dropped"]), Vec::<String>::new(), "nothing of our own string is dropped");
-	let lost: Vec<String> = list(&out["lost"]).into_iter().filter(|l| !l.starts_with("ui.shown:")).collect();
+	let lost = list(&out["lost"]);
 	assert!(lost.is_empty(), "{} settings a profile string does not carry:\n{}", lost.len(), lost.join("\n"));
 	assert_eq!(out["variant"], "b", "the skin's variant came back");
 }
@@ -411,7 +442,7 @@ fn reset_all_leaves_every_control_at_its_default_and_the_window_s_state_alone() 
 		for _, c in ipairs(list) do
 			if c.key and not c.get then
 				if not same(Polestar.Get(c.key), Polestar.GetDefault(c.key)) then bad[#bad + 1] = idOf(c) .. " reads " .. show(Polestar.Get(c.key)) end
-			elseif not c.key and not GAME[idOf(c)] and c.page and O.GroupOf(c.page.key) ~= "look" then
+			elseif not c.key and not GAME[idOf(c)] and not DERIVED[idOf(c)] and c.page and O.GroupOf(c.page.key) ~= "look" then
 				if not same(current(c), state[c]) then bad[#bad + 1] = idOf(c) .. " (state) reads " .. show(current(c)) .. ", it held " .. show(state[c]) end
 			end
 		end
@@ -471,7 +502,7 @@ fn a_child_and_a_row_s_detail_setting_are_off_while_the_switch_they_follow_is_of
 // arrow hide, show and reset (Guide > Arrow & routes), /polestar hide arrow (Look > Guide window's Keep the arrow
 // when hidden), /polestar
 // pause on and off and /polestar resume (Pause), /polestar profile <name> (the footer's profile), each read back
-// through its row.
+// through its row (the window's mode through Guide window > Layout's Mode cards, its home).
 #[test]
 fn the_slash_commands_that_set_a_setting_set_what_its_row_shows() {
 	let out = run(r#"
@@ -490,7 +521,7 @@ fn the_slash_commands_that_set_a_setting_set_what_its_row_shows() {
 		cmd("resume"); r.resumed = current(row("Guide:Pause"))
 		P.New("Raid")
 		Polestar.Set("ui.compact", true)
-		cmd("profile raid"); r.profile, r.compact = P.Active(), current(row("ui.compact"))
+		cmd("profile raid"); r.profile, r.compact = P.Active(), current(row("Guide window:Mode"))
 		emit(r)"#);
 	assert_eq!(out["arrowHidden"], false, "/polestar arrow hide: Show arrow off");
 	assert_eq!(out["arrowShown"], true, "/polestar arrow show: on again");
@@ -502,5 +533,5 @@ fn the_slash_commands_that_set_a_setting_set_what_its_row_shows() {
 	assert_eq!(out["toggled"], true, "/polestar pause turns it over");
 	assert_eq!(out["resumed"], false, "/polestar resume");
 	assert_eq!(out["profile"], "Raid", "/polestar profile raid: the profile, whatever the case typed");
-	assert_eq!(out["compact"], false, "and its own settings in the rows");
+	assert_eq!(out["compact"], "full", "and its own settings in the rows: the new profile's window in Full");
 }

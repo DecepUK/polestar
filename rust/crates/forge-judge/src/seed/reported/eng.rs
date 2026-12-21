@@ -510,19 +510,21 @@ fn gnarlpine_totems(ctx: &Ctx, c: &mut Check) {
 			}
 		}
 	}
-	// The report's state: one boar kill left to do, the boars and the moss done, one totem of four.
+	// Since 2026-12-11: Gnarlpine Totems (97977) runs on its own step right after the opening boars/nightsabers so
+	// level-1 players aren't sent into the level-3-4 grell camp before reaching level 2; both totem objects still lie
+	// in its spots and it opens with the Fel Moss (459) on that step.
 	let night_elf = Who { race: "NightElf", faction: "Alliance", cls: "ROGUE", level: 2 };
 	let Some(view) = step_view(ctx, c, TELDRASSIL, &night_elf, totems.s, |sim| {
 		sim.w.completed.insert(458);
-		sim.set_on_quest(456, &[(7.0, 3.0), (4.0, 4.0)]);
-		sim.set_on_quest(459, &[(8.0, 8.0)]);
+		sim.w.completed.insert(456);
+		sim.set_on_quest(459, &[(8.0, 4.0)]);
 		sim.set_on_quest(97977, &[(4.0, 1.0)]);
 	}) else {
 		return;
 	};
 	c.eq(view.groups.len(), 1, &format!("the step is one group: {:?}", view.groups));
 	let open: Vec<u32> = view.goals.iter().filter(|g| g.status == Status::Active).map(|g| g.quest.unwrap_or(0)).collect();
-	c.eq(open, vec![456, 97977], "the Nightsabers and the totems are open at the same time");
+	c.eq(open, vec![97977, 459], "the totems and Fel Moss are open together after the opening kills");
 }
 
 fn skysight(ctx: &Ctx, c: &mut Check) {

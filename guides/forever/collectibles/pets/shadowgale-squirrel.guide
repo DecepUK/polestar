@@ -33,7 +33,7 @@ step Skyboat from Thunder Bluff
 
 step Revered with the Nightclaw Druids
   zone map 2521
-  tip Vayn Moongaze, the druids' quartermaster, waits inside their den in the Shadowgale Forest, the cave just north-east of Elegael Thornpaw's camp. He sells the squirrel (50s) once you are Revered with the Nightclaw Druids. Get there young: the Shadowgale storyline and Vayn's first ear quest take you to Friendly, and his repeatable pays 1000 for five Al'Aketh Cultist's Ears up to level 18 but, by Classic's rules, only 200 from level 22. From Friendly to Revered that is about 80 ears at level 18 and about 400 at 22 or above. The Nightclaw Druids Reputation guide walks you through it.
+  tip Vayn Moongaze, the druids' quartermaster, waits inside their den in the Shadowgale Forest, the cave just north-east of Elegael Thornpaw's camp. He sells the squirrel (50s) once you are Revered with the Nightclaw Druids. The Shadowgale storyline and Vayn's first ear quest take you to Friendly (with 2100 into it), and his repeatable pays 200 reputation for five Al'Aketh Cultist's Ears (about 400 ears from Friendly to Revered). The Nightclaw Druids Reputation guide walks you through it.
   rep 2758 "Nightclaw Druids" Revered
   vendor 254151 "Vayn Moongaze" @63.8,36
   buy 280347 "Shadowgale Squirrel" npc 254151 @63.8,36 -- 50s

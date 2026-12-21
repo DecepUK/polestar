@@ -1960,3 +1960,91 @@ emit({ split = table.concat(split, " | "), moved = moved, seen = seen })"#
 	assert!(r["seen"].as_u64().unwrap() >= 50, "the line was on screen: {r}");
 	assert!(r["moved"].as_u64().unwrap() > 0, "some name length put the count on the next line: {r}");
 }
+
+#[test]
+fn party_my_unit_and_unit_info_drop_secret_unit_values_without_error() {
+	let out = run(r#"
+		local function boom() error("secret touched") end
+		local SECRET = setmetatable({}, { __add = boom, __sub = boom, __mul = boom, __div = boom, __eq = boom,
+			__lt = boom, __le = boom, __index = boom, __tostring = function() return "secret" end })
+		local baseIsSecret = issecretvalue
+		function issecretvalue(v) return rawequal(v, SECRET) or (baseIsSecret and baseIsSecret(v)) end
+
+		function UnitLevel(u) return u == "player" and SECRET or SECRET end
+		function UnitXP() return SECRET end
+		function UnitXPMax() return SECRET end
+		function UnitClass() return "Warrior", SECRET, SECRET end
+		function UnitRace() return "Human", SECRET, SECRET end
+
+		local me = P.MyUnit()
+		local info = P.UnitInfo("party1")
+		emit({
+			meNil = { me.level == nil, me.xp, me.class == nil, me.race == nil },
+			infoNil = { info.level == nil, info.class == nil, info.race == nil },
+		})
+	"#);
+	assert_eq!(out[0]["meNil"], json!([true, 0, true, true]));
+	assert_eq!(out[0]["infoNil"], json!([true, true, true]));
+}
+
+#[test]
+fn party_ignores_secret_group_membership_connection_and_dead_flags() {
+	let out = live(&sent(
+		r#"
+		p.join("Ana")
+		p.receive("Ana-TestRealm", "1|33:1/8")
+		stub.advance(1)
+		local origSecret = issecretvalue
+		local origGroup, origRaid, origSub, origConn, origDead =
+			IsInGroup, IsInRaid, GetNumSubgroupMembers, UnitIsConnected, UnitIsDeadOrGhost
+		local SECRET = setmetatable({}, {
+			__add = function() error("secret") end,
+			__lt = function() error("secret") end,
+			__tostring = function() return "secret" end,
+		})
+		issecretvalue = function(v) return rawequal(v, SECRET) or (origSecret and origSecret(v)) end
+		IsInRaid = function() return SECRET end
+		UnitIsConnected = function() return SECRET end
+		UnitIsDeadOrGhost = function() return SECRET end
+		local rosterWithSecretFlags = P.Roster()
+		local allRunWithSecretConn = P.AllRunPolestar()
+		GetNumSubgroupMembers = function() return SECRET end
+		local rosterWithSecretCount = P.Roster()
+		local allRunWithSecretCount = P.AllRunPolestar()
+		local lackingWithSecretCount = P.Lacking(33)
+		IsInGroup = function() return SECRET end
+		local allRunWithSecretGroup = P.AllRunPolestar()
+		local debugLines = P.Debug()
+		IsInGroup, IsInRaid, GetNumSubgroupMembers, UnitIsConnected, UnitIsDeadOrGhost =
+			origGroup, origRaid, origSub, origConn, origDead
+		issecretvalue = origSecret
+		emit({
+			rosterCount = #rosterWithSecretFlags,
+			offline = rosterWithSecretFlags[1] and rosterWithSecretFlags[1].offline,
+			dead = rosterWithSecretFlags[1] and rosterWithSecretFlags[1].dead,
+			allRunWithSecretConn = allRunWithSecretConn,
+			rosterSecretCountNil = #rosterWithSecretCount,
+			allRunWithSecretCount = allRunWithSecretCount,
+			lackingSecretCount = #lackingWithSecretCount,
+			allRunWithSecretGroup = allRunWithSecretGroup,
+			hasDebug = type(debugLines) == "table" and #debugLines > 0,
+			errors = #Polestar.Errors(),
+		})
+	"#,
+	));
+	assert_eq!(
+		out[0],
+		json!({
+			"rosterCount": 1,
+			"offline": false,
+			"dead": false,
+			"allRunWithSecretConn": true,
+			"rosterSecretCountNil": 0,
+			"allRunWithSecretCount": false,
+			"lackingSecretCount": 0,
+			"allRunWithSecretGroup": false,
+			"hasDebug": true,
+			"errors": 0,
+		})
+	);
+}

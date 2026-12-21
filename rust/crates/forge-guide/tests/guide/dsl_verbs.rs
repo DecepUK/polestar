@@ -380,14 +380,17 @@ fn documented_categories_are_accepted_case_insensitively_others_warn_and_pass_th
 		l.extend(["", "step S", "  level 2"]);
 		guide_text(&l)
 	};
-	for c in ["Leveling", "Class", "Professions", "Reputation", "Legacy", "Exploration", "Collectibles", "Miscellaneous", "Dungeons"] {
+	for c in ["Leveling", "Class", "Professions", "Reputation", "Legacy", "Exploration", "Collectibles", "Events", "Miscellaneous", "Dungeons"] {
 		let r = compile(&base(&c.to_lowercase()));
 		assert_eq!(r.guides[0].get("category").to_js_string(), c);
 		assert!(r.warnings.is_empty(), "{c}: {:?}", r.warnings);
 	}
 	let odd = compile(&base("Fishing Tales"));
 	assert_eq!(odd.guides[0].get("category").to_js_string(), "Fishing Tales");
-	assert_eq!(odd.warnings, ["test.guide:5: unknown category \"Fishing Tales\" (known: Leveling, Class, Professions, Reputation, Legacy, Exploration, Collectibles, Miscellaneous, Dungeons)"]);
+	assert_eq!(
+		odd.warnings,
+		["test.guide:5: unknown category \"Fishing Tales\" (known: Leveling, Class, Professions, Reputation, Legacy, Exploration, Collectibles, Events, Miscellaneous, Dungeons)"]
+	);
 }
 
 #[test]

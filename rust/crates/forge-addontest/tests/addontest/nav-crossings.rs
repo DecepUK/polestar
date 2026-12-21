@@ -1102,4 +1102,176 @@ fn the_undercity_and_thunder_bluff_are_sided_by_height_near_their_lifts_not_by_t
 	assert_eq!(out["footClient"], 1412, "the client's height sides the player");
 }
 
+// #5993: Blackmaw Hold's entrance in northern Azshara (1447 @35.0,23.5) lies under a mountain ridge whose 2D
+// walking-map chunk ZoneAt tags as Winterspring (1452). No crossing or open border joins Azshara and Winterspring, so
+// mapZoneOf keeps the target on Azshara's map rather than routing from Moonglade to Tainted Foothills (Mount Hyjal)
+// and straight across the ridge from the Winterspring crossing.
+#[test]
+fn a_target_whose_walking_map_chunk_lies_in_an_unconnected_neighbouring_zone_stays_on_its_own_map_5993() {
+	let out = run_raw(
+		r#"
+		local N = Polestar.Nav
+		N.danger.ZoneAt = function(c, wx, wy)
+			if c == 1 and math.abs(wx - 4547.07) < 50 and math.abs(wy + 5051.87) < 50 then return 1452 end
+		end
+		local known = { [26] = true, [49] = true, [52] = true, [64] = true, [65] = true, [559] = true, [3242] = true }
+		local target = { c = 1, map = 1447, wx = 4547.07, wy = -5051.87, z = 166, label = "Claws That Rend, Tusks that Gore" }
+		local legs = N.PlanRoute({
+			c = 1, map = 1450, wx = 7458.5, wy = -2487.2,
+			target = target, faction = 1, level = 58, speed = 11.2, known = known,
+			skip = { taxi = {}, transports = {}, spells = {}, behind = { [52] = true } },
+			walkCost = function(c, wx, wy)
+				if c == 1 and math.abs(wx - 6799.2) < 5 and math.abs(wy + 4742.4) < 5 then return 13641, 14277, true end
+				if c == 1 and math.abs(wx - 6897.5) < 5 and math.abs(wy + 2301.8) < 5 then return 11135, 11304, true end
+				if c == 1 and math.abs(wx - 2722) < 5 and math.abs(wy + 3880.6) < 5 then return 2972, 2668, true end
+			end,
+		})
+		local out = {}
+		for _, leg in ipairs(legs or {}) do
+			out[#out + 1] = leg.kind .. ":" .. (leg.to and (leg.to.id or leg.to.map) or "")
+		end
+		emit(out)"#,
+	);
+	// With Xylem's Tower marked as a height-bounded area (#5879), Sanath Lim-yo's teleport up no longer bridges
+	// onto ground walks to Blackmaw Hold, so the route walks directly from Talrendis Point.
+	assert_eq!(out, json!(["fly:64", "walk:1447"]));
+}
+
+// #5879, #5784: ground routes in Azshara and Felwood must not route up the cliff to Nyrill's downward teleport on
+// Xylem's Tower plateau, while a player up on Xylem's Tower (z inside 200..350) still routes down via Nyrill.
+#[test]
+fn azshara_ground_routes_never_walk_up_the_cliff_to_nyrill_on_xylems_tower_5879() {
+	let out = run_raw(
+		r#"
+		local N = Polestar.Nav
+		local function route(from, to)
+			local p = { c = 1, map = from.map, wx = from.wx, wy = from.wy, z = from.z, target = to, faction = 1, speed = 11.2 }
+			local steps = {}
+			for _, leg in ipairs(N.PlanRoute(p) or {}) do
+				steps[#steps + 1] = leg.transport and leg.transport.id or leg.kind
+			end
+			return steps
+		end
+		local uneLe = { c = 1, map = 1447, wx = 4729.6, wy = -4467.7, z = 100, label = "Unele" }
+		local ogtinc = { c = 1, map = 1447, wx = 3926.1, wy = -5422.7, z = 100, label = "Ogtinc" }
+		local xylem = { c = 1, map = 1447, wx = 3982, wy = -4760.5, z = 304.8, label = "Archmage Xylem" }
+		local southGround = { map = 1447, wx = 2954.8, wy = -4234.8, z = 94 }
+		local felwood = { map = 1448, wx = 5979, wy = -1539, z = 100 }
+		local onTower = { map = 1447, wx = 3982, wy = -4760.5, z = 304.8 }
+		emit({
+			groundToGround = route(southGround, uneLe),
+			felwoodToAzshara = route(felwood, ogtinc),
+			groundToTower = route(southGround, xylem),
+			towerToGround = route(onTower, uneLe),
+			towerArea = N.travel.ZoneOf(1447, 1, 3778, -4612, false, 227.3),
+			groundZone = N.travel.ZoneOf(1447, 1, 3648, -4702.7, false, 121.1),
+			cliffFootPoint = N.travel.ZoneOf(1447, 1, 3793.5, -4782.0, false, 166.5),
+			cliffFootNoZ = N.travel.ZoneOf(1447, 1, 3793.5, -4782.0, false),
+			plateauTargetNoZ = N.travel.ZoneOf(1447, 1, 3982, -4760.5, true),
+		})"#,
+	);
+	assert_eq!(out["groundToGround"], json!(["walk"]));
+	assert!(out["felwoodToAzshara"].as_array().is_some_and(|a| !a.is_empty() && a.iter().all(|s| s == "walk")), "felwoodToAzshara walks across zone crossings without Nyrill's teleport: {out}");
+	assert_eq!(out["groundToTower"], json!(["walk", "portal-azshara-tower", "walk"]));
+	assert_eq!(out["towerToGround"], json!(["walk", "portal-azshara-tower-down", "walk"]));
+	assert_eq!(out["towerArea"], "xylems-tower");
+	assert_eq!(out["groundZone"], 1447);
+	assert_eq!(out["cliffFootPoint"], 1447);
+	assert_eq!(out["cliffFootNoZ"], 1447);
+	assert_eq!(out["plateauTargetNoZ"], "xylems-tower");
+}
+
+// #6481, #6444: the coast is cut off from Nethergarde Keep and Serpent's Coil by cliffs, so overland
+// routes into Swamp of Sorrows must use the road pass near Stonard while Swamp routes to the coast still cross the beach.
+#[test]
+fn blasted_lands_overland_routes_to_swamp_of_sorrows_take_the_road_pass_not_misty_reed_cliffs_6481() {
+	let out = run_raw(
+		r#"
+		local N = Polestar.Nav
+		N.danger.ZoneAt = function(c, wx, wy)
+			if c == 0 and math.abs(wx + 10894.6) < 50 and math.abs(wy + 3645.0) < 50 then return 1419 end
+		end
+		local function legs(from, to)
+			local res = {}
+			for _, l in ipairs(N.PlanRoute({
+				c = 0, map = from.map, wx = from.wx, wy = from.wy,
+				target = to, faction = 1, level = 51, speed = 7,
+			}) or {}) do
+				res[#res + 1] = l.crossing or l.kind
+			end
+			return res
+		end
+		local swampTarget = { c = 0, map = 1435, wx = -10457, wy = -3279.2, label = "Jarquia" }
+		local marshCoast = { c = 0, map = 1435, wx = -10894.6, wy = -3645.0, label = "Marsh Flesheater" }
+		emit({
+			serpent = legs({ map = 1419, wx = -11417.1, wy = -3455.7 }, swampTarget),
+			nethergarde = legs({ map = 1419, wx = -11112.2, wy = -3435.7 }, swampTarget),
+			toSwamp = legs({ map = 1419, wx = -10894.6, wy = -3645.0 }, swampTarget),
+			coastFromKeep = legs({ map = 1419, wx = -11112.2, wy = -3435.7 }, marshCoast),
+			fromSwamp = legs({ map = 1435, wx = -10457, wy = -3279.2 }, marshCoast),
+			coastZone = N.travel.ZoneOf(1419, 0, -10894.5, -3639.9),
+			nethergardeZone = N.travel.ZoneOf(1419, 0, -11112.2, -3435.7),
+		})"#,
+	);
+	assert_eq!(out["serpent"], json!(["walk", "carbonite-blasted-lands--swamp-of-sorrows", "walk"]));
+	assert_eq!(out["nethergarde"], json!(["walk", "carbonite-blasted-lands--swamp-of-sorrows", "walk"]));
+	assert_eq!(out["fromSwamp"], json!(["walk"]));
+	assert_eq!(out["toSwamp"], json!(["walk"]));
+	assert_eq!(out["coastFromKeep"], json!(["walk", "carbonite-blasted-lands--swamp-of-sorrows", "walk"]));
+	assert_eq!(out["coastZone"], "misty-reed-strand-coast");
+	assert_eq!(out["nethergardeZone"], 1419);
+}
+
+// #6004 (Giribaldi_TTV): when the walking engine measures a direct swim/walk from the player to the target across a
+// closed zone border (e.g. from Lordamere Lake or the Dawning Isles straight across to Tirisfal Glades), it must beat
+// an all-foot detour through the zone crossings even when swimming inflates the direct router cost above the unmeasured
+// straight-line estimate to the crossing. Estimates (no walkCost), portal-only areas, lift crossings and cheaper
+// flights keep the existing routes.
+#[test]
+fn a_measured_swim_across_a_closed_border_beats_a_long_crossing_detour_6004() {
+	let out = run(r#"
+		crossings()
+		local function labels(legs)
+			if not legs then return "no route" end
+			local out = {}
+			for i, l in ipairs(legs) do out[i] = l.kind .. "|" .. l.label end
+			return out
+		end
+		local function walkCost(_, wx, wy, start)
+			if start then return 1800, 600 end
+			return 1200, 1200
+		end
+		local r = {}
+		r.swim = labels(N.PlanRoute({ c = 0, wx = -500, wy = 300, map = 9002, faction = 1, level = nav.level, known = {},
+			walkCost = walkCost, target = { c = 0, wx = -500, wy = -300, label = "Across Lake", map = 9003 } }))
+		r.estimate = labels(N.PlanRoute({ c = 0, wx = -500, wy = 300, map = 9002, faction = 1, level = nav.level, known = {},
+			target = { c = 0, wx = -500, wy = -300, label = "Across Lake", map = 9003 } }))
+		r.unpriced = labels(N.PlanRoute({ c = 0, wx = -500, wy = 300, map = 9002, faction = 1, level = nav.level, known = {},
+			walkLeft = 600, walkCost = function(_, _, _, start) if not start then return 1200, 1200 end end,
+			target = { c = 0, wx = -500, wy = -300, label = "Across Lake", map = 9003 } }))
+		r.longDirect = labels(N.PlanRoute({ c = 0, wx = -500, wy = 300, map = 9002, faction = 1, level = nav.level, known = {},
+			walkCost = function(_, _, _, start) if start then return 2400, 2400 end return 1200, 1200 end,
+			target = { c = 0, wx = -500, wy = -300, label = "Across Lake", map = 9003 } }))
+		r.onTheWay = labels(N.PlanRoute({ c = 0, wx = 600, wy = 300, map = 9002, faction = 1, level = nav.level, known = {},
+			walkCost = function(_, _, _, start) if start then return 595, 595 end return 280, 280 end,
+			target = { c = 0, wx = 600, wy = -300, label = "Past Gate", map = 9003 } }))
+		N.RegisterTravelData({}, true)
+		nav.useTravelWorld()
+		crossings({ areas = { { id = "island-vault", name = "Vault", map = 9003, c = 0, top = -400, bottom = -600, left = -250, right = -350 } } })
+		r.area = labels(N.PlanRoute({ c = 0, wx = -500, wy = 300, map = 9002, faction = 1, level = nav.level, known = {},
+			walkCost = function(_, _, _, start) if start then return 1800, 600 end return nil end,
+			target = { c = 0, wx = -500, wy = -300, label = "Vault", map = 9003 } }))
+		emit(r)"#);
+	assert_eq!(out["swim"], json!(["walk|Across Lake"]), "short direct swim beats the long crossing detour: {out}");
+	assert_eq!(out["estimate"], json!(["walk|Through the gate to East Vale", "walk|Through the gate to East Vale", "walk|Across Lake"]), "without a measure the crossing stays");
+	assert_eq!(out["unpriced"], out["estimate"], "a previous walking distance alone cannot open a closed border");
+	assert_eq!(
+		out["longDirect"],
+		json!(["walk|Through the gate to East Vale", "walk|Through the gate to East Vale", "walk|Across Lake"]),
+		"when the direct walk is no shorter than the raw crossing yards, the crossing stays"
+	);
+	assert_eq!(out["onTheWay"], json!(["walk|Through the gate to East Vale", "walk|Through the gate to East Vale", "walk|Past Gate"]), "an on-the-way crossing is never bypassed");
+	assert_eq!(out["area"], "no route", "portal-only area is never bypassed");
+}
+
 // KEPT IN JS:

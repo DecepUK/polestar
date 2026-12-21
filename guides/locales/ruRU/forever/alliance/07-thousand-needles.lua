@@ -7,8 +7,6 @@
 -- The comments are rewritten by sync.
 return {
 	-- Step 2: Darkshire
-	-- {npc:6790} Innkeeper Trelayne
-	["{npc:6790}, Scarlet Raven Tavern"] = "{npc:6790} – таверна «Scarlet Raven»",
 	-- {npc:840} Watcher Backus · {area:42} Darkshire
 	["{npc:840}, at the north entrance of town; walks around {area:42}: look inside the circle on the map"] = "{npc:840} – у северного въезда в город; ходит по месту {area:42}: ищите внутри круга на карте",
 
@@ -30,7 +28,8 @@ return {
 	["{quest:377}, from your {area:717} run: {npc:270} is in the town hall, beside Commander Althea."] = "{quest:377} из подземелья {area:717}: {npc:270} – в ратуше, рядом с командиром Алтеей.",
 
 	-- Step 7: Calor
-	["You missed this on the route's earlier visit here: it comes first now. It is quick and opens the quests after it."] = "Вы пропустили это при прошлом посещении этих мест по маршруту: теперь это идёт первым. Это быстро и открывает следующие задания.",
+	-- {npc:663} Calor · {area:42} Darkshire · {quest:173} Worgen in the Woods
+	["{npc:663} stands by the town hall in {area:42}; take {quest:173} before heading into Brightwood."] = "",
 	-- {npc:663} Calor
 	["{npc:663}, by the town hall"] = "{npc:663} – у ратуши",
 
@@ -73,13 +72,25 @@ return {
 	["The Defias camp lies in the south-west of {zone:1431}, south of {area:94} near the {zone:1436} border. The strongbox stands among the tents."] = "Лагерь Братства Справедливости лежит на юго-западе зоны {zone:1431}, к югу от деревни {area:94}, у границы с зоной {zone:1436}. Сундук стоит среди палаток.",
 	-- {item:5947} Defias Docket
 	["{item:5947}; inside"] = "",
+	-- {npc:272284} Lost Defender · {quest:79363} Silvia's Sword
+	["Only if a {npc:272284} dropped {quest:79363}: right-click it"] = "",
 
 	-- Step 17: Raven Hill Cemetery: kill these as you meet them
 	-- {area:492} Raven Hill Cemetery
 	["{area:492}: kill these as you meet them"] = "{area:492}: убивайте их по пути",
-	-- {area:492} Raven Hill Cemetery · {npc:522} Mor'Ladim · {npc:311} Sven Yorgen
-	-- plural, as words: Plague Spreaders = {npc:604} Plague Spreader · Skeletal Raiders = {npc:1110} Skeletal Raider
-	["The Plague Spreaders walk the northern half of the {area:492}. {npc:522}, an elite, wanders the graves: keep away from him.\nSkeletal Raiders, Healers and Warders hold the west part of the cemetery, just east of {npc:311}'s camp.\nCareful: The skeletons in the catacombs are packed close together, so you can easily pull extra mobs."] = "",
+	-- {area:492} Raven Hill Cemetery · {npc:522} Mor'Ladim · {npc:771} Commander Felstrom
+	-- plural, as words: Plague Spreaders = {npc:604} Plague Spreader · Skeletal Warders = {npc:785} Skeletal Warder
+	["The Plague Spreaders walk the northern half of the {area:492}. Work the Skeletal Warders, Raiders and Healers on the northern graves and crypt edge, well north of {npc:522}'s (35, elite) southern patrol loop and away from {npc:771} (32, rare).\nCareful: The skeletons in the catacombs are packed close together, so pull them one at a time on the northern edge."] = "",
+	-- {npc:785} Skeletal Warder · {npc:522} Mor'Ladim
+	["{npc:785} (northern graves, away from {npc:522})"] = "",
+	-- {npc:1110} Skeletal Raider
+	["{npc:1110} (northern graves)"] = "",
+	-- {npc:787} Skeletal Healer
+	["{npc:787} (northern graves)"] = "",
+	-- {npc:272291} Lost Knight · {quest:79362} Grant's Shield
+	["Only if a {npc:272291} dropped {quest:79362}: right-click it"] = "",
+	-- {item:281146} Grant's Mace
+	["{item:281146}, from the skeletons"] = "",
 
 	-- Step 18: The Weathered Grave
 	-- {npc:311} Sven Yorgen · {npc:268} Sirra Von'Indi · {area:42} Darkshire
@@ -94,8 +105,8 @@ return {
 	-- Step 20: Back to Darkshire
 	-- {area:42} Darkshire
 	["Back to {area:42}"] = "Назад: {area:42}",
-	-- {area:42} Darkshire · {npc:311} Sven Yorgen · {zone:1431} Duskwood
-	["Hearth back to {area:42} (bound at the start of this guide): {npc:311}'s camp is at the far west of {zone:1431}."] = "Камень возвращения – в поселок {area:42} (привязан в начале гайда): лагерь NPC {npc:311} – на крайнем западе зоны {zone:1431}.",
+	-- {area:42} Darkshire · {area:150} Menethil Harbor
+	["Head back east along the road to {area:42} (keep your Hearthstone bound at {area:150} for the next guide)."] = "",
 	-- {npc:263} Lord Ello Ebonlocke
 	["{npc:263}, in the town hall"] = "{npc:263} – в ратуше",
 	-- {npc:268} Sirra Von'Indi
@@ -145,6 +156,7 @@ return {
 	-- ["From Theramore follow the road west out of Dustwallow into the {zone:1413} and south along it; give {area:378} a wide berth. {area:485} at the {zone:1413}' south end takes you down into {zone:1441}. The journal lies at the foot of the lift."] = "С острова Терамор идите по дороге на запад из Пылевых топей в зону {zone:1413} и по ней на юг; обходите {area:378} стороной. {area:485} в южной части зоны {zone:1413} спустит вас в зону {zone:1441}. Дневник лежит у подножия подъемника.",
 	-- ["From {npc:352} in {zone:1453}"] = "Выдает {npc:352} ({zone:1453})",
 	-- ["Head south-west from {area:42} to the ogre mound. {object:119} sits in the camp at its entrance; Splinter Fist ogres guard it."] = "Идите на юго-запад от места {area:42} к кургану огров. {object:119} лежит в лагере у входа; его охраняют огры из клана Дробящего Кулака.",
+	-- ["Hearth back to {area:42} (bound at the start of this guide): {npc:311}'s camp is at the far west of {zone:1431}."] = "Камень возвращения – в поселок {area:42} (привязан в начале гайда): лагерь NPC {npc:311} – на крайнем западе зоны {zone:1431}.",
 	-- ["Her house stands on the hill south-east of {area:42}."] = "Ее дом стоит на холме к юго-востоку от поселка {area:42}.",
 	-- ["Nightbane Shadow Weavers"] = "Тенеткачи Ночной Погибели",
 	-- ["Nightbane Vile Fangs and the {npc:511}"] = "Ярые Клыки Ночной Погибели и {npc:511}",
@@ -169,6 +181,7 @@ return {
 	-- ["The strongest worgen roam the woods south of {area:42}, west and south of the {area:121}. The {npc:511} hides in the small crypt by the cemetery."] = "Самые сильные ворги бродят по лесу к югу от поселка {area:42}, к западу и югу от места {area:121}. {npc:511} прячется в маленьком склепе у кладбища.",
 	-- ["The wreck of the Third Fleet"] = "Обломки Третьей флотилии",
 	-- ["To Theramore"] = "На остров Терамор",
+	-- ["You missed this on the route's earlier visit here: it comes first now. It is quick and opens the quests after it."] = "Вы пропустили это при прошлом посещении этих мест по маршруту: теперь это идёт первым. Это быстро и открывает следующие задания.",
 	-- ["{area:492}, west"] = "{area:492}, запад",
 	-- ["{item:2594}, from {npc:1464}"] = "{item:2594}: продает {npc:1464}",
 	-- ["{item:2661}: the {object:331}"] = "{item:2661}: {object:331}",
@@ -181,6 +194,7 @@ return {
 	-- ["{npc:267}, in the town hall"] = "{npc:267} – в ратуше",
 	-- ["{npc:4454}: for Martek in the {zone:1418}, later"] = "{npc:4454}: для Мартека (зона {zone:1418}), позже",
 	-- ["{npc:663}, by the town hall"] = "{npc:663} – у ратуши",
+	-- ["{npc:6790}, Scarlet Raven Tavern"] = "{npc:6790} – таверна «Scarlet Raven»",
 	-- ["{object:19868} lies all over the flats. Scorpid Reavers, Sparkleshell Tortoises and Saltstone Basilisks roam the north half, Crystalhides, Scorpid Terrors and Snappers the middle, and the Gazers (34-35, five levels above you: one at a time) the far south. Vultures circle over all of it."] = "{object:19868} – по всей равнине. Скорпиды-разорители, блестопанцирные черепахи и просоленные василиски бродят в северной части, просоленные хрусталиски, скорпиды-убийцы и блестопанцирные крепкохваты – в середине, а просоленные взорени (34-35, на пять уровней выше вас: по одному) – на дальнем юге. Над всем этим кружат стервятники соляных равнин.",
 	-- ["{quest:1738}: in {zone:1440}, on the way to {zone:1443}"] = "{quest:1738}: в зоне {zone:1440}, по пути в зону {zone:1443}",
 	-- ["{quest:65602}: the incubus, beside the succubus; the {item:190309} is near the {quest:1738}"] = "{quest:65602}: инкуб, рядом с суккубом; {item:190309} – рядом с целью задания «{quest:1738}»",

@@ -343,7 +343,7 @@ step Rumbleshot's Ammo
 
 step Boars and bears
   tip Crag Boars and Young Black Bears roam the fields from Rumbleshot's camp north-east to Kharanos and the depot: kill them on the walk back.
-  collect 2886 quest 384.1                    -- Crag Boar Rib
+  collect 2886 quest 384.1 @36.4,54.2 map 1426 era -- Crag Boar Rib: Crag Boars and Large Crag Boars north-west of Kharanos
   collect 769 quest 317.1                     -- Chunk of Boar Meat
   collect 6952 quest 317.2                    -- Thick Bear Fur
 
@@ -380,7 +380,7 @@ step Rejold Barleybrew
 step The Grizzled Den
   tip Back to the Grizzled Den, the wendigo cave south-west of Kharanos where Mountaineer Gretchen camps. Flintfire's shipments lie on the cave floor, Mountaineer Cornelius is missing deep inside, and Frosthowl (level 9) keeps the Sack of Fish at the back.
   tip Careful: Wendigos, Elder Wendigos and Wendigo Shamans (up to level 8) stand close together inside the cave, so fights easily pull several at once; drawing them out one at a time with ranged attacks avoids this.
-  goto 42.57,54.68 live "The Grizzled Den"
+  goto 42.42,54.45 live "The Grizzled Den"
   collect 280413 quest 98321.1                -- Flintfire's Shipment
   collect 280426 quest 98326.1                -- Sack of Fish: Frosthowl, at the back
   collect 2671 quest 313.1                    -- Wendigo Mane
@@ -428,7 +428,7 @@ step Frostmane Hold
   tip Frostmane Hold is the troll cave in the hills south-west of Brewnall Village. Kill Headhunters at its mouth and walk through to its far end.
   kill 1123 quest 287                         -- Frostmane Headhunter
   goto 21.3,54.2 "Frostmane Hold"
-  complete 287
+  complete 287 @21.3,54.2                     -- walk to the back of the cave
 
 # ---------------------------------------------------------------- Old Icebeard
 
@@ -576,11 +576,19 @@ step Braldir Ashmantle
   turnin 94465                                -- Braldir Ashmantle
   accept 94466
 
-step Fire Tar and the Reagent Pouch
+step Fire Tar
   only Shaman
-  tip Stonesplinter Seers (level 13) stand among the troggs in the south of Stonesplinter Valley, south of Braldir; Tunnel Rat Geomancers (level 12) work the Silver Stream Mine at the north end of the loch. The troggs come in packs and some throw from range: pull one at a time.
-  collect 6652 quest 94466.2                  -- Reagent Pouch: Stonesplinter Seers
+  tip Tunnel Rat Geomancers (level 12) work the Silver Stream Mine at the north end of the loch.
   collect 5026 quest 94466.1                  -- Fire Tar: Tunnel Rat Geomancers
+
+step The Reagent Pouch
+  only Shaman
+  loop
+  tip Stonesplinter Seers (level 13-14) stand among the troggs in the north and middle of Stonesplinter Valley, south of Braldir. Stay out of the far south end, where Shamans and Bonesnappers (level 15-16) camp. The troggs come in packs and some cast from range: pull one at a time.
+  goto 36.8,77.8
+  goto 35.5,80.1
+  goto 34.4,81.8
+  collect 6652 quest 94466.2                  -- Reagent Pouch: Stonesplinter Seers
 
 step The Fire Spirit Stone
   only Shaman

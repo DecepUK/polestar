@@ -2,21 +2,23 @@
 guide forever/horde/07-ashenvale
 title Ashenvale & Thousand Needles
 faction Horde
-levels 27-29
+levels 27-30
 zone Ashenvale
 next forever/horde/30-40/01-hillsbrad-foothills
 
 # Forge's route search orders the quests of this guide and its guide writer writes the steps.
 # Fixes go into data/route-fixes.json, data/guide-fixes.json or forever-db/corrections, never
 # into this file.
+# Hearthstone: Freewind Post is bound on the return with the Galak hand-ins, not on the first stop (#1563): the
+# canyon work around the post uses no hearth, and a bind on the first stop sent players back up the lift for it alone.
 # forever/horde/04-the-barrens ends at Seereth's camp after Stonetalon: this guide opens with the walk east to the
 # Crossroads' flight master (or the hearth to Camp Taurajo, where the last guide bound it), and its Great Lift step takes
 # Calling in the Reserves (5881, from Maggran at Sun Rock) to Grish Longrunner and Message to Freewind Post (4542)
 # from Brave Moonhorn, both at the top of the lift.
-# Added here: The Broodmother (96261), Hypercapacitor Gizmo (5151).
-# Left out: The Tear of the Moons (857, level 30): its strongbox stands beside General Twinbraid (30) and his
-# Officers (26) in Bael Modan's fortress, two levels over the players on the road to the Great Lift at 28 (recorded
-# 25th percentile 28.8, 12 recorded deaths there), and no later Horde guide passes Bael Modan (0.4.0 level tidy).
+# Added here: The Broodmother (96261), Hypercapacitor Gizmo (5151), The Tear of the Moons (857, on the walk
+# south from Camp Taurajo to the Great Lift at ~29, where General Twinbraid (30) is on-level).
+# Ordanus (1088) is gated `when group 1088`: Keeper Ordanus (29) stands at the top of the Raynewood tower
+# with several linked level 25-27 guards (high solo death and abandon rates in recordings).
 # Carried in from forever/horde/04-the-barrens' Thunder Bluff stop (or 06's for Druids), for players
 # who took them: The Sacred Flame (1195: the Etched Phial from Raynewood's Laughing Sisters, filled at
 # the moonwell south of them on the way to Mystral Lake; 1196 from Zangen on the Thunder Bluff stop to
@@ -46,9 +48,17 @@ next forever/horde/30-40/01-hillsbrad-foothills
 # same Zoram'gar stop, and Ruul goes to Yama in Splintertree's inn on the Mastok stop.
 # Ashenvale Outrunners (6503, level 24) is taken here at the Warsong lumber camp, between Torek's assault and
 # Sharptalon in the same woods (0.3.7): on the first visit at 21-23 the model's players were 1-1.5 levels under it.
+#
+# Blackfathom Deeps (`when dungeon "Blackfathom Deeps"`, dungeons in the route): for a character who
+# chose it, Je'neu's Amongst the Ruins (6921) is taken on the first Zoram'gar stop and the run follows the
+# Sapphires, in the same tunnels as the portal, at about 27; the Strange Water Globe (6922) and the Damp Note (6564) start
+# inside, and Je'neu takes all three at once (`when complete`/`when onquest`). Left out: Blackfathom
+# Villainy (6561: Argent Guard Thaelrid gives it inside, a giver our data has no place for, and Bashana
+# Runetotem takes it on the Elder Rise, off this guide's Thunder Bluff stop; the run tip names it),
+# Allegiance to the Old Gods part 2 (6565, a second run) and the Warlock's Orb of Soran'ruk (1740, class guide).
 
 step Fly to Zoram'gar Outpost
-  tip East along the road from Seereth's camp to the Crossroads' wind rider master, and fly to Zoram'gar Outpost. If your hearthstone is ready, hearth to Camp Taurajo and fly from there instead.
+  tip From Ratchet's flight master (or from the Crossroads / Camp Taurajo), fly to Zoram'gar Outpost.
   fly "Zoram'gar Outpost"
   zone Ashenvale
 
@@ -59,6 +69,12 @@ step Zoram'gar Outpost
   accept 6563
   accept 216                          -- Karang Amakkar
   accept 6462                         -- Mitsuwa: the troll charms are in Thistlefur Hold, east of the outpost
+
+step Je'neu Sancrea
+  when dungeon "Blackfathom Deeps"
+  when level>=25.2
+  tip For your Blackfathom Deeps run, in the same tunnels as the Sapphires: Je'neu's ruins errand. Look for a group now if you have none yet.
+  accept 6921                         -- Je'neu Sancrea
 
 # The Sapphires (objects 178184-178186, 12.9-13.8,10.6-13.5) grow in the
 # tunnels under the strand that lead to the Blackfathom Deeps portal, outside
@@ -73,12 +89,24 @@ step Zoram'gar Outpost
 # near 14,14, zone 719); a straight line from
 # the brazier to the crystals ends on the strand above them.
 step Blackfathom Deeps ruins
+  keep door the Sapphires are in the tunnels under the sunken ruins: the stairs down into the pit first
   tip The way to the Sapphires is through the sunken ruins at the north end of the strand: go down the stairs into the pit.
   goto 14.5,14.2 "Blackfathom Deeps ruins"
 
 step Sapphires of Aku'Mai
   tip The Sapphires are blue crystals on the walls of the tunnels leading to the Blackfathom Deeps portal, underground and outside the instance: swim down from the pit, under the wall, into the cave. The satyrs and naga in the tunnels are elite: grouping up is advised. The crystals respawn quickly, so there is no need to go deep.
   collect 16784 quest 6563
+
+step Blackfathom Deeps
+  when dungeon "Blackfathom Deeps"
+  when level>=25.2
+  when onquest 6921
+  zone Ashenvale
+  tip Blackfathom Deeps is a dungeon for a group of five, about levels 22 to 30, and a full run takes about an hour. Its portal is a little further along the tunnels you are in, past the Sapphires.
+  tip Inside, the Fathom Stone lies under the water of the Moonshrine Ruins' pool, beneath the walkway, among crabs, and opening it for the Fathom Core brings Baron Aquanis. His Strange Water Globe and the Damp Note the Tide Priestesses sometimes drop each start a quest for Je'neu. Argent Guard Thaelrid, by a campfire in an underwater side room off Ghamoo-ra's room, offers Blackfathom Villainy (Twilight Lord Kelris' head, for Bashana Runetotem on Thunder Bluff's Elder Rise).
+  enter "Blackfathom Deeps" @14.5,14.2
+  interact 177964 quest 6921
+  complete 6921                       -- Amongst the Ruins: the Fathom Core, from the Fathom Stone
 
 step Thistlefur Village
   tip East of Zoram'gar, the Thistlefur furbolgs fill the village and the hills around their hold.
@@ -103,6 +131,25 @@ step Zoram'gar Outpost
   turnin 216                          -- Karang Amakkar
   turnin 6462                         -- Mitsuwa
   accept 6621                         -- Karang Amakkar: a banner defence in the Foulweald, east of Mystral Lake: furbolg waves, then Chief Murgut
+
+step Je'neu Sancrea
+  when dungeon "Blackfathom Deeps"
+  when complete 6921
+  zone Ashenvale
+  turnin 6921                         -- Je'neu Sancrea
+
+step Je'neu Sancrea
+  when dungeon "Blackfathom Deeps"
+  when onquest 6922
+  zone Ashenvale
+  turnin 6922                         -- Je'neu Sancrea
+
+step Je'neu Sancrea
+  when dungeon "Blackfathom Deeps"
+  when onquest 6564
+  zone Ashenvale
+  tip Je'neu then offers the next part, Allegiance to the Old Gods: it is for a second run, so leave it.
+  turnin 6564                         -- Je'neu Sancrea
 
 # ---------------------------------------------------------------- East along the road
 
@@ -134,8 +181,8 @@ step Warsong lumber camp
   accept 6503                         -- Kuray'bin
 
 step Ashenvale Outrunners
-  tip The night elf Ashenvale Outrunners (23-24) stalk the woods south and south-east of the lumber camp; they stealth, so watch for them.
-  kill 12856 quest 6503 @72.5,69.5 map 1440
+  tip The night elf Ashenvale Outrunners (23-24) stalk the woods south-west of the lumber camp; stay west of Sharptalon's patrol and the Severed Sleepers further south-east, and watch for stealthed scouts.
+  kill 12856 quest 6503 @71.0,72.6 map 1440
 
 step Warsong lumber camp
   tip Back to Kuray'bin at the lumber camp, on the road north to Splintertree.
@@ -150,8 +197,7 @@ step Splintertree Post
 step Senani Thunderheart
   when !turnedin 6383
   tip Senani Thunderheart keeps the hunt board at Night Run, by the flight master: take The Ashenvale Hunt and hand it straight back. Ursangous, Sharptalon and Shadumbra drop their trophies only after it.
-  accept 6383                         -- Senani Thunderheart
-  turnin 6383
+  turnin 6383 direct
 
 step Splintertree Post
   when onquest 23
@@ -165,8 +211,8 @@ step Splintertree Post
   vendor nearest
 
 step Felmusk satyrs
-  tip North-west of Splintertree, the Felmusk satyrs camp in the woods. Every satyr can drop horns. Careful: Felmusk Rogues and Shadowstalkers move in stealth and join fights without warning.
-  collect 5481 quest 6441
+  tip North-west of Splintertree, the Felmusk satyrs (25-27) camp in the woods. Every satyr can drop horns. Careful: Felmusk Rogues and Shadowstalkers move in stealth and join fights without warning.
+  collect 5481 quest 6441 @66.8,52.6 map 1440
 
 step Shadumbra
   when turnedin 6383
@@ -205,6 +251,13 @@ step Ursangous
   collect 16303 @39.8,65.2
   accept 23 item 16303
 
+step Ordanus
+  when group 1088
+  when onquest 1088
+  zone Ashenvale
+  tip With your group: on the way back north-east to Splintertree, stop at the tower in Raynewood Retreat for Keeper Ordanus (29) and his guards. Braelyn takes his head at Sun Rock Retreat on the way into Desolace.
+  collect 5686 quest 1088 @62.1,51.4 map 1440 -- Ordanus' Head, in the tower at Raynewood Retreat
+
 # Sharptalon (31) shows only from level 30, and no later Horde guide comes back to Splintertree at a level that
 # fits her: a player who passes her woods below 30 leaves her claw (Sharptalon's Claw 2) and the board's last
 # quest, The Hunt Completed (247), behind (5,500 XP together). Senani's hand-ins for them wait for the quests.
@@ -227,8 +280,10 @@ step Splintertree Post
   turnin 2                            -- Senani Thunderheart
 
 step Splintertree Post
-  accept 247                          -- Senani Thunderheart, once all three hunts are in
-  turnin 247
+  when turnedin 2
+  turnin 247 direct                   -- Senani Thunderheart: The Hunt Completed, once Sharptalon's Claw is in
+
+step Splintertree Post
   turnin 6441                         -- Pixel
 
 step Splintertree Post
@@ -255,13 +310,11 @@ step Fly to Thunder Bluff
   zone Thunder Bluff
 
 step Skywatcher Plateau
-  only Orc,Troll,Undead,Warrior,Hunter,Rogue,Priest,Shaman,Mage,Warlock,Druid
   zone Mulgore
-  tip The Earthen Ring camp and its three quests stand up on Skywatcher Plateau, north of Thunder Bluff. Fly to Thunder Bluff if you know its flight path and take a lift down, else fly to Camp Taurajo and walk north through Mulgore; the arrow then leads round to the plateau's north end and up onto it.
+  tip The Earthen Ring camp and its three quests stand up on Skywatcher Plateau, north of Thunder Bluff. Take a lift down from Thunder Bluff and follow the arrow around to the plateau's north end and up the ramp onto it.
   goto 40.6,22.2 "North of Thunder Bluff"
 
 step Skywatcher Plateau
-  only Orc,Troll,Undead,Warrior,Hunter,Rogue,Priest,Shaman,Mage,Warlock,Druid
   zone Mulgore
   goto 30.5,8.2 "Skywatcher Plateau"
 
@@ -310,25 +363,25 @@ step Class trainer
   zone Thunder Bluff
   train class only Warrior,Hunter,Paladin,Priest,Shaman,Mage,Druid
 
-step Apothecary Zamah
-  zone Thunder Bluff
-  when complete 1086
-  tip Apothecary Zamah stands in the Pools of Vision, the caves under Spirit Rise, west of Tal.
-  turnin 1086                         -- Apothecary Zamah
-
 
 # ---------------------------------------------------------------- Gloomrise, Mulgore
 
 step Thunder Bluff
   zone Thunder Bluff
-  when onquest 1195,97538,1086
+  when onquest 1195,97538
   goto 47.0,49.8 "Thunder Bluff's central rise"
 
 step Thunder Bluff
   zone Thunder Bluff
-  when onquest 1195,97538,1086
+  when onquest 1195,97538
   tip Into Thunder Bluff by a lift: Tal, the wind rider master, stands on the central rise. Take his flight path if you don't know it yet.
   getfp "Thunder Bluff" npc 2995      -- Tal
+
+step Cairne Bloodhoof
+  only Skyborne
+  zone Thunder Bluff
+  when onquest 93739
+  tip Cairne Bloodhoof stands in his tent on the central rise.
   talk 3057 quest 93739.3 "Talk to Cairne Bloodhoof" only Skyborne optional -- Speak with Cairne Bloodhoof, in Thunder Bluff: Exploring the Horde
 
 step Zangen Stonehoof
@@ -385,6 +438,21 @@ step Brine
   tip Brine's hut stands on the ridge above the quilboar watering hole south of Camp Taurajo, on the road to the Great Lift.
   turnin 1534                         -- Brine
   accept 220                          -- for Islen Waterseer, south of Ratchet: next guide
+
+step Feegly the Exiled
+  zone The Barrens
+  tip Just east of the road to the Great Lift, Feegly the Exiled camps south of Bael Modan: his Tear of the Moons sits in General Twinbraid's Strongbox inside Bael'dun Keep.
+  accept 857                          -- Feegly the Exiled
+
+step The Tear of the Moons
+  zone The Barrens
+  tip Inside Bael'dun Keep's central hall, General Twinbraid (30) stands beside his Strongbox. Clear the nearby Officers (26) and Riflemen (24-25) first, then fight Twinbraid alone and loot the Strongbox.
+  collect 5038 quest 857 @49.1,84.2 map 1413 -- Tear of the Moons, from General Twinbraid's Strongbox
+
+step Feegly the Exiled
+  zone The Barrens
+  tip Back south to Feegly, then head west to the Great Lift.
+  turnin 857                          -- Feegly the Exiled
 
 step The Great Lift
   zone Thousand Needles
@@ -532,9 +600,14 @@ step Gravelsnout kobolds and Steelsnap
 
 step Incendia Agave
   zone Thousand Needles
-  tip Back east past Whitereach Post: the Incendia Agave grows on the ground among the Grimtotem camps below Darkcloud Pinnacle. Start with the three plants close together at the camps' north-western edge, where the arrow points, and stay on that side; the agave comes back while you work.
+  loop
+  tip Back east past Whitereach Post: the Incendia Agave grows on the ground along the north-western edge of the Grimtotem camps below Darkcloud Pinnacle. Stay along these four north-western plants and let them respawn rather than pushing east.
   tip Careful: the Ravaging elementals (38-40) and Ailgrha Splittusk (38, elite) hold the ground south and east of the camps, from about 36,35: don't follow the agave past them.
-  collect 12732 x10 quest 5062 @33.3,33.4 map 1441 -- Incendia Agave
+  goto 33.3,32.9 map 1441
+  goto 33.3,33.5 map 1441
+  goto 33.4,33.9 map 1441
+  goto 33.6,34.2 map 1441
+  collect 12732 x10 quest 5062        -- Incendia Agave
 
 step Roguefeather Den
   zone Thousand Needles
@@ -556,29 +629,30 @@ step Freewind Post
   vendor nearest optional
   note Keep Dorn's Test of Endurance: Grenka comes with the next Freewind visit, at about 30.
 
-step Fly to Thunder Bluff
-  zone Thousand Needles
-  goto 45.0,49.1 map 1441 "Freewind Post flight master"
-  fly "Thunder Bluff"
-  zone Thunder Bluff
-
-step Melor Stonehoof
-  zone Thunder Bluff
-  tip Melor Stonehoof on Hunter Rise takes Steelsnap's rib.
-  turnin 1131                         -- Melor Stonehoof
-
-step Magatha Grimtotem
-  zone Thunder Bluff
-  tip Magatha Grimtotem stands on the Elder Rise, east across the bridges. Her next quest, Arikara, goes back to Darkcloud Pinnacle and Whitereach: leave it, the route does not go back there.
-  turnin 5062                         -- Magatha Grimtotem
-
 step Fly to Camp Taurajo
-  zone Thunder Bluff
-  goto 46.7,49.9 "Thunder Bluff flight master"
+  zone Thousand Needles
+  tip Fly to Camp Taurajo to hand in A New Ore Sample beside the flight master before flying on to Thunder Bluff.
+  goto 45.0,49.1 map 1441 "Freewind Post flight master"
   fly "Camp Taurajo"
   zone The Barrens
 
 step Tatternack Steelforge
   zone The Barrens
-  tip Tatternack takes the ore sample beside the flight master. The next guide flies on from here.
+  tip Tatternack takes the ore sample beside the flight master.
   turnin 1153                         -- Tatternack Steelforge
+
+step Fly to Thunder Bluff
+  zone The Barrens
+  goto 44.4,59.1 "Camp Taurajo flight master"
+  fly "Thunder Bluff"
+  zone Thunder Bluff
+
+step Melor Stonehoof
+  zone Thunder Bluff
+  tip Melor Stonehoof on Hunter Rise takes Steelsnap's rib. Frostmaw waits for the Thunder Bluff stop right before Arathi Highlands.
+  turnin 1131                         -- Melor Stonehoof
+
+step Magatha Grimtotem
+  zone Thunder Bluff
+  tip Magatha Grimtotem stands on the Elder Rise, east across the bridges. Her next quest, Arikara, goes back to Darkcloud Pinnacle and Whitereach: leave it, the route does not go back there. The next guide flies on from Thunder Bluff.
+  turnin 5062                         -- Magatha Grimtotem

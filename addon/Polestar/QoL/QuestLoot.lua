@@ -20,6 +20,12 @@
 -- The order the starters arrived in and the clicked ones are kept per
 -- character (QoL.State().questLoot), each dropped once its item leaves the
 -- bags. Fires QUEST_LOOT_CHANGED(itemID | nil) when Current changes.
+--
+-- An item the client says in the clear begins no quest, that QuestDB.StartedBy
+-- names no quest for and whose minimum level the client gave (so its data is
+-- loaded) is remembered as such: the client is not asked about it again at each
+-- bag event. A secret value, no answer, or an item not loaded yet is never
+-- remembered; what is, is forgotten when the quest database changes.
 
 local ADDON, ns = ...
 
@@ -34,6 +40,7 @@ QoL.QuestLoot = QuestLoot
 local current, currentQuest
 local ctx = {}
 local found = {} -- itemID -> questID | false, for one scan
+local plain, plainOf = {}, nil -- itemID -> true: starts no quest (see above); the quest ids it was judged by
 local OPTS = { lowLevel = true }
 
 local function state()
@@ -61,15 +68,21 @@ local function takeable(Q, q)
 	return type(q) == "number" and Q.CheckAvailable(q, ctx, isDone, isOn, OPTS) and true or false
 end
 
--- The quest the item in bag/slot begins that this character can take now, or nil.
+-- The quest the item in bag/slot begins that this character can take now, or nil; then whether the item starts no
+-- quest at all, in the clear (the client says none and QuestDB names none).
 local function startsFor(Q, bag, slot, id)
-	local q = Client.SlotStartsQuest(bag, slot)
+	local q, none = Client.SlotStartsQuest(bag, slot)
 	if q then return takeable(Q, q) and q or nil end
 	local list = Q.StartedBy and Q.StartedBy(id)
 	for i = 1, list and #list or 0 do
 		if takeable(Q, list[i]) then return list[i] end
 	end
-	return nil
+	return nil, none and Q.StartedBy ~= nil and not (list and #list > 0)
+end
+
+local function forgetPlain()
+	for id in pairs(plain) do plain[id] = nil end
+	plainOf = nil
 end
 
 local function setCurrent(id, q)
@@ -85,13 +98,23 @@ function QuestLoot.Scan()
 	local s = state()
 	Q.PlayerContext(nil, ctx)
 	local level = ctx.level or 1
+	-- Judged by the quest ids at that time: more quest chunks, more starters.
+	local ids = Q.QuestIds and Q.QuestIds()
+	if ids == nil or ids ~= plainOf then
+		forgetPlain()
+		plainOf = ids
+	end
 	for bag = 0, Client.NumBags() do
 		for slot = 1, Client.NumSlots(bag) do
 			local info = Client.SlotInfo(bag, slot)
 			local id = info and info.itemID
-			if type(id) == "number" and found[id] == nil then
+			if type(id) == "number" and found[id] == nil and plain[id] then
+				found[id] = false
+			elseif type(id) == "number" and found[id] == nil then
 				local min = Client.ItemMinLevel(id)
-				local q = not (type(min) == "number" and min > level) and startsFor(Q, bag, slot, id) or nil
+				local q, none
+				if not (type(min) == "number" and min > level) then q, none = startsFor(Q, bag, slot, id) end
+				if none and plainOf and type(min) == "number" then plain[id] = true end
 				found[id] = q or false
 				-- Numbered in bag order the first time it is seen as a starter.
 				if q and not s.seen[id] then
@@ -130,7 +153,10 @@ local scanSoon = QoL.Coalesce(function() QuestLoot.Scan() end)
 for _, event in pairs({ "BAG_UPDATE_DELAYED", "QUEST_ACCEPTED", "QUEST_REMOVED", "QUEST_TURNED_IN", "PLAYER_LEVEL_UP" }) do
 	QoL.WhileOn("questLoot", event, scanSoon)
 end
-ns.On("QUESTDB_LOADED", scanSoon)
+ns.On("QUESTDB_LOADED", function()
+	forgetPlain()
+	scanSoon()
+end)
 ns.On("SETTING_CHANGED", function(path)
 	if path == "qol.questLoot" or path == "qol" or path == "" then scanSoon() end
 end)

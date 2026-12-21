@@ -270,6 +270,19 @@ check("skin moonlit", Theme.RegisterSkin("moonlit", {
 			line:SetPoint("BOTTOMLEFT", meter, "BOTTOMLEFT", 0, 0)
 			line:SetWidth(math.max(1, (meter:GetWidth() or 0) * (info.frac or 0)))
 		end,
+		-- The Journey once it wrote its rows (a new route, a leg done): its
+		-- frame, with Head, Dest, More and Rows on it by name. A route of the
+		-- same shape gets no layout of the window, so a skin that moved a
+		-- row's pieces puts them right here. Rows are pooled: a skin sets every
+		-- piece it uses each time. Moonlit leaves them as Polestar paints them.
+		guideJourney = function(journey)
+		end,
+		-- While you're here once it laid out its heading and rows, in the
+		-- window's layout and when it lays itself out alone (a distance
+		-- changed). Polestar anchors them anew each time. Moonlit leaves them
+		-- where Polestar puts them.
+		guideHere = function(here, width)
+		end,
 		-- Whether a part shows the skin's way: "tip" (in compact mode),
 		-- "done" (finished goals kept in place), "upnextHead", "goalScroll",
 		-- "classCardLater"; `default` is Polestar's own choice. A name the
@@ -289,6 +302,12 @@ check("skin moonlit", Theme.RegisterSkin("moonlit", {
 		-- parts: titles, bodies (the strings Polestar sizes), accents.
 		card = function(card, kind, parts)
 			moonline(card, "moon", "accent2", 0.7)
+		end,
+		-- The heads-up card once it laid its pieces out (Title, Head, Giver,
+		-- Route, its medallion and its buttons, by name on the card), each
+		-- time it is placed: where a skin or a layout moves them, and sets the
+		-- card's height if that changes. Moonlit keeps Polestar's.
+		cardLayout = function(card, kind, width)
 		end,
 		-- The toasts: "rare", "transport", "whilehere"; parts as the cards'.
 		toast = function(toast, kind, parts)
@@ -311,6 +330,26 @@ check("skin moonlit", Theme.RegisterSkin("moonlit", {
 		-- Polestar still takes the skin.
 		trackerPlace = Theme.HasCapability("surfaces.trackerPlace") and function(name, frame, width, height)
 			if name == "loot" then moonline(frame, "moon") end
+		end or nil,
+		-- Super compact's pills (a goal, the step's card, the step's header,
+		-- the Journey, While you're here) and the star's badge, each time one
+		-- is laid out: info.edge = { r, g, b } colours the house rim and
+		-- info.wide = true makes it 2 px. The live goal's rim in moonlight.
+		-- Newer hooks (0.5.1), offered only where Polestar has them.
+		guidePill = Theme.HasCapability("surfaces.guidePill") and function(frame, info)
+			if info.on and info.lit then
+				local r, g, b = Theme.Color("accent2")
+				info.edge, info.wide = { r, g, b }, true
+			end
+		end or nil,
+		-- A layout's thin progress bar (Atlas's folded Journey line), once
+		-- painted: info.track, info.fill (white, in the accent), info.icon (or
+		-- nil), info.frac. Restyled in place: the layout paints it again before
+		-- each call. The fill and the glyph in moonlight.
+		guideBar = Theme.HasCapability("surfaces.guideBar") and function(owner, info)
+			local r, g, b = Theme.Color("accent2")
+			info.fill:SetVertexColor(r, g, b)
+			if info.icon then info.icon:SetVertexColor(r, g, b) end
 		end or nil,
 	},
 }))

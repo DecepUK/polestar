@@ -7,7 +7,7 @@ const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const { loadGate, pins, nodeFiles, cargoGroups, cargoArgs, matches, issuesFor, readTap, readCargo, notApplicable } = require('../tools/reported-gate');
+const { loadGate, pins, nodeFiles, cargoGroups, cargoArgs, dangerArgs, matches, issuesFor, readTap, readCargo, notApplicable } = require('../tools/reported-gate');
 
 const ROOT = path.join(__dirname, '..');
 const gate = loadGate();
@@ -55,7 +55,9 @@ test('every test the map names exists where it says', () => {
 
 test('the gate runs guides-reported whole, each named node file once and one cargo run per crate and test target', () => {
 	const files = nodeFiles(gate);
-	assert.ok(files.includes('tests/guides-reported.test.js'));
+	const reported = fs.readdirSync(path.join(ROOT, 'tests')).filter((f) => /^guides-reported(?:-[\w-]+)?\.test\.js$/.test(f)).sort().map((f) => `tests/${f}`);
+	assert.ok(reported.length > 0, 'at least one guides-reported test file');
+	for (const f of reported) assert.ok(files.includes(f), f);
 	assert.equal(new Set(files).size, files.length);
 	const groups = cargoGroups(gate);
 	assert.equal(new Set(groups.map((g) => `${g.crate} ${g.target}`)).size, groups.length);
@@ -83,4 +85,15 @@ test("the runner reads node's TAP, cargo's lines and a seed that names a guide t
 	assert.equal(notApplicable({ failures: ['forever/horde/no-such-folder/01-durotar.guide compiles'] }, guides), true);
 	assert.equal(notApplicable({ failures: ['forever/horde/no-such-folder/01-durotar.guide compiles', 'an order'] }, guides), false);
 	assert.equal(notApplicable({ failures: ['forever/horde/02-the-barrens.guide compiles'] }, guides), false, 'a guide the tree has that does not compile is a failure');
+});
+
+test('dangerArgs forwards recordings, census, recheck-kinds and strict-baseline options', () => {
+	assert.deepEqual(
+		dangerArgs({ levels: 'a.json,h.json', recordings: 'rec.json', census: 'rec.json', recheckKinds: 'target,over' }),
+		['--levels', 'a.json,h.json', '--census', 'rec.json', '--recordings', 'rec.json', '--recheck-kinds', 'target,over', '--strict-baseline'],
+	);
+	assert.deepEqual(
+		dangerArgs({ levels: 'a.json,h.json', archive: '/tmp/rec', strictBaseline: true }),
+		['--levels', 'a.json,h.json', '--archive', '/tmp/rec', '--strict-baseline'],
+	);
 });

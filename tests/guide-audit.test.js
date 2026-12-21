@@ -17,28 +17,35 @@ function run(script) {
 	}).emitted;
 }
 
+// At the smallest height the parts around the goals fill the cap: the whole body scrolls (#3007), the goals whole.
 test('opening a "Then:" line brings it and its goals into sight', () => {
 	const [out] = run(`
 		uistub.setGuide(uistub.elwynn, 4)
 		Polestar.Set("ui.wholeStep", false)
 		Polestar.Set("ui.maxHeight", 0.01)
 		GF.Render() GF.Layout()
-		local goals = GF.parts.goals
+		local view = GF.parts.view
 		local line
 		for _, o in ipairs(GF.CardItems()) do
 			if o.psKey and o.psKey ~= "done" and o:IsShown() and o.psTitle == "Brother Neals" then line = o end
 		end
 		line:GetScript("OnClick")(line)
 		stub.advance(1)
-		local top, view = goals:GetVerticalScroll(), goals.psViewH
 		local items, last = GF.CardItems(), nil
 		for i, o in ipairs(items) do if o == line then last = items[i + 1] end end
-		local y = GF.ItemTop(line)
-		emit({ over = goals.psOver, top = top, view = view, y = y, rowY = last and GF.ItemTop(last), rowGoal = last and last.psGoal ~= nil })`);
-	assert.equal(out.over, true, 'the goals area scrolls');
+		-- Where each shows in the window (GF.Placed: top down, the scroll taken off), and the body's area under the bars.
+		local at, barsH = {}, 0
+		for _, p in ipairs(GF.Placed()) do
+			if p[1] == "bars" then barsH = p[4] end
+			at[p[2] or p[1]] = { p[3], p[4] }
+		end
+		emit({ over = view.psOver, scroll = view:GetVerticalScroll(), top = barsH, bottom = barsH + view:GetHeight(),
+			line = at[line], row = last and at[last], rowGoal = last and last.psGoal ~= nil })`);
+	assert.equal(out.over, true, 'the body scrolls');
+	assert.ok(out.scroll > 0, 'scrolled to the line');
 	assert.equal(out.rowGoal, true, 'the opened line has its goal under it');
-	assert.ok(out.y >= out.top - 0.5, `the line is in sight: ${out.y} from ${out.top}`);
-	assert.ok(out.rowY < out.top + out.view, `its goal is in sight: ${out.rowY} in ${out.top}+${out.view}`);
+	assert.ok(out.line[0] >= out.top - 0.5, `the line is in sight: ${JSON.stringify(out)}`);
+	assert.ok(out.row[0] < out.bottom, `its goal is in sight: ${JSON.stringify(out)}`);
 });
 
 test("a banner's second action that would be cut takes its own line, and the banner grows for it", () => {
@@ -153,10 +160,10 @@ local empty = GF.parts.empty
 local pn = Polestar.UI.GuideFrame.PlayNext
 local card, other = pn.card(), pn.other()
 local snap = { shown = empty:IsShown(), text = empty.Text:GetText(), go = empty.Primary:IsShown() and empty.Primary.Label:GetText(),
-	card = card:IsShown(), title = card.Title:GetText(), why = card.Why:GetText(), steps = card.Steps:GetText(),
-	start = card.Start.Label:GetText(), default = card.Start.psDefault, other = other:IsShown(), otherText = other.Label:GetText(),
+	card = card:IsShown(), title = card.Title:GetText(), why = card.Why:GetText(), facts = card.Facts:GetText(),
+	start = card.Primary.Label:GetText(), default = card.Primary.psDefault, other = other:IsShown(), otherText = other.Label:GetText(),
 	height = card:GetHeight(), secondary = empty.Secondary:IsShown() }
-card.Start.psAction()
+card.Primary:Click()
 snap.now = E.GetGuide().id
 emit(snap)`,
 	}).emitted;
@@ -201,4 +208,54 @@ test('banners tint by their kind and resting glyphs are dim; the accent stays th
 	const rows = Object.keys(out).filter((k) => /^\d+$/.test(k)).map((k) => out[k]);
 	assert.ok(rows.length >= 2, 'open goals on the card');
 	for (const r of rows) assert.deepEqual([r.accent, r.dim], r.live ? [true, false] : [false, true]);
+});
+
+test('empty noguide pane shows Guides.Suggest title rather than catch-up StartingGuide (#6926)', () => {
+	const [out] = run(`
+		local west = "forever/alliance/02-westfall"
+		Polestar.RegisterGuide({ id = west, pack = "test", title = "Westfall", minLevel = 12, maxLevel = 17,
+			steps = { { goals = { { t = "accept", quest = 36, title = "Westfall Stew", npc = 235, npcName = "Salma Saldean" } } } } })
+		uistub.suggestions = { west }
+		Polestar.Engine.StartingGuide = function() return uistub.elwynn end
+		Polestar.Engine.SetGuide(nil)
+		Polestar.Set("ui.shown", true)
+		GF.Render(); GF.Layout(); stub.advance(0.2)
+		emit({ shown = GF.parts.empty:IsShown(), text = GF.parts.empty.Text:GetText(), primary = GF.parts.empty.Primary.Label:GetText() })
+	`);
+	assert.equal(out.shown, true);
+	assert.match(out.text, /Westfall/);
+	assert.doesNotMatch(out.text, /Elwynn/);
+	assert.equal(out.primary, 'Start guide');
+});
+
+test('PlayNext falls back to the generic why line when UnitLevel returns a secret value', () => {
+	const [out] = runAddon({
+		stubs: ['stub_world.lua'],
+		addons: ['Polestar'],
+		script: `
+w = stub.world
+w.addMap(1429, { name = "Elwynn Forest", c = 0, left = 1500, right = -1500, top = 500, bottom = -1500 })
+w.moveTo(1429, 48, 42)
+Polestar.RegisterPack({ addon = "Polestar_Test", id = "test", format = 1, title = "Test", author = "Test", version = "1", license = "MIT" })
+local steps = { { goals = { { t = "accept", quest = 7, title = "Kobold Camp Cleanup", npc = 197, npcName = "Marshal McBride" } } } }
+Polestar.RegisterGuide({ id = "test/a", pack = "test", title = "A", minLevel = 1, maxLevel = 10, next = "test/b", steps = steps })
+Polestar.RegisterGuide({ id = "test/b", pack = "test", title = "Westfall", minLevel = 10, maxLevel = 17, steps = steps })
+stub.login()
+stub.fire("QUEST_LOG_UPDATE"); stub.advance(0.6)
+Polestar.Set("ui.shown", true)
+local function boom() error("secret touched") end
+local SECRET = setmetatable({}, { __add = boom, __sub = boom, __mul = boom, __div = boom, __eq = boom,
+	__lt = boom, __le = boom, __index = boom, __tostring = function() return "secret" end })
+local baseIsSecret = issecretvalue
+function issecretvalue(v) return rawequal(v, SECRET) or (baseIsSecret and baseIsSecret(v)) end
+function UnitLevel() return SECRET end
+local E, GF = Polestar.Engine, Polestar.UI.GuideFrame
+E.SetGuide("test/a")
+E.Skip()
+GF.Render(); GF.Layout(); stub.advance(1)
+local card = GF.PlayNext.card()
+emit({ why = card.Why:GetText(), errors = #Polestar.Errors() })`,
+	}).emitted;
+	assert.equal(out.why, 'Next in your route');
+	assert.equal(out.errors, 0);
 });

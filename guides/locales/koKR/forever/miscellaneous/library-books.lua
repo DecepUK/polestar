@@ -33,8 +33,8 @@ return {
 	["At {area:118}, the dig in the middle of the {zone:1437}."] = "{area:118}, {zone:1437} 한가운데의 발굴지.",
 
 	-- Step 7: Silverpine Forest
-	-- {area:233} Ambermill
-	["At {area:233}, the mage village in south-eastern Silverpine."] = "{area:233}, 은빛소나무 숲 남동쪽의 마법사 마을.",
+	-- {quest:78127} The Dalaran Digest · {area:233} Ambermill · {item:210177} Ataeric: On Arcane Curiosities · {area:228} Sepulcher
+	["{quest:78127} lies at {area:233}, the mage village in south-eastern Silverpine. Horde: {item:210177} lies inside the {area:228}'s main building."] = "",
 
 	-- Step 8: Tirisfal Glades
 	-- {area:159} Brill
@@ -115,8 +115,9 @@ return {
 	["Hand in this part's books. {npc:211022} keeps the library in the {object:36082}. He offers each book's quest while the book is in your bags: take it and hand it in, one at a time, so your quest log stays free. Skip the books you did not find."] = "이 부분의 책을 제출하세요. {npc:211022}은(는) {object:36082}에서 도서관을 지킵니다. 책이 가방에 있는 동안 각 책의 퀘스트를 주니 하나씩 받아 제출해 퀘스트 목록을 비워 두세요. 찾지 못한 책은 건너뛰세요.",
 
 	-- Step 27: Greater Friend of the Library
-	-- {npc:211033} Garion Wendell · {quest:79536} Greater Friend of the Library · {item:281634} Field Researcher's Loop · {item:281635} Philanthropist's Ring
-	["From level 20, with 20 different books handed in, {npc:211033} offers {quest:79536}: {item:281634} or {item:281635}."] = "20레벨부터 20권을 다른 책으로 제출하면 {npc:211033}이(가) {quest:79536}을(를) 줍니다: {item:281634} 또는 {item:281635}.",
+	-- {quest:79536} Greater Friend of the Library · {item:281634} Field Researcher's Loop · {item:281635} Philanthropist's Ring
+	-- was: ["From level 20, with 20 different books handed in, {npc:211033} offers {quest:79536}: {item:281634} or {item:281635}."] = "20레벨부터 20권을 다른 책으로 제출하면 {npc:211033}이(가) {quest:79536}을(를) 줍니다: {item:281634} 또는 {item:281635}."
+	["From level 20, with 20 different books handed in, the librarian offers {quest:79536}: {item:281634} or {item:281635}."] = "",
 
 	-- Step 28: The Hinterlands
 	-- {area:353} Shadra'Alor · {zone:1425} The Hinterlands
@@ -145,8 +146,9 @@ return {
 	-- Step 36: The second Greater Friend of the Library
 	-- {quest:79536} Greater Friend of the Library
 	["The second {quest:79536}"] = "두 번째 {quest:79536}",
-	-- {npc:211033} Garion Wendell · {quest:79536} Greater Friend of the Library · {item:277254} Truthseeker's Bow · {item:277258} Crest of Elucidation · {item:277260} Researcher's Night Light
-	["From level 35, with 25 different books handed in, {npc:211033} offers the second {quest:79536}: {item:277254}, {item:277258} or {item:277260} (level 40 to equip)."] = "35레벨부터 25권을 다른 책으로 제출하면 {npc:211033}이(가) 두 번째 {quest:79536}을(를) 줍니다: {item:277254}, {item:277258} 또는 {item:277260}(40레벨에 장착).",
+	-- {quest:79536} Greater Friend of the Library · {item:277254} Truthseeker's Bow · {item:277258} Crest of Elucidation · {item:277260} Researcher's Night Light
+	-- was: ["From level 35, with 25 different books handed in, {npc:211033} offers the second {quest:79536}: {item:277254}, {item:277258} or {item:277260} (level 40 to equip)."] = "35레벨부터 25권을 다른 책으로 제출하면 {npc:211033}이(가) 두 번째 {quest:79536}을(를) 줍니다: {item:277254}, {item:277258} 또는 {item:277260}(40레벨에 장착)."
+	["From level 35, with 25 different books handed in, the librarian offers the second {quest:79536}: {item:277254}, {item:277258} or {item:277260} (level 40 to equip)."] = "",
 
 	-- Step 37: Level 60 books: Western Plaguelands
 	-- {zone:1422} Western Plaguelands
@@ -181,15 +183,20 @@ return {
 	-- Step 42: The level 60 books: Jennea Cannon
 	-- {npc:5497} Jennea Cannon
 	["The level 60 books: {npc:5497}"] = "60레벨 책: {npc:5497}",
-	-- {npc:5497} Jennea Cannon · {npc:211033} Garion Wendell · {item:228132} Undead Potatoes · {item:228138} The Knight and the Lady · {item:228140} Scourge: Undead Menace or Misunderstood?
-	["{npc:5497}, the mage trainer beside {npc:211033} in the Wizard's Sanctum, takes the level 60 books: she offers each book's quest while the book is in your bags. Hand in {item:228132}, {item:228138} and {item:228140} the same way (their quests are not in Polestar's data yet)."] = "{npc:5497}, 마법사 성소에서 {npc:211033} 옆의 마법 교관이 60레벨 책을 받습니다. 책이 가방에 있는 동안 각 책의 퀘스트를 줍니다. {item:228132}, {item:228138}, {item:228140}도 같은 방식으로 제출하세요(아직 Polestar 데이터에 퀘스트가 없습니다).",
+	-- {npc:5497} Jennea Cannon · {npc:211033} Garion Wendell
+	["{npc:5497}, the mage trainer beside {npc:211033} in the Wizard's Sanctum, takes the level 60 books: she offers each book's quest while the book is in your bags. Take and hand them in one at a time, and skip any book you did not find."] = "",
 
 	-- Step 43: The level 60 books: Oran Snakewrithe
 	-- {npc:7825} Oran Snakewrithe
 	["The level 60 books: {npc:7825}"] = "60레벨 책: {npc:7825}",
 	-- {npc:7825} Oran Snakewrithe · {npc:211022} Owen Thadd · {object:36082} Magic Quarter
-	["{npc:7825}, beside {npc:211022} in the {object:36082}, takes the level 60 books: each book's quest is offered while the book is in your bags. Take and hand them in one at a time (Polestar cannot track these quests for the Horde yet)."] = "{npc:7825}, {object:36082}에서 {npc:211022} 옆에 있으며 60레벨 책을 받습니다. 책이 가방에 있는 동안 각 책의 퀘스트가 주어집니다. 하나씩 받아 제출하세요(Polestar가 아직 호드 이 퀘스트를 추적하지 못합니다).",
+	["{npc:7825}, beside {npc:211022} in the {object:36082}, takes the level 60 books: he offers each book's quest while the book is in your bags. Take and hand them in one at a time, and skip any book you did not find."] = "",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
+	-- ["At {area:233}, the mage village in south-eastern Silverpine."] = "{area:233}, 은빛소나무 숲 남동쪽의 마법사 마을.",
+	-- ["From level 20, with 20 different books handed in, {npc:211033} offers {quest:79536}: {item:281634} or {item:281635}."] = "20레벨부터 20권을 다른 책으로 제출하면 {npc:211033}이(가) {quest:79536}을(를) 줍니다: {item:281634} 또는 {item:281635}.",
+	-- ["From level 35, with 25 different books handed in, {npc:211033} offers the second {quest:79536}: {item:277254}, {item:277258} or {item:277260} (level 40 to equip)."] = "35레벨부터 25권을 다른 책으로 제출하면 {npc:211033}이(가) 두 번째 {quest:79536}을(를) 줍니다: {item:277254}, {item:277258} 또는 {item:277260}(40레벨에 장착).",
 	-- ["The {object:405149} is the stone tablet leaning against the wall in the {object:172961}, on the way to the mage trainers. Use it to take the book."] = "{object:405149}는(은) 마법 교관에게 가는 길에 있는 {object:172961}의 벽에 기대어 있는 돌 석판입니다. 사용해서 책을 가져가세요.",
+	-- ["{npc:5497}, the mage trainer beside {npc:211033} in the Wizard's Sanctum, takes the level 60 books: she offers each book's quest while the book is in your bags. Hand in {item:228132}, {item:228138} and {item:228140} the same way (their quests are not in Polestar's data yet)."] = "{npc:5497}, 마법사 성소에서 {npc:211033} 옆의 마법 교관이 60레벨 책을 받습니다. 책이 가방에 있는 동안 각 책의 퀘스트를 줍니다. {item:228132}, {item:228138}, {item:228140}도 같은 방식으로 제출하세요(아직 Polestar 데이터에 퀘스트가 없습니다).",
+	-- ["{npc:7825}, beside {npc:211022} in the {object:36082}, takes the level 60 books: each book's quest is offered while the book is in your bags. Take and hand them in one at a time (Polestar cannot track these quests for the Horde yet)."] = "{npc:7825}, {object:36082}에서 {npc:211022} 옆에 있으며 60레벨 책을 받습니다. 책이 가방에 있는 동안 각 책의 퀘스트가 주어집니다. 하나씩 받아 제출하세요(Polestar가 아직 호드 이 퀘스트를 추적하지 못합니다).",
 }

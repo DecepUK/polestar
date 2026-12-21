@@ -17,7 +17,8 @@ return {
 	-- {faction:76} Orgrimmar
 	["{faction:76}: how it works"] = "{faction:76}: cómo funciona",
 	-- {faction:76} Orgrimmar · {npc:14726} Rashona Straglash · {quest:7832} Additional Runecloth · {item:14047} Runecloth · {zone:1456} Thunder Bluff · {zone:1458} Undercity · {zone:1411} Durotar · {npc:4949} Thrall · {quest:5726} Hidden Enemies
-	["{faction:76} reputation comes from quests and cloth. {npc:14726}, the cloth quartermaster, stands in the Drag beside the cloth and leather armor shop. She takes four one-time donations of 60 cloth (150 each) and then {quest:7832}, 20 {item:14047} for 50, as often as you like. Every point you earn with {faction:76} also gives a quarter as much to {zone:1456}, the {zone:1458} and the Darkspear Trolls. While you level, do {faction:76}'s quests within 5 levels of them: {zone:1411} at 5 to 12, the Crossroads at 12 to 20, {npc:4949}'s {quest:5726} at 12 to 16. The Legacy perk Diplomat adds up to 10%. Rewards: at Honored Orgrimmar's merchants sell to you for 10% less (the Classic rule), the wolf vendor included; at Exalted other races can buy the wolves: 20 gold for a level 40 wolf, 200 gold for a swift wolf at level 60, once you have mount training. {faction:76} has no tabard or other reward."] = "La reputación con {faction:76} viene de misiones y paño. {npc:14726}, la intendente de paño, está en La Calle Mayor junto a la tienda de armaduras de tela y cuero. Acepta cuatro donaciones únicas de 60 de paño (150 cada una) y luego {quest:7832}, 20 {item:14047} por 50, cuantas veces quieras. Cada punto que ganas con {faction:76} también da un cuarto a {zone:1456}, a {zone:1458} y a los Trols Lanza Negra. Mientras subes de nivel, haz las misiones de {faction:76} cuando estén a menos de 5 niveles de ti: {zone:1411} de 5 a 12, el Cruce de 12 a 20, {quest:5726} de {npc:4949} de 12 a 16. La ventaja Diplomático del Legado suma hasta un 10%. Recompensas: en Honorable, los mercaderes de Orgrimmar te venden un 10% más barato (la regla de Classic), incluido el vendedor de lobos; en Exaltado otras razas pueden comprar los lobos: 20 de oro por un lobo de nivel 40, 200 de oro por un lobo veloz a nivel 60, una vez que tengas el entrenamiento de equitación. {faction:76} no tiene tabardo ni otra recompensa.",
+	-- was: ["{faction:76} reputation comes from quests and cloth. {npc:14726}, the cloth quartermaster, stands in the Drag beside the cloth and leather armor shop. She takes four one-time donations of 60 cloth (150 each) and then {quest:7832}, 20 {item:14047} for 50, as often as you like. Every point you earn with {faction:76} also gives a quarter as much to {zone:1456}, the {zone:1458} and the Darkspear Trolls. While you level, do {faction:76}'s quests within 5 levels of them: {zone:1411} at 5 to 12, the Crossroads at 12 to 20, {npc:4949}'s {quest:5726} at 12 to 16. The Legacy perk Diplomat adds up to 10%. Rewards: at Honored Orgrimmar's merchants sell to you for 10% less (the Classic rule), the wolf vendor included; at Exalted other races can buy the wolves: 20 gold for a level 40 wolf, 200 gold for a swift wolf at level 60, once you have mount training. {faction:76} has no tabard or other reward."] = "La reputación con {faction:76} viene de misiones y paño. {npc:14726}, la intendente de paño, está en La Calle Mayor junto a la tienda de armaduras de tela y cuero. Acepta cuatro donaciones únicas de 60 de paño (150 cada una) y luego {quest:7832}, 20 {item:14047} por 50, cuantas veces quieras. Cada punto que ganas con {faction:76} también da un cuarto a {zone:1456}, a {zone:1458} y a los Trols Lanza Negra. Mientras subes de nivel, haz las misiones de {faction:76} cuando estén a menos de 5 niveles de ti: {zone:1411} de 5 a 12, el Cruce de 12 a 20, {quest:5726} de {npc:4949} de 12 a 16. La ventaja Diplomático del Legado suma hasta un 10%. Recompensas: en Honorable, los mercaderes de Orgrimmar te venden un 10% más barato (la regla de Classic), incluido el vendedor de lobos; en Exaltado otras razas pueden comprar los lobos: 20 de oro por un lobo de nivel 40, 200 de oro por un lobo veloz a nivel 60, una vez que tengas el entrenamiento de equitación. {faction:76} no tiene tabardo ni otra recompensa."
+	["{faction:76} reputation comes from quests and cloth. {npc:14726}, the cloth quartermaster, stands in the Drag beside the cloth and leather armor shop. She takes four one-time donations of 60 cloth (150 each) and then {quest:7832}, 20 {item:14047} for 50, as often as you like. Every point you earn with {faction:76} also gives a quarter as much to {zone:1456}, the {zone:1458} and the Darkspear Trolls. Forever pays low-level quests in full at any level, so {zone:1411}, the Crossroads and {npc:4949}'s {quest:5726} pay full reputation whenever you do them. The Legacy perk Diplomat adds up to 10%. Rewards: at Honored Orgrimmar's merchants sell to you for 10% less (the Classic rule), the wolf vendor included; at Exalted other races can buy the wolves: 20 gold for a level 40 wolf, 200 gold for a swift wolf at level 60, once you have mount training. {faction:76} has no tabard or other reward."] = "",
 	["her donations are handed in from her window and never enter the log"] = "sus donaciones se entregan desde su ventana y nunca entran en el registro",
 
 	-- Step 2: Valley of Trials (optional hub)
@@ -32,7 +33,7 @@ return {
 
 	-- Step 3: Boars, weapons and peons
 	["Boars, weapons and peons"] = "Jabalíes, armas y peones",
-	["The training weapons lie on the ground in the Den and among the boars to the north."] = "",
+	["The training weapons lie on the ground in the Den and among the boars to the north."] = "Las armas de entrenamiento están en el suelo de La Guarida y entre los jabalíes al norte.",
 	-- {npc:10556} Lazy Peon · {item:16114} Foreman's Blackjack
 	["{npc:10556}: hit it with the {item:16114}"] = "{npc:10556}: golpéalo con la {item:16114}",
 	-- {npc:10556} Lazy Peon
@@ -106,15 +107,16 @@ return {
 	-- {faction:76} Orgrimmar · {npc:4949} Thrall · {npc:3216} Neeru Fireblade
 	["{faction:76}: {npc:4949} and {npc:3216}"] = "{faction:76}: {npc:4949} y {npc:3216}",
 	-- {npc:3216} Neeru Fireblade · {object:172960} Cleft of Shadow
-	["{npc:3216} is in the {object:172960}, and his whole story counts once he is told he may speak openly."] = "",
+	["{npc:3216} is in the {object:172960}, and his whole story counts once he is told he may speak openly."] = "{npc:3216} está en {object:172960}, y su historia completa cuenta una vez que le dices que puede hablar con franqueza.",
 	-- {npc:3216} Neeru Fireblade
 	["{npc:3216}: hear him out"] = "{npc:3216}: escúchalo",
 
 	-- Step 16: Ragefire Chasm
 	-- {area:2437} Ragefire Chasm · {object:172960} Cleft of Shadow · {npc:11518} Jergosh the Invoker · {npc:11519} Bazzalan
 	["{area:2437} opens off the {object:172960}. {npc:11518} and {npc:11519} wait at the far end."] = "{area:2437} se abre desde {object:172960}. {npc:11518} y {npc:11519} esperan al fondo.",
-	-- {npc:11518} Jergosh the Invoker · {npc:11519} Bazzalan
-	["{npc:11518} and {npc:11519}"] = "{npc:11518} y {npc:11519}",
+	-- {area:2437} Ragefire Chasm · {npc:11518} Jergosh the Invoker · {npc:11519} Bazzalan
+	-- was: ["{npc:11518} and {npc:11519}"] = "{npc:11518} y {npc:11519}"
+	["{area:2437}: {npc:11518} and {npc:11519}"] = "",
 
 	-- Step 17: Orgrimmar: Hidden Enemies done
 	-- {faction:76} Orgrimmar · {quest:5728} Hidden Enemies
@@ -178,7 +180,7 @@ return {
 	-- Step 27: Stormy Potential
 	-- {area:369} Thunder Ridge · {npc:3293} Rezlak
 	-- plural, as words: Charged Thunder Lizard Organs = {item:277665} Charged Thunder Lizard Organ
-	["The Charged Thunder Lizard Organs come from the thunder lizards on {area:369}, just west of {npc:3293}."] = "Los órganos de lagarto del trueno cargados salen de los lagartos del trueno de {area:369}, justo al oeste de {npc:3293}.",
+	["The Charged Thunder Lizard Organs come from the thunder lizards on {area:369}, just west of {npc:3293}."] = "Los órganos de Truenagarto cargados salen de los truenagartos de {area:369}, justo al oeste de {npc:3293}.",
 
 	-- Step 29: Skull Rock
 	-- {quest:828} Margoz · {quest:827} Skull Rock · {faction:76} Orgrimmar
@@ -205,8 +207,7 @@ return {
 	-- Step 34: Around the Crossroads
 	["Around the Crossroads"] = "Alrededor del Cruce",
 	-- {npc:267307} Chol'aruk · {area:1699} Thorn Hill · {npc:10668} Beaten Corpse · {area:378} Camp Taurajo
-	-- was: ["The Razormane camps and the supply crates are north-east of the town; {npc:267307}, an elite boar, sits deep in the {area:1699} cave there. The Witchwing harpies nest far to the north-west. The {npc:10668} lies north-east of {area:378}, in the south: right-click it. Raptors and plainstriders are everywhere."] = "Los campamentos Crines de Acero y las cajas de suministros están al noreste del pueblo; {npc:267307}, un jabalí élite, está en lo más hondo de la cueva de {area:1699}, allí. Las arpías Alabruja anidan lejos, al noroeste. El {npc:10668} yace al noreste de {area:378}, en el sur: haz clic derecho en él. Hay raptores y zancudos por todas partes."
-	["The Razormane camps and the supply crates are north-east of the town; {npc:267307}, an elite boar, sits deep in the {area:1699} cave there. The Witchwing harpies nest far to the north-west. The {npc:10668} lies north-east of {area:378}, in the south. Raptors and plainstriders are everywhere."] = "",
+	["The Razormane camps and the supply crates are north-east of the town; {npc:267307}, an elite boar, sits deep in the {area:1699} cave there. The Witchwing harpies nest far to the north-west. The {npc:10668} lies north-east of {area:378}, in the south. Raptors and plainstriders are everywhere."] = "Los campamentos Crines de Acero y las cajas de suministros están al noreste del pueblo; {npc:267307}, un jabalí élite, está en lo más hondo de la cueva de {area:1699}, allí. Las arpías Alabruja anidan lejos, al noroeste. El {npc:10668} yace al noreste de {area:378}, en el sur. Hay raptores y zancudos por todas partes.",
 	-- {npc:10668} Beaten Corpse
 	["{npc:10668}: right-click it"] = "{npc:10668}: haz clic derecho en él",
 
@@ -219,7 +220,7 @@ return {
 	["Zhevras, quilboars, harpies and the {area:1697}"] = "Zhebras, jabaespines, arpías y {area:1697}",
 	-- {npc:3438} Kreenig Snarlsnout · {quest:3281} Stolen Silver · {area:1697} Raptor Grounds · {area:378} Camp Taurajo
 	-- plural, as words: Zhevra Runners = {npc:3242} Zhevra Runner · Witchwing Slayers = {npc:3278} Witchwing Slayer
-	["Zhevra Runners graze south and west of the town. {npc:3438} leads the Razormane camps north-east. The Witchwing Slayers carry the rings. The {quest:3281} is in the {area:1697} east of {area:378}: follow the nest-lined path on its left side to the last nest."] = "Los corredores zhebra pastan al sur y al oeste del pueblo. {npc:3438} dirige los campamentos Crines de Acero del noreste. Las asesinas Alabruja llevan los anillos. {quest:3281} está en {area:1697}, al este de {area:378}: sigue el sendero de nidos de su lado izquierdo hasta el último nido.",
+	["Zhevra Runners graze south and west of the town. {npc:3438} leads the Razormane camps north-east. The Witchwing Slayers carry the rings. The {quest:3281} is in the {area:1697} east of {area:378}: follow the nest-lined path on its left side to the last nest."] = "Los galopadores zhebra pastan al sur y al oeste del pueblo. {npc:3438} dirige los campamentos Crines de Acero del noreste. Las destripadoras Alabruja llevan los anillos. {quest:3281} está en {area:1697}, al este de {area:378}: sigue el sendero de nidos de su lado izquierdo hasta el último nido.",
 
 	-- Step 37: The Crossroads: hand in again
 	-- {area:380} The Crossroads
@@ -230,7 +231,7 @@ return {
 	["Prowlers, {npc:3452} and {quest:881}"] = "Merodeadores, {npc:3452} y {quest:881}",
 	-- {quest:876} Serena Bloodfeather · {quest:881} Echeyakee · {object:147524} Echeyakee's Lair
 	-- plural, as words: Savannah Prowlers = {npc:3425} Savannah Prowler
-	["Savannah Prowlers roam west and north of the Crossroads, and {quest:876} leads the Witchwing harpies in the far north-west. {quest:881}, a white lion, appears at the kodo bones of {object:147524}, north of the town."] = "",
+	["Savannah Prowlers roam west and north of the Crossroads, and {quest:876} leads the Witchwing harpies in the far north-west. {quest:881}, a white lion, appears at the kodo bones of {object:147524}, north of the town."] = "Los merodeadores de la sabana recorren el oeste y el norte de Crossroads, y {quest:876} dirige a las arpías Alabruja del extremo noroeste. {quest:881}, un león blanco, aparece en los huesos de kodo de {object:147524}, al norte del pueblo.",
 
 	-- Step 39: Chen's Empty Keg (optional hub)
 	-- {quest:819} Chen's Empty Keg
@@ -250,13 +251,13 @@ return {
 	["{area:392}: the repeatable keg"] = "{area:392}: el barril repetible",
 	-- {item:4897} Thunderhawk Saliva Gland · {item:4896} Kodo Liver · {npc:3238} Stormhide · {area:378} Camp Taurajo · {area:392} Ratchet
 	-- plural, as words: Lightning Glands = {item:4898} Lightning Gland · Greater Thunderhawks = {npc:3249} Greater Thunderhawk
-	["From now on Drohn takes 5 Lightning Glands, a {item:4897} and a {item:4896} for 50, as often as you like. The {npc:3238} thunder lizards (a gland about every other kill), the Greater Thunderhawks and the kodos south of {area:378} drop them. Gather several sets before you head back to {area:392}."] = "Desde ahora Drohn acepta 5 glándulas de relámpago, una {item:4897} y un {item:4896} por 50, cuantas veces quieras. Los lagartos del trueno {npc:3238} (una glándula más o menos una de cada dos muertes), los halcones del trueno mayores y los kodos al sur de {area:378} los sueltan. Junta varios juegos antes de volver a {area:392}.",
+	["From now on Drohn takes 5 Lightning Glands, a {item:4897} and a {item:4896} for 50, as often as you like. The {npc:3238} thunder lizards (a gland about every other kill), the Greater Thunderhawks and the kodos south of {area:378} drop them. Gather several sets before you head back to {area:392}."] = "Desde ahora Drohn acepta 5 glándulas relampagueantes, una {item:4897} y un {item:4896} por 50, cuantas veces quieras. Los lagartos del trueno {npc:3238} (una glándula más o menos una de cada dos muertes), los halcones Trueno superiores y los kodos al sur de {area:378} los sueltan. Junta varios juegos antes de volver a {area:392}.",
 	-- {item:4898} Lightning Gland
 	-- plural, as words: Stormhides = {npc:3238} Stormhide
-	["{item:4898}, from Stormhides"] = "{item:4898}, de los Pellejotormenta",
+	["{item:4898}, from Stormhides"] = "{item:4898}, de los tormenteros",
 	-- {item:4897} Thunderhawk Saliva Gland
 	-- plural, as words: Greater Thunderhawks = {npc:3249} Greater Thunderhawk
-	["{item:4897}, from Greater Thunderhawks"] = "{item:4897}, de los halcones del trueno mayores",
+	["{item:4897}, from Greater Thunderhawks"] = "{item:4897}, de los halcones Trueno superiores",
 	-- {item:4896} Kodo Liver
 	["{item:4896}, from the kodos"] = "{item:4896}, de los kodos",
 
@@ -268,9 +269,9 @@ return {
 
 	-- Step 44: A Donation of Silk
 	-- {area:287} Hillsbrad
-	["Silk: the Syndicate in {area:287} and Alterac drop it about one kill in three, or buy it."] = "Seda: el Sindicato en {area:287} y Alterac la suelta más o menos una de cada tres muertes, o cómprala.",
+	["Silk: the Syndicate in {area:287} and Alterac drop it about one kill in three, or buy it."] = "Seda: la Hermandad en {area:287} y Alterac la suelta más o menos una de cada tres muertes, o cómprala.",
 	-- {item:4306} Silk Cloth
-	["{item:4306}: the Syndicate"] = "{item:4306}: el Sindicato",
+	["{item:4306}: the Syndicate"] = "{item:4306}: la Hermandad",
 
 	-- Step 45: A Donation of Mageweave
 	-- {zone:1448} Felwood · {zone:1446} Tanaris
@@ -293,7 +294,7 @@ return {
 	["{zone:1452}: owlbeasts"] = "{zone:1452}: lechubestias",
 	-- {area:2255} Everlook
 	-- plural, as words: Raging Owlbeasts = {npc:7451} Raging Owlbeast · Ragged Owlbeasts = {npc:7450} Ragged Owlbeast
-	["Raging Owlbeasts north-west of {area:2255}, Ragged Owlbeasts further west."] = "Lechubestias rabiosas al noroeste de {area:2255}, lechubestias harapientas más al oeste.",
+	["Raging Owlbeasts north-west of {area:2255}, Ragged Owlbeasts further west."] = "Lechubestias enfurecidas al noroeste de {area:2255}, lechubestias pulgosas más al oeste.",
 
 	-- Step 49: Bloodvenom Post: hand in
 	-- {area:1997} Bloodvenom Post
@@ -302,10 +303,10 @@ return {
 	-- Step 50: Winterspring: Moontouched Owlbeasts
 	-- {zone:1452} Winterspring
 	-- plural, as words: Moontouched Owlbeasts = {npc:7453} Moontouched Owlbeast
-	["{zone:1452}: Moontouched Owlbeasts"] = "{zone:1452}: lechubestias tocadas por la luna",
+	["{zone:1452}: Moontouched Owlbeasts"] = "{zone:1452}: lechubestias lunadón",
 	-- {area:2255} Everlook
 	-- plural, as words: Moontouched Owlbeasts = {npc:7453} Moontouched Owlbeast
-	["Moontouched Owlbeasts north of {area:2255} and south of it."] = "Lechubestias tocadas por la luna al norte y al sur de {area:2255}.",
+	["Moontouched Owlbeasts north of {area:2255} and south of it."] = "Lechubestias lunadón al norte y al sur de {area:2255}.",
 
 	-- Step 51: Bloodvenom Post: hand in again
 	-- {area:1997} Bloodvenom Post
@@ -314,10 +315,10 @@ return {
 	-- Step 52: Winterspring: Berserk Owlbeasts
 	-- {zone:1452} Winterspring
 	-- plural, as words: Berserk Owlbeasts = {npc:7454} Berserk Owlbeast
-	["{zone:1452}: Berserk Owlbeasts"] = "{zone:1452}: lechubestias enloquecidas",
+	["{zone:1452}: Berserk Owlbeasts"] = "{zone:1452}: lechubestias rabiosas",
 	-- {area:2255} Everlook · {item:12558} Blue-feathered Necklace · {quest:4882} Guarding Secrets
 	-- plural, as words: Berserk Owlbeasts = {npc:7454} Berserk Owlbeast
-	["Most Berserk Owlbeasts are north of {area:2255}. A {item:12558} may drop from the owlbeasts now: use it to start {quest:4882}."] = "La mayoría de las lechubestias enloquecidas están al norte de {area:2255}. Ahora las lechubestias pueden soltar un {item:12558}: úsalo para iniciar {quest:4882}.",
+	["Most Berserk Owlbeasts are north of {area:2255}. A {item:12558} may drop from the owlbeasts now: use it to start {quest:4882}."] = "La mayoría de las lechubestias rabiosas están al norte de {area:2255}. Ahora las lechubestias pueden soltar un {item:12558}: úsalo para iniciar {quest:4882}.",
 
 	-- Step 53: Bloodvenom Post: last hand-in
 	-- {area:1997} Bloodvenom Post
@@ -335,7 +336,7 @@ return {
 	-- {npc:8578} Magus Rimtori
 	["{npc:8578}'s camp"] = "Campamento de {npc:8578}",
 	-- {object:151286} Kaldorei Tome of Summoning · {quest:3505} Betrayed · {npc:8578} Magus Rimtori
-	["The {object:151286} is the book inside the ring of stone pillars. For {quest:3505}, breaking the crystals around the circle brings a guard, then {npc:8578}."] = "",
+	["The {object:151286} is the book inside the ring of stone pillars. For {quest:3505}, breaking the crystals around the circle brings a guard, then {npc:8578}."] = "{object:151286} es el libro dentro del anillo de pilares de piedra. Para {quest:3505}, romper los cristales alrededor del círculo trae un guardia y luego a {npc:8578}.",
 	-- {npc:8578} Magus Rimtori
 	["Find {npc:8578}'s camp"] = "Encuentra el campamento de {npc:8578}",
 	-- {object:151286} Kaldorei Tome of Summoning
@@ -351,8 +352,11 @@ return {
 
 	-- Step 57: Blackrock Mountain, with a group
 	["Blackrock Mountain, with a group"] = "Montaña Roca Negra, en grupo",
-	-- {area:340} Kargath · {zone:1418} Badlands · {faction:76} Orgrimmar · {area:1584} Blackrock Depths · {area:1583} Blackrock Spire · {quest:4724} The Pack Mistress · {item:12652} Bijou's Reconnaissance Report · {quest:4903} Warlord's Command · {npc:3144} Eitrigg
-	["{area:340} in the {zone:1418} hands out {faction:76} quests for {area:1584} and {area:1583}, all level 58 to 60 and paid in full: Precarious Predicament and Operation: Death to Angerforge (150 each), {quest:4724} and {item:12652} (100 each), {quest:4903} (150), {npc:3144}'s Wisdom (100) and For The Horde! (Rend's head, 200 to every Horde city). These are dungeon quests: take them when your group goes."] = "{area:340}, en {zone:1418}, da misiones de {faction:76} para {area:1584} y {area:1583}, todas de nivel 58 a 60 y pagadas completas: Situación precaria y Operación: Muerte a Furiaforja (150 cada una), {quest:4724} y {item:12652} (100 cada una), {quest:4903} (150), La sabiduría de {npc:3144} (100) y ¡Por la Horda! (la cabeza de Rend, 200 para cada ciudad de la Horda). Son misiones de mazmorra: tómalas cuando vaya tu grupo.",
+	-- {area:340} Kargath · {zone:1418} Badlands · {faction:76} Orgrimmar · {area:1584} Blackrock Depths · {area:1583} Blackrock Spire · {quest:4724} The Pack Mistress · {item:12652} Bijou's Reconnaissance Report · {quest:4903} Warlord's Command · {npc:9077} Warlord Goretooth · {quest:98325} Blood and Thunder · {npc:3144} Eitrigg
+	-- was: ["{area:340} in the {zone:1418} hands out {faction:76} quests for {area:1584} and {area:1583}, all level 58 to 60 and paid in full: Precarious Predicament and Operation: Death to Angerforge (150 each), {quest:4724} and {item:12652} (100 each), {quest:4903} (150), {npc:3144}'s Wisdom (100) and For The Horde! (Rend's head, 200 to every Horde city). These are dungeon quests: take them when your group goes."] = "{area:340}, en {zone:1418}, da misiones de {faction:76} para {area:1584} y {area:1583}, todas de nivel 58 a 60 y pagadas completas: Situación precaria y Operación: Muerte a Furiaforja (150 cada una), {quest:4724} y {item:12652} (100 cada una), {quest:4903} (150), La sabiduría de {npc:3144} (100) y ¡Por la Horda! (la cabeza de Rend, 200 para cada ciudad de la Horda). Son misiones de mazmorra: tómalas cuando vaya tu grupo."
+	["{area:340} in the {zone:1418} hands out {faction:76} quests for {area:1584} and {area:1583}, all level 58 to 60 and paid in full: Precarious Predicament and Operation: Death to Angerforge (150 each), {quest:4724} and {item:12652} (100 each), {quest:4903} (150; {npc:9077} asks you to complete {quest:98325} first on Forever), {npc:3144}'s Wisdom (100) and For The Horde! (Rend's head, 200 to every Horde city). These are dungeon quests: take them when your group goes."] = "",
+	-- {npc:9077} Warlord Goretooth · {quest:98325} Blood and Thunder · {quest:4903} Warlord's Command
+	["{npc:9077}: {quest:98325} (unlocks {quest:4903})"] = "",
 	-- {npc:9077} Warlord Goretooth · {quest:4903} Warlord's Command
 	["{npc:9077}: {quest:4903}, +150, a group of five"] = "{npc:9077}: {quest:4903}, +150, un grupo de cinco",
 	-- {npc:9081} Galamav the Marksman · {quest:4724} The Pack Mistress
@@ -390,6 +394,9 @@ return {
 	-- ["The Razormane camps and the supply crates are north-east of the town; {npc:267307}, an elite boar, sits deep in the {area:1699} cave there. The Witchwing harpies nest far to the north-west. The {npc:10668} lies north-east of {area:378}, in the south: right-click it. Raptors and plainstriders are everywhere."] = "Los campamentos Crines de Acero y las cajas de suministros están al noreste del pueblo; {npc:267307}, un jabalí élite, está en lo más hondo de la cueva de {area:1699}, allí. Las arpías Alabruja anidan lejos, al noroeste. El {npc:10668} yace al noreste de {area:378}, en el sur: haz clic derecho en él. Hay raptores y zancudos por todas partes.",
 	-- ["The training weapons lie on the ground in the Den and among the boars to the north. For the peons: target a sleeping {npc:10556} and use the {item:16114} on it."] = "Las armas de entrenamiento están en el suelo de La Guarida y entre los jabalíes al norte. Para los peones: selecciona un {npc:10556} dormido y usa la {item:16114} sobre él.",
 	-- ["Venture Co. Enforcers at the {area:381} (level 16-17) drop it here. The Auction House works too."] = "Los Déspotas de Ventura y Cía. de {area:381} (nivel 16-17) lo sueltan aquí. También sirve la casa de subastas.",
+	-- ["{area:340} in the {zone:1418} hands out {faction:76} quests for {area:1584} and {area:1583}, all level 58 to 60 and paid in full: Precarious Predicament and Operation: Death to Angerforge (150 each), {quest:4724} and {item:12652} (100 each), {quest:4903} (150), {npc:3144}'s Wisdom (100) and For The Horde! (Rend's head, 200 to every Horde city). These are dungeon quests: take them when your group goes."] = "{area:340}, en {zone:1418}, da misiones de {faction:76} para {area:1584} y {area:1583}, todas de nivel 58 a 60 y pagadas completas: Situación precaria y Operación: Muerte a Furiaforja (150 cada una), {quest:4724} y {item:12652} (100 cada una), {quest:4903} (150), La sabiduría de {npc:3144} (100) y ¡Por la Horda! (la cabeza de Rend, 200 para cada ciudad de la Horda). Son misiones de mazmorra: tómalas cuando vaya tu grupo.",
+	-- ["{faction:76} reputation comes from quests and cloth. {npc:14726}, the cloth quartermaster, stands in the Drag beside the cloth and leather armor shop. She takes four one-time donations of 60 cloth (150 each) and then {quest:7832}, 20 {item:14047} for 50, as often as you like. Every point you earn with {faction:76} also gives a quarter as much to {zone:1456}, the {zone:1458} and the Darkspear Trolls. While you level, do {faction:76}'s quests within 5 levels of them: {zone:1411} at 5 to 12, the Crossroads at 12 to 20, {npc:4949}'s {quest:5726} at 12 to 16. The Legacy perk Diplomat adds up to 10%. Rewards: at Honored Orgrimmar's merchants sell to you for 10% less (the Classic rule), the wolf vendor included; at Exalted other races can buy the wolves: 20 gold for a level 40 wolf, 200 gold for a swift wolf at level 60, once you have mount training. {faction:76} has no tabard or other reward."] = "La reputación con {faction:76} viene de misiones y paño. {npc:14726}, la intendente de paño, está en La Calle Mayor junto a la tienda de armaduras de tela y cuero. Acepta cuatro donaciones únicas de 60 de paño (150 cada una) y luego {quest:7832}, 20 {item:14047} por 50, cuantas veces quieras. Cada punto que ganas con {faction:76} también da un cuarto a {zone:1456}, a {zone:1458} y a los Trols Lanza Negra. Mientras subes de nivel, haz las misiones de {faction:76} cuando estén a menos de 5 niveles de ti: {zone:1411} de 5 a 12, el Cruce de 12 a 20, {quest:5726} de {npc:4949} de 12 a 16. La ventaja Diplomático del Legado suma hasta un 10%. Recompensas: en Honorable, los mercaderes de Orgrimmar te venden un 10% más barato (la regla de Classic), incluido el vendedor de lobos; en Exaltado otras razas pueden comprar los lobos: 20 de oro por un lobo de nivel 40, 200 de oro por un lobo veloz a nivel 60, una vez que tengas el entrenamiento de equitación. {faction:76} no tiene tabardo ni otra recompensa.",
+	-- ["{npc:11518} and {npc:11519}"] = "{npc:11518} y {npc:11519}",
 	-- ["{npc:14726} takes cloth for {faction:76} in {faction:76}. The first donations of Wool, Silk, Mageweave and {item:14047} (60 cloth each) are done once and give the most reputation per cloth; after them, {quest:7832} repeats until Exalted. Exalted with another race's city lets you buy that race's mounts. Forever's Legacy Diplomat perk increases reputation gains."] = "{npc:14726} acepta paño para {faction:76} en {faction:76}. Las primeras donaciones de Paño de lana, Paño de seda, Paño de tejido mágico y {item:14047} (60 paños cada una) se hacen una sola vez y dan la mayor reputación por paño; después, {quest:7832} se repite hasta Exaltado. Ser Exaltado con la ciudad de otra raza te permite comprar las monturas de esa raza. La ventaja Diplomático del Legado de Forever aumenta la reputación obtenida.",
 	-- ["{npc:14726}: {item:14047} delivered"] = "{npc:14726}: {item:14047} entregado",
 	-- ["{npc:3216} is in the {object:172960}. Tell him he may speak openly and click through his story."] = "{npc:3216} está en {object:172960}. Dile que puede hablar con franqueza y recorre su historia.",

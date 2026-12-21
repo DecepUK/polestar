@@ -28,21 +28,46 @@ local L = ns.L
 
 local format, floor, tonumber, gmatch = string.format, math.floor, tonumber, string.gmatch
 
+local ENTRY = "(%d+):([^:;]+):?(%d*):?(b?)"
 local marks -- quest id -> { key, quest, breadcrumb }; nil until read
+local pageKeys -- quest id -> one page listing it, either faction
 
 local function read()
 	local all = Dungeons.marks
 	if type(all) ~= "table" or not Dungeons.IsEnabled() then return nil end
-	local s = all[UnitFactionGroup("player") == "Horde" and "H" or "A"]
+	local faction = ns.Compat and ns.Compat.GetPlayerFaction and ns.Compat.GetPlayerFaction()
+	if faction == nil then
+		if ns.Compat and ns.Compat.GetPlayerFaction then return nil end
+		faction = UnitFactionGroup and UnitFactionGroup("player")
+		if issecretvalue and issecretvalue(faction) then faction = nil end
+		if faction ~= "Alliance" and faction ~= "Horde" then return nil end
+	end
+	local s = all[faction == "Horde" and "H" or "A"]
 	local out = {}
 	-- "id:key", "id:key:quest" or "id:key:quest:b" (a breadcrumb), ";"-separated.
-	for id, key, quest, crumb in gmatch(type(s) == "string" and s or "", "(%d+):([^:;]+):?(%d*):?(b?)") do
+	for id, key, quest, crumb in gmatch(type(s) == "string" and s or "", ENTRY) do
 		out[tonumber(id)] = { key = key, quest = tonumber(quest), breadcrumb = crumb == "b" or nil }
 	end
 	return out
 end
 
-function Dungeons.MarksChanged() marks = nil end
+function Dungeons.MarksChanged() marks, pageKeys = nil, nil end
+
+-- A direct mark wins over a prerequisite or breadcrumb in the Codex.
+-- One page key if marked, false for a non-page quest, nil without both lists.
+function Dungeons.MarkedPage(id)
+	if not pageKeys then
+		local all = Dungeons.marks
+		if not (all and type(all.A) == "string" and all.A ~= "" and type(all.H) == "string" and all.H ~= "") then return nil end
+		pageKeys = {}
+		for _, s in ipairs({ all.A, all.H }) do
+			for q, key, quest in gmatch(s, ENTRY) do
+				if quest == "" then pageKeys[tonumber(q)] = key end
+			end
+		end
+	end
+	return pageKeys[id] or false
+end
 
 function Dungeons.QuestMark(id)
 	if type(id) ~= "number" then return nil end

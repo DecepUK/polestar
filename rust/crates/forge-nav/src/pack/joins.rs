@@ -91,6 +91,8 @@ pub struct Join {
 	/// A step join's places between a and b ("via"), in order: a chain of straight steps (step_chain).
 	pub via: Vec<(f64, f64, Option<f64>)>,
 	pub kind: Kind,
+	pub floor: bool,
+	pub mesh: bool,
 	pub strict: bool,
 }
 
@@ -118,6 +120,8 @@ pub fn joins() -> Vec<Join> {
 				b: end(&j["b"]),
 				via,
 				kind,
+				floor: j["floor"].as_bool().unwrap_or(false),
+				mesh: j["mesh"].as_bool().unwrap_or(false),
 				strict: j["strict"].as_bool().unwrap_or(false) || kind == Kind::Step,
 			}
 		})

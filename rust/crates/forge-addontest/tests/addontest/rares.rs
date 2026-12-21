@@ -1993,3 +1993,37 @@ emit(out)"#
 	});
 	assert_eq!(out[0], json!({ "rare": 2, "treasure": 1, "seen": 0, "placed": { "rare": 1, "treasure": 1 } }), "the unplaced rare is listed, the chest with no spot is not");
 }
+
+#[test]
+fn vignette_detection_treats_secret_map_position_and_flags_as_unavailable() {
+	let out = run(r#"
+		local function boom() error("secret touched") end
+		local SECRET = setmetatable({}, { __add = boom, __sub = boom, __mul = boom, __div = boom, __eq = boom,
+			__lt = boom, __le = boom, __index = boom, __tostring = function() return "secret" end })
+		local baseIsSecret = issecretvalue
+		function issecretvalue(v) return rawequal(v, SECRET) or (baseIsSecret and baseIsSecret(v)) end
+
+		local bestMap, parentMap = SECRET, 1429
+		local posReturn = { x = 0.5, y = 0.25 }
+		C_Map.GetBestMapForUnit = function() return bestMap end
+		C_Map.GetMapInfo = function() return { parentMapID = parentMap } end
+		C_VignetteInfo.GetVignettePosition = function() return posReturn end
+
+		local secretBest = R.Detect.VignetteWhere("Vignette-1") == nil
+		bestMap, parentMap = 1430, SECRET
+		posReturn = SECRET
+		local secretPosAndParent = R.Detect.VignetteWhere("Vignette-1") == nil
+		posReturn = { x = SECRET, y = 0.25 }
+		local secretCoord = R.Detect.VignetteWhere("Vignette-1") == nil
+		local secretGuid = R.Detect.Vignette(SECRET) == nil
+		stub.fire("VIGNETTE_MINIMAP_UPDATED", SECRET, SECRET)
+		emit({
+			secretBest = secretBest,
+			secretPosAndParent = secretPosAndParent,
+			secretCoord = secretCoord,
+			secretGuid = secretGuid,
+			errors = #Polestar.Errors(),
+		})
+	"#);
+	assert_eq!(out[0], json!({ "secretBest": true, "secretPosAndParent": true, "secretCoord": true, "secretGuid": true, "errors": 0 }));
+}

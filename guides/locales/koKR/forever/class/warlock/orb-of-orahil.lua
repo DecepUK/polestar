@@ -60,21 +60,29 @@ return {
 	-- {npc:6546} Tabetha · {zone:1445} Dustwallow Marsh · {zone:1413} Barrens · {npc:6549} Demon of the Orb · {spell:710} Banish
 	["{npc:6546} lives at her farm in the middle of {zone:1445}, south of the road from the {zone:1413} and south-west of Theramore; a spirit healer stands beside it. Deadmire, a level 45 crocolisk, patrols the creeks just north-east. Hand in the orb now; Cleansing waits for level 40. Before you accept it, clear the spiders and crocolisks around her paddock. Accepting starts a 3-minute timer: she walks to the paddock and lets the {npc:6549} out. It is elite (level 40): grouping up is encouraged; a warlock of about 40 can solo it with Fear or {spell:710} and damage over time, a level 38 one brings a friend. The timer keeps running after the kill, so hand in at once. If time runs out, abandon the quest and take it from {npc:6546} again."] = "{npc:6546}은(는) {zone:1445} 한가운데, {zone:1413}에서 오는 길 남쪽이자 테라모어 남서쪽의 농장에 살고 있으며, 옆에 영혼의 치유사가 있습니다. 45레벨 악어인 붉은눈늪지악어가 바로 북동쪽의 개울을 순찰합니다. 지금 보주를 제출하세요. '오라힐 보주의 정화'는 40레벨까지 기다립니다. 수락하기 전에 그녀의 우리 주변의 거미와 악어를 정리하세요. 수락하면 3분 타이머가 시작되고, 그녀가 우리로 걸어가 {npc:6549}을(를) 풀어놓습니다. 정예(40레벨)이므로 파티를 권장합니다. 40레벨쯤의 흑마법사는 공포나 {spell:710}와(과) 지속 피해로 혼자 잡을 수 있고, 38레벨이라면 친구를 데려가세요. 처치한 뒤에도 타이머는 계속 흐르니 바로 제출하세요. 시간이 다 되면 퀘스트를 포기하고 {npc:6546}에게서 다시 받으세요.",
 
-	-- Step 10: The Orb of Dar'Orahil
+	-- Step 10: Return to Menara Voidrender
+	-- {npc:6266} Menara Voidrender
+	["Return to {npc:6266}"] = "",
+	-- {npc:6266} Menara Voidrender · {area:392} Ratchet
+	["Back to {npc:6266} in the tower above {area:392} with the cleansed orb."] = "",
+
+	-- Step 11: The Orb of Dar'Orahil
 	-- {item:15108} Orb of Dar'Orahil
 	["The {item:15108}"] = "{item:15108}",
-	-- {npc:6266} Menara Voidrender · {area:392} Ratchet · {item:15108} Orb of Dar'Orahil
-	["Back to {npc:6266} in the tower above {area:392} with the cleansed orb. On the felhound path, accept her last quest and wait beside her while she completes the {item:15108} (do not attack her: the quest log calls it a kill), then speak to her again and pick the off-hand orb or the staff."] = "정화된 보주를 가지고 {area:392} 위 탑의 {npc:6266}에게 돌아가십시오. 지옥사냥개 경로라면 그녀의 마지막 퀘스트를 수락하고 그녀가 {item:15108}을(를) 완성할 때까지 곁에서 기다린 뒤(공격하지 마십시오. 퀘스트 목록에는 처치로 표시됩니다), 다시 대화해 보조장비 보주나 지팡이를 고르십시오.",
+	-- {item:15108} Orb of Dar'Orahil
+	-- was: ["Back to {npc:6266} in the tower above {area:392} with the cleansed orb. On the felhound path, accept her last quest and wait beside her while she completes the {item:15108} (do not attack her: the quest log calls it a kill), then speak to her again and pick the off-hand orb or the staff."] = "정화된 보주를 가지고 {area:392} 위 탑의 {npc:6266}에게 돌아가십시오. 지옥사냥개 경로라면 그녀의 마지막 퀘스트를 수락하고 그녀가 {item:15108}을(를) 완성할 때까지 곁에서 기다린 뒤(공격하지 마십시오. 퀘스트 목록에는 처치로 표시됩니다), 다시 대화해 보조장비 보주나 지팡이를 고르십시오."
+	["On the felhound path, accept her last quest and wait beside her while she completes the {item:15108} (do not attack her: the quest log calls it a kill), then speak to her again and pick the off-hand orb or the staff."] = "",
 	-- {npc:6266} Menara Voidrender
 	["Wait beside {npc:6266} while she makes the orb"] = "{npc:6266}이(가) 구슬을 만드는 동안 곁에서 기다리세요",
 
-	-- Step 11: The Orb of Noh'Orahil
+	-- Step 12: The Orb of Noh'Orahil
 	-- {item:15107} Orb of Noh'Orahil
 	["The {item:15107}"] = "{item:15107}",
 	-- {npc:6266} Menara Voidrender · {item:15107} Orb of Noh'Orahil
 	["On the infernal path, accept her last quest and wait beside {npc:6266} while she completes the {item:15107}, then speak to her again and pick the off-hand orb or the staff."] = "지옥불정령 경로라면 그녀의 마지막 퀘스트를 수락하고 {npc:6266}이(가) {item:15107}을(를) 완성할 때까지 곁에서 기다린 뒤, 다시 대화해 보조장비 보주나 지팡이를 고르십시오.",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
+	-- ["Back to {npc:6266} in the tower above {area:392} with the cleansed orb. On the felhound path, accept her last quest and wait beside her while she completes the {item:15108} (do not attack her: the quest log calls it a kill), then speak to her again and pick the off-hand orb or the staff."] = "정화된 보주를 가지고 {area:392} 위 탑의 {npc:6266}에게 돌아가십시오. 지옥사냥개 경로라면 그녀의 마지막 퀘스트를 수락하고 그녀가 {item:15108}을(를) 완성할 때까지 곁에서 기다린 뒤(공격하지 마십시오. 퀘스트 목록에는 처치로 표시됩니다), 다시 대화해 보조장비 보주나 지팡이를 고르십시오.",
 	-- ["The demons of {area:602}, in southern {zone:1443}, have all you need. Burning Blade Summoners carry the {item:7291}. On the felhound path, use the {item:12647} on a {npc:4678}, a felhound, and kill it for its spirit; on the infernal path, use the {item:12646} on a {npc:4676} and kill it."] = "{zone:1443} 남부 {area:602}의 악마들에게서 필요한 것을 모두 얻을 수 있습니다. 불타는칼날단 소환사가 {item:7291}을(를) 가지고 있습니다. 지옥사냥개 경로라면 지옥사냥개인 {npc:4678}에게 {item:12647}을(를) 사용하고 처치해 영혼을 얻으십시오. 지옥불정령 경로라면 {npc:4676}에게 {item:12646}을(를) 사용하고 처치하십시오.",
 	-- ["Wait for the orb"] = "보주 기다리기",
 	-- ["{area:602} fills south-central {zone:1443}, east of {area:2408}. The Burning Blade Summoners (level 38-39, warlocks with imps) carry the {item:7291} every time. For the spirit, bring your demon to low health with your damage over time, then channel the ruby or the emerald on it and keep channelling while it dies, as with {spell:1120}: the gem does no damage of its own. The ruby works on the coven's felhounds: the two Mana Eaters (37-38) in the north, and the Mage Hunters (38) and Ley Hunters (39) further south. The emerald works on the Lesser Infernals (36-37, sixteen of them, fire-resistant)."] = "{area:602}은(는) {zone:1443} 중남부, {area:2408} 동쪽을 채웁니다. 불타는칼날단 소환사(38-39레벨, 임프 동반)는 {item:7291}을(를) 항상 지닙니다. 영혼은 지속 피해로 체력을 낮춘 뒤 루비나 에메랄드를 시전하고 죽는 동안 계속 유지하세요. {spell:1120}과(와) 같으며 보석 자체는 피해를 주지 않습니다. 루비는 공동의 지옥사냥개에 통합니다. 북쪽의 마나먹이 두 마리(37-38레벨)와 더 남쪽의 마법사사냥꾼(38), 지기사냥꾼(39)입니다. 에메랄드는 하급 인페르날(36-37레벨, 16마리, 불 저항)에 통합니다.",

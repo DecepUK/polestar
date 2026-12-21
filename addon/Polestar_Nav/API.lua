@@ -48,22 +48,33 @@ end
 -- way once that addon loads (Routing/PathGrid.lua EnsurePart).
 local enc = C_EncodingUtil
 local decodes = type(enc) == "table" and type(enc.DecodeBase64) == "function" and type(enc.DecompressString) == "function"
+local Backend = ns.Backend
 for map, D in pairs(type(PolestarPathData) == "table" and PolestarPathData or {}) do
 	local whole = decodes and type(D) == "table"
-	if whole and not D.part and type(D.packed) == "table" and type(D.counts) == "table" then
-		for field, want in pairs(D.counts) do
-			local n = 0
-			for _ in pairs(D.packed[field] or {}) do
-				n = n + 1
-			end
-			if n ~= want then
-				whole = false
-				break
+	if whole and not D.part then
+		if D.format == 6 and (type(D.packed) ~= "table" or type(D.packed.chunks) ~= "table") then
+			whole = false
+		end
+		if whole and type(D.packed) == "table" and type(D.counts) == "table" then
+			for field, want in pairs(D.counts) do
+				local n = 0
+				for _ in pairs(D.packed[field] or {}) do
+					n = n + 1
+				end
+				if n ~= want then
+					whole = false
+					break
+				end
 			end
 		end
 	end
+	if whole and Backend and Backend.ValidateMap and not Backend.ValidateMap(map, D) then
+		whole = false
+	end
 	if not whole then
 		PolestarPathData[map] = nil
+	elseif not D.part and Backend and Backend.InitMap then
+		Backend.InitMap(map, D)
 	end
 end
 

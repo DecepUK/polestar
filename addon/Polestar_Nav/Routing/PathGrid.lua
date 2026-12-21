@@ -7,8 +7,9 @@
 ---@class SPFNamespace
 local ns = select(2, ...)
 
--- Walking routes over a continent's collision map: HPA* between ADT-tile clusters, an 8 yd grid inside them,
--- then string-pulling so the drawn line is not jagged. FindMany resolves costs in one abstract Dijkstra.
+-- Walking routes over a continent's collision map: HPA* between ADT-tile clusters, a grid of the map's cells inside
+-- them (its header's `cells` per ADT tile: the shipped maps have 128, cells about 4.17 yd across), then string-pulling
+-- so the drawn line is not jagged. FindMany resolves costs in one abstract Dijkstra.
 -- Costs use the graph and local grid weights; smoothing changes only the drawing.
 -- Coordinates are UnitPosition's frame (x north, y west).
 -- A cell holds its base surface and, where surfaces overlap (a tunnel under a mountain, a city under ruins, both
@@ -166,41 +167,179 @@ end
 -- The directory is resident; a region's pages wait as one string in the map's part (Polestar_Nav itself for map
 -- 2991; tools/lib/nav/import-regions.js writes it: the fields' names, "packed.floor,localWalk.ground:", then each
 -- page as its field (1 byte, from 1), key (3), block count (1; 0 for a lone string) and each block's length (3)
--- before its bytes). The first page a walk needs from a region unpacks all of it into the map's page tables, the
--- same strings and block lists 0.4.2's region addons assigned, and drops the string (#3396).
-local function unpackRegion(D, blob)
-	local colon = string.find(blob, ":", 1, true)
-	if not colon then return end
+-- before its bytes). The first page a walk needs from a region unpacks it into the map's page tables while keeping
+-- the compact blob in D.regions so Rest/Idle can evict distant regions and re-unpack them later.
+Path.restRegions = 6
+Path.evictPerFrame = 2
+local regionState = { stamp = 0, clearers = {} }
+
+local function resolveRegionTables(D, blob, colon)
 	local tables = {}
 	for name in string.gmatch(string.sub(blob, 1, colon - 1), "[^,]+") do
 		local t = D
 		for part in string.gmatch(name, "[^.]+") do
 			t = type(t) == "table" and t[part] or nil
 		end
-		if type(t) ~= "table" then return end
+		if type(t) ~= "table" then return nil end
 		tables[#tables + 1] = t
 	end
-	local sub, pos, size = string.sub, colon + 1, #blob
-	while pos <= size do
-		local f, k1, k2, k3, n = byte(blob, pos, pos + 4)
+	return tables
+end
+
+local function unpackRegion(D, id, blob)
+	local unpacking = D.unpacking
+	local u = unpacking and unpacking[id]
+	if not u then
+		local colon = string.find(blob, ":", 1, true)
+		if not colon then return false end
+		local tables = resolveRegionTables(D, blob, colon)
+		if not tables then return false end
+		u = { blob = blob, tables = tables, pos = colon + 1, size = #blob }
+		if not unpacking then
+			unpacking = {}
+			D.unpacking = unpacking
+		end
+		unpacking[id] = u
+	end
+	local sub, tables, size = string.sub, u.tables, u.size
+	local b = u.blob
+	local step = 0
+	while u.pos <= size do
+		if step >= CHECK then
+			step = 0
+			slice()
+			if InCombatLockdown and InCombatLockdown() then return false end
+			if u.pos > size then break end
+		end
+		step = step + 1
+		local pos = u.pos
+		local f, k1, k2, k3, n = byte(b, pos, pos + 4)
 		pos = pos + 5
 		local value
 		if n == 0 then
-			local a, b, c = byte(blob, pos, pos + 2)
-			local len = (a * 256 + b) * 256 + c
-			value = sub(blob, pos + 3, pos + 2 + len)
+			local a, b0, c = byte(b, pos, pos + 2)
+			local len = (a * 256 + b0) * 256 + c
+			value = sub(b, pos + 3, pos + 2 + len)
 			pos = pos + 3 + len
 		else
 			value = {}
 			for i = 1, n do
-				local a, b, c = byte(blob, pos, pos + 2)
-				local len = (a * 256 + b) * 256 + c
-				value[i] = sub(blob, pos + 3, pos + 2 + len)
+				local a, b0, c = byte(b, pos, pos + 2)
+				local len = (a * 256 + b0) * 256 + c
+				value[i] = sub(b, pos + 3, pos + 2 + len)
 				pos = pos + 3 + len
 			end
 		end
 		tables[f][(k1 * 256 + k2) * 256 + k3] = value
+		u.pos = pos
 	end
+	if D.unpacking then D.unpacking[id] = nil end
+	regionState.stamp = regionState.stamp + 1
+	local unpacked = D.unpacked
+	if not unpacked then
+		unpacked = {}
+		D.unpacked = unpacked
+	end
+	unpacked[id] = regionState.stamp
+	return true
+end
+
+local function evictRegion(D, id)
+	local blob = D.regions and D.regions[id]
+	if type(blob) ~= "string" then
+		if D.unpacked then D.unpacked[id] = nil end
+		if D.unpacking then D.unpacking[id] = nil end
+		return
+	end
+	local colon = string.find(blob, ":", 1, true)
+	if not colon then return end
+	local tables = resolveRegionTables(D, blob, colon)
+	if not tables then return end
+	local floorTable, looseFloor = D.packed and D.packed.floor, D.floor
+	local pos, size = colon + 1, #blob
+	while pos <= size do
+		local f, k1, k2, k3, n = byte(blob, pos, pos + 4)
+		pos = pos + 5
+		local count = n == 0 and 1 or n
+		for _ = 1, count do
+			local a, b0, c = byte(blob, pos, pos + 2)
+			pos = pos + 3 + (a * 256 + b0) * 256 + c
+		end
+		local t = tables[f]
+		local key = (k1 * 256 + k2) * 256 + k3
+		if t == floorTable then
+			t[key] = id
+			if looseFloor then looseFloor[key] = nil end
+		else
+			t[key] = nil
+		end
+	end
+	if D.unpacked then D.unpacked[id] = nil end
+	if D.unpacking then D.unpacking[id] = nil end
+end
+
+local function compactDir(parent, field)
+	local t = parent and parent[field]
+	if type(t) == "table" and t.directory then
+		parent[field] = { detailMap = t.detailMap, directory = t.directory }
+	end
+end
+
+local function trimRegions(keep, limit)
+	if not PolestarPathData then return false end
+	if InCombatLockdown and InCombatLockdown() then return false end
+	local capped = type(limit) == "number" and limit > 0
+	local evicted = 0
+	for _, D in pairs(PolestarPathData) do
+		if type(D) == "table" and D.regions then
+			local unpacked, unpacking = D.unpacked, D.unpacking
+			if keep <= 0 then
+				if unpacking then
+					for id in pairs(unpacking) do
+						if capped and evicted >= limit then return true end
+						D.needsCompact = true
+						evictRegion(D, id)
+						evicted = evicted + 1
+					end
+				end
+				if unpacked then
+					for id in pairs(unpacked) do
+						if capped and evicted >= limit then return true end
+						D.needsCompact = true
+						evictRegion(D, id)
+						evicted = evicted + 1
+					end
+				end
+				if D.needsCompact and not (unpacking and next(unpacking) ~= nil) and not (unpacked and next(unpacked) ~= nil) then
+					D.needsCompact = nil
+					compactDir(D.localWalk, "ground")
+					compactDir(D.localWalk, "lines")
+					compactDir(D, "nativeTerrain")
+					compactDir(D, "obstructionBounds")
+					compactDir(D, "astraSurfaces")
+					compactDir(D, "approachLines")
+					compactDir(D, "solidColumns")
+					compactDir(D, "terminalGround")
+					compactDir(D, "passages")
+				end
+			elseif unpacked then
+				local ids = {}
+				for id in pairs(unpacked) do
+					ids[#ids + 1] = id
+				end
+				if #ids > keep then
+					table.sort(ids, function(a, b) return unpacked[a] < unpacked[b] end)
+					local excess = #ids - keep
+					for i = 1, excess do
+						if capped and evicted >= limit then return true end
+						evictRegion(D, ids[i])
+						evicted = evicted + 1
+					end
+				end
+			end
+		end
+	end
+	return false
 end
 
 -- A promised page unavailable in combat is not absent terrain: a later request retries it. Regions unpack only out
@@ -211,8 +350,12 @@ local function loadRegion(map, id)
 	local regions = D and D.regions
 	local blob = regions and regions[id]
 	if type(blob) ~= "string" then return end
-	regions[id] = nil
-	unpackRegion(D, blob)
+	if D.unpacked and D.unpacked[id] and not (D.unpacking and D.unpacking[id]) then
+		regionState.stamp = regionState.stamp + 1
+		D.unpacked[id] = regionState.stamp
+		return
+	end
+	unpackRegion(D, id, blob)
 end
 local unavailablePages = 0
 local function regionPage(t, key)
@@ -253,25 +396,43 @@ local function unpackField(data, field, key)
 	if type(blocks) == "number" then
 		loadRegion(data.detailMap, blocks)
 		blocks = data.packed[field][key]
-		if type(blocks) ~= "table" then return nil end
+		if type(blocks) ~= "table" and type(blocks) ~= "string" then return nil end
 	end
 	if not blocks then
 		return nil
 	end
-	local chunks = #blocks > 1 and {} or nil
 	local raw
-	for i, block in ipairs(blocks) do
+	if type(blocks) == "string" then
 		slice()
+		local compressed = data.blocks == "zlib" and blocks or C_EncodingUtil.DecodeBase64(blocks)
+		raw = compressed and C_EncodingUtil.DecompressString(compressed, Enum.CompressionMethod.Zlib)
+		if not raw then
+			return nil
+		end
+		loose[key] = raw
+		slice()
+		return raw
+	end
+	if type(blocks) ~= "table" then
+		return nil
+	end
+	local chunks = #blocks > 1 and {} or nil
+	for i, block in ipairs(blocks) do
+		if i == 1 then slice() end
 		-- Maps format 5 may carry the zlib bytes themselves (D.blocks == "zlib") instead of base64.
 		local compressed = data.blocks == "zlib" and block or C_EncodingUtil.DecodeBase64(block)
 		raw = compressed and C_EncodingUtil.DecompressString(compressed, Enum.CompressionMethod.Zlib)
 		if not raw then
 			return nil
 		end
-		if chunks then chunks[i] = raw end
+		if chunks then
+			chunks[i] = raw
+			slice()
+		end
 	end
 	raw = chunks and table.concat(chunks) or raw or ""
 	loose[key] = raw
+	if not chunks then slice() end
 	return raw
 end
 
@@ -317,6 +478,7 @@ local function State(map)
 			nodes = {}, -- [k] = entrance ids (k * 4096 + i); each one's cell, layer and component are read from the graph
 			-- string (metadata)
 			adj = {}, -- [k][i + 1] = the position of entrance i's first edge record in the cluster's graph string (edges)
+			inbound = {}, -- [k][id] = the edges into cluster k's entrance id: { from id, record position, ... } (inbound)
 			ends = {}, -- bounded local connections, shared by successive endpoint batches
 			endCount = 0,
 		}
@@ -775,6 +937,18 @@ local function decodeGrid(st, k)
 			end
 		end
 	end
+	decodeHeights(st, V, Z, height)
+	-- Two open steps can rise too far for their diagonal (#4851). Keep the bend
+	-- when both legs are walkable on dry ground. Explicit links stay open.
+	local rise = st.cs * 1.19175359 -- tan(50 degrees)
+	local diagonalRise = rise * sqrt(2)
+	local function keepBend(i, j, viaX, viaY)
+		local x, y = i + C, j - C
+		-- Beside water, dry sight checks the original step flags separately.
+		if V[i] ~= 1 or V[j] ~= 1 or V[x] == 2 or V[y] == 2 then return false end
+		return (viaX and abs(Z[i] - Z[x]) <= rise and abs(Z[x] - Z[j]) <= rise)
+			or (viaY and abs(Z[i] - Z[y]) <= rise and abs(Z[y] - Z[j]) <= rise)
+	end
 	-- M[i] packs the open moves (1 = +x, 2 = +y, 4 = +x+y, 8 = +x-y) over the data flags * 16.
 	-- Descending cells let diagonals reuse their forward neighbours' decoded moves in the same pass.
 	for a = N - 1, 0, -1 do
@@ -793,27 +967,26 @@ local function decodeGrid(st, k)
 		end
 		-- Diagonals: either L-shaped detour open, or an explicit link.
 		if a + C < N and V[i] ~= 0 then
-			if
-				ly < C - 1
-				and V[i + C + 1] ~= 0
-				and ((M[i] % 2 == 1 and M[i + C] % 4 >= 2) or (M[i] % 4 >= 2 and M[i + 1] % 2 == 1) or f % 8 >= 4)
-			then
-				M[i] = M[i] + 4
+			local j = i + C + 1
+			if ly < C - 1 and V[j] ~= 0 then
+				local viaX = M[i] % 2 == 1 and M[i + C] % 4 >= 2
+				local viaY = M[i] % 4 >= 2 and M[i + 1] % 2 == 1
+				local bend = abs(Z[j] - Z[i]) > diagonalRise and keepBend(i, j, viaX, viaY)
+				if f % 8 >= 4 or ((viaX or viaY) and not bend) then
+					M[i] = M[i] + 4
+				end
 			end
-			if
-				ly > 0
-				and V[i + C - 1] ~= 0
-				and (
-					(M[i] % 2 == 1 and M[i + C - 1] % 4 >= 2)
-					or (V[i - 1] ~= 0 and M[i - 1] % 64 < 32 and M[i - 1] % 32 < 16)
-					or f >= 8
-				)
-			then
-				M[i] = M[i] + 8
+			j = i + C - 1
+			if ly > 0 and V[j] ~= 0 then
+				local viaX = M[i] % 2 == 1 and M[j] % 4 >= 2
+				local viaY = V[i - 1] ~= 0 and M[i - 1] % 64 < 32 and M[i - 1] % 32 < 16
+				local bend = abs(Z[j] - Z[i]) > diagonalRise and keepBend(i, j, viaX, viaY)
+				if f >= 8 or ((viaX or viaY) and not bend) then
+					M[i] = M[i] + 8
+				end
 			end
 		end
 	end
-	decodeHeights(st, V, Z, height)
 	for i = 1, N do
 		if i % 1024 == 0 then
 			slice()
@@ -1188,7 +1361,7 @@ local function trimGraphs(limit)
 			owner.D.graph[oldest + 1] = nil
 		end
 		graphKB = graphKB - owner.graphSize[oldest]
-		owner.nodes[oldest], owner.graphUsed[oldest], owner.graphSize[oldest] = nil, nil, nil
+		owner.nodes[oldest], owner.graphUsed[oldest], owner.graphSize[oldest], owner.inbound[oldest] = nil, nil, nil, nil
 	end
 end
 
@@ -1271,6 +1444,52 @@ local function edgeValue(st, s, pos, i)
 		return num(s, pos + 3 * i, 3)
 	end
 	return num(s, pos + 1 + 2 * i, 2)
+end
+
+-- The edges into cluster k's entrances, for a search walked backwards from its goal: [id] = { from id, record
+-- position in the from cluster's graph string, ... }. An edge's walk can be one way (a drop: no edge back up it), so
+-- a backwards search reads the edges into a node at their own price, never its edges out. Edges reach the next
+-- cluster at most, so k and its eight neighbours hold them all. Kept with k's graph and evicted with it; a
+-- record's position stays where it was when its cluster is decoded again.
+local function inbound(st, k)
+	local into = st.inbound[k]
+	if into then
+		return into
+	end
+	into = {}
+	local count = 0
+	for dx = -1, 1 do
+		for dy = -1, 1 do
+			slice()
+			local j = k + dx * st.ny + dy
+			if j >= 0 then
+				for _, a in ipairs(nodesOf(st, j)) do
+					local s, pos, n, width = edges(st, a)
+					for _ = 1, n do
+						local v = edgeTarget(st, s, pos, j)
+						if floor(v / 4096) == k then
+							local list = into[v]
+							if not list then
+								list = {}
+								into[v] = list
+							end
+							list[#list + 1], list[#list + 2] = a, pos
+							count = count + 1
+						end
+						pos = pos + width
+					end
+				end
+			end
+		end
+	end
+	-- Its neighbours' graphs may have evicted k's; held with it, counted in its size.
+	nodesOf(st, k)
+	if st.graphSize[k] then
+		local kb = (count * 32 + 64) / 1024
+		st.graphSize[k], graphKB = st.graphSize[k] + kb, graphKB + kb
+		st.inbound[k] = into
+	end
+	return into
 end
 
 -- An entrance's node in its cluster.
@@ -1579,11 +1798,12 @@ end
 -- Sparse points on fixed collision faces, not filled boxes or extra walking edges.
 -- Each point is indexed in every cluster within shoulder reach. Visit only clusters
 -- crossed by the actual chord; no grid decode, even for a long line across tiles.
-local function solidSweep(bins, x0, y0, ny, x, y, z, X, Y, Z)
+local function solidSweep(bins, x0, y0, ny, x, y, z, X, Y, Z, band)
 	local r, c = floor((x-x0)/TILE), floor((y-y0)/TILE)
 	local R, C = floor((X-x0)/TILE), floor((Y-y0)/TILE)
 	local points = bins[r*ny+c]
 	if r == R and c == C and not points then return false end
+	local low, high = .29 - (band or 0), 1.95 + (band or 0)
 	local dx, dy, dz = X-x, Y-y, Z-z
 	local ds = dx*dx + dy*dy
 	local sx, sy = dx >= 0 and 1 or -1, dy >= 0 and 1 or -1
@@ -1596,7 +1816,7 @@ local function solidSweep(bins, x0, y0, ny, x, y, z, X, Y, Z)
 				u, v = u-t*dx, v-t*dy
 				-- Inscribed shoulder disc minus source/coordinate rounding; ignore
 				-- toe-only contacts and points above the body or on another deck.
-				if h > .29 and h < 1.95 and u*u+v*v < .454^2 then return true end
+				if h > low and h < high and u*u+v*v < .454^2 then return true end
 			end
 		end
 		if r == R and c == C then return false end
@@ -1616,10 +1836,10 @@ end
 -- following the surface from node to node, so it cannot jump between floors. With limit (a map with classes), every
 -- node crossed must also cost no more than limit (Costs.Mult for profile in style, times dangerAt(k, node) when
 -- given: smooth's zone danger) and, unless hostileOK, carry no hub bit hb (the one hostile to profile; nil for none).
-local function sight(st, P, a, b, water, limit, profile, hb, hostileOK, style, dangerAt, sample)
+local function sight(st, P, a, b, water, limit, profile, hb, hostileOK, style, dangerAt, sample, offset)
 	local ax, ay, bx, by = P.x[a], P.y[a], P.x[b], P.y[b]
 	local k, node = P.k[a], P.n[a]
-	if st.D.solidSamples and (st.D.solidSamples[k] or k ~= P.k[b] or (a == 1 and P.from) or (b == #P.x and P.to)) then
+	if not offset and st.D.solidSamples and (st.D.solidSamples[k] or k ~= P.k[b] or (a == 1 and P.from) or (b == #P.x and P.to)) then
 		local first, last = a == 1 and P.from, b == #P.x and P.to
 		if solidChord(st, first and first.x or st.x0+(ax+.5)*st.cs, first and first.y or st.y0+(ay+.5)*st.cs,
 			first and first.z or zOf(st.cl[k] or grid(st,k),node), last and last.x or st.x0+(bx+.5)*st.cs,
@@ -1628,15 +1848,27 @@ local function sight(st, P, a, b, water, limit, profile, hb, hostileOK, style, d
 	local dx, dy = bx - ax, by - ay
 	local sx, sy = dx > 0 and 1 or -1, dy > 0 and 1 or -1
 	local nx, ny = dx * sx, dy * sy
+	local ox, oy, vx, vy = 0, 0, nx, ny
+	if offset then
+		local first, last = a == 1 and P.from, b == #P.x and P.to
+		ox = first and ((first.x - st.x0) / st.cs - ax - .5) * sx or 0
+		oy = first and ((first.y - st.y0) / st.cs - ay - .5) * sy or 0
+		local ex = last and ((last.x - st.x0) / st.cs - bx - .5) * sx or 0
+		local ey = last and ((last.y - st.y0) / st.cs - by - .5) * sy or 0
+		-- An endpoint snapped from another cell has a separate approach.
+		local shift = max(abs(ox), abs(oy), abs(ex), abs(ey))
+		if shift < 1e-10 or shift > .5 + 1e-10 then return true end
+		vx, vy = nx + ex - ox, ny + ey - oy
+	end
 	local major = sample and max(nx, ny)
 	local scale = major and major > 0 and (nx * nx + ny * ny) / major
 	local x, y, ix, iy = ax, ay, 0, 0
 	while ix < nx or iy < ny do
 		tick()
-		-- Compare the next x and y boundary crossings: (0.5 + ix) / nx against (0.5 + iy) / ny.
-		local d = (1 + 2 * ix) * ny - (1 + 2 * iy) * nx
+		-- Compare the distances to the next two faces along this line.
+		local d = ix == nx and 1 or iy == ny and -1 or (.5 + ix - ox) * vy - (.5 + iy - oy) * vx
 		local mx, my = 0, 0
-		if d == 0 then -- through a corner
+		if abs(d) <= 1e-10 then -- through a corner
 			mx, my = sx, sy
 		elseif d < 0 then
 			mx = sx
@@ -1670,7 +1902,14 @@ local function sight(st, P, a, b, water, limit, profile, hb, hostileOK, style, d
 			end
 		end
 	end
-	return k == P.k[b] and node == P.n[b]
+	if k ~= P.k[b] or node ~= P.n[b] then return false end
+	-- The path keeps the player's start and the goal exactly. Their line
+	-- can clip the edge of a wall that the cell centres clear. Require
+	-- both traces to stay on the chosen floor before dropping a bend.
+	if not offset and not sample and nx > 0 and ny > 0 and ((a == 1 and P.from) or (b == #P.x and P.to)) then
+		return sight(st, P, a, b, water, limit, profile, hb, hostileOK, style, dangerAt, nil, true)
+	end
+	return true
 end
 
 -- A straight run of original graph edges already names its exact floor at every cell. A fresh
@@ -1710,7 +1949,7 @@ local function groundLine(st, P, keep, points)
 				for j = 1, i - 1 do out[j] = points[j] end
 			end
 			local t = prev / total
-			out[#out + 1] = { map = a.map, x = a.x + dx * t, y = a.y + dy * t, z = zp }
+			out[#out + 1] = { map = a.map, x = a.x + dx * t, y = a.y + dy * t, z = zp, covered = a.covered and b.covered }
 			anchor, za, lo, hi = prev, zp, -huge, huge
 		end
 		local ds = s - anchor
@@ -1789,8 +2028,9 @@ local INDOOR_CLASS, CITY_CLASS = Costs.CLASS.INDOOR, Costs.CLASS.CITY
 ---@param z2? number
 ---@param profile? string
 ---@param walls? boolean
+---@param visit? fun(k:number, node:number, class:number) internal cost check on decoded ground
 ---@return boolean?
-function Path.Sight(map, x1, y1, z1, x2, y2, z2, profile, walls)
+function Path.Sight(map, x1, y1, z1, x2, y2, z2, profile, walls, visit)
 	local st = states[map]
 	if not (st and x1 and y1 and z1 and x2 and y2) then
 		return nil
@@ -1813,6 +2053,7 @@ function Path.Sight(map, x1, y1, z1, x2, y2, z2, profile, walls)
 	end
 	local hb = profile == "Horde" and Costs.HUB_ALLIANCE or profile == "Alliance" and Costs.HUB_HORDE or nil
 	local classed = st.classed
+	if clear and classed and visit then visit(k, node, CLS[byte(st.cl[k].kind, node + 1)]) end
 	local dx, dy = tx - gx, ty - gy
 	local sx, sy = dx > 0 and 1 or -1, dy > 0 and 1 or -1
 	local nx, nyy = dx * sx, dy * sy
@@ -1841,6 +2082,7 @@ function Path.Sight(map, x1, y1, z1, x2, y2, z2, profile, walls)
 				clear = false
 			elseif classed then
 				local cb = CLS[byte(st.cl[k].kind, node + 1)]
+				if visit then visit(k, node, cb) end
 				local base = cb % 8
 				if (not walls and (base == INDOOR_CLASS or base == CITY_CLASS)) or (hb and cb % (hb + hb) >= hb) then
 					clear = false
@@ -1861,6 +2103,72 @@ function Path.Sight(map, x1, y1, z1, x2, y2, z2, profile, walls)
 	end
 	useClock = clock0
 	return clear
+end
+
+-- Trace the requested coordinates as well as Sight's line between cell centres.
+-- Stay on one dry level through each boundary, with the same step back. Each
+-- end must name a unique surface within the checked transfer's one-yard tolerance.
+local function pocketLine(st, a, b, profile, band)
+	local k, u = locate(st, a.x, a.y)
+	local j, v = locate(st, b.x, b.y)
+	if not k or j ~= k or u == v then return false end
+	if st.D.solidSamples and solidSweep(st.D.solidSamples, st.x0, st.y0, st.ny,
+		a.x,a.y,a.z,b.x,b.y,b.z,band) then return false end
+	-- Short arrival checks only inspect the nearest faces and floors.
+	-- Keep the retry on open ground throughout the walk. Include half a
+	-- surface cell as well as the player's width at a page boundary.
+	local side, pad = 100/3, .55 + 100/(3*64)
+	for r = floor(512 - (max(a.x,b.x)+pad)/side), floor(512 - (math.min(a.x,b.x)-pad)/side) do
+		for col = floor(512 - (max(a.y,b.y)+pad)/side), floor(512 - (math.min(a.y,b.y)-pad)/side) do
+			local key = r*1024+col
+			local faces, missing = regionPage(st.D.solidColumns, key)
+			if faces or missing then return false end
+			local decks, absent = regionPage(st.D.astraSurfaces, key)
+			if decks or absent then return false end
+		end
+	end
+	local c, cs = grid(st, k), st.cs
+	local zone = zoneAt(st, k, u)
+	if not c or not zone then return false end
+	local function anchor(cell, p)
+		local node, gap = standing(st, k, cell, p.z)
+		if not node or gap > 1 or snap(st, k, cell, p.x, p.y, p.z) ~= node then return end
+		if node ~= cell and byte(c.kind, cell+1) >= KINDS and abs(zOf(c, cell)-p.z) <= 1 then return end
+		local first, count = floorsOf(c, cell)
+		for n = first or 0, (first or 0) + count - 1 do
+			if n ~= node and abs(zOf(c, n)-p.z) <= 1 then return end
+		end
+		return node
+	end
+	local node, target = anchor(u, a), anchor(v, b)
+	if not node or not target then return false end
+	local x, y = (a.x-st.x0)/cs, (a.y-st.y0)/cs
+	local X, Y = (b.x-st.x0)/cs, (b.y-st.y0)/cs
+	local gx, gy, tx, ty = floor(x), floor(y), floor(X), floor(Y)
+	local dx, dy, dz = (b.x-a.x)/cs, (b.y-a.y)/cs, b.z-a.z
+	local sx, sy = dx > 0 and 1 or -1, dy > 0 and 1 or -1
+	local hb = profile == "Horde" and Costs.HUB_ALLIANCE or Costs.HUB_HORDE
+	local t = 0
+	while true do
+		local kind = byte(c.kind, node+1)
+		local cls, h = CLS[kind], zOf(c, node)
+		if VAL[kind] == 2 or cls % 8 > Costs.CLASS.GENTLE or cls % (2*hb) >= hb
+			or zoneAt(st, k, cellOf(st, k, node)) ~= zone then return false end
+		local fx = gx == tx and huge or (gx + (sx > 0 and 1 or 0) - x) / dx
+		local fy = gy == ty and huge or (gy + (sy > 0 and 1 or 0) - y) / dy
+		local stop = math.min(1, fx, fy)
+		-- Keep groundLine's three-yard height band over the whole interval.
+		if abs(h-a.z-t*dz) > band or abs(h-a.z-stop*dz) > band then return false end
+		if gx == tx and gy == ty then return node == target end
+		-- A rounded corner crossing still needs the diagonal step.
+		local mx, my = fx <= fy + 1e-10 and sx or 0, fy <= fx + 1e-10 and sy or 0
+		local nextK, n = neighbour(st, k, node, gx, gy, mx, my, false)
+		if nextK ~= k or abs(zOf(c, n)-h) > cs * sqrt(mx*mx + my*my) * 1.192 + 1 then return false end
+		local prevK, back = neighbour(st, k, n, gx+mx, gy+my, -mx, -my, false)
+		if prevK ~= k or back ~= node then return false end
+		gx, gy, node, t = gx+mx, gy+my, n, stop
+		tick()
+	end
 end
 
 -- Collapse a node path to its turns, then pull the string: from each anchor, the furthest turn in sight becomes the
@@ -1954,7 +2262,7 @@ local function smooth(st, P, profile, style, danger)
 					worstAt[filled], meanAt[filled], hostileAt[filled] = worst, length > 0 and cost / length + 1e-9 or m, hostile
 				end
 			end
-			if rides and blocked(p, q) then
+			if P.check and blocked(p, q) then
 				return false
 			end
 			local limit = classed and (past and meanAt[q] or worstAt[q]) or nil
@@ -2020,7 +2328,7 @@ end
 -- the pool at every rest, so every search grew its first trees new: rehashes of up to 32,768 keys inside one frame's
 -- slice); the newest of the others keep their trees (a walk asked again to the same goal reads its tree).
 Path.restTrees = 2
-local function Rest(release)
+local function Rest(release, limit)
 	for _, st in pairs(states) do
 		if st.D.packed then
 			st.D.grid, st.D.height, st.D.floor = {}, {}, {}
@@ -2053,11 +2361,20 @@ local function Rest(release)
 		end
 	end
 	trimGraphs(math.min(Path.graphRestKB or Path.graphKB, Path.graphKB))
+	local more = false
+	if limit ~= false then
+		more = trimRegions(Path.restRegions or 6, limit) and true or false
+		local B = ns.Backend
+		if B and B.OnRest and B.OnRest(release, limit) then
+			more = true
+		end
+	end
+	return more
 end
 
 -- Rested Path.restSeconds with no search (PathJobs.lua): drop decoded grids (but the one Path.SurfacesAt reads: the
 -- player's), the decoder's scratch and local trees as well; exact endpoint costs stay.
-local function Idle()
+local function Idle(limit)
 	spare = nil
 	for _, st in pairs(states) do
 		for _, entry in ipairs(st.endTrees or {}) do
@@ -2072,7 +2389,14 @@ local function Idle()
 			end
 		end
 	end
-	Rest()
+	Rest(nil, false)
+	for i = 1, #regionState.clearers do regionState.clearers[i]() end
+	local more = trimRegions(0, limit) and true or false
+	local B = ns.Backend
+	if B and B.OnIdle and B.OnIdle(limit) then
+		more = true
+	end
+	return more
 end
 
 local function Reset()
@@ -2087,6 +2411,12 @@ local function Reset()
 	states = {}
 	reader.st, reader.k, reader.use = nil, nil, nil
 	decodedKB, decodedCount, graphKB, spare = 0, 0, 0, nil
+	trimRegions(0)
+	for i = 1, #regionState.clearers do regionState.clearers[i]() end
+	local B = ns.Backend
+	if B and B.OnReset then
+		B.OnReset()
+	end
 end
 
 ---@param map number
@@ -2105,12 +2435,26 @@ function Path.Resident(map)
 	if not D then
 		return false
 	end
-	return not D.part or D.partReady == true or (type(D.packed) == "table" and type(D.packed.grid) == "table" and next(D.packed.grid) ~= nil)
+	if not D.part or D.partReady == true then
+		return true
+	end
+	if type(D.packed) ~= "table" then
+		return false
+	end
+	local t = D.format == 6 and D.packed.chunks or D.packed.grid
+	return type(t) == "table" and next(t) ~= nil
 end
 
 ---@param map number
 ---@return boolean
 function Path.IsLoaded(map)
+	local B = ns.Backend
+	if B and B.IsNav3D(map) then
+		local nb = B.ForMap(map)
+		if nb and nb.IsLoaded then
+			return nb.IsLoaded(map)
+		end
+	end
 	local data = Data(map)
 	local state = states[map]
 	return (state ~= nil and (state.decoded > 0 or next(state.graphUsed) ~= nil))
@@ -2124,6 +2468,8 @@ ns.PathGrid = {
 	Deadline = Deadline,
 	Expansions = Expansions,
 	State = State,
+	Whole = Whole,
+	EnsurePart = EnsurePart,
 	Classed = Classed,
 	surface = surface,
 	zOf = zOf,
@@ -2177,17 +2523,20 @@ ns.PathGrid = {
 	edges = edges,
 	edgeTarget = edgeTarget,
 	edgeValue = edgeValue,
+	inbound = inbound,
 	entrance = entrance,
 	locate = locate,
 	standing = standing,
 	snap = snap,
 	smooth = smooth,
 	groundLine = groundLine,
+	pocketLine = pocketLine,
 	unpackField = unpackField,
 	indexBytes = indexBytes,
 	Rest = Rest,
 	Idle = Idle,
 	Reset = Reset,
+	TrimRegions = trimRegions,
 	TILE = TILE,
 	SNAP = SNAP,
 	ZTOL = ZTOL,
@@ -2201,14 +2550,20 @@ do
 local floor,abs,min,max,sqrt=math.floor,math.abs,math.min,math.max,math.sqrt
 local unit=25/3
 local cache,key,slot={}, {},0
+regionState.clearers[#regionState.clearers + 1] = function() cache, key, slot = {}, {}, 0 end
 local function blob(t,k,parse)
  local encoded=regionPage(t,k); if not encoded then return end
  local found=cache[encoded]; if found then return found end
+ Path.Checkpoint()
+ found=cache[encoded]; if found then return found end
  local bytes=t.directory and encoded or C_EncodingUtil.DecodeBase64(encoded); if not bytes then return end
  local s=C_EncodingUtil.DecompressString(bytes,Enum.CompressionMethod.Zlib); if not s then return end
  if parse then s=parse(s) end
- slot=slot%6+1; if key[slot] then cache[key[slot]]=nil end; key[slot]=encoded; cache[encoded]=s; return s
+ slot=slot%6+1; if key[slot] then cache[key[slot]]=nil end; key[slot]=encoded; cache[encoded]=s
+ Path.Checkpoint()
+ return s
 end
+ns.PathGrid.blob = blob
 local function ground(d,r,c,warmOnly)
  if r<0 or c<0 or r>=4096 or c>=4096 then return end
  local tile=floor(r/64)*64+floor(c/64);local s
@@ -2248,21 +2603,113 @@ end
 local function traces(s)
  local out={}; for row in s:gmatch('[^\n]+') do local pts={}; local sep=row:find(':',1,true); local w=tonumber(row:sub(1,sep-1)); for x,y,h in row:sub(sep+1):gmatch('([%-%d.]+),([%-%d.]+),([%-%d.]+);') do pts[#pts+1]={tonumber(x),tonumber(y),tonumber(h)} end;out[#out+1]={w,pts} end;return out
 end
-local function projection(line,p,width)
- local best,at,bx,by,bz; for i=1,#line-1 do local a,b=line[i],line[i+1];local dx,dy=b[1]-a[1],b[2]-a[2];local dd=dx*dx+dy*dy; if dd>1e-10 then
- local t=max(0,min(1,((p.x-a[1])*dx+(p.y-a[2])*dy)/dd)); local x,y,z=a[1]+t*dx,a[2]+t*dy,a[3]+t*(b[3]-a[3]);local e=(x-p.x)^2+(y-p.y)^2
- if e<=(width+1e-7)^2 and abs(z-p.z)<=.35 and (not best or e<best) then best,at,bx,by,bz=e,i+t,x,y,z end end end
- return at,bx,by,bz
+local function onPiece(a, b, x, y, z, width)
+	if abs(x-a[1]) > abs(b[1]-a[1]) + width + 1e-7 or abs(y-a[2]) > abs(b[2]-a[2]) + width + 1e-7 then return end
+	local dx, dy = b[1] - a[1], b[2] - a[2]
+	local run = dx*dx + dy*dy
+	if run < 1e-10 then return end
+	local t = max(0, min(1, ((x-a[1])*dx + (y-a[2])*dy) / run))
+	local px, py, pz = a[1]+t*dx, a[2]+t*dy, a[3]+t*(b[3]-a[3])
+	local d = (px-x)^2 + (py-y)^2
+	if d <= (width+1e-7)^2 and abs(pz-z) <= .35 then return d, t, px, py, pz end
 end
+
+local function projection(line, p, width)
+	local best, at, bx, by, bz
+	for i = 1, #line - 1 do
+		local d, t, x, y, z = onPiece(line[i], line[i+1], p.x, p.y, p.z, width)
+		if d and (not best or d < best) then best, at, bx, by, bz = d, i+t, x, y, z end
+	end
+	return at, bx, by, bz
+end
+
+-- Within a surveyed doorway, only a straight piece qualifies. Both points
+-- must be on the same segment and its floor. A turn still needs its corner.
+function ns.doorSight(map, x, y, z, gx, gy, gz)
+	local doors = ns.doorways and ns.doorways[map]
+	if not doors then return false end
+	for _, door in ipairs(doors) do
+		for i = 1, #door.path - 1 do
+			local a, b = door.path[i], door.path[i+1]
+			if onPiece(a, b, x, y, z, door.width) and onPiece(a, b, gx, gy, gz, door.width) then return true end
+		end
+	end
+	return false
+end
+
+-- Keep both ends on one surveyed strip, including its turns in either direction.
+local function portion(map, path, width, a, b)
+	if not (a.z and b.z) then return end
+	local i, x, y, h = projection(path, a, width)
+	if not i then return end
+	local j, ex, ey, eh = projection(path, b, width)
+	if not j or abs(i-j) <= 1e-8 then return end
+	local line = { wet = 0 }
+	push(line, map, a.x, a.y, h)
+	push(line, map, x, y, h)
+	local step = i < j and 1 or -1
+	local k = i < j and floor(i) + 1 or math.ceil(i) - 1
+	while (j - k) * step > 0 do
+		push(line, map, path[k][1], path[k][2], path[k][3])
+		k = k + step
+	end
+	push(line, map, ex, ey, eh)
+	push(line, map, b.x, b.y, eh)
+	if #line >= 2 then return line end
+end
+
 local function bucket(x,y) return floor((17067-x)/64)*1024+floor((17067-y)/64) end
-local function strip(lines,map,a,b)
- if a.z==nil or b.z==nil then return end
- local rows=blob(lines,bucket(a.x,a.y),traces); if not rows then return end
- for _,row in ipairs(rows) do local w,l=row[1],row[2]; local i,x,y,h=projection(l,a,w); if i then local j,ex,ey,eh=projection(l,b,w); if j and abs(i-j)>1e-8 then
- local line={wet=0};push(line,map,a.x,a.y,h);push(line,map,x,y,h)
- if i<j then for k=floor(i)+1,math.ceil(j)-1 do push(line,map,l[k][1],l[k][2],l[k][3]) end else for k=math.ceil(i)-1,floor(j)+1,-1 do push(line,map,l[k][1],l[k][2],l[k][3]) end end
- push(line,map,ex,ey,eh);push(line,map,b.x,b.y,eh);if #line>=2 then return line,'strip' end end end end
+local function strip(lines, map, a, b)
+	if not (a.z and b.z) then return end
+	local rows = blob(lines, bucket(a.x, a.y), traces)
+	if not rows then return end
+	for _, row in ipairs(rows) do
+		local line = portion(map, row[2], row[1], a, b)
+		if line then return line, 'strip' end
+	end
 end
+
+-- A counter isn't a walkable destination. Even with reach, approach only a
+-- recorded target on that floor, from the last point on the customer side.
+local function counterStop(map, door, b)
+	if not (b.z and b.reach and b.reach > 0 and door.counter) then return end
+	local p = door.path[#door.path]
+	if (b.x-p[1])^2 + (b.y-p[2])^2 > b.reach^2 then return end
+	for _, q in ipairs(door.counter) do
+		if (b.x-q[1])^2 + (b.y-q[2])^2 <= door.width^2 and abs(b.z-q[3]) <= .35 then
+			return { map = map, x = p[1], y = p[2], z = p[3] }
+		end
+	end
+end
+
+-- An interior endpoint may join the graph only at this door's street end.
+-- Nearby points behind the entrance or on an overlapping level need a walk
+-- of their own. Further away, require the normal walk all the way to the door.
+function ns.doorWalk(map, a, b)
+	local doors = ns.doorways and ns.doorways[map]
+	if not doors or not (a.z or b.z) then return end
+	for _, door in ipairs(doors) do
+		local path, w = door.path, door.width
+		local stop = counterStop(map, door, b)
+		local dest = stop or b
+		local i = a.z and projection(path, a, w)
+		local j = dest.z and projection(path, dest, w)
+		if i and j then
+			return portion(map, path, w, a, dest), "local", stop
+		end
+		if (i or j) and (i or j) >= door.sill then
+			local anchor, sill, inside = path[1], path[door.sill], path[door.sill+1]
+			local q = i and b or a
+			local dx, dy = q.x - sill[1], q.y - sill[2]
+			if dx*dx + dy*dy < 32^2 and (not q.z or abs(q.z-anchor[3]) > .35
+				or dx*(inside[1]-sill[1]) + dy*(inside[2]-sill[2]) > 0) then return end
+			local p = { x = anchor[1], y = anchor[2], z = anchor[3] }
+			if i then return portion(map, path, w, a, p), "out" end
+			return portion(map, path, w, p, dest), "in", stop
+		end
+	end
+end
+
 -- Included inside LocalWalk.lua's private scope. Page offsets are zero based on disk.
 -- No joins across MCNK edges: the original chunks can have minute XY gaps.
 local quadUnit, chunkUnit = 25/6, 100/3
@@ -2298,8 +2745,8 @@ local function nativePage(map,x,y,warmOnly)
  local key=(floor(r/16)*64+floor(c/16))*16+floor(r%16/4)*4+floor(c%16/4)
  local s
  if warmOnly then s=cache[pages[key]] else s=blob(pages,key) end
- if not s then return end
- local off=word(s,1+2*(r%4*4+c%4));if off==0 then return end
+ if not s or #s<32 then return end
+ local off=word(s,1+2*(r%4*4+c%4));if off<32 or off+304>#s then return end
  local k=off+1;local nx=(512-r)*chunkUnit+signedWord(s,k)/8192;local wy=(512-c)*chunkUnit+signedWord(s,k+2)/8192;local z0=signedWord(s,k+4)
  return s,k,nx,wy,z0
 end
@@ -2327,7 +2774,7 @@ function Path.FootprintDrySight(map,x,y,z,gx,gy,gz)
  local mask=md and blob(md.terminalGround,key)
  if not mask or #mask<32 then return false end
  local offset=word(mask,1+2*(r%4*4+c%4))
- if offset==0 then return false end
+ if offset<32 then return false end
  local s,k,north,west,z0,maskAt
  if offset>=32768 then
   maskAt=offset-32768+1
@@ -2339,18 +2786,31 @@ function Path.FootprintDrySight(map,x,y,z,gx,gy,gz)
   north,west=(512-r)*chunkUnit+signedWord(s,k)/8192,(512-c)*chunkUnit+signedWord(s,k+2)/8192
   z0,maskAt=signedWord(s,k+4),k+6
  end
- if maskAt+7>#mask then return false end
+ if maskAt<33 or maskAt+7>#mask then return false end
  local ar,ac,br,bc=(north-x)/quadUnit,(west-y)/quadUnit,(north-gx)/quadUnit,(west-gy)/quadUnit
  -- .46 yd player half-width plus margin for source and coordinate rounding.
- local pad=.55/quadUnit
+ local pad=.55/quadUnit+1e-10 -- Count a touch on either side of a rounded boundary.
  local r0,c0=floor(min(ar,br)-pad),floor(min(ac,bc)-pad)
  local r1,c1=floor(max(ar,br)+pad),floor(max(ac,bc)+pad)
  if r0<0 or c0<0 or r1>7 or c1>7 then return false end
+ -- The bounding box already tests both grid axes. A missing quad must
+ -- also be clear of the swept square along the normal to the segment.
+ local dr,dc=br-ar,bc-ac
+ local reach=(.5+pad)*(abs(dr)+abs(dc))
+ local trimmed=false
  for row=r0,r1 do
   local bits=mask:byte(maskAt+row)
-  for col=c0,c1 do if floor(bits/2^col)%2==0 then return false end end
+  for col=c0,c1 do
+   if floor(bits/2^col)%2==0 then
+    if abs((row+.5-ar)*dc-(col+.5-ac)*dr)<=reach then return false end
+    trimmed=true
+   end
+  end
  end
  if abs(fanHeight(s,k,z0,ar,ac)-z)>.10 or abs(fanHeight(s,k,z0,br,bc)-gz)>.30 then return false end
+ if trimmed and (Path.FinalBodyBlocked(map,x,y,z,gx,gy,8,gz)
+   or Path.ContradictsPointFloor(map,x,y,z,gx,gy,gz)
+   or Path.OnSeparateLocalFloors(map,x,y,z,gx,gy,gz)) then return false end
  return ns.noNewTailVolume and ns.noNewTailVolume(map,{x=x,y=y,z=z},nil,{x=gx,y=gy,z=gz}) or false
 end
 function ns.nativeTerrainWalk(map,a,b,directOnly)
@@ -2446,7 +2906,7 @@ local function contact(a,b,x,y,z,X,Y,Z,e)
  t,u=slab(a.y,b.y,y-.46-e,Y+.46+e,t,u);if not t then return false end
  return slab(a.z,b.z,z-2-e,Z+.10+e,t,u)~=nil
 end
-function ns.noNewTailVolume(map,from,asked,landing)
+function ns.noNewTailVolume(map,from,asked,landing,band)
  if not (from.z and (not asked or asked.z) and landing.z) or (from.x-landing.x)^2+(from.y-landing.y)^2>64^2 then return false end
  local d=PolestarPathData and PolestarPathData[map];local bins=d and d.obstructionBounds;if not bins then return false end
  for r=floor(min(from.x,landing.x)/128),floor(max(from.x,landing.x)/128) do
@@ -2459,7 +2919,7 @@ function ns.noNewTailVolume(map,from,asked,landing)
     for j=1,#s,24 do
      local x,y,z,X,Y,Z=mm(s,j),mm(s,j+4),mm(s,j+8),mm(s,j+12),mm(s,j+16),mm(s,j+20)
      -- Outward vs inward margin covers milliyard quantisation and replay rounding.
-     if contact(from,landing,x,y,z,X,Y,Z,.003) and (not asked or not contact(from,asked,x,y,z,X,Y,Z,-.003)) then return false end
+     if contact(from,landing,x,y,z-(band or 0),X,Y,Z+(band or 0),.003) and (not asked or not contact(from,asked,x,y,z,X,Y,Z,-.003)) then return false end
      if asked and (j-1)%(24*64)==0 then ns.PathGrid.tick() end
     end
    end
@@ -2543,14 +3003,19 @@ local ns = select(2, ...)
 do
 local U, floor, abs, min, max = 25/24, math.floor, math.abs, math.min, math.max
 local last, cache, slots = 0, {}, {}
+regionState.clearers[#regionState.clearers + 1] = function() last, cache, slots = 0, {}, {} end
 local function block(data,r,c)
  if r<0 or c<0 or r>=32768 or c>=32768 then return end
  local text=regionPage(data,floor(r/32)*1024+floor(c/32));if not text then return end
  local v=cache[text];if v then return v end
+ ns.Path.Checkpoint()
+ v=cache[text];if v then return v end
  if not(C_EncodingUtil and C_EncodingUtil.DecodeBase64 and C_EncodingUtil.DecompressString and Enum and Enum.CompressionMethod) then unavailablePages=unavailablePages+1;return end
  local raw=data.directory and text or C_EncodingUtil.DecodeBase64(text);if not raw then unavailablePages=unavailablePages+1;return end
  v=C_EncodingUtil.DecompressString(raw,Enum.CompressionMethod.Zlib);if not v or #v==0 or #v%11~=0 then unavailablePages=unavailablePages+1;return end
- last=last%12+1;if slots[last] then cache[slots[last]]=nil end;slots[last],cache[text]=text,v;return v
+ last=last%12+1;if slots[last] then cache[slots[last]]=nil end;slots[last],cache[text]=text,v
+ ns.Path.Checkpoint()
+ return v
 end
 local function key(r,c,layer) return (r*32768+c)*32+layer end
 local function center(i) return (16384-i)*U end
@@ -2634,12 +3099,7 @@ end
 -- arrival sphere. Require connected patches on both decks across the same
 -- XY interval. Missing cells, an ambiguous height or a ramp are not a veto.
 local sheetMap,sheetX,sheetY,sheetZ,sheetGX,sheetGY,sheetGZ,sheetResult
-local function separateFloors(map,x,y,z,gx,gy,gz)
- if (x-gx)^2+(y-gy)^2<=.10^2 and abs(z-gz)<=.35 then return false end
- local md=PolestarPathData and PolestarPathData[map];local data=md and md.astraSurfaces
- if not data then return false end
- if sheetMap==data and sheetX==x and sheetY==y and sheetZ==z and sheetGX==gx and sheetGY==gy and sheetGZ==gz then return sheetResult end
- sheetMap,sheetX,sheetY,sheetZ,sheetGX,sheetGY,sheetGZ,sheetResult=data,x,y,z,gx,gy,gz,false
+local function separateFloors(data,map,x,y,z,gx,gy,gz)
  local ok,version,build=pcall(GetBuildInfo)
  -- These three maps have identical base terrain, placements and model geometry
  -- on both builds. Only reject a visit from the other deck; do not grant a walk.
@@ -2653,13 +3113,18 @@ local function separateFloors(map,x,y,z,gx,gy,gz)
  local endOnStart=traceSheets(data,a,b,start,nil,known)
  if not endOnStart or endOnStart.id==goal.id then return false end
  local otherStart,back=traceSheets(data,b,a,goal,endOnStart,known)
- sheetResult=otherStart~=nil and otherStart.id~=start.id and back.id==start.id
- return sheetResult
+ return otherStart~=nil and otherStart.id~=start.id and back.id==start.id
 end
-function ns.Path.OnSeparateLocalFloors(...)
+function ns.Path.OnSeparateLocalFloors(map,x,y,z,gx,gy,gz)
+ if (x-gx)^2+(y-gy)^2<=.10^2 and abs(z-gz)<=.35 then return false end
+ local md=PolestarPathData and PolestarPathData[map];local data=md and md.astraSurfaces
+ if not data then return false end
+ if sheetMap==data and sheetX==x and sheetY==y and sheetZ==z and sheetGX==gx and sheetGY==gy and sheetGZ==gz then return sheetResult end
+ -- Reading a surface can yield to another search. Publish only a completed check.
  local before=unavailablePages
- local result=separateFloors(...)
+ local result=separateFloors(data,map,x,y,z,gx,gy,gz)
  if before~=unavailablePages then sheetMap=nil;return true end
+ sheetMap,sheetX,sheetY,sheetZ,sheetGX,sheetGY,sheetGZ,sheetResult=data,x,y,z,gx,gy,gz,result
  return result
 end
 local function node(q) return {x=center(q.r),y=center(q.c),z=q.h,cell=q} end
@@ -2704,16 +3169,24 @@ end
 -- Veto only: the walking follower already chose this direction. Across the
 -- former arrival ring do not extend that bearing on a coarse graph alone.
 local oldMap,oldX,oldY,oldZ,oldGX,oldGY,oldGZ,lastClear
+regionState.clearers[#regionState.clearers + 1] = function() oldMap = nil end
 function ns.Path.FinalDrySight(map,x,y,z,gx,gy,gz)
  if not z or not gz or (x-gx)^2+(y-gy)^2>8^2 then return false end
  if map==oldMap and x==oldX and y==oldY and z==oldZ and gx==oldGX and gy==oldGY and gz==oldGZ then return lastClear end
- oldMap,oldX,oldY,oldZ,oldGX,oldGY,oldGZ,lastClear=map,x,y,z,gx,gy,gz,false
  local a,b={x=x,y=y,z=z},{x=gx,y=gy,z=gz}
+ if ns.doorSight(map,x,y,z,gx,gy,gz) then return not ns.Path.FinalBodyBlocked(map,x,y,z,gx,gy,8,gz) end
  local before=unavailablePages
+ local clear=true
  local line=ns.nativeTerrainWalk(map,a,b,true) or ns.astraSurfaceWalk(map,a,b,true)
- if not line then if before~=unavailablePages then oldMap=nil end;return false end
- for i=2,#line do if not ns.noNewTailVolume(map,line[i-1],nil,line[i]) then if before~=unavailablePages then oldMap=nil end;return false end end
- lastClear=true;return true
+ if not line then
+  clear=false
+ else
+  for i=2,#line do if not ns.noNewTailVolume(map,line[i-1],nil,line[i]) then clear=false;break end end
+ end
+ if before==unavailablePages then
+  oldMap,oldX,oldY,oldZ,oldGX,oldGY,oldGZ,lastClear=map,x,y,z,gx,gy,gz,clear
+ end
+ return clear
 end
 end
 
@@ -2722,11 +3195,16 @@ end
 do
 local ns=select(2,...);local abs,floor,min,sqrt=math.abs,math.floor,math.min,math.sqrt
 local function short(s,k) local a,b=s:byte(k,k+1);return ((b>=128 and b-256 or b)*256+a)/64 end
-local hot,page;local M,X,Y,Z,AX,AY,AZ,L,blocked;local hits,ex,ey={},{},{}
+local COL_SLOTS = 12
+local colCache, colUsed, colSlots, colCount, colClock = {}, {}, {}, 0, 0
+local M,X,Y,Z,AX,AY,AZ,L,blocked;local hits,ex,ey={},{},{}
+regionState.clearers[#regionState.clearers + 1] = function()
+ colCache, colUsed, colSlots, colCount, colClock = {}, {}, {}, 0, 0
+ M = nil
+end
 function ns.Path.FinalBodyBlocked(map,x,y,z,ax,ay,limit,az)
  if not z then return false end
  if M==map and X==x and Y==y and Z==z and AX==ax and AY==ay and AZ==az and L==limit then return blocked end
- M,X,Y,Z,AX,AY,AZ,L,blocked=map,x,y,z,ax,ay,az,limit,false
  local md=Data(map)
  -- The exact destination supplies both heights, even before a search warms its grid.
  -- Leave the player's directly observed position alone; test only the requested reach.
@@ -2735,40 +3213,62 @@ function ns.Path.FinalBodyBlocked(map,x,y,z,ax,ay,limit,az)
   local dd=dx*dx+dy*dy
   if dd>.10^2 then
    local t=dd>limit*limit and limit/sqrt(dd) or 1
-   if solidSweep(md.solidSamples,md.cx0*TILE,md.cy0*TILE,md.ny,x,y,z,x+t*dx,y+t*dy,z+t*(az-z)) then blocked=true;return true end
+   if solidSweep(md.solidSamples,md.cx0*TILE,md.cy0*TILE,md.ny,x,y,z,x+t*dx,y+t*dy,z+t*(az-z)) then
+    M,X,Y,Z,AX,AY,AZ,L,blocked=map,x,y,z,ax,ay,az,limit,true;return true
+   end
   end
  end
- local data=md and md.solidColumns;if not data then return false end
+ local data=md and md.solidColumns
+ if not data then M,X,Y,Z,AX,AY,AZ,L,blocked=map,x,y,z,ax,ay,az,limit,false;return false end
  local side=100/3;local r,c=floor(512-x/side),floor(512-y/side)
  local src,missing=regionPage(data,r*1024+c)
- if missing then M=nil;return true end
- if not src then return false end
- if src~=hot then
-  if not (C_EncodingUtil and C_EncodingUtil.DecodeBase64 and C_EncodingUtil.DecompressString and Enum and Enum.CompressionMethod) then M=nil;return true end
-  local raw=data.directory and src or C_EncodingUtil.DecodeBase64(src);if not raw then M=nil;return true end
-  local s=C_EncodingUtil.DecompressString(raw,Enum.CompressionMethod.Zlib);if not s or #s<18 or (#s-4)%14~=0 or #s>7172 then M=nil;return true end
-  page,hot=s,src
+ if missing then return true end
+ if not src then M,X,Y,Z,AX,AY,AZ,L,blocked=map,x,y,z,ax,ay,az,limit,false;return false end
+ local page=colCache[src]
+ if page then
+  colClock=colClock+1;colUsed[src]=colClock
+ else
+  if not (C_EncodingUtil and C_EncodingUtil.DecodeBase64 and C_EncodingUtil.DecompressString and Enum and Enum.CompressionMethod) then return true end
+  local raw=data.directory and src or C_EncodingUtil.DecodeBase64(src);if not raw then return true end
+  local s=C_EncodingUtil.DecompressString(raw,Enum.CompressionMethod.Zlib);if not s or #s<18 or (#s-4)%14~=0 or #s>7172 then return true end
+  colClock=colClock+1
+  if colCount<COL_SLOTS then
+   colCount=colCount+1;colSlots[colCount]=src
+  else
+   local drop,oldest=1,colUsed[colSlots[1]] or 0
+   for i=2,COL_SLOTS do
+    local u=colUsed[colSlots[i]] or 0
+    if u<oldest then drop,oldest=i,u end
+   end
+   local oldKey=colSlots[drop]
+   colCache[oldKey],colUsed[oldKey]=nil,nil
+   colSlots[drop]=src
+  end
+  colCache[src],colUsed[src],page=s,colClock,s
  end
  local a,b,c0,d=page:byte(1,4);local zref=(a+256*(b+256*(c0+256*(d>=128 and d-256 or d))))/64
- local dx,dy=ax-x,ay-y;local len=sqrt(dx*dx+dy*dy);if len<.12 then return false end;dx,dy=dx/len,dy/len
- local ahead=min(len,limit);x,y=x-(512-r)*side,y-(512-c)*side
+ local dx,dy=ax-x,ay-y;local len=sqrt(dx*dx+dy*dy)
+ if len<.12 then M,X,Y,Z,AX,AY,AZ,L,blocked=map,x,y,z,ax,ay,az,limit,false;return false end
+ dx,dy=dx/len,dy/len
+ local ahead=min(len,limit);local lx,ly=x-(512-r)*side,y-(512-c)*side
  local torso=z+1.0-zref;local n=0
  for k=5,#page,14 do
   local bx,by=short(page,k),short(page,k+2);local vx,vy=short(page,k+4)-bx,short(page,k+6)-by
   local den=dx*vy-dy*vx;local v2=vx*vx+vy*vy
   if den*den>.035*v2 then
-   local sx,sy=bx-x,by-y;local t=(sx*vy-sy*vx)/den;local u=(sx*dy-sy*dx)/den
+   local sx,sy=bx-lx,by-ly;local t=(sx*vy-sy*vx)/den;local u=(sx*dy-sy*dx)/den
    if t>.045 and t<ahead-.025 and u>0 and u<1 and min(u,1-u)^2*v2>.04^2 then
     local lo,hi,tip=short(page,k+8),short(page,k+10),short(page,k+12)
     -- Stay inside the original triangle, not its rounded edge.
     if torso>lo+(tip-lo)*u+.07 and torso<hi+(tip-hi)*u-.07 then
      local vl=sqrt(v2);local ux,uy=vx/vl,vy/vl
-     for j=1,n do local width=abs(t-hits[j]);if width>=.10 and width<=1.5 and abs(ux*ex[j]+uy*ey[j])>.985 then blocked=true;return true end end
+     for j=1,n do local width=abs(t-hits[j]);if width>=.10 and width<=1.5 and abs(ux*ex[j]+uy*ey[j])>.985 then M,X,Y,Z,AX,AY,AZ,L,blocked=map,x,y,z,ax,ay,az,limit,true;return true end end
      n=n+1;hits[n],ex[n],ey[n]=t,ux,uy
     end
    end
   end
  end
+ M,X,Y,Z,AX,AY,AZ,L,blocked=map,x,y,z,ax,ay,az,limit,false
  return false
 end
 end

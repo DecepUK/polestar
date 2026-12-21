@@ -137,12 +137,6 @@ function Riding.EffectiveCost(tier, factionID)
 	return effectiveCost(tier, factionID)
 end
 
-local function isHonored(factionID)
-	if not factionID then return false end
-	local standing = ns.Compat.GetFactionStanding(factionID)
-	return standing ~= nil and standing >= HONORED
-end
-
 ---------------------------------------------------------------------------
 -- Class routing  (tier 1 only)
 ---------------------------------------------------------------------------
@@ -155,6 +149,11 @@ local PALADIN_FINAL = 4486
 -- Class guide walks both (#2898).
 local DANITHA_REPORT, FORSAKEN_PALADIN_FINAL = 97022, 94971
 local FORSAKEN_WARHORSE_GUIDE = "forever/collectibles/mounts/horde/paladin-warhorse"
+local FELSTEED_SPELL, WARHORSE_SPELL = 5784, 13819
+
+local function knowsMount(C, spellID, english)
+	return (C.KnowsSpell and C.KnowsSpell(spellID, english)) or C.IsSpellKnown(spellID)
+end
 
 -- Returns (npc, factionID, classKind, guide) for class-mount routing at tier 1.
 -- classKind ("WARLOCK" | "PALADIN" | "PALADIN_FORSAKEN") signals free-mount
@@ -164,15 +163,15 @@ local function classRoute(class, faction, tier, race)
 	if tier ~= 1 then return nil end
 	local C = ns.Compat
 	if class == "WARLOCK" then
-		if not C.IsQuestCompleted(WARLOCK_FINAL) then
+		if not C.IsQuestCompleted(WARLOCK_FINAL) and not knowsMount(C, FELSTEED_SPELL, "Summon Felsteed") then
 			return STRAHAD, nil, "WARLOCK"
 		end
 	elseif class == "PALADIN" and faction == "Alliance" then
-		if not C.IsQuestCompleted(PALADIN_FINAL) then
+		if not C.IsQuestCompleted(PALADIN_FINAL) and not knowsMount(C, WARHORSE_SPELL, "Summon Warhorse") then
 			return GRAYSON, nil, "PALADIN"
 		end
 	elseif class == "PALADIN" and race == "Scourge" then
-		if not C.IsQuestCompleted(FORSAKEN_PALADIN_FINAL) then
+		if not C.IsQuestCompleted(FORSAKEN_PALADIN_FINAL) and not knowsMount(C, WARHORSE_SPELL, "Summon Warhorse") then
 			local reported = C.IsQuestCompleted(DANITHA_REPORT) or C.IsOnQuest(DANITHA_REPORT)
 			return reported and DANITHA or GAREN, nil, "PALADIN_FORSAKEN", FORSAKEN_WARHORSE_GUIDE
 		end

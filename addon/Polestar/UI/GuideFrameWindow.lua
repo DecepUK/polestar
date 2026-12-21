@@ -54,6 +54,8 @@ ns.UI.GuideFrame.Part(function(GF)
 		if not F then return end
 		local show = ns.Get("ui.shown") and not GF.RulesHide() and not ns.PauseHides("window")
 		F:SetShown(show and true or false)
+		-- Docked action buttons float again, or come back (QoL/Buttons.lua).
+		GF.DockFollow()
 	end
 
 	-- The toggle (/polestar, the key binding, the minimap button) inside, with
@@ -92,11 +94,16 @@ ns.UI.GuideFrame.Part(function(GF)
 		F:ClearAllPoints()
 		if type(pos) == "table" and type(pos[1]) == "number" and type(pos[2]) == "number" then
 			F:SetPoint(ns.Get("ui.growUp") and "BOTTOMLEFT" or "TOPLEFT", UIParent, "BOTTOMLEFT", pos[1], pos[2])
-		elseif ns.Get("ui.growUp") then
-			F:SetPoint("BOTTOMRIGHT", UIParent, "BOTTOMRIGHT", -64, 240)
 		else
-			F:SetPoint("TOPRIGHT", UIParent, "TOPRIGHT", -64, -240)
+			-- Blizzard measures the visible, default-position bars in UIParent units.
+			-- Keep the usual margin when they fit, otherwise leave a five-unit gap (#4428).
+			local width = EditModeUtil and EditModeUtil.GetRightActionBarWidth and EditModeUtil:GetRightActionBarWidth()
+			local inset = width and width > 0 and max(64, (width + 5) / F:GetScale()) or 64
+			local up = ns.Get("ui.growUp")
+			local corner = up and "BOTTOMRIGHT" or "TOPRIGHT"
+			F:SetPoint(corner, UIParent, corner, -inset, up and 240 or -240)
 		end
+		GF.DockFollow()
 	end
 
 	-- The corner exactly where the window stands: rounded, the re-pin would move
@@ -110,7 +117,8 @@ ns.UI.GuideFrame.Part(function(GF)
 
 	function GF.ApplyLock()
 		if not F then return end
-		grip:SetShown(not ns.Get("ui.locked"))
+		-- Super compact has no corner to spare for it.
+		grip:SetShown(not ns.Get("ui.locked") and not GF.Minimal())
 	end
 
 	function GF.ApplyWidth()
@@ -150,7 +158,12 @@ ns.UI.GuideFrame.Part(function(GF)
 			F:ClearAllPoints()
 			F:SetPoint(corner, UIParent, "BOTTOMLEFT", l * old / new, y * old / new)
 			ns.Set("ui.pos", { l * old / new, y * old / new })
+		elseif GF.live and not ns.Get("ui.pos") then
+			GF.ApplyPosition()
 		end
+		-- The docked action buttons' strip is in the buttons' scale, not the
+		-- window's (QoL/Buttons.lua, Buttons.DockHeight).
+		if GF.live and ns.QoL and ns.QoL.On("buttonDock") then GF.Layout() end
 		Theme.Refresh()
 	end
 
@@ -174,12 +187,29 @@ ns.UI.GuideFrame.Part(function(GF)
 		["ui.backing"] = function() GF.ApplyStyle() end,
 		["ui.locked"] = function() GF.ApplyLock() end,
 		["ui.compact"] = function() GF.ApplyCompact() end,
+		["ui.compactParty"] = function() GF.Layout() end,
+		-- A part compact mode leaves out comes back or goes (GF.CompactKeeps): drawn again, then laid out.
+		["ui.compactTip"] = function() GF.ApplyCompact() end,
+		["ui.compactUpNext"] = function() GF.ApplyCompact() end,
+		["ui.compactBefore"] = function() GF.ApplyCompact() end,
+		["ui.compactJourney"] = function() GF.ApplyCompact() end,
+		["ui.compactAlong"] = function() GF.ApplyCompact() end,
+		["ui.compactXp"] = function() GF.ApplyCompact() end,
+		["ui.compactThen"] = function() GF.ApplyCompact() end,
+		-- The bars and the band go or come back (ApplyStyle), the grip with them (ApplyLock).
+		["ui.minimal"] = function() GF.ApplyStyle(); GF.ApplyLock(); GF.ApplyCompact() end,
+		["ui.minimalPill"] = function() GF.ApplyStyle(); GF.ApplyCompact() end,
+		["ui.minimalDetailTip"] = function() GF.Render(); GF.Layout() end,
+		["ui.minimalGoals"] = function() GF.Render(); GF.Layout() end,
+		["ui.minimalPanels"] = function() GF.Layout() end,
+		-- A part hidden or shown again (While you're here fills again: GF.FillHere).
+		["ui.minimalOrder"] = function() GF.Render(); GF.Layout() end,
 		["ui.width"] = function() GF.ApplyWidth() end,
 		-- With Grow upward the room above the bottom edge sets the window's height.
 		["ui.pos"] = function() GF.ApplyPosition(); if ns.Get("ui.growUp") or ns.Get("ui.heightMode") == "auto" then GF.Layout() end end,
 		-- Re-pin by the other corner where the window stands now, so it does not jump.
-		["ui.growUp"] = function() GF.SavePosition(); GF.Layout() end,
-		["ui.barsBottom"] = function() GF.Layout() end,
+		["ui.growUp"] = function() GF.SavePosition(); GF.ApplyStyle() end,
+		["ui.barsBottom"] = function() GF.ApplyStyle() end,
 		["ui.upcoming"] = function() GF.Render() end,
 		["ui.upcomingOpen"] = function() GF.Render() end,
 		["ui.showNotes"] = function() GF.Render() end,
@@ -205,11 +235,12 @@ ns.UI.GuideFrame.Part(function(GF)
 	-- nav.nearbyButton and the menu's own: Settings, Quick settings, Hand in,
 	-- Choose guide); off, the guide menu has them. Skip sits left of the last.
 	function GF.ApplyHeader()
-		nav.Lookup:SetShown(GF.On("lookupButton"))
-		nav.Nearby:SetShown(ns.Get("nav.nearbyButton") ~= false)
+		local lite = ns.LiteMode and ns.LiteMode()
+		nav.Lookup:SetShown(not lite and GF.On("lookupButton"))
+		nav.Nearby:SetShown(not lite and ns.Get("nav.nearbyButton") ~= false)
 		nav.Settings:SetShown(GF.On("settingsButton"))
 		nav.QuickSettings:SetShown(UI.QuickSettings ~= nil and GF.On("quickSettingsButton"))
-		nav.HandIn:SetShown(GF.On("handInButton"))
+		nav.HandIn:SetShown(not lite and GF.On("handInButton"))
 		nav.ChooseGuide:SetShown(GF.On("chooseGuideButton"))
 		anchorSkip()
 	end
@@ -242,15 +273,21 @@ ns.UI.GuideFrame.Part(function(GF)
 	end
 
 	-- No part of a copy takes a click, the wheel or the pointer; its frame keeps
-	-- the hover alone (the window's look under the cursor). After every draw:
-	-- rows, tabs and lines are made as they are first needed.
+	-- the hover alone (the window's look under the cursor), unless GF.noMouse is
+	-- set (a miniature inside a clickable card), in which case F itself stays
+	-- mouse-off too. After every draw: rows, tabs and lines are made as they are
+	-- first needed.
 	function GF.MouseOff()
 		local function off(f)
 			f:EnableMouse(false)
 			f:EnableMouseWheel(false)
-			for _, c in ipairs({ f:GetChildren() }) do off(c) end
+			for i = 1, f:GetNumChildren() do off((select(i, f:GetChildren()))) end
 		end
-		for _, c in ipairs({ F:GetChildren() }) do off(c) end
+		if GF.noMouse then
+			off(F)
+		else
+			for i = 1, F:GetNumChildren() do off((select(i, F:GetChildren()))) end
+		end
 	end
 
 	---------------------------------------------------------------------------
@@ -259,8 +296,19 @@ ns.UI.GuideFrame.Part(function(GF)
 
 	local savePosition = GF.SavePosition
 
+	-- While the window is dragged, docked action buttons follow it each
+	-- frame (QoL/Buttons.lua): out of combat, where they may move.
+	local follow
+	local function dragStart()
+		if not (ns.QoL and ns.QoL.On("buttonDock")) then return end
+		follow = follow or CreateFrame("Frame")
+		follow:SetScript("OnUpdate", ns.Safe(function() ns.Fire("GUIDE_WINDOW_PLACED", true) end))
+	end
+
 	-- After a move (ns.DragWindow, which the bars and the foot carry): the spot kept.
 	local function dragStop()
+		if follow then follow:SetScript("OnUpdate", nil) end
+		GF.DockFollow()
 		savePosition()
 		-- The class quest card on the window flips below it when there is no room above.
 		if UI.ClassToast and UI.ClassToast.Place then UI.ClassToast.Place(false) end
@@ -351,7 +399,18 @@ ns.UI.GuideFrame.Part(function(GF)
 	end
 	-- The live window's settings, fights and visits (a copy's host draws it anew).
 	if GF.live then
+		local function placeDefault()
+			if F and not ns.Get("ui.pos") then GF.ApplyPosition() end
+		end
+		-- The bars may still be laying out at login or when a setting changes.
+		local function afterBars()
+			if not ns.Get("ui.pos") then ns.After(0, placeDefault) end
+		end
+		ns.RegisterEvent("PLAYER_ENTERING_WORLD", afterBars)
 		ns.OnLogin(function()
+			if EventRegistry and EventRegistry.RegisterCallback then
+				EventRegistry:RegisterCallback("ActionBarShownSettingUpdated", afterBars, GF)
+			end
 			inCombat = combatNow()
 			applyAll()
 			GF.Render()
@@ -360,24 +419,87 @@ ns.UI.GuideFrame.Part(function(GF)
 		-- the restyle and its layout when the change settles. The theme's live
 		-- repaint paints the ground's every-window opacity and colours itself.
 		local LIVE = { ["guideWindow.bgOpacity"] = true, ["guideWindow.bgColor"] = true }
-		ns.On("SETTING_CHANGED", function(path)
+		local LOOK_COVERS = {
+			["ui.bgOpacity"] = true, ["ui.style"] = true, ["ui.barShown"] = true, ["ui.backing"] = true,
+			["ui.opacity"] = true, ["ui.upcoming"] = true, ["ui.upcomingOpen"] = true,
+			["ui.showNotes"] = true, ["ui.newInForever"] = true, ["ui.font"] = true,
+		}
+		-- Handlers that read frame geometry or write coupled settings/state run
+		-- immediately in write order rather than being reordered at batch end.
+		local IMMEDIATE = {
+			["ui.pos"] = true, ["ui.scale"] = true, ["ui.growUp"] = true,
+			["ui.maxHeight"] = true, ["ui.heightMode"] = true, ["ui.shown"] = true,
+		}
+		local batchPending = { any = false, all = nil, look = false, paths = {} }
+		local function applyAllSetting(path)
+			-- Every setting at once (a profile switch, Reset all): what each
+			-- one's own change does above, the step's tip as the profile starts
+			-- it and the card read afresh included.
+			applyAll()
+			GF.SetTipOpen(ns.Get("ui.notesOpen") and true or false)
+			resetModel()
+			if path == "" then GF.ApplyLook() end
+			GF.Render()
+		end
+		if Theme.OnBatchEnd then
+			Theme.OnBatchEnd(function()
+				if not batchPending.any then return end
+				local all, look = batchPending.all, batchPending.look
+				batchPending.any, batchPending.all, batchPending.look = false, nil, false
+				local paths = batchPending.paths
+				if not F then
+					for p in pairs(paths) do paths[p] = nil end
+					return
+				end
+				if all then
+					for p in pairs(paths) do paths[p] = nil end
+					applyAllSetting(all)
+					if look and all ~= "" then GF.ApplyLook() end
+					return
+				end
+				for p in pairs(paths) do
+					paths[p] = nil
+					if not (look and LOOK_COVERS[p]) then
+						local fn = APPLY[p]
+						if fn then fn() end
+					end
+				end
+				if look then GF.ApplyLook() end
+			end)
+		end
+		ns.On("SETTING_CHANGED", function(path, _, reason)
 			if not F then return end
+			if path == "" and reason == "mode" then
+				-- Switching Full <-> Lite does not change skin, scale, position
+				-- or look settings: only header buttons, visibility and content.
+				GF.ApplyHeader()
+				GF.ApplyVisibility()
+				GF.Render()
+				return
+			end
 			if ns.SettingLive() then
 				if LIVE[path] then return GF.ApplyGround() end
 				if Theme.LivePaints(path) then return end
 			end
 			local fn = APPLY[path]
+			if Theme.IsBatching and Theme.IsBatching() then
+				if fn then
+					if IMMEDIATE[path] then return fn() end
+					batchPending.paths[path] = true
+					batchPending.any = true
+				elseif path == "" or path == "ui" then
+					if batchPending.all ~= "" then batchPending.all = path end
+					batchPending.any = true
+				elseif path == "guideWindow" or (type(path) == "string" and path:sub(1, 12) == "guideWindow.") then
+					batchPending.look = true
+					batchPending.any = true
+				end
+				return
+			end
 			if fn then
 				fn()
 			elseif path == "" or path == "ui" then
-				-- Every setting at once (a profile switch, Reset all): what each
-				-- one's own change does above, the step's tip as the profile starts
-				-- it and the card read afresh included.
-				applyAll()
-				GF.SetTipOpen(ns.Get("ui.notesOpen") and true or false)
-				resetModel()
-				if path == "" then GF.ApplyLook() end
-				GF.Render()
+				applyAllSetting(path)
 			elseif path == "guideWindow" then
 				GF.ApplyLook()
 			elseif type(path) == "string" and path:sub(1, 12) == "guideWindow." then
@@ -489,7 +611,7 @@ ns.UI.GuideFrame.Part(function(GF)
 	end
 
 	GF.ApplyAll = applyAll
-	GF.DragStop, GF.ResizeStart, GF.ResizeStop = dragStop, resizeStart, resizeStop
+	GF.DragStart, GF.DragStop, GF.ResizeStart, GF.ResizeStop = dragStart, dragStop, resizeStart, resizeStop
 
 	-- In a fight now (PLAYER_REGEN_*).
 	function GF.InCombat() return inCombat end

@@ -195,6 +195,8 @@ return {
 	-- Step 33: Scarab Gong
 	-- {object:180717} Scarab Gong · {area:3428} Ahn'Qiraj · {npc:15693} Jonathan the Revelator · {quest:8745} Treasure of the Timeless One
 	["{object:180717} hangs before the gates of {area:3428}. {npc:15693} appears beside it once the gong has been rung, with {quest:8745}: a weapon and 200 reputation."] = "{object:180717} 悬挂在 {area:3428} 大门前。有人敲响甲虫之锣后，{npc:15693} 会出现在旁边，提供 {quest:8745}：奖励一件武器和200点声望。",
+	-- {object:180717} Scarab Gong
+	["{object:180717}: 200 (and 200 Cenarion Circle)"] = "{object:180717}：200点声望（另加200点塞纳里奥议会声望）",
 
 	-- Step 34: Neutral to Friendly in the Temple
 	["Neutral to Friendly in the Temple"] = "在神殿内从中立提升到友善。",

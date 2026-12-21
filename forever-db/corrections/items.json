@@ -191,10 +191,33 @@
 		"source": { "kind": "recording", "ref": "#3189; Burkrum: 66 people recorded his stock." },
 		"note": "Burkrum sells armor and shields. His recorded stock and the server vendor list both omit Small Quiver."
 	},
+	"10551": {
+		"removeDrops": {
+			"npc": [
+				15692
+			]
+		},
+		"source": [
+			{
+				"kind": "recording",
+				"ref": "players' in-game recordings (maintainer's count on #3860): no one has met a Dark Iron Kidnapper (15692); 42 people met Dark Iron Geologists (5839), mostly at the dig site around 60-65,56-65 in the Searing Gorge"
+			},
+			{
+				"kind": "in-game-check",
+				"ref": "#3860 (Olivia, 0.4.2.2): the arrow led to the Kidnappers' camp in the east, and no Kidnapper was found there"
+			}
+		],
+		"note": "Thorium Plated Dagger (Forging the Shaft, 3443) was led to the Dark Iron Kidnappers' camp in the east of the Searing Gorge (68-70,33-36), because the data lists them as droppers with spawns there; no player has ever met one, and the reporter found none. Without them the goal goes to the Dark Iron dwarves players do meet: the Geologists' dig site, the Steamsmiths and the rest of the droppers."
+	},
 	"11285": {
-		"removeVendors": [6028],
-		"source": { "kind": "recording", "ref": "#3189; Burkrum: 66 people recorded his stock." },
-		"note": "Burkrum sells armor and shields. His recorded stock and the server vendor list both omit Jagged Arrow."
+		"removeVendors": [6028, 4170, 4241],
+		"source": [
+			{ "kind": "recording", "ref": "#3189; Burkrum: 66 people recorded his stock." },
+			{ "kind": "in-game-check", "ref": "#5894 (Insom): Ellandrieth does not sell Jagged Arrow; Landria, the bow merchant, does" },
+			{ "kind": "recording", "ref": "players' recorded merchant windows (recordings to 2026-11-20): Ellandrieth (4170) 27 people, 25 items, and Mydrannul (4241) 16 people, 15 items, none listing item 11285; Landria (4173) lists it" },
+			{ "kind": "pfquest", "ref": "vendors of item 11285: Landria (4173), not Ellandrieth (4170) or Mydrannul (4241)" }
+		],
+		"note": "Burkrum sells armor and shields. His recorded stock and the server vendor list both omit Jagged Arrow. Ellandrieth and Mydrannul, Darnassus's general goods vendors, sell Rough and Sharp Arrows but not Jagged Arrow; the merged data listed them, so Lookup sent Darnassus players to Ellandrieth instead of Landria, the bow merchant (#5894)."
 	},
 	"11362": {
 		"removeVendors": [6028],
@@ -1085,6 +1108,7 @@
 	},
 	"8925": {
 		"removeVendors": [
+			4561,
 			4775,
 			5163
 		],
@@ -1096,9 +1120,17 @@
 			{
 				"kind": "tdb",
 				"ref": "Forever's world DB: npc_vendor has no row for item 8925 at npc 4775, 5163"
+			},
+			{
+				"kind": "recording",
+				"ref": "players' recorded merchant windows: npc 4561 56 people, listing 3371 and 3372 but never item 8925"
+			},
+			{
+				"kind": "in-game-check",
+				"ref": "#6782: Buy Crystal Vial (8925) on Enchanting step 68 sent player to Daniel Bartlett (npc 4561) in Undercity, who does not sell it"
 			}
 		],
-		"note": "Crystal Vial: Felicia Doan and Burbik Gearspanner do not sell it on Forever: players' recorded merchant windows never list it, and Forever's world data has no such sale. The merged data still had these sales, which sent the profession guides' shopping steps there."
+		"note": "Crystal Vial: Daniel Bartlett (4561), Felicia Doan (4775) and Burbik Gearspanner (5163) do not sell it on Forever: players' recorded merchant windows never list it, and Forever's world data had no sale for 4775 and 5163 (#6782). The merged data still had these sales, which sent the profession guides' shopping steps there."
 	},
 	"14341": {
 		"removeVendors": [
@@ -1139,5 +1171,23 @@
 			}
 		],
 		"note": "Rune Thread is sold by tailoring and leatherworking suppliers on Forever. The other vendors on its list (Edna Mullby, Helenia Olden and 23 more) never list it in players' recorded merchant windows, and Forever's world data has no such sale. The merged data still had these sales, which sent the Tailoring and Leatherworking guides' shopping steps to them (#4040)."
+	},
+	"769": {
+		"addDrops": {
+			"npc": [
+				255851
+			]
+		},
+		"source": [
+			{
+				"kind": "recording",
+				"ref": "players' recorded loot windows of Mature Paletusk (255851): 578 windows, 56 drops of Chunk of Boar Meat (769), trusted at 50% drop chance; Young Paletusk (258331) and Juvenile Paletusk (266862) have zero recorded drops of item 769"
+			},
+			{
+				"kind": "in-game-check",
+				"ref": "#6241 (bron, 0.4.5.2): Paletusk Harvesting (95162) in Riverglades drops Chunk of Boar Meat (769) from Mature Paletusk (255851)"
+			}
+		],
+		"note": "Chunk of Boar Meat (769) also drops from Mature Paletusk (255851) in Riverglades for Paletusk Harvesting (95162). Without this drop in the source table, the step's target list fell back to global Chunk of Boar Meat droppers (Dire Mottled Boar, Longsnout, Mountain Boar) (#6241)."
 	}
 }

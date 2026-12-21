@@ -32,6 +32,12 @@ pub struct Cut {
 	pub wall: bool,
 }
 
+impl Cut {
+	pub fn blocks(&self, a: [f64; 3], b: [f64; 3]) -> bool {
+		(self.wall || b[2] - a[2] > RISE) && a[2] >= self.z.0 && b[2] >= self.z.0 && a[2] <= self.z.1 && b[2] <= self.z.1 && crosses((a[0], a[1]), (b[0], b[1]), self.a, self.b)
+	}
+}
+
 /// The cuts of joins.json (compiled in).
 pub fn cuts() -> Vec<Cut> {
 	let v: serde_json::Value = serde_json::from_str(include_str!("joins.json")).expect("joins.json");

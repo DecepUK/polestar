@@ -25,16 +25,35 @@ return {
 	["destroy a tower or bunker banner, 100"] = "摧毀哨塔或碉堡旗幟，100",
 	["capture a mine, 100"] = "佔領礦坑，100",
 
-	-- Step 3: Dun Baldar
+	-- Step 3: Dun Baldar (Alterac Valley battleground)
+	-- {area:2959} Dun Baldar · {zone:1459} Alterac Valley
+	["{area:2959} ({zone:1459} battleground)"] = "",
 	-- {area:2959} Dun Baldar
 	["Queue at the gate, at any battlemaster or from the battleground screen; you enter at {area:2959} in the north. Before the gates open, take the quests in the town: they are done during the battle."] = "在大門處、任意戰場軍官處或戰場介面排隊；你會在北部的{area:2959}進入。開戰前先在鎮裡接任務：它們在戰鬥中完成。",
+	-- {zone:1459} Alterac Valley · {quest:7121} The Quartermaster
+	["Inside the {zone:1459} battleground (queue at any battlemaster or the battleground screen): {quest:7121}, 10"] = "",
+	-- {zone:1459} Alterac Valley
+	["Inside the {zone:1459} battleground"] = "",
+	-- {zone:1459} Alterac Valley · {quest:7223} Armor Scraps
+	["Inside the {zone:1459} battleground (queue at any battlemaster or the battleground screen): 20 {quest:7223}, 100"] = "",
+	-- {zone:1459} Alterac Valley · {quest:7282} Brotherly Love
+	["Inside the {zone:1459} battleground: {quest:7282}, 100"] = "",
+	-- {zone:1459} Alterac Valley · {quest:7301} Fallen Sky Lords
+	["Inside the {zone:1459} battleground: {quest:7301}, 100"] = "",
+	-- {zone:1459} Alterac Valley · {quest:7367} Defusing the Threat
+	["Inside the {zone:1459} battleground: {quest:7367}, 100"] = "",
 
-	-- Step 4: Icewing Cavern
+	-- Step 4: Icewing Cavern (Alterac Valley battleground)
+	-- {area:3058} Icewing Cavern · {zone:1459} Alterac Valley
+	["{area:3058} ({zone:1459} battleground)"] = "",
 	-- {area:3058} Icewing Cavern · {area:2959} Dun Baldar · {item:17849} Stormpike Banner
 	["{area:3058} lies southwest of {area:2959}. The {item:17849} stands at the back of the cave, past the yetis and harpies."] = "{area:3058}位於{area:2959}西南。{item:17849}在洞穴深處，穿過雪人和鷹身女妖之後。",
+	-- {item:17849} Stormpike Banner · {zone:1459} Alterac Valley
+	["{item:17849} (inside the {zone:1459} battleground)"] = "",
 
-	-- Step 5: The battle
-	["The battle"] = "戰鬥",
+	-- Step 5: The battle (Alterac Valley battleground)
+	-- {zone:1459} Alterac Valley
+	["The battle ({zone:1459} battleground)"] = "",
 	-- {npc:11946} Drek'Thar · {quest:7223} Armor Scraps · {area:3301} Snowfall Graveyard · {area:2963} Coldtooth Mine · {npc:13154} Commander Louis Philips · {area:2962} Tower Point · {npc:13597} Frostwolf Explosives Expert · {area:2961} Frostwolf Village · {quest:7301} Fallen Sky Lords · {npc:11947} Captain Galvangar
 	["Most of this happens on the way to {npc:11946}. Loot {quest:7223} from Horde players and guards you kill. Assault the {area:3301} or any Horde graveyard, burn a Horde tower (click its banner), and take {area:2963}. {npc:13154} stands at {area:2962}; the {npc:13597} at {area:2961}. {quest:7301} asks you to find where the three wing commanders landed. In Classic every tower, graveyard or mine paid 12 reputation, {npc:11947} 125 and {npc:11946} about 300."] = "這些大多是在前往{npc:11946}的路上完成的。從你殺死的部落玩家和衛兵身上拾取{quest:7223}。突襲{area:3301}或任意部落墓地，燒掉一座部落哨塔（點選其旗幟），並佔領{area:2963}。{npc:13154}站在{area:2962}；{npc:13597}在{area:2961}。{quest:7301}要你查明三位空軍指揮官降落在何處。原版中每座哨塔、墓地或礦坑給12點聲望，{npc:11947}給125，{npc:11946}約300。",
 	["assault a graveyard"] = "突襲墓地",
@@ -46,15 +65,16 @@ return {
 	-- {npc:13438} Wing Commander Slidore
 	["{npc:13438}'s spot"] = "{npc:13438}的位置",
 
-	-- Step 6: Back in Dun Baldar
-	-- {area:2959} Dun Baldar
-	["Back in {area:2959}"] = "回到{area:2959}",
+	-- Step 6: Back in Dun Baldar (Alterac Valley battleground)
+	-- {area:2959} Dun Baldar · {zone:1459} Alterac Valley
+	["Back in {area:2959} ({zone:1459} battleground)"] = "",
 
 	-- Step 7: Back at the gate
 	["Back at the gate"] = "回到大門處",
 	-- {npc:15351} Alliance Brigadier General · {npc:13841} Lieutenant Haggerdin · {quest:8375} Remember Alterac Valley! · {zone:1459} Alterac Valley
 	["Your first Alterac Valley Marks of Honor go to the {npc:15351} beside {npc:13841}: 150 the first time ({quest:8375}), then 100 for every 3 more. Forever's PvP gear also costs Marks of Honor along with honor: decide what you want before you hand them in. You can carry at most 30 {zone:1459} marks: hand in or spend them before you reach that."] = "你的第一批奧特蘭克山谷榮譽徽記交給{npc:13841}旁的{npc:15351}：第一次150點（{quest:8375}），之後每3枚100點。Forever 的PvP裝備除了榮譽還要花榮譽徽記：交之前先想好想要什麼。你最多隻能攜帶30枚{zone:1459}徽記：在達到上限前交掉或用掉。",
-	["Alterac Valley Marks of Honor: play games"] = "奧特蘭克山谷榮譽徽記：打戰場",
+	-- {zone:1459} Alterac Valley
+	["Queue for the {zone:1459} battleground: earn 3 Alterac Valley Marks of Honor"] = "",
 
 	-- Step 8: Stormpike Guard to Friendly
 	-- {faction:730} Stormpike Guard
@@ -106,15 +126,31 @@ return {
 	["{npc:13776}: assault a graveyard, 100"] = "{npc:13776}：突襲墓地，100",
 	["capture a tower or bunker, 100"] = "佔領哨塔或碉堡，100",
 
-	-- Step 15: Frostwolf Village
+	-- Step 15: Frostwolf Village (Alterac Valley battleground)
+	-- {area:2961} Frostwolf Village · {zone:1459} Alterac Valley
+	["{area:2961} ({zone:1459} battleground)"] = "",
 	-- {area:2961} Frostwolf Village
 	["Queue at the gate, at any battlemaster or from the battleground screen; you enter at {area:2961} in the south. Before the gates open, take the quests in the village: they are done during the battle."] = "在大門處、任意戰場軍官處或戰場介面排隊；你會在南部的{area:2961}進入。開戰前先在村裡接任務：它們在戰鬥中完成。",
+	-- {zone:1459} Alterac Valley · {quest:7123} Speak with our Quartermaster
+	["Inside the {zone:1459} battleground (queue at any battlemaster or the battleground screen): {quest:7123}, 10"] = "",
+	-- {zone:1459} Alterac Valley · {item:17422} Armor Scraps
+	["Inside the {zone:1459} battleground (queue at any battlemaster or the battleground screen): 20 {item:17422}, 100"] = "",
+	-- {zone:1459} Alterac Valley · {quest:7281} Brotherly Love
+	["Inside the {zone:1459} battleground: {quest:7281}, 100"] = "",
+	-- {zone:1459} Alterac Valley · {quest:7302} Fallen Sky Lords
+	["Inside the {zone:1459} battleground: {quest:7302}, 100"] = "",
+	-- {zone:1459} Alterac Valley · {quest:7368} Defusing the Threat
+	["Inside the {zone:1459} battleground: {quest:7368}, 100"] = "",
 
-	-- Step 16: Wildpaw Cavern
+	-- Step 16: Wildpaw Cavern (Alterac Valley battleground)
+	-- {area:3337} Wildpaw Cavern · {zone:1459} Alterac Valley
+	["{area:3337} ({zone:1459} battleground)"] = "",
 	-- {area:3337} Wildpaw Cavern · {area:2978} Frostwolf Keep · {item:17850} Frostwolf Banner
 	["{area:3337} lies south of {area:2978}. The {item:17850} stands at the back of the cave, past the gnolls."] = "{area:3337}位於{area:2978}以南。{item:17850}在洞穴深處，穿過豺狼人之後。",
+	-- {item:17850} Frostwolf Banner · {zone:1459} Alterac Valley
+	["{item:17850} (inside the {zone:1459} battleground)"] = "",
 
-	-- Step 17: The battle
+	-- Step 17: The battle (Alterac Valley battleground)
 	-- {npc:11948} Vanndar Stormpike · {item:17422} Armor Scraps · {area:3301} Snowfall Graveyard · {area:2957} Irondeep Mine · {npc:13320} Commander Karl Philips · {area:3304} Icewing Bunker · {npc:13598} Stormpike Explosives Expert · {area:2959} Dun Baldar · {quest:7302} Fallen Sky Lords · {npc:11949} Captain Balinda Stonehearth
 	["Most of this happens on the way to {npc:11948}. Loot {item:17422} from Alliance players and guards you kill. Assault the {area:3301} or any Alliance graveyard, burn an Alliance bunker (click its banner), and take {area:2957}. {npc:13320} stands at {area:3304}; the {npc:13598} in {area:2959}. {quest:7302} asks you to find where the three wing commanders landed. In Classic every tower, graveyard or mine paid 12 reputation, {npc:11949} 125 and Vanndar about 300."] = "這些大多是在前往{npc:11948}的路上完成的。從你殺死的聯盟玩家和衛兵身上拾取{item:17422}。突襲{area:3301}或任意聯盟墓地，燒掉一座聯盟碉堡（點選其旗幟），並佔領{area:2957}。{npc:13320}站在{area:3304}；{npc:13598}在{area:2959}。{quest:7302}要你查明三位空軍指揮官降落在何處。原版中每座哨塔、墓地或礦坑給12點聲望，{npc:11949}給125，範達爾約300。",
 	-- {area:3305} Stonehearth Bunker
@@ -126,9 +162,9 @@ return {
 	-- {npc:13181} Wing Commander Mulverick
 	["{npc:13181}'s spot"] = "{npc:13181}的位置",
 
-	-- Step 18: Back in Frostwolf Village
-	-- {area:2961} Frostwolf Village
-	["Back in {area:2961}"] = "回到{area:2961}",
+	-- Step 18: Back in Frostwolf Village (Alterac Valley battleground)
+	-- {area:2961} Frostwolf Village · {zone:1459} Alterac Valley
+	["Back in {area:2961} ({zone:1459} battleground)"] = "",
 
 	-- Step 19: Back at the gate
 	-- {npc:15350} Horde Warbringer · {quest:8369} Invaders of Alterac Valley · {zone:1459} Alterac Valley
@@ -171,12 +207,16 @@ return {
 	["{npc:13219}: Exalted rewards"] = "{npc:13219}：崇拜獎勵",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
+	-- ["Alterac Valley Marks of Honor: play games"] = "奧特蘭克山谷榮譽徽記：打戰場",
+	-- ["Back in {area:2959}"] = "回到{area:2959}",
+	-- ["Back in {area:2961}"] = "回到{area:2961}",
 	-- ["Exalted with the {faction:729} earns a Legacy Point."] = "與{faction:729}達到崇拜可獲得1點傳承點數。",
 	-- ["Exalted with the {faction:730} earns a Legacy Point."] = "與{faction:730}達到崇拜可獲得1點傳承點數。",
 	-- ["Full games that kill {npc:11946} after the towers fall pay the most."] = "在哨塔倒下後擊殺{npc:11946}的完整對戰給的聲望最多。",
 	-- ["Full games that kill {npc:11948} after the towers fall pay the most."] = "在哨塔倒下後擊殺{npc:11948}的完整對戰給的聲望最多。",
 	-- ["Keep winning {zone:1459}. More Booty! ({npc:13176}), {item:17306} for {npc:13236} (it summons {npc:13256}) and Alterac Ram Hides for the {npc:13441} all repeat."] = "持續贏得{zone:1459}。「取之於敵」（{npc:13176}）、交給{npc:13236}的{item:17306}（可召喚{npc:13256}），以及交給{npc:13441}的奧特蘭克山羊皮都可重複。",
 	-- ["Keep winning {zone:1459}. More {quest:7223} ({npc:13257}), Storm Crystals for {npc:13442} (they summon {npc:13419}) and Frostwolf Hides for the {npc:13577} all repeat."] = "持續贏得{zone:1459}。更多的{quest:7223}（{npc:13257}）、交給{npc:13442}的風暴水晶（可召喚{npc:13419}），以及交給{npc:13577}的霜狼毛皮都可重複。",
+	-- ["The battle"] = "戰鬥",
 	-- ["The {faction:729} holds {area:2978} in the south of {zone:1459}. Destroying towers, taking graveyards and mines, and killing captains and generals all pay reputation to the whole team. Loot {item:17422} from fallen enemies for {npc:13176}. Forever's Legacy Diplomat perk increases reputation gains."] = "{faction:729}佔據{zone:1459}南部的{area:2978}。摧毀哨塔、佔領墓地和礦坑，以及擊殺隊長和將軍，都會給整個隊伍聲望。從倒下的敵人身上拾取{item:17422}交給{npc:13176}。Forever的傳承外交官天賦可提高聲望獲取。",
 	-- ["The {faction:730} holds {area:2959} in the north of {zone:1459}. Destroying towers, taking graveyards and mines, and killing captains and generals all pay reputation to the whole team. Loot {quest:7223} from fallen enemies for {npc:13257}. Forever's Legacy Diplomat perk increases reputation gains."] = "{faction:730}佔據{zone:1459}北部的{area:2959}。摧毀哨塔、佔領墓地和礦坑，以及擊殺隊長和將軍，都會給整個隊伍聲望。從倒下的敵人身上拾取{quest:7223}交給{npc:13257}。Forever的傳承外交官天賦可提高聲望獲取。",
 	-- ["{faction:729} to Exalted"] = "{faction:729}到崇拜",

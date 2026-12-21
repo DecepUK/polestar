@@ -8,12 +8,15 @@
 local N = Polestar and Polestar.Names
 if not (N and N.AddChunk) then return end
 local function R(kind, lo, hi, text) N.AddChunk("esES", kind, lo, hi, text) end
-R("subzone", 11811, 20249, [[
+R("subzone", 11810, 20241, [[
 
+11810	Las Minas de la Muerte
 11811	Las Minas de la Muerte
 11812	Las Minas de la Muerte
 11813	Las Minas de la Muerte
+11814	Las Minas de la Muerte
 11815	Las Minas de la Muerte
+11816	Las Minas de la Muerte
 11817	Las Minas de la Muerte
 11818	Las Minas de la Muerte
 12803	Depósito de Trenes
@@ -96,13 +99,18 @@ R("subzone", 11811, 20249, [[
 18155	Mesón La Horca
 18157	Sepulcro Sombrío
 18158	Sepulcro Sombrío
+18161	Sepulcro Sombrío
 18162	Sepulcro Sombrío
+18163	Sepulcro Sombrío
 18197	Cripta de la Familia Agamand
 18198	Cripta de la Familia Agamand
 18199	Cripta de la Familia Agamand
 18200	Cripta de la Familia Agamand
 18201	Cripta de la Familia Agamand
 18202	Cripta de la Familia Agamand
+18203	Cripta de la Familia Agamand
+18204	Cripta de la Familia Agamand
+18205	Cripta de la Familia Agamand
 18207	Cripta de la Familia Agamand
 18209	Hoya Nocturácnidas
 18210	Hoya Nocturácnidas
@@ -502,6 +510,9 @@ R("subzone", 11811, 20249, [[
 20239	Castillo de Menethil
 20240	Castillo de Menethil
 20241	Castillo de Menethil
+]])
+R("subzone", 20242, 31814, [[
+
 20242	Castillo de Menethil
 20243	Castillo de Menethil
 20244	Castillo de Menethil
@@ -510,9 +521,6 @@ R("subzone", 11811, 20249, [[
 20247	Castillo de Menethil
 20248	Castillo de Menethil
 20249	Castillo de Menethil
-]])
-R("subzone", 20250, 31825, [[
-
 20250	Castillo de Menethil
 20251	Castillo de Menethil
 20252	Castillo de Menethil
@@ -524,7 +532,9 @@ R("subzone", 20250, 31825, [[
 20272	Tumba de Barbaférrea
 20273	Tumba de Barbaférrea
 20274	Tumba de Barbaférrea
+20275	Tumba de Barbaférrea
 20276	Tumba de Barbaférrea
+20277	Tumba de Barbaférrea
 20278	Tumba de Barbaférrea
 20291	Sala Comunal Norte
 20292	Sala Comunal Sur
@@ -536,6 +546,7 @@ R("subzone", 20250, 31825, [[
 20301	Sala Comunal Norte
 20302	Sala Comunal Sur
 20303	Sala de los Guardianes
+20304	Sala de los Guardianes
 20306	Gruta Rotapolvo
 20307	Gruta Rotapolvo
 20308	Gruta Rotapolvo
@@ -1002,6 +1013,9 @@ R("subzone", 20250, 31825, [[
 31812	Bastión de Roca Negra
 31813	Bastión de Roca Negra
 31814	Bastión de Roca Negra
+]])
+R("subzone", 31815, 33489, [[
+
 31815	Bastión de Roca Negra
 31816	Bastión de Roca Negra
 31817	Bastión de Roca Negra
@@ -1013,9 +1027,6 @@ R("subzone", 20250, 31825, [[
 31823	Bastión de Roca Negra
 31824	Bastión de Roca Negra
 31825	Bastión de Roca Negra
-]])
-R("subzone", 31826, 33510, [[
-
 31826	Bastión de Roca Negra
 31827	Bastión de Roca Negra
 31828	Bastión de Roca Negra
@@ -1111,6 +1122,7 @@ R("subzone", 31826, 33510, [[
 32663	Villa del Lago
 32664	Villa del Lago
 32665	Villa del Lago
+32666	Villa del Lago
 32667	Villa del Lago
 32669	Roca de Render
 32672	Roca de Render
@@ -1160,6 +1172,7 @@ R("subzone", 31826, 33510, [[
 32745	La Caldera
 32747	Tierras Inhóspitas
 32748	Tierras Inhóspitas
+32754	Cueva Echomok
 32757	Valle Rompecantos
 32760	Valle Rompecantos
 32763	Valle Rompecantos
@@ -1252,6 +1265,7 @@ R("subzone", 31826, 33510, [[
 32945	Cala de Faldir
 32951	Castillo de Stromgarde
 32952	Castillo de Stromgarde
+32955	Castillo de Stromgarde
 32956	Castillo de Stromgarde
 32957	Castillo de Stromgarde
 32963	Mansión Ravenholdt
@@ -1266,6 +1280,7 @@ R("subzone", 31826, 33510, [[
 32973	Caverna Estrecha
 33009	El Sepulcro
 33010	El Sepulcro
+33013	El Sepulcro
 33014	El Sepulcro
 33015	El Sepulcro
 33017	Pico Nidal
@@ -1501,6 +1516,9 @@ R("subzone", 31826, 33510, [[
 33487	Colinas Cardo Nevado
 33488	Colinas Cardo Nevado
 33489	Colinas Cardo Nevado
+]])
+R("subzone", 33490, 141091, [[
+
 33490	Colinas Cardo Nevado
 33491	Colinas Cardo Nevado
 33492	Colinas Cardo Nevado
@@ -1515,12 +1533,12 @@ R("subzone", 31826, 33510, [[
 33505	Colina de las Penas
 33506	Colina de las Penas
 33507	Colina de las Penas
+33508	Colina de las Penas
+33509	Colina de las Penas
 33510	Colina de las Penas
-]])
-R("subzone", 33511, 141116, [[
-
 33511	Colina de las Penas
 33512	Colina de las Penas
+33513	Colina de las Penas
 33514	Colina de las Penas
 33516	Tumba de Uther
 33555	Garganta Negro Rumor
@@ -1529,6 +1547,7 @@ R("subzone", 33511, 141116, [[
 33558	Garganta Negro Rumor
 33575	La Subgranja
 33576	La Subgranja
+33579	La Subgranja
 33580	La Subgranja
 33581	La Subgranja
 33584	La Basílica Escarlata
@@ -1643,6 +1662,7 @@ R("subzone", 33511, 141116, [[
 34272	Templo de la Luna
 34277	Los Jardines del Templo
 34278	Los Jardines del Templo
+34286	Bancal del Artesano
 34292	Bancal del Artesano
 34293	Bancal del Artesano
 34294	Bancal del Artesano
@@ -1665,6 +1685,7 @@ R("subzone", 33511, 141116, [[
 34359	Bancal del Artesano
 34361	Bancal del Artesano
 34362	Bancal del Artesano
+34364	Bancal del Artesano
 34365	Bancal del Artesano
 34367	Bancal del Artesano
 34368	Bancal del Artesano
@@ -1676,6 +1697,8 @@ R("subzone", 33511, 141116, [[
 34380	Bancal de los Mercaderes
 34385	Bancal de los Mercaderes
 34387	Bancal de los Mercaderes
+34388	Bancal de los Mercaderes
+34389	Bancal de los Mercaderes
 34394	Bancal de los Mercaderes
 34395	Bancal de los Mercaderes
 34399	Enclave Cenarion
@@ -1686,6 +1709,7 @@ R("subzone", 33511, 141116, [[
 34405	Enclave Cenarion
 34406	Enclave Cenarion
 34408	Enclave Cenarion
+34409	Enclave Cenarion
 34591	Guarida de los Zarpaleña
 34592	Guarida de los Zarpaleña
 34609	Barranco del Alud
@@ -1836,6 +1860,7 @@ R("subzone", 33511, 141116, [[
 44787	Sala del Descanso
 45535	El Tribunal de los Tiempos
 46734	Bastión Fauces de Madera
+46736	Guarida de Shalzaru
 47247	Guarida de Nefarian
 47248	Guarida de Nefarian
 52850	Agujas Rohashi
@@ -1994,6 +2019,9 @@ R("subzone", 33511, 141116, [[
 141089	Ruinas de Lordaeron
 141090	Ruinas de Lordaeron
 141091	Ruinas de Lordaeron
+]])
+R("subzone", 141092, 144043, [[
+
 141092	Ruinas de Lordaeron
 141093	Ruinas de Lordaeron
 141094	Ruinas de Lordaeron
@@ -2019,9 +2047,6 @@ R("subzone", 33511, 141116, [[
 141114	Ruinas de Lordaeron
 141115	Ruinas de Lordaeron
 141116	Ruinas de Lordaeron
-]])
-R("subzone", 141117, 144092, [[
-
 141117	Ruinas de Lordaeron
 141118	Ruinas de Lordaeron
 141119	Ruinas de Lordaeron
@@ -2082,6 +2107,7 @@ R("subzone", 141117, 144092, [[
 141174	Barrio Real
 141175	Entrañas
 141176	El Apothecarium
+141177	El Apothecarium
 141178	El Apothecarium
 141179	El Apothecarium
 141180	Barrio de la Magia
@@ -2105,6 +2131,8 @@ R("subzone", 141117, 144092, [[
 141198	Barrio de la Magia
 141199	Entrañas
 141200	Entrañas
+141201	Entrañas
+141202	Entrañas
 141203	Entrañas
 141204	Entrañas
 141205	El Apothecarium
@@ -2225,15 +2253,21 @@ R("subzone", 141117, 144092, [[
 142211	Forjaz
 142212	Forjaz
 142213	Forjaz
+142214	Sala de los Expedicionarios
 142215	Forjaz
 142216	La Sala Mística
+142217	La Sala Mística
 142218	La Gran Fundición
 142219	Forjaz
 142220	Sala de los Expedicionarios
 142221	La Gran Fundición
 142222	La Caverna Abandonada
 142223	La Gran Fundición
+142224	La Sala Militar
 142225	La Sala Militar
+142226	Forjaz
+142227	Forjaz
+142228	Forjaz
 142229	La Caverna Abandonada
 142230	La Caverna Abandonada
 142231	La Caverna Abandonada
@@ -2243,13 +2277,17 @@ R("subzone", 141117, 144092, [[
 142235	La Biblioteca
 142236	La Biblioteca
 142237	La Gran Fundición
+142238	La Sala Mística
 142239	Forjaz
 142240	Forjaz
 142241	Forjaz
 142242	La Sala Militar
 142243	La Sala Militar
 142244	Forjaz
+142245	La Sala Militar
+142246	Sala de los Expedicionarios
 142247	La Sala Mística
+142248	La Sala Mística
 142249	La Sala Mística
 142250	La Caverna Abandonada
 142251	Forjaz
@@ -2288,6 +2326,8 @@ R("subzone", 141117, 144092, [[
 142284	La Sala Mística
 142285	La Sala Mística
 142286	La Sala Mística
+142287	Forjaz
+142288	Forjaz
 142289	La Gran Fundición
 142290	Ciudad Manitas
 142291	Forjaz
@@ -2316,6 +2356,8 @@ R("subzone", 141117, 144092, [[
 143168	Autoridades del Puerto Viejo
 143169	Autoridades del Puerto Viejo
 143170	Autoridades del Puerto Viejo
+143175	Taberna del Grumete Frito
+143176	Taberna del Grumete Frito
 143177	Taberna del Grumete Frito
 143178	Taberna del Grumete Frito
 143179	Taberna del Grumete Frito
@@ -2402,6 +2444,7 @@ R("subzone", 141117, 144092, [[
 143962	Distrito de los Enanos
 143963	Distrito de los Enanos
 143964	Distrito de los Enanos
+143965	Casco Antiguo
 143966	Callejón Degolladores
 143967	Distrito de Mercaderes
 143968	Distrito de Mercaderes
@@ -2455,6 +2498,7 @@ R("subzone", 141117, 144092, [[
 144016	Casco Antiguo
 144017	Los Canales
 144018	Los Canales
+144019	Casco Antiguo
 144020	Plaza de la Catedral
 144021	Los Canales
 144022	Barrio de los Magos
@@ -2476,6 +2520,11 @@ R("subzone", 141117, 144092, [[
 144039	Barrio de los Magos
 144040	Barrio de los Magos
 144041	Barrio de los Magos
+144042	Barrio de los Magos
+144043	Barrio de los Magos
+]])
+R("subzone", 144044, 149286, [[
+
 144044	Barrio de los Magos
 144045	Barrio de los Magos
 144046	Barrio de los Magos
@@ -2511,6 +2560,7 @@ R("subzone", 141117, 144092, [[
 144077	Casco Antiguo
 144078	Casco Antiguo
 144079	Casco Antiguo
+144080	Casco Antiguo
 144081	El Cordero Degollado
 144082	El Cordero Degollado
 144083	El Cordero Degollado
@@ -2518,14 +2568,20 @@ R("subzone", 141117, 144092, [[
 144085	El Cordero Degollado
 144086	El Cordero Degollado
 144087	El Cordero Degollado
+144088	Catedral de la Luz
 144089	Catedral de la Luz
 144090	Catedral de la Luz
 144091	Catedral de la Luz
 144092	Catedral de la Luz
-]])
-R("subzone", 144096, 149286, [[
-
+144093	Catedral de la Luz
+144094	Catedral de la Luz
+144095	Catedral de la Luz
 144096	Catedral de la Luz
+144097	Catedral de la Luz
+144098	Catedral de la Luz
+144099	El Cordero Degollado
+144100	El Cordero Degollado
+144101	El Cordero Degollado
 144102	El Cordero Degollado
 144103	Castillo de Ventormenta
 144104	Archivo Real
@@ -2555,8 +2611,10 @@ R("subzone", 144096, 149286, [[
 144128	Ciudad de Ventormenta
 144129	Ciudad de Ventormenta
 144130	Ciudad de Ventormenta
+144131	Ciudad de Ventormenta
 144133	Distrito de Mercaderes
 144134	Casco Antiguo
+144135	Casco Antiguo
 144136	Plaza de la Catedral
 144137	Casco Antiguo
 144138	Distrito de Mercaderes
@@ -2577,6 +2635,7 @@ R("subzone", 144096, 149286, [[
 144153	Distrito de los Enanos
 144154	Distrito de los Enanos
 144155	Distrito de los Enanos
+144156	Distrito de los Enanos
 144157	Distrito de los Enanos
 144158	Distrito de los Enanos
 144159	Distrito de los Enanos
@@ -2595,6 +2654,7 @@ R("subzone", 144096, 149286, [[
 144172	El Parque
 144173	El Parque
 144174	El Parque
+144175	El Parque
 144176	El Parque
 144177	Distrito de los Enanos
 144178	Barrio de los Magos
@@ -2605,7 +2665,9 @@ R("subzone", 144096, 149286, [[
 144183	Centro de mando
 144184	Centro de mando
 144185	Distrito de Mercaderes
+144186	Distrito de Mercaderes
 144187	Distrito de Mercaderes
+144188	Distrito de Mercaderes
 144189	Distrito de Mercaderes
 144190	Distrito de Mercaderes
 144191	Distrito de Mercaderes
@@ -2626,7 +2688,10 @@ R("subzone", 144096, 149286, [[
 144206	Sala de los Campeones
 144216	Plaza de la Catedral
 144217	Distrito de Mercaderes
+144218	Distrito de Mercaderes
 144219	Distrito de Mercaderes
+144220	Distrito de Mercaderes
+144221	Ciudad de Ventormenta
 144226	Puerto de Ventormenta
 144237	Cámara Sangrienta
 144238	Cámara Partida
@@ -2643,9 +2708,20 @@ R("subzone", 144096, 149286, [[
 144275	Castillo de Farholde
 144276	Castillo de Farholde
 144279	Valle de la Fuerza
+144293	La Calle Mayor
+144294	La Calle Mayor
 144295	La Calle Mayor
 144296	La Calle Mayor
+144297	La Calle Mayor
+144298	La Calle Mayor
 144299	La Calle Mayor
+144300	La Calle Mayor
+144301	La Calle Mayor
+144302	La Calle Mayor
+144303	La Calle Mayor
+144304	La Calle Mayor
+144305	La Calle Mayor
+144306	La Calle Mayor
 144307	La Calle Mayor
 144308	La Calle Mayor
 144309	La Calle Mayor
@@ -2655,26 +2731,38 @@ R("subzone", 144096, 149286, [[
 144314	La Calle Mayor
 144315	La Calle Mayor
 144316	La Calle Mayor
+144317	La Calle Mayor
 144318	La Calle Mayor
 144319	La Calle Mayor
+144320	La Calle Mayor
 144321	La Calle Mayor
+144322	La Calle Mayor
 144323	Valle de la Sabiduría
 144324	Valle de la Sabiduría
 144325	Valle de la Sabiduría
 144326	Valle de la Sabiduría
+144327	Valle de la Sabiduría
 144331	Valle del Honor
+144332	Valle del Honor
+144333	Valle del Honor
+144334	Valle del Honor
 144335	Valle del Honor
 144336	Valle del Honor
+144337	Valle del Honor
 144338	Valle del Honor
 144339	Valle del Honor
 144340	Valle del Honor
 144341	Valle del Honor
 144342	Valle del Honor
 144343	Valle del Honor
+144344	Valle del Honor
+144345	Valle del Honor
 144346	Valle del Honor
+144347	Valle del Honor
 144348	Valle del Honor
 144349	Valle del Honor
 144350	Valle del Honor
+144351	Valle del Honor
 144352	Valle del Honor
 144354	Valle del Honor
 144356	Circo de las Sombras
@@ -2683,20 +2771,27 @@ R("subzone", 144096, 149286, [[
 144359	Valle de la Fuerza
 144360	Valle de la Fuerza
 144361	Valle de la Fuerza
+144362	Valle de la Fuerza
 144363	Valle de la Fuerza
 144364	Valle de la Fuerza
+144365	Valle de la Fuerza
 144366	Valle de la Fuerza
 144367	Valle de la Fuerza
+144368	Valle de la Fuerza
 144369	Valle de la Fuerza
+144370	Valle de la Fuerza
 144371	Valle de la Fuerza
 144372	Valle de la Fuerza
+144373	Valle de la Fuerza
 144374	Valle de la Fuerza
 144375	Valle de la Fuerza
 144376	Valle de la Fuerza
+144377	Valle de la Fuerza
 144378	Valle de la Fuerza
 144379	Valle de la Fuerza
 144380	Valle de la Fuerza
 144381	Valle de la Fuerza
+144382	Valle de la Fuerza
 144383	Bastión de los Valientes
 144384	Bastión de los Valientes
 144385	Bastión de los Valientes
@@ -2750,6 +2845,7 @@ R("subzone", 144096, 149286, [[
 147970	Foso Abandonado
 147971	Foso Abandonado
 147972	Foso Abandonado
+148886	Castillo de Ventormenta
 149044	El Gran Vestíbulo
 149045	El Gran Vestíbulo
 149049	El Gran Vestíbulo

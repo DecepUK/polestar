@@ -12,6 +12,10 @@ return {
 	["Your new spells"] = "Tus nuevos hechizos",
 	-- {item:4371} Bronze Tube · {quest:174} Look to the Stars · {area:42} Darkshire
 	["{item:4371}: the Auction House, for {quest:174} in {area:42}"] = "{item:4371}: la casa de subastas, para {quest:174} en {area:42}",
+	-- {npc:1440} Milton Sheaf · {object:2117} Stormwind Keep
+	["{npc:1440}, {object:2117}'s Royal Library"] = "",
+	-- {npc:1440} Milton Sheaf · {quest:344} Brother Paxton · {area:24} Northshire Abbey
+	["{npc:1440}: for {quest:344} in {area:24} on your way east"] = "",
 
 	-- Step 2: Woo Ping
 	-- {npc:11867} Woo Ping · {object:2096} Trade District
@@ -33,17 +37,22 @@ return {
 	-- {item:15882} Half Pendant of Aquatic Endurance · {object:177790} Strange Lockbox
 	["{item:15882}: the {object:177790}"] = "{item:15882}: {object:177790}",
 
-	-- Step 6: Elwynn Forest
-	-- {area:91} Tower of Azora
-	["The {area:91}"] = "{area:91}",
+	-- Step 6: Brother Paxton
+	-- {area:24} Northshire Abbey · {npc:1440} Milton Sheaf · {quest:344} Brother Paxton · {area:91} Tower of Azora
+	["Quick stop north in {area:24} to hand {npc:1440}'s message to {quest:344} before heading east to the {area:91} and Redridge."] = "",
+	-- {quest:344} Brother Paxton · {area:24} Northshire Abbey
+	["{quest:344}, inside {area:24}"] = "",
+	-- {quest:345} Ink Supplies · {npc:341} Foreman Oslow · {area:69} Lakeshire
+	["{quest:345}: for {npc:341} in {area:69}"] = "",
 
 	-- Step 7: Theocritus
-	["On the top floor"] = "En el piso superior",
+	-- {area:91} Tower of Azora
+	["On the top floor of the {area:91}"] = "",
 
 	-- Step 8: Henze Faulk
 	-- {area:91} Tower of Azora · {area:86} Stone Cairn Lake · {npc:6172} Henze Faulk · {item:6866} Symbol of Life · {item:6846} Defias Script
 	-- plural, as words: Defias Rogue Wizards = {npc:474} Defias Rogue Wizard
-	["On the road east, past the {area:91}, head north from the bridge to {area:86}. {npc:6172} lies south of the lake: use the {item:6866} on him. The Defias Rogue Wizards around him carry the {item:6846}."] = "En el camino al este, pasando {area:91}, ve al norte desde el puente hasta {area:86}. {npc:6172} yace al sur del lago: usa {item:6866} sobre él. Los magos renegados Defias de alrededor llevan {item:6846}.",
+	["On the road east, past the {area:91}, head north from the bridge to {area:86}. {npc:6172} lies south of the lake: use the {item:6866} on him. The Defias Rogue Wizards around him carry the {item:6846}."] = "En el camino al este, pasando {area:91}, ve al norte desde el puente hasta {area:86}. {npc:6172} yace al sur del lago: usa {item:6866} sobre él. Los zahoríes bribones de Defias de alrededor llevan {item:6846}.",
 	-- {item:6866} Symbol of Life · {npc:6172} Henze Faulk
 	["Use the {item:6866} on {npc:6172}"] = "Usa {item:6866} en {npc:6172}",
 	-- {item:6846} Defias Script
@@ -128,29 +137,22 @@ return {
 	["Rabid Dire Wolves roam the woods around the cemetery and {npc:289}, Starving Dire Wolves the hills north-east of him. Pygmy Venom Web Spiders are the small spiders, and few: most crawl along the {area:1097} west of {quest:163}, fewer up north towards {npc:311}'s camp; they drop the venom too. Every ghoul of the cemetery's northern half can drop a fang. Wolves and the bigger spiders share the {zone:1436} border, so pull with care."] = "Los lobos temibles rabiosos recorren el bosque alrededor del cementerio y de {npc:289}, y los lobos temibles famélicos las colinas al noreste de él. Las telarácnidas venenosas pigmeas son las arañas pequeñas, y son pocas: la mayoría anda por {area:1097} al oeste de {quest:163}, y menos al norte, hacia el campamento de {npc:311}; también sueltan el veneno. Cualquier necrófago de la mitad norte del cementerio puede soltar un colmillo. Los lobos y las arañas más grandes comparten la frontera con {zone:1436}, así que atrae con cuidado.",
 	-- {item:1130} Vial of Spider Venom
 	-- plural, as words: Pygmy Venom Web Spiders = {npc:539} Pygmy Venom Web Spider · Venom Web Spiders = {npc:217} Venom Web Spider · Green Recluses = {npc:569} Green Recluse
-	["{item:1130}: Pygmy Venom Web Spiders, Venom Web Spiders and Green Recluses"] = "{item:1130}: telarácnidas venenosas pigmeas, telarácnidas venenosas y reclusas verdes",
+	["{item:1130}: Pygmy Venom Web Spiders, Venom Web Spiders and Green Recluses"] = "{item:1130}: telarácnidas venenosas pigmeas, telarácnidas venenosas y ermitañas verdes",
 	-- {item:2251} Gooey Spider Leg · {npc:272} Chef Grual · {area:42} Darkshire
 	["{item:2251}: keep the ones these spiders drop, for {npc:272} in {area:42}"] = "{item:2251}: guarda las que suelten estas arañas, para {npc:272} en {area:42}",
 
 	-- Step 21: Abercrombie
-	-- {area:492} Raven Hill Cemetery
-	["The hermit's shack stands in the woods north-east of the {area:492}."] = "La choza del ermitaño está en el bosque al noreste de {area:492}.",
+	-- {area:492} Raven Hill Cemetery · {zone:1431} Duskwood
+	["The hermit's shack stands in the woods north-east of the {area:492}. Leave the cemetery's ghouls and skeletons for the next {zone:1431} guide."] = "",
 
-	-- Step 22: Raven Hill Cemetery: kill these as you meet them
-	-- {area:492} Raven Hill Cemetery
-	["{area:492}: kill these as you meet them"] = "{area:492}: mata a estos según te los encuentres",
-	-- {npc:522} Mor'Ladim
-	-- plural, as words: Skeletal Horrors = {npc:202} Skeletal Horror · Skeletal Fiends = {npc:531} Skeletal Fiend · Flesh Eaters = {npc:3} Flesh Eater · Bone Chewers = {npc:210} Bone Chewer · Plague Spreaders = {npc:604} Plague Spreader · Fetid Corpses = {npc:1270} Fetid Corpse
-	["The cemetery lies north of the village. Skeletal Horrors and Skeletal Fiends (23-25) walk its southern half and carry the fingers; for the fangs, Flesh Eaters (24-25) drop the most, so leave the Bone Chewers, Plague Spreaders and Fetid Corpses (26-30) further in alone. {npc:522}, an elite, wanders the graves: keep away from him.\nCareful: Eliza, a level 31 elite, rises from her grave at the cemetery's north end: keep away from it."] = "El cementerio está al norte de la aldea. Los horrores esqueléticos y mefistos esqueléticos (23-25) andan por su mitad sur y llevan los dedos; para los colmillos, los comecarnes (24-25) son los que más sueltan, así que deja en paz a los masticahuesos Oseral, propagadores de la Peste y cadáveres fétidos (26-30) más adentro. {npc:522}, un élite, deambula entre las tumbas: mantente lejos de él.\nCuidado: Eliza, élite de nivel 31, se levanta de su tumba en el extremo norte del cementerio: mantente lejos.",
-
-	-- Step 23: Watcher Dodds
+	-- Step 22: Watcher Dodds
 	-- {area:245} Yorgen Farmstead
 	["Head back east along the road to the {area:245}."] = "Vuelve al este por el camino hasta {area:245}.",
 
-	-- Step 24: Yorgen Farmstead
+	-- Step 23: Yorgen Farmstead
 	["The mound of loose dirt lies south of the farmhouse, by the old stump."] = "El montón de tierra está al sur de la granja, junto al viejo tocón.",
 
-	-- Step 25: Darkshire
+	-- Step 24: Darkshire
 	-- {npc:268} Sirra Von'Indi
 	["{npc:268}, inside"] = "{npc:268}, adentro",
 	-- {npc:272} Chef Grual
@@ -162,25 +164,23 @@ return {
 	["{npc:272}: the six legs from the {area:1097}"] = "{npc:272}: las seis patas de {area:1097}",
 	-- {npc:288} Jitters · {quest:163} Raven Hill · {zone:1431} Duskwood
 	["For {npc:288}, at {quest:163} on the next {zone:1431} loop"] = "Para {npc:288}, en {quest:163}, en el próximo circuito de {zone:1431}",
-	-- {npc:663} Calor
-	["{npc:663}, by the town hall"] = "{npc:663}, junto al ayuntamiento",
 
-	-- Step 27: Redridge Mountains
+	-- Step 26: Redridge Mountains
 	-- {area:42} Darkshire · {area:1002} Three Corners
 	["Back north along the road from {area:42} to {area:1002}."] = "De vuelta al norte por el camino desde {area:42} hasta {area:1002}.",
 
-	-- Step 28: Lakeridge Highway
+	-- Step 27: Lakeridge Highway
 	-- {area:68} Lake Everstill · {npc:903} Guard Howe
 	["Follow the road along the south shore of {area:68} to the gryphon master. {npc:903} stands by the road next to her."] = "Sigue el camino por la orilla sur de {area:68} hasta la maestra de grifos. {npc:903} está junto al camino, a su lado.",
 
-	-- Step 29: Lake Everstill's murlocs: kill these as you meet them
+	-- Step 28: Lake Everstill's murlocs: kill these as you meet them
 	-- {area:68} Lake Everstill
 	["{area:68}'s murlocs: kill these as you meet them"] = "Los múrlocs de {area:68}: mata a estos según te los encuentres",
 	-- {area:68} Lake Everstill
 	-- plural, as words: Murloc Flesheaters = {npc:422} Murloc Flesheater
 	["Murloc Flesheaters and Tidecallers line the south shore of {area:68}, just east of the gryphons and the bridge. Any of them can carry a fin."] = "Los comecarne y clamamareas múrloc ocupan la orilla sur de {area:68}, justo al este de los grifos y el puente. Cualquiera puede llevar una aleta.",
 
-	-- Step 30: Lakeshire
+	-- Step 29: Lakeshire
 	-- {npc:381} Dockmaster Baren · {npc:900} Bailiff Conacher · {npc:342} Martie Jainrose · {npc:382} Marshal Marris · {npc:341} Foreman Oslow · {quest:98386} Alther's Mill
 	["Cross the long bridge north into town: {npc:381} on the docks, {npc:900} in the town hall, {npc:342} in her garden at the west end. {npc:382} and {npc:341} stand at the north end of the bridge: the Blackrock camps' quests and {quest:98386} are worked on this visit's loop east of the lake."] = "Cruza el puente largo al norte hasta el pueblo: {npc:381}, en los muelles; {npc:900}, en el ayuntamiento; {npc:342}, en su huerto del extremo oeste. {npc:382} y {npc:341} están en el extremo norte del puente: las misiones de los campamentos de Roca Negra y {quest:98386} se hacen en el recorrido de esta visita al este del lago.",
 	-- {npc:415} Verner Osgood
@@ -189,17 +189,23 @@ return {
 	["{npc:382}, at the north end of the bridge"] = "{npc:382}, en el extremo norte del puente",
 	-- {npc:341} Foreman Oslow
 	["{npc:341}, beside him"] = "{npc:341}, a su lado",
+	-- {npc:341} Foreman Oslow · {quest:347} Rethban Ore · {area:98} Rethban Caverns
+	["{npc:341}: {quest:347}, in {area:98} north-west of town"] = "",
 	-- {npc:900} Bailiff Conacher
 	["{npc:900}, in the town hall"] = "{npc:900}, en el ayuntamiento",
 	["The Wanted poster by the inn"] = "El cartel de Se busca junto a la posada",
 
-	-- Step 31: Bellygrub
+	-- Step 30: Bellygrub
 	-- {npc:345} Bellygrub · {area:69} Lakeshire · {npc:342} Martie Jainrose
 	["{npc:345} (level 24) roots around the pen just west of {area:69}, beside {npc:342}'s garden. Pull him away from the other boars and fight at full health."] = "{npc:345} (nivel 24) hoza alrededor del corral justo al oeste de {area:69}, junto al huerto de {npc:342}. Apártalo de los demás jabalíes y pelea con la salud llena.",
 
-	-- Step 32: Martie Jainrose
+	-- Step 31: Martie Jainrose
 	-- {npc:342} Martie Jainrose
 	["{npc:342}'s garden is at the west end of town."] = "El huerto de {npc:342} está en el extremo oeste del pueblo.",
+
+	-- Step 32: Rethban Caverns
+	-- {npc:342} Martie Jainrose · {area:98} Rethban Caverns · {quest:347} Rethban Ore
+	["Follow the road north-west from {npc:342}'s garden into {area:98}: the Redridge gnolls (20-21) inside drop {quest:347}."] = "",
 
 	-- Step 33: Lakeshire
 	-- {npc:342} Martie Jainrose
@@ -210,7 +216,7 @@ return {
 	-- Step 34: Alther's Mill
 	-- {quest:98386} Alther's Mill
 	-- plural, as words: Greater Tarantulas = {npc:505} Greater Tarantula · Tarantula Eggs = {object:673101} Tarantula Egg
-	["Greater Tarantulas crawl on the slopes around {quest:98386}, north-east of the lake; their Tarantula Eggs lie on the ground among them: click six."] = "Las tarántulas grandes andan por las laderas alrededor de {quest:98386}, al noreste del lago; sus huevos de tarántula están en el suelo entre ellas: haz clic en seis.",
+	["Greater Tarantulas crawl on the slopes around {quest:98386}, north-east of the lake; their Tarantula Eggs lie on the ground among them: click six."] = "Las tarántulas superiores andan por las laderas alrededor de {quest:98386}, al noreste del lago; sus huevos de tarántula están en el suelo entre ellas: haz clic en seis.",
 
 	-- Step 35: Blackrock camps
 	["Blackrock camps"] = "Campamentos Roca Negra",
@@ -236,12 +242,12 @@ return {
 
 	-- Step 39: Looking Further
 	-- {area:2099} Stonewatch Keep
-	["West to the intact watch tower beside {area:2099}: climb it and leave the Glyph in the empty jar at the top."] = "Al oeste hasta la atalaya intacta junto a {area:2099}: súbela y deja el glifo en la jarra vacía de arriba.",
+	["West to the intact watch tower beside {area:2099} to leave the Glyph in the empty jar at the top. Careful: level 24-27 Blackrock elites guard the keep and the tower stairs — bring a friend or slip past carefully."] = "",
 
 	-- Step 40: Stonewatch Keep
 	-- {npc:334} Gath'Ilzogg
 	-- plural, as words: Blackrock Shadowcasters = {npc:436} Blackrock Shadowcaster
-	["The keep stands beside the tower. {npc:334} (elite) waits in the keep's top room with two guards and a dragon; Blackrock Shadowcasters (elite) and Sentries stand on its west side, so pull one at a time on the way in, and hug the right wall as you enter his room so you don't pull him at once. Elite: group up if you can."] = "El bastión está junto a la torre. {npc:334} (élite) espera en la sala de arriba del bastión con dos guardias y un dragón; los lanzasombras Roca Negra (élite) y los centinelas están en su lado oeste, así que atráelos de a uno al entrar, y pégate a la pared derecha al entrar en su sala para no atraerlo de golpe. Élite: agrúpate si puedes.",
+	["The keep stands beside the tower. {npc:334} (elite) waits in the keep's top room with two guards and a dragon; Blackrock Shadowcasters (elite) and Sentries stand on its west side, so pull one at a time on the way in, and hug the right wall as you enter his room so you don't pull him at once. Elite: group up if you can."] = "El bastión está junto a la torre. {npc:334} (élite) espera en la sala de arriba del bastión con dos guardias y un dragón; los nigromantes Roca Negra (élite) y los centinelas están en su lado oeste, así que atráelos de a uno al entrar, y pégate a la pared derecha al entrar en su sala para no atraerlo de golpe. Élite: agrúpate si puedes.",
 
 	-- Step 41: Yowler
 	-- {area:95} Redridge Canyons · {area:997} Render's Valley · {npc:518} Yowler
@@ -293,15 +299,21 @@ return {
 	-- ["Level 18 and 20 spells"] = "Hechizos de nivel 18 y 20",
 	-- ["Murloc Flesheaters and Tidecallers line the south shore east of the bridge. Any of them can carry a {item:1467} or a fin."] = "Los Comecarnes múrloc ({npc:422}) y los Llamamareas múrloc ocupan la orilla sur al este del puente. Cualquiera puede llevar un {item:1467} o una aleta.",
 	-- ["Next: the gryphon to {area:42} for {zone:1431}'s second loop (05-duskwood)."] = "Lo siguiente: el grifo a {area:42} para el segundo circuito de {zone:1431} (05-duskwood).",
+	-- ["On the top floor"] = "En el piso superior",
 	-- ["Redridge Mongrels and other gnolls hold the hills east of {area:1002}, north of the road; Redridge Thrashers prowl among them, Poachers camp south of the road. Dire Condors and Great Goretusks roam the same hills."] = "Los Bastardos de Crestagrana ({npc:423}) y otros gnolls ocupan las colinas al este de {area:1002}, al norte del camino; los Descarnadores de Crestagrana ({npc:712}) merodean entre ellos, y los Furtivos acampan al sur del camino. Los Cóndores temibles ({npc:428}) y los Grandes dentosangre ({npc:547}) recorren las mismas colinas.",
 	-- ["Shaman training"] = "Entrenamiento de chamán",
 	-- ["Swim east from the bridge into {area:68}; the chest lies on the lake bed."] = "Nada al este desde el puente hacia {area:68}; el cofre está en el fondo del lago.",
 	-- ["The Wanted poster by the inn: {npc:703}, in {area:1000}"] = "El cartel de Se busca junto a la posada: {npc:703}, en {area:1000}",
+	-- ["The cemetery lies north of the village. Skeletal Horrors and Skeletal Fiends (23-25) walk its southern half and carry the fingers; for the fangs, Flesh Eaters (24-25) drop the most, so leave the Bone Chewers, Plague Spreaders and Fetid Corpses (26-30) further in alone. {npc:522}, an elite, wanders the graves: keep away from him.\nCareful: Eliza, a level 31 elite, rises from her grave at the cemetery's north end: keep away from it."] = "El cementerio está al norte de la aldea. Los horrores esqueléticos y mefistos esqueléticos (23-25) andan por su mitad sur y llevan los dedos; para los colmillos, los comecarnes (24-25) son los que más sueltan, así que deja en paz a los masticahuesos Oseral, propagadores de la Peste y cadáveres fétidos (26-30) más adentro. {npc:522}, un élite, deambula entre las tumbas: mantente lejos de él.\nCuidado: Eliza, élite de nivel 31, se levanta de su tumba en el extremo norte del cementerio: mantente lejos.",
 	-- ["The cemetery lies north of the village. Skeletal Horrors and Skeletal Fiends walk its southern half. {npc:522}, an elite, wanders the graves: keep away from him."] = "El cementerio está al norte del pueblo. Los horrores esqueléticos y los mefistos esqueléticos recorren su mitad sur. {npc:522}, un élite, deambula entre las tumbas: mantente lejos de él.",
+	-- ["The hermit's shack stands in the woods north-east of the {area:492}."] = "La choza del ermitaño está en el bosque al noreste de {area:492}.",
 	-- ["The road from Elwynn enters Redridge at {area:1002}. {npc:464} stands where the roads to Redridge and {zone:1431} meet."] = "El camino de Elwynn entra en Crestagrana por {area:1002}. {npc:464} está donde se juntan los caminos a Crestagrana y a {zone:1431}.",
 	-- ["The road into {zone:1429}"] = "El camino a {zone:1429}",
 	-- ["The {area:442} boat docks at {area:17203}. Walk up into the city for training and {npc:1646}, then leave by the main gate and follow the road east through {zone:1429}."] = "El barco de {area:442} atraca en {area:17203}. Sube a la ciudad para entrenar y ver a {npc:1646}; luego sal por la puerta principal y sigue el camino al este por {zone:1429}.",
+	-- ["The {area:91}"] = "{area:91}",
 	-- ["Tram to {zone:1455}"] = "Tranvía a {zone:1455}",
+	-- ["West to the intact watch tower beside {area:2099}: climb it and leave the Glyph in the empty jar at the top."] = "Al oeste hasta la atalaya intacta junto a {area:2099}: súbela y deja el glifo en la jarra vacía de arriba.",
+	-- ["{area:492}: kill these as you meet them"] = "{area:492}: mata a estos según te los encuentres",
 	-- ["{item:1075}: any Shadowhide gnoll"] = "{item:1075}: cualquier gnoll Pielsombra",
 	-- ["{item:280911}: Redridge Thrashers"] = "{item:280911}: Descarnadores de Crestagrana ({npc:712})",
 	-- ["{item:3014}: any Blackrock orc"] = "{item:3014}: cualquier orco Roca Negra",
@@ -318,6 +330,7 @@ return {
 	-- ["{npc:376}: {npc:11406} in {zone:1455} takes it, later"] = "{npc:376}: la recibe {npc:11406} en {zone:1455}, más adelante",
 	-- ["{npc:376}: {npc:258785} in {zone:1455} takes it, later"] = "{npc:376}: la recibe {npc:258785} en {zone:1455}, más adelante",
 	-- ["{npc:6122}: {npc:6244} in the {zone:1413} takes it, later"] = "{npc:6122}: la recibe {npc:6244} en {zone:1413}, más adelante",
+	-- ["{npc:663}, by the town hall"] = "{npc:663}, junto al ayuntamiento",
 	-- ["{zone:1431} is next: follow the road west to {area:1002}, then south to {area:42}."] = "Sigue {zone:1431}: toma el camino al oeste hasta {area:1002} y luego al sur hasta {area:42}.",
 	-- ["{zone:1453} class quests"] = "Misiones de clase de {zone:1453}",
 	-- ["{zone:1453} has no shaman trainer: take the {area:2257} from the {object:28027} to {zone:1455}, train with {npc:258098}, then ride the tram back."] = "{zone:1453} no tiene instructor de chamanes: toma {area:2257} desde {object:28027} hasta {zone:1455}, entrena con {npc:258098} y luego regresa en el tranvía.",

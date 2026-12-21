@@ -18,11 +18,14 @@ return {
 
 	-- Step 2: Danitha Morr
 	-- {area:16602} Bandarion Keep · {area:156} Solliden Farmstead · {zone:1458} Undercity · {area:159} Brill · {npc:246378} Danitha Morr
-	["{area:16602} stands on the bluffs in western Tirisfal, north-west of the {area:156}: leave the {zone:1458} and follow the road west past {area:159}. {npc:246378} is inside the keep, upstairs."] = "{area:16602} steht auf den Klippen im Westen von Tirisfal, nordwestlich von {area:156}: Verlasse {zone:1458} und folge der Straße nach Westen an {area:159} vorbei. {npc:246378} ist in der Burg, oben.",
-	-- {area:16602} Bandarion Keep
-	["{area:16602}'s south gate"] = "Südtor von {area:16602}",
+	-- was: ["{area:16602} stands on the bluffs in western Tirisfal, north-west of the {area:156}: leave the {zone:1458} and follow the road west past {area:159}. {npc:246378} is inside the keep, upstairs."] = "{area:16602} steht auf den Klippen im Westen von Tirisfal, nordwestlich von {area:156}: Verlasse {zone:1458} und folge der Straße nach Westen an {area:159} vorbei. {npc:246378} ist in der Burg, oben."
+	["{area:16602} stands on the bluffs in western Tirisfal, north-west of the {area:156}: leave the {zone:1458} and follow the road west past {area:159}. Enter through the south gate; {npc:246378} is inside the keep, upstairs."] = "",
 
 	-- Step 3: Summon Warhorse
 	-- {npc:246378} Danitha Morr · {area:16602} Bandarion Keep · {quest:94971} A Paladin's Steed · {spell:1279399} Summon Warhorse
 	["{npc:246378}, upstairs in {area:16602}, offers {quest:94971} at 40: accept it and hand it straight back. It teaches you {spell:1279399} and Apprentice Riding together, so you need no horse and no riding trainer."] = "{npc:246378}, oben in {area:16602}, bietet dir auf Stufe 40 {quest:94971} an: Nimm sie an und gib sie gleich wieder ab. Sie lehrt dich {spell:1279399} und das Reiten zugleich, also brauchst du weder Pferd noch Reitlehrer.",
+
+	-- No longer in the guide (its English changed or it went away): reuse or delete.
+	-- ["{area:16602} stands on the bluffs in western Tirisfal, north-west of the {area:156}: leave the {zone:1458} and follow the road west past {area:159}. {npc:246378} is inside the keep, upstairs."] = "{area:16602} steht auf den Klippen im Westen von Tirisfal, nordwestlich von {area:156}: Verlasse {zone:1458} und folge der Straße nach Westen an {area:159} vorbei. {npc:246378} ist in der Burg, oben.",
+	-- ["{area:16602}'s south gate"] = "Südtor von {area:16602}",
 }

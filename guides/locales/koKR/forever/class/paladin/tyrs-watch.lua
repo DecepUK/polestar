@@ -33,28 +33,35 @@ return {
 	["At 8 {npc:246152} in {area:159} sends you to the order's keep on the west coast. {quest:91317} in {area:16881} and the crypt under it hit hard at 8-9: come at 10 or later."] = "",
 
 	-- Step 5: Bandarion Keep
-	-- {area:16602} Bandarion Keep · {area:156} Solliden Farmstead · {npc:246349} Breton Samuels · {npc:246389} Hilda the Breaker · {npc:259190} Ephram Barbaro · {quest:96896} A Righteous Cause · {npc:267009} Hadric Harlson · {area:159} Brill
-	["{area:16602} stands on the bluffs north-west of the {area:156} (the road west starts near 29,46). {npc:246349} waits at the gate. {npc:246389}, the keep's trainer, and {npc:259190}, its stable master, stand at the forest's edge just south of him. They only have work for you from level 10 and after {quest:96896} from Leonid at the keep, the end of {npc:267009}'s chain that starts south-east of {area:159}; take their quests when you see them."] = "",
+	-- {area:16602} Bandarion Keep · {area:156} Solliden Farmstead · {npc:246349} Breton Samuels
+	["{area:16602} stands on the bluffs north-west of the {area:156} (the road west starts near 29,46). {npc:246349} waits at the gate."] = "",
 
-	-- Step 6: Murlocs at the Gates
-	-- {area:16881} Shadowvale
-	["The Vile Fin murlocs (level 9-11) lurk on the bluffs along the road east of the keep and in the camps around the lake to the south-west, on the way down to {area:16881}."] = "썩은지느러미멀록(9-11레벨)은 요새 동쪽 길가의 절벽과, {area:16881}(으)로 내려가는 길인 남서쪽 호수 주변 야영지에 숨어 있습니다.",
+	-- Step 6: Hilda the Breaker and Ephram Barbaro
+	-- {npc:246389} Hilda the Breaker · {npc:259190} Ephram Barbaro
+	["{npc:246389} and {npc:259190}"] = "{npc:246389}와(과) {npc:259190}",
+	-- {npc:246389} Hilda the Breaker · {npc:259190} Ephram Barbaro · {quest:96896} A Righteous Cause · {npc:267009} Hadric Harlson · {area:159} Brill
+	["{npc:246389}, the keep's trainer, and {npc:259190}, its stable master, stand at the forest's edge just south of the gate. They only have work for you from level 10 and after {quest:96896} from Leonid at the keep, the end of {npc:267009}'s chain that starts south-east of {area:159}; take their quests when you see them."] = "",
+
+	-- Step 7: Murlocs at the Gates
+	-- {npc:246349} Breton Samuels · {area:16881} Shadowvale
+	-- was: ["The Vile Fin murlocs (level 9-11) lurk on the bluffs along the road east of the keep and in the camps around the lake to the south-west, on the way down to {area:16881}."] = "썩은지느러미멀록(9-11레벨)은 요새 동쪽 길가의 절벽과, {area:16881}(으)로 내려가는 길인 남서쪽 호수 주변 야영지에 숨어 있습니다."
+	["{npc:246349} at the gate sends you after the Vile Fin murlocs (level 9-11) on the bluffs along the road east of the keep and in the camps around the lake to the south-west, on the way down to {area:16881}."] = "",
 	-- plural, as words: Vile Fin Attackers = {npc:250283} Vile Fin Attacker
 	["Vile Fin Attackers x8"] = "Vile Fin Attacker x8",
 	-- plural, as words: Vile Fin Seers = {npc:250282} Vile Fin Seer
 	["Vile Fin Seers x8"] = "Vile Fin Seer x8",
 
-	-- Step 7: Touring the Grounds
+	-- Step 8: Touring the Grounds
 	-- {npc:246349} Breton Samuels · {npc:246389} Hilda the Breaker · {npc:246394} Ander Solliden · {npc:246393} Jorin Croge · {npc:246378} Danitha Morr
 	["{npc:246349} gives you a weapon, then sends you round the keep to speak with four of its people: {npc:246389} just south of the gate, {npc:246394}, the lookout, who walks the road south-east of the keep, then {npc:246393} and {npc:246378} inside the keep. Pick the conversation option with each."] = "",
 	-- {npc:246349} Breton Samuels · {item:246164} Skullthumper · {item:246165} Driftwood Smasher
 	["{npc:246349}: {item:246164} or {item:246165}"] = "",
 
-	-- Step 8: Danitha Morr
+	-- Step 9: Danitha Morr
 	-- {npc:246378} Danitha Morr · {npc:246393} Jorin Croge · {quest:91317} The Tarnished
 	["{npc:246378} leads the order from inside the keep; {npc:246393} stands beside it. {quest:91317} need level 9."] = "{npc:246378}은(는) 요새 안에서 기사단을 이끌며, {npc:246393}이(가) 그 옆에 서 있습니다. {quest:91317}은(는) 9레벨이 필요합니다.",
 
-	-- Step 9: Shadowvale
+	-- Step 10: Shadowvale
 	-- {quest:91317} The Tarnished · {area:16881} Shadowvale · {area:16616} Whispering Forest · {npc:259431} Rudolph Gelhardt
 	["{quest:91317} (level 8-9) hold the ruined village of {area:16881} in the {area:16616}, south-west of the keep. Commander {npc:259431} (level 10) stands on the upper floor of a house, with Drudges below him: clear the ground floor first."] = "",
 	-- plural, as words: Tarnished Drudges = {npc:259434} Tarnished Drudge
@@ -62,7 +69,7 @@ return {
 	-- plural, as words: Tarnished Zealots = {npc:259433} Tarnished Zealot
 	["Tarnished Zealots x6"] = "Tarnished Zealot x6",
 
-	-- Step 10: The crypt under Shadowvale
+	-- Step 11: The crypt under Shadowvale
 	-- {area:16881} Shadowvale
 	["The crypt under {area:16881}"] = "",
 	-- {item:246213} Sturdy Lumber · {npc:260396} Whispering Horror
@@ -71,7 +78,7 @@ return {
 	-- plural, as words: Lumber Piles = {object:554626} Lumber Pile
 	["Lumber Piles, in the cellar: the way down is here"] = "",
 
-	-- Step 11: Hilda the Breaker's bones
+	-- Step 12: Hilda the Breaker's bones
 	-- {npc:246389} Hilda the Breaker
 	["{npc:246389}'s bones"] = "",
 	-- plural, as words: Shadowvale Lurchers = {npc:260428} Shadowvale Lurcher · Faintly Glowing Bones = {item:286259} Faintly Glowing Bone
@@ -79,41 +86,41 @@ return {
 	-- plural, as words: Faintly Glowing Bones = {item:286259} Faintly Glowing Bone
 	["Faintly Glowing Bones x6"] = "",
 
-	-- Step 12: Ephram Barbaro's crystal
+	-- Step 13: Ephram Barbaro's crystal
 	-- {npc:259190} Ephram Barbaro
 	["{npc:259190}'s crystal"] = "",
 	-- {item:286269} Glowing Crystal Fragment
 	["The {item:286269}, a green crystal, lies on the floor in the left-hand part of the crypt."] = "",
 
-	-- Step 13: Back to the keep
+	-- Step 14: Back to the keep
 	["Back to the keep"] = "요새로 돌아가기",
 	-- {npc:246378} Danitha Morr · {npc:259431} Rudolph Gelhardt
 	["{npc:246378} hands you {npc:259431}'s head for Sylvanas: keep it in your bags, it is what you hand in."] = "",
 
-	-- Step 14: Hilda the Breaker
+	-- Step 15: Hilda the Breaker
 	-- {npc:246389} Hilda the Breaker · {npc:259190} Ephram Barbaro
 	["{npc:246389} and {npc:259190} wait at the forest's edge south of the gate."] = "",
 
-	-- Step 15: Ephram Barbaro
+	-- Step 16: Ephram Barbaro
 	-- {npc:259190} Ephram Barbaro · {npc:246389} Hilda the Breaker
 	["{npc:259190} waits at the forest's edge south of the gate, a few steps west of {npc:246389}."] = "",
 
-	-- Step 16: A Lesson in Divinity
+	-- Step 17: A Lesson in Divinity
 	-- {npc:246378} Danitha Morr · {item:2589} Linen Cloth · {zone:1458} Undercity
 	["{npc:246378} offers the first Lesson in Divinity at level 12. Bring 10 {item:2589} if you have it: the {zone:1458} asks for it next."] = "{npc:246378}이(가) 12레벨에 첫 번째 신성 수업을 줍니다. {item:2589}이(가) 있다면 10개를 가져가십시오. 다음에 {zone:1458}에서 필요합니다.",
 
-	-- Step 17: The Undercity
+	-- Step 18: The Undercity
 	-- {area:159} Brill · {area:153} Ruins of Lordaeron · {zone:1458} Undercity · {npc:10181} Lady Sylvanas Windrunner · {object:36126} Royal Quarter · {npc:257648} Tanis Alderwood · {object:36078} Trade Quarter
 	["Walk south from {area:159} to the {area:153} and down into the {zone:1458}. {npc:10181} holds court in the {object:36126}; {npc:257648} begs in the {object:36078}."] = "{area:159}에서 남쪽으로 걸어 {area:153}(으)로 간 뒤 {zone:1458}(으)로 내려가십시오. {npc:10181}은(는) {object:36126}에, {npc:257648}은(는) {object:36078}에서 구걸하고 있습니다.",
 
-	-- Step 18: Linen Cloth
+	-- Step 19: Linen Cloth
 	-- {npc:257648} Tanis Alderwood · {item:2589} Linen Cloth
 	-- plural, as words: Scarlet Zealots = {npc:1537} Scarlet Zealot
 	["{npc:257648} needs 10 {item:2589}. Humanoids drop it: the Scarlet Zealots and Friars of the glades about three kills in ten. The Undercity Auction House sells it too."] = "{npc:257648}에게 {item:2589} 10개가 필요합니다. 인간형 몹이 떨어뜨립니다. 숲의 붉은십자군 광신도와 수사는 열 번 처치에 세 번 정도 떨어뜨립니다. 언더시티 경매장에서도 팝니다.",
 	-- {item:2589} Linen Cloth
 	["{item:2589} x10"] = "",
 
-	-- Step 20: The Symbol of Life
+	-- Step 21: The Symbol of Life
 	-- {item:6866} Symbol of Life
 	["The {item:6866}"] = "{item:6866}",
 	-- {area:16602} Bandarion Keep · {npc:246378} Danitha Morr · {item:6866} Symbol of Life · {npc:257655} Deathguard Billmuth
@@ -121,18 +128,18 @@ return {
 	-- {npc:257655} Deathguard Billmuth
 	["{npc:257655}, downstairs"] = "",
 
-	-- Step 21: Deathguard Falgan
+	-- Step 22: Deathguard Falgan
 	-- {area:812} Venomweb Vale · {item:6866} Symbol of Life
 	-- plural, as words: Scarlet Crusaders = {npc:238286} Scarlet Crusader
 	["{area:812} is at the far east end of the glades, a long walk. Falgan lies dead among the Scarlet Crusaders there. Raised with the {item:6866}, he does not stay alive long, and another player may have raised him already."] = "",
 
-	-- Step 22: The Scarlet attack plans
+	-- Step 23: The Scarlet attack plans
 	["The Scarlet attack plans"] = "붉은십자군 공격 계획",
 	-- {area:812} Venomweb Vale
 	-- plural, as words: Scarlet Zealots = {npc:1537} Scarlet Zealot
 	["The Scarlet Zealots (level 8-9), Friars (9-10) and Tarnished around {area:812} carry the attack plans. They run for help at low health and respawn in five minutes."] = "",
 
-	-- Step 23: Redemption
+	-- Step 24: Redemption
 	-- {area:16602} Bandarion Keep · {npc:246378} Danitha Morr · {spell:7328} Redemption
 	["Back to {area:16602}, across the whole glades: Billmuth downstairs takes the plans, then {npc:246378}, back upstairs in the keep, teaches you {spell:7328}."] = "숲 전체를 가로질러 {area:16602}(으)로 돌아가십시오. 아래층의 Billmuth가 계획을 받고, 그다음 요새 위층으로 돌아가면 {npc:246378}이(가) {spell:7328}을(를) 가르칩니다.",
 	-- {npc:246378} Danitha Morr · {spell:7328} Redemption
@@ -140,6 +147,7 @@ return {
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["The Scarlet Crusaders camped around {area:812} carry the attack plans."] = "{area:812} 주변에 진을 친 Scarlet Crusader들이 공격 계획을 가지고 있습니다.",
+	-- ["The Vile Fin murlocs (level 9-11) lurk on the bluffs along the road east of the keep and in the camps around the lake to the south-west, on the way down to {area:16881}."] = "썩은지느러미멀록(9-11레벨)은 요새 동쪽 길가의 절벽과, {area:16881}(으)로 내려가는 길인 남서쪽 호수 주변 야영지에 숨어 있습니다.",
 	-- ["{area:16602} stands on the bluffs north-west of the {area:156}. {npc:246349} waits at the gate."] = "{area:16602}은(는) {area:156} 북서쪽 절벽 위에 있습니다. {npc:246349}이(가) 성문에서 기다립니다.",
 	-- ["{area:812} is at the far east end of the glades. Use the {item:6866} on {npc:257663}, then speak to him. If you lose the symbol, {npc:246378} gives you another."] = "{area:812}은(는) 숲 동쪽 끝에 있습니다. {npc:257663}에게 {item:6866}을(를) 사용한 뒤 대화하십시오. 상징을 잃어버리면 {npc:246378}이(가) 하나 더 줍니다.",
 	-- ["{npc:246152}, who trains Paladins in {area:159}, sends you to the order's keep on the west coast."] = "{area:159}에서 성기사를 가르치는 {npc:246152}이(가) 서해안에 있는 기사단의 요새로 보냅니다.",

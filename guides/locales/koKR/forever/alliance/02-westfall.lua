@@ -91,6 +91,9 @@ return {
 	-- {area:108} Sentinel Hill
 	-- plural, as words: Young Goretusks = {npc:454} Young Goretusk
 	["Young Goretusks root in the fields along the road south from Saldean's to {area:108}: take their snouts on the way."] = "",
+	-- {item:731} Goretusk Snout · {area:107} Saldean's Farm
+	-- plural, as words: Young Goretusks = {npc:454} Young Goretusk
+	["{item:731}: Young Goretusks east of {area:107}"] = "",
 
 	-- Step 21: Sentinel Hill's tower and Thor
 	-- {area:108} Sentinel Hill · {npc:523} Thor
@@ -136,6 +139,8 @@ return {
 	["{npc:234} and {npc:821} stand at the top of the stone tower. {npc:491} is in the tower, {npc:878} on the south side of the hill, next to the inn and {npc:523} the gryphon master."] = "{npc:234}와(과) {npc:821}은(는) 돌탑 꼭대기에 있습니다. {npc:491}은(는) 탑 안에, {npc:878}은(는) 언덕 남쪽의 여관과 그리폰 조련사 {npc:523} 옆에 있습니다.",
 	-- {npc:491} Quartermaster Lewis · {zone:1453} Stormwind
 	["{npc:491}, inside: back from {zone:1453}"] = "",
+	-- {npc:8931} Innkeeper Heather · {npc:878} Scout Galiaan
+	["{npc:8931}, beside {npc:878}: the walks back from the farms"] = "",
 	-- {npc:253092} Alba Fairmoon · {npc:878} Scout Galiaan
 	["{npc:253092}, beside {npc:878}"] = "{npc:253092}, {npc:878} 옆",
 
@@ -204,8 +209,9 @@ return {
 	-- {area:916} The Jansen Stead · {area:107} Saldean's Farm · {quest:9} The Killing Fields · {item:732} Okra · {item:255155} Precessive Autocognition Assembly · {npc:573} Foe Reaper 4000
 	-- plural, as words: Harvest Watchers = {npc:114} Harvest Watcher · Harvest Golems = {npc:36} Harvest Golem · Harvest Reapers = {npc:115} Harvest Reaper
 	["On the way south from the {area:916} to {area:107}: Harvest Watchers (level 14-15) work the fields west of the road. Stick to them: they are the only mechanicals that count for {quest:9}, and they drop everything else here too: the isosprings, gyrostabilizers, {item:732} and sometimes a {item:255155}. Harvest Golems drop some of the parts but don't count, and the Harvest Reapers (17) are too high. {npc:573}, a level 20 rare, walks these fields: leave it alone."] = "{area:916}에서 남쪽 {area:107}(으)로 가는 길: 길 서쪽 들판에서 수확용 감시로봇({npc:114}, 14-15레벨)이 일합니다. 그것만 잡으십시오: {quest:9}에 집계되는 유일한 기계이며, 이곳의 나머지도 모두 떨어뜨립니다: 등압 스프링, 자이로 안정기, {item:732}, 가끔 {item:255155}. 수확용 골렘({npc:36})은 부품 일부를 떨어뜨리지만 집계되지 않고, 수확용 리퍼({npc:115}, 17)는 레벨이 너무 높습니다. 20레벨 희귀 몹 {npc:573}이(가) 이 들판을 걷습니다: 건드리지 마십시오.",
+	-- {area:107} Saldean's Farm · {npc:573} Foe Reaper 4000
 	-- plural, as words: Harvest Watchers = {npc:114} Harvest Watcher
-	["Harvest Watchers"] = "허수아비골렘 보초",
+	["Harvest Watchers, by {area:107} away from {npc:573}"] = "",
 	-- {item:814} Flask of Oil · {npc:392} Captain Grayson · {area:115} Westfall Lighthouse
 	["{item:814}: keep five for {npc:392} at the {area:115}, later on the route"] = "{item:814}: 경로 후반에 {area:115}의 {npc:392}에게 줄 5개를 남겨 두세요",
 
@@ -227,8 +233,8 @@ return {
 	-- {quest:153} Red Leather Bandanas
 	["Finish the {quest:153}"] = "",
 	-- {area:108} Sentinel Hill
-	-- plural, as words: Defias Trappers = {npc:504} Defias Trapper
-	["Still short of fifteen? Defias Trappers camp in the fields just west of {area:108}."] = "",
+	-- plural, as words: Defias Smugglers = {npc:95} Defias Smuggler
+	["Still short of fifteen? Defias Smugglers and Trappers camp in the fields west of {area:108}, away from Vultros."] = "아직 15레벨이 안 되었나요? 데피아즈단 밀수업자와 덫사냥꾼이 {area:108} 서쪽 들판에 벌트로스에서 떨어진 곳에 야영하고 있습니다.",
 
 	-- Step 45: Sentinel Hill
 	-- {npc:266} Wiley the Black · {area:69} Lakeshire
@@ -272,8 +278,8 @@ return {
 	["{npc:6171} and {npc:6173} are in the Cathedral of Light; {npc:6174} stands in the {object:2096} and asks for ten {item:2589} (humanoids drop it; the Auction House sells it)."] = "",
 	-- {quest:2998} Tome of Divinity
 	["Right-click the {quest:2998} he gives you"] = "",
-	-- {item:2589} Linen Cloth · {zone:1436} Westfall · {object:2096} Trade District · {object:2100} Old Town
-	["{item:2589}: you have it from {zone:1436}'s Defias; if not, the Auction House here in the {object:2096} (not the level 25 thugs in {object:2100})"] = "{item:2589}: {zone:1436}의 데피아즈에게서 얻었을 것입니다. 없다면 이곳 {object:2096}의 경매장을 이용하십시오({object:2100}의 25레벨 불량배는 피하십시오)",
+	-- {item:2589} Linen Cloth · {zone:1436} Westfall · {object:2096} Trade District
+	["{item:2589}: you have it from {zone:1436}'s Defias; if not, buy it at the Auction House in the {object:2096}"] = "",
 	-- {npc:6172} Henze Faulk · {area:86} Stone Cairn Lake
 	["{npc:6172}, by {area:86} in Elwynn, on the road to Redridge"] = "",
 
@@ -287,8 +293,11 @@ return {
 
 	-- Step 56: Shaman training
 	["Shaman training"] = "주술사 수련",
-	-- {zone:1453} Stormwind · {area:2257} Deeprun Tram · {object:28027} Dwarven District · {zone:1455} Ironforge · {npc:258098} Eldrun Stormbreaker
-	["Head to {zone:1453}. It has no shaman trainer: take the {area:2257} from the {object:28027} to {zone:1455}, train with {npc:258098}, then ride the tram back for the boat."] = "{zone:1453}으로 가세요. 샤먼 훈련사가 없습니다: {object:28027}에서 {area:2257}을 타고 {zone:1455}로 가서 {npc:258098}에게 훈련받고, 배를 위해 트램을 타고 돌아오세요.",
+	-- {zone:1453} Stormwind · {area:2257} Deeprun Tram · {object:28027} Dwarven District · {area:1537} Ironforge · {npc:1573} Gryth Thurden · {object:32372} Great Forge (no name in this language: may be words) · {npc:258098} Eldrun Stormbreaker
+	-- was: ["Head to {zone:1453}. It has no shaman trainer: take the {area:2257} from the {object:28027} to {zone:1455}, train with {npc:258098}, then ride the tram back for the boat."] = "{zone:1453}으로 가세요. 샤먼 훈련사가 없습니다: {object:28027}에서 {area:2257}을 타고 {zone:1455}로 가서 {npc:258098}에게 훈련받고, 배를 위해 트램을 타고 돌아오세요."
+	["Head to {zone:1453}. It has no shaman trainer: take the {area:2257} from the {object:28027} to {area:1537}, learn the {area:1537} flight path from {npc:1573} in the {object:32372}, train with {npc:258098}, then ride the tram back for the boat."] = "",
+	-- {npc:1573} Gryth Thurden · {object:32372} Great Forge (no name in this language: may be words)
+	["{npc:1573}, in the {object:32372}"] = "{npc:1573}, {object:32372} 안",
 
 	-- Step 57: Tram to Ironforge
 	-- {area:16919} Hall of Thanes · {area:2257} Deeprun Tram · {object:28027} Dwarven District · {zone:1455} Ironforge
@@ -297,8 +306,8 @@ return {
 	-- Step 58: Thom Filch and Afadra Dunwall
 	-- {npc:265003} Thom Filch · {npc:264943} Afadra Dunwall
 	["{npc:265003} and {npc:264943}"] = "{npc:265003}와(과) {npc:264943}",
-	-- {area:16919} Hall of Thanes · {npc:265003} Thom Filch · {npc:264943} Afadra Dunwall · {object:171709} High Seat
-	["For your {area:16919} run: {npc:265003} and {npc:264943} stand a few steps apart on the city's west side, west of the {object:171709}. The hall's door is a short walk further west."] = "{area:16919} 공략용: {npc:265003}와(과) {npc:264943}은(는) 도시 서쪽, {object:171709} 서쪽에서 서로 몇 걸음 떨어져 서 있습니다. 전당 입구는 서쪽으로 조금 더 걸어가면 있습니다.",
+	-- {area:16919} Hall of Thanes · {area:1537} Ironforge · {npc:1573} Gryth Thurden · {object:32372} Great Forge (no name in this language: may be words) · {npc:265003} Thom Filch · {npc:264943} Afadra Dunwall · {object:171709} High Seat
+	["For your {area:16919} run: learn the {area:1537} flight path from {npc:1573} in the {object:32372} on the way across town. {npc:265003} and {npc:264943} stand a few steps apart on the city's west side, west of the {object:171709}. The hall's door is a short walk further west."] = "",
 
 	-- Step 59: Hall of Thanes
 	-- {area:16919} Hall of Thanes · {zone:1455} Ironforge · {npc:264943} Afadra Dunwall · {npc:261319} Durgen Dirgehammer · {object:147516} Dark Iron · {npc:265002} Ghostly Attendant · {npc:261306} Faldrim Anvilmar · {item:281030} Treaty of Understanding
@@ -340,6 +349,10 @@ return {
 	["{npc:1416}: his package for {npc:1343} in {zone:1432}, later on the route"] = "{npc:1416}: {zone:1432}의 {npc:1343}에게 전할 소포 (경로상 나중에)",
 	-- {npc:7232} Borgus Steelhand · {object:28027} Dwarven District · {area:442} Auberdine
 	["{npc:7232}, {object:28027}: for his brother in {area:442}"] = "",
+	-- {npc:268568} Roy Lewells
+	["{npc:268568}, in the Park: wrapped reading material for the Royal Library"] = "",
+	-- {npc:2504} Donyal Tovald · {object:2117} Stormwind Keep
+	["{npc:2504}, in {object:2117}'s Royal Library"] = "",
 
 	-- Step 68: Gelman Stonehand
 	["talk to the trainer"] = "",
@@ -386,10 +399,13 @@ return {
 	-- ["Fly or walk to {zone:1453}. {npc:5480} trains warriors in {object:2100}; {npc:6089} and {npc:6090} stand together by the {object:2152} there. {npc:6090} fights you for his mug."] = "{zone:1453}으로 날아가거나 걸어가세요. {npc:5480}은 {object:2100}에서 전사를 훈련시킵니다; {npc:6089}와 {npc:6090}이 그곳 {object:2152} 옆에 함께 서 있습니다. {npc:6090}이 자기 컵을 위해 싸웁니다.",
 	-- ["Follow the road from Elwynn into {zone:1436}: the Furlbrows sit by their burned farm, the first one on the road. Collect the oats from the Sacks of Oats in the fields as you go."] = "{zone:1436}으로 가는 엘윈 도로를 따라가세요: 퍼브로우 가족이 불에 탄 농장 옆에 앉아 있습니다, 도로 첫 번째 농장입니다. 가는 길에 들판의 귀리 자루에서 귀리를 수집하세요.",
 	-- ["Follow the road north. {npc:233} stands outside, {npc:235} in the house, {npc:253395} in the barn to the west."] = "길을 따라 북쪽으로 가십시오. {npc:233}은(는) 밖에, {npc:235}은(는) 집 안에, {npc:253395}은(는) 서쪽 헛간에 있습니다.",
+	-- ["For your {area:16919} run: {npc:265003} and {npc:264943} stand a few steps apart on the city's west side, west of the {object:171709}. The hall's door is a short walk further west."] = "{area:16919} 공략용: {npc:265003}와(과) {npc:264943}은(는) 도시 서쪽, {object:171709} 서쪽에서 서로 몇 걸음 떨어져 서 있습니다. 전당 입구는 서쪽으로 조금 더 걸어가면 있습니다.",
 	-- ["For {npc:11026} in {zone:1453}'s {object:28027}"] = "{zone:1453} {object:28027}의 {npc:11026}에게",
 	-- ["Further north along the road. The Furlbrows sit by their burned farm. Collect the oats from the Sacks of Oats in the fields as you go and fill the vial at the stead's well."] = "길을 따라 더 북쪽으로 가십시오. 펄브로우 부부가 불탄 농장 옆에 앉아 있습니다. 가는 길에 밭의 귀리 부대에서 귀리를 모으고, 농장 우물에서 약병을 채우십시오.",
 	-- ["Further north along the road. The Furlbrows sit by their burned farm. Collect the oats from the Sacks of Oats in the fields as you go."] = "길을 따라 더 북쪽으로 가십시오. 펄브로우 부부가 불탄 농장 옆에 앉아 있습니다. 가는 길에 밭의 귀리 부대에서 귀리를 모으십시오.",
+	-- ["Harvest Watchers"] = "허수아비골렘 보초",
 	-- ["Harvest Watchers and Golems work the fields around {area:918}; they drop the isosprings, gyrostabilizers, {item:732} and sometimes a {item:255155}. {npc:573}, a level 20 rare, walks here: leave it alone."] = "허수아비골렘 보초와 허수아비골렘이 {area:918} 주변 밭에서 일하며, 골렘 등가용수철, 허수아비골렘 회전안정기, {item:732}, 가끔 {item:255155}을(를) 떨어뜨립니다. 20레벨 희귀 몹 {npc:573}이(가) 이곳을 돌아다니니 건드리지 마십시오.",
+	-- ["Head to {zone:1453}. It has no shaman trainer: take the {area:2257} from the {object:28027} to {zone:1455}, train with {npc:258098}, then ride the tram back for the boat."] = "{zone:1453}으로 가세요. 샤먼 훈련사가 없습니다: {object:28027}에서 {area:2257}을 타고 {zone:1455}로 가서 {npc:258098}에게 훈련받고, 배를 위해 트램을 타고 돌아오세요.",
 	-- ["Hearthstone on cooldown? Follow the road north-east."] = "귀환석이 재사용 대기 중이라면 북동쪽 길을 따라가십시오.",
 	-- ["North along the road from {area:87} to {zone:1453}: {npc:6122} waits in the cellar of the {object:2164}, in the {object:2101}. Use the {item:6928} at the summoning circle there and defeat the voidwalker it calls, then back south through {area:87} to {zone:1436}."] = "{area:87}에서 길을 따라 북쪽 {zone:1453}(으)로 가십시오. {npc:6122}은(는) {object:2101}에 있는 {object:2164}의 지하실에서 기다립니다. 그곳 소환진에서 {item:6928}을(를) 사용해 불러낸 공허방랑자를 물리친 뒤, {area:87}을(를) 지나 남쪽 {zone:1436}(으)로 돌아가십시오.",
 	-- ["North of Molsen Farm. Defias Trappers and Smugglers camp outside the mine, Kobold Diggers work inside. {object:290} stands by the ruined house east of the mine."] = "몰센 농장 북쪽입니다. 데피아즈단 덫사냥꾼과 데피아즈단 밀수업자가 광산 밖에 진을 치고, 코볼트 채굴꾼이 안에서 일합니다. {object:290}은(는) 광산 동쪽의 폐가 옆에 있습니다.",
@@ -410,6 +426,7 @@ return {
 	-- ["Young Goretusks and Fleshrippers roam the fields around the farm: start on livers and the stew's meat on the way back."] = "새끼 뿔엄니멧돼지와 식인독수리가 농장 주변 밭을 돌아다닙니다. 돌아가는 길에 간과 스튜용 고기를 모으기 시작하십시오.",
 	-- ["{area:20} and the Defias hills"] = "{area:20}와(과) 데피아즈단 언덕",
 	-- ["{item:254676}, from the crates around {area:20}"] = "{item:254676}, {area:20} 주변 상자에서",
+	-- ["{item:2589}: you have it from {zone:1436}'s Defias; if not, the Auction House here in the {object:2096} (not the level 25 thugs in {object:2100})"] = "{item:2589}: {zone:1436}의 데피아즈에게서 얻었을 것입니다. 없다면 이곳 {object:2096}의 경매장을 이용하십시오({object:2100}의 25레벨 불량배는 피하십시오)",
 	-- ["{item:6810} is already with {npc:6122}: take {quest:1689} from him in the cellar of the {object:2164}, in the {object:2101}. Use the {item:6928} at the summoning circle there and defeat the voidwalker it calls."] = "{item:6810}은(는) 이미 {npc:6122}에게 있습니다: {object:2101}의 {object:2164} 지하실에서 그에게 {quest:1689}을(를) 받으십시오. 그곳의 소환진에서 {item:6928}을(를) 사용하고 불려 나온 공허방랑자를 물리치십시오.",
 	-- ["{npc:234} and {npc:821} stand at the top of the stone tower. {npc:491} is in the tower, {npc:878} and {npc:253092} on the south side of the hill, next to the inn and {npc:523} the gryphon master."] = "{npc:234}와(과) {npc:821}은(는) 돌탑 꼭대기에 있습니다. {npc:491}은(는) 탑 안에, {npc:878}와(과) {npc:253092}은(는) 언덕 남쪽의 여관과 그리폰 조련사 {npc:523} 옆에 있습니다.",
 	-- ["{npc:237}; Humans took it from {npc:963} in Elwynn"] = "{npc:237}; 인간이 엘윈의 {npc:963}에게서 빼앗았습니다",

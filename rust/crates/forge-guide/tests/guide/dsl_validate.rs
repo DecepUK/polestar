@@ -171,6 +171,27 @@ fn direct_turnin_needs_no_accept_and_is_checked_for_availability_and_prerequisit
 }
 
 #[test]
+fn direct_turnin_only_conflicts_with_an_accept_on_a_playable_route() {
+	let start = text("t/start", &["step S", "  accept 783 only Warrior"], &["race Orc", "next t/shared"]).replace("faction Alliance", "faction Horde");
+	let shared = text("t/shared", &["step S", "  level 2"], &["next t/horde, t/alliance"]).replace("faction Alliance\n", "");
+	let alliance = text("t/alliance", &["step S", "  turnin 783 direct"], &["next t/end"]);
+	let horde = text("t/horde", &["step S", "  turnin 783 direct only Mage", "  turnin 783 direct only Troll", "  turnin 783 direct only Warrior"], &[]).replace("Alliance", "Horde");
+	let end = text("t/end", &["step S", "  turnin 783 direct"], &[]).replace("faction Alliance\n", "");
+	let r = compile_map(&[("start.guide", &start), ("shared.guide", &shared), ("alliance.guide", &alliance), ("horde.guide", &horde), ("end.guide", &end)]);
+	assert_eq!(
+		only(&r.errors, "drop `direct`"),
+		[format!("horde.guide:{}: `turnin` for quest 783 is marked `direct`, but the chain accepts that quest earlier: drop `direct`", line_of(&horde, "  turnin 783 direct only Warrior"))]
+	);
+	let gnome = text("t/gnome", &["step S", "  only Gnome", "  accept 783"], &["next t/handin"]);
+	let handin = text("t/handin", &["step S", "  turnin 783 direct only Paladin", "  turnin 783 direct only Mage"], &[]);
+	let r = compile_map(&[("gnome.guide", &gnome), ("handin.guide", &handin)]);
+	assert_eq!(
+		only(&r.errors, "drop `direct`"),
+		[format!("handin.guide:{}: `turnin` for quest 783 is marked `direct`, but the chain accepts that quest earlier: drop `direct`", line_of(&handin, "  turnin 783 direct only Mage"))]
+	);
+}
+
+#[test]
 fn direct_contradicts_an_earlier_accept_and_a_direct_quest_carries_no_objectives() {
 	let both = guide_text(&["step S", "  accept 783", "  turnin 783 direct"]);
 	assert_eq!(
@@ -621,8 +642,10 @@ fn quest_work_handed_in_only_by_a_later_guide_carries_that_guides_id() {
 	let carried = |c: &Compiled, id: &str| -> Vec<Value> { c.guide(id).get("steps").items().iter().flat_map(|s| s.get("goals").items()).map(|g| plain(&g.get("carriedTo"))).collect() };
 	let one = text("t/one", &["step S", "  accept 7", "  accept 33", "  kill 6 quest 7.1", "  collect 750 x8 quest 33.1", "  turnin 33"], &["next t/two"]);
 	let deep = compile_map(&[("1.guide", &one), ("2.guide", &text("t/two", &["step S", "  level 2"], &["next t/three"])), ("3.guide", &text("t/three", &["step S", "  turnin 7"], &[]))]);
-	assert_eq!(carried(&deep, "t/one"), vec![Value::Null, Value::Null, json!("t/three"), Value::Null, Value::Null]);
+	assert_eq!(carried(&deep, "t/one"), vec![json!("t/three"), Value::Null, json!("t/three"), Value::Null, Value::Null]);
 	assert!(emit(&deep.guides).contains("carriedTo = \"t/three\""));
+	let accept_only = compile_map(&[("1.guide", &text("t/one", &["step S", "  accept 7"], &["next t/two"])), ("2.guide", &text("t/two", &["step S", "  kill 6 quest 7.1", "  turnin 7"], &[]))]);
+	assert_eq!(carried(&accept_only, "t/one"), vec![json!("t/two")]);
 	// Route choices: one guide every route hands it in at.
 	let choice = |two: &[&str], three: &[&str], meet: bool| {
 		let start = text("t/one", &["step S", "  accept 7", "  kill 6 quest 7.1"], &["next t/two, t/three"]);
@@ -653,7 +676,88 @@ fn quest_work_handed_in_only_by_a_later_guide_carries_that_guides_id() {
 		("1.guide", &text("t/one", &["step S", "  accept 7", "  kill 6 quest 7.1", "step T", "  turnin 7"], &["next t/two"])),
 		("2.guide", &text("t/two", &["step S", "  turnin 7"], &[])),
 	]);
+	assert_eq!(carried(&here, "t/one")[0], Value::Null);
 	assert_eq!(carried(&here, "t/one")[1], Value::Null);
+}
+
+#[test]
+fn mandatory_solo_accepts_with_only_optional_or_gated_close_fail_in_our_pack_and_warn_in_others() {
+	let data = fixture_data();
+	let a1 = text("t/one", &["step S", "  accept 7"], &["next t/two"]);
+	let opt_turnin = text("t/two", &["step S", "  kill 6 quest 7.1 optional", "  turnin 7 optional"], &[]);
+	let ours_opt = compile_files(&[("1.guide", &a1), ("2.guide", &opt_turnin)], &data, None);
+	assert!(ours_opt.errors.iter().any(|e| e.contains("mandatory accept for quest 7")), "{}", ours_opt.text);
+	let other_opt = compile_files(&[("1.guide", &a1), ("2.guide", &opt_turnin)], &data, Some("t"));
+	assert!(other_opt.errors.is_empty(), "{}", other_opt.text);
+	assert!(other_opt.warnings.iter().any(|w| w.contains("mandatory accept for quest 7")), "{}", other_opt.text);
+
+	let opt_work = text("t/two", &["step Work", "  kill 6 quest 7.1 optional", "step Handin", "  when complete 7", "  turnin 7"], &[]);
+	let ours_work = compile_files(&[("1.guide", &a1), ("2.guide", &opt_work)], &data, None);
+	assert!(ours_work.errors.iter().any(|e| e.contains("mandatory accept for quest 7") && e.contains("when complete")), "{}", ours_work.text);
+
+	let rep_gate = text("t/two", &["step Work", "  kill 6 quest 7.1", "step Handin", "  when rep 576 Neutral", "  turnin 7"], &[]);
+	let ours_rep = compile_files(&[("1.guide", &a1), ("2.guide", &rep_gate)], &data, None);
+	assert!(ours_rep.errors.iter().any(|e| e.contains("mandatory accept for quest 7")), "{}", ours_rep.text);
+
+	let good_work = text("t/two", &["step Work", "  kill 6 quest 7.1", "step Handin", "  when complete 7", "  turnin 7"], &[]);
+	let ours_good = compile_files(&[("1.guide", &a1), ("2.guide", &good_work)], &data, None);
+	assert!(ours_good.errors.is_empty(), "{}", ours_good.text);
+
+	let opt_accept = text("t/one", &["step S", "  accept 7 optional"], &["next t/two"]);
+	let ours_opt_ok = compile_files(&[("1.guide", &opt_accept), ("2.guide", &opt_turnin)], &data, None);
+	assert!(ours_opt_ok.errors.is_empty(), "{}", ours_opt_ok.text);
+}
+
+#[test]
+fn same_step_thin_round_trip_flights_warn_with_at_most_one_quest_interaction() {
+	let thin = compile(&text("t/fly", &["step Hop", "  accept 7", "step Turnin", "  fly \"Stormwind\"", "  turnin 7", "  fly \"Goldshire\""], &[]));
+	assert!(thin.errors.is_empty(), "{}", thin.text);
+	assert!(thin.warnings.iter().any(|w| w.contains("thin flight round-trip")), "{}", thin.text);
+
+	let busy = compile(&text("t/fly", &["step Prep", "  accept 7", "  accept 33", "step Hub", "  fly \"Stormwind\"", "  turnin 7", "  turnin 33", "  fly \"Goldshire\""], &[]));
+	assert!(!busy.warnings.iter().any(|w| w.contains("thin flight round-trip")), "{}", busy.text);
+
+	let shared = "guide t/shared\ntitle Shared\nlevels 1-10\nzone Elwynn Forest\n\nstep Depart\n  fly \"Stormwind\" only Alliance\n  fly \"Orgrimmar\" only Horde\n";
+	let dual = compile(shared);
+	assert!(!dual.warnings.iter().any(|w| w.contains("thin flight round-trip")), "{}", dual.text);
+}
+
+#[test]
+fn race_split_semi_orphan_per_character_optional_objectives_and_disjoint_carried_to() {
+	let data = fixture_data();
+	let split = compile_files(
+		&[
+			("1.guide", &text("t/start", &["step S", "  accept 7"], &["race Human, Dwarf", "next t/human, t/dwarf"])),
+			("2.guide", &text("t/human", &["step S", "  kill 6 quest 7.1", "  turnin 7"], &["race Human", "pitch Human"])),
+			("3.guide", &text("t/dwarf", &["step S", "  kill 6 quest 7.1 optional", "  turnin 7 optional"], &["race Dwarf", "pitch Dwarf"])),
+		],
+		&data,
+		None,
+	);
+	assert!(!split.warnings.iter().any(|w| w.contains("never turned in")), "{}", split.text);
+	assert!(split.errors.iter().any(|e| e.contains("mandatory accept for quest 7") && e.contains("for some of the characters")), "{}", split.text);
+
+	let char_opt = compile_files(
+		&[(
+			"1.guide",
+			&text(
+				"t/charopt",
+				&["step A", "  accept 7", "step W", "  kill 6 quest 7.1 only Human", "  kill 6 quest 7.1 optional only Dwarf", "step T", "  when complete 7", "  turnin 7"],
+				&["race Human, Dwarf"],
+			),
+		)],
+		&data,
+		None,
+	);
+	assert!(char_opt.errors.iter().any(|e| e.contains("mandatory accept for quest 7") && e.contains("for some of the characters") && e.contains("when complete")), "{}", char_opt.text);
+
+	let disjoint = compile_map(&[
+		("1.guide", &text("t/one", &["step A", "  accept 7 only Human", "  accept 7 only Dwarf", "step T", "  turnin 7 only Human"], &["race Human, Dwarf", "next t/two"])),
+		("2.guide", &text("t/two", &["step T", "  turnin 7 only Dwarf"], &["race Dwarf"])),
+	]);
+	let carried: Vec<Value> = disjoint.guide("t/one").get("steps").items().iter().flat_map(|s| s.get("goals").items()).map(|g| plain(&g.get("carriedTo"))).collect();
+	assert_eq!(carried[0], Value::Null, "Human accept closes locally");
+	assert_eq!(carried[1], json!("t/two"), "Dwarf accept keeps carriedTo despite disjoint Human local turn-in");
 }
 
 #[test]

@@ -149,7 +149,6 @@ step Arcanite
 step Lord Banehollow
   zone Felwood
   tip Jaedenar lies just south of Bloodvenom Post in western Felwood, west of the road; of its two caves, Shadow Hold is the northern one, further up the hill. A Shadowy Potion makes the Shadow Council there treat you as one of their own for 20 minutes (Taint of Shadow), and Lord Banehollow talks only while it lasts. The oozes in the red pool and the succubus Rakaiah beyond them still attack. Banehollow, a great winged dreadlord, is at the back: past the second, red pool, up the ramp and across two bridges.
-  goto 35.4,58.6 "Shadow Hold"
   use 18802 @35.4,58.6
   turnin 7623 @35.9,44.4              -- Lord Banehollow
   accept 7624
@@ -167,8 +166,7 @@ step Xorothian Stardust
 
 step Imp Delivery
   zone Burning Steppes
-  tip Back to Gorzeeki with the stardust; with the Arcanite also done he gives you the Imp in a Jar for the Scholomance. Put a group of five together now: a party, not a raid group.
-  buy 18687 npc 14522                 -- Xorothian Stardust, from Ur'dan
+  tip Back to Gorzeeki with the Xorothian Stardust (buy it from Ur'dan beside Lord Banehollow in Felwood if you haven't yet); with the Arcanite also done he gives you the Imp in a Jar for the Scholomance. Put a group of five together now: a party, not a raid group.
   turnin 7625                         -- Gorzeeki Wildeyes
   accept 7629
 
@@ -183,9 +181,9 @@ step Dreadsteed of Xoroth
   tip Back to Gorzeeki, then Mor'zul hands you his instructions. Buy J'eevee's Jar (150 gold), the Black Lodestone (50) and the Xorothian Glyphs (50) from Gorzeeki; a warlock friend who owns them can bring theirs instead. Every other warlock who will recharge the nodes needs a Lodestone of their own. Carry 15 or more Soul Shards.
   turnin 7629                         -- Gorzeeki Wildeyes
   accept 7631                         -- Mor'zul Bloodbringer
-  buy 18663 npc 14437                 -- J'eevee's Jar, 150 gold
-  buy 18629 npc 14437                 -- Black Lodestone, 50 gold
-  buy 18670 npc 14437                 -- Xorothian Glyphs, 50 gold
+  buy 18663 npc 14437 optional        -- J'eevee's Jar, 150 gold
+  buy 18629 npc 14437 optional        -- Black Lodestone, 50 gold
+  buy 18670 npc 14437 optional        -- Xorothian Glyphs, 50 gold
 
 step Into Dire Maul West
   zone Feralas
@@ -193,8 +191,8 @@ step Into Dire Maul West
   kill 11496 @60.3,30.2 group 5       -- Immol'thar, inside the west wing
 
 step The ritual
-  tip Stand on the dais and use J'eevee's Jar: J'eevee sets out the Bell, the Wheel and the Candle. The Bell heals warlocks, the Wheel shields the party, the Candle burns the imps: ignore the imps and kill the Dread Guards (elite felguards, about ten, sometimes two at once); Banish or Enslave helps. Give one player each node to watch: when one sags, tilts and sounds, a warlock with a Lodestone recharges it, a 3-second cast that any hit breaks (a Soul Shard each), so keep attackers off them. If all three fail, the ritual ends and you start again; while one stands it survives even a wipe. After about six minutes nine symbols glow and a red vortex closes the circle: walk out and the remaining demons vanish at its edge. Rest, then use the Xorothian Glyphs. Kill the Xorothian Dreadsteed (level 62, elite); at half health Lord Hel'nurath joins, a hard hitter who knocks you back. Speak to the Dreadsteed Spirit: every warlock in the party who is on this quest can bind it.
-  use 18663 @60.3,30.2                -- J'eevee's Jar, on Immol'thar's dais
-  use 18670 @60.3,30.2                -- Xorothian Glyphs, once the circle is complete
+  tip On Immol'thar's dais, J'eevee sets out the Bell, the Wheel and the Candle. The Bell heals warlocks, the Wheel shields the party, the Candle burns the imps: ignore the imps and kill the Dread Guards (elite felguards, about ten, sometimes two at once); Banish or Enslave helps. Give one player each node to watch: when one sags, tilts and sounds, a warlock with a Lodestone recharges it, a 3-second cast that any hit breaks (a Soul Shard each), so keep attackers off them. If all three fail, the ritual ends and you start again; while one stands it survives even a wipe. After about six minutes nine symbols glow and a red vortex closes the circle: walk out and the remaining demons vanish at its edge. Rest, then call the Xorothian Dreadsteed (level 62, elite) with the glyphs; at half health Lord Hel'nurath joins, a hard hitter who knocks you back. Speak to the Dreadsteed Spirit: every warlock in the party who is on this quest can bind it.
+  use 18663 optional @60.3,30.2       -- J'eevee's Jar, on Immol'thar's dais
+  use 18670 optional @60.3,30.2       -- Xorothian Glyphs, once the circle is complete
   kill 14502 quest 7631.1 @60.3,30.2 group 5 -- Xorothian Dreadsteed
   turnin 7631 @60.3,30.2              -- Dreadsteed Spirit: Summon Dreadsteed

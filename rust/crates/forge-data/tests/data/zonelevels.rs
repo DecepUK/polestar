@@ -118,6 +118,59 @@ fn alterac_mountains_carries_its_danger_floor_as_a_fifth_value_while_its_range_k
 	assert!(r[0].1.starts_with("{ 32, 35,") && !r[0].1.contains(", 30 }"), "no pocket, the P10 is above the floor: no fifth value: {}", r[0].1);
 }
 
+#[test]
+fn normal_creatures_with_explicit_rank_zero_are_included_while_elites_stay_excluded() {
+	let d = crate::common::scratch("zonelevels-rank-zero");
+	let npcs: serde_json::Map<String, Value> = [
+		npc(500, "Marsh Stalker", 36, Some(37), None, Some(0), 1, pts(60, 40.0, 40.0)),
+		npc(501, "River Crocolisk", 39, Some(40), None, Some(0), 1, pts(60, 60.0, 60.0)),
+		npc(502, "Twilight Enforcer", 45, None, None, Some(1), 1, pts(40, 30.0, 45.0)),
+	]
+	.into_iter()
+	.collect();
+	std::fs::create_dir_all(&d).unwrap();
+	std::fs::write(d.join("npcs.json"), Value::Object(npcs).to_string()).unwrap();
+	std::fs::write(d.join("zones.json"), json!({ "1": { "id": 1, "name": "Greenvale", "type": 3 } }).to_string()).unwrap();
+	std::fs::write(d.join("map-frames.json"), json!({ "era": { "1": {} }, "forever": {} }).to_string()).unwrap();
+	let (n, lua) = forge_data::worldmap::zone_levels(&d).unwrap();
+	let r = ranges(&lua);
+	assert_eq!(n, 1);
+	assert_eq!(r.len(), 1);
+	assert!(r[0].1.starts_with("{ 36, 40,") && r[0].1.ends_with("-- Greenvale"), "normal rank 0 spawns must count: {}", r[0].1);
+	let npcs: std::collections::BTreeMap<u32, forge_world::data::Entity> = serde_json::from_str(&std::fs::read_to_string(d.join("npcs.json")).unwrap()).unwrap();
+	let zones: std::collections::BTreeMap<u32, forge_world::data::Zone> = serde_json::from_str(&std::fs::read_to_string(d.join("zones.json")).unwrap()).unwrap();
+	assert_eq!(forge_world::zonelevels::zone_levels(&npcs, &zones, &[])[&1].weight, 120.0, "only rank 0 normal spawns count, elite rank 1 excluded");
+}
+
+#[test]
+fn riverglades_carries_its_danger_floor_41_as_a_fifth_value_while_its_range_keeps_the_p10() {
+	let d = crate::common::scratch("zonelevels-riverglades-floor");
+	let write = |low: usize| {
+		let npcs: serde_json::Map<String, Value> = if low > 0 {
+			[
+				npc(600, "Marsh Stalker", 36, Some(37), None, Some(0), 2548, pts(low, 50.0, 50.0)),
+				npc(601, "River Crocolisk", 38, Some(40), None, Some(0), 2548, pts(60, 55.0, 55.0)),
+				npc(602, "Twilight Champion", 43, Some(44), None, Some(0), 2548, pts(30, 30.0, 45.0)),
+			]
+			.into_iter()
+			.collect()
+		} else {
+			[npc(603, "Twilight Corrupter", 42, Some(44), None, Some(0), 2548, pts(120, 30.0, 45.0))].into_iter().collect()
+		};
+		std::fs::create_dir_all(&d).unwrap();
+		std::fs::write(d.join("npcs.json"), Value::Object(npcs).to_string()).unwrap();
+		std::fs::write(d.join("zones.json"), json!({ "2548": { "id": 2548, "name": "Riverglades", "type": 3 } }).to_string()).unwrap();
+		std::fs::write(d.join("map-frames.json"), json!({ "era": {}, "forever": { "2548": {} } }).to_string()).unwrap();
+	};
+	write(60);
+	let r = ranges(&forge_data::worldmap::zone_levels(&d).unwrap().1);
+	assert_eq!(r.len(), 1);
+	assert!(r[0].1.starts_with("{ 36, 43,") && r[0].1.ends_with(", 41 }, -- Riverglades"), "Riverglades keeps P10 36 and emits floor 41: {}", r[0].1);
+	write(0);
+	let r = ranges(&forge_data::worldmap::zone_levels(&d).unwrap().1);
+	assert!(r[0].1.starts_with("{ 42, 44,") && !r[0].1.contains(", 41 }"), "P10 already above floor 41: no fifth value: {}", r[0].1);
+}
+
 /// The committed ZoneLevels.lua against the data/forever it was built from: a check for the maintainer after a
 /// data refresh, not for every checkout (another build of data/forever gives other ranges).
 #[test]

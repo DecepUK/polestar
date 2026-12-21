@@ -14,13 +14,14 @@ return {
 	-- Step 1: Sentinel Farsong
 	-- {zone:1460} Warsong Gulch · {npc:14733} Sentinel Farsong
 	["{zone:1460} is a 10 against 10 capture-the-flag battle, from level 10. Queue at any battlemaster in the capitals or from the battleground screen. In Classic every flag your team captures pays everyone 35 reputation (45 on the {zone:1460} holiday weekend), and a game pays 3 Warsong Gulch Marks of Honor for a win, 1 for a loss. {npc:14733} pays 200 reputation for one mark, once per character: the best mark you will ever turn in. Forever's Legacy Diplomat perk adds up to 10% to every number in this guide."] = "",
-	-- {item:20558} Warsong Gulch Mark of Honor
-	["one {item:20558}: play a game"] = "",
+	-- {zone:1460} Warsong Gulch · {item:20558} Warsong Gulch Mark of Honor
+	["Queue for the {zone:1460} battleground: earn 1 {item:20558}"] = "",
 
 	-- Step 2: Alliance Brigadier General
 	-- {npc:15351} Alliance Brigadier General · {quest:8402} Fight for Warsong Gulch · {area:3319} Silverwing Grove · {npc:14733} Sentinel Farsong · {zone:1453} Stormwind · {zone:1455} Ironforge · {zone:1457} Darnassus · {area:320} Refuge Pointe · {zone:1417} Arathi Highlands · {zone:1459} Alterac Valley · {zone:1460} Warsong Gulch
 	["The {npc:15351} pays 100 reputation for 3 Warsong Gulch Marks of Honor the first time, then 50 for every 3 more ({quest:8402}). One stands right here at {area:3319} beside {npc:14733}; others in {zone:1453}, {zone:1455} and {zone:1457}, at {area:320} in the {zone:1417} and at both gates of {zone:1459}. Forever's PvP gear also costs Marks of Honor along with honor: decide what you want before you hand them in. You can carry at most 30 {zone:1460} marks: hand in or spend them before you reach that."] = "{npc:15351}은(는) 처음 전쟁노래 협곡 명예의 징표 3개에 평판 100을, 이후 3개마다 50을 줍니다({quest:8402}). 바로 여기 {area:3319}의 {npc:14733} 옆에 하나 있고, {zone:1453}, {zone:1455}, {zone:1457}, {zone:1417}의 {area:320}, {zone:1459}의 양쪽 관문에도 있습니다. Forever의 PvP 장비는 명예와 함께 명예의 징표도 필요하니, 제출하기 전에 원하는 것을 정하세요. {zone:1460} 징표는 최대 30개까지 가질 수 있으니, 그 전에 제출하거나 사용하세요.",
-	["three Warsong Gulch Marks of Honor"] = "",
+	-- {zone:1460} Warsong Gulch
+	["Queue for the {zone:1460} battleground: earn 3 Warsong Gulch Marks of Honor"] = "",
 
 	-- Step 3: Silverwing Sentinels to Friendly
 	-- {faction:890} Silverwing Sentinels

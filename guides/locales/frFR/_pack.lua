@@ -15,6 +15,7 @@ return {
 	["Companion pets · Legacy"] = "Mascottes · Héritage",
 	["Companion pets · Quests"] = "Mascottes · Quêtes",
 	["Companion pets · Vendors"] = "Mascottes · Marchands",
+	["Feast of Winter Veil"] = "Fête du Voile d’hiver",
 	["Mounts · Drops"] = "Montures · Butin",
 	["Mounts · Legacy"] = "Montures · Héritage",
 	["Mounts · Level 40"] = "Montures · Niveau 40",

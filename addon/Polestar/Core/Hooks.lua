@@ -13,6 +13,16 @@
 --       and name as ObjectLines); row the client's line data ({ leftText, id: a title's quest },
 --       fields may be secret); rowType "QuestTitle", "QuestObjective" or "QuestPlayer"; data the
 --       tooltip's data, one table per tooltip built
+--   Hooks.PinLines(owner, fn(tooltip, layer, pin))       -- a map pin's tooltip (world map and minimap, GameTooltip),
+--       after the pin's own lines: layer the name the pin's layer was set under (Pins.SetLayer),
+--       pin the pin table as given there. Meant to be read, and kept stable:
+--         layer "quests.available": pin.kind "available", pin.refs the quest ids (numbers) it offers
+--         layer "quests.turnin":    pin.kind "turnin", pin.refs one table per quest, .q its quest id
+--         layer "quests.objectives": pin.kind "objective", pin.refs one table per objective, .q its quest id
+--         any layer: the pin's place, map/x/y/f or c/wx/wy (the pin fields in Nav/Pins.lua's header)
+--       Other layer names, every other pin field and anything else in refs are Polestar's own and
+--       may change. Pins are reused between rebuilds: read them in the callback, never keep or
+--       write to them.
 --   Hooks.ItemClick(owner, fn(link, itemID))            -- modified clicks on item links, bag and loot items
 --   Hooks.HoveredItem() -> link, itemID | nil            -- the item GameTooltip shows (under the cursor)
 --   Hooks.RefreshItem(itemID)                            -- GameTooltip again, when it shows that item
@@ -63,7 +73,7 @@ local function report(err)
 end
 
 -- owner -> fn lists, in registration order: { { owner = ..., fn = ... }, ... }
-local lists = { item = {}, unit = {}, object = {}, click = {}, row = {} }
+local lists = { item = {}, unit = {}, object = {}, click = {}, row = {}, pin = {} }
 
 local installers = {}
 
@@ -95,9 +105,11 @@ function Hooks.UnitLines(owner, fn) return register("unit", owner, fn) end
 function Hooks.ObjectLines(owner, fn) return register("object", owner, fn) end
 function Hooks.ItemClick(owner, fn) return register("click", owner, fn) end
 function Hooks.QuestRows(owner, fn) return register("row", owner, fn) end
+function Hooks.PinLines(owner, fn) return register("pin", owner, fn) end
 
 -- Runs every callback of a kind; returns how many ran without error.
 local function run(kind, ...)
+	if ns.LiteMode and ns.LiteMode() then return 0 end
 	local list = lists[kind]
 	local n = #list
 	if n == 0 then return 0 end
@@ -127,6 +139,13 @@ end
 ---------------------------------------------------------------------------
 -- Tooltips
 ---------------------------------------------------------------------------
+
+-- Map pins: Nav/Pins.lua draws a pin's tooltip itself, then calls this, so
+-- there is no client hook to install. Returns how many callbacks ran.
+function Hooks.PinTooltip(tooltip, layer, pin)
+	if not tooltip or type(pin) ~= "table" then return 0 end
+	return run("pin", tooltip, layer, pin)
+end
 
 local function forbidden(tooltip)
 	if not (tooltip and tooltip.IsForbidden) then return false end
@@ -310,6 +329,7 @@ Hooks.OnObjectTooltip = objectTooltip
 -- tooltip whose data cannot be read (secret values) keeps its rows.
 local ROW_TYPES = { "QuestTitle", "QuestObjective", "QuestPlayer" }
 local function questRow(tooltip, row, rowType)
+	if ns.LiteMode and ns.LiteMode() then return nil end
 	if tooltip ~= GameTooltip or forbidden(tooltip) or #lists.row == 0 then return nil end
 	if type(row) ~= "table" or secret(row) then return nil end
 	local info = tooltip.processingInfo
@@ -355,12 +375,12 @@ end
 installers.item = function()
 	local P, T = postCalls()
 	if P and T.Item then
-		P.AddTooltipPostCall(T.Item, function(tooltip, data) itemTooltip(tooltip, data) end)
+		P.AddTooltipPostCall(T.Item, ns.Hook("tooltip item", function(tooltip, data) itemTooltip(tooltip, data) end))
 		return
 	end
 	for _, tooltip in ipairs({ GameTooltip, ItemRefTooltip }) do
 		if tooltip and tooltip.HookScript then
-			tooltip:HookScript("OnTooltipSetItem", function(tt) showIfAdded(tt, itemTooltip(tt, nil)) end)
+			tooltip:HookScript("OnTooltipSetItem", ns.Hook("tooltip item", function(tt) showIfAdded(tt, itemTooltip(tt, nil)) end))
 		end
 	end
 end
@@ -368,18 +388,18 @@ end
 installers.unit = function()
 	local P, T = postCalls()
 	if P and T.Unit then
-		P.AddTooltipPostCall(T.Unit, function(tooltip, data) unitTooltip(tooltip, data) end)
+		P.AddTooltipPostCall(T.Unit, ns.Hook("tooltip unit", function(tooltip, data) unitTooltip(tooltip, data) end))
 		return
 	end
 	if GameTooltip and GameTooltip.HookScript then
-		GameTooltip:HookScript("OnTooltipSetUnit", function(tt) showIfAdded(tt, unitTooltip(tt, nil)) end)
+		GameTooltip:HookScript("OnTooltipSetUnit", ns.Hook("tooltip unit", function(tt) showIfAdded(tt, unitTooltip(tt, nil)) end))
 	end
 end
 
 installers.object = function()
 	local P, T = postCalls()
 	if P and T.Object then
-		P.AddTooltipPostCall(T.Object, function(tooltip, data) objectTooltip(tooltip, data) end)
+		P.AddTooltipPostCall(T.Object, ns.Hook("tooltip object", function(tooltip, data) objectTooltip(tooltip, data) end))
 	end
 end
 
@@ -407,8 +427,86 @@ local function itemClick(link)
 end
 Hooks.OnItemClick = itemClick
 
+local handleSeq = 0
+local hookedCraft = setmetatable({}, { __mode = "k" })
+local preSeq = setmetatable({}, { __mode = "k" })
+
+local function hookCraftButton(btn, label, getLink)
+	if not (btn and btn.HookScript) or hookedCraft[btn] then return end
+	hookedCraft[btn] = true
+	btn:HookScript("PreClick", function(self)
+		preSeq[self] = handleSeq
+	end)
+	btn:HookScript("OnClick", ns.Hook("hook " .. label .. " Hooks", function(self)
+		local before = preSeq[self]
+		preSeq[self] = nil
+		if before ~= nil then
+			if handleSeq ~= before then return end
+		elseif IsModifiedClick and IsModifiedClick() then
+			return
+		end
+		local ok, link = pcall(getLink, self)
+		if ok and link then itemClick(link) end
+	end))
+end
+
+local function tradeSkillIndex()
+	local f = _G.TradeSkillFrame
+	return (f and f.selectedSkill) or (GetTradeSkillSelectionIndex and GetTradeSkillSelectionIndex())
+end
+
+local function hookCraftButtons()
+	-- Blizzard TradeSkill/Craft reagent slots gate HandleModifiedItemClick on
+	-- IsModifiedClick(), which skips bare Alt+Left-Click (#4204).
+	if GetTradeSkillReagentItemLink then
+		local maxR = type(MAX_TRADE_SKILL_REAGENTS) == "number" and MAX_TRADE_SKILL_REAGENTS or 8
+		for i = 1, maxR do
+			local idx = i
+			hookCraftButton(_G["TradeSkillReagent" .. idx], "TradeSkillReagent", function(self)
+				local skill = tradeSkillIndex()
+				local id = self and self.GetID and self:GetID() or idx
+				return skill and GetTradeSkillReagentItemLink(skill, id)
+			end)
+		end
+	end
+	if GetTradeSkillItemLink then
+		hookCraftButton(_G.TradeSkillSkillIcon, "TradeSkillSkillIcon", function()
+			local skill = tradeSkillIndex()
+			return skill and GetTradeSkillItemLink(skill)
+		end)
+	end
+	if GetCraftReagentItemLink then
+		local maxC = type(MAX_CRAFT_REAGENTS) == "number" and MAX_CRAFT_REAGENTS or 8
+		for i = 1, maxC do
+			local idx = i
+			hookCraftButton(_G["CraftReagent" .. idx], "CraftReagent", function(self)
+				local sel = GetCraftSelectionIndex and GetCraftSelectionIndex()
+				local id = self and self.GetID and self:GetID() or idx
+				return sel and GetCraftReagentItemLink(sel, id)
+			end)
+		end
+	end
+	if GetCraftItemLink then
+		hookCraftButton(_G.CraftIcon, "CraftIcon", function()
+			local sel = GetCraftSelectionIndex and GetCraftSelectionIndex()
+			return sel and GetCraftItemLink(sel)
+		end)
+	end
+end
+
 installers.click = function()
 	if type(HandleModifiedItemClick) == "function" and hooksecurefunc then
-		hooksecurefunc("HandleModifiedItemClick", itemClick)
+		hooksecurefunc("HandleModifiedItemClick", ns.Hook("hook HandleModifiedItemClick Hooks", function(link)
+			handleSeq = handleSeq + 1
+			itemClick(link)
+		end))
+	end
+	hookCraftButtons()
+	if ns.RegisterEvent then
+		ns.RegisterEvent("ADDON_LOADED", function(_, name)
+			if name == "Blizzard_TradeSkillUI" or name == "Blizzard_CraftUI" then
+				hookCraftButtons()
+			end
+		end)
 	end
 end

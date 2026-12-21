@@ -411,7 +411,7 @@ step Nyalah and Alvarion
   tip Nyalah Brightfire waits inside a house on Valanaar's western edge; Alvarion Windfield is close by.
   sethome "Valanaar" npc 255940       -- Innkeeper Donaal Downbreeze, by the west gate
   accept 92679                        -- Alvarion Windfield
-  talk 252448 quest 92679.2 "Listen to Alvarion Windfield's story"
+  talk 252448 quest 92679.2 "Listen to Alvarion Windfield's story" optional
   level 10 only Hunter
   accept 94978 only Hunter            -- Quel'ana Quickgale, a few steps west of Nyalah: Taming the Beast, the first rod
   accept 93317                        -- Nyalah Brightfire, inside

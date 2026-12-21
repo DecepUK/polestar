@@ -8,7 +8,7 @@
 return {
 	-- Step 1: Kerlonian Evershade
 	-- {npc:11218} Kerlonian Evershade · {area:448} Grove of the Ancients · {area:442} Auberdine · {item:13536} Horn of Awakening · {zone:1439} Darkshore
-	["{npc:11218} sleeps beside Arbal at the {area:448}, back north from the glaive (Druids: south along the road from {area:442}). His quest gives the {item:13536}, which wakes him, and he falls asleep again on the way south to his bag at the southern edge of {zone:1439}.\nCareful: Scripted ambushes of three mobs each attack along the road."] = "",
+	["{npc:11218} sleeps beside Arbal at the {area:448}, back north from the glaive (Druids: south along the road from {area:442}). His quest gives the {item:13536}, which wakes him, and he falls asleep again on the way south to his bag at the southern edge of {zone:1439}.\nCareful: Scripted ambushes of three mobs each attack along the road."] = "从主宰之剑向北折返到{area:448}，{npc:11218}就在阿尔巴尔身旁睡觉（德鲁伊从{area:442}沿路向南）。接他的任务会拿到{item:13536}，用它唤醒他。往南去{zone:1439}南端找他的背包时，他还会再睡着。\n小心，沿途会触发伏击，每波三只怪。",
 	-- {npc:11218} Kerlonian Evershade · {zone:1439} Darkshore · {npc:11219} Liladris Moonriver · {area:413} Maestra's Post
 	["Escort {npc:11218} south along the road to his bag at the southern edge of {zone:1439}, then go on to {npc:11219} at {area:413}."] = "沿路向南护送{npc:11218}到{zone:1439}南缘他的包裹处，然后继续前往{area:413}的{npc:11219}处。",
 
@@ -49,7 +49,7 @@ return {
 
 	-- Step 10: Ilkrud Magthrull
 	-- {area:418} The Ruins of Stardust · {area:417} Fire Scar Shrine · {npc:3664} Ilkrud Magthrull
-	["From the {area:418} head north-west to the {area:417} and go in from the east side: {npc:3664} and his guards hold a hill inside it. Pull his guards first."] = "从{area:418}向西北走到{area:417}，从东侧进去。{npc:3664}和他的卫兵守着里面的一座小山。先把卫兵拉出来。",
+	["From the {area:418} head north-west to the {area:417} and go in from the east side: {npc:3664} and his guards hold a hill inside it. Careful: two Felslayers (22-23) stand right beside {npc:3664} (24), a caster who summons voidwalkers once he is below half health. Pull the Felslayers away one at a time first, then interrupt {npc:3664} or kill him fast. If your class struggles at this level, bring a friend."] = "从{area:418}向西北前往{area:417}，从东侧进入：{npc:3664}和他的卫兵占据着里面的一座小山。小心，{npc:3664}（24级）身旁就站着两只魔能猎手（22至23级）。他是施法者，血量低于一半时会召唤虚空行者。先把魔能猎手一只一只引开，再打断{npc:3664}的施法或者速战速决。如果你的职业在这个等级打起来吃力，就找个朋友帮忙。",
 
 	-- Step 11: Shrine of Aessina
 	-- {area:417} Fire Scar Shrine · {npc:3585} Therysil · {area:416} Shrine of Aessina
@@ -80,10 +80,10 @@ return {
 	-- Step 17: Blackfathom Deeps
 	-- {area:2797} Blackfathom Deeps · {npc:4787} Argent Guard Thaelrid · {zone:1457} Darnassus
 	-- plural, as words: Corrupted Brain Stems = {item:5952} Corrupted Brain Stem
-	["{area:2797} is a dungeon for a group of five, about levels 22 to 30, and a full run takes about an hour. The way in is the sunken ruins at the north end of the strand: go down the stairs into the pit, swim through the tunnels under the wall, past the blue crystals, to the portal.\nInside: the naga and the satyrs drop the Corrupted Brain Stems for Gershala. {npc:4787}, by a campfire in an underwater side room off Ghamoo-ra's room, has a quest for {zone:1457}, which this route leaves to the Dungeons page."] = "{area:2797}是适合22-30级左右五人小队的地下城，完整打一次约需一小时。入口在海滩北端的沉没废墟：沿台阶下到坑里，游过城墙下的隧道，经过蓝色水晶，到达传送门。\n副本内：纳迦和萨特掉落葛沙拉要的腐化的脑干。{npc:4787}在加摩拉房间旁一个水下侧室的营火边，有一个交往{zone:1457}的任务，本路线将其留给地下城页面。",
+	["{area:2797} is a dungeon for a group of five, about levels 22 to 30, and a full run takes about an hour. The way in is the sunken ruins at the north end of the strand: go down the stairs into the pit, swim through the tunnels under the wall, past the blue crystals, to the portal.\nInside: the naga and the satyrs drop the Corrupted Brain Stems for Gershala. {npc:4787}, by a campfire in an underwater side room off Ghamoo-ra's room, has a quest for {zone:1457}, which this route leaves to the Dungeons page."] = "{area:2797}是适合22-30级左右五人小队的地下城，完整打一次约需一小时。入口在海滩北端的沉没废墟：沿台阶下到坑里，游过城墙下的隧道，经过蓝色水晶，到达传送门。\n副本内：纳迦和萨特掉落戈沙拉·夜语要的堕落者的脑干。{npc:4787}在加摩拉房间旁一个水下侧室的营火边，有一个交往{zone:1457}的任务，本路线将其留给地下城页面。",
 	-- {quest:1275} Researching the Corruption
 	-- plural, as words: Corrupted Brain Stems = {item:5952} Corrupted Brain Stem
-	["{quest:1275}: Corrupted Brain Stems"] = "{quest:1275}：腐化的脑干",
+	["{quest:1275}: Corrupted Brain Stems"] = "{quest:1275}：堕落者的脑干",
 
 	-- Step 19: Astranaar
 	-- {area:415} Astranaar · {area:414} Zoram Strand · {npc:3845} Shindrell Swiftfire · {npc:3691} Raene Wolfrunner · {npc:3894} Pelturas Whitemoon
@@ -168,7 +168,7 @@ return {
 	-- Step 34: Mystral Lake
 	-- {npc:3885} Sentinel Velene Starstrike · {area:420} Silverwind Refuge · {area:421} Mystral Lake · {npc:12759} Tideress
 	-- plural, as words: Befouled Water Elementals = {npc:3917} Befouled Water Elemental
-	["{npc:3885} is at the {area:420} on the east shore of {area:421}, where Befouled Water Elementals (23-25) wade. {npc:12759}, a level 27 water elemental, walks the west shore among them."] = "",
+	["{npc:3885} is at the {area:420} on the east shore of {area:421}, where Befouled Water Elementals (23-25) wade. {npc:12759}, a level 27 water elemental, walks the west shore among them."] = "{npc:3885}在{area:421}东岸的{area:420}，那里有污浊的水元素（23-25级）在水中活动。27级的水元素{npc:12759}在西岸的水元素群中走动。",
 	["Underwater"] = "在水下",
 	-- {item:5456} Divining Scroll
 	-- plural, as words: Intact Elemental Bracers = {item:12220} Intact Elemental Bracer
@@ -267,18 +267,25 @@ return {
 	-- plural, as words: Cave Stalkers = {npc:4040} Cave Stalker · Leech Stalkers = {npc:1111} Leech Stalker · Highland Lurkers = {npc:260804} Highland Lurker
 	["Cave Stalkers and Leech Stalkers fill {area:1021}, the cave south-east of the excavation site. Careful: Highland Lurkers and Horrors, level 28 elites, walk the same cave among them: pull the stalkers one at a time and keep clear of the elites."] = "{area:1021}是挖掘场东南方的洞穴，里面满是洞穴捕猎者和吸血捕猎者。小心：28级精英高地潜伏者和高地恐魔也在同一个洞穴里走动：一次引一只捕猎者，远离精英。",
 
-	-- Step 50: The Mosshide gnolls
+	-- Step 50: The Algaz Gauntlet
+	-- {area:1021} Thelgen Rock · {area:836} Dun Algaz · {npc:2086} Valstag Ironjaw · {area:2103} Menethil Keep
+	-- plural, as words: Dragonmaw Scouts = {npc:2103} Dragonmaw Scout
+	["South from {area:1021} to the {area:836} pass for Dragonmaw Scouts and Grunts (19-21), then head north-east to the Mosshide gnolls. {npc:2086} takes the hand-in back in {area:2103}."] = "从{area:1021}往南到{area:836}的山口，击杀龙喉斥候和龙喉步兵（19-21级），再往东北去找藓皮豺狼人。回到{area:2103}后，向{npc:2086}交任务。",
+	-- {area:836} Dun Algaz
+	["Traverse {area:836}"] = "穿过{area:836}",
+
+	-- Step 51: The Mosshide gnolls
 	["The Mosshide gnolls"] = "藓皮豺狼人",
 	-- {area:1025} The Green Belt
 	-- plural, as words: Mosshide Gnolls = {npc:1007} Mosshide Gnoll
 	["Mosshide Gnolls and Mongrels hold the hills south-east of the {area:1025}."] = "{npc:1007}和混血藓皮豺狼人占据着{area:1025}东南方的山丘。",
 
-	-- Step 51: Rethiel the Greenwarden
+	-- Step 52: Rethiel the Greenwarden
 	-- {area:309} Ironbeard's Tomb · {npc:1244} Rethiel the Greenwarden · {zone:1437} Wetlands
 	-- plural, as words: Mosshide Fenrunners = {npc:1010} Mosshide Fenrunner
 	["Its flint comes from the Mosshide Fenrunners on the way to {area:309}; {npc:1244} takes it on your next {zone:1437} visit"] = "所需打火石由去{area:309}途中的藓皮沼泽行者掉落，下次来{zone:1437}时交给{npc:1244}",
 
-	-- Step 52: Ironbeard's Tomb
+	-- Step 53: Ironbeard's Tomb
 	-- {npc:1244} Rethiel the Greenwarden · {area:309} Ironbeard's Tomb · {area:205} Dun Modr · {item:3349} Sida's Bag · {area:1025} The Green Belt
 	-- plural, as words: Mosshide Fenrunners = {npc:1010} Mosshide Fenrunner · Monstrous Oozes = {npc:1033} Monstrous Ooze · Crimson Oozes = {npc:1031} Crimson Ooze · Maddened Rotclaws = {npc:271334} Maddened Rotclaw · Mosshide Brutes = {npc:1012} Mosshide Brute
 	["North-west from {npc:1244}: the Mosshide Fenrunners and Trappers (22-24) along the river south-west of {area:309} drop flint, almost every one. Black, Crimson and Monstrous Oozes fill {area:309}, just west of the road to {area:205} and north of Einar's camp. Careful: Black and Crimson Oozes also drop {item:3349}. Pull those instead of fighting the larger Monstrous Oozes (25–26).\nCareful: Maddened Rotclaws (25-26) roam the {area:1025} around {npc:1244} and north of him: cross it to the river and don't hunt the flint there. Mosshide Brutes, Mystics and Alphas (24-27) hold the hills north-west of the Fenrunners' camp."] = "从{npc:1244}往西北走。{area:309}西南方的河边有藓皮沼泽行者和藓皮捕兽者（22–24级），几乎每只都掉打火石。{area:309}遍布黑色软泥怪、红色软泥怪和残忍的软泥怪，就在通往{area:205}的路西侧、埃纳尔·石钳营地北面。小心，黑色软泥怪和红色软泥怪也会掉落{item:3349}，引这两种来打，避开体型更大的残忍的软泥怪（25–26级）。\n小心，疯狂的腐爪（25–26级）在{npc:1244}附近及其北面的{area:1025}游荡。穿过这片区域到河边，别在这里刷打火石。藓皮蛮兵、藓皮秘法师和藓皮突击队员（24–27级）占据了藓皮沼泽行者营地西北方的山丘。",
@@ -286,7 +293,7 @@ return {
 	-- plural, as words: Mosshide Fenrunners = {npc:1010} Mosshide Fenrunner
 	["{item:2611}: the Mosshide Fenrunners and Trappers by the river"] = "击杀河边的藓皮沼泽行者和藓皮捕兽者，获取{item:2611}",
 
-	-- Step 53: Menethil
+	-- Step 54: Menethil
 	["Menethil"] = "米奈希尔港",
 	-- {area:150} Menethil Harbor · {area:2104} Deepwater Tavern · {npc:2096} Tarrel Rockweaver · {npc:2111} Sida · {npc:1480} Caitlin Grassman · {npc:2086} Valstag Ironjaw · {npc:2094} James Halloran · {npc:1242} Karl Boran
 	["Hearth back to {area:150} if you bound at the {area:2104}, or walk west along the road into Menethil: {npc:2096} by the road in at the north gate, {npc:2111} and {npc:1480} at the inn, {npc:2086} in the keep, {npc:2094} on the west side by the docks, {npc:1242} on the pier north of the inn."] = "若已在{area:2104}绑定炉石，就用炉石返回{area:150}；否则沿路向西走进米奈希尔港：{npc:2096}在北门进城的路旁，{npc:2111}和{npc:1480}在旅店，{npc:2086}在城堡里，{npc:2094}在西侧码头旁，{npc:1242}在旅店北边的栈桥上。",
@@ -297,7 +304,11 @@ return {
 	-- {npc:1242} Karl Boran
 	["{npc:1242}, on the pier"] = "{npc:1242}，在栈桥上",
 
-	-- Step 54: Fly to Ironforge
+	-- Step 55: Valstag Ironjaw
+	-- {npc:2086} Valstag Ironjaw · {area:2103} Menethil Keep · {quest:98197} Spoils of War
+	["{npc:2086} stands inside {area:2103}, right beside your {quest:98197} hand-in."] = "{npc:2086}在{area:2103}内，就在交还“{quest:98197}”的地方旁边。",
+
+	-- Step 56: Fly to Ironforge
 	-- {area:1537} Ironforge
 	["Fly to {area:1537}"] = "飞往{area:1537}",
 	-- {npc:1571} Shellei Brondir
@@ -305,7 +316,7 @@ return {
 	-- {area:150} Menethil Harbor
 	["{area:150} flight master"] = "{area:150}的飞行管理员",
 
-	-- Step 55: Ironforge
+	-- Step 57: Ironforge
 	-- {object:32372} Great Forge · {npc:4081} Lomac Gearstrip · {object:171524} Tinker Town · {area:2257} Deeprun Tram
 	["The gryphons land in the {object:32372}. {npc:4081} stands in {object:171524}, east of it, by the {area:2257}."] = "狮鹫降落在{object:32372}。{npc:4081}站在其东边的{object:171524}，就在{area:2257}旁。",
 	-- {item:4371} Bronze Tube · {area:42} Darkshire · {npc:5175} Gearcutter Cogspinner · {npc:4081} Lomac Gearstrip
@@ -313,27 +324,27 @@ return {
 	-- {item:5352} Book: The Powers Below · {zone:1439} Darkshore · {npc:2786} Gerrig Bonegrip · {object:32383} Forlorn Cavern
 	["Only with {item:5352} from {zone:1439}: {npc:2786}, the {object:32383}"] = "仅当有来自{zone:1439}的{item:5352}：{npc:2786}，{object:32383}",
 
-	-- Step 56: Buliwyf Stonehand
+	-- Step 58: Buliwyf Stonehand
 	-- {spell:197} Two-Handed Axes · {npc:11865} Buliwyf Stonehand · {object:32359} Military Ward
 	["While you're here: learn {spell:197} from {npc:11865} ({object:32359}, 10 silver); two-handers level a Warrior fastest."] = "顺路提示：向{npc:11865}学习{spell:197}（{object:32359}，10 银）；战士使用双手武器升级最快。",
 
-	-- Step 57: Buliwyf Stonehand
+	-- Step 59: Buliwyf Stonehand
 	-- {spell:199} Two-Handed Maces · {npc:11865} Buliwyf Stonehand · {object:32359} Military Ward
 	["While you're here: learn {spell:199} from {npc:11865} ({object:32359}, 10 silver); two-handers level a Warrior fastest."] = "顺路提示：向{npc:11865}学习{spell:199}（{object:32359}，10 银）；战士使用双手武器升级最快。",
 
-	-- Step 58: Buliwyf Stonehand
+	-- Step 60: Buliwyf Stonehand
 	-- {spell:197} Two-Handed Axes · {npc:11865} Buliwyf Stonehand · {object:32359} Military Ward
 	["While you're here: learn {spell:197} from {npc:11865} ({object:32359}, 10 silver); two-handers level a Paladin fastest."] = "顺路提示：向{npc:11865}学习{spell:197}（{object:32359}，10 银）；圣骑士使用双手武器升级最快。",
 
-	-- Step 59: Tram to Stormwind
+	-- Step 61: Tram to Stormwind
 	-- {zone:1453} Stormwind
 	["Tram to {zone:1453}"] = "乘地铁前往{zone:1453}",
 
-	-- Step 60: Sprite Jumpsprocket
+	-- Step 62: Sprite Jumpsprocket
 	-- {quest:92748} Explosive Consultation · {zone:1432} Loch Modan · {object:28027} Dwarven District · {npc:11026} Sprite Jumpsprocket
 	["Still carrying {quest:92748} (you used your Hearthstone at the end of {zone:1432})? The tram comes in at the {object:28027}, where {npc:11026} stands."] = "还带着{quest:92748}（你在{zone:1432}末尾用了炉石）？地铁停在{object:28027}，{npc:11026}就站在那里。",
 
-	-- Step 61: Baros Alexston
+	-- Step 63: Baros Alexston
 	-- {object:28027} Dwarven District · {object:2098} Cathedral Square · {npc:1646} Baros Alexston · {zone:1432} Loch Modan
 	["The tram comes in at the {object:28027}; walk west to the {object:2098}: {npc:1646} stands at its east side. (The route hands his letter in at the end of the {zone:1432} guide; this is for a character still carrying it.)"] = "地铁在{object:28027}停靠。向西走到{object:2098}，{npc:1646}就在广场东侧。这封信原定在{zone:1432}路线末尾交还。如果还带着，可以在这里交给他。",
 	-- {npc:1646} Baros Alexston · {area:442} Auberdine
@@ -341,11 +352,11 @@ return {
 	-- {npc:3649} Thundris Windweaver · {area:442} Auberdine · {zone:1437} Wetlands
 	["For {npc:3649}, back in {area:442} (the {zone:1437} guide)"] = "走{zone:1437}路线回到{area:442}时，交给{npc:3649}。",
 
-	-- Step 62: Baros Alexston
+	-- Step 64: Baros Alexston
 	-- {npc:1646} Baros Alexston · {object:2098} Cathedral Square
 	["Thundris' letter is already with {npc:1646}: his reply waits at the east side of {object:2098}."] = "桑德里斯的信已经交给{npc:1646}：他的回信在{object:2098}东侧等你。",
 
-	-- Step 63: Cathedral Square
+	-- Step 65: Cathedral Square
 	-- {object:28027} Dwarven District · {object:2098} Cathedral Square · {npc:376} High Priestess Laurena
 	["The tram comes in at the {object:28027}; walk west to the {object:2098}. {npc:376} is in the Cathedral of Light."] = "地铁在{object:28027}停靠，向西走到{object:2098}。{npc:376}在光明大教堂里。",
 	-- {npc:376} High Priestess Laurena · {npc:11406} High Priest Rohan · {zone:1455} Ironforge
@@ -355,19 +366,19 @@ return {
 	-- {npc:376} High Priestess Laurena · {npc:11401} Priestess Alathea · {zone:1457} Darnassus
 	["{npc:376}: {npc:11401} in {zone:1457} takes it, later"] = "{npc:376}：之后交给{zone:1457}的{npc:11401}",
 
-	-- Step 64: Master Mathias Shaw
+	-- Step 66: Master Mathias Shaw
 	-- {object:2100} Old Town
 	["Mathias Shaw is at SI:7 in {object:2100}, south of the Keep."] = "马迪亚斯·肖尔在要塞南边{object:2100}的军情7处。",
 	-- {npc:332} Master Mathias Shaw · {npc:7024} Agent Kearnen · {zone:1436} Westfall · {zone:1431} Duskwood
 	["{npc:332}: {npc:7024} in {zone:1436} takes it, at the end of {zone:1431}'s second loop"] = "{npc:332}：交给{zone:1436}的{npc:7024}，{zone:1431}第二轮路线结束时会去",
 
-	-- Step 65: Collin Mauren
+	-- Step 67: Collin Mauren
 	-- {object:2164} The Slaughtered Lamb · {object:2101} Mage Quarter · {npc:6122} Gakin the Darkbinder
 	["{object:2164} is in the {object:2101}. Warlocks: {npc:6122} is in its cellar."] = "{object:2164}位于{object:2101}。术士：{npc:6122}在其地下室。",
 	-- {npc:6122} Gakin the Darkbinder · {npc:6244} Takar the Seer · {zone:1413} Barrens
 	["{npc:6122}: {npc:6244} in the {zone:1413} takes it, later"] = "{npc:6122}：之后交给{zone:1413}的{npc:6244}",
 
-	-- Step 66: Trade District
+	-- Step 68: Trade District
 	-- {zone:1453} Stormwind · {zone:1431} Duskwood
 	["Next: training in {zone:1453}, then the road east through Elwynn and south to {zone:1431}."] = "接下来：在{zone:1453}学习技能，沿路向东穿过艾尔文森林，再向南前往{zone:1431}。",
 
@@ -397,6 +408,7 @@ return {
 	-- ["For the giant crocolisks of the north coast, on your next visit"] = "留给北部海岸的巨型湿地鳄鱼，下次来时完成",
 	-- ["For {npc:2228} in {area:271}: keep it"] = "交给{area:271}的{npc:2228}：先留着",
 	-- ["For {npc:3649}, back in {area:442} (06-wetlands)"] = "回{area:442}交给{npc:3649}（06-wetlands）",
+	-- ["From the {area:418} head north-west to the {area:417} and go in from the east side: {npc:3664} and his guards hold a hill inside it. Pull his guards first."] = "从{area:418}向西北走到{area:417}，从东侧进去。{npc:3664}和他的卫兵守着里面的一座小山。先把卫兵拉出来。",
 	-- ["From {area:17203} take the boat to {area:442}; {npc:3649} stands at the north end of the village. Then ride south along the road through {zone:1439}."] = "从{area:17203}乘船前往{area:442}；{npc:3649}站在村子北端。然后沿道路向南骑行穿过{zone:1439}。",
 	-- ["From {area:415} head south-west to the {area:412} south of the shrine: {npc:3664} and his voidwalkers hold them. Pull his guards first."] = "从{area:415}向西南前往神殿南边的{area:412}：{npc:3664}和他的虚空行者占据着那里。先引出他的守卫。",
 	-- ["From {npc:3987}'s camp head south-west past {area:415} (its hand-ins wait for the way back) to the {area:412} south of the shrine: {npc:3664} and his voidwalkers hold them. Pull his guards first."] = "从{npc:3987}的营地向西南，经过{area:415}（任务等返程时再交），前往神殿南边的{area:412}，那里由{npc:3664}和他的虚空行者占据。先引出他的守卫。",
@@ -472,5 +484,6 @@ return {
 	-- ["{object:176634}, beside him"] = "他旁边的{object:176634}",
 	-- ["{object:2164} is in the {object:2101}."] = "{object:2164}在{object:2101}。",
 	-- ["{quest:1009} walks the northern tip of the {area:414} with Wrathtail guards."] = "{quest:1009}带着怒尾卫兵在{area:414}北端巡逻。",
+	-- ["{quest:1057}: cleared on the {zone:1443} guide's pass through the vale"] = "先接取{quest:1057}，按{zone:1443}指南经过焦炭谷时再完成",
 	-- ["{zone:1455} priests"] = "{zone:1455}的牧师",
 }

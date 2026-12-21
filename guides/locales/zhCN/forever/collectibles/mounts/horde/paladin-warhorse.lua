@@ -18,11 +18,13 @@ return {
 
 	-- Step 2: Danitha Morr
 	-- {area:16602} Bandarion Keep · {area:156} Solliden Farmstead · {zone:1458} Undercity · {area:159} Brill · {npc:246378} Danitha Morr
-	["{area:16602} stands on the bluffs in western Tirisfal, north-west of the {area:156}: leave the {zone:1458} and follow the road west past {area:159}. {npc:246378} is inside the keep, upstairs."] = "{area:16602}位于提瑞斯法西部的悬崖上，{area:156}西北方：离开{zone:1458}，沿道路向西经过{area:159}。{npc:246378}在城堡内的楼上。",
-	-- {area:16602} Bandarion Keep
-	["{area:16602}'s south gate"] = "{area:16602}南门",
+	["{area:16602} stands on the bluffs in western Tirisfal, north-west of the {area:156}: leave the {zone:1458} and follow the road west past {area:159}. Enter through the south gate; {npc:246378} is inside the keep, upstairs."] = "{area:16602}坐落在提瑞斯法西部的峭壁上，位于{area:156}西北方。离开{zone:1458}，沿路向西经过{area:159}，从南门进入。{npc:246378}在城堡楼上。",
 
 	-- Step 3: Summon Warhorse
 	-- {npc:246378} Danitha Morr · {area:16602} Bandarion Keep · {quest:94971} A Paladin's Steed · {spell:1279399} Summon Warhorse
 	["{npc:246378}, upstairs in {area:16602}, offers {quest:94971} at 40: accept it and hand it straight back. It teaches you {spell:1279399} and Apprentice Riding together, so you need no horse and no riding trainer."] = "{area:16602}楼上的{npc:246378}在40级时提供{quest:94971}：接受后立即交还。它会同时教你{spell:1279399}和骑术，所以你不需要买马，也不需要骑术训练师。",
+
+	-- No longer in the guide (its English changed or it went away): reuse or delete.
+	-- ["{area:16602} stands on the bluffs in western Tirisfal, north-west of the {area:156}: leave the {zone:1458} and follow the road west past {area:159}. {npc:246378} is inside the keep, upstairs."] = "{area:16602}位于提瑞斯法西部的悬崖上，{area:156}西北方：离开{zone:1458}，沿道路向西经过{area:159}。{npc:246378}在城堡内的楼上。",
+	-- ["{area:16602}'s south gate"] = "{area:16602}南门",
 }

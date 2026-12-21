@@ -21,8 +21,8 @@ return {
 	["{npc:5910} lives in a hut up on the cliffs on the west side of the city, above the {object:172982}: climb the wind rider tower, cross the bridge at its top to the west and turn right off it. She sends you to the Crossroads."] = "{npc:5910}住在城西懸崖上的一座小屋裡，就在{object:172982}上方：爬上雙足飛龍塔，在塔頂過橋向西，下橋後右轉。她讓你去十字路口。",
 
 	-- Step 3: Magar
-	-- {npc:3363} Magar · {object:173018} Magar's Cloth Goods · {object:172960} Cleft of Shadow · {zone:1440} Ashenvale
-	["{npc:3363} keeps {object:173018} on the main street east of the {object:172960}. He asks you to look for his mate Krilge in {zone:1440}."] = "{npc:3363}在{object:172960}東邊的主街上經營{object:173018}。他請你去{zone:1440}找他的伴侶克里格。",
+	-- {npc:3363} Magar · {object:173018} Magar's Cloth Goods · {object:172960} Cleft of Shadow · {npc:5909} Cazul
+	["{npc:3363} keeps {object:173018} on the main street east of the {object:172960}. Hand in {npc:5909}'s message now; you can return to him at 26 for the incubus scarf once your succubus is bound."] = "",
 
 	-- Step 4: Gazrog
 	-- {npc:3464} Gazrog · {npc:4197} Ken'zigla · {area:2539} Malaka'jin · {zone:1442} Stonetalon Mountains
@@ -44,12 +44,18 @@ return {
 	-- {item:6626} Dogran's Pendant
 	["{item:6626}, on the circle in Neeru's tent"] = "{item:6626}，在尼魯帳篷裡的法陣上",
 
-	-- Step 8: Fallen Sky Lake
+	-- Step 8: Magar: Krilge in Ashenvale
+	-- {npc:3363} Magar · {zone:1440} Ashenvale
+	["{npc:3363}: Krilge in {zone:1440}"] = "",
+	-- {npc:3363} Magar · {object:173018} Magar's Cloth Goods · {object:172960} Cleft of Shadow · {zone:1440} Ashenvale
+	["{npc:3363} keeps {object:173018} on the main street east of the {object:172960}. Once you are 26, speak with him to take the incubus quest for {zone:1440}."] = "",
+
+	-- Step 9: Fallen Sky Lake
 	-- {area:422} Fallen Sky Lake · {zone:1440} Ashenvale · {area:431} Splintertree Post · {item:190232} Withered Scarf · {npc:3931} Shadethicket Oracle
 	-- plural, as words: Shadethicket Stone Movers = {npc:3782} Shadethicket Stone Mover
 	["{area:422} lies in southern {zone:1440}, south-west of {area:431}. The Shadethicket Stone Movers and Bark Rippers (level 25-27) around the lake drop the {item:190232} about one time in twenty, and the lone {npc:3931} (30) can drop it too: plan on a good number of kills, so the guide waits for level 27 first (Forever made this quest level 27); with the succubus already bound you can leave it for your 20s leveling in {zone:1440}. They respawn in five minutes."] = "{area:422}位於{zone:1440}南部、{area:431}西南方。湖邊的移石沼澤獸和裂木沼澤獸（25-27級）約有二十分之一的機率掉落{item:190232}，單獨出現的{npc:3931}（30級）也可能掉落：預計要殺不少隻，所以指南會先等到27級（Forever把這個任務改成了27級）；若已經綁定了魅魔，可以留到20多級在{zone:1440}練功時再做。牠們五分鐘重生。",
 
-	-- Step 9: The Binding: incubus (Orgrimmar)
+	-- Step 10: The Binding: incubus (Orgrimmar)
 	-- {quest:65604} The Binding · {zone:1454} Orgrimmar
 	["{quest:65604}: incubus ({zone:1454})"] = "{quest:65604}：男魅魔（{zone:1454}）",
 	-- {npc:5875} Gan'rul Bloodeye
@@ -57,21 +63,21 @@ return {
 	-- {npc:185335} Summoned Incubus
 	["{npc:185335}, at the circle in Neeru's tent"] = "{npc:185335}，在尼魯帳篷裡的法陣處",
 
-	-- Step 10: Devourer of Souls (Undercity)
+	-- Step 11: Devourer of Souls (Undercity)
 	-- {object:1661} The Undercity · {npc:5675} Carendin Halgar · {quest:1472} Devourer of Souls · {npc:5875} Gan'rul Bloodeye · {object:36082} Magic Quarter · {npc:5693} Godrick Farsan
 	["{object:1661}'s version, for warlocks who took {npc:5675}'s {quest:1472} instead of {npc:5875}'s. At 20 {npc:5675}, in the {object:36082}, sends you to {npc:5693} close by. {npc:5693} shows you an image of each quarry and offers both branches: take both."] = "{object:1661}的版本，給接了{npc:5675}而非{npc:5875}的{quest:1472}的術士。20級時，{object:36082}的{npc:5675}會派你去找附近的{npc:5693}。{npc:5693}會讓你看到每個目標的影像，並提供兩條路線：兩條都接。",
 
-	-- Step 11: Silverpine hearts
+	-- Step 12: Silverpine hearts
 	["Silverpine hearts"] = "銀松心臟",
 	-- {npc:185333} Avelina Lilly · {area:279} Dalaran · {area:233} Ambermill · {npc:5682} Dalin Forgewright · {area:230} Greymane Wall
 	["{npc:185333} (level 22) works as a tailor for the {area:279} wizards at {area:233}, in eastern Silverpine: the wizards around her are hostile. {npc:5682} (level 20, not elite) patrols near the {area:230} in the far south. Both are Alliance-friendly humans: attacking them can flag you for PvP. Each drops her or his heart."] = "{npc:185333}（22級）在銀松森林東部的{area:233}給{area:279}的法師們當裁縫：她周圍的法師是敵對的。{npc:5682}（20級，非精英）在最南邊{area:230}附近巡邏。兩人都是親聯盟的人類：攻擊他們會開啟你的PvP狀態。各掉她或他的心臟。",
 
-	-- Step 12: Corma Villard
+	-- Step 13: Corma Villard
 	["Corma Villard"] = "柯瑪·維拉德",
 	-- {zone:1437} Wetlands · {area:881} Thandol Span · {zone:1458} Undercity · {area:287} Hillsbrad · {zone:1417} Arathi Highlands
 	["Corma Villard (level 22, not elite; Comar in older records) wanders the north of the {zone:1437} just past the {area:881}, to the right as you come off the bridge. From the {zone:1458} head through {area:287} and {zone:1417}, where the mobs are 30 and up. Attacking her flags you for PvP."] = "科馬·韋拉德（22級，非精英；舊記錄中稱為Comar）在{zone:1437}北部、剛過{area:881}的地方遊蕩，下橋後往右找。從{zone:1458}出發，穿過{area:287}和{zone:1417}，沿途怪物都在30級及以上。攻擊她會使你進入PvP狀態。",
 
-	-- Step 13: The Binding: succubus (Undercity)
+	-- Step 14: The Binding: succubus (Undercity)
 	-- {quest:1474} The Binding · {zone:1458} Undercity
 	["{quest:1474}: succubus ({zone:1458})"] = "{quest:1474}：魅魔（{zone:1458}）",
 	-- {npc:5675} Carendin Halgar · {item:6286} Pure Hearts
@@ -79,11 +85,11 @@ return {
 	-- {item:6286} Pure Hearts · {npc:5675} Carendin Halgar
 	["{item:6286}, on the circle below {npc:5675}"] = "{item:6286}，在{npc:5675}下方的法陣上",
 
-	-- Step 14: Isaac Pearson
+	-- Step 15: Isaac Pearson
 	-- {npc:185334} Isaac Pearson · {area:392} Ratchet · {zone:1413} Barrens · {zone:1411} Durotar · {zone:1454} Orgrimmar
 	["{npc:185334} (level 22) works in {area:392}, on the {zone:1413} coast, at one of two spots in town: take the zeppelin to {zone:1411} and head south, or fly from {zone:1454}. He is an Alliance-friendly human: attacking him can flag you for PvP."] = "{npc:185334}（22級）在{zone:1413}海岸的{area:392}幹活，出沒於鎮上的兩個地點之一：乘飛艇到{zone:1411}再向南走，或從{zone:1454}飛過去。他是親聯盟的人類：攻擊他會開啟你的PvP狀態。",
 
-	-- Step 15: The Binding: incubus (Undercity)
+	-- Step 16: The Binding: incubus (Undercity)
 	-- {quest:65597} The Binding · {zone:1458} Undercity
 	["{quest:65597}: incubus ({zone:1458})"] = "{quest:65597}：男魅魔（{zone:1458}）",
 	-- {npc:5675} Carendin Halgar
@@ -104,6 +110,7 @@ return {
 	-- ["{area:422} lies in southern {zone:1440}, south-west of {area:431}. The Shadethicket Stone Movers and Bark Rippers (level 25-27) around the lake drop the {item:190232} about one time in twenty, and the lone {npc:3931} (30) can drop it too: plan on a good number of kills, so the guide waits for level 24 first (Forever made this quest level 27); with the succubus already bound you can leave it for your 20s leveling in {zone:1440}. They respawn in five minutes."] = "{area:422}位於{zone:1440}南部、{area:431}西南方。湖邊的移石沼澤獸和裂木沼澤獸（25-27級）約有二十分之一的機率掉落{item:190232}，單獨出現的{npc:3931}（30級）也可能掉落：預計要殺不少隻，所以指南會先等到24級（Forever把這個任務改成了27級）；若已經綁定了魅魔，可以留到20多級在{zone:1440}練功時再做。牠們五分鐘重生。",
 	-- ["{npc:185333} works as a tailor for the {area:279} wizards at {area:233}, in eastern {zone:1421}. Take her heart."] = "{npc:185333}在{zone:1421}東部的{area:233}為{area:279}的巫師們當裁縫。取走她的心臟。",
 	-- ["{npc:185334} works in {area:392}, on the {zone:1413} coast. Take the zeppelin to {zone:1411} and ride or fly on to {area:392}."] = "{npc:185334}在{zone:1413}海岸的{area:392}工作。搭飛艇前往{zone:1411}，再騎或飛往{area:392}。",
+	-- ["{npc:3363} keeps {object:173018} on the main street east of the {object:172960}. He asks you to look for his mate Krilge in {zone:1440}."] = "{npc:3363}在{object:172960}東邊的主街上經營{object:173018}。他請你去{zone:1440}找他的伴侶克里格。",
 	-- ["{npc:5675}: he binds the incubus to you"] = "{npc:5675}：他會把夢魔束縛給你",
 	-- ["{npc:5875}: he binds the incubus to you"] = "{npc:5875}：他會把夢魔束縛給你",
 	-- ["{object:1661}'s version, for warlocks who took {npc:5675}'s {quest:1472} instead of Gan'rul's. At 20 Carendin, in the {object:36082}, sends you to {npc:5693} in the Temple of the Damned, just north of him."] = "{object:1661}的版本，給接了{npc:5675}而非甘盧爾的{quest:1472}的術士。20級時，{object:36082}的卡蘭丁會派你去找就在他北邊神殿裡的{npc:5693}。",

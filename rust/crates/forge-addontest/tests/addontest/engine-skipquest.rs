@@ -132,3 +132,69 @@ fn a_skipped_quest_done_anyway_counts_as_done_and_its_follow_ups_come_back() {
 	);
 	assert_eq!(out["statuses"].as_array().unwrap()[..3], [json!("done,active"), json!("done,pending"), json!("pending,pending")]);
 }
+
+// #6428, Tanaris Field Sampling: the quest's three samples are tested with an item gathered first, an untied
+// `collect` before each `use <item> quest Q.O`. Skipping the quest skipped its accept, uses and counts and left the
+// three gathers open: the step stayed and the arrow led to the hyenas for a quest the player had passed on.
+const SAMPLING: &str = r#"
+Polestar.RegisterGuide({ id = "test/sampling", pack = "test", title = "Sampling", faction = "Alliance", minLevel = 1, maxLevel = 20, steps = {
+	{ title = "Field Sampling", goals = {
+		{ t = "accept", quest = 654, title = "Field Sampling", item = 8524, itemName = "Power Source", qlvl = 10 },
+		{ t = "collect", item = 9439, itemName = "Untested Hyena Sample", map = 1429, x = 52.9, y = 32.4 },
+		{ t = "use", quest = 654, title = "Field Sampling", item = 9439, itemName = "Untested Hyena Sample", oi = 1, map = 1429, x = 52.9, y = 32.4 },
+		{ t = "collect", quest = 654, title = "Field Sampling", item = 9441, itemName = "Acceptable Hyena Sample", count = 8, oi = 1, map = 1429, x = 52.6, y = 32.2 },
+	} },
+	{ title = "Engineer", goals = { { t = "turnin", quest = 654, title = "Field Sampling", npc = 7407, map = 1429, x = 52.3, y = 28.4 } } },
+	{ title = "Elsewhere", goals = { { t = "accept", quest = 9, title = "Other", qlvl = 10, npc = 11, map = 1429, x = 40, y = 40 } } },
+} })
+"#;
+
+#[test]
+fn the_gather_of_an_item_only_a_skipped_quest_uses_goes_with_the_quest_and_comes_back_with_it_6428() {
+	let script = r#"
+			E.SetGuide("test/sampling"); flush()
+			local r = { before = { at = E.GetStepIndex(), statuses = statuses()[1] } }
+			E.SkipQuest(654); flush()
+			local w = E.GetWaypoint()
+			r.skipped = { at = E.GetStepIndex(), statuses = statuses()[1], arrow = w and w.label or false }
+			E.SkipQuest(654, false); flush()
+			r.back = { at = E.GetStepIndex(), statuses = statuses()[1] }
+			emit(r)"#;
+	let out = run("", None, &format!("{SAMPLING}{script}"));
+	assert_eq!(out["before"], json!({ "at": 1, "statuses": "active,active,active,active" }));
+	assert_eq!(out["skipped"], json!({ "at": 3, "statuses": "skipped,skipped,skipped,skipped", "arrow": "Accept “Other”" }), "the hyenas are no longer hunted for a quest passed on");
+	assert_eq!(out["back"], json!({ "at": 1, "statuses": "active,active,active,active" }));
+
+	// With the quest already in the log, its skip takes the gather too.
+	let in_log = run(
+		"stub.world.onQuest(654, { { required = 8, fulfilled = 0 } })",
+		None,
+		&format!(
+			"{SAMPLING}{}",
+			r#"
+			E.SetGuide("test/sampling"); flush()
+			E.SkipQuest(654); flush()
+			emit({ at = E.GetStepIndex(), statuses = statuses()[1] })"#
+		),
+	);
+	assert_eq!(in_log, json!({ "at": 3, "statuses": "done,skipped,skipped,skipped" }));
+}
+
+// A guide can gather an item before the player can take the quest. Only an explicit skip should change that.
+#[test]
+fn a_gather_stays_open_before_the_quest_level_and_when_another_quest_uses_the_item_6428() {
+	let guide = r#"
+Polestar.RegisterGuide({ id = "test/tools", pack = "test", title = "Tools", faction = "Alliance", minLevel = 1, maxLevel = 20, steps = {
+	{ title = "Gather", goals = { { t = "collect", itemName = "Untested Hyena Sample", item = 9439 }, { t = "collect", itemName = "Untested Basilisk Sample", item = 9437 } } },
+	{ title = "Sampling", goals = { { t = "accept", quest = 654, title = "Sampling", minLevel = 15, qlvl = 15, npc = 7407 },
+		{ t = "use", itemName = "Untested Hyena Sample", item = 9439, quest = 654, title = "Sampling", oi = 1 }, { t = "use", itemName = "Untested Basilisk Sample", item = 9437, quest = 654, title = "Sampling", oi = 2 } } },
+	{ title = "Other", goals = { { t = "accept", quest = 9, title = "Other", npc = 11 }, { t = "use", itemName = "Untested Basilisk Sample", item = 9437, quest = 9, title = "Other", oi = 1 } } },
+} })
+E.SetGuide("test/tools"); flush()
+local before = statuses()[1]
+E.SkipQuest(654); flush()
+emit({ before = before, after = statuses()[1] })"#;
+	let out = run("", None, guide);
+	assert_eq!(out["before"], "active,active");
+	assert_eq!(out["after"], "skipped,active");
+}

@@ -1,0 +1,22 @@
+guide forever/collectibles/pets/spawn-of-grubthor
+title Spawn of Grubthor
+category Collectibles
+folder Companion pets · Drops
+keywords Grubthor, Hive'Regal, Silithus, worm, silithid, rare
+collects 286604
+levels 58-60
+zone Silithus
+
+# Spawn of Grubthor from Grubthor in Silithus (new in Forever).
+# Sources: items.json (item 286604 drops from Grubthor 14477); npcs.json
+# (Grubthor, level 58 rare in southern Silithus at 44.4,80.8, near level
+# 59-60 elite Hive'Regal silithids); Forever client 1.60.1.70888
+# (ItemXItemEffect / ItemEffect -> spell 1320758 Summon Spawn of Grubthor,
+# BattlePetSpecies 5183).
+# ASSUMED: Grubthor respawns about fifteen hours after a kill (the world
+# database's Classic 54,000-second timer; Forever's respawn and drop rate are
+# not recorded yet). In-game check: respawn time and item binding.
+
+step Grubthor
+  tip Grubthor is a rare level 58 sandworm in southern Silithus, patrolling the sands near Hive'Regal where level 59-60 elite silithids roam. Watch your pulls around the hive. In Classic data Grubthor takes many hours to come back after a kill, so check the spot whenever you pass through southern Silithus rather than camping.
+  collect 286604 "Spawn of Grubthor" @44.4,80.8 -- Grubthor, south Silithus

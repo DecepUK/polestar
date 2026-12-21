@@ -42,11 +42,10 @@ why Cloth, Laris's ooze quests and the Dun Morogh hubs, which pay Ironforge too:
 # No race has a reputation bonus in Forever (Diplomacy is gone).
 
 step Bubulo Acerbus, the cloth quartermaster
-  tip Bubulo Acerbus takes cloth for the Gnomeregan Exiles; he stands in Tinker Town in Ironforge, by the tram. Each first donation of 60 Wool, Silk, Mageweave and Runecloth pays 150 reputation once; after the Runecloth one, Additional Runecloth pays 50 for every 20 Runecloth, as often as you like. The Auction House in the Commons is the quickest source of cloth. In Classic, quests pay full reputation while they are at most 5 levels below you, so do Dun Morogh (levels 1-12) and Gaxim Rustfizzle's quests in Stonetalon (20-25) while you level. After the donations come Laris Geardawdle's ooze quests and Overmaster Pyron (400), then the optional Dun Morogh hubs, best rate first: Coldridge Valley (about 38 a minute at full value), Kharanos (26), the quarry (17). Every Gnomeregan gain also gives a quarter as much to Stormwind, Ironforge and Darnassus, except quests in the level 1-10 start areas. Legacy Diplomat adds up to 10% to every gain.
+  tip Bubulo Acerbus takes cloth for the Gnomeregan Exiles; he stands in Tinker Town in Ironforge, by the tram. Each first donation of 60 Wool, Silk, Mageweave and Runecloth pays 150 reputation once; after the Runecloth one, Additional Runecloth pays 50 for every 20 Runecloth, as often as you like. The Auction House in the Commons is the quickest source of cloth. Forever pays low-level quests in full at any level, so Dun Morogh and Gaxim Rustfizzle's quests in Stonetalon pay full reputation whenever you do them. After Wool come the optional Dun Morogh hubs, best rate first: Coldridge Valley (about 38 a minute), Kharanos (26) and the quarry (17), then Silk, Mageweave and Runecloth, Laris Geardawdle's ooze quests and Overmaster Pyron (400), and Additional Runecloth to Exalted. Every Gnomeregan gain also gives a quarter as much to Stormwind, Ironforge and Darnassus, except quests in the level 1-10 start areas. Legacy Diplomat adds up to 10% to every gain.
   level 12
   collect 2592 x60 nearest            -- Wool Cloth: troggs, gnolls and kobolds in Loch Modan and the Wetlands
-  accept 7807
-  turnin 7807
+  turnin 7807 direct
 
 step Coldridge Valley
   label ge-coldridge
@@ -133,8 +132,7 @@ step Kharanos: the hills and the depot
   turnin 5541
   turnin 98322
   accept 98319
-  goto 42.9,49.6 "Mountaineer Cornelius"
-  complete 98319
+  complete 98319 @42.9,49.6           -- Mountaineer Cornelius
   turnin 98319
   accept 98323
 
@@ -203,26 +201,23 @@ step A Donation of Silk
   tip Silk Cloth drops from humanoids level 23 to 40: the Dragonmaw of the Wetlands, the Syndicate of Alterac and Arathi, Stranglethorn's trolls.
   level 26
   collect 4306 x60 nearest
-  accept 7808
-  turnin 7808
+  turnin 7808 direct
 
 step A Donation of Mageweave
   tip Mageweave Cloth drops from humanoids level 35 to 50: the Shadowforge and Dark Iron dwarves of the Badlands and Searing Gorge, the Dunemaul ogres of Tanaris, the Hatecrest naga of Feralas.
   level 40
   collect 4338 x60 nearest
-  accept 7809
-  turnin 7809
+  turnin 7809 direct
 
 step A Donation of Runecloth
   tip Runecloth drops from humanoids level 50 and up: the Scourge cultists and Scarlet Crusade in the Plaguelands, the Deadwood furbolgs of Felwood, the Winterfall furbolgs of Winterspring. Keep any Runecloth past the first 60 for Additional Runecloth.
   level 50
   collect 14047 x60 nearest
-  accept 7811
-  turnin 7811
+  turnin 7811 direct
 
 step Tinker Town: Laris Geardawdle
   zone Ironforge
-  tip Laris Geardawdle in Tinker Town wants ooze samples for her research: 150 Gnomeregan reputation for each of her two quests (level 52 and 54: in Classic 60 and 120 of it at 60). She hands you the empty jars.
+  tip Laris Geardawdle in Tinker Town wants ooze samples for her research: 150 Gnomeregan reputation for each of her two quests (in full at any level in Forever). She hands you the empty jars.
   level 55
   accept 4512                         -- A Little Slime Goes a Long Way, +150
 
@@ -253,7 +248,7 @@ step Tinker Town: hand in
 
 step Morgan's Vigil: Jalinda Sprig
   zone Burning Steppes
-  tip Jalinda Sprig at Morgan's Vigil, in the south-east of the Burning Steppes, wants Overmaster Pyron dead: 100 Gnomeregan reputation (level 52: in Classic 40 at 60). Her next quest, Incendius!, needs a Blackrock Depths group: 100 more, in full.
+  tip Jalinda Sprig at Morgan's Vigil, in the south-east of the Burning Steppes, wants Overmaster Pyron dead: 100 Gnomeregan reputation (in full at any level in Forever). Her next quest, Incendius!, needs a Blackrock Depths group: 100 more, in full.
   accept 4262                         -- Overmaster Pyron, +100
 
 step Blackrock Mountain: Overmaster Pyron

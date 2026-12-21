@@ -1,5 +1,5 @@
 'use strict';
-// Cooking and First Aid 1-300 guides (see build.js): built by ../route.js from their route files
+// Cooking and First Aid 1-300 guides (see build.js): built by ../route.js from the route files
 // (routes/cooking.json, routes/first-aid.json; docs/forge/professions.md, "Route files"), on the data the
 // crafting drafts use. What else lives here serves Fishing + Cooking (../pair-fishing.js): the expected
 // crafts of a cooking stretch, where a drop is farmed, and the Clamlette Surprise steps.
@@ -122,7 +122,7 @@ function clamletteSteps(ctx, eggNote = '') {
 		...errands.map(([, s]) => s),
 		{
 			title: 'Get 12 Giant Eggs',
-			raw: ['zone The Hinterlands', `tip ${egg.mobs.join(', ')} in The Hinterlands drop them.${eggNote ? ` ${eggNote}` : ''}`, 'collect 12207 x12'],
+			raw: ['zone The Hinterlands', `tip ${egg.mobs.join(', ')} in The Hinterlands, or AH.${eggNote ? ` ${eggNote}` : ''}`, 'collect 12207 x12', 'auction 12207 x12'],
 		},
 		{
 			title: 'Buy 20 Alterac Swiss',
@@ -130,7 +130,7 @@ function clamletteSteps(ctx, eggNote = '') {
 		},
 		{
 			title: 'Get 10 Zesty Clam Meat',
-			raw: ['zone Dustwallow Marsh', 'tip Big-mouth Clams from Muckshell crabs by Theramore.', `collect 7974 x10 @${fmt(muckshells.x)},${fmt(muckshells.y)}`],
+			raw: ['zone Dustwallow Marsh', 'tip Muckshell crabs by Theramore, or the Auction House.', `collect 7974 x10 @${fmt(muckshells.x)},${fmt(muckshells.y)}`, 'auction 7974 x10'],
 		},
 		{
 			title: 'Accept Clamlette Surprise',

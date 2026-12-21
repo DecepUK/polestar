@@ -52,5 +52,6 @@ M.RegisterZoneLevels({
 	[1452] = { 54, 59, 57.8, 38 }, -- Winterspring
 	[2482] = { 56, 60, 43.9, 55 }, -- Mount Hyjal
 	[2521] = { 2, 10, 54.6, 54.2 }, -- Zephras Isle
-	[2548] = { 37, 57, 63.5, 55.9 }, -- Riverglades
+	[2548] = { 36, 43, 59.3, 53.2, 41 }, -- Riverglades
+	[2652] = { 39, 60, 49.8, 41.6 }, -- Shen'dralas
 })

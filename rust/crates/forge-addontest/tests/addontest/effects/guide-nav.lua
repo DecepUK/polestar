@@ -10,6 +10,7 @@ local m, N, w, T, JP
 local finds, lastStyle, spot = 0, false, 0
 local pin = false
 local current = false
+local beforeHearth
 local function target(label, map, x, y) N.SetTarget(map or 9001, x or 50, y or 30, label or "Far camp"); stub.advance(0.3) end
 local function legs()
 	local list, ci = N.GetRoute()
@@ -99,8 +100,23 @@ return {
 	probes = {
 		-- The goal across the sea: walk to the dock, the boat, walk on; or the straight arrow.
 		["nav.travel"] = function() target("Far camp " .. stub.now); return legs() end,
+		["nav.hearth"] = { prepare = function()
+			beforeHearth = { map = w.map, x = w.x, y = w.y, z = w.z, bind = w.bindLocation }
+			w.bind("West Hold")
+			w.moveTo(9001, 50, 30)
+			target("Near the inn", 9000, 10.5, 49)
+		end, probe = legs, cleanup = function()
+			w.moveTo(beforeHearth.map, beforeHearth.x, beforeHearth.y, beforeHearth.z)
+			w.bind(beforeHearth.bind)
+			target()
+		end },
 		-- The journey panel under the window: the route's steps.
 		["nav.journeySteps"] = function() target(); return JP.Route() ~= nil end,
+		-- In compact mode the panel shows only with its "In compact mode" switch (GF.CompactKeeps).
+		["ui.compactJourney"] = { with = { ["ui.compact"] = true }, probe = function()
+			target(); Polestar.UI.GuideFrame.Layout()
+			return JP.frame ~= nil and JP.frame:IsShown()
+		end },
 		-- A route whose last walk goes round a hostile town (its leg's hubs.avoided, as ui-journey.rs's route has it):
 		-- the journey panel's lines under each step.
 		["nav.detourCaption"] = function()
@@ -134,6 +150,16 @@ return {
 			for _, t in ipairs(T.Teleports(T.Now())) do out[#out + 1] = t.name end
 			return table.concat(out, ",")
 		end },
+		-- A Mage resting in an inn, on the long way to the goal across the sea, with no scroll: told to buy some.
+		["nav.liminalScroll"] = function()
+			local class, resting = UnitClass, IsResting
+			UnitClass = function() return "Mage", "MAGE" end
+			IsResting = function() return true end
+			target()
+			local offer = N.liminal.Find()
+			UnitClass, IsResting = class, resting
+			return offer and offer.kind or false
+		end,
 		-- A guildmate's sighting of the Menethil boat's loop (path-292), on a realm with none of its own: the boat's
 		-- caption is timed from it, or stays an average wait.
 		["nav.shareTransit"] = function()
@@ -143,7 +169,8 @@ return {
 			local now = math.floor(T.Now())
 			stub.fire("CHAT_MSG_ADDON", "PolestarT1", "Spath-292:" .. now .. ":12000", "GUILD", "Friend")
 			stub.advance(0.1)
-			return T.Caption("boat", "boat-menethil-theramore", T.Now(), "a") or false
+			-- Sample at the same offset from each whole-second sighting, regardless of earlier probes.
+			return T.Caption("boat", "boat-menethil-theramore", now + 0.1, "a") or false
 		end,
 		-- Alt-click on the world map open on Testshire: the arrow goes there.
 		["nav.mapPlan"] = function()
@@ -159,6 +186,21 @@ return {
 			target()
 			return out
 		end,
+		-- A waypoint set in the game leads to Testshire even with Polestar's map clicks off.
+		["nav.followBlizzard"] = { with = { ["nav.mapPlan"] = false }, probe = function()
+			local get = C_Map.GetUserWaypoint
+			local point = { uiMapID = 9000, position = CreateVector2D(0.3, 0.7) }
+			C_Map.GetUserWaypoint = function() return point end
+			stub.fire("USER_WAYPOINT_UPDATED")
+			stub.runTimers()
+			local t = N.GetTarget()
+			point = nil
+			stub.fire("USER_WAYPOINT_UPDATED")
+			stub.runTimers()
+			C_Map.GetUserWaypoint = get
+			target()
+			return t and t.map == 9000 and t.x == 30 and t.y == 70 or false
+		end },
 		-- The game's tracking menu opened: Polestar's Nearby services in it.
 		["nav.nearbyMenu"] = function()
 			local made = 0
@@ -173,6 +215,15 @@ return {
 		["nav.nearbyButton"] = function() local b = Polestar.UI.GuideFrame.nearbyButton; return b ~= nil and b:IsShown() and true or false end,
 		-- The game's own waypoint, mirrored from the goal.
 		["nav.blizzardWaypoint"] = function() target("Pinned " .. stub.now); return pin and pin[1] or false end,
+		-- The game's marker (nav.gameMarker): the game's own pin where the arrow leads (the leg's stop: the dock),
+		-- which the game draws its marker for.
+		["nav.gameMarker"] = function() target("Marked " .. stub.now); return pin and pin[1] or false end,
+		-- The ground trail's own switch for it (the Ground trail page): with the trail on, the same pin, whatever
+		-- the row above says.
+		["nav.worldTrailWaypoint"] = { with = { ["nav.worldTrail"] = true }, probe = function()
+			target("Pinned for the trail " .. stub.now)
+			return pin and pin[1] or false
+		end },
 		-- TomTom installed: its waypoint for the goal.
 		["nav.tomtom"] = { prepare = tomtom, cleanup = noTomTom, probe = function()
 			target("Mirrored")

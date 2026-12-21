@@ -40,7 +40,7 @@ function CreateFrame(kind, name, parent, template, ...)
 		local info = debug.getinfo(level, "Slf")
 		if not info then break end
 		if stub.addonSources[info.source] and not (Polestar and info.func == Polestar.CreateFrameUnder) then
-			made[f] = info.source:match("addon/(.*)$") .. ":" .. info.currentline
+			made[f] = info.source:gsub("\\", "/"):match("/addon/(.*)$") .. ":" .. info.currentline
 			break
 		end
 	end
@@ -90,8 +90,10 @@ function C_Timer.NewTicker(seconds, fn, n)
 	local site = "?"
 	for level = 2, 8 do
 		local info = debug.getinfo(level, "Sl")
-		if info and stub.addonSources[info.source] and not info.source:find("Core/Init.lua", 1, true) then
-			site = info.source:match("addon/(.*)$"):match("^[^:]+")
+		-- The source is the checkout's path, with Windows' separators there.
+		local file = info and info.source:gsub("\\", "/") or ""
+		if stub.addonSources[info and info.source] and not file:find("Core/Init.lua", 1, true) then
+			site = file:match("/addon/(.*)$"):match("^[^:]+")
 			break
 		end
 	end
@@ -530,9 +532,9 @@ fn the_menu_toggles_the_window_the_arrow_hiding_and_whether_hiding_keeps_the_arr
 		emit(seen)"#,
 	)
 	.remove(0);
-	assert_eq!(out[0], json!(["[x] Guide window", "Hide arrow", "Hide Polestar", "Keep the arrow when hidden", "Pause", "Guides", "Lookup", "Settings", "Report a problem"]));
+	assert_eq!(out[0], json!(["[x] Guide window", "Hide arrow", "Hide Polestar", "Keep the arrow when hidden", "Pause", "Guides", "Lookup", "Go to\u{2026}", "Settings", "Report a problem"]));
 	assert_eq!(out[1], json!([true, true]), "checked, and saved for the character");
-	assert_eq!(out[2], json!(["Guide window", "Hide arrow", "Show Polestar", "[x] Keep the arrow when hidden", "Pause", "Guides", "Lookup", "Settings", "Report a problem"]));
+	assert_eq!(out[2], json!(["Guide window", "Hide arrow", "Show Polestar", "[x] Keep the arrow when hidden", "Pause", "Guides", "Lookup", "Go to\u{2026}", "Settings", "Report a problem"]));
 	assert_eq!(out[3], json!([false, false]), "the arrow off (nav.arrow) while hidden and kept");
 	assert_eq!(out[4], json!([true, true, true]), "and on again: the kept arrow shows, Polestar still hidden");
 	assert_eq!(out[5], json!([false, true]), "a window from the menu brings Polestar back");
@@ -586,9 +588,15 @@ const SURFACES: &[(&str, &str, usize, &str, &str)] = &[
 	),
 	("Polestar/Maps/MinimapButton.lua", "Minimap", 1, "PaintHidden", "the minimap button: a way back, dimmed"),
 	("Polestar/Maps/Coords.lua", "Minimap", 1, "Hidden", "the minimap coordinates: off while hidden"),
-	("Polestar/Nav/Pins.lua", "Minimap", 3, "Hidden", "the minimap's pins, trail and areas: nothing drawn while hidden"),
-	("Polestar/Maps/RouteLines.lua", "Minimap", 1, "Hidden", "the minimap's route line: off while hidden"),
-	("Polestar/Nav/Nodes.lua", "Minimap", 1, "Hidden", "the gathering spawn rings on the minimap: none while hidden"),
+	("Polestar/Nav/Pins.lua", "Minimap", 1, "Hidden", "the minimap's face (the shown part, clipping on a square map): draws nothing itself, what it holds goes while hidden"),
+	("Polestar/Nav/Pins.lua", "Pins.MinimapFace", 1, "Hidden", "the minimap's pins, on the face: nothing drawn while hidden"),
+	(
+		"Polestar/Nav/Pins.lua",
+		"open",
+		1,
+		"Hidden",
+		"the minimap's covers (Pins.MinimapCover), on the face or, open, on the Minimap: the trail, areas, route line and gathering spawn rings, off while hidden",
+	),
 	("Polestar/Maps/MobMarkers.lua", "parent", 1, "GuideShown", "the spawn markers on the minimap and the legend's swatches (on the world map, under its view's frame): drawn only with ns.GuideShown"),
 	("Polestar/Maps/MobMarkers.lua", "map", 1, "GuideShown", "the spawn markers' legend on the world map: shown only with ns.GuideShown"),
 	("Polestar/Maps/MobMarkers.lua", "legend", 1, "GuideShown", "the legend's rows: with the legend"),
@@ -603,6 +611,7 @@ const SURFACES: &[(&str, &str, usize, &str, &str)] = &[
 	("Polestar/QoL/Rewards.lua", "button", 1, "Hidden", "the quest reward marks: off while hidden"),
 	("Polestar/QoL/Rewards.lua", "frame", 1, "Hidden", "the reward panel's weights line beside its heading: off while hidden"),
 	("Polestar/UI/QuestLinks.lua", "header", 1, "POLESTAR_HIDDEN", "the quest details button: off while hidden"),
+	("Polestar/Quests/QuestGuides.lua", "QuestInfoFrame", 1, "POLESTAR_HIDDEN", "the quest detail title hover target: off while hidden"),
 	("Polestar/Talents/Overlay.lua", "button", 1, "Hidden", "the talent marks: off while hidden"),
 	("Polestar/Talents/Overlay.lua", "m", 2, "Hidden", "their ring and badge, under the mark"),
 ];
@@ -643,18 +652,26 @@ fn lua_files(dir: &Path) -> Vec<PathBuf> {
 	out
 }
 
-// Polestar's own files (addon/Polestar), relative to addon/, with their code (comments dropped), line by line.
-fn polestar_code() -> Vec<(String, Vec<String>)> {
+// The Lua files of addon/<folder> for each folder, relative to addon/, with their code (comments dropped), line by
+// line.
+fn addon_code(folders: &[String]) -> Vec<(String, Vec<String>)> {
 	let addons = addons_dir();
 	let comment = regex::Regex::new(r"(^|\s)--.*$").unwrap();
 	let mut out = Vec::new();
-	for file in lua_files(&addons.join("Polestar")) {
-		let rel = file.strip_prefix(&addons).unwrap().components().map(|c| c.as_os_str().to_string_lossy().into_owned()).collect::<Vec<_>>().join("/");
-		let src = String::from_utf8_lossy(&std::fs::read(&file).unwrap()).into_owned();
-		out.push((rel, src.split('\n').map(|l| comment.replacen(l, 1, "").into_owned()).collect()));
+	for folder in folders {
+		for file in lua_files(&addons.join(folder)) {
+			let rel = file.strip_prefix(&addons).unwrap().components().map(|c| c.as_os_str().to_string_lossy().into_owned()).collect::<Vec<_>>().join("/");
+			let src = String::from_utf8_lossy(&std::fs::read(&file).unwrap()).into_owned();
+			out.push((rel, src.split('\n').map(|l| comment.replacen(l, 1, "").into_owned()).collect()));
+		}
 	}
 	out.sort();
 	out
+}
+
+// Polestar's own files (addon/Polestar).
+fn polestar_code() -> Vec<(String, Vec<String>)> {
+	addon_code(&["Polestar".to_string()])
 }
 
 #[test]
@@ -696,12 +713,15 @@ fn every_frame_polestar_makes_on_the_game_s_ui_hides_with_polestar_and_is_listed
 
 #[test]
 fn every_sound_polestar_plays_goes_through_polestar_play_sound() {
-	// A direct call, or one handed to pcall.
+	// A direct call, or one handed to pcall, in any of our addons (the settings window's previews, Free mode, the
+	// Arcade's own games...) but Freedoom Arcade's engine, whose game sounds are its own (its sound switch, the
+	// game's volume): Polestar_Arcade's src/ and its test tools.
 	let call = regex::Regex::new(r"(^|[^.\w])PlaySound(File)?\s*[(,]").unwrap();
+	let folders: Vec<String> = std::fs::read_dir(addons_dir()).unwrap().filter_map(|e| e.ok().filter(|e| e.path().is_dir()).map(|e| e.file_name().to_string_lossy().into_owned())).collect();
 	let mut direct = Vec::new();
-	for (file, lines) in polestar_code() {
-		if file == "Polestar/Core/Init.lua" {
-			continue; // Polestar.PlaySound / PlaySoundFile themselves
+	for (file, lines) in addon_code(&folders) {
+		if file == "Polestar/Core/Init.lua" || file.starts_with("Polestar_Arcade/src/") || file.starts_with("Polestar_Arcade/tools/") {
+			continue; // Polestar.PlaySound / PlaySoundFile themselves; Freedoom Arcade's engine
 		}
 		for (i, line) in lines.iter().enumerate() {
 			if call.is_match(line) && !line.contains("ns.PlaySound") {
@@ -709,7 +729,7 @@ fn every_sound_polestar_plays_goes_through_polestar_play_sound() {
 			}
 		}
 	}
-	assert_eq!(direct, Vec::<String>::new(), "a sound played around Polestar.PlaySound: it would play while Polestar is hidden");
+	assert_eq!(direct, Vec::<String>::new(), "a sound played around Polestar.PlaySound: it would play while Polestar is hidden or its sounds are off");
 }
 
 #[test]

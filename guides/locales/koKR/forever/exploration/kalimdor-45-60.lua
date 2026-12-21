@@ -82,8 +82,11 @@ return {
 
 	-- Step 14: Mount Hyjal (1/2)
 	["9 areas to discover here. Its creatures are level 54-60."] = "이곳에서 발견할 지역 9곳. 이곳의 몹은 54-60레벨입니다.",
-	-- {zone:2482} Mount Hyjal · {zone:1452} Winterspring · {area:2256} Darkwhisper Gorge
-	["{zone:2482} is reached from {zone:1452} through {area:2256} in the south. It is Forever's endgame leveling zone."] = "{zone:2482}은(는) {zone:1452} 남쪽의 {area:2256}을(를) 지나 갈 수 있습니다. Forever의 최종 레벨업 지역입니다.",
+	-- {zone:2482} Mount Hyjal · {zone:1452} Winterspring · {area:2256} Darkwhisper Gorge · {npc:11188} Evie Whirlbrew · {area:2255} Everlook
+	["{zone:2482} is reached from {zone:1452} through {area:2256} in the south. Elite demons line the gorge: {npc:11188} in {area:2255} offers Shroud of the Winter Wilds (level 55+) for Potions of Winterspring Shrouding to ride past them safely. It is Forever's endgame leveling zone."] = "",
 	-- {area:16849} Summit of Eternity · {npc:41861} Fayran Elthas · {area:16853} Tainted Foothills
 	["Flight paths here: {area:16849} ({npc:41861}), {area:16853} (Bluebell)."] = "이곳의 비행 경로: {area:16849} ({npc:41861}), {area:16853} (블루벨).",
+
+	-- No longer in the guide (its English changed or it went away): reuse or delete.
+	-- ["{zone:2482} is reached from {zone:1452} through {area:2256} in the south. It is Forever's endgame leveling zone."] = "{zone:2482}은(는) {zone:1452} 남쪽의 {area:2256}을(를) 지나 갈 수 있습니다. Forever의 최종 레벨업 지역입니다.",
 }

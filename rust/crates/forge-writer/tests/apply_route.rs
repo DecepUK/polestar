@@ -96,6 +96,7 @@ fn run(c: &Case, area_at: Option<&dyn SubzoneOf>) -> Run {
 		objects: serde_json::from_value(c.objects.clone()).unwrap(),
 		items: serde_json::from_value(c.items.clone()).unwrap(),
 		zones: serde_json::from_value(c.zones.clone()).unwrap(),
+		..Data::default()
 	};
 	let frames = MapFrames::from_json(c.frames.to_string().as_bytes()).unwrap();
 	let borders = c.crossings.as_ref().and_then(forge_writer::borders::Borders::of);
@@ -700,6 +701,26 @@ fn bind_returned_to_twice_and_bought_item_is_the_work() {
 		..Case::default()
 	};
 	assert_eq!(pick(&run(&c, None).read("a"), r"^\s+(accept|turnin|buy|collect|sethome|goto|fly)"), vec!["  sethome \"Darkshire\"", "  accept 174", "  buy 4371 x1 npc 3133 optional", "  turnin 174"]);
+}
+
+// Fitz (2026-12-03): a levelling guide binds in the town it quests from. A town the route comes back to once is a hub:
+// its bind is written though no hearth of the route uses it (the arrow hearths back to it); a town passed once is not.
+#[test]
+fn bind_of_a_town_returned_to_once_is_written_and_a_one_pass_town_is_not() {
+	let case = |returns: u32| Case {
+		files: vec![("a", vec!["guide t/a", "title A", "levels 20-30", "zone Duskwood", "", "step Darkshire", "  accept 174", "", "step Viktori", "  turnin 174", ""])],
+		world: json!({ "points": [[1, 1, 0, 0, 1431], [1, 1, 5000, 5000, 1442]], "zones": { "1431": "Duskwood", "1442": "Stonetalon Mountains" }, "quests": [{ "id": 174, "objs": [{ "oi": 0, "type": "event", "task": 0 }] }], "inns": [{ "name": "Darkshire", "pt": 0 }], "nodes": [] }),
+		route: json!({ "diff": {}, "order": [
+            { "t": "accept", "q": 174, "pt": 0, "from": f("a", 7), "items": [{ "t": "bind", "inn": 0, "pt": 0, "used": false, "returns": returns }] },
+            { "t": "task", "q": 174, "task": 0, "pt": 1, "from": f("a", 10), "items": [{ "t": "network", "from": 0, "to": 1 }] },
+            { "t": "turnin", "q": 174, "pt": 0, "from": f("a", 10) }
+        ] }),
+		quests: json!({ "174": { "title": "Look to the Stars", "objectives": [{ "type": "event" }] } }),
+		..Case::default()
+	};
+	let binds = |returns| pick(&run(&case(returns), None).read("a"), r"^\s+sethome");
+	assert_eq!(binds(1), vec!["  sethome \"Darkshire\""], "a hub: the route comes back");
+	assert!(binds(0).is_empty(), "a town passed once");
 }
 
 #[test]
@@ -1842,6 +1863,39 @@ fn a_flight_path_v1_learns_in_the_step_it_arrives_for_stays_where_v1_has_it() {
 		};
 		let g = run(&c, None).read("a");
 		assert_eq!(pick(&g, r"^\s+(accept|turnin|getfp)"), vec!["  accept 1", "  accept 2", "  accept 3", "  getfp \"Crossroads\"", "  turnin 1", "  accept 4"], "route_travel {route_travel}: {g:#?}");
+	}
+}
+
+#[test]
+fn a_loop_reminder_goes_when_the_route_took_its_work() {
+	let seed = "guide t/a\ntitle A\nlevels 1-10\nzone Durotar\n\nstep Start\n  accept 1\nstep Camp\n  kill 2 quest 1.1\nstep Reminder\n  when onquest 1\n  loop\n  goto 10,20\n  goto 30,40\n  kill 2 quest 1.1\nstep End\n  turnin 1\n";
+	let c = Case {
+		files: vec![("a", seed.lines().collect())],
+		route: json!({ "diff": {}, "order": [{ "t": "accept", "q": 1, "from": f("a", 7) }, { "t": "task", "q": 1, "task": 0, "from": f("a", 9) }, { "t": "turnin", "q": 1, "from": f("a", 17) }] }),
+		..Case::default()
+	};
+	for (directive, point) in [("  loop", "  goto 10,20"), ("  LOOP # circuit", "  GOTO 10,20")] {
+		let mut lines: Vec<_> = seed.lines().collect();
+		lines[11] = directive;
+		lines[12] = point;
+		let case = Case { files: vec![("a", lines)], route: c.route.clone(), ..Case::default() };
+		let g = run(&case, None).read("a");
+		assert_eq!(pick(&g, r"^\s+kill").len(), 1, "{g:?}");
+		assert!(!g.iter().any(|l| l == "step Reminder" || l.to_ascii_lowercase().contains("loop") || l.to_ascii_lowercase().contains("goto 10,20") || l.contains("goto 30,40")), "{g:?}");
+	}
+	for (goal, takes) in [("  use 2 QUEST 1.2", true), ("  collect 2 x5 ANYWHERE", false)] {
+		let mut lines: Vec<_> = seed.lines().collect();
+		if !takes {
+			lines[11] = "  LOOP # circuit";
+			lines[12] = "\tGOTO 10,20";
+		}
+		lines.insert(15, goal);
+		let mut case = Case { files: vec![("a", lines)], route: c.route.clone(), ..Case::default() };
+		case.route["order"][2]["from"] = f("a", 18).into();
+		let guide = run(&case, None).read("a");
+		assert!(guide.iter().any(|l| l.trim() == goal.trim()), "{guide:?}");
+		assert_eq!(guide.iter().any(|l| l.trim().to_ascii_lowercase().starts_with("loop")), takes, "{guide:?}");
+		assert_eq!(guide.iter().any(|l| l.to_ascii_lowercase().contains("goto 10,20")), takes, "{guide:?}");
 	}
 }
 
@@ -3362,6 +3416,93 @@ fn a_later_piece_worked_far_from_its_v1_step_is_named_for_its_own_place() {
 	let place = area("Galak Camp", "Durotar", 1411);
 	let g = run(&c, Some(&place)).read("a");
 	assert_eq!(pick(&g, r"^step"), vec!["step Well", "step Plains", "step Galak Camp"], "{g:#?}");
+}
+
+#[test]
+fn group_step_keeps_its_rare_starter_collect_required() {
+	let c = Case {
+		files: vec![("a", vec!["guide t/a", "title A", "levels 1-5", "zone Durotar", "", "step Kobolds", "  when group 10", "  collect 100 x1", "  accept 10 optional", ""])],
+		route: json!({ "diff": {}, "order": [{ "t": "accept", "q": 10, "from": f("a", 9) }] }),
+		quests: json!({ "10": { "title": "Book", "start": { "item": [100] } } }),
+		items: json!({ "100": { "drops": { "npc": { "7": null } } } }),
+		..Case::default()
+	};
+	let g = run(&c, None).read("a");
+	assert_eq!(pick(&g, r"^\s+(when|collect|accept)"), vec!["  when group 10", "  collect 100 x1", "  accept 10 optional"], "{g:#?}");
+}
+
+#[test]
+fn group_starter_guard_parses_conditions() {
+	for (group, expected) in [("  when Group\t10 # choice", "  collect 100 x1"), ("  when !Group 10", "  collect 100 x1 optional")] {
+		let c = Case {
+			files: vec![("a", vec!["guide t/a", "title A", "levels 1-5", "zone Durotar", "", "step Kobolds", "  when level>=2", group, "  collect 100 x1", "  accept 10 optional", ""])],
+			route: json!({ "diff": {}, "order": [{ "t": "accept", "q": 10, "from": f("a", 10) }] }),
+			quests: json!({ "10": { "title": "Book", "start": { "item": [100] } } }),
+			items: json!({ "100": { "drops": { "npc": { "7": null } } } }),
+			..Case::default()
+		};
+		let g = run(&c, None).read("a");
+		assert_eq!(pick(&g, r"^\s+collect"), [expected], "{g:#?}");
+	}
+}
+
+#[test]
+fn group_starter_guard_allows_optional_collect_with_another_required_goal() {
+	for goals in [["  collect 100 x1 # the book", "  collect 101 x1"], ["  collect 101 x1", "  collect 100 x1 # the book"]] {
+		let c = Case {
+			files: vec![("a", vec!["guide t/a", "title A", "levels 1-5", "zone Durotar", "", "step Kobolds", "  when group 10", goals[0], goals[1], "  accept 10", ""])],
+			route: json!({ "diff": {}, "order": [{ "t": "accept", "q": 10, "from": f("a", 10) }] }),
+			quests: json!({ "10": { "title": "Book", "start": { "item": [100] } } }),
+			items: json!({ "100": { "drops": { "npc": { "7": null } } } }),
+			..Case::default()
+		};
+		let g = run(&c, None).read("a");
+		assert_eq!(pick(&g, r"^\s+collect 100"), ["  collect 100 x1 optional # the book"], "{g:#?}");
+		assert_eq!(pick(&g, r"^\s+collect 101"), ["  collect 101 x1"], "{g:#?}");
+	}
+}
+
+#[test]
+fn group_starter_guard_counts_required_goals_that_cover_the_step_audience() {
+	for (step_only, goal, expected) in [
+		("", "  level 5 only Warrior", "  collect 100 x1"),
+		("  only Paladin", "  level 5 only Warrior", "  collect 100 x1"),
+		("  only Warrior", "  level 5 only Warrior", "  collect 100 x1 optional"),
+		("  only Warrior", "  level 5 Only\t!Mage # gate", "  collect 100 x1 optional"),
+	] {
+		let c = Case {
+			files: vec![("a", vec!["guide t/a", "title A", "levels 1-5", "zone Durotar", "", "step Kobolds", step_only, "  when group 10", "  collect 100 x1", goal, "  accept 10", ""])],
+			route: json!({ "diff": {}, "order": [{ "t": "accept", "q": 10, "from": f("a", 11) }] }),
+			quests: json!({ "10": { "title": "Book", "start": { "item": [100] } } }),
+			items: json!({ "100": { "drops": { "npc": { "7": null } } } }),
+			..Case::default()
+		};
+		let g = run(&c, None).read("a");
+		assert_eq!(pick(&g, r"^\s+collect 100"), [expected], "{g:#?}");
+	}
+}
+
+#[test]
+fn group_starter_collects_keep_a_required_goal_for_each_audience() {
+	let warrior = "  collect 100 x1 only Warrior";
+	let mage = "  collect 100 x1 only Mage";
+	let all = "  collect 100 x1";
+	for (first, second, expected) in [
+		(warrior, mage, [warrior, mage]),
+		(mage, warrior, [mage, warrior]),
+		(warrior, all, ["  collect 100 x1 only Warrior optional", all]),
+		(all, warrior, [all, "  collect 100 x1 only Warrior optional"]),
+	] {
+		let c = Case {
+			files: vec![("a", vec!["guide t/a", "title A", "levels 1-5", "zone Durotar", "", "step Kobolds", "  when group 10", first, second, "  accept 10 optional", ""])],
+			route: json!({ "diff": {}, "order": [{ "t": "accept", "q": 10, "from": f("a", 10) }] }),
+			quests: json!({ "10": { "title": "Book", "start": { "item": [100] } } }),
+			items: json!({ "100": { "drops": { "npc": { "7": null } } } }),
+			..Case::default()
+		};
+		let g = run(&c, None).read("a");
+		assert_eq!(pick(&g, r"^\s+collect"), expected, "{g:#?}");
+	}
 }
 
 #[test]

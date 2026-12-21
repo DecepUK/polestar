@@ -22,7 +22,7 @@ Polestar.RegisterGuide({
 	steps = {
 		{ title = "Kobolds", goals = {
 			{ t = "kill", target = "Kobold Vermin", npc = 6, quest = 7, title = "Kobold Camp Cleanup", oi = 1, count = 10, map = 1429, x = 40, y = 80, carriedTo = "test/later" },
-			{ t = "collect", item = 772, itemName = "Large Candle", quest = 7, title = "Kobold Camp Cleanup", oi = 2, count = 8, map = 1429, x = 41, y = 80, carriedTo = "test/later", note = "on the top floor" },
+			{ t = "collect", item = 772, optional = true, itemName = "Large Candle", quest = 7, title = "Kobold Camp Cleanup", oi = 2, count = 8, map = 1429, x = 41, y = 80, carriedTo = "test/later", note = "on the top floor" },
 			{ t = "collect", item = 750, itemName = "Tough Wolf Meat", quest = 33, title = "Wolves Across the Border", oi = 1, count = 8, map = 1429, x = 42, y = 80, carriedTo = "test/later", only = { classes = { "MAGE" } } },
 			{ t = "kill", target = "Kobold Vermin", npc = 6, quest = 60, title = "Kobold Candles", oi = 1, count = 5, map = 1429, x = 43, y = 80, carriedTo = "test/gone" },
 		} },
@@ -97,4 +97,21 @@ fn quest_work_a_later_guide_hands_in_says_keep_it_once_per_step_and_the_guide_li
 	assert!(row[2].as_f64().unwrap() > alone[2].as_f64().unwrap(), "two lines take more room than one: {}", out["shown"]);
 	assert_eq!(out["before"], json!(["Kobold Camp Cleanup > test/later", "Kobold Candles > test/gone"]), "Wolves (a Mage's goal) is not this character's");
 	assert_eq!(out["after"], json!(["Kobold Camp Cleanup > test/later"]), "abandoned: no longer carried");
+}
+
+#[test]
+fn skipping_the_last_objective_moves_the_keep_note_to_the_previous_one() {
+	let out = run(r#"
+		w.accept(7, { 10, 8 }); flush()
+		local function notes()
+			local goals = E.GetStepView(1).goals
+			return { goals[1].carriedTo or false, goals[2].carriedTo or false }
+		end
+		local before = notes()
+		assert(E.SkipGoal(1, 2))
+		local skipped = notes()
+		assert(E.SkipGoal(1, 2, false))
+		emit({ before, skipped, notes() })
+	"#);
+	assert_eq!(out, json!([[false, "test/later"], ["test/later", false], [false, "test/later"]]));
 }

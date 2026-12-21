@@ -43,29 +43,46 @@ function Maps.ServiceIcon(category, size)
 	return string.format("|T%s:%d:%d:0:0:64:64:0:64:0:64:%d:%d:%d|t", category.icon, size or 16, size or 16,
 		math.floor(r * 255 + 0.5), math.floor(g * 255 + 0.5), math.floor(b * 255 + 0.5))
 end
-ns.RegisterDefaults("maps", { servicePins = false, serviceMinimap = false, serviceFilters = filters })
+ns.RegisterDefaults("maps", { servicePins = false, serviceMinimap = false, serviceKnownProfessions = false, serviceFilters = filters })
 
-local function rolesOf(record)
+local lastSkills
+local function knownSignature()
+	if not (ns.Compat and ns.Compat.GetSkillRank) then return "" end
+	local out = {}
+	for _, line in pairs(ns.Compat.SKILL_LINES or {}) do
+		if ns.Compat.GetSkillRank(line) ~= nil then out[#out + 1] = line end
+	end
+	table.sort(out)
+	return table.concat(out, ",")
+end
+
+local function rolesOf(record, knownOnly, knowsSkill)
 	local roles = {}
 	local nearby = ns.Nav and ns.Nav.nearby
 	local weapon = record.kind ~= "object" and nearby and nearby.WEAPON_MASTERS and nearby.WEAPON_MASTERS[record.id]
 	local classOrWeapon = weapon and true or false
 	if weapon then roles.weapon = true end
 	local info = ns.Compat.GetPlayerInfo and ns.Compat.GetPlayerInfo() or {}
+	local hasTrainer, matchedTrainer = false, false
 	for _, role in ipairs(record.roles or {}) do
 		if type(role) == "string" then
 			if role:sub(1, 6) == "class:" then
 				classOrWeapon = true
 				if role:sub(7) == info.class then roles.class = true end
 			elseif role:sub(1, 8) == "trainer:" then
-				roles.trainer = true
+				hasTrainer = true
+				local line = tonumber(role:sub(9))
+				if not knownOnly or (line and knowsSkill(line)) then matchedTrainer = true end
+			elseif role == "trainer" then
+				hasTrainer = true
+				if not knownOnly then matchedTrainer = true end
 			else
 				roles[role] = true
 				if role == "weapon" then classOrWeapon = true end
 			end
 		end
 	end
-	if classOrWeapon then roles.trainer = nil end
+	if not classOrWeapon and hasTrainer and matchedTrainer then roles.trainer = true end
 	return roles
 end
 
@@ -102,9 +119,20 @@ function Maps.BuildServicePins(records)
 	local info = ns.Compat.GetPlayerInfo and ns.Compat.GetPlayerInfo() or {}
 	local faction = info.faction == "Alliance" and "A" or info.faction == "Horde" and "H" or nil
 	local color = Maps.ServiceColor()
+	local knownOnly = ns.Get("maps.serviceKnownProfessions") == true
+	local knownSkills = {}
+	local function knowsSkill(line)
+		local v = knownSkills[line]
+		if v == nil then
+			v = (ns.Compat and ns.Compat.GetSkillRank and ns.Compat.GetSkillRank(line) ~= nil) and true or false
+			knownSkills[line] = v
+		end
+		return v
+	end
+	if knownOnly then lastSkills = knownSignature() end
 	for _, record in ipairs(records or {}) do
 		if record.faction == nil or record.faction == "AH" or (faction and record.faction == faction) then
-			local roles, selected, labels = rolesOf(record), nil, {}
+			local roles, selected, labels = rolesOf(record, knownOnly, knowsSkill), nil, {}
 			-- Inns and flight masters are the travel layers' (see the top).
 			if not (roles.innkeeper or roles.flightmaster) then
 				for _, category in ipairs(CATEGORIES) do
@@ -154,7 +182,7 @@ local refresh, step
 local function publish()
 	Maps.HideServiceMenu()
 	if not (ns.Pins and ns.Pins.SetLayer) then return end
-	if not ns.Get("maps.servicePins") or not records then ns.Pins.ClearLayer(LAYER); return end
+	if (ns.LiteMode and ns.LiteMode()) or not ns.Get("maps.servicePins") or not records then ns.Pins.ClearLayer(LAYER); return end
 	ns.Pins.SetLayer(LAYER, Maps.BuildServicePins(records), {
 		world = true, minimap = ns.Get("maps.serviceMinimap") == true, edge = false,
 		minMapType = Enum and Enum.UIMapType and Enum.UIMapType.Zone or 3,
@@ -198,7 +226,7 @@ end
 
 refresh = function()
 	if not ns.IsLoggedIn() or loading then return end
-	if not ns.Get("maps.servicePins") then publish(); return end
+	if (ns.LiteMode and ns.LiteMode()) or not ns.Get("maps.servicePins") then publish(); return end
 	if records then publish(); return end
 	-- Not before the world map has opened, unless minimap icons are on.
 	if not (wanted or ns.Get("maps.serviceMinimap")) then return end
@@ -246,13 +274,22 @@ local function addMenu(_, root)
 	menu:CreateDivider()
 	for _, category in ipairs(CATEGORIES) do
 		checkbox(menu, category.label, "maps.serviceFilters." .. category.key)
+		if category.key == "trainer" then
+			checkbox(menu, L["Only learned professions"], "maps.serviceKnownProfessions")
+		end
 	end
 end
 Maps.AddServiceMenu = addMenu
 
 ns.On("SETTING_CHANGED", function(path)
 	if path == "" or path == "maps" or path == "maps.servicePins" or path == "maps.serviceMinimap"
+		or path == "maps.serviceKnownProfessions"
 		or path == "maps.serviceFilters" or (type(path) == "string" and path:sub(1, 20) == "maps.serviceFilters.") then refresh() end
+end)
+ns.RegisterEvent("SKILL_LINES_CHANGED", function()
+	if not (ns.Get("maps.servicePins") and ns.Get("maps.serviceFilters.trainer") and ns.Get("maps.serviceKnownProfessions")) then return end
+	local sig = knownSignature()
+	if sig ~= lastSkills then refresh() end
 end)
 ns.RegisterEvent("PLAYER_REGEN_ENABLED", refresh)
 ns.RegisterEvent("ADDON_LOADED", function(_, name)

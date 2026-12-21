@@ -494,34 +494,27 @@ fn bronze_tube(ctx: &Ctx, c: &mut Check) {
 	c.eq(ash[buy].s, ash[lomac].s, "on the Tinker Town stop with Lomac Gearstrip");
 }
 
-/// Bill (#1004): a town's bind never sends you back to the giver you just left. Ratchet's bind (Raptor Horns by the
-/// WANTED poster) and the second Crossroads bind left the Barrens with the Horde 12-21 audit, Sun Rock Retreat's with the
-/// Horde 21-30 audit; the Barrens' one bind is its own guides-reported case. Tarren Mill's is the one left here
-/// (tests/guides-reported.test.js, the same case).
+/// Bill (#1004): a town's bind never sends you back to the giver you just left.
+/// Matches tests/guides-reported-horde-1-30.test.js: check every Horde sethome step.
 fn bind_after_givers(ctx: &Ctx, c: &mut Check) {
-	let cases: &[(&str, &str, &[i64])] = &[(HILLSBRAD_HORDE, "Tarren Mill", &[496, 493])];
-	let talk = |g: &V| t_is(g, "accept") || t_is(g, "turnin");
-	for &(guide, place, before) in cases {
-		let list = ctx.goals(guide);
-		let last = *before.last().unwrap();
-		let Some(visit) = list.iter().find(|r| talk(&r.goal) && num(&r.goal, "quest") == Some(last as f64)) else {
-			c.ok(false, &format!("{guide}: quest {last} is in the guide"));
-			continue;
-		};
-		let s = visit.s;
-		let Some(bind) = list.iter().position(|r| r.s == s && t_is(&r.goal, "sethome") && r.goal.get("location").as_str() == Some(place)) else {
-			c.ok(false, &format!("{guide}: the bind at {place} is in the step of quest {last}"));
-			continue;
-		};
-		for &q in before {
-			let i = list.iter().position(|r| r.s == s && talk(&r.goal) && num(&r.goal, "quest") == Some(q as f64));
-			c.ok(i.is_some_and(|i| i < bind), &format!("{guide}: quest {q} at {place} comes before the bind there"));
+	let npc = |r: &Row| num(&r.goal, "npc");
+	let mut checked = 0usize;
+	for guide in ctx.all_guides().into_iter().filter(|g| g.starts_with("forever/horde/")) {
+		let list = ctx.goals(&guide);
+		for (bind, r) in list.iter().enumerate() {
+			if !t_is(&r.goal, "sethome") {
+				continue;
+			}
+			checked += 1;
+			let s = r.s;
+			let loc = r.goal.get("location");
+			let place = loc.as_str().unwrap_or("");
+			let before_npcs: Vec<f64> = list.iter().enumerate().filter(|(i, x)| x.s == s && *i < bind).filter_map(|(_, x)| npc(x)).collect();
+			let back = list.iter().enumerate().filter(|(i, x)| x.s == s && *i > bind && npc(x).is_some_and(|n| before_npcs.contains(&n))).count();
+			c.eq(back, 0, &format!("{guide}: back to an NPC of the step after binding at {place}"));
 		}
-		let npc = |r: &Row| num(&r.goal, "npc");
-		let before_npcs: Vec<f64> = list.iter().enumerate().filter(|(i, r)| r.s == s && *i < bind).filter_map(|(_, r)| npc(r)).collect();
-		let back = list.iter().enumerate().filter(|(i, r)| r.s == s && *i > bind && npc(r).is_some_and(|n| before_npcs.contains(&n))).count();
-		c.eq(back, 0, &format!("{guide}: back to an NPC of the step after binding at {place}"));
 	}
+	c.ok(checked >= 15, &format!("checked Horde sethome steps ({checked})"));
 }
 
 /// #1004's Crossroads part since the Horde 12-21 audit: the Barrens bind once, at the Crossroads, after Sergra Darkthorn's

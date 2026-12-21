@@ -99,6 +99,48 @@ test('areas per zone map: continent zones only, phase 0, every AreaID of an over
 	assert.deepEqual(A.continentOf({ UiMap: ui }, { islands: [1459] }), { 1411: 1414, 1459: 1459 });
 });
 
+test('recorded discoveries apply to the matching map and overlay without moving its centre', () => {
+	const tables = {
+		WorldMapOverlay: [
+			overlay(252, 1194, [500, 595, 245, 325], [432, 170, 220, 230], [362]),
+			overlay(260, 1194, [480, 570, 120, 210], [432, 100, 220, 230], [817]),
+		],
+		UiMapXMapArt: xart,
+		UiMap: ui,
+		AreaTable: area,
+	};
+	const baseline = A.extractAreas(tables)[1411];
+	const points = { 1411: { 252: { x: 52.5, y: 45 } }, 1459: { 260: { x: 52.5, y: 24 } } };
+	assert.deepEqual(A.extractAreas(tables, { discoveryPoints: points })[1411], [
+		{ ...baseline[0], discoveryPoint: { x: 52.5, y: 45 } },
+		baseline[1],
+	]);
+	points[1411][252].x = 69;
+	assert.throws(() => A.extractAreas(tables, { discoveryPoints: points }), /map 1411, overlay 252: 69,45 is outside/);
+});
+
+test('an observed discovery outside the hit rect must be inside the texture and cite its source', () => {
+	const tables = {
+		WorldMapOverlay: [overlay(252, 1194, [500, 595, 245, 325], [432, 170, 220, 230], [362])],
+		UiMapXMapArt: xart,
+		UiMap: ui,
+		AreaTable: area,
+	};
+	const point = { x: 49, y: 42, outsideHitRect: true };
+	const extract = (point) => A.extractAreas(tables, { discoveryPoints: { 1411: { 252: point } } })[1411][0];
+	assert.throws(() => extract(point), /outside the usable hit rect/);
+	assert.deepEqual(extract({ ...point, source: 'in-game observation' }).discoveryPoint, { x: 49, y: 42 });
+	assert.throws(() => extract({ ...point, x: 20, source: 'in-game observation' }), /outside the usable hit rect/);
+});
+
+test('#6570, #6566, #5758: both factions receive the reported Kalimdor discovery targets', () => {
+	const guide = (band) => fs.readFileSync(path.join(ROOT, 'guides', 'forever', 'exploration', band + '.guide'), 'utf8');
+	const ashenvale = guide('kalimdor-1-30');
+	assert.equal(ashenvale.split('explore 71.62,49.81 "Night Run"').length - 1, 2);
+	assert.equal(ashenvale.split('explore 52.75,37.59 "The Howling Vale"').length - 1, 2);
+	assert.match(guide('kalimdor-45-60'), /explore 66\.12,9\.07 "Jagged Reef"/);
+});
+
 test('goal notes: the other faction\'s town, hazards, far-above-band levels, several names', () => {
 	const o = (names, level = 10) => ({ areas: names.map((name, i) => ({ id: i + 1, name, level })) });
 	assert.deepEqual(P.goalNotes(o(['Razor Hill']), 'Horde', 30), []);
@@ -195,6 +237,10 @@ test('generated exploration guides cover every zone area for both factions, are 
 		.filter(([name, text]) => !fs.existsSync(path.join(OUT_DIR, name)) || fs.readFileSync(path.join(OUT_DIR, name), 'utf8') !== text)
 		.map(([name]) => name);
 	assert.deepEqual(stale, [], 'run node tools/polestar.js exploration build');
+	const mulgore = files['kalimdor-1-30.guide'];
+	for (const point of ['57,55.4 "The Venture Co. Mine"', '36.3,52.2 "Bael\'dun Digsite"', '37,64.6 "Palemane Rock"']) {
+		assert.equal(mulgore.split(`explore ${point} live`).length - 1, 2, point);
+	}
 
 	const sources = Object.entries(files).map(([name, text]) => ({ file: `guides/forever/exploration/${name}`, source: `forever/exploration/${name}`, text }));
 	const { guides, diag } = compileSources(sources, loadData(DATA));

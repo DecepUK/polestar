@@ -4,117 +4,147 @@
 	],
 	"routes": {
 		"dreadmaul-kromgrul-3996": {
-			"right": 61,
-			"wrong": 48,
+			"right": 127,
+			"wrong": 0,
 			"arrived": true
 		},
 		"b-goldshire-dughan-crowe": {
-			"right": 61,
+			"right": 72,
 			"wrong": 0,
 			"arrived": true
 		},
 		"b-goldshire-crowe-dughan": {
-			"right": 39,
-			"wrong": 22,
+			"right": 75,
+			"wrong": 0,
 			"arrived": true
 		},
 		"b-goldshire-dughan-zaldimar": {
-			"right": 46,
-			"wrong": 4,
+			"right": 65,
+			"wrong": 0,
 			"arrived": true
 		},
 		"b-crossroads-boorand-devrak": {
-			"right": 38,
+			"right": 45,
 			"wrong": 0,
 			"arrived": true
 		},
 		"b-bootybay-gringer-skindle": {
-			"right": 9,
-			"wrong": 33,
-			"arrived": false
-		},
-		"b-bootybay-skindle-gringer": {
-			"right": 35,
-			"wrong": 19,
-			"arrived": false
-		},
-		"b-feathermoon-shyria-ginro": {
-			"right": 58,
-			"wrong": 8,
-			"arrived": false
-		},
-		"b-feathermoon-ginro-shyria": {
-			"right": 36,
-			"wrong": 11,
-			"arrived": true
-		},
-		"b-uc-norman-zinge": {
-			"right": 278,
-			"wrong": 0,
-			"arrived": true
-		},
-		"b-uc-zinge-norman": {
-			"right": 200,
-			"wrong": 78,
-			"arrived": false
-		},
-		"b-northshire-willem-khelden": {
-			"right": 46,
-			"wrong": 40,
-			"arrived": false
-		},
-		"b-northshire-khelden-willem": {
-			"right": 44,
+			"right": 5,
 			"wrong": 43,
 			"arrived": true
 		},
+		"b-bootybay-skindle-gringer": {
+			"right": 54,
+			"wrong": 0,
+			"arrived": true
+		},
+		"b-feathermoon-shyria-ginro": {
+			"right": 89,
+			"wrong": 0,
+			"arrived": true
+		},
+		"b-feathermoon-ginro-shyria": {
+			"right": 73,
+			"wrong": 8,
+			"arrived": true
+		},
+		"b-uc-norman-zinge": {
+			"right": 206,
+			"wrong": 20,
+			"arrived": true
+		},
+		"b-uc-zinge-norman": {
+			"right": 288,
+			"wrong": 5,
+			"arrived": true
+		},
+		"b-northshire-willem-khelden": {
+			"right": 87,
+			"wrong": 0,
+			"arrived": true
+		},
+		"b-northshire-khelden-willem": {
+			"right": 50,
+			"wrong": 37,
+			"arrived": true
+		},
 		"b-sw-dungar-bolvar": {
-			"right": 352,
+			"right": 293,
 			"wrong": 0,
 			"arrived": true
 		},
 		"b-if-gryth-magni": {
-			"right": 96,
+			"right": 105,
 			"wrong": 0,
 			"arrived": true
 		},
 		"b-org-gryshka-frezza": {
-			"right": 353,
+			"right": 371,
 			"wrong": 0,
 			"arrived": true
 		},
 		"b-brill-renee-zapetta": {
-			"right": 217,
+			"right": 202,
 			"wrong": 0,
 			"arrived": true
 		},
 		"b-ratchet-bragok-gazlowe": {
-			"right": 46,
-			"wrong": 7,
-			"arrived": false
+			"right": 50,
+			"wrong": 0,
+			"arrived": true
 		},
 		"b-ratchet-gazlowe-bragok": {
-			"right": 43,
+			"right": 44,
 			"wrong": 7,
 			"arrived": true
 		},
+		"b-goldshire-farley-dughan": {
+			"right": 48,
+			"wrong": 0,
+			"arrived": true
+		},
+		"b-kharanos-jarven-senir": {
+			"right": 86,
+			"wrong": 0,
+			"arrived": true
+		},
+		"b-bootybay-skindle-lozgil": {
+			"right": 152,
+			"wrong": 0,
+			"arrived": true
+		},
+		"b-if-firebrew-gryth": {
+			"right": 228,
+			"wrong": 0,
+			"arrived": true
+		},
+		"b-org-thrall-gryshka": {
+			"right": 355,
+			"wrong": 0,
+			"arrived": true
+		},
+		"b-northshire-echoridge-out": {
+			"right": 176,
+			"wrong": 0,
+			"arrived": true
+		},
 		"oldtown-flightmaster-1238": {
-			"right": 225,
+			"right": 232,
 			"wrong": 0,
 			"arrived": true
 		},
 		"org-rilli-2143": {
-			"right": 389,
+			"right": 384,
 			"wrong": 0,
 			"arrived": true
 		},
 		"uc-apothecarium-fm-2244": {
-			"right": 144,
-			"wrong": 57,
-			"arrived": false
+			"right": 289,
+			"wrong": 0,
+			"arrived": true
 		},
 		"dalaran-paige-3560": {
-			"right": 0,
+			"right": 18,
 			"wrong": 0,
 			"arrived": true
 		},
@@ -122,77 +152,47 @@
 			"line": false
 		},
 		"if-forge-gretta-4133": {
-			"right": 13,
-			"wrong": 0,
+			"right": 9,
+			"wrong": 6,
 			"arrived": true
 		},
 		"if-cooking-3142": {
-			"right": 174,
-			"wrong": 13,
-			"arrived": false
+			"right": 178,
+			"wrong": 0,
+			"arrived": true
 		},
 		"if-thomfilch-4094": {
-			"right": 229,
-			"wrong": 33,
+			"right": 177,
+			"wrong": 14,
 			"arrived": true
 		},
 		"barrowdens-out-1919": {
-			"right": 331,
+			"right": 315,
 			"wrong": 0,
 			"arrived": true
 		},
 		"bandarion-upstairs-874": {
-			"right": 41,
-			"wrong": 25,
-			"arrived": false
+			"right": 108,
+			"wrong": 1,
+			"arrived": true
 		},
 		"darnassus-mathrengyl-1338": {
-			"right": 0,
-			"wrong": 43,
-			"arrived": false
+			"right": 70,
+			"wrong": 1,
+			"arrived": true
 		},
 		"uc-zinge-4721": {
-			"right": 143,
+			"right": 15,
 			"wrong": 0,
 			"arrived": true
 		},
 		"feathermoon-ginro-4400": {
-			"right": 0,
+			"right": 36,
 			"wrong": 0,
-			"arrived": false
+			"arrived": true
 		},
 		"goldshire-crowe-2856": {
-			"right": 65,
-			"wrong": 0,
-			"arrived": true
-		},
-		"b-goldshire-farley-dughan": {
-			"right": 38,
-			"wrong": 0,
-			"arrived": true
-		},
-		"b-kharanos-jarven-senir": {
-			"right": 26,
-			"wrong": 40,
-			"arrived": true
-		},
-		"b-bootybay-skindle-lozgil": {
-			"right": 137,
-			"wrong": 0,
-			"arrived": true
-		},
-		"b-if-firebrew-gryth": {
-			"right": 153,
-			"wrong": 66,
-			"arrived": true
-		},
-		"b-org-thrall-gryshka": {
-			"right": 318,
-			"wrong": 3,
-			"arrived": true
-		},
-		"b-northshire-echoridge-out": {
-			"right": 162,
+			"right": 76,
 			"wrong": 0,
 			"arrived": true
 		}

@@ -32,11 +32,11 @@ zone Undercity
 # (forever-db/corrections/quests.json, 94971). The guide takes it anyway: it
 # pays XP, and the Undercity's trainer is where most Forsaken paladins train
 # at 40.
-# The keep's south gate (22.0,49.4, live frame) is where all 5 recorded
-# players came in from the road west, before climbing to Danitha.
-# The level 60 Forsaken Charger chain (A Worthy Endeavor 97174 and on) is not
-# here: Forever's data has no givers or steps for most of it and no recording
-# shows it yet.
+# The level 60 Forsaken Charger chain (A Worthy Endeavor 97174 through Justice
+# and Retribution 97185) has its own guide in
+# forever/collectibles/mounts/horde/paladin-charger.
+# Alodan the Hopeful (246344) in Thunder Bluff also offers Report to Danitha
+# (97022) alongside Garen Largo (260093) in the Undercity.
 
 step Report to Danitha
   tip At 40 Garen Largo, the paladin trainer in the Undercity, sends you to Danitha Morr at Bandarion Keep. Train your new spells with him while you are there. Already at Bandarion Keep? Skip this step: Danitha gives you the mount quest without it.
@@ -47,8 +47,7 @@ step Report to Danitha
 step Danitha Morr
   zone Tirisfal Glades
   when onquest 97022
-  tip Bandarion Keep stands on the bluffs in western Tirisfal, north-west of the Solliden Farmstead: leave the Undercity and follow the road west past Brill. Danitha Morr is inside the keep, upstairs.
-  goto 22.0,49.4 "Bandarion Keep's south gate" live
+  tip Bandarion Keep stands on the bluffs in western Tirisfal, north-west of the Solliden Farmstead: leave the Undercity and follow the road west past Brill. Enter through the south gate; Danitha Morr is inside the keep, upstairs.
   turnin 97022                        -- Danitha Morr
 
 step Summon Warhorse

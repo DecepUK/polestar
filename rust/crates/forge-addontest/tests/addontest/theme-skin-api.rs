@@ -391,8 +391,8 @@ fn api_version_and_capabilities_say_what_this_polestar_offers() {
 		for _, c in ipairs({ "skins", "schemes", "surfaces.window", "surfaces.toast", "surfaces.arrow", "surfaces.pin", "fonts", "preset",
 			"lightSchemes", "surfaces.guideTitle", "variants", "resolve", "shadow", "artTint", "media.dart", "guideParts",
 			"surfaces.card", "surfaces.actionButton", "surfaces.guideRow", "surfaces.guideLayout", "surfaces.guideRender",
-			"surfaces.guideProgress", "surfaces.guideAnchor", "surfaces.guideTakes", "surfaces.guidePerson", "surfaces.guideInset", "surfaces.guideUpRow", "surfaces.guideShows", "surfaces.guideSpace", "surfaces.guideKindRow", "surfaces.guideMeter", "media.pins", "arrow.parts", "pin.parts", "tokens.accent2", "tokens.glow",
-			"tokens.pins", "skins.installed", "theme.functions", "kit.color", "kit.glow", "kit.tintArt", "surfaces.trackerPlace" }) do
+			"surfaces.guideProgress", "surfaces.guideAnchor", "surfaces.guideTakes", "surfaces.guidePerson", "surfaces.guideInset", "surfaces.guideUpRow", "surfaces.guideShows", "surfaces.guideSpace", "surfaces.guideKindRow", "surfaces.guideMeter", "surfaces.guideJourney", "surfaces.guideHere", "surfaces.cardLayout", "guideParts.journey", "media.pins", "arrow.parts", "pin.parts", "tokens.accent2", "tokens.glow",
+			"tokens.pins", "skins.installed", "theme.functions", "kit.color", "kit.glow", "kit.tintArt", "surfaces.trackerPlace", "surfaces.guidePill", "surfaces.guideBar", "kit.pillFrame", "kit.progressBar" }) do
 			if not T.HasCapability(c) then caps[#caps + 1] = c end
 		end
 		emit({ v = T.API_VERSION, missing = table.concat(caps, ","), nope = T.HasCapability("surfaces.nope"), odd = T.HasCapability(nil),
@@ -407,13 +407,18 @@ fn api_version_and_capabilities_say_what_this_polestar_offers() {
 			"actionButton",
 			"arrow",
 			"card",
+			"cardLayout",
 			"guideAnchor",
+			"guideBar",
+			"guideHere",
 			"guideInset",
+			"guideJourney",
 			"guideKindRow",
 			"guideLayout",
 			"guideMenu",
 			"guideMeter",
 			"guidePerson",
+			"guidePill",
 			"guidePlace",
 			"guideProgress",
 			"guideRender",
@@ -812,12 +817,13 @@ fn every_hook_of_the_example_skin_runs_on_its_live_surface_and_its_pieces_go_wit
 	let out = emitted(&RunAddon {
 		stubs: vec!["stub_world.lua"],
 		before: WORLD.into(),
-		addons: vec![Addon::name("Polestar"), Addon::name("Polestar_Skin_Example")],
+		addons: vec![Addon::name("Polestar"), Addon::name("Polestar_Skins"), Addon::name("Polestar_Skin_Example")],
 		script: [
 			TEST_PACK,
 			TEST_SOURCE,
 			GUIDE,
-			"stub.login()",
+			// A character who has had Install: it holds no card back (UI/ClassToast.lua), so the card's anchor is asked.
+			"Polestar.CharState().welcomeSeen = 1\nstub.login()",
 			r#"stub.fire("QUEST_LOG_UPDATE"); stub.advance(0.6)"#,
 			r##"
 local T, E, GF = Polestar.Theme, Polestar.Engine, Polestar.UI.GuideFrame
@@ -873,6 +879,45 @@ P.ApplyLook(markPin, { icon = "map:quest" }, 16)
 GF.RenderTabs()
 GF.OpenMenu(T.GuideParts().nav.Menu)
 Polestar.Widgets.HideMenu()
+stub.advance(0.5)
+-- While you're here with a row (guideHere) and a route of two legs for the Journey's rows (guideJourney): the two
+-- parts that also write or lay themselves out between two layouts of the window.
+local hereList, getRoute, travel = E.GetWhileHereList, Polestar.Nav.GetRoute, Polestar.Nav.travel
+local active, progress = travel.Active, travel.Progress
+E.GetWhileHereList = function()
+	return { { step = 3, index = 1, t = "use", here = "work", text = "Fill the Empty Brown Waterskin", status = "active",
+		map = 1413, x = 0.443, y = 0.768, yards = 40 } }
+end
+Polestar.Fire("WHILE_HERE_CHANGED")
+local route = {
+	{ kind = "walk", label = "Walk to the pier", seconds = 30, rest = 60, yards = 200,
+		from = { c = 1, wx = 0, wy = 0 }, to = { c = 1, wx = 200, wy = 0 } },
+	{ kind = "boat", label = "Take the boat", rideLabel = "Riding", seconds = 60, wait = 30, ride = 30, rest = 0, yards = 1000,
+		transport = { id = "b1" }, side = "a", from = { c = 1, wx = 200, wy = 0 }, to = { c = 0, wx = -200, wy = 0 } },
+}
+Polestar.Nav.GetRoute = function() return route, 1 end
+travel.Active, travel.Progress = function() return true end, function() return 25, 180 end
+Polestar.Fire("ROUTE_CHANGED", route)
+stub.advance(1)
+GF.Render(); GF.Layout()
+stub.advance(0.5)
+-- Super compact, its goals on pills (guidePill), under the Atlas layout (Polestar_Skins) with the Journey folded:
+-- its line paints a bar of the route (guideBar). Then Polestar's own layout and the window as before.
+Polestar.Set("nav.journeyOpen", false)
+Polestar.Set("ui.minimal", true)
+T.SetLayout("atlas")
+stub.advance(0.5)
+GF.Render(); GF.Layout()
+stub.advance(0.5)
+T.SetLayout(nil)
+Polestar.Set("ui.minimal", false)
+Polestar.Set("nav.journeyOpen", true)
+stub.advance(0.5)
+GF.Render(); GF.Layout()
+stub.advance(0.5)
+-- (and back, for what follows)
+E.GetWhileHereList, Polestar.Nav.GetRoute, travel.Active, travel.Progress = hereList, getRoute, active, progress
+Polestar.Fire("WHILE_HERE_CHANGED"); Polestar.Fire("ROUTE_CHANGED")
 stub.advance(0.5)
 -- The skin's pieces (its own store on each frame: kit.store), seen while it is in use.
 local kit = T.SkinKit
@@ -1492,15 +1537,18 @@ fn a_skin_answers_which_parts_the_guide_window_shows_against_the_default_and_the
 			stub.advance(0.5)
 			return shown
 		end
+		-- Under a low cap: whether the goals area scrolls (the house's), else the goals show whole and the whole body
+		-- scrolls inside the cap (#3007); the window never passes it.
 		local function tall()
-			Polestar.Set("ui.maxHeight", 0.1)
+			Polestar.Set("ui.maxHeight", 0.3)
 			GF.Render()
 			stub.advance(0.5)
-			local h = math.floor(F:GetHeight() + 0.5)
+			local r = { goals = P.goals.psOver or false, body = GF.parts.view.psOver or false,
+				within = F:GetHeight() <= GF.CapHeight() - Polestar.UI.ClassToast.Reserved() + 0.5 }
 			Polestar.Set("ui.maxHeight", 0.5)
 			GF.Render()
 			stub.advance(0.5)
-			return h
+			return r
 		end
 		local house = snap()
 		house.tipCompact, house.tip, house.capped = tipIn(true), tipIn(false), tall()
@@ -1545,14 +1593,16 @@ fn a_skin_answers_which_parts_the_guide_window_shows_against_the_default_and_the
 	assert_eq!((f["doneLine"].clone(), f["doneRows"].clone()), (json!(false), json!(1)), "done goals kept in place as rows, no line: {out}");
 	assert_eq!(f["head"], false, "Up next without its heading: {out}");
 	assert!(f["upRows"].as_u64().unwrap_or(0) > 0, "its rows shown though Up next is folded: {out}");
-	assert!(n(&f["capped"]) > n(&h["capped"]), "the goals area kept whole past the cap, the window taller: {out}");
+	assert_eq!(h["capped"], json!({ "goals": true, "body": false, "within": true }), "the house: the goals area scrolls under the cap: {out}");
+	assert_eq!(f["capped"]["goals"], false, "the goals area kept whole: {out}");
+	assert_eq!(f["capped"]["within"], true, "the window still within the cap, its body scrolling: {out}");
 	assert_eq!(out["back"], out["house"], "without the skin, as it was: {out}");
 }
 
 // The settings window's Theme page with its picker's cards as a player gets them: the arrow (Nav, with Maps) for
 // their dials, the real Nav in place of the UI stub's, and the example skin. `showTheme()` opens the page on its
-// Colour tab (it opens on Essentials, whose scheme is a dropdown); `cards(key)`: a card row's cards there by value
-// (the Variant row has no key: its label).
+// Skin tab (where the skin and Variant cards are); `cards(key)`: a card row's cards by value (the scheme's on the Colour tab,
+// the rest here; the Variant row has no key: its label).
 const CARD_FILES: [&str; 5] = ["Core/Core.xml", "Theme/Theme.xml", "Nav/Nav.xml", "Maps/Maps.xml", "UI/UI.xml"];
 
 fn run_cards(script: &str) -> Value {
@@ -1560,7 +1610,7 @@ fn run_cards(script: &str) -> Value {
 		stubs: vec!["stub_ui.lua"],
 		addons: vec![Addon::files("Polestar", &CARD_FILES), Addon::name("Polestar_Skin_Example")],
 		script: format!(
-			"uistub.install({{ noNav = true }})\nstub.login()\nPolestar.UI.LoadOptions()\nstub.strictFonts = true\nlocal T, UI, O = Polestar.Theme, Polestar.UI, Polestar.UI.Options\nlocal function hexOf(c) return string.format(\"%02x%02x%02x\", math.floor(c[1] * 255 + 0.5), math.floor(c[2] * 255 + 0.5), math.floor(c[3] * 255 + 0.5)) end\nlocal function showTheme() UI.ShowOptions(\"theme\"); O.Select(\"theme\", \"Colour\") end\nlocal function cards(key) return O.Controls(\"theme\", \"Colour\")[key].psCardBy end\n{script}"
+			"uistub.install({{ noNav = true }})\nstub.login()\nPolestar.UI.LoadOptions()\nstub.strictFonts = true\nlocal T, UI, O, W = Polestar.Theme, Polestar.UI, Polestar.UI.Options, Polestar.Widgets\nlocal function hexOf(c) return string.format(\"%02x%02x%02x\", math.floor(c[1] * 255 + 0.5), math.floor(c[2] * 255 + 0.5), math.floor(c[3] * 255 + 0.5)) end\nlocal function showTheme() UI.ShowOptions(\"theme\"); O.Select(\"theme\", \"Skin\") end\nlocal function cards(key) local tab = key == \"ui.scheme\" and \"Colour\" or \"Skin\"; O.Select(\"theme\", tab); return O.Controls(\"theme\", tab)[key].psCardBy end\nlocal function drawCard(id, variant) local f = W.RowPanel(PolestarOptions); f:SetSize(200, 116); T.DrawSkinCard(f, id, variant); return f end\nlocal function drawScheme(id) local f = W.RowPanel(PolestarOptions); f:SetSize(200, 116); T.DrawSchemeCard(f, id); return f end\n{script}"
 		),
 		..Default::default()
 	})
@@ -1587,8 +1637,8 @@ fn the_picker_s_cards_draw_each_skin_s_miniature_with_its_own_painters_whatever_
 			for _, c in ipairs({ frame:GetChildren() }) do if c:IsShown() then strings(c, list) end end
 			return list
 		end
-		local function card(by, id)
-			local p = by[id].Art.psSkinCard
+		local function card(art)
+			local p = art.psSkinCard
 			local bg, button = p.win.psSkin.bg, p.foot.Button
 			local all, n = true, 0
 			for _, ok in ipairs(strings(p.win, {})) do n = n + 1; all = all and ok end
@@ -1598,8 +1648,8 @@ fn the_picker_s_cards_draw_each_skin_s_miniature_with_its_own_painters_whatever_
 				accent = hexOf({ T.Color("accent") }), text = all and n >= 4, label = button.Label:GetText() }
 		end
 		local out = {}
-		for _, id in ipairs({ "polestar", "halo", "hearth", "forever", "blizzard", "classic", "moonlit" }) do out[id] = card(cards("ui.skin"), id) end
-		for _, id in ipairs({ "dusk", "night", "graphite", "moonlit" }) do out["scheme " .. id] = card(cards("ui.scheme"), id) end
+		for _, id in ipairs({ "polestar", "halo", "hearth", "forever", "blizzard", "classic", "moonlit" }) do out[id] = card(drawCard(id)) end
+		for _, id in ipairs({ "dusk", "night", "graphite", "moonlit" }) do out["scheme " .. id] = card(drawScheme(id)) end
 		out.live = { T.SkinId(), PolestarGuideFrame.psSkin.skin, (T.FontSpec("name")):match("[^\\]+$"), hexOf({ Polestar.Nav.RGB("arrow") }) == arrow }
 		emit(out)"##,
 	);
@@ -1631,7 +1681,7 @@ fn a_game_look_s_card_keeps_its_ground_and_gold_edge_under_the_window_s_art() {
 		showTheme()
 		local out = {}
 		for _, id in ipairs({ "polestar", "halo", "hearth", "forever", "blizzard", "classic" }) do
-			local p = cards("ui.skin")[id].Art.psSkinCard
+			local p = drawCard(id).psSkinCard
 			local edge = p.hintEdge[1]
 			out[id] = { p.hint:IsShown(), p.hint:IsShown() and hexOf({ p.hint:GetVertexColor() }) or false,
 				edge:IsShown() and hexOf({ edge:GetVertexColor() }) or false }
@@ -1659,14 +1709,16 @@ fn a_variant_s_card_draws_the_variant_and_the_skin_s_card_follows_the_variant_in
 		} })
 		Polestar.Set("ui.skin", "duo")
 		showTheme()
-		local function look(by, id)
-			local p = by[id].Art.psSkinCard
+		local function look(art)
+			local p = art.psSkinCard
 			return { p.win.psSkin.skin, p.foot.Status:IsShown(), hexOf({ p.accent:GetVertexColor() }) }
 		end
-		local out = { ok = ok, why = why or false, flat = look(cards("Variant"), "flat"), forever = look(cards("Variant"), "forever"),
-			skin = look(cards("ui.skin"), "duo"), live = { T.SkinVariant("duo"), T.SkinKey(), PolestarGuideFrame.psSkin.skin } }
+		local skinArt = drawCard("duo")
+		local out = { ok = ok, why = why or false, flat = look(cards("Variant").flat.Art), forever = look(cards("Variant").forever.Art),
+			skin = look(skinArt), live = { T.SkinVariant("duo"), T.SkinKey(), PolestarGuideFrame.psSkin.skin } }
 		Polestar.Set("ui.skinVariants.duo", "forever")
-		out.picked = { skin = look(cards("ui.skin"), "duo"), flat = look(cards("Variant"), "flat"), live = { T.SkinKey(), PolestarGuideFrame.psSkin.skin } }
+		T.DrawSkinCard(skinArt, "duo")
+		out.picked = { skin = look(skinArt), flat = look(cards("Variant").flat.Art), live = { T.SkinKey(), PolestarGuideFrame.psSkin.skin } }
 		emit(out)"##,
 	);
 	assert_eq!(out["ok"], true, "registered: {}", out["why"]);
@@ -1692,7 +1744,7 @@ fn a_skin_s_own_painters_paint_its_card_and_one_that_raises_there_leaves_the_ski
 		local ok2, why2 = T.RegisterSkin("boom", { name = "Boom", addon = "Test_Boom", base = "polestar",
 			paint = { window = function() raised = raised + 1; error("boom") end } })
 		showTheme()
-		local own, boom = cards("ui.skin").own.Art.psSkinCard, cards("ui.skin").boom.Art.psSkinCard
+		local own, boom = drawCard("own").psSkinCard, drawCard("boom").psSkinCard
 		local out = { ok = { ok1, ok2, why1 or false, why2 or false },
 			own = { own.win.psSkin.skin, painted[own.win] or false, painted[own.rows[1].Check] or false },
 			boom = { boom.win.psSkin.skin, hexOf({ boom.win.psSkin.bg:GetVertexColor() }), raised > 0, T.SkinInfo("boom").failed or false },
@@ -1710,23 +1762,25 @@ fn a_skin_s_own_painters_paint_its_card_and_one_that_raises_there_leaves_the_ski
 
 // The picker's variant cards tell the variants apart at card size: a skin's own second accent and glow sit as dots
 // beside the accent in the miniature's foot (Moonlit's two variants differ there and nowhere else on the card), also
-// under the player's own accent, which the cards on screen take at once. A card whose palette only derives them
-// (Polestar's own skins, a scheme) shows the accent alone.
+// under the player's own accent, which the cards take once they show again (the accent is on the Colour tab; as in
+// the client, the Skin tab's cards hear their tab show). A card whose palette only derives them (Polestar's own
+// skins, a scheme) shows the accent alone.
 #[test]
 fn a_variant_s_card_shows_its_own_second_accent_and_glow_beside_the_accent() {
 	let out = run_cards(
 		r##"
+		stub.cascadeVisibility = true
 		Polestar.Set("ui.skin", "moonlit")
 		showTheme()
-		local function swatches(by, id)
-			local p = by[id].Art.psSkinCard
+		local function swatches(art)
+			local p = art.psSkinCard
 			local function shown(t) return t:IsShown() and hexOf({ t:GetVertexColor() }) or false end
 			return { accent = shown(p.accent), accent2 = shown(p.accent2), glow = shown(p.glow) }
 		end
 		local function all()
-			local variants, skins = cards("Variant"), cards("ui.skin")
-			return { full = swatches(variants, "full"), new = swatches(variants, "new"), halo = swatches(skins, "halo"),
-				polestar = swatches(skins, "polestar"), forever = swatches(skins, "forever"), scheme = swatches(cards("ui.scheme"), "moonlit") }
+			local variants = cards("Variant")
+			return { full = swatches(variants.full.Art), new = swatches(variants.new.Art), halo = swatches(drawCard("halo")),
+				polestar = swatches(drawCard("polestar")), forever = swatches(drawCard("forever")), scheme = swatches(drawScheme("moonlit")) }
 		end
 		local out = all()
 		Polestar.Set("ui.accent", { 1, 0, 0 })
@@ -1751,7 +1805,7 @@ fn run_all_cards(script: &str) -> Value {
 		stubs: vec!["stub_ui.lua"],
 		addons,
 		script: format!(
-			"uistub.install({{ noNav = true }})\nstub.login()\nPolestar.UI.LoadOptions()\nstub.strictFonts = true\nlocal T, UI, O = Polestar.Theme, Polestar.UI, Polestar.UI.Options\nlocal function hexOf(c) return string.format(\"%02x%02x%02x\", math.floor(c[1] * 255 + 0.5), math.floor(c[2] * 255 + 0.5), math.floor(c[3] * 255 + 0.5)) end\nUI.ShowOptions(\"theme\"); O.Select(\"theme\", \"Colour\")\nlocal row = O.Controls(\"theme\", \"Colour\")[\"ui.skin\"]\nlocal by = row.psCardBy\n{script}"
+			"uistub.install({{ noNav = true }})\nstub.login()\nPolestar.UI.LoadOptions()\nstub.strictFonts = true\nlocal T, UI, O = Polestar.Theme, Polestar.UI, Polestar.UI.Options\nlocal function hexOf(c) return string.format(\"%02x%02x%02x\", math.floor(c[1] * 255 + 0.5), math.floor(c[2] * 255 + 0.5), math.floor(c[3] * 255 + 0.5)) end\nUI.ShowOptions(\"theme\"); O.Select(\"theme\", \"Skin\")\nlocal row = O.Controls(\"theme\", \"Skin\")[\"ui.skin\"]\nlocal more = O.Controls(\"theme\", \"Skin\")[\"More looks\"]\nlocal by = row.psCardBy\n{script}"
 		),
 		..Default::default()
 	})
@@ -1759,41 +1813,48 @@ fn run_all_cards(script: &str) -> Value {
 }
 
 // Every installed look has its card, each a miniature drawn by that look's own painters (a skin addon's
-// "<id>/<base>"), under its group's heading: Polestar's own looks, the game's looks, then the skins from addons;
-// the cards share the row, as many a line as fit at the picture's least width (2, 3, then 4), never past the row or
-// over one another.
+// "<id>/<base>"). Polestar's own looks and the game's sit on the Skin row under their groups' headings, sharing the
+// row, as many a line as fit at the picture's least width (2, then 3: a group of three keeps to one line); the skins
+// from addons on More looks' smaller cards below it. Never past the row or over one another.
 #[test]
 fn the_skin_picker_shows_every_installed_look_in_its_group_on_a_grid_that_fits_the_row() {
 	let out = run_all_cards(
 		r##"
-		local ids, groups, seen = {}, {}, {}
-		for _, c in ipairs(T.SkinChoices()) do ids[#ids + 1] = c.value end
+		local ids, mine = {}, {}
+		for _, c in ipairs(T.SkinChoices()) do ids[#ids + 1] = c.value; if c.group ~= "legacy" and (not c.addon or c.group) then mine[c.value] = true end end
+		local function rowOf(id) return mine[id] and row or more end
 		local cards = {}
 		for _, id in ipairs(ids) do
-			local c = by[id]
-			local p = c and c.Art.psSkinCard
-			cards[#cards + 1] = { id = id, shown = c ~= nil and c:IsShown(), look = p and p.win.psSkin.skin or false,
-				name = p and p.person.Name:GetText() or false }
+			local c = rowOf(id).psCardBy[id]
+			local sw = c and c.Art.psSwatch
+			cards[#cards + 1] = { id = id, shown = c ~= nil and c:IsShown(), swatch = sw ~= nil and sw.bg:IsShown() or false,
+				name = c and c.Name:GetText() or false }
 		end
 		-- The headings shown, top to bottom.
-		local heads = {}
-		for name, fs in pairs(row.psGroupBy or {}) do
-			if fs:IsShown() then
-				local _, _, _, _, y = fs:GetPoint(1)
-				heads[#heads + 1] = { name, -y }
+		local function headsOf(r)
+			local heads = {}
+			for name, fs in pairs(r.psGroupBy or {}) do
+				if fs:IsShown() then
+					local _, _, _, _, y = fs:GetPoint(1)
+					heads[#heads + 1] = { name, -y }
+				end
 			end
+			table.sort(heads, function(a, b) return a[2] < b[2] end)
+			for i, h in ipairs(heads) do heads[i] = h[1] end
+			return heads
 		end
-		table.sort(heads, function(a, b) return a[2] < b[2] end)
-		for i, h in ipairs(heads) do heads[i] = h[1] end
-		local function grid(width)
-			row.psBelow(row, width, 0)
-			local xs, n, right, overlap, rects = {}, 0, 0, false, {}
+		local function grid(r, width)
+			r.psBelow(r, width, 0)
+			local xs, n, right, overlap, rects, w = {}, 0, 0, false, {}, 0
 			for _, id in ipairs(ids) do
-				local c = by[id]
-				local _, _, _, x, y = c:GetPoint(1)
-				if not xs[x] then xs[x], n = true, n + 1 end
-				rects[#rects + 1] = { x, -y, x + c:GetWidth(), -y + c:GetHeight() }
-				right = math.max(right, x + c:GetWidth())
+				local c = rowOf(id) == r and r.psCardBy[id]
+				if c then
+					local _, _, _, x, y = c:GetPoint(1)
+					if not xs[x] then xs[x], n = true, n + 1 end
+					rects[#rects + 1] = { x, -y, x + c:GetWidth(), -y + c:GetHeight() }
+					right = math.max(right, x + c:GetWidth())
+					w = math.max(w, c:GetWidth())
+				end
 			end
 			for i = 1, #rects do
 				for j = i + 1, #rects do
@@ -1801,47 +1862,66 @@ fn the_skin_picker_shows_every_installed_look_in_its_group_on_a_grid_that_fits_t
 					if a[1] < b[3] and b[1] < a[3] and a[2] < b[4] and b[2] < a[4] then overlap = true end
 				end
 			end
-			return { cols = n, fits = right <= (row.psInset or 12) + width + 0.5, overlap = overlap, least = by.polestar:GetWidth() >= 202 }
+			return { cols = n, fits = right <= (r.psInset or 12) + width + 0.5, overlap = overlap, w = w }
 		end
-		emit({ count = #ids, cards = cards, heads = heads, narrow = grid(560), mid = grid(720), wide = grid(980) })"##,
+		local main, small = {}, {}
+		for _, width in ipairs({ 560, 720, 980 }) do main[#main + 1] = grid(row, width); small[#small + 1] = grid(more, width) end
+		emit({ count = #ids, cards = cards, heads = headsOf(row), moreHeads = headsOf(more), main = main, small = small })"##,
 	);
-	assert_eq!(out["count"], 17, "the six built in, the nine in the download, Atlas (in the same folder) and the example");
+	assert_eq!(out["count"], 35, "the 9 Polestar looks, 9 Class looks, 3 Game looks, 13 Old looks, and the example");
 	for c in out["cards"].as_array().unwrap() {
 		let id = c["id"].as_str().unwrap();
 		assert_eq!(c["shown"], true, "{id}: its card");
-		let look = c["look"].as_str().unwrap_or("");
-		assert!(look == id || look.starts_with(&format!("{id}/")), "{id}: drawn by its own painters: {look}");
-		assert_eq!(c["name"], "Marshal Dughan", "{id}: its miniature drawn whole");
+		assert_eq!(c["swatch"], true, "{id}: drawn as a native palette swatch");
+		assert!(!c["name"].as_str().unwrap_or("").is_empty(), "{id}: labelled");
 	}
-	assert_eq!(out["heads"], json!(["Polestar looks", "Game looks", "More looks"]));
-	let g = |k: &str| json!([out[k]["cols"], out[k]["fits"], out[k]["overlap"], out[k]["least"]]);
-	assert_eq!(g("narrow"), json!([2, true, false, true]), "a narrow row: two a line");
-	assert_eq!(g("mid"), json!([3, true, false, true]), "three a line");
-	assert_eq!(g("wide"), json!([4, true, false, true]), "a wide row: four a line");
+	assert_eq!(out["heads"], json!(["Polestar looks", "Class looks", "Game looks"]), "the main row: Polestar's looks, Class looks, then the game's");
+	assert_eq!(out["moreHeads"], json!(["Old looks", "More looks"]), "More looks: Old looks, then third-party addon skins");
+	let g = |k: &str, i: usize| json!([out[k][i]["fits"], out[k][i]["overlap"]]);
+	for i in 0..3 {
+		assert_eq!(g("main", i), json!([true, false]), "main grid {i} fits without overlap");
+		assert_eq!(g("small", i), json!([true, false]), "small grid {i} fits without overlap");
+		assert!(out["main"][i]["cols"].as_f64().unwrap() >= 3.0, "swatch grid fits at least 3 columns");
+		assert!(out["main"][i]["w"].as_f64().unwrap() >= 158.0, "the swatch cards keep their least width");
+	}
 }
 
 // A click picks the look: its card alone wears the 2px accent edge and the check; the card under the pointer takes a
-// lighter edge and its name in the text colour, and gives them back when the pointer leaves.
+// lighter edge and its name in the text colour, and gives them back when the pointer leaves. Our skins' folder's
+// looks are on More looks, Polestar's own on the Skin row.
 #[test]
 fn a_skin_card_click_picks_the_look_and_the_card_under_the_pointer_lights() {
 	let out = run_all_cards(
 		r##"
 		local function edge(c) return { hexOf({ c.psBorder[1]:GetVertexColor() }), c.psBorderSize, c.Check:IsShown() } end
-		by.vellum:Click("LeftButton")
-		local out = { skin = T.SkinId(), vellum = edge(by.vellum), polestar = edge(by.polestar), accent = hexOf({ T.Accent() }) }
-		local rest = edge(by.beacon)
-		by.beacon:GetScript("OnEnter")(by.beacon)
-		out.hover = { edge(by.beacon), hexOf({ by.beacon.Name:GetTextColor() }) }
-		by.beacon:GetScript("OnLeave")(by.beacon)
-		out.left = edge(by.beacon)
+		local extra = more.psCardBy
+		by.folio:Click("LeftButton")
+		local out = { skin = T.SkinId(), folio = edge(by.folio), celestial = edge(by.celestial), accent = hexOf({ T.Accent() }) }
+		local rest = edge(by.obsidian)
+		by.obsidian:GetScript("OnEnter")(by.obsidian)
+		out.hover = { edge(by.obsidian), hexOf({ by.obsidian.Name:GetTextColor() }) }
+		by.obsidian:GetScript("OnLeave")(by.obsidian)
+		out.left = edge(by.obsidian)
 		out.rest = rest
+		extra.hearth:Click("LeftButton")
+		out.legacySkin = T.SkinId()
+		out.hearth = edge(extra.hearth)
+		out.legacyAccent = hexOf({ T.Accent() })
+		extra.moonlit:Click("LeftButton")
+		out.addonSkin = T.SkinId()
+		out.moonlit = edge(extra.moonlit)
+		out.addonAccent = hexOf({ T.Accent() })
 		emit(out)"##,
 	);
-	assert_eq!(out["skin"], "vellum");
-	assert_eq!(out["vellum"], json!([out["accent"].clone(), 2, true]), "the chosen card: the accent edge, 2px, the check");
-	assert_eq!(out["polestar"][2], false, "no check on another card");
+	assert_eq!(out["skin"], "folio");
+	assert_eq!(out["folio"], json!([out["accent"].clone(), 2, true]), "the chosen card: the accent edge, 2px, the check");
+	assert_eq!(out["celestial"][2], false, "no check on another card");
 	assert_ne!(out["hover"][0][0], out["rest"][0], "under the pointer: a lighter edge");
 	assert_eq!(out["left"], out["rest"], "back when the pointer leaves");
+	assert_eq!(out["legacySkin"], "hearth");
+	assert_eq!(out["hearth"], json!([out["legacyAccent"].clone(), 2, true]), "an Old looks card on More looks picks the look too");
+	assert_eq!(out["addonSkin"], "moonlit");
+	assert_eq!(out["moonlit"], json!([out["addonAccent"].clone(), 2, true]), "a third-party skin card on More looks picks the look too");
 }
 
 // A variant drawn from another look, picked while its skin is in use and the guide window shows: the window is

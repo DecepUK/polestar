@@ -75,6 +75,7 @@ local SAMPLE_EVERY = 1       -- s
 local CARRY_YARDS, CARRY_SAMPLES = 2, 2 -- Transit.Carried: yd a sample, samples running
 local LIFT_NEAR = 40         -- yd: LiftNear's default reach
 local GCD = 1.5
+local TRACK = { NEAR = 45, OFF = 50, DOCK = 25, DOCK_SLOW = 45, MIN_SPEED = 10, OVER_OWN = 4, DROP_OVER = 1.5, SAMPLES = 2, OFF_SAMPLES = 2 }
 
 ---------------------------------------------------------------------------
 -- Data (TravelData.lua calls Register)
@@ -83,6 +84,7 @@ local GCD = 1.5
 local routes, services, teleportData, landings = {}, {}, {}, {}
 local routeEnds, stopName = {}, {} -- [route] = service | { { name, area }, ... } (its ends); [route][stop index] = { name, area } | a landing's word
 local routeServices = {}           -- [route] = { [service id] = kind }: who a sighting retimes
+local track = { active = nil, candId = nil, candN = 0 } -- real-time ship track-corridor state
 
 -- Names to show, in the client's language (Polestar.Names: the AreaTable
 -- area a place, tram or lift is named by), else the data's English.
@@ -125,6 +127,7 @@ function Transit.Register(d)
 	if type(d) ~= "table" then return end
 	routes, services, teleportData, landings = d.routes or {}, d.services or {}, {}, {}
 	routeEnds, stopName, routeServices = {}, {}, {}
+	track.active, track.candId, track.candN = nil, nil, 0
 	-- Each car's frames: a loop's cars follow one another, each ending on a
 	-- jump frame (the Great Lift's two cars share a loop but not a place).
 	for _, route in pairs(routes) do
@@ -276,7 +279,7 @@ local function changedBy(route, into)
 	return into
 end
 
--- Tests and /polestar tools: forget every sighting on this realm.
+-- Tests: forget every sighting on this realm.
 function Transit.ForgetSightings()
 	local db = ns.DB()
 	if type(db.transit) == "table" then db.transit[realmName or "?"] = nil end
@@ -329,6 +332,15 @@ local SIDES = { a = "a", b = "b", top = "a", bottom = "b" }
 local function serviceOf(id)
 	if type(id) == "table" then id = id.id end
 	return id and services[id], id
+end
+
+-- One ship can sell several destinations from the same pier. Only identify
+-- a boarding when the service has a single route and stop on this side.
+function Transit.BoardingKey(id, side)
+	local s = serviceOf(id)
+	local part = s and s.routes and #s.routes == 1 and s.routes[1]
+	local stops = part and part[side]
+	if stops and #stops == 1 and part.route then return part.route .. "/" .. stops[1] end
 end
 
 -- The soonest timed departure from side `from`: departIn, arriveIn, ride (ms,
@@ -473,7 +485,7 @@ local function phases(route, map, x, y, z, out)
 	local near = route.kind == "lift" and NEAR_LIFT or NEAR
 	for i = 1, #frames - 1 do
 		local a, b = frames[i], frames[i + 1]
-		if a[3] == map and (a[6] or 0) == 0 then
+		if a[3] == map and b[3] == map and (a[6] or 0) == 0 then
 			local dx, dy = b[4] - a[4], b[5] - a[5]
 			local dz, oz = 0, 0
 			if z and a[7] and b[7] then dz, oz = b[7] - a[7], z - a[7] end
@@ -597,13 +609,137 @@ local function ownSpeed()
 	return type(s) == "number" and s or nil
 end
 
+local function isShipKind(kind)
+	return kind == "boat" or kind == "zeppelin" or kind == "airship"
+end
+
+local function isFallingNow()
+	if not IsFalling then return false end
+	local ok, v = pcall(IsFalling)
+	if not ok then return false end
+	local C = ns.Compat
+	if C and C.Readable then v = C.Readable(v) end
+	return v == true
+end
+
+-- Minimum squared distance from (x, y[, z]) to any moving segment of `route` on `map`.
+-- Returns: bestD2, bestPhase, hasMapSeg
+local function distToTrackSq(route, map, x, y, z)
+	local frames = route.frames
+	if not frames or #frames < 2 then return huge, nil, false end
+	local bestD2, bestPhase, hasSeg = huge, nil, false
+	for i = 1, #frames - 1 do
+		local a, b = frames[i], frames[i + 1]
+		if a[3] == map and b[3] == map and (a[6] or 0) == 0 then
+			hasSeg = true
+			local dx, dy = b[4] - a[4], b[5] - a[5]
+			local dz, oz = 0, 0
+			if z and a[7] and b[7] then dz, oz = b[7] - a[7], z - a[7] end
+			local len2 = dx * dx + dy * dy + dz * dz
+			local t = 0
+			if len2 > 0 then t = min(1, max(0, ((x - a[4]) * dx + (y - a[5]) * dy + oz * dz) / len2)) end
+			local px, py, pz = a[4] + t * dx - x, a[5] + t * dy - y, t * dz - oz
+			local d2 = px * px + py * py + pz * pz
+			if d2 < bestD2 then
+				bestD2 = d2
+				bestPhase = a[2] + t * (b[1] - a[2])
+			end
+		end
+	end
+	return bestD2, bestPhase, hasSeg
+end
+
+-- Whether (x, y) on `map` sits within `maxR` yd of any stop on `route`.
+local function nearStop(route, map, x, y, maxR)
+	local r2 = maxR * maxR
+	local bestI, bestD2
+	for i, stop in ipairs(route.stops or {}) do
+		if stop[3] == map then
+			local dx, dy = stop[4] - x, stop[5] - y
+			local d2 = dx * dx + dy * dy
+			if d2 <= r2 and (not bestD2 or d2 < bestD2) then bestI, bestD2 = i, d2 end
+		end
+	end
+	return bestI, bestD2
+end
+
+-- Where car k of a loop is at `phase` (ms): x, y, z.
+local function carAt(route, k, phase)
+	local range = route.cars and route.cars[k]
+	if not range then return nil end
+	local frames = route.frames
+	for i = range[1], range[2] do
+		local f, g = frames[i], frames[i + 1]
+		if phase >= f[1] and phase <= f[2] then return f[4], f[5], f[7] end
+		if g and i < range[2] and phase > f[2] and phase < g[1] then
+			local t = (phase - f[2]) / (g[1] - f[2])
+			local z = f[7] and g[7] and f[7] + t * (g[7] - f[7]) or nil
+			return f[4] + t * (g[4] - f[4]), f[5] + t * (g[5] - f[5]), z
+		end
+	end
+	return nil
+end
+
+-- Check whether the player is standing within TRACK.DOCK yd of a stop on an already-timed
+-- boat/zeppelin/airship whose car is currently docked within TRACK.DOCK yd of them.
+local function dockedAboard(now, map, x, y)
+	local r2 = TRACK.DOCK * TRACK.DOCK
+	local bestId, bestPhase, bestD2
+	for id, route in pairs(routes) do
+		if isShipKind(route.kind) then
+			local anchor = anchorOf(id, now)
+			if anchor then
+				local stopIdx = nearStop(route, map, x, y, TRACK.DOCK)
+				if stopIdx then
+					local stop = route.stops[stopIdx]
+					local period = route.period
+					local phase = (now * 1000 - anchor.epoch) % period
+					local stay = (stop[2] - stop[1]) % period
+					local since = (phase - stop[1]) % period
+					if since <= stay then
+						local cx, cy = carAt(route, stop[7] or 1, phase)
+						if cx then
+							local d2 = (cx - x) ^ 2 + (cy - y) ^ 2
+							if d2 <= r2 and (not bestD2 or d2 < bestD2) then
+								bestId, bestPhase, bestD2 = id, phase, d2
+							end
+						end
+					end
+				end
+			end
+		end
+	end
+	return bestId, bestPhase
+end
+
+local function clearTrack(fire)
+	local active = track.active
+	if not active then return end
+	local oldId = active.id
+	track.active, track.candId, track.candN = nil, nil, 0
+	if ride then
+		local ann = ride.announced
+		if not ann or (routes[ann] and isShipKind(routes[ann].kind)) then
+			record()
+			ride = nil
+		end
+	end
+	if fire then
+		ns.Fire("NAV_TRANSIT", changedBy(oldId), true)
+	end
+end
+
 local function sample()
-	local nowMs = Transit.Now() * 1000
+	local now = Transit.Now()
+	local nowMs = now * 1000
 	local x, y, z, map = position()
 	local C = ns.Compat
 	local onTaxi = C and C.IsOnTaxi and C.IsOnTaxi()
+	local swimming = C and C.IsSwimming and C.IsSwimming() == true or false
+	local falling = isFallingNow()
+	local os = ownSpeed()
 	local moved = x and not onTaxi and carry.map == map and carry.x and (x - carry.x) ^ 2 + (y - carry.y) ^ 2 >= CARRY_YARDS * CARRY_YARDS
-	if moved and ownSpeed() == 0 and not (IsFalling and IsFalling()) then
+	if moved and os == 0 and not falling then
 		carry.n = carry.n + 1
 	else
 		carry.n = 0
@@ -635,23 +771,97 @@ local function sample()
 		record()
 		ride = nil
 	end
-end
 
--- Where car k of a loop is at `phase` (ms): x, y, z.
-local function carAt(route, k, phase)
-	local range = route.cars and route.cars[k]
-	if not range then return nil end
-	local frames = route.frames
-	for i = range[1], range[2] do
-		local f, g = frames[i], frames[i + 1]
-		if phase >= f[1] and phase <= f[2] then return f[4], f[5], f[7] end
-		if g and i < range[2] and phase > f[2] and phase < g[1] then
-			local t = (phase - f[2]) / (g[1] - f[2])
-			local z = f[7] and g[7] and f[7] + t * (g[7] - f[7]) or nil
-			return f[4] + t * (g[4] - f[4]), f[5] + t * (g[5] - f[5]), z
+	-- Real-time boat/zeppelin/airship track-corridor aboard & off-track detection (1-2 s).
+	if onTaxi or swimming or falling then
+		track.candId, track.candN = nil, 0
+		if track.active then clearTrack(true) end
+	elseif x then
+		local minTrackSpeed = max(TRACK.MIN_SPEED, (os or 0) + TRACK.OVER_OWN)
+		local nearR2 = TRACK.NEAR * TRACK.NEAR
+		local offR2 = TRACK.OFF * TRACK.OFF
+		if speed >= minTrackSpeed then
+			local bestId, bestPhase, bestD2
+			local prefId = (track.active and track.active.id) or track.candId
+			for id, route in pairs(routes) do
+				if isShipKind(route.kind) then
+					local d2, ph = distToTrackSq(route, map, x, y, z)
+					if d2 <= nearR2 then
+						if not bestId or (id == prefId and d2 <= bestD2 + 1)
+							or (bestId == prefId and d2 < bestD2 - 1)
+							or (bestId ~= prefId and id ~= prefId and d2 < bestD2) then
+							bestId, bestPhase, bestD2 = id, ph, d2
+						end
+					end
+				end
+			end
+			if bestId then
+				if track.active and track.active.id == bestId then
+					track.active.lastOnTrack = nowMs
+					track.active.phase = bestPhase
+					track.active.docked = false
+					track.active.offCount = 0
+					track.candId, track.candN = bestId, TRACK.SAMPLES
+				elseif track.candId == bestId then
+					track.candN = track.candN + 1
+					if track.candN >= TRACK.SAMPLES then
+						track.active = { id = bestId, kind = routes[bestId].kind, lastOnTrack = nowMs, phase = bestPhase, offCount = 0, docked = false }
+					end
+				else
+					track.candId, track.candN = bestId, 1
+				end
+			else
+				track.candId, track.candN = nil, 0
+				if track.active then
+					local curRoute = routes[track.active.id]
+					local curD2, _, hasSeg
+					if curRoute then curD2, _, hasSeg = distToTrackSq(curRoute, map, x, y, z) end
+					if not curRoute or not hasSeg or curD2 > offR2 then
+						clearTrack(true)
+					else
+						track.active.offCount = track.active.offCount + 1
+						if track.active.offCount >= TRACK.OFF_SAMPLES then clearTrack(true) end
+					end
+				end
+			end
+		else
+			track.candId, track.candN = nil, 0
+			local dockedId, dockedPhase = dockedAboard(now, map, x, y)
+			if dockedId then
+				if track.active and track.active.id == dockedId then
+					track.active.docked = true
+					track.active.phase = dockedPhase
+					track.active.lastOnTrack = nowMs
+					track.active.offCount = 0
+				else
+					track.active = { id = dockedId, kind = routes[dockedId].kind, lastOnTrack = nowMs, phase = dockedPhase, offCount = 0, docked = true }
+				end
+			elseif track.active then
+				local curRoute = routes[track.active.id]
+				local curD2, curPhase, hasSeg
+				if curRoute then curD2, curPhase, hasSeg = distToTrackSq(curRoute, map, x, y, z) end
+				if not curRoute or not hasSeg or curD2 > offR2 then
+					clearTrack(true)
+				else
+					local atDock = nearStop(curRoute, map, x, y, TRACK.DOCK_SLOW) ~= nil
+					if track.active.docked then
+						track.active.docked = false
+						track.active.offCount = track.active.offCount + 1
+						if track.active.offCount >= TRACK.OFF_SAMPLES then clearTrack(true) end
+					elseif (not atDock) and speed <= (os or 0) + TRACK.DROP_OVER then
+						track.active.offCount = track.active.offCount + 1
+						if track.active.offCount >= TRACK.OFF_SAMPLES then clearTrack(true) end
+					elseif atDock and os ~= nil and os > 0 and speed <= os + TRACK.DROP_OVER then
+						track.active.offCount = track.active.offCount + 1
+						if track.active.offCount >= TRACK.OFF_SAMPLES then clearTrack(true) end
+					else
+						track.active.phase = curPhase
+						track.active.offCount = 0
+					end
+				end
+			end
 		end
 	end
-	return nil
 end
 
 -- The car of a loop the player is on: the one nearest them now (a loop
@@ -678,26 +888,77 @@ function Transit.Carried()
 	return carry.n >= CARRY_SAMPLES
 end
 
-function Transit.Riding(now)
-	local id = ride and ride.announced
+-- Real-time boat/zeppelin/airship track-corridor ride state (1-2 s detection & clear).
+function Transit.TrackRide(now)
+	local active = track.active
+	if not active then return nil end
+	local id = active.id
 	local route = id and routes[id]
 	if not route then return nil end
 	now = now or Transit.Now()
 	local anchor = anchorOf(id, now)
-	if not anchor then return nil end
-	local phase = (now * 1000 - anchor.epoch) % route.period
-	-- Stops carry their car on loops of several (stop[7]): only the car
-	-- ridden counts, or riding one Great Lift car down reads the other's top.
-	local car = route.stops[1] and route.stops[1][7] and carOf(route, phase)
+	local phase = anchor and ((now * 1000 - anchor.epoch) % route.period) or active.phase
 	local best, at
-	for i, stop in ipairs(route.stops) do
-		if not car or (stop[7] or 1) == car then
+	if phase ~= nil and route.stops then
+		for i, stop in ipairs(route.stops) do
 			local arriveIn = (stop[1] - phase) % route.period
 			if arriveIn > 0 and (not best or arriveIn < best) then best, at = arriveIn, i end
 		end
 	end
-	if not best then return nil end
-	return { kind = route.kind, route = id, dock = stopName[id] and dockName(stopName[id][at]), arriveIn = best / 1000 }
+	return {
+		kind = route.kind,
+		route = id,
+		dock = at and stopName[id] and dockName(stopName[id][at]) or nil,
+		arriveIn = best and (best / 1000) or nil,
+		docked = active.docked and true or false,
+	}
+end
+
+function Transit.HasTrack(id)
+	local s = serviceOf(id)
+	if not (s and s.routes) then return false end
+	for _, part in ipairs(s.routes) do
+		local route = routes[part.route]
+		if route and isShipKind(route.kind) and route.frames and #route.frames >= 2 then
+			return true
+		end
+	end
+	return false
+end
+
+function Transit.RouteMatchesService(routeId, serviceId)
+	local rs = routeId and routeServices[routeId]
+	return rs ~= nil and serviceId ~= nil and rs[serviceId] ~= nil
+end
+
+function Transit.Riding(now)
+	local id = ride and ride.announced
+	local route = id and routes[id]
+	if route then
+		now = now or Transit.Now()
+		local anchor = anchorOf(id, now)
+		if anchor then
+			local phase = (now * 1000 - anchor.epoch) % route.period
+			-- Stops carry their car on loops of several (stop[7]): only the car
+			-- ridden counts, or riding one Great Lift car down reads the other's top.
+			local car = route.stops[1] and route.stops[1][7] and carOf(route, phase)
+			local best, at
+			for i, stop in ipairs(route.stops) do
+				if not car or (stop[7] or 1) == car then
+					local arriveIn = (stop[1] - phase) % route.period
+					if arriveIn > 0 and (not best or arriveIn < best) then best, at = arriveIn, i end
+				end
+			end
+			if best then
+				return { kind = route.kind, route = id, dock = stopName[id] and dockName(stopName[id][at]), arriveIn = best / 1000 }
+			end
+		end
+	end
+	return Transit.TrackRide(now)
+end
+
+function Transit.OnTransport(now)
+	return Transit.TrackRide(now) or Transit.Riding(now)
 end
 
 ---------------------------------------------------------------------------
@@ -764,12 +1025,19 @@ local function decode(message, now)
 end
 Transit.encode, Transit.decode = encode, decode -- tests
 
+local function readable(v)
+	local R = ns.Compat and ns.Compat.Readable
+	if R then return R(v) end
+	if issecretvalue and issecretvalue(v) then return nil end
+	return v
+end
+
 local function channels()
 	local list = {}
-	if IsInGuild and IsInGuild() then list[#list + 1] = "GUILD" end
-	if IsInRaid and IsInRaid() then
+	if IsInGuild and readable(IsInGuild()) then list[#list + 1] = "GUILD" end
+	if IsInRaid and readable(IsInRaid()) then
 		if not inPvp() then list[#list + 1] = "RAID" end
-	elseif IsInGroup and IsInGroup() then
+	elseif IsInGroup and readable(IsInGroup()) then
 		list[#list + 1] = "PARTY"
 	end
 	return list
@@ -995,7 +1263,7 @@ ns.OnLogin(function()
 	-- Ask the guild for its sightings once the chat channels are up.
 	if C_Timer and C_Timer.After then
 		ns.After(15, function()
-			if sharing() and IsInGuild and IsInGuild() then send("Q", {}, "GUILD") end
+			if sharing() and IsInGuild and readable(IsInGuild()) then send("Q", {}, "GUILD") end
 		end)
 	end
 end)

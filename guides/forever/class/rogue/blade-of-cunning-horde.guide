@@ -4,6 +4,7 @@ category Class
 class Rogue
 folder Rogue
 faction Horde
+race Orc, Troll, Undead
 levels 10-13
 zone Durotar
 keywords Blade of Cunning, Kaplak, Therzok, The Shattered Hand, Tazan, Tazan's Satchel, Tazan's Key, Gamon, Marion Call, Mennet Carkad, The Deathstalkers, Astor Hadren, Andron Gant, Andron's Ledger, Varimathras, Rogue, class weapon

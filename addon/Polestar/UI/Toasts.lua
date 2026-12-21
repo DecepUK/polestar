@@ -4,8 +4,8 @@
 --
 -- The toasts: the rare alert (Rares/Toast.lua), the transport banner and
 -- Polestar's notices in it (Nav/Alerts.lua), the "While you're here" toast
--- (UI/WhileHere.lua), the heads-up card on the guide window for a class
--- quest or a dungeon (UI/ClassToast.lua, UI/DungeonToast.lua), and the class
+-- (UI/WhileHere.lua), the heads-up card on the guide window for a dungeon,
+-- the spells to train and the rest (UI/ClassToast.lua, UI/DungeonToast.lua), and the class
 -- quest card inside the guide window (UI/ClassCard.lua). Each builds its
 -- frame and hands it here (TS.Attach) with its title and body strings; from
 -- then on its scale, opacity, type sizes, ground, border and entrance follow
@@ -22,6 +22,7 @@
 --   UI.Toasts.Scale(kind), .Alpha(kind)
 --   UI.Toasts.Attach(kind, frame, { titles, bodies, accents, relayout(frame), hide, sandbox, noScale, inline, shared })
 --   UI.Toasts.ApplyLook(frame[, relayout])
+--   UI.Toasts.SkinTouch(frame)             the skin's card or toast hook again (a bare frame: its marks off)
 --   UI.Toasts.Enter(kind, frame, dy, dur[, fromAlpha[, alphaDur]])   its entrance (slide, fade or none)
 --   UI.Toasts.Leave(kind, frame, dy, dur, done)
 --   UI.Toasts.Place(kind, frame, own) -> true when the alert line placed it
@@ -108,8 +109,9 @@ local function ownGround(frame)
 	local r, g, b = rgba(get("bg"))
 	if r and d and d.bg and d.bg:IsShown() then d.bg:SetVertexColor(r, g, b, frame.psBgAlpha or Theme.GroundAlpha()) end
 	local br, bg, bb, ba = rgba(get("border"))
-	local size = floor(min(6, max(0, tonumber(get("borderSize")) or 0)) + 0.5)
-	if br or size > 0 then
+	-- A solid ground (psSolid, a tracker's style: UI/Trackers.lua) has a border, at the windows' thickness.
+	local size = frame.psSolid and 0 or floor(min(6, max(0, tonumber(get("borderSize")) or 0)) + 0.5)
+	if (br or size > 0 or frame.psSolid) and not frame.psBare then
 		if not br then br, bg, bb, ba = Theme.Color("windowBorder") end
 		if size < 1 then
 			local _, own = Theme.WindowBorder()
@@ -121,12 +123,13 @@ local function ownGround(frame)
 end
 
 -- The ground at the player's opacity (a share of the windows' own), their
--- colour over the scheme's, and a border of their colour and thickness.
--- get(prop): the surface's bgAlpha, bg, border and borderSize (the trackers
--- use it too, UI/Looks/Trackers.lua).
+-- colour over the scheme's, and a border of their colour and thickness;
+-- frame.psSolid: at full opacity, with a border, whatever bgAlpha and
+-- borderSize say. get(prop): the surface's bgAlpha, bg, border and
+-- borderSize (the trackers use it too, UI/Looks/Trackers.lua).
 function TS.PaintGround(frame, get)
 	local k = min(1, max(0, tonumber(get("bgAlpha")) or 1))
-	frame.psBgAlpha = k ~= 1 and Theme.GroundAlpha() * k or nil
+	frame.psBgAlpha = frame.psSolid and 1 or (k ~= 1 and Theme.GroundAlpha() * k or nil)
 	frame.psOwnGround, frame.psAfterPaint = get, ownGround
 	Theme.Repaint(frame)
 	-- A frame no skin paints: its own border all the same.
@@ -191,9 +194,20 @@ function TS.ApplyLook(frame, relayout)
 		if frame:IsShown() and not Anim.IsRunning(frame, "alpha") then frame:SetAlpha(TS.Alpha(kind)) end
 	end
 	if relayout and t.relayout then t.relayout(frame) end
-	-- The skin in use's own touch, over Polestar's look (its card or toast hook).
-	local hook = CARDS[kind] and "card" or "toast"
-	if Theme.SkinHooks and Theme.SkinHooks(hook) then Theme.SkinHook(hook, frame, kind, skinParts(t)) end
+	TS.SkinTouch(frame)
+end
+
+-- The skin in use's own touch, over Polestar's look (its card or toast hook). A bare frame (psBare) has no look
+-- for it to touch: the marks the skin drew come off with its ground, and are drawn again when the ground is back.
+function TS.SkinTouch(frame)
+	local t = frame.psToast
+	local hook = CARDS[t.kind] and "card" or "toast"
+	if not (Theme.SkinHooks and Theme.SkinHooks(hook)) then return end
+	if frame.psBare then
+		if frame.psSkin then Theme.SkinKit.bare(frame) end
+	else
+		Theme.SkinHook(hook, frame, t.kind, skinParts(t))
+	end
 end
 
 local function refresh(frame, relayout)

@@ -8,12 +8,15 @@
 local N = Polestar and Polestar.Names
 if not (N and N.AddChunk) then return end
 local function R(kind, lo, hi, text) N.AddChunk("ptBR", kind, lo, hi, text) end
-R("subzone", 11811, 20249, [[
+R("subzone", 11810, 20241, [[
 
+11810	Minas Mortas
 11811	Minas Mortas
 11812	Minas Mortas
 11813	Minas Mortas
+11814	Minas Mortas
 11815	Minas Mortas
+11816	Minas Mortas
 11817	Minas Mortas
 11818	Minas Mortas
 12803	Depósito Ferroviário
@@ -96,13 +99,18 @@ R("subzone", 11811, 20249, [[
 18155	Taberna Finda Forca
 18157	Sepulcro Sombrio
 18158	Sepulcro Sombrio
+18161	Sepulcro Sombrio
 18162	Sepulcro Sombrio
+18163	Sepulcro Sombrio
 18197	Cripta da Família Agamand
 18198	Cripta da Família Agamand
 18199	Cripta da Família Agamand
 18200	Cripta da Família Agamand
 18201	Cripta da Família Agamand
 18202	Cripta da Família Agamand
+18203	Cripta da Família Agamand
+18204	Cripta da Família Agamand
+18205	Cripta da Família Agamand
 18207	Cripta da Família Agamand
 18209	Vale Teia da Noite
 18210	Vale Teia da Noite
@@ -502,6 +510,9 @@ R("subzone", 11811, 20249, [[
 20239	Bastilha Menethil
 20240	Bastilha Menethil
 20241	Bastilha Menethil
+]])
+R("subzone", 20242, 31814, [[
+
 20242	Bastilha Menethil
 20243	Bastilha Menethil
 20244	Bastilha Menethil
@@ -510,9 +521,6 @@ R("subzone", 11811, 20249, [[
 20247	Bastilha Menethil
 20248	Bastilha Menethil
 20249	Bastilha Menethil
-]])
-R("subzone", 20250, 31825, [[
-
 20250	Bastilha Menethil
 20251	Bastilha Menethil
 20252	Bastilha Menethil
@@ -524,7 +532,9 @@ R("subzone", 20250, 31825, [[
 20272	Tumba dos Barbaférreos
 20273	Tumba dos Barbaférreos
 20274	Tumba dos Barbaférreos
+20275	Tumba dos Barbaférreos
 20276	Tumba dos Barbaférreos
+20277	Tumba dos Barbaférreos
 20278	Tumba dos Barbaférreos
 20291	Saguão Norte
 20292	Saguão Sul
@@ -536,6 +546,7 @@ R("subzone", 20250, 31825, [[
 20301	Saguão Norte
 20302	Saguão Sul
 20303	Salão dos Guardiões
+20304	Salão dos Guardiões
 20306	Gruta Arrota-pó
 20307	Gruta Arrota-pó
 20308	Gruta Arrota-pó
@@ -1002,6 +1013,9 @@ R("subzone", 20250, 31825, [[
 31812	Fortaleza Rocha Negra
 31813	Fortaleza Rocha Negra
 31814	Fortaleza Rocha Negra
+]])
+R("subzone", 31815, 33489, [[
+
 31815	Fortaleza Rocha Negra
 31816	Fortaleza Rocha Negra
 31817	Fortaleza Rocha Negra
@@ -1013,9 +1027,6 @@ R("subzone", 20250, 31825, [[
 31823	Fortaleza Rocha Negra
 31824	Fortaleza Rocha Negra
 31825	Fortaleza Rocha Negra
-]])
-R("subzone", 31826, 33510, [[
-
 31826	Fortaleza Rocha Negra
 31827	Fortaleza Rocha Negra
 31828	Fortaleza Rocha Negra
@@ -1111,6 +1122,7 @@ R("subzone", 31826, 33510, [[
 32663	Vila Plácida
 32664	Vila Plácida
 32665	Vila Plácida
+32666	Vila Plácida
 32667	Vila Plácida
 32669	Rocha dos Laceradores
 32672	Rocha dos Laceradores
@@ -1160,6 +1172,7 @@ R("subzone", 31826, 33510, [[
 32745	O Caldeirão
 32747	Ermos
 32748	Ermos
+32754	Caverna Ecomok
 32757	Vale Lascapedra
 32760	Vale Lascapedra
 32763	Vale Lascapedra
@@ -1252,6 +1265,7 @@ R("subzone", 31826, 33510, [[
 32945	Enseada de Faldir
 32951	Bastilha de Stromgarde
 32952	Bastilha de Stromgarde
+32955	Bastilha de Stromgarde
 32956	Bastilha de Stromgarde
 32957	Bastilha de Stromgarde
 32963	Mansão de Corvoforte
@@ -1266,6 +1280,7 @@ R("subzone", 31826, 33510, [[
 32973	Caverna Rugido
 33009	O Sepulcro
 33010	O Sepulcro
+33013	O Sepulcro
 33014	O Sepulcro
 33015	O Sepulcro
 33017	Ninho da Águia
@@ -1501,6 +1516,9 @@ R("subzone", 31826, 33510, [[
 33487	Serra Cardo de Gelo
 33488	Serra Cardo de Gelo
 33489	Serra Cardo de Gelo
+]])
+R("subzone", 33490, 141091, [[
+
 33490	Serra Cardo de Gelo
 33491	Serra Cardo de Gelo
 33492	Serra Cardo de Gelo
@@ -1515,12 +1533,12 @@ R("subzone", 31826, 33510, [[
 33505	Colina do Pesar
 33506	Colina do Pesar
 33507	Colina do Pesar
+33508	Colina do Pesar
+33509	Colina do Pesar
 33510	Colina do Pesar
-]])
-R("subzone", 33511, 141116, [[
-
 33511	Colina do Pesar
 33512	Colina do Pesar
+33513	Colina do Pesar
 33514	Colina do Pesar
 33516	Tumba de Uther
 33555	Garganta do Sussurro Sombrio
@@ -1529,6 +1547,7 @@ R("subzone", 33511, 141116, [[
 33558	Garganta do Sussurro Sombrio
 33575	Chácara Secreta
 33576	Chácara Secreta
+33579	Chácara Secreta
 33580	Chácara Secreta
 33581	Chácara Secreta
 33584	Basílica Escarlate
@@ -1643,6 +1662,7 @@ R("subzone", 33511, 141116, [[
 34272	Templo da Lua
 34277	Jardins do Templo
 34278	Jardins do Templo
+34286	Terraço dos Artesãos
 34292	Terraço dos Artesãos
 34293	Terraço dos Artesãos
 34294	Terraço dos Artesãos
@@ -1665,6 +1685,7 @@ R("subzone", 33511, 141116, [[
 34359	Terraço dos Artesãos
 34361	Terraço dos Artesãos
 34362	Terraço dos Artesãos
+34364	Terraço dos Artesãos
 34365	Terraço dos Artesãos
 34367	Terraço dos Artesãos
 34368	Terraço dos Artesãos
@@ -1676,6 +1697,8 @@ R("subzone", 33511, 141116, [[
 34380	Terraço dos Mercadores
 34385	Terraço dos Mercadores
 34387	Terraço dos Mercadores
+34388	Terraço dos Mercadores
+34389	Terraço dos Mercadores
 34394	Terraço dos Mercadores
 34395	Terraço dos Mercadores
 34399	Enclave Cenariano
@@ -1686,6 +1709,7 @@ R("subzone", 33511, 141116, [[
 34405	Enclave Cenariano
 34406	Enclave Cenariano
 34408	Enclave Cenariano
+34409	Enclave Cenariano
 34591	Covil dos Patábua
 34592	Covil dos Patábua
 34609	Ravina da Avalanche
@@ -1836,6 +1860,7 @@ R("subzone", 33511, 141116, [[
 44787	Salão do Repouso
 45535	Tribunal das Eras
 46734	Domínio dos Presamatos
+46736	Covil de Shalzaru
 47247	Covil de Nefarian
 47248	Covil de Nefarian
 52850	Pináculos Rohashi
@@ -1994,6 +2019,9 @@ R("subzone", 33511, 141116, [[
 141089	Ruínas de Lordaeron
 141090	Ruínas de Lordaeron
 141091	Ruínas de Lordaeron
+]])
+R("subzone", 141092, 144047, [[
+
 141092	Ruínas de Lordaeron
 141093	Ruínas de Lordaeron
 141094	Ruínas de Lordaeron
@@ -2019,9 +2047,6 @@ R("subzone", 33511, 141116, [[
 141114	Ruínas de Lordaeron
 141115	Ruínas de Lordaeron
 141116	Ruínas de Lordaeron
-]])
-R("subzone", 141117, 144104, [[
-
 141117	Ruínas de Lordaeron
 141118	Ruínas de Lordaeron
 141119	Ruínas de Lordaeron
@@ -2082,6 +2107,7 @@ R("subzone", 141117, 144104, [[
 141174	Distrito Real
 141175	Cidade Baixa
 141176	Boticarium
+141177	Boticarium
 141178	Boticarium
 141179	Boticarium
 141180	Distrito da Magia
@@ -2105,6 +2131,8 @@ R("subzone", 141117, 144104, [[
 141198	Distrito da Magia
 141199	Cidade Baixa
 141200	Cidade Baixa
+141201	Cidade Baixa
+141202	Cidade Baixa
 141203	Cidade Baixa
 141204	Cidade Baixa
 141205	Boticarium
@@ -2225,15 +2253,21 @@ R("subzone", 141117, 144104, [[
 142211	Altaforja
 142212	Altaforja
 142213	Altaforja
+142214	Salão dos Exploradores
 142215	Altaforja
 142216	Ala Mística
+142217	Ala Mística
 142218	A Grande Forja
 142219	Altaforja
 142220	Salão dos Exploradores
 142221	A Grande Forja
 142222	Caverna Esquecida
 142223	A Grande Forja
+142224	Ala Militar
 142225	Ala Militar
+142226	Altaforja
+142227	Altaforja
+142228	Altaforja
 142229	Caverna Esquecida
 142230	Caverna Esquecida
 142231	Caverna Esquecida
@@ -2243,13 +2277,17 @@ R("subzone", 141117, 144104, [[
 142235	A Biblioteca
 142236	A Biblioteca
 142237	A Grande Forja
+142238	Ala Mística
 142239	Altaforja
 142240	Altaforja
 142241	Altaforja
 142242	Ala Militar
 142243	Ala Militar
 142244	Altaforja
+142245	Ala Militar
+142246	Salão dos Exploradores
 142247	Ala Mística
+142248	Ala Mística
 142249	Ala Mística
 142250	Caverna Esquecida
 142251	Altaforja
@@ -2288,6 +2326,8 @@ R("subzone", 141117, 144104, [[
 142284	Ala Mística
 142285	Ala Mística
 142286	Ala Mística
+142287	Altaforja
+142288	Altaforja
 142289	A Grande Forja
 142290	Beco da Gambiarra
 142291	Altaforja
@@ -2316,6 +2356,8 @@ R("subzone", 141117, 144104, [[
 143168	Capitania do Velho Porto
 143169	Capitania do Velho Porto
 143170	Capitania do Velho Porto
+143175	Taberna do Lobo do Mar
+143176	Taberna do Lobo do Mar
 143177	Taberna do Lobo do Mar
 143178	Taberna do Lobo do Mar
 143179	Taberna do Lobo do Mar
@@ -2398,6 +2440,7 @@ R("subzone", 141117, 144104, [[
 143962	Distrito dos Anões
 143963	Distrito dos Anões
 143964	Distrito dos Anões
+143965	Cidade Velha
 143966	Beco do Degolador
 143967	Distrito Comercial
 143968	Distrito Comercial
@@ -2451,6 +2494,7 @@ R("subzone", 141117, 144104, [[
 144016	Cidade Velha
 144017	Os Canais
 144018	Os Canais
+144019	Cidade Velha
 144020	Praça da Catedral
 144021	Os Canais
 144022	Distrito dos Magos
@@ -2472,10 +2516,15 @@ R("subzone", 141117, 144104, [[
 144039	Distrito dos Magos
 144040	Distrito dos Magos
 144041	Distrito dos Magos
+144042	Distrito dos Magos
+144043	Distrito dos Magos
 144044	Distrito dos Magos
 144045	Distrito dos Magos
 144046	Distrito dos Magos
 144047	Distrito dos Magos
+]])
+R("subzone", 144048, 149286, [[
+
 144048	Distrito dos Magos
 144049	Distrito dos Magos
 144050	Distrito dos Magos
@@ -2507,6 +2556,7 @@ R("subzone", 141117, 144104, [[
 144077	Cidade Velha
 144078	Cidade Velha
 144079	Cidade Velha
+144080	Cidade Velha
 144081	O Cordeiro Imolado
 144082	O Cordeiro Imolado
 144083	O Cordeiro Imolado
@@ -2514,17 +2564,23 @@ R("subzone", 141117, 144104, [[
 144085	O Cordeiro Imolado
 144086	O Cordeiro Imolado
 144087	O Cordeiro Imolado
+144088	Catedral da Luz
 144089	Catedral da Luz
 144090	Catedral da Luz
 144091	Catedral da Luz
 144092	Catedral da Luz
+144093	Catedral da Luz
+144094	Catedral da Luz
+144095	Catedral da Luz
 144096	Catedral da Luz
+144097	Catedral da Luz
+144098	Catedral da Luz
+144099	O Cordeiro Imolado
+144100	O Cordeiro Imolado
+144101	O Cordeiro Imolado
 144102	O Cordeiro Imolado
 144103	Bastilha Ventobravo
 144104	Biblioteca Real
-]])
-R("subzone", 144105, 149286, [[
-
 144105	Bastilha Ventobravo
 144106	Bastilha Ventobravo
 144107	Bastilha Ventobravo
@@ -2551,8 +2607,10 @@ R("subzone", 144105, 149286, [[
 144128	Ventobravo
 144129	Ventobravo
 144130	Ventobravo
+144131	Ventobravo
 144133	Distrito Comercial
 144134	Cidade Velha
+144135	Cidade Velha
 144136	Praça da Catedral
 144137	Cidade Velha
 144138	Distrito Comercial
@@ -2573,6 +2631,7 @@ R("subzone", 144105, 149286, [[
 144153	Distrito dos Anões
 144154	Distrito dos Anões
 144155	Distrito dos Anões
+144156	Distrito dos Anões
 144157	Distrito dos Anões
 144158	Distrito dos Anões
 144159	Distrito dos Anões
@@ -2591,6 +2650,7 @@ R("subzone", 144105, 149286, [[
 144172	O Parque
 144173	O Parque
 144174	O Parque
+144175	O Parque
 144176	O Parque
 144177	Distrito dos Anões
 144178	Distrito dos Magos
@@ -2601,7 +2661,9 @@ R("subzone", 144105, 149286, [[
 144183	Centro de Comando
 144184	Centro de Comando
 144185	Distrito Comercial
+144186	Distrito Comercial
 144187	Distrito Comercial
+144188	Distrito Comercial
 144189	Distrito Comercial
 144190	Distrito Comercial
 144191	Distrito Comercial
@@ -2622,7 +2684,10 @@ R("subzone", 144105, 149286, [[
 144206	Salão dos Campeões
 144216	Praça da Catedral
 144217	Distrito Comercial
+144218	Distrito Comercial
 144219	Distrito Comercial
+144220	Distrito Comercial
+144221	Ventobravo
 144226	Porto de Ventobravo
 144237	Câmara de Sangue
 144238	Salão Partido
@@ -2639,9 +2704,20 @@ R("subzone", 144105, 149286, [[
 144275	Bastilha de Ermoforte
 144276	Bastilha de Ermoforte
 144279	Vale da Força
+144293	O Bazar
+144294	O Bazar
 144295	O Bazar
 144296	O Bazar
+144297	O Bazar
+144298	O Bazar
 144299	O Bazar
+144300	O Bazar
+144301	O Bazar
+144302	O Bazar
+144303	O Bazar
+144304	O Bazar
+144305	O Bazar
+144306	O Bazar
 144307	O Bazar
 144308	O Bazar
 144309	O Bazar
@@ -2651,26 +2727,38 @@ R("subzone", 144105, 149286, [[
 144314	O Bazar
 144315	O Bazar
 144316	O Bazar
+144317	O Bazar
 144318	O Bazar
 144319	O Bazar
+144320	O Bazar
 144321	O Bazar
+144322	O Bazar
 144323	Vale da Sabedoria
 144324	Vale da Sabedoria
 144325	Vale da Sabedoria
 144326	Vale da Sabedoria
+144327	Vale da Sabedoria
 144331	Vale da Honra
+144332	Vale da Honra
+144333	Vale da Honra
+144334	Vale da Honra
 144335	Vale da Honra
 144336	Vale da Honra
+144337	Vale da Honra
 144338	Vale da Honra
 144339	Vale da Honra
 144340	Vale da Honra
 144341	Vale da Honra
 144342	Vale da Honra
 144343	Vale da Honra
+144344	Vale da Honra
+144345	Vale da Honra
 144346	Vale da Honra
+144347	Vale da Honra
 144348	Vale da Honra
 144349	Vale da Honra
 144350	Vale da Honra
+144351	Vale da Honra
 144352	Vale da Honra
 144354	Vale da Honra
 144356	Antro das Sombras
@@ -2679,20 +2767,27 @@ R("subzone", 144105, 149286, [[
 144359	Vale da Força
 144360	Vale da Força
 144361	Vale da Força
+144362	Vale da Força
 144363	Vale da Força
 144364	Vale da Força
+144365	Vale da Força
 144366	Vale da Força
 144367	Vale da Força
+144368	Vale da Força
 144369	Vale da Força
+144370	Vale da Força
 144371	Vale da Força
 144372	Vale da Força
+144373	Vale da Força
 144374	Vale da Força
 144375	Vale da Força
 144376	Vale da Força
+144377	Vale da Força
 144378	Vale da Força
 144379	Vale da Força
 144380	Vale da Força
 144381	Vale da Força
+144382	Vale da Força
 144383	Salão dos Bravos
 144384	Salão dos Bravos
 144385	Salão dos Bravos
@@ -2746,6 +2841,7 @@ R("subzone", 144105, 149286, [[
 147970	Fosso Esquecido
 147971	Fosso Esquecido
 147972	Fosso Esquecido
+148886	Bastilha Ventobravo
 149044	O Grande Vestíbulo
 149045	O Grande Vestíbulo
 149049	O Grande Vestíbulo

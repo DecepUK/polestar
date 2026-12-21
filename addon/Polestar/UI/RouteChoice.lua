@@ -368,7 +368,7 @@ local function card(i)
 	c.Pros, c.Cons = {}, {}
 	c.Go = W.Button(c, "", function(self) RC.Choose(self:GetParent().psId) end, { width = INNER, height = GO_H })
 	c.Go:SetPoint("BOTTOMLEFT", c, "BOTTOMLEFT", CARD_PAD, CARD_PAD)
-	c:SetScript("OnClick", function(self) RC.Choose(self.psId) end)
+	c:SetScript("OnClick", ns.Hook("click RouteChoice c", function(self) RC.Choose(self.psId) end))
 	c:SetScript("OnEnter", cardTip)
 	c:SetScript("OnLeave", function(self) W.HideTooltip(self) end)
 	cards[i] = c
@@ -483,6 +483,7 @@ local function build()
 	F.Emblem = W.Tex(head, "ARTWORK", "emblem", "accent")
 	F.Emblem:SetSize(34, 34)
 	F.Emblem:SetPoint("TOPLEFT", head, "TOPLEFT", PAD, -30)
+	if W.SeasonalHat then F.Emblem.Hat = W.SeasonalHat(head, F.Emblem, 34) end
 	F.Glow = W.Tex(head, "BORDER", "glow")
 	F.Glow:SetSize(84, 84)
 	F.Glow:SetPoint("CENTER", F.Emblem, "CENTER", 0, 0)

@@ -130,10 +130,12 @@ local function onMouseover() D.Unit("mouseover", "mouseover") end
 
 local function positionOn(vguid, map)
 	local ok, pos = pcall(C_VignetteInfo.GetVignettePosition, vguid, map)
-	if not ok or not pos then return nil end
+	pos = ok and readable(pos)
+	if not pos then return nil end
 	local x, y
 	if pos.GetXY then x, y = pos:GetXY() else x, y = pos.x, pos.y end
-	if not (x and y) or (x == 0 and y == 0) then return nil end
+	x, y = readable(x), readable(y)
+	if not (type(x) == "number" and type(y) == "number") or (x == 0 and y == 0) then return nil end
 	return { map = map, x = x * 100, y = y * 100 }
 end
 
@@ -141,14 +143,15 @@ end
 -- that has it (a subzone or cave map can lack it while the zone has it).
 local function vignetteWhere(vguid)
 	local V, M = C_VignetteInfo, C_Map
+	vguid = readable(vguid)
 	if not (vguid and V and V.GetVignettePosition and M and M.GetBestMapForUnit) then return nil end
-	local map = M.GetBestMapForUnit("player")
+	local map = readable(M.GetBestMapForUnit("player"))
 	for _ = 1, 4 do
-		if not map or map == 0 then return nil end
+		if type(map) ~= "number" or map == 0 then return nil end
 		local where = positionOn(vguid, map)
 		if where then return where end
-		local info = M.GetMapInfo and M.GetMapInfo(map)
-		map = info and info.parentMapID
+		local info = readable(M.GetMapInfo and M.GetMapInfo(map))
+		map = info and readable(info.parentMapID)
 	end
 	return nil
 end
@@ -156,6 +159,7 @@ D.VignetteWhere = vignetteWhere
 
 function D.Vignette(vguid)
 	local V = C_VignetteInfo
+	vguid = readable(vguid)
 	if not (vguid and V and V.GetVignetteInfo) then return nil end
 	local ok, info = pcall(V.GetVignetteInfo, vguid)
 	if not ok or type(info) ~= "table" then return nil end
@@ -178,7 +182,7 @@ function D.Vignette(vguid)
 end
 
 local function onVignette(_, vguid, onMinimap)
-	if onMinimap then D.Vignette(vguid) end
+	if readable(onMinimap) then D.Vignette(vguid) end
 end
 
 local scanPending, scanQueued = false, false
@@ -196,11 +200,13 @@ function D.Scan()
 	if not ok or type(list) ~= "table" then return 0 end
 	local n = 0
 	for i = 1, #list do
-		local g = list[i]
-		local got, info = pcall(V.GetVignetteInfo, g)
-		if got and type(info) == "table" and readable(info.onMinimap) then
-			n = n + 1
-			D.Vignette(g)
+		local g = readable(list[i])
+		if g then
+			local got, info = pcall(V.GetVignetteInfo, g)
+			if got and type(info) == "table" and readable(info.onMinimap) then
+				n = n + 1
+				D.Vignette(g)
+			end
 		end
 	end
 	return n

@@ -232,6 +232,21 @@ fn questie_captions_reflow_follow_progress_and_clear_when_disabled_or_pooled() {
 }
 
 #[test]
+fn questie_captions_clear_in_lite_mode_and_restore_in_full_mode() {
+	let out = questie(
+		r#"
+    local before = row.label:GetText()
+    P.SetLiteMode(true); stub.advance(0.3); local lite = row.label:GetText()
+    P.SetLiteMode(false); stub.advance(0.3); local full = row.label:GetText()
+    emit({ before = before, lite = lite, full = full })
+  "#,
+	);
+	assert!(is_match(text(&out["before"]), r"Turn in at step 3"));
+	assert_eq!(out["lite"], "Ready quest");
+	assert!(is_match(text(&out["full"]), r"Turn in at step 3"));
+}
+
+#[test]
 fn questie_layout_changes_defer_in_combat_and_annotations_disappear_when_no_longer_ready() {
 	let out = questie(
 		r#"
@@ -502,7 +517,7 @@ fn the_route_s_unneeded_quests_are_the_ones_it_never_hands_in_and_none_while_a_c
 	assert_eq!(out, json!({ "open": [["One", "Stray"], "missed", "unplanned"], "undecided": true }));
 }
 
-// #3132: a quest an accept still ahead on the route needs first (its `pre` or `preAny`) is never offered for
+// #3132: a quest an accept still ahead on the route needs first (its `pre` or `preAll`) is never offered for
 // abandoning, though the route passed (One) or never makes (Stray) its hand-in: abandoning it closes that accept
 // and sends the player back to take it again. An accept the route has passed needs nothing any more.
 #[test]
@@ -513,7 +528,7 @@ fn a_quest_an_accept_ahead_needs_first_is_not_unneeded_3132() {
 			r#"
     local before = titles(R.Unneeded())
     table.insert(guideA.steps[3].goals, { t="accept", quest=12, pre={1} })
-    table.insert(guideB.steps[1].goals, { t="accept", quest=13, preAny={77, 99} })
+    table.insert(guideB.steps[1].goals, { t="accept", quest=13, preAll={77, 99} })
     table.insert(guideA.steps[1].goals, { t="accept", quest=14, pre={5} })
     P.Fire("GUIDES_REGISTERED")
     local ahead = titles(R.Unneeded())
@@ -526,6 +541,52 @@ fn a_quest_an_accept_ahead_needs_first_is_not_unneeded_3132() {
 	assert_eq!(out["before"], json!(["One", "Stray"]));
 	assert_eq!(out["ahead"], json!({}), "Starter's step 3 needs One, Westfall needs Stray (an empty Lua list)");
 	assert_eq!(out["past"], json!(["One", "Three"]), "past Starter's step 3: One is needed no more (Three's hand-in passed too); Westfall still needs Stray");
+}
+
+#[test]
+fn skipped_dungeon_and_unmet_rep_steps_are_not_promised_as_future_hand_ins() {
+	let out = run(
+		r#"
+    local w = stub.world
+    w.onQuest(50, {}, "Dungeon Errand")
+    w.onQuest(60, {}, "Rep Errand")
+    guideA.steps[1] = { goals = { { t="accept", quest=50, carriedTo="route/b" }, { t="accept", quest=60, carriedTo="route/b" } } }
+    guideB.steps = {
+      { when = { { k="dungeon", map=43, name="Wailing Caverns" } }, goals = { { t="turnin", quest=50 } } },
+      { when = { { k="rep", faction=576, standing=4 } }, goals = { { t="turnin", quest=60 } } },
+    }
+    local dng = false
+    P.Engine.DungeonAnswer = function(map) if map == 43 then return dng end return nil end
+    w.setRep(576, "Timbermaw Hold", 3, -500, -3000, 0)
+    R.Invalidate()
+    local skippedDng = R.GetTurnIn(50).status
+    local lowRep = R.GetTurnIn(60).status
+    dng = true
+    P.Fire("DUNGEON_ANSWERED")
+    w.setRep(576, "Timbermaw Hold", 4, 100, 0, 3000)
+    emit({ skippedDng = skippedDng, runDng = R.GetTurnIn(50).status, lowRep = lowRep, okRep = R.GetTurnIn(60).status })
+  "#,
+		false,
+	);
+	assert_eq!(out, json!({ "skippedDng": "unplanned", "runDng": "later", "lowRep": "unplanned", "okRep": "later" }));
+}
+
+#[test]
+fn engine_when_passed_steps_do_not_report_manual_skip() {
+	let out = run(
+		r#"
+    P.CharState().skipped = { [guideA.id] = { [1] = true, [2] = true } }
+    P.CharState().whenPassed = { [guideA.id] = { [1] = true } }
+    live = 4
+    local passed, manual = R.GetTurnIn(1), R.GetTurnIn(2)
+    emit({ passed = passed.status, manual = manual.status, descPassed = R.Describe(passed), descManual = R.Describe(manual) })
+  "#,
+		false,
+	);
+	assert_eq!(out["passed"], "passed");
+	assert_eq!(out["manual"], "skipped");
+	assert!(!is_match(text(&out["descPassed"]), r"Skipped turn-in"));
+	assert!(is_match(text(&out["descManual"]), r"Skipped turn-in"));
 }
 
 #[test]

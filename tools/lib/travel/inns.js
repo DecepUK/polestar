@@ -98,6 +98,7 @@ function buildInns({ frames, npcs, liveFrames, areas = null, zones = {} }) {
 			names: [...names],
 			...(area ? { area: area.id } : {}),
 			npc: npcId,
+			faction: npc.faction === 'A' ? 1 : npc.faction === 'H' ? 2 : 3,
 			npcName: npc.name,
 			c: p.c,
 			wx: round(p.wx, 1),

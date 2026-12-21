@@ -99,7 +99,16 @@ const BOSS_LOOT_CAP = 30;
 // (2700+), which Forever lists in no dungeon finder.
 const ORIGINAL_MAPS = 1000;
 const MAX_LEVEL = 60;
+const PLACEHOLDER_LEVEL = 99;
 const SKIP_MAP = /^(?:<unused>|Test Dungeon|CashTest)|\bTest\b/i;
+// Season of Discovery encounters on Classic maps absent from Forever (3018: "The Molten Core", MC Heat 3).
+const SKIP_ENCOUNTERS = new Set([3018]);
+// Forever's custom raids (normalised names), included even when LFGDungeons omits raids.
+const FOREVER_RAIDS = new Set(['barrowdeeps', 'hyjalsummit']);
+// Upstream `instances` mistakes: Gahz'ranka (15114) belongs strictly to Zul'Gurub (309), not Zul'Farrak (209).
+const WRONG_INSTANCE = new Set(['209:15114']);
+// Encounter ID -> NPC ID where the encounter name differs from the NPC name in Forever's data.
+const ENCOUNTER_NPC = { 2914: 6243, 3451: 258968, 3453: 259281 };
 
 function journalItem(client, item) {
 	if (item?.questItem) return false;
@@ -161,8 +170,9 @@ function instanceFacts(tables = {}, eraMapRows = null) {
 	const byDiff = {};
 	for (const r of tables.DungeonEncounter || []) {
 		const map = num(r.MapID);
-		if (!map || !r.Name_lang) continue;
-		((byDiff[map] = byDiff[map] || {})[num(r.DifficultyID)] = byDiff[map][num(r.DifficultyID)] || []).push({ id: num(r.ID), name: r.Name_lang, order: num(r.OrderIndex) });
+		const encId = num(r.ID);
+		if (!map || !r.Name_lang || SKIP_ENCOUNTERS.has(encId)) continue;
+		((byDiff[map] = byDiff[map] || {})[num(r.DifficultyID)] = byDiff[map][num(r.DifficultyID)] || []).push({ id: encId, name: r.Name_lang, order: num(r.OrderIndex) });
 	}
 	const encounters = {};
 	for (const [map, diffs] of Object.entries(byDiff)) {
@@ -239,7 +249,8 @@ function loadEntranceTable(file = path.join(__dirname, '..', '..', '..', 'data',
 // or null; guides: curatedEntrances(); corpse: the Map row's { c, x, y } |
 // null; prefer: uiMap ids of the zones holding it (for the corpse point).
 // A table entry's `A` (the Alliance's own way in) rides along as entrance.A, its `doors` (other ways in open to both
-// sides: Blackrock Mountain's two, #3348) as entrance.doors ([ { map, x, y } ]); its z (the door's floor where floors
+// sides: Blackrock Mountain's two, #3348) as entrance.doors ([ { map, x, y, wing? } ], a door's `wing` the part of the
+// instance it leads into: Dire Maul's east, west and north portals, #5460); its z (the door's floor where floors
 // stack) as entrance.z when the chosen point lies within DOOR_YARDS of the entry's on the same map (forge-data's
 // instances.rs choose_entrance).
 const DOOR_YARDS = 30;
@@ -248,7 +259,7 @@ function chooseEntrance(args) {
 	const t = args.table;
 	const a = t && t.A;
 	if (e && a && a.map) e = { ...e, A: { map: Number(a.map), x: round1(a.x), y: round1(a.y) } };
-	if (e && t && Array.isArray(t.doors) && t.doors.length) e = { ...e, doors: t.doors.map((d) => ({ map: Number(d.map), x: round1(d.x), y: round1(d.y) })) };
+	if (e && t && Array.isArray(t.doors) && t.doors.length) e = { ...e, doors: t.doors.map((d) => ({ map: Number(d.map), x: round1(d.x), y: round1(d.y), ...(d.wing ? { wing: d.wing } : {}) })) };
 	const f = e && t && typeof t.z === 'number' && Number(t.map) === e.map && (args.frames || {})[String(e.map)];
 	if (f && Math.hypot(((e.x - t.x) / 100) * (f.left - f.right), ((e.y - t.y) / 100) * (f.top - f.bottom)) <= DOOR_YARDS) e = { ...e, z: t.z };
 	return e;
@@ -284,9 +295,10 @@ function chooseEntrancePoint({ name, recorded = [], table = null, guides = [], c
 		const expected = table?.map ? [Number(table.map)] : prefer;
 		const continent = w > ZONE_MAX || h > ZONE_MAX;
 		if (!continent && (!expected.length || expected.includes(point.map)) && rec.x >= 0 && rec.x <= 100 && rec.y >= 0 && rec.y <= 100) return point;
+		const reproject = continent || (CAPITAL_MAPS.has(point.map) && expected.length > 0 && !expected.includes(point.map));
 		if (w > 0 && h > 0) {
 			const zone = zonePoint(frames, frame.c, frame.top - rec.y / 100 * h, frame.left - rec.x / 100 * w, expected);
-			if (zone && (!expected.length || expected.includes(zone.map))) return continent ? { ...zone, f } : point;
+			if (zone && (!expected.length || expected.includes(zone.map))) return reproject ? { ...zone, f } : point;
 			if (!expected.length) return point;
 		}
 	}
@@ -419,53 +431,65 @@ function buildInstances(facts, ctx = {}) {
 	const mapOfArea = {};
 	for (const m of facts.maps || []) for (const a of m.inner || []) mapOfArea[a] = mapOfArea[a] || m.id;
 	const whMaps = (w) => new Set(((w && w.location) || []).map((a) => mapOfArea[a]).filter(Boolean));
-	const placedIn = (rec, w, mapId) => ((rec && rec.instances) || []).map(Number).includes(mapId) || whMaps(w).has(mapId);
+	const placedMaps = (id, rec, w) => [...((rec && rec.instances) || []).map(Number), ...whMaps(w)].filter((mid) => !WRONG_INSTANCE.has(`${mid}:${id}`));
+	const placedIn = (id, rec, w, mapId) => placedMaps(id, rec, w).includes(mapId);
+	const otherInstance = (id, rec, w, mapId) => {
+		const ms = placedMaps(id, rec, w);
+		return ms.length > 0 && !ms.includes(mapId);
+	};
 	const npcIds = [...new Set([...Object.keys(npcsIn), ...Object.keys(whNpc)])].map(Number).sort((a, b) => a - b);
 	const objectIds = [...new Set([...Object.keys(objectsIn), ...Object.keys(whObject)])].map(Number).sort((a, b) => a - b);
 	const npcName = (id) => (npcsIn[id] && npcsIn[id].name) || (whNpc[id] && whNpc[id].name) || null;
 	const objName = (id) => (objectsIn[id] && objectsIn[id].name) || (whObject[id] && whObject[id].name) || null;
 	const npcLevel = (id) => num(npcsIn[id] && (npcsIn[id].levelMax || npcsIn[id].level)) || num(whNpc[id] && whNpc[id].level && whNpc[id].level[1]);
+	const isPlaceholder = (id) => npcLevel(id) >= PLACEHOLDER_LEVEL;
 	const instances = {};
 	const bossInstance = {};
 	const npcInstance = {};
 	for (const m of facts.maps || []) {
 		if (!m.name || SKIP_MAP.test(m.name)) continue;
 		const enc = (facts.encounters && facts.encounters[m.id]) || [];
-		if (!lfg.has(norm(m.name)) && !(m.id < ORIGINAL_MAPS && enc.length)) continue;
+		const mn = norm(m.name);
+		const forever = facts.era ? !facts.era.has(m.id) : false;
+		const foreverRaid = m.raid && ((forever && enc.length > 0) || FOREVER_RAIDS.has(mn));
+		if (!lfg.has(mn) && !(m.id < ORIGINAL_MAPS && enc.length) && !foreverRaid) continue;
 		let key = slug(m.name);
 		if (instances[key]) key = `${key}-${m.id}`;
 		const rec = recorded[m.id] || {};
 		const recEnc = rec.encounters || {};
 		const level = facts.recMin && facts.recMin[m.id];
-		const forever = facts.era ? !facts.era.has(m.id) : false;
 		const pick = (name) => {
 			const n = norm(name);
-			const ids = byName[n] || [];
-			const inside = ids.filter((id) => placedIn(npcsIn[id], whNpc[id], m.id));
+			const ids = (byName[n] || []).filter((id) => !isPlaceholder(id));
+			const inside = ids.filter((id) => placedIn(id, npcsIn[id], whNpc[id], m.id));
 			if (inside.length) return inside.sort((a, b) => a - b)[0];
 			const elite = (id) => num(npcsIn[id].rank) >= 1;
 			const d = (id) => (level && num(npcsIn[id].level) ? Math.abs(num(npcsIn[id].level) - level) : 0);
 			// A Forever instance's own NPCs are Forever's (no Era pfQuest row).
 			const era = (id) => (npcsIn[id].source || []).includes('pfquest');
 			const score = (id) => (forever && era(id) ? 4 : 0) + (spawnless(npcsIn[id]) ? 0 : 2) + (elite(id) ? 0 : 1);
-			if (ids.length) return ids.slice().sort((a, b) => score(a) - score(b) || d(a) - d(b) || a - b)[0];
+			const fallback = ids.filter((id) => spawnless(npcsIn[id]) && !otherInstance(id, npcsIn[id], whNpc[id], m.id) && !(forever && era(id)));
+			if (fallback.length) return fallback.slice().sort((a, b) => score(a) - score(b) || d(a) - d(b) || a - b)[0];
 			// The client's spelling differs (Geilhast for Gelihast) or is shorter
-			// (Kirtonos for Kirtonos the Herald): one NPC without open-world spawns.
+			// (Kirtonos for Kirtonos the Herald, Handler Ashka for War Handler Ashka): one NPC without open-world spawns.
 			if (n.length < 6) return null;
-			const near = spawnlessNames.filter((k) => k.startsWith(n) || editWithin(k, n, 2));
-			const hits = [...new Set(near.flatMap((k) => byName[k].filter((id) => spawnless(npcsIn[id]))))];
+			const near = spawnlessNames.filter((k) => k.startsWith(n) || k.endsWith(n) || editWithin(k, n, 2));
+			const hits = [...new Set(near.flatMap((k) => byName[k].filter((id) => !isPlaceholder(id) && spawnless(npcsIn[id]) && !otherInstance(id, npcsIn[id], whNpc[id], m.id) && !(forever && era(id)))))];
 			if (hits.length === 1) return hits[0];
 			// Several (Kirtonos the Herald and its spell visual): the one placed inside.
-			const placed = hits.filter((id) => placedIn(npcsIn[id], whNpc[id], m.id));
+			const placed = hits.filter((id) => placedIn(id, npcsIn[id], whNpc[id], m.id));
 			return placed.length === 1 ? placed[0] : null;
 		};
 		const bosses = [];
 		// The objects placed inside (objects.json `instances`, Forever's `location`).
 		// A gathering node, mailbox or meeting stone is never a boss.
-		const objectsInside = objectIds.filter((id) => objName(id) && !JUNK_NPC.test(objName(id)) && !((objectsIn[id] && objectsIn[id].roles) || []).some((r) => r !== 'chest') && placedIn(objectsIn[id], whObject[id], m.id));
+		const objectsInside = objectIds.filter((id) => objName(id) && !JUNK_NPC.test(objName(id)) && !((objectsIn[id] && objectsIn[id].roles) || []).some((r) => r !== 'chest') && placedIn(id, objectsIn[id], whObject[id], m.id));
 		for (const e of enc) {
-			const recNpcs = ((recEnc[e.id] && recEnc[e.id].npcs) || []).map(Number).filter((id) => npcsIn[id]);
+			const recNpcs = ((recEnc[e.id] && recEnc[e.id].npcs) || []).map(Number).filter((id) => npcsIn[id] && !isPlaceholder(id));
 			let npcs = recNpcs;
+			if (!npcs.length && ENCOUNTER_NPC[e.id] && npcsIn[ENCOUNTER_NPC[e.id]] && !isPlaceholder(ENCOUNTER_NPC[e.id])) {
+				npcs = [ENCOUNTER_NPC[e.id]];
+			}
 			if (!npcs.length) {
 				const one = pick(e.name);
 				if (one) npcs = [one];
@@ -496,7 +520,7 @@ function buildInstances(facts, ctx = {}) {
 			const n = npcsIn[nid];
 			const w = whNpc[nid];
 			const name = npcName(nid);
-			if (taken.has(nid) || !name || JUNK_NPC.test(name) || !placedIn(n, w, m.id)) continue;
+			if (taken.has(nid) || isPlaceholder(nid) || !name || JUNK_NPC.test(name) || !placedIn(nid, n, w, m.id)) continue;
 			const rank = num(n && n.rank);
 			const rare = rank === 2 || rank === 4 || (w && ['rare', 'rareelite'].includes(w.classification));
 			const ranked = rare || rank === 3 || (w && (w.classification === 'boss' || w.boss));
@@ -524,11 +548,11 @@ function buildInstances(facts, ctx = {}) {
 			bosses.push({ name: objName(id), npc: null, npcs: [], object: id, items: bossItems(objLootOf[id] || []), role: 'optional' });
 		}
 		// Levels.
-		const bossLevels = bosses.flatMap((b) => b.npcs.map(npcLevel)).filter((l) => l > 0);
+		const bossLevels = bosses.flatMap((b) => b.npcs.map(npcLevel)).filter((l) => l > 0 && l < PLACEHOLDER_LEVEL);
 		const entry = (facts.entry && facts.entry[m.id]) || null;
 		// The finder's minimum, never below the level the game lets you in at.
-		const min = level && entry ? Math.max(level, entry) : level || null;
-		let max = bossLevels.length ? Math.min(MAX_LEVEL, Math.max(...bossLevels)) : null;
+		const min = (level && entry ? Math.max(level, entry) : level || null) ?? (m.raid ? MAX_LEVEL : null);
+		let max = bossLevels.length ? Math.min(MAX_LEVEL, Math.max(...bossLevels)) : m.raid ? MAX_LEVEL : null;
 		if (max !== null && min !== null && max < min) max = min;
 		const levels = min || entry || max ? [entry, min ?? max, max ?? min] : null;
 		// Entrance.
@@ -568,7 +592,7 @@ function buildInstances(facts, ctx = {}) {
 	Object.assign(npcInstance, bossInstance);
 	for (const id of npcIds) {
 		if (npcInstance[id]) continue;
-		const k = [...((npcsIn[id] && npcsIn[id].instances) || []).map(Number), ...whMaps(whNpc[id])].map((x) => keyOfMap[x]).find(Boolean);
+		const k = placedMaps(id, npcsIn[id], whNpc[id]).map((x) => keyOfMap[x]).find(Boolean);
 		if (k) npcInstance[id] = k;
 	}
 	return { instances, bossInstance, npcInstance };

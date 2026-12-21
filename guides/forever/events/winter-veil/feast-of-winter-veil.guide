@@ -1,0 +1,214 @@
+guide forever/events/winter-veil
+title Feast of Winter Veil
+category Events
+folder Feast of Winter Veil
+levels 10-60
+zone Azeroth
+keywords holiday, ironforge, orgrimmar, gingerbread, greench, alterac, metzen, holly
+
+# Capital pickups come before any errands. Alliance can combine Alterac and
+# Searing Gorge before returning to Ironforge. Horde uses Metzen in Tanaris.
+
+step Smokywood Pastures
+  accept 7022 optional only Alliance
+  accept 6961 optional only Horde
+
+step Finish a visit picked up in Stormwind
+  only Alliance
+  when onquest 7023
+  turnin 7023
+
+step Finish a visit picked up in Thunder Bluff
+  only Horde
+  when onquest 7021
+  turnin 7021
+
+step Finish a visit picked up in Undercity
+  only Horde
+  when onquest 7024
+  turnin 7024
+
+step Greatfather Winter
+  turnin 7022 optional only Alliance
+  turnin 6961 optional only Horde
+  accept 7025 only Alliance
+  accept 6962 only Horde
+
+step Pick up Stolen Winter Veil Treats
+  when level>=30
+  accept 7042 only Alliance
+  accept 6963 only Horde
+
+step Pick up Metzen the Reindeer
+  when level>=40
+  accept 8762 only Alliance
+  accept 8746 only Horde
+
+step Open the Smokywood Satchel
+  when onquest 8762,8746
+  tip The satchel contains the Pouch of Reindeer Dust. Keep the pouch for the hand-in.
+  use 21315 quest 8762.2 anywhere only Alliance
+  use 21315 quest 8746.2 anywhere only Horde
+
+step How will you get the cookies?
+  when onquest 7025,6962
+  when !has 17197 x5
+  way buy "Get ready-made cookies" item 17197 either -- Buy the cookies or get them from another player.
+  way bake "Bake the cookies yourself" item 17200 either -- Learn the recipe and cook five Gingerbread Cookies.
+
+step Learn Apprentice Cooking
+  when way bake
+  when onquest 7025,6962
+  when !has 17197 x5
+  when !skill Cooking 1
+  train Cooking Apprentice
+
+step Buy and learn the Gingerbread Cookie recipe
+  when way bake
+  when onquest 7025,6962
+  when !has 17197 x5
+  when !knows 21143
+  buy 17200 npc 13433 only Alliance
+  buy 17200 npc 13420 only Horde
+  learn 21143
+
+step Buy Holiday Spices
+  when way bake
+  when onquest 7025,6962
+  when !has 17197 x5
+  buy 17194 x5 npc 13433 only Alliance
+  buy 17194 x5 npc 13420 only Horde
+
+step Get Small Eggs
+  when way bake
+  when onquest 7025,6962
+  when !has 17197 x5
+  tip Loot Small Eggs from low-level birds or buy them at the Auction House. Each cookie takes one egg and one Holiday Spice.
+  collect 6889 x5 anywhere
+
+step Bake the Gingerbread Cookies
+  when way bake
+  when onquest 7025,6962
+  when !has 17197 x5
+  tip Baking requires a nearby cooking fire. You need five cookies total.
+  craft 21143 x5
+
+step Milk and cookies
+  when onquest 7025,6962
+  tip If you chose ready-made cookies, get them from another player or the Auction House.
+  buy 1179 npc 5111 only Alliance
+  buy 1179 npc 6929 only Horde
+  collect 17197 x5 anywhere
+
+step A treat for the host
+  when onquest 7025,6962
+  turnin 7025 only Alliance
+  turnin 6962 only Horde
+
+step Ask about the holiday
+  accept 7062 only Alliance
+  accept 6964 only Horde
+
+step The holiday's history
+  turnin 7062 only Alliance
+  turnin 6964 only Horde
+  accept 7063 only Alliance
+  accept 7061 only Horde
+
+step Deliver the book
+  turnin 7063 only Alliance
+  turnin 7061 only Horde
+
+step Find the Smokywood Pastures investigator
+  when onquest 7042,6963
+  turnin 7042 only Alliance
+  turnin 6963 only Horde
+
+step Take the Strange Snowman's quest
+  when level>=30
+  when turnedin 7042
+  only Alliance
+  accept 7043
+
+step Take the Strange Snowman's quest
+  when level>=30
+  when turnedin 6963
+  only Horde
+  accept 6983
+
+step Recover the Stolen Treats
+  when onquest 7043,6983
+  tip The Greench is a level 36 elite and patrols the snowy camps in Alterac Mountains.
+  collect 17662 quest 7043.1 npc 13602 only Alliance
+  collect 17662 quest 6983.1 npc 13602 only Horde
+
+step Free Metzen in Searing Gorge
+  only Alliance
+  when onquest 8762
+  tip With the pouch in your bags, speak to Metzen and choose the dialogue option to sprinkle the dust. He is also held at the Southsea camp in Tanaris.
+  talk 15664 quest 8762.1 @68.75,34.23 map 1427
+
+step Return the Stolen Treats
+  when onquest 7043,6983
+  turnin 7043 only Alliance
+  turnin 6983 only Horde
+
+step Take the thank-you quest
+  when level>=30
+  when turnedin 7043
+  only Alliance
+  accept 7045
+
+step Take the thank-you quest
+  when level>=30
+  when turnedin 6983
+  only Horde
+  accept 6984
+
+step Claim the thank-you gift
+  when onquest 7045,6984
+  turnin 7045 only Alliance
+  turnin 6984 only Horde
+
+step Free Metzen in Tanaris
+  only Horde
+  when onquest 8746
+  tip With the pouch in your bags, speak to Metzen at the Southsea camp and choose the dialogue option to sprinkle the dust. He is also held in Searing Gorge.
+  talk 15664 quest 8746.1 @73.35,48.07 map 1446
+
+step Report the rescue
+  when onquest 8762,8746
+  turnin 8762 only Alliance
+  turnin 8746 only Horde
+
+step More preserved holly
+  only Alliance
+  when skill Cooking 300
+  when level>=40
+  when turnedin 8762
+  accept 8763
+
+step More preserved holly
+  only Horde
+  when skill Cooking 300
+  when level>=40
+  when turnedin 8746
+  accept 8799
+
+step Bring salt and gold
+  when onquest 8763,8799
+  tip Bring one Deeprock Salt and 5 gold to the Holly Preserver. You can buy the salt on the Auction House.
+  collect 8150 x1 anywhere
+  money 5g
+
+step Use the Holly Preserver
+  only Alliance
+  when onquest 8763
+  zone Ironforge
+  turnin 8763
+
+step Use the Holly Preserver
+  only Horde
+  when onquest 8799
+  zone Orgrimmar
+  turnin 8799

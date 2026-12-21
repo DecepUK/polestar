@@ -44,11 +44,10 @@ why Cloth, the Western Plaguelands' cauldron quests and the Elwynn hubs: the que
 # No race has a reputation bonus in Forever (Diplomacy is gone).
 
 step Clavicus Knavingham, the cloth quartermaster
-  tip Clavicus Knavingham takes cloth for Stormwind. The arrow leads to him; he stands upstairs inside his building. Each first donation of 60 Wool, Silk, Mageweave and Runecloth pays 150 reputation once; after the Runecloth one, Additional Runecloth pays 50 for every 20 Runecloth, as often as you like. The Auction House is the quickest source of cloth. In Classic, quests pay full reputation while they are at most 5 levels below you, so do Elwynn (levels 1-10), Westfall (10-18), Redridge (15-25) and Duskwood (20-30) while you level through them. After the donations come the level 52-58 quests of the Western Plaguelands and the Burning Steppes (about 1,150), then the optional low-level hubs, best rate first: Northshire and the city errands (about 40 a minute at full value), the Stockade (30), Eastvale and Goldshire (25). Every Stormwind gain also gives a quarter as much to Ironforge, Darnassus and the Gnomeregan Exiles, except quests in the level 1-10 start areas. Legacy Diplomat adds up to 10% to every gain.
+  tip Clavicus Knavingham takes cloth for Stormwind. The arrow leads to him; he stands upstairs inside his building. Each first donation of 60 Wool, Silk, Mageweave and Runecloth pays 150 reputation once; after the Runecloth one, Additional Runecloth pays 50 for every 20 Runecloth, as often as you like. The Auction House is the quickest source of cloth. Forever pays low-level quests in full at any level, so Elwynn, Westfall, Redridge and Duskwood pay full reputation whenever you do them. After Wool come the optional Elwynn and Stockade hubs, best rate first: the city errands and Northshire (about 40 a minute), Goldshire (25), Eastvale (25) and the Stockade (30), then Silk, Mageweave and Runecloth, the level 52-58 quests of the Western Plaguelands and the Burning Steppes (about 1,150), and Additional Runecloth to Exalted. Every Stormwind gain also gives a quarter as much to Ironforge, Darnassus and the Gnomeregan Exiles, except quests in the level 1-10 start areas. Legacy Diplomat adds up to 10% to every gain.
   level 12
   collect 2592 x60 nearest            -- Wool Cloth: Defias, gnolls and kobolds in Westfall and Redridge
-  accept 7791
-  turnin 7791
+  turnin 7791 direct
 
 step Stormwind errands
   label sw-city
@@ -79,7 +78,7 @@ step Northshire: kobolds, wolves and bandanas
   kill 6 x10 quest 7.1                -- Kobold Vermin
   collect 750 x8 quest 33.1           -- Tough Wolf Meat
   collect 752 x12 quest 18.1          -- Red Burlap Bandana
-  collect 247834 x1                   -- Nibbled-On Book, from the kobolds
+  collect 247834 x1 optional          -- Nibbled-On Book, from the kobolds
 
 step Northshire: back at the abbey
   when done sw-northshire
@@ -169,7 +168,7 @@ step Goldshire
 step Goldshire: the mines
   when done sw-goldshire
   tip Fargodeep Mine is south of Goldshire, Jasperlode Mine north-east of it. The kobolds in both drop the candles and the Gold Dust; the wolves around Goldshire the pelts.
-  complete 62
+  complete 62 @40.6,82.3
   collect 773 x10 quest 47.1          -- Gold Dust
   collect 772 x8 quest 60.1           -- Large Candle
   collect 247877 x7 quest 91751.1     -- Rough Wolf Pelt
@@ -294,6 +293,7 @@ step Eastvale: Defias Rogue Wizards
 
 step The Stockade: two quests
   label sw-stockade
+  zone Stormwind City
   tip Optional: the Stockade is Stormwind's prison, a dungeon in the canals of the Mage Quarter. At 60 you clear it alone in ten minutes: 300 reputation. Warden Thelwater stands at the gate, Nikova Raskol in Old Town. Two more Stockade quests start outside the city, 100 each, if you pass by: What Comes Around... (Targorr the Dread) from Guard Berton in Lakeshire and Crime and Punishment (Dextren Ward) from Councilman Millstipe in Darkshire. (The Stockade Riots, 100 more, needs the Unsent Letter from Edwin VanCleef in the Deadmines first.) Forever pays these old quests in full at any level. Skip this step to skip the hub.
   level 22
   accept 387
@@ -317,22 +317,19 @@ step A Donation of Silk
   tip Silk Cloth drops from humanoids level 23 to 40: Syndicate in Alterac and Arathi, the Defias of Duskwood's Raven Hill, Stranglethorn's trolls.
   level 26
   collect 4306 x60 nearest
-  accept 7793
-  turnin 7793
+  turnin 7793 direct
 
 step A Donation of Mageweave
   tip Mageweave Cloth drops from humanoids level 35 to 50: the Dunemaul ogres of Tanaris, the Hatecrest naga of Feralas, the Shadowforge dwarves of the Badlands.
   level 40
   collect 4338 x60 nearest
-  accept 7794
-  turnin 7794
+  turnin 7794 direct
 
 step A Donation of Runecloth
   tip Runecloth drops from humanoids level 50 and up: the Scourge cultists and Scarlet Crusade in the Plaguelands, the Deadwood furbolgs of Felwood, the Winterfall furbolgs of Winterspring. Keep any Runecloth past the first 60: it all goes to Additional Runecloth later.
   level 50
   collect 14047 x60 nearest
-  accept 7795
-  turnin 7795
+  turnin 7795 direct
 
 step Chillwind Camp: Clear the Way
   zone Western Plaguelands
@@ -444,7 +441,7 @@ step Lakeshire: Solomon again
 
 step Additional Runecloth to Honored
   zone Stormwind City
-  tip Additional Runecloth: 50 reputation for 20 Runecloth, as often as you like. After the four first donations a non-Human stands at Friendly 700 of 6,000, so Honored is 5,300 away: 106 turn-ins, 2,120 Runecloth (Humans start 900 higher: 88 turn-ins; a Skyborne's Exploring the Alliance paid 100, two fewer). The level 52-58 quests above take 23 turn-ins off; every Elwynn hub you did takes 20 to 30 more off. More quest hubs pay Stormwind, in full while they are no more than 5 levels below you: Westfall (about 2,500 in all), Redridge's Lakeshire (about 3,000) and Duskwood's Darkshire (about 2,900). Every city gain also gives a quarter as much to the other three Alliance cities (not counted here). Hand in all your Runecloth at once.
+  tip Additional Runecloth: 50 reputation for 20 Runecloth, as often as you like. After the four first donations a non-Human stands at Friendly 700 of 6,000, so Honored is 5,300 away: 106 turn-ins, 2,120 Runecloth (Humans start 900 higher: 88 turn-ins; a Skyborne's Exploring the Alliance paid 100, two fewer). The level 52-58 quests above take 23 turn-ins off; every Elwynn hub you did takes 20 to 30 more off. More quest hubs pay Stormwind in full at any level in Forever: Westfall (about 2,500 in all), Redridge's Lakeshire (about 3,000) and Duskwood's Darkshire (about 2,900). Every city gain also gives a quarter as much to the other three Alliance cities (not counted here). Hand in all your Runecloth at once.
   collect 14047 x20 optional nearest
   turnin 7796 direct optional
   rep 72 Honored

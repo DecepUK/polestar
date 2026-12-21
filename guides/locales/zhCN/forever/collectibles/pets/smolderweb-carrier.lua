@@ -18,6 +18,8 @@ return {
 	-- {area:1583} Blackrock Spire · {area:254} Blackrock Mountain · {npc:10596} Mother Smolderweb
 	-- plural, as words: Spire Spider Eggs = {item:12530} Spire Spider Egg
 	["Lower {area:1583} is a group of five, level 55-60, inside {area:254}. The Spire Spider Eggs lie around {npc:10596}'s nest in the Skitterweb Tunnels, the spider halls: click them until you have 15 (each gives one to three). Hard-hitting spiderlings can hatch as you loot. By player reports the eggs cannot be looted in a raid group, so keep the party at five or fewer."] = "{area:1583} 下层是位于 {area:254} 内、适合 55-60 级的五人地下城。尖塔蜘蛛卵分布在蛛网隧道蜘蛛大厅内的 {npc:10596} 巢穴周围：持续点击，直到收集到 15 个（每次可获得一至三个）。拾取时可能会孵出伤害很高的小蜘蛛。据玩家报告，团队状态下无法拾取蜘蛛卵，因此队伍人数要保持在五人或以下。",
+	-- {area:1583} Blackrock Spire · {zone:1428} Burning Steppes
+	["Lower {area:1583} ({zone:1428} entrance)"] = "{area:1583}下层（从{zone:1428}进入）",
 
 	-- Step 3: Back to Kibler
 	-- {npc:10260} Kibler

@@ -72,7 +72,9 @@ end
 
 local function updateTarget(world, minimap)
 	local target = Nav.GetTarget()
-	if not target then
+	local J = Nav.journey
+	-- Leave the game's own pin visible and clickable, including Ctrl-click to clear it.
+	if not target or (J and J.IsBlizzardTarget(target)) then
 		Pins.ClearLayer(TARGET)
 		return
 	end
@@ -86,7 +88,8 @@ local function updateTarget(world, minimap)
 	-- the player picked their own), so map and arrow agree.
 	Pins.SetLayer(TARGET, {
 		{ map = target.map, x = target.x, y = target.y, f = target.f, color = color("arrow"), glow = glow, icon = "map:target",
-			pulse = pulse, grow = grow, area = area, tooltip = targetTooltip, priority = 100 },
+			pulse = pulse, grow = grow, area = area, tooltip = targetTooltip, priority = 100,
+			onMinimapClick = J and J.OnMinimapTargetClick },
 	}, { world = world, minimap = minimap, edge = true, scale = scale, minimapAreas = true })
 end
 
@@ -139,27 +142,33 @@ local CHOKE_ICON = {
 
 local function updateRoute(world)
 	local legs, ci
-	if Nav.GetRoute then legs, ci = Nav.GetRoute() end
+	local T = Nav.travel
+	if Nav.GetRoute and not (T and T.CheckingBorder and T.CheckingBorder()) then legs, ci = Nav.GetRoute() end
 	if not (world and legs and #legs > 1) then
 		Pins.ClearLayer(ROUTE)
 		return
 	end
 	local pins = {}
 	for i = ci, #legs - 1 do
-		local to, nextLeg, choke = legs[i].to, legs[i + 1], legs[i].choke
+		local leg, to, nextLeg, choke = legs[i], legs[i].to, legs[i + 1], legs[i].choke
 		local icon = type(choke) == "table" and CHOKE_ICON[choke.kind] or nil
-		local place = icon and choke.name
-		local step = format(L["Travel route, step %s"], i .. "/" .. #legs)
-		pins[#pins + 1] = {
-			c = to.c, wx = to.wx, wy = to.wy, color = color("arrow"), priority = 50,
-			icon = icon or "map:stop", size = not icon and 15 or nil,
-			label = nextLeg.label, step = i,
-			tooltip = function(tip)
-				tip:SetText(nextLeg.label or "")
-				if place then tip:AddLine(place, 1, 1, 1) end
-				tip:AddLine(step, 0.7, 0.7, 0.7)
-			end,
-		}
+		-- Skip cluttered intermediate stop pins on seamless walk-to-walk approach chains
+		-- (keep pins on crossings, lifts, caves, tunnels, passes, docks, flight masters, portals, hearth, and the goal).
+		local quiet = leg.kind == "walk" and nextLeg.kind == "walk" and not icon and leg.step == "chain"
+		if not quiet then
+			local place = icon and choke.name
+			local step = format(L["Travel route, step %s"], i .. "/" .. #legs)
+			pins[#pins + 1] = {
+				c = to.c, wx = to.wx, wy = to.wy, color = color("arrow"), priority = 50,
+				icon = icon or "map:stop", size = not icon and 15 or nil,
+				label = nextLeg.label, step = i,
+				tooltip = function(tip)
+					tip:SetText(nextLeg.label or "")
+					if place then tip:AddLine(place, 1, 1, 1) end
+					tip:AddLine(step, 0.7, 0.7, 0.7)
+				end,
+			}
+		end
 	end
 	Pins.SetLayer(ROUTE, pins, { world = true, minimap = false, scale = 0.9 })
 end
@@ -398,14 +407,15 @@ end
 -- in the accent on the minimap too, so the minimap shows what the lines and
 -- their chime point at. A mark pings once as its line appears (Pins `ping`:
 -- the line's `appeared`; a line coming back has a new one). Set again only
--- when the lines, their colour or the surfaces changed.
+-- when the lines, their colour or the surfaces changed. None with
+-- behavior.whileHerePopups off (the window's panel and the arrow carry them).
 local hereSig = {}
 local function updateHere(world, minimap)
 	local Engine = ns.Engine
 	local all = Engine and Engine.GetWhileHereList and Engine.GetWhileHereList() or {}
 	local target = Nav.GetTarget()
 	local lines = {}
-	for i, v in ipairs(all) do
+	for i, v in ipairs(ns.Get("behavior.whileHerePopups") and all or {}) do
 		if v.map and v.x and v.y and not (target and target.stepIndex == v.step and target.goalIndex == v.index) then
 			lines[#lines + 1] = { v = v, i = i }
 		end
@@ -444,8 +454,8 @@ local function updateHere(world, minimap)
 					if button ~= "LeftButton" then return end
 					if ns.PauseHides("arrow") then
 						Nav.SetTarget(v.map, v.x, v.y, text, v.f)
-					elseif Engine.AimWhileHere then
-						Engine.AimWhileHere(i)
+					elseif Engine.AimWhileHere and Engine.AimWhileHere(i) then
+						Nav.ReleaseTarget()
 					end
 				end,
 			}
@@ -478,10 +488,12 @@ end
 -- own line does while the target is handed to it (Nav/Handoff.lua).
 local function updateTrail(world, minimap)
 	local target = Nav.GetTarget()
+	local T = Nav.travel
 	local lines = ns.RouteLines and ns.RouteLines.Active()
 	-- "Route line on the minimap" off takes the trail off it too; the pin stays.
 	minimap = minimap and ns.Get("nav.minimapRoute") ~= false
-	if lines or Nav.HandedOff() or not (target and ns.Get("nav.trailDots") and (world or minimap)) then
+	if lines or Nav.HandedOff() or (T and T.CheckingBorder and T.CheckingBorder())
+		or not (target and ns.Get("nav.trailDots") and (world or minimap)) then
 		Pins.ClearTrail()
 		return
 	end
@@ -592,7 +604,7 @@ ns.RegisterEvent("PLAYER_REGEN_ENABLED", function()
 end)
 ns.On("POLESTAR_PAUSED", Layers.Update)
 ns.On("SETTING_CHANGED", function(path)
-	if path == "pause.map" or path == "pause" then Layers.Update()
+	if path == "pause.map" or path == "pause" or path == "behavior.whileHerePopups" or path == "behavior" or path == "" then Layers.Update()
 	elseif (path == "ui.shown" or path == "ui") and ns.Get("nav.hidePinsWithGuide") then Layers.Update() end
 end)
 -- The guide window shown or hidden (an instance hide too, ns.GuideShown): the

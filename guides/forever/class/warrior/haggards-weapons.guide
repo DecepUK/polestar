@@ -169,7 +169,9 @@ step A Warrior's Training
 
 step Bartleby
   when !turnedin 1679
+  when !turnedin 1678
   when !turnedin 1684
+  when !turnedin 1683
   zone Stormwind City
   tip Harry Burlguard and Bartleby are in the Pig and Whistle tavern in Old Town; Bartleby is the drunk at the far end of the bar. Bartleby (level 10) hits harder than his level, so start at full health; he gives up at low health instead of dying. If he wins, he disappears for about three minutes: keep the quest and talk to him again when he is back. A Dwarf, Gnome or Night Elf who took A Warrior's Training from Ilsa Corbin instead of their home road is led through Stormwind from here.
   turnin 1638                                 -- Harry Burlguard
@@ -184,7 +186,9 @@ step Bartleby
 
 step Marshal Haggard
   when !turnedin 1679
+  when !turnedin 1678
   when !turnedin 1684
+  when !turnedin 1683
   zone Elwynn Forest
   tip Marshal Haggard's manor stands at the south-east edge of the Eastvale Logging Camp in eastern Elwynn, at the end of a short road that does not join the main one.
   turnin 1666                                 -- Marshal Haggard
@@ -192,12 +196,16 @@ step Marshal Haggard
 
 step Dead-tooth Jack
   when !turnedin 1679
+  when !turnedin 1678
   when !turnedin 1684
+  when !turnedin 1683
   tip Dead-Tooth Jack (level 11) camps in the far south-east of Elwynn. A guard stands beside him and Defias and wolves are spread around the camp (now and then a rarer guard too): clear them one at a time, then kill Jack. He always drops Dead-tooth's Key; open Dead-tooth's Strongbox in the crates by him for Marshal Haggard's Badge. Jack returns 3 minutes after dying, the box 1 minute after opening.
   collect 6783 "Dead-tooth's Key"             -- from Dead-Tooth Jack
   collect 6782 quest 1667.1                   -- Marshal Haggard's Badge, from Dead-tooth's Strongbox
 
 step Back to Marshal Haggard
   when !turnedin 1679
+  when !turnedin 1678
   when !turnedin 1684
+  when !turnedin 1683
   turnin 1667 choose 6979 6983 6980 6985      -- Marshal Haggard

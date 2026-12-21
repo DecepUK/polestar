@@ -48,14 +48,19 @@ return {
 
 	-- Step 6: The skeletal turtle
 	["The skeletal turtle"] = "骷髅海龟",
+	-- {item:12289} Sea Turtle Remains · {npc:10219} Gwennyth Bly'Leggonde
+	-- plural, as words: Darkshore Threshers = {npc:2185} Darkshore Thresher · Thresher Eyes = {item:5412} Thresher Eye
+	["Swim west of the docks for the {item:12289}, and kill Darkshore Threshers in the shallows off the docks for Thresher Eyes before handing in to {npc:10219}."] = "从码头向西游，拾取{item:12289}，再到码头外的浅水区击杀黑海岸蛇颈龙，收集蛇颈龙的眼球，然后找{npc:10219}交任务。",
 	-- {item:12289} Sea Turtle Remains
 	["{item:12289}, on the beach west of the docks; underwater"] = "{item:12289}：位于码头西侧海滩外的水下",
+	-- plural, as words: Thresher Eyes = {item:5412} Thresher Eye
+	["Thresher Eyes; underwater"] = "收集蛇颈龙的眼球，在水下",
 
 	-- Step 7: Plagued bears
 	["Plagued bears"] = "染病的熊",
 	-- {area:442} Auberdine
 	-- plural, as words: Rabid Thistle Bears = {npc:2164} Rabid Thistle Bear
-	["Rabid Thistle Bears roam the hills just east of {area:442}."] = "",
+	["Rabid Thistle Bears roam the hills just east of {area:442}."] = "狂暴蓟熊在{area:442}东边不远处的山丘上游荡。",
 	-- {npc:3701} Tharnariun Treetender
 	-- plural, as words: Rabid Thistle Bears = {npc:2164} Rabid Thistle Bear
 	["the Rabid Thistle Bears nearest {npc:3701}"] = "{npc:3701} 附近的狂暴蓟熊",
@@ -83,7 +88,7 @@ return {
 	-- Step 11: The red crystal
 	["The red crystal"] = "红色水晶",
 	-- {object:175524} Mysterious Red Crystal · {area:447} Ameth'Aran
-	["The {object:175524} sits on a ledge in the mountains east of {area:447}."] = "",
+	["The {object:175524} sits on a ledge in the mountains east of {area:447}."] = "{object:175524}位于{area:447}以东山间的一处岩台上。",
 
 	-- Step 13: Bashal'Aran
 	-- {npc:3650} Asterion · {quest:954} Bashal'Aran · {quest:1001} Buzzbox 411 · {quest:4723} Beached Sea Creature
@@ -108,7 +113,13 @@ return {
 	-- {spell:18960} Teleport: Moonglade
 	["Cast {spell:18960}"] = "施放{spell:18960}",
 
-	-- Step 19: Trial of the Lake
+	-- Step 19: Dendrite Starblaze
+	-- {npc:11802} Dendrite Starblaze · {area:2361} Nighthaven
+	["{npc:11802} stands upstairs in his building in {area:2361}: go up inside, the arrow cannot tell the floors apart."] = "{npc:11802}在{area:2361}他所在建筑的楼上：从室内上去，箭头无法区分楼层。",
+	-- {npc:11802} Dendrite Starblaze
+	["{npc:11802}: the welcome from Sheldras"] = "{npc:11802}：沙德拉斯·月树的问候",
+
+	-- Step 20: Trial of the Lake
 	-- {npc:11802} Dendrite Starblaze · {area:2361} Nighthaven · {area:656} Lake Elune'ara · {area:2362} Shrine of Remulos · {npc:11799} Tajarri · {quest:29} Trial of the Lake · {area:442} Auberdine
 	-- plural, as words: Shrine Baubles = {item:15877} Shrine Bauble
 	["{npc:11802} stands upstairs in his building in {area:2361}: go up inside, the arrow cannot tell the floors apart. Shrine Baubles lie in the containers on the floor of {area:656}, below {area:2361}: take one to the {area:2362} in the north-west, use it there and speak to {npc:11799}. {quest:29} runs on a timer: no teleport or Hearthstone until {npc:11799} has it. Then fly back to {area:442} from {area:2361}."] = "{npc:11802}在{area:2361}他所在建筑的楼上：从室内上去，箭头无法区分楼层。{item:15877}在{area:2361}下方{area:656}湖底的容器里：拿一个到西北方的{area:2362}，在那里使用并与{npc:11799}交谈。{quest:29}有时间限制：在{npc:11799}收下之前，不要传送或使用炉石。然后从{area:2361}飞回{area:442}。",
@@ -121,24 +132,31 @@ return {
 	-- {zone:1439} Darkshore · {zone:1436} Westfall
 	["The half pendants lie in {zone:1439} and {zone:1436}: later on the route"] = "两块吊坠碎片在{zone:1439}和{zone:1436}：在路线后面",
 
-	-- Step 20: Blackwood furbolgs
+	-- Step 21: Moonstalkers on the way
+	["Moonstalkers on the way"] = "沿途的月夜猛虎",
+	-- {area:456} Cliffspring River · {quest:1002} Buzzbox 323
+	["Moonstalkers (14-15) roam the hills of the loop ahead and around the {area:456} at its end: collect their fangs on the way to {quest:1002}."] = "前方沿途的山坡和这段路线终点的{area:456}附近都有月夜猛虎（14-15级）。去找{quest:1002}时，顺路收集它们的牙齿。",
+	-- plural, as words: Moonstalker Fangs = {item:5413} Moonstalker Fang
+	["Moonstalker Fangs"] = "{item:5413}",
+
+	-- Step 22: Blackwood furbolgs
 	["Blackwood furbolgs"] = "黑木熊怪",
 	-- {area:442} Auberdine
 	-- plural, as words: Blackwood Pathfinders = {npc:2167} Blackwood Pathfinder
 	["Blackwood Pathfinders and Windtalkers hold the camp south-east of {area:442}."] = "{npc:2167}和黑木风语者占据着{area:442}东南方的营地。",
 
-	-- Step 21: The Ancient Flame
+	-- Step 23: The Ancient Flame
 	-- {object:16393} Ancient Flame
 	["The {object:16393}"] = "{object:16393}",
 	-- {area:447} Ameth'Aran
 	["The flame burns in the south of {area:447}."] = "火焰在{area:447}南部燃烧。",
 
-	-- Step 22: The red crystal
+	-- Step 24: The red crystal
 	["Back north-east into the mountains to the crystal."] = "向东北回到山里的水晶处。",
 
-	-- Step 23: Cliffspring Falls
+	-- Step 25: Cliffspring Falls
 	-- {area:443} Ruins of Mathystra · {quest:954} Bashal'Aran
-	["Two more beached remains lie on the north shore, near the {area:443} and north of {quest:954}."] = "",
+	["Two more beached remains lie on the north shore, near the {area:443} and north of {quest:954}."] = "北边海岸还有两处搁浅的遗骸，靠近{area:443}，位于{quest:954}以北。",
 	-- {item:12349} Cliffspring River Sample
 	["{item:12349}, at the waterfall"] = "{item:12349}，在瀑布处",
 	-- {item:15845} Filled Cliffspring Falls Sampler
@@ -146,15 +164,16 @@ return {
 	-- {item:12237} Fine Crab Chunks · {npc:2233} Encrusted Tide Crawler · {npc:2235} Reef Crawler
 	["{item:12237} from {npc:2233} and {npc:2235}, by this stop"] = "{item:12237}：掉落自此处附近的{npc:2233}和{npc:2235}",
 
-	-- Step 25: Auberdine
+	-- Step 26: Buzzbox 323
+	-- {quest:1002} Buzzbox 323 · {quest:1003} Buzzbox 525
+	-- plural, as words: Moonstalker Fangs = {item:5413} Moonstalker Fang
+	["{quest:1002} stands on the hill above the falls. Finish any remaining Moonstalker Fangs around the river and take {quest:1003} for the southern loop later."] = "{quest:1002}就在瀑布上方的山坡上。在河边收齐剩下的月夜猛虎的牙齿，再接取“{quest:1003}”，留到稍后往南走时做。",
+
+	-- Step 28: Auberdine
 	-- {item:12347} Filled Cleansing Bowl · {item:12346} Empty Cleansing Bowl · {object:174795} Auberdine Moonwell
 	["{item:12347}: fill the {item:12346} at the {object:174795}"] = "{item:12347}：在{object:174795}装满{item:12346}",
 
-	-- Step 26: Mist's Edge
-	-- plural, as words: Thresher Eyes = {item:5412} Thresher Eye
-	["Thresher Eyes; underwater"] = "收集蛇颈龙的眼球，在水下",
-
-	-- Step 27: The bay wrecks
+	-- Step 29: The bay wrecks
 	["The bay wrecks"] = "海湾沉船",
 	-- {area:442} Auberdine
 	-- plural, as words: Reef Crawlers = {npc:2235} Reef Crawler · Encrusted Tide Crawlers = {npc:2233} Encrusted Tide Crawler
@@ -167,14 +186,6 @@ return {
 	-- plural, as words: Reef Crawlers = {npc:2235} Reef Crawler · Encrusted Tide Crawlers = {npc:2233} Encrusted Tide Crawler
 	["{item:12237} from the Reef Crawlers and Encrusted Tide Crawlers on this shore, if you still need them"] = "{item:12237}：如果还缺，就打这段海岸上的暗礁蟹和硬壳潮行蟹。",
 
-	-- Step 29: Darkshore: kill these as you meet them
-	-- {zone:1439} Darkshore
-	["{zone:1439}: kill these as you meet them"] = "{zone:1439}：沿途击杀以下目标",
-	-- {quest:954} Bashal'Aran · {quest:1002} Buzzbox 323
-	["Moonstalkers prowl the hills between {quest:954} and the tower. {quest:1002} stands on the hill west of the tower."] = "月夜猛虎在{quest:954}和塔之间的山丘上潜行。{quest:1002}立在塔西边的山丘上。",
-	-- plural, as words: Moonstalker Fangs = {item:5413} Moonstalker Fang
-	["Moonstalker Fangs"] = "{item:5413}",
-
 	-- Step 31: Beached Sea Turtle
 	-- {quest:4727} Beached Sea Turtle · {npc:10219} Gwennyth Bly'Leggonde · {area:442} Auberdine
 	["North from the falls to the shore: the {quest:4727} lies on the beach there, for {npc:10219} in {area:442}."] = "从瀑布向北走到海岸，{quest:4727}就在那里的沙滩上，任务交给{area:442}的{npc:10219}。",
@@ -182,10 +193,10 @@ return {
 	-- Step 32: The Tower of Althalaxx
 	-- {npc:3661} Balthule Shadowstrike · {zone:1440} Ashenvale · {npc:3660} Athrikus Narassin
 	-- plural, as words: Dark Strand Fanatics = {npc:2336} Dark Strand Fanatic · Dark Strand Voidcallers = {npc:2337} Dark Strand Voidcaller
-	["East of Buzzbox 323, {npc:3661} hides at the foot of the tower among the Dark Strand Fanatics. Keep his letter for Delgren in {zone:1440}.\nCareful: Dark Strand Voidcallers (28-29) with their voidwalkers and {npc:3660} (31) stand in the tower itself: take the parchments from the Fanatics south of it and keep away from the tower."] = "传声盒323号东边，{npc:3661}躲在塔脚下的暗滩狂热者中间。留着他的信，交给{zone:1440}的净化者德尔格伦。\n小心：暗滩唤魔师（28-29级）带着虚空行者，和{npc:3660}（31级）一起待在塔里：从塔南边的狂热者身上拿羊皮纸，远离那座塔。",
+	["East of Buzzbox 323, {npc:3661} hides at the foot of the tower among the Dark Strand Fanatics. Keep his letter for Delgren in {zone:1440}.\nCareful: Dark Strand Voidcallers (28-29) with their voidwalkers and {npc:3660} (31) stand in the tower itself: stay on the south-western slope below the tower for the Fanatics and keep well away from the upper tower."] = "传声盒323号东边，{npc:3661}藏在塔脚下的暗滩狂热者中间。留着他的信，交给{zone:1440}的净化者德尔格伦。\n小心，塔里有带着虚空行者的暗滩唤魔师（28至29级）和{npc:3660}（31级）。只在塔下西南侧的山坡上击杀暗滩狂热者，远离高处的塔楼。",
 	-- {item:5348} Worn Parchment
 	-- plural, as words: Dark Strand Fanatics = {npc:2336} Dark Strand Fanatic
-	["{item:5348}: Dark Strand Fanatics"] = "{item:5348}：{npc:2336}",
+	["{item:5348}: Dark Strand Fanatics on the south-western base slope"] = "{item:5348}，击杀塔脚西南侧山坡上的暗滩狂热者获得",
 
 	-- Step 33: The cave and the Den Mother
 	-- {npc:6788} Den Mother
@@ -226,6 +237,7 @@ return {
 	-- ["Cast {spell:18960}. {npc:11802} stands upstairs in his building in {area:2361}: go up inside, the arrow cannot tell the floors apart. Learn the flight path there if you do not have it."] = "施放{spell:18960}。{npc:11802}在{area:2361}他所在建筑的楼上：从室内上去，箭头无法区分楼层。如果还没有那里的飞行路线，就去学习。",
 	-- ["Climb the eastern mountains east of {area:447}; the {object:175524} sits on a ledge."] = "爬上{area:447}东边的山脉；{object:175524}位于一处岩架上。",
 	-- ["East of Buzzbox 323, {npc:3661} hides at the foot of the tower among the Dark Strand Fanatics. Keep his letter for Delgren in {zone:1440}."] = "传声盒323号东边，{npc:3661}躲在塔脚下的暗滩狂热者中间。留着他的信，交给{zone:1440}的净化者德尔格伦。",
+	-- ["East of Buzzbox 323, {npc:3661} hides at the foot of the tower among the Dark Strand Fanatics. Keep his letter for Delgren in {zone:1440}.\nCareful: Dark Strand Voidcallers (28-29) with their voidwalkers and {npc:3660} (31) stand in the tower itself: take the parchments from the Fanatics south of it and keep away from the tower."] = "传声盒323号东边，{npc:3661}躲在塔脚下的暗滩狂热者中间。留着他的信，交给{zone:1440}的净化者德尔格伦。\n小心：暗滩唤魔师（28-29级）带着虚空行者，和{npc:3660}（31级）一起待在塔里：从塔南边的狂热者身上拿羊皮纸，远离那座塔。",
 	-- ["Escort her out of the glaive; Therysil takes the turn-in in {zone:1440}"] = "护送她离开主宰之剑；在{zone:1440}交给瑟瑞希尔",
 	-- ["Fine Moonstalker Pelts"] = "{item:5386}",
 	-- ["Follow the coast north-east to the {area:443}. {quest:951} lie among the ruins; Stormscale Myrmidons, Sorceresses and Warriors hold them, and Stormscale Beastmistresses walk the shore."] = "沿海岸向东北到{area:443}。{quest:951}散落在废墟中；雷鳞侍从、雷鳞巫师和雷鳞战士占据着那里，雷鳞兽王在岸边巡逻。",
@@ -241,6 +253,7 @@ return {
 	-- ["Hearth to {area:442}"] = "用炉石返回{area:442}",
 	-- ["Hearthstone on cooldown? Follow the coast road back south."] = "炉石在冷却？沿海岸道路返回南方。",
 	-- ["Moonstalker Sires prowl the woods around the glaive. The {object:10076} and the {object:12666} sit at the bottom of the crater; {npc:3584} stands on its north side."] = "{npc:2237}在主宰之剑周围的树林里潜行。{object:10076}和{object:12666}在陨坑底部；{npc:3584}站在陨坑北侧。",
+	-- ["Moonstalkers prowl the hills between {quest:954} and the tower. {quest:1002} stands on the hill west of the tower."] = "月夜猛虎在{quest:954}和塔之间的山丘上潜行。{quest:1002}立在塔西边的山丘上。",
 	-- ["Night Elves fly from {area:442} to {area:702}; Skyborne take the boat from the {area:442} dock and learn the Rut'theran flight path there. Take the portal up to {npc:4217} in the {area:1658}."] = "暗夜精灵从{area:442}飞往{area:702}；天裔乘{area:442}码头的船前往，并在那里学习鲁瑟兰村的飞行路线。乘传送门上去找{area:1658}的{npc:4217}。",
 	-- ["North along the hills. {npc:3650} waits in the ruins of {quest:954}; Wild Grells and Vile Sprites fill them, Deth'ryll Satyrs the eastern edge. {quest:1001} stands by the road west of the ruins."] = "沿山丘向北。{npc:3650}在{quest:954}的废墟中等候；废墟里满是{npc:2190}和{npc:2189}，东缘是{npc:2212}。{quest:1001}立在废墟西边的路旁。",
 	-- ["North along the hills. {npc:3650} waits in the ruins of {quest:954}; Wild Grells and Vile Sprites fill them, Deth'ryll Satyrs the eastern edge. {quest:1001} stands by the road west of the ruins; a {quest:4723} lies on the shore on the way to him."] = "沿山丘向北。{npc:3650}在{quest:954}的废墟中等候；废墟里满是野生劣魔和恶灵劣魔，东缘是戴瑟雷萨特。{quest:1001}立在废墟西边的路旁；去找它的路上，岸边躺着一只{quest:4723}。",
@@ -273,6 +286,7 @@ return {
 	-- ["{item:15883}: the {object:177790} under the water off the north coast, west of the ruins"] = "{item:15883}：在废墟西边、北部海岸外水下的{object:177790}",
 	-- ["{item:15883}: the {object:177792} under the water off the north coast, west of the ruins"] = "{item:15883}：在废墟西边、北部海岸外水下的{object:177792}",
 	-- ["{item:279279}: Twilight Disciples and Thugs"] = "{item:279279}：暮光信徒和暮光暴徒",
+	-- ["{item:5348}: Dark Strand Fanatics"] = "{item:5348}：{npc:2336}",
 	-- ["{npc:10216}, on the pier: only with {skill:356}"] = "{npc:10216}，在码头上：需要{skill:356}",
 	-- ["{npc:10323} camps on the beach west of the glaive: kill the murlocs at the camp fire; he comes in the third wave with his hound. Three beached remains lie on the beaches south of {area:450}."] = "{npc:10323}在主宰之剑西边的海滩上扎营：击杀营火旁的鱼人；他会在第三波带着猎犬出现。{area:450}南边的海滩上还有三具搁浅的遗骸。",
 	-- ["{npc:10323} camps on the beach west of the glaive: kill the murlocs at the camp fire; he comes in the third wave with his hound. Three beached remains lie on the beaches west and south-west of {area:450}."] = "{npc:10323}在主宰之剑西边的海滩上扎营：击杀营火旁的鱼人；他会在第三波带着猎犬出现。{area:450}西边和西南边的海滩上还有三具搁浅的遗骸。",
@@ -291,4 +305,5 @@ return {
 	-- ["{quest:1003} stands west of the Grove."] = "{quest:1003}立在古树之林西边。",
 	-- ["{quest:87760}: {npc:10219} offers it once all nine beached remains are handed in"] = "{quest:87760}：交齐全部九具搁浅的遗骸后，{npc:10219}会提供这个任务",
 	-- ["{quest:98394} (Night Elves) and the {npc:272054} (Skyborne) wait in southern {area:493}. The three relics lie in the {area:2363}, east of them. Reports from the first weeks say a relic gives no loot while another player is looting it: wait a moment and try again."] = "{quest:98394}（暗夜精灵）和{npc:272054}（天裔）在{area:493}南部等候。三件遗物在它们东边的{area:2363}里。最初几周的报告称：其他玩家正在拾取某件遗物时，你拾取不到东西：稍等片刻再试。",
+	-- ["{zone:1439}: kill these as you meet them"] = "{zone:1439}：沿途击杀以下目标",
 }

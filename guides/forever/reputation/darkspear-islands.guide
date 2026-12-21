@@ -22,16 +22,15 @@ why Forever's new battleground: its gear comes for every bracket from 30, and Ex
 # standing discount). Exalted with either faction is the Legacy Challenge
 # "Master of Darkspear Islands" (one account-wide Legacy Point).
 #
-# Forever's data gives a giver only to the level 30-39 quests (Nizook Boof,
-# Brelinda McFarry, the Warbringer and the Brigadier General); the 40-49,
-# 50-59 and 60 versions have none, so the guide names the same givers for
-# them. Only the 30-39 repeat of the mark quest is in the data (98888, 98896).
-# ASSUMED: the higher brackets have their own repeat at the same 100 (Classic
-# flow for the other battlegrounds; Forever's data has no quest for it).
-# In-game check: the Warbringer at level 60 after Conflict at Darkspear Islands.
-# Brelinda McFarry has no place in Forever's data; her quest text puts her at
-# Northwatch Hold. ASSUMED: beside Bryanna Embreeze (63.4,58.7). In-game
-# check: where she stands.
+# The first-win quests (98906/98907/98908 Horde at Nizook Boof 275276;
+# 98903/98904/98905 Alliance at Brelinda McFarry 275273) and first-mark quests
+# (98887/98889/98891/98893 Horde at the Horde Warbringer 15350;
+# 98895/98897/98899/98901 Alliance at the Alliance Brigadier General 15351)
+# are each one mutually exclusive group: once per character in whichever
+# bracket you first play, not refreshed per bracket. All 8 repeatable mark
+# quests (98888/98890/98892/98894 Horde; 98896/98898/98900/98902 Alliance) and
+# live spawns for Brelinda McFarry (63.33,58.79) and Nizook Boof (65.04,34.91)
+# are in Forever's data.
 # ASSUMED: 3 Marks of Honor for a win and 1 for a loss (Classic flow for the
 # other battlegrounds; a beta report says the same). In-game check: marks
 # after a game.
@@ -43,74 +42,77 @@ why Forever's new battleground: its gear comes for every bracket from 30, and Ex
 # Arathor or Defilers reputation on Forever's quest pages; they have no giver
 # in the data and are left to a note.
 
-step Merchant Coast
+step Merchant Coast: first win
   only Horde
-  when level<40
-  tip The Darkspear Islands lie off the coast of Dustwallow Marsh: 15 against 15, from level 30. Hold the four capture points to gain points, faster the more you hold, and carry the flag from the middle to a base your team holds for more; the first team to 2000 points wins. The sea kills: cross on the bridges. Queue at any battlemaster or step through the portal here at the Merchant Coast, north of Ratchet. Nizook Boof pays 200 reputation for your first win. Forever's Legacy Diplomat perk adds up to 10% to every number in this guide.
-  accept 98906
+  tip The Darkspear Islands lie off the coast of Dustwallow Marsh: 15 against 15, from level 30. Hold the four capture points to gain points, faster the more you hold, and carry the flag from the middle to a base your team holds for more; the first team to 2000 points wins. The sea kills: cross on the bridges. Queue at any battlemaster or step through the portal here at the Merchant Coast, north of Ratchet. Nizook Boof pays 200 reputation for your first win once per character, in whichever level bracket you first play (not once per bracket). Take the version for your bracket. Forever's Legacy Diplomat perk adds up to 10% to every number in this guide.
+  level 50 optional
+  accept 98906 either                  -- 30-39 bracket
+  accept 98907 either                  -- 40-49 bracket
+  accept 98908 either                  -- 50-60 bracket
+
+step Merchant Coast: first win (30-39)
+  only Horde
+  when onquest 98906
   complete 98906                       -- win a Darkspear Islands battleground
   turnin 98906                         -- after a win
 
-step Merchant Coast
+step Merchant Coast: first win (40-49)
   only Horde
-  when level>=40
-  when level<50
-  tip The Darkspear Islands lie off the coast of Dustwallow Marsh: 15 against 15, from level 30. Hold the four capture points to gain points, faster the more you hold, and carry the flag from the middle to a base your team holds for more; the first team to 2000 points wins. The sea kills: cross on the bridges. Queue at any battlemaster or step through the portal here at the Merchant Coast, north of Ratchet. Nizook Boof pays 200 reputation for your first win. Forever's Legacy Diplomat perk adds up to 10% to every number in this guide.
-  level 40
-  accept 98907 npc 275276 @65,35
+  when onquest 98907
   complete 98907                       -- win a Darkspear Islands battleground
-  turnin 98907 npc 275276 @65,35       -- after a win
+  turnin 98907                         -- after a win
 
-step Merchant Coast
+step Merchant Coast: first win (50-60)
   only Horde
-  when level>=50
-  tip The Darkspear Islands lie off the coast of Dustwallow Marsh: 15 against 15, from level 30. Hold the four capture points to gain points, faster the more you hold, and carry the flag from the middle to a base your team holds for more; the first team to 2000 points wins. The sea kills: cross on the bridges. Queue at any battlemaster or step through the portal here at the Merchant Coast, north of Ratchet. Nizook Boof pays 200 reputation for your first win. Forever's Legacy Diplomat perk adds up to 10% to every number in this guide.
-  level 50
-  accept 98908 npc 275276 @65,35
+  when onquest 98908
   complete 98908                       -- win a Darkspear Islands battleground
-  turnin 98908 npc 275276 @65,35       -- after a win
+  turnin 98908                         -- after a win
 
-step Horde Warbringer
+step Horde Warbringer: first marks
   only Horde
-  when level<40
-  tip The Horde Warbringer pays 150 reputation for 3 Darkspear Islands Marks of Honor the first time (Conflict at Darkspear Islands), then 100 for every 3 more. One stands here at the Merchant Coast, beside the portal; others at Mor'shan in the north of the Barrens, in Orgrimmar, Thunder Bluff and the Undercity, at Hammerfall and by the Alterac Valley gate. Forever's PvP gear also costs Marks of Honor along with honor: decide what you want before you hand them in. You can carry at most 30 Darkspear Islands marks: hand in or spend them before you reach that.
-  accept 98887
-  collect 274895 x3 quest 98887.1 @65,35  -- Darkspear Islands Marks of Honor: play games
+  tip The Horde Warbringer pays 150 reputation for 3 Darkspear Islands Marks of Honor once per character (Conflict at Darkspear Islands: take the version for your level bracket; all brackets share one completion), then 100 for every 3 more. Forever's PvP gear also costs Marks of Honor along with honor: decide what you want before you hand them in. You can carry at most 30 Darkspear Islands marks: hand in or spend them before you reach that.
+  level 60 optional
+  accept 98887 either                  -- 30-39 bracket
+  accept 98889 either                  -- 40-49 bracket
+  accept 98891 either                  -- 50-59 bracket
+  accept 98893 either                  -- level 60 bracket
+
+step Horde Warbringer (30-39)
+  only Horde
+  when onquest 98887
+  tip The Horde Warbringer pays 150 reputation for 3 Darkspear Islands Marks of Honor once per character (Conflict at Darkspear Islands), then 100 for every 3 more. One stands here at the Merchant Coast, beside the portal; others at Mor'shan in the north of the Barrens, in Orgrimmar, Thunder Bluff and the Undercity, at Hammerfall and by the Alterac Valley gate. You can carry at most 30 Darkspear Islands marks.
+  collect 274895 x3 quest 98887.1 @65.0,34.9  -- Queue for the Darkspear Islands battleground: earn 3 Darkspear Islands Marks of Honor
   turnin 98887
 
-step Horde Warbringer
+step Horde Warbringer (40-49)
   only Horde
-  when level>=40
-  when level<50
-  tip The Horde Warbringer pays 150 reputation for 3 Darkspear Islands Marks of Honor the first time in each bracket (Conflict at Darkspear Islands), then keeps taking 3 more. One stands here at the Merchant Coast, beside the portal; others at Mor'shan in the north of the Barrens and in Orgrimmar. Forever's PvP gear also costs Marks of Honor along with honor: decide what you want before you hand them in. You can carry at most 30 Darkspear Islands marks.
-  level 40
-  accept 98889 npc 15350
-  collect 274895 x3 quest 98889.1 @65,35  -- Darkspear Islands Marks of Honor: play games
-  turnin 98889 npc 15350
+  when onquest 98889
+  tip The Horde Warbringer pays 150 reputation for 3 Darkspear Islands Marks of Honor once per character (Conflict at Darkspear Islands), then 100 for every 3 more. One stands here at the Merchant Coast, beside the portal; others at Mor'shan in the north of the Barrens and in Orgrimmar. You can carry at most 30 Darkspear Islands marks.
+  collect 274895 x3 quest 98889.1 @65.0,34.9  -- Queue for the Darkspear Islands battleground: earn 3 Darkspear Islands Marks of Honor
+  turnin 98889
 
-step Horde Warbringer
+step Horde Warbringer (50-59)
   only Horde
-  when level>=50
-  when level<60
-  tip The Horde Warbringer pays 150 reputation for 3 Darkspear Islands Marks of Honor the first time in each bracket (Conflict at Darkspear Islands), then keeps taking 3 more. One stands here at the Merchant Coast, beside the portal; others at Mor'shan in the north of the Barrens and in Orgrimmar. Forever's PvP gear also costs Marks of Honor along with honor: decide what you want before you hand them in. You can carry at most 30 Darkspear Islands marks.
-  level 50
-  accept 98891 npc 15350
-  collect 274895 x3 quest 98891.1 @65,35  -- Darkspear Islands Marks of Honor: play games
-  turnin 98891 npc 15350
+  when onquest 98891
+  tip The Horde Warbringer pays 150 reputation for 3 Darkspear Islands Marks of Honor once per character (Conflict at Darkspear Islands), then 100 for every 3 more. One stands here at the Merchant Coast, beside the portal; others at Mor'shan in the north of the Barrens and in Orgrimmar. You can carry at most 30 Darkspear Islands marks.
+  collect 274895 x3 quest 98891.1 @65.0,34.9  -- Queue for the Darkspear Islands battleground: earn 3 Darkspear Islands Marks of Honor
+  turnin 98891
 
-step Horde Warbringer
+step Horde Warbringer (60)
   only Horde
-  when level>=60
-  tip The Horde Warbringer pays 150 reputation for 3 Darkspear Islands Marks of Honor the first time in each bracket (Conflict at Darkspear Islands), then keeps taking 3 more. One stands here at the Merchant Coast, beside the portal; others at Mor'shan in the north of the Barrens and in Orgrimmar. Forever's PvP gear also costs Marks of Honor along with honor: decide what you want before you hand them in. You can carry at most 30 Darkspear Islands marks.
-  level 60
-  accept 98893 npc 15350
-  collect 274895 x3 quest 98893.1 @65,35  -- Darkspear Islands Marks of Honor: play games
-  turnin 98893 npc 15350
+  when onquest 98893
+  tip The Horde Warbringer pays 150 reputation for 3 Darkspear Islands Marks of Honor once per character (Conflict at Darkspear Islands), then 100 for every 3 more. One stands here at the Merchant Coast, beside the portal; others at Mor'shan in the north of the Barrens and in Orgrimmar. You can carry at most 30 Darkspear Islands marks.
+  collect 274895 x3 quest 98893.1 @65.0,34.9  -- Queue for the Darkspear Islands battleground: earn 3 Darkspear Islands Marks of Honor
+  turnin 98893
 
 step Darkspear Raiders to Friendly
   only Horde
-  tip Neutral to Friendly is 3000 reputation. Forever has not said how much a game pays by itself; the sure part is the Warbringer's 100 for every 3 marks, which is one win, so at most 30 wins from Neutral even before the games' own reputation. Each new bracket (40, 50, 60) brings a new first win for Nizook Boof (200) and a new first mark quest (150).
+  tip Neutral to Friendly is 3000 reputation. Forever has not said how much a game pays by itself; the sure part is the Warbringer's 100 for every 3 marks, which is one win, so at most 30 wins from Neutral even before the games' own reputation. The first-win quest for Nizook Boof (200) and the first-mark quest for the Warbringer (150) are once per character across all brackets; after your first mark turn-in, hand in the repeatable Conflict at Darkspear Islands quest for your bracket as often as you like.
   talk 15350 optional                  -- Horde Warbringer: Conflict at Darkspear Islands again, 100 for 3 marks
+  turnin 98888 direct optional         -- repeatable (30-39): 100 for 3 marks
+  turnin 98890 direct optional         -- repeatable (40-49): 100 for 3 marks
+  turnin 98892 direct optional         -- repeatable (50-59): 100 for 3 marks
+  turnin 98894 direct optional         -- repeatable (60): 100 for 3 marks
   rep 2798 Friendly
 
 step Darkspear Raiders to Honored
@@ -139,82 +141,87 @@ step Creeg Bothunk
   tip Exalted gives the Legacy Point "Master of Darkspear Islands" and opens the epics: gloves in plate, mail, leather and cloth for levels 50 and 60 (Raider Gauntlets, Gloves, Handguards and Handwraps, 3g94s to 15g16s) and level 60 shoulders in every armor type (Darkspear Pauldrons, Shoulders, Spaulders, Mantle, Epaulets, Shoulderpads and Shoulderguards, 9g44s to 16g86s). The Darkspear Battle Tabard comes from a short questline that Exalted opens here.
   talk 263570                          -- Creeg Bothunk: Exalted rewards
 
-step Northwatch Hold
+step Northwatch Hold: first win
   only Alliance
   zone The Barrens
-  when level<40
-  tip The Darkspear Islands lie off the coast of Dustwallow Marsh: 15 against 15, from level 30. Hold the four capture points to gain points, faster the more you hold, and carry the flag from the middle to a base your team holds for more; the first team to 2000 points wins. The sea kills: cross on the bridges. Queue at any battlemaster or step through the portal here at Northwatch Hold, south of Ratchet. Brelinda McFarry pays 200 reputation for your first win. Forever's Legacy Diplomat perk adds up to 10% to every number in this guide.
-  accept 98903 @63.4,58.7
+  tip The Darkspear Islands lie off the coast of Dustwallow Marsh: 15 against 15, from level 30. Hold the four capture points to gain points, faster the more you hold, and carry the flag from the middle to a base your team holds for more; the first team to 2000 points wins. The sea kills: cross on the bridges. Queue at any battlemaster or step through the portal here at Northwatch Hold, south of Ratchet. Brelinda McFarry pays 200 reputation for your first win once per character, in whichever level bracket you first play (not once per bracket). Take the version for your bracket. Forever's Legacy Diplomat perk adds up to 10% to every number in this guide.
+  level 50 optional
+  accept 98903 either                  -- 30-39 bracket
+  accept 98904 either                  -- 40-49 bracket
+  accept 98905 either                  -- 50-60 bracket
+
+step Northwatch Hold: first win (30-39)
+  only Alliance
+  zone The Barrens
+  when onquest 98903
   complete 98903                       -- win a Darkspear Islands battleground
-  turnin 98903 @63.4,58.7              -- after a win
+  turnin 98903                         -- after a win
 
-step Northwatch Hold
+step Northwatch Hold: first win (40-49)
   only Alliance
   zone The Barrens
-  when level>=40
-  when level<50
-  tip The Darkspear Islands lie off the coast of Dustwallow Marsh: 15 against 15, from level 30. Hold the four capture points to gain points, faster the more you hold, and carry the flag from the middle to a base your team holds for more; the first team to 2000 points wins. The sea kills: cross on the bridges. Queue at any battlemaster or step through the portal here at Northwatch Hold, south of Ratchet. Brelinda McFarry pays 200 reputation for your first win. Forever's Legacy Diplomat perk adds up to 10% to every number in this guide.
-  level 40
-  accept 98904 npc 275273 @63.4,58.7
+  when onquest 98904
   complete 98904                       -- win a Darkspear Islands battleground
-  turnin 98904 npc 275273 @63.4,58.7   -- after a win
+  turnin 98904                         -- after a win
 
-step Northwatch Hold
+step Northwatch Hold: first win (50-60)
   only Alliance
   zone The Barrens
-  when level>=50
-  tip The Darkspear Islands lie off the coast of Dustwallow Marsh: 15 against 15, from level 30. Hold the four capture points to gain points, faster the more you hold, and carry the flag from the middle to a base your team holds for more; the first team to 2000 points wins. The sea kills: cross on the bridges. Queue at any battlemaster or step through the portal here at Northwatch Hold, south of Ratchet. Brelinda McFarry pays 200 reputation for your first win. Forever's Legacy Diplomat perk adds up to 10% to every number in this guide.
-  level 50
-  accept 98905 npc 275273 @63.4,58.7
+  when onquest 98905
   complete 98905                       -- win a Darkspear Islands battleground
-  turnin 98905 npc 275273 @63.4,58.7   -- after a win
+  turnin 98905                         -- after a win
 
-step Alliance Brigadier General
+step Alliance Brigadier General: first marks
   only Alliance
   zone The Barrens
-  when level<40
-  tip The Alliance Brigadier General pays 150 reputation for 3 Darkspear Islands Marks of Honor the first time (Darkspear Islands Clash), then 100 for every 3 more. One stands here at Northwatch Hold, beside the portal; others in Stormwind, Ironforge and Darnassus, at Silverwing Grove in southern Ashenvale, at Refuge Pointe in the Arathi Highlands and at both gates of Alterac Valley. Forever's PvP gear also costs Marks of Honor along with honor: decide what you want before you hand them in. You can carry at most 30 Darkspear Islands marks: hand in or spend them before you reach that.
-  accept 98895
-  collect 274895 x3 quest 98895.1 map 1413 @63.4,58.7  -- Darkspear Islands Marks of Honor: play games
+  tip The Alliance Brigadier General pays 150 reputation for 3 Darkspear Islands Marks of Honor once per character (Darkspear Islands Clash: take the version for your level bracket; all brackets share one completion), then 100 for every 3 more. Forever's PvP gear also costs Marks of Honor along with honor: decide what you want before you hand them in. You can carry at most 30 Darkspear Islands marks: hand in or spend them before you reach that.
+  level 60 optional
+  accept 98895 either                  -- 30-39 bracket
+  accept 98897 either                  -- 40-49 bracket
+  accept 98899 either                  -- 50-59 bracket
+  accept 98901 either                  -- level 60 bracket
+
+step Alliance Brigadier General (30-39)
+  only Alliance
+  zone The Barrens
+  when onquest 98895
+  tip The Alliance Brigadier General pays 150 reputation for 3 Darkspear Islands Marks of Honor once per character (Darkspear Islands Clash), then 100 for every 3 more. One stands here at Northwatch Hold, beside the portal; others in Stormwind, Ironforge and Darnassus, at Silverwing Grove in southern Ashenvale, at Refuge Pointe in the Arathi Highlands and at both gates of Alterac Valley. You can carry at most 30 Darkspear Islands marks.
+  collect 274895 x3 quest 98895.1 map 1413 @63.3,58.8 live  -- Queue for the Darkspear Islands battleground: earn 3 Darkspear Islands Marks of Honor
   turnin 98895
 
-step Alliance Brigadier General
+step Alliance Brigadier General (40-49)
   only Alliance
   zone The Barrens
-  when level>=40
-  when level<50
-  tip The Alliance Brigadier General pays 150 reputation for 3 Darkspear Islands Marks of Honor the first time in each bracket (Darkspear Islands Clash), then keeps taking 3 more. One stands here at Northwatch Hold, beside the portal; others in Stormwind, Ironforge and Darnassus, at Silverwing Grove in southern Ashenvale and at Refuge Pointe. Forever's PvP gear also costs Marks of Honor along with honor: decide what you want before you hand them in. You can carry at most 30 Darkspear Islands marks.
-  level 40
-  accept 98897 npc 15351
-  collect 274895 x3 quest 98897.1 map 1413 @63.4,58.7  -- Darkspear Islands Marks of Honor: play games
-  turnin 98897 npc 15351
+  when onquest 98897
+  tip The Alliance Brigadier General pays 150 reputation for 3 Darkspear Islands Marks of Honor once per character (Darkspear Islands Clash), then 100 for every 3 more. One stands here at Northwatch Hold, beside the portal; others in Stormwind, Ironforge and Darnassus, at Silverwing Grove in southern Ashenvale and at Refuge Pointe. You can carry at most 30 Darkspear Islands marks.
+  collect 274895 x3 quest 98897.1 map 1413 @63.3,58.8 live  -- Queue for the Darkspear Islands battleground: earn 3 Darkspear Islands Marks of Honor
+  turnin 98897
 
-step Alliance Brigadier General
+step Alliance Brigadier General (50-59)
   only Alliance
   zone The Barrens
-  when level>=50
-  when level<60
-  tip The Alliance Brigadier General pays 150 reputation for 3 Darkspear Islands Marks of Honor the first time in each bracket (Darkspear Islands Clash), then keeps taking 3 more. One stands here at Northwatch Hold, beside the portal; others in Stormwind, Ironforge and Darnassus, at Silverwing Grove in southern Ashenvale and at Refuge Pointe. Forever's PvP gear also costs Marks of Honor along with honor: decide what you want before you hand them in. You can carry at most 30 Darkspear Islands marks.
-  level 50
-  accept 98899 npc 15351
-  collect 274895 x3 quest 98899.1 map 1413 @63.4,58.7  -- Darkspear Islands Marks of Honor: play games
-  turnin 98899 npc 15351
+  when onquest 98899
+  tip The Alliance Brigadier General pays 150 reputation for 3 Darkspear Islands Marks of Honor once per character (Darkspear Islands Clash), then 100 for every 3 more. One stands here at Northwatch Hold, beside the portal; others in Stormwind, Ironforge and Darnassus, at Silverwing Grove in southern Ashenvale and at Refuge Pointe. You can carry at most 30 Darkspear Islands marks.
+  collect 274895 x3 quest 98899.1 map 1413 @63.3,58.8 live  -- Queue for the Darkspear Islands battleground: earn 3 Darkspear Islands Marks of Honor
+  turnin 98899
 
-step Alliance Brigadier General
+step Alliance Brigadier General (60)
   only Alliance
   zone The Barrens
-  when level>=60
-  tip The Alliance Brigadier General pays 150 reputation for 3 Darkspear Islands Marks of Honor the first time in each bracket (Darkspear Islands Clash), then keeps taking 3 more. One stands here at Northwatch Hold, beside the portal; others in Stormwind, Ironforge and Darnassus, at Silverwing Grove in southern Ashenvale and at Refuge Pointe. Forever's PvP gear also costs Marks of Honor along with honor: decide what you want before you hand them in. You can carry at most 30 Darkspear Islands marks.
-  level 60
-  accept 98901 npc 15351
-  collect 274895 x3 quest 98901.1 map 1413 @63.4,58.7  -- Darkspear Islands Marks of Honor: play games
-  turnin 98901 npc 15351
+  when onquest 98901
+  tip The Alliance Brigadier General pays 150 reputation for 3 Darkspear Islands Marks of Honor once per character (Darkspear Islands Clash), then 100 for every 3 more. One stands here at Northwatch Hold, beside the portal; others in Stormwind, Ironforge and Darnassus, at Silverwing Grove in southern Ashenvale and at Refuge Pointe. You can carry at most 30 Darkspear Islands marks.
+  collect 274895 x3 quest 98901.1 map 1413 @63.3,58.8 live  -- Queue for the Darkspear Islands battleground: earn 3 Darkspear Islands Marks of Honor
+  turnin 98901
 
 step Theramore Expeditionary Force to Friendly
   only Alliance
   zone The Barrens
-  tip Neutral to Friendly is 3000 reputation. Forever has not said how much a game pays by itself; the sure part is the Brigadier General's 100 for every 3 marks, which is one win, so at most 30 wins from Neutral even before the games' own reputation. Each new bracket (40, 50, 60) brings a new first win for Brelinda McFarry (200) and a new first mark quest (150).
+  tip Neutral to Friendly is 3000 reputation. Forever has not said how much a game pays by itself; the sure part is the Brigadier General's 100 for every 3 marks, which is one win, so at most 30 wins from Neutral even before the games' own reputation. The first-win quest for Brelinda McFarry (200) and the first-mark quest for the Brigadier General (150) are once per character across all brackets; after your first mark turn-in, hand in the repeatable Darkspear Islands Clash quest for your bracket as often as you like.
   talk 15351 optional                  -- Alliance Brigadier General: Darkspear Islands Clash again, 100 for 3 marks
+  turnin 98896 direct optional         -- repeatable (30-39): 100 for 3 marks
+  turnin 98898 direct optional         -- repeatable (40-49): 100 for 3 marks
+  turnin 98900 direct optional         -- repeatable (50-59): 100 for 3 marks
+  turnin 98902 direct optional         -- repeatable (60): 100 for 3 marks
   rep 2799 Friendly
 
 step Theramore Expeditionary Force to Honored

@@ -13,6 +13,9 @@
 --     icon (a flight master, a dungeon entrance), except Polestar's own
 --     clickable pins, which keep their clicks. Shift- or Alt-clicking the
 --     planned spot again lets it go: the arrow returns to the guide.
+--   * Follow the game's user waypoint (nav.followBlizzard). Blizzard and
+--     OpenMap handle Ctrl-click on the world map. The minimap only pings,
+--     so Ctrl-click there can still plan a temporary trip like Shift-click.
 --   * Polestar.Nav.API, for other addons (docs/ARCHITECTURE.md, "Nav API").
 --     Points are a uiMapID and x, y as 0-1 fractions, as TomTom and C_Map take them.
 --       API.Estimate(fromMap, fromX, fromY, toMap, toX, toY) -> seconds | nil, reason
@@ -67,6 +70,7 @@ Nav.journey = Journey
 
 ns.RegisterDefaults("nav", {
 	mapPlan = true,
+	followBlizzard = false,
 	answerTomTom = false, -- the stand-in has methods only: an addon reading TomTom.db would error
 	followTomTom = false,
 })
@@ -123,9 +127,9 @@ end
 -- end cannot be placed, or across continents without the planner. `budgeted`
 -- (the public API only) may answer nil, "busy": the planner's frame budget is
 -- spent, and no straight line stands in for it (second review P2).
-function Journey.Estimate(from, to, budgeted)
+function Journey.Estimate(from, to, budgeted, noHearth)
 	if Nav.EstimateTravel then
-		local s, why = Nav.EstimateTravel(from, to, budgeted)
+		local s, why = Nav.EstimateTravel(from, to, budgeted, noHearth)
 		if s then return s end
 		if why == "busy" then return nil, "busy" end
 	end
@@ -180,7 +184,7 @@ function Journey.OnMapClick(map, x, y, label)
 	return Journey.PlanTo(map, x, y, label)
 end
 
--- A Shift-click on the minimap, at (dNorth, dWest) yards from the player.
+-- A click on the minimap, at (dNorth, dWest) yards from the player.
 function Journey.OnMinimapClick(dNorth, dWest, radius)
 	local C = ns.Compat
 	local pc, px, py = C.GetPlayerWorldPosition()
@@ -313,14 +317,25 @@ local function onGlobalMouseDown(_, button)
 	Journey.OnMapClick(mapID, x * 100, y * 100, name)
 end
 
+local function minimapCtrl()
+	return ns.Get("nav.followBlizzard") and IsControlKeyDown() and not IsShiftKeyDown() and not IsAltKeyDown() and not chatOpen()
+end
+
+-- A minimap pin takes its own mouse-up. The world pin keeps its Shift-click filter.
+function Journey.OnMinimapTargetClick(button)
+	if button == "LeftButton" and planning() and minimapCtrl() and Nav.IsOverride() then
+		Nav.ReleaseTarget()
+	end
+end
+
 -- The stock handler still pings the spot, which shows your group too.
 local function onMinimapUp(_, button)
-	if button ~= "LeftButton" or not planning() or not IsShiftKeyDown() then return end
+	if button ~= "LeftButton" or not planning() or not (IsShiftKeyDown() or minimapCtrl()) then return end
 	local P = ns.Pins
 	if not (P and P.MinimapCursor) then return end
 	local dNorth, dWest = P.MinimapCursor()
 	local radius = P.MinimapView()
-	if leftToShortestPath(function() Journey.OnMinimapClick(dNorth, dWest, radius) end) then return end
+	if IsShiftKeyDown() and leftToShortestPath(function() Journey.OnMinimapClick(dNorth, dWest, radius) end) then return end
 	Journey.OnMinimapClick(dNorth, dWest, radius)
 end
 
@@ -438,13 +453,14 @@ end
 -- not a stop: the leg after it is, so a follower's pin does not hop between
 -- path nodes as the route is planned again.
 local function stopAhead(t)
+	local T = Nav.travel
+	if T and T.CheckingBorder and T.CheckingBorder() then return nil end
 	local legs, ci = Nav.GetRoute()
 	if not (legs and ci) then return nil end
 	while ci < #legs and legs[ci].via do ci = ci + 1 end
 	local leg = ci < #legs and legs[ci]
 	local to = leg and leg.to
 	if not (to and to.c and to.wx and to.wy) then return nil end
-	local T = Nav.travel
 	local zone = T and T.ZoneOf and T.ZoneOf(to.map, to.c, to.wx, to.wy)
 	for _, map in ipairs({ to.map or false, zone or false, t.map }) do
 		local x, y = onMap(map, to.c, to.wx, to.wy)
@@ -495,6 +511,8 @@ local function any(field)
 end
 
 function Nav.FollowerPins() return any("pin") end
+-- Another addon follows the target: hiding Polestar leaves its way working (Nav.Idle).
+function Nav.Followed() return next(followers) ~= nil end
 function Nav.FollowerShows() return any("shows") end
 
 -- The arrow's samples (Nav.Sample) are what follow the player's floor
@@ -730,30 +748,73 @@ end
 
 local hooked      -- the TomTom table hooked
 local following   -- the TomTom waypoint the arrow follows
+local followMap, followX, followY, followTitle -- snapshot of `following`
 local restored    -- the arrow's waypoint before the world was up
+local crazyUid    -- TomTom's current non-Polestar CrazyArrow waypoint
 local live = false
 local fromTomTom = false -- true while a followed waypoint is being set as the target
 
+local function releaseFollowed()
+	if owned and owned.owner == OWNER and Nav.GetOverride() == owned.target then
+		owned = nil
+		Nav.ReleaseTarget()
+		return
+	end
+	API.Cancel(OWNER)
+end
+
+local function clearFollowedState()
+	following, followMap, followX, followY, followTitle = nil, nil, nil, nil, nil
+end
+
+local function unfollow(uid, all)
+	if all then
+		restored, crazyUid = nil, nil
+		if following ~= nil then
+			clearFollowedState()
+			releaseFollowed()
+		end
+		return
+	end
+	if uid == nil then return end
+	if uid == restored then restored = nil end
+	if uid == crazyUid then crazyUid = nil end
+	if uid == following then
+		clearFollowedState()
+		releaseFollowed()
+	end
+end
+
 local function follow(uid)
+	if uid == nil then
+		unfollow(nil, true)
+		return
+	end
 	if type(uid) ~= "table" or uid.corpse or uid.from == "Polestar" then return end
+	crazyUid = uid
 	if not live then
 		restored = uid
 		return
 	end
 	if not ns.Get("nav.followTomTom") then return end
+	local rawMap, rawX, rawY = uid[1], uid[2], uid[3]
+	local title = type(uid.title) == "string" and uid.title or nil
 	local _, owner = API.Active()
-	if uid == following and owner == OWNER then return end
+	local ours = owner == OWNER or (owned ~= nil and owned.owner == OWNER and Nav.GetOverride() == owned.target)
+	if uid == following and ours and followMap == rawMap and followX == rawX and followY == rawY and followTitle == title then
+		return
+	end
+	local map, x, y = rawMap, rawX, rawY
+	if mapID(rawMap) and fraction(rawX) and fraction(rawY) then
+		local zm, zx, zy = Journey.ZonePoint(rawMap, rawX * 100, rawY * 100)
+		if zm and zm ~= rawMap then map, x, y = zm, zx / 100, zy / 100 end
+	end
 	fromTomTom = true
-	local ok = API.Navigate(OWNER, uid[1], uid[2], uid[3], type(uid.title) == "string" and uid.title or nil)
+	local ok = API.Navigate(OWNER, map, x, y, title)
 	fromTomTom = false
-	if ok then following = uid end
-end
-
-local function unfollow(uid)
-	if uid == restored then restored = nil end
-	if uid ~= nil and uid == following then
-		following = nil
-		API.Cancel(OWNER)
+	if ok then
+		following, followMap, followX, followY, followTitle = uid, rawMap, rawX, rawY, title
+		restored = nil
 	end
 end
 
@@ -766,30 +827,106 @@ end
 
 function Journey.RefreshTomTomFollow()
 	local T = TomTom
-	if not hooked and type(T) == "table" and T ~= shim and type(T.SetCrazyArrow) == "function"
+	if hooked ~= T and type(T) == "table" and T ~= shim and type(T.SetCrazyArrow) == "function"
 		and type(T.RemoveWaypoint) == "function" then
 		hooked = T
-		hooksecurefunc(T, "SetCrazyArrow", function(_, uid) follow(uid) end)
-		hooksecurefunc(T, "RemoveWaypoint", function(_, uid) unfollow(uid) end)
+		hooksecurefunc(T, "SetCrazyArrow", ns.Hook("hook SetCrazyArrow Journey", function(_, uid) follow(uid) end))
+		hooksecurefunc(T, "RemoveWaypoint", ns.Hook("hook RemoveWaypoint Journey", function(_, uid) unfollow(uid) end))
 		if type(T.ClearWaypoint) == "function" then
-			hooksecurefunc(T, "ClearWaypoint", function(_, uid) unfollow(uid) end)
+			hooksecurefunc(T, "ClearWaypoint", ns.Hook("hook ClearWaypoint Journey", function(_, uid) unfollow(uid) end))
+		end
+		if type(T.ClearAllWaypoints) == "function" then
+			hooksecurefunc(T, "ClearAllWaypoints", ns.Hook("hook ClearAllWaypoints Journey", function() unfollow(nil, true) end))
 		end
 	end
-	if not ns.Get("nav.followTomTom") then unfollow(following) end
+	if not ns.Get("nav.followTomTom") then
+		if following ~= nil then
+			clearFollowedState()
+			releaseFollowed()
+		end
+		return
+	end
+	if live and type(T) == "table" and T ~= shim and not Nav.IsOverride() then
+		local uid = crazyUid or (type(T.GetCurrentWaypoint) == "function" and T:GetCurrentWaypoint())
+		if type(uid) == "table" and not uid.corpse and uid.from ~= "Polestar" then
+			local valid = T.IsValidWaypoint
+			if type(valid) ~= "function" or valid(T, uid) then follow(uid) end
+		end
+	end
 end
+
+---------------------------------------------------------------------------
+-- The game's one user waypoint. USER_WAYPOINT_UPDATED has no payload and
+-- can fire inside a bridge's write. Read the final point next frame, after
+-- the bridge has recorded ownership and OpenMap has finished placing it.
+---------------------------------------------------------------------------
+
+local blizzard -- last pin's map and fractions, plus the exact override we set
+local pendingPin
+
+-- SetTarget notifies layers and bridges before Navigate returns the target
+-- (nil while setting it, false for a pin we left to a newer pick).
+function Journey.IsBlizzardTarget(target)
+	return blizzard ~= nil and (blizzard.target == nil or blizzard.target == target)
+end
+
+local function releaseBlizzard()
+	local old = blizzard
+	blizzard = nil
+	if old and old.target and Nav.GetOverride() == old.target then Nav.ReleaseTarget() end
+end
+
+local function readPin()
+	local before = pendingPin and pendingPin.pick
+	pendingPin = nil
+	if not ns.Get("nav.followBlizzard") then return releaseBlizzard() end
+	local B = Nav.bridges
+	local map, x, y = B.UserWaypoint()
+	if map == false then return end -- unavailable or unreadable
+	if not map or B.OwnsPin() then return releaseBlizzard() end
+	if Nav.HandedOff() or Nav.FollowerPins() then return end
+	-- A repeated notification must not take the arrow back from a newer pick.
+	if blizzard and blizzard.map == map and blizzard.x == x and blizzard.y == y then return end
+	if not (mapID(map) and fraction(x) and fraction(y)) then return end
+	local m, a, b = Journey.ZonePoint(map, x * 100, y * 100)
+	if not m then return releaseBlizzard() end
+	-- A restored TomTom waypoint or a newer pick in the same frame has priority.
+	blizzard = { map = map, x = x, y = y }
+	if Nav.GetOverride() ~= before then
+		blizzard.target = false
+		return
+	end
+	if API.Navigate("Blizzard", m, a / 100, b / 100, spotLabel(m, a, b)) then
+		blizzard.target = owned.target
+		blizzard.target.mine = true
+	else
+		blizzard = nil
+	end
+end
+
+local function queuePin()
+	if not live or not (blizzard or ns.Get("nav.followBlizzard")) then return end
+	if not pendingPin then
+		pendingPin = {}
+		ns.After(0, readPin)
+	end
+	pendingPin.pick = Nav.GetOverride()
+end
+local pinEvent = ns.RegisterEvent("USER_WAYPOINT_UPDATED", queuePin)
 
 -- One frame after the world is up, the arrow's restored waypoint is followed.
 local function worldUp()
 	ns.UnregisterEvent("PLAYER_ENTERING_WORLD", worldUp)
 	ns.After(0, function()
 		live = true
-		local uid = restored
+		local uid = restored or crazyUid or (hooked and type(hooked.GetCurrentWaypoint) == "function" and hooked:GetCurrentWaypoint())
 		restored = nil
 		local T = hooked
-		if uid and T and not Nav.IsOverride() then
+		if type(uid) == "table" and T and not Nav.IsOverride() then
 			local valid = T.IsValidWaypoint
 			if type(valid) ~= "function" or valid(T, uid) then follow(uid) end
 		end
+		if pinEvent then readPin() end
 	end)
 end
 ns.RegisterEvent("PLAYER_ENTERING_WORLD", worldUp)
@@ -810,18 +947,26 @@ local function zoneList()
 	if zones then return zones end
 	local found = {}
 	if C_Map and C_Map.GetBestMapForUnit and C_Map.GetMapInfo and C_Map.GetMapChildrenInfo then
-		local root = C_Map.GetBestMapForUnit("player")
-		local info = root and C_Map.GetMapInfo(root)
-		while info and info.parentMapID and info.parentMapID ~= 0 do
-			local parent = C_Map.GetMapInfo(info.parentMapID)
+		local r = ns.Compat and ns.Compat.Readable
+		local function read(v) if r then return r(v) end return v end
+		local root = read(C_Map.GetBestMapForUnit("player"))
+		if type(root) ~= "number" or root == 0 then root = nil end
+		local info = root and read(C_Map.GetMapInfo(root))
+		while info do
+			local pid = read(info.parentMapID)
+			if type(pid) ~= "number" or pid == 0 then break end
+			local parent = read(C_Map.GetMapInfo(pid))
 			if not parent then break end
-			root, info = info.parentMapID, parent
+			root, info = pid, parent
 		end
-		for _, child in ipairs(root and C_Map.GetMapChildrenInfo(root, nil, true) or {}) do
-			local key = fold(child.name or "")
+		local children = root and read(C_Map.GetMapChildrenInfo(root, nil, true)) or {}
+		for _, child in ipairs(type(children) == "table" and children or {}) do
+			local cname = read(child.name)
+			local key = fold(type(cname) == "string" and cname or "")
 			local held = found[key]
+			local ctype = read(child.mapType)
 			-- A city and a micro map can share a name; the zone is the one meant.
-			if key ~= "" and (not held or held.mapType ~= 3 and child.mapType == 3) then found[key] = child end
+			if key ~= "" and (not held or read(held.mapType) ~= 3 and ctype == 3) then found[key] = child end
 		end
 	end
 	if next(found) then zones = found end
@@ -938,6 +1083,7 @@ ns.On("SETTING_CHANGED", function(path)
 		if ns.IsLoggedIn() then claimWay() end
 	end
 	if path == "" or path == "nav" or path == "nav.followTomTom" then Journey.RefreshTomTomFollow() end
+	if pinEvent and (path == "" or path == "nav" or path == "nav.followBlizzard") then queuePin() end
 end)
 
 ns.RegisterEvent("ADDON_LOADED", function(_, name)

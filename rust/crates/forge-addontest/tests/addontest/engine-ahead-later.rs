@@ -30,6 +30,8 @@ Polestar.RegisterGuide({
 	steps = {
 		{ title = "Wolves", goals = { { t = "kill", target = "Young Wolf", npc = 299, count = 8, quest = 33, oi = 1, map = 1429, x = 60, y = 60 } } },
 		{ title = "Dughan", goals = { { t = "accept", quest = 7, title = "Kobold Camp Cleanup", npc = 240, npcName = "Marshal Dughan", map = 1429, x = 48.5, y = 42 } } },
+		-- On past Dughan: his accept taken ahead is no end of the guide (Own.endReached).
+		{ title = "Kobolds", goals = { { t = "kill", target = "Kobold Vermin", npc = 6, count = 10, quest = 7, oi = 1, map = 1429, x = 47, y = 35 } } },
 	},
 })
 Polestar.RegisterGuide({
@@ -67,14 +69,14 @@ end
 "#;
 
 fn run(script: &str) -> Value {
-	run_with(GUIDES, script)
+	run_with(GUIDES, &["Core/Core.xml"], script)
 }
 
-fn run_with(guides: &str, script: &str) -> Value {
+fn run_with(guides: &str, files: &[&str], script: &str) -> Value {
 	emitted(&RunAddon {
 		stubs: vec!["stub_world.lua"],
 		before: WORLD.into(),
-		addons: vec![Addon::files("Polestar", &["Core/Core.xml"])],
+		addons: vec![Addon::files("Polestar", files)],
 		saved: vec![("Polestar".into(), r#"PolestarCharDB = { schema = 1, guide = "test/elwynn" }"#.into())],
 		script: [TEST_PACK, TEST_SOURCE, guides, HELPERS, "stub.login()", r#"stub.fire("QUEST_LOG_UPDATE"); stub.advance(0.6)"#, script].join("\n"),
 		..Default::default()
@@ -122,6 +124,7 @@ fn walking_past_that_giver_shows_the_next_guides_quest_as_a_pick_up_line_naming_
 fn a_pick_up_the_route_takes_right_there_next_claims_no_trip_saved_3652() {
 	let out = run_with(
 		&GUIDES.replace("map = 1429, x = 60, y = 60", "map = 1429, x = 48.0, y = 42.6"),
+		&["Core/Core.xml"],
 		r#"
 		Polestar.Set("behavior.autoAccept", false)
 		w.moveTo(1429, 48.6, 42.2); stub.advance(0.6); stub.advance(0.6)
@@ -131,6 +134,61 @@ fn a_pick_up_the_route_takes_right_there_next_claims_no_trip_saved_3652() {
 	let lines: Vec<String> = serde_json::from_value(out).unwrap();
 	let take = lines.iter().find(|l| l.starts_with("2:1 ")).expect("Kobold Camp Cleanup's pick-up line");
 	assert!(take.contains("Kobold Camp Cleanup") && !take.contains("saves a trip back"), "{lines:?}");
+}
+
+// FuriousFrank (#6647): walking past a giver, While you're here raised "attempt to index field '?' (a nil value)"
+// in Own.carriedTo. The pick-up line holds the later guide's compiled accept at step Own.NEXT_STEP, a step the
+// loaded guide does not have, and an accept a third guide hands in carries `carriedTo`. The line shows, its keep
+// note (once per step of the loaded guide) left out.
+#[test]
+fn a_pick_up_line_whose_quest_a_third_guide_hands_in_shows_without_an_error_6647() {
+	// Westfall's accept of 9 carried to Redridge, which now hands it in: as the compiler writes it (`carriedTo`).
+	let saldean = r#"{ title = "Saldean", goals = { { t = "turnin", quest = 9, title = "The Killing Fields", npc = 233, npcName = "Farmer Saldean", map = 1436, x = 50, y = 50 } } },"#;
+	let edits = [
+		(
+			r#"map = 1429, x = 48.5, y = 42 },
+			{ t = "accept", quest = 61,"#,
+			r#"map = 1429, x = 48.5, y = 42, carriedTo = "test/redridge" },
+			{ t = "accept", quest = 61,"#
+				.to_string(),
+		),
+		(saldean, String::new()),
+		(r#"steps = { { title = "Dughan", goals = { { t = "accept", quest = 106,"#, format!(r#"steps = {{ {saldean} {{ title = "Dughan", goals = {{ {{ t = "accept", quest = 106,"#)),
+	];
+	let mut guides = GUIDES.to_string();
+	for (from, to) in edits {
+		assert_eq!(guides.matches(from).count(), 1, "{from}");
+		guides = guides.replace(from, &to);
+	}
+	let out = run_with(
+		&guides,
+		&["Core/Core.xml", "Theme/Theme.xml", "Nav/Nav.xml"],
+		r#"
+		Polestar.Set("behavior.autoAccept", false)
+		-- Defer the map layers so ROUTE_CHANGED draws the pick-up first (#6810).
+		local combat = Polestar.Compat.InCombat
+		Polestar.Compat.InCombat = function() return true end
+		w.moveTo(1429, 48.6, 42.2); stub.advance(0.6); stub.advance(0.6)
+		Polestar.Compat.InCombat = combat
+		for i = 1, 2 do
+			Polestar.Fire("ROUTE_CHANGED")
+			assert(#Polestar.Pins.GetLayer("nav.here") == 2)
+		end
+		local carried = {}
+		for _, v in ipairs(E.GetWhileHereList()) do carried[#carried + 1] = tostring(v.carriedTo) end
+		emit({ lines = lines(), carried = table.concat(carried, " ") })
+	"#,
+	);
+	assert_eq!(
+		out,
+		json!({
+			"lines": [
+				"2:1 Take “Kobold Camp Cleanup” from Marshal Dughan: saves a trip back | nil",
+				"-3:9 Take “The Killing Fields” from Marshal Dughan: saves a trip back | For Westfall, later on your route.",
+			],
+			"carried": "nil nil",
+		})
+	);
 }
 
 // The horizon: a guide starting more than HERE_ABOVE levels over the player is out of reach, said in the debug log

@@ -628,3 +628,23 @@ local f = T.fromThisRealm
 emit({ f("Testchar Brightwood-TestRealm"), f("Ana Smith-TestRealm"), f("Ana Smith-OtherRealm") })"#);
 	assert_eq!(out[0], json!([false, true, false]));
 }
+
+#[test]
+fn share_channels_ignore_secret_group_and_guild_flags() {
+	let out = share(
+		r#"
+		local SECRET = {}
+		local origSecret = issecretvalue
+		local origGuild, origRaid, origGroup = IsInGuild, IsInRaid, IsInGroup
+		issecretvalue = function(v) return rawequal(v, SECRET) or (origSecret and origSecret(v)) end
+		IsInGuild = function() return SECRET end
+		IsInRaid = function() return SECRET end
+		IsInGroup = function() return SECRET end
+		T.Sighted("r", { epoch = T.Now() * 1000 - 10000, seen = math.floor(T.Now()), source = "you" })
+		emit({ sent = #SENT, errors = #Polestar.Errors() })
+		IsInGuild, IsInRaid, IsInGroup = origGuild, origRaid, origGroup
+		issecretvalue = origSecret
+	"#,
+	);
+	assert_eq!(out[0], json!({ "sent": 0, "errors": 0 }));
+}

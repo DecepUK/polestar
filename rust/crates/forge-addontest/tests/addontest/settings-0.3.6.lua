@@ -89,7 +89,7 @@ return {
 	["nav.journeySteps"] = { default = true, value = false, kind = "toggle" },
 	["nav.lineStyle"] = { default = "line", value = "sparkle", kind = "dropdown" },
 	["nav.lineWidth"] = { default = 4, value = 5, kind = "none" },
-	["nav.mapIcons"] = { default = "skin", value = "bare", kind = "dropdown" },
+	["nav.mapIcons"] = { default = "bare", value = "halo", kind = "dropdown" },
 	["nav.mapPlan"] = { default = true, value = false, kind = "toggle" },
 	["nav.minimapDotsSize"] = { default = 0.8, value = 0.45, kind = "none" },
 	["nav.minimapIconSize"] = { default = 1, value = 1.5, kind = "slider" },

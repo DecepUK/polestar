@@ -13,6 +13,8 @@ default-members = [
 	"crates/forge-judge",
 	"crates/forge-nav",
 	"crates/forge-navbuild",
+	"crates/forge-navmesh",
+	"crates/forge-navmesh-telemetry",
 	"crates/forge-release",
 	"crates/forge-sim",
 	"crates/forge-world",

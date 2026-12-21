@@ -4,24 +4,32 @@
 -- quests and the start of their chains are picked up during the normal
 -- guide, with no pick-up guide of their own.
 --
---   Dungeons.TakeNow(level) -> { { quest, title, key, name, minLevel, maxLevel, giver, forQuest } }
+--   Dungeons.TakeNow(level) -> { { quest, title, key, name, minLevel, maxLevel, giver, forQuest, items } }
 --       quest: a quest the character can take now (level, side, class, its
 --       prerequisites done) from a giver out in the world; giver: its point
 --       { kind = "npc" | "object", id, name, map, x, y, f }; forQuest: the
---       dungeon quest it leads to when it is a prerequisite (nil: it is one).
+--       dungeon quest it leads to when it is a prerequisite (nil: it is one);
+--       items: for one handed in at one talk and never in the log (the
+--       Codex's `direct`: the second Blackmaw Pouches, #6897), the items it
+--       asks for, { { id, count }, ... }: no accept, a hand-in once the bags
+--       hold them (Engine Own.hereDungeons); a direct quest that asks for
+--       anything else is left out.
 --       Of each dungeon whose floor is at most TAKE_AHEAD levels above
 --       `level` and that the character has not outgrown (its maxLevel), not a
 --       city dungeon of the other faction, by its pick-up plan
 --       (Dungeons.PickupPlan): a planned quest itself when nothing comes
---       before it, else the first open quest of its chain. A quest the game
+--       before it, else the first open quest of its chain; the planned quest
+--       waits while a quest of its chain is in the log (the game offers what
+--       comes after it only once it is handed in, #5409). A quest the game
 --       gives only from a higher level waits for it: no "!" over the giver.
---       Built one dungeon a call (each dungeon's plan is a pick-up guide's
---       worth of work: all at once, the rebuilds after an auto accept or
---       hand-in held the game for seconds, #5045), started again when the
---       quest log changes (an accept, a hand-in, an abandon) or the level
---       does; until a build finishes, the last finished list stands (the
---       While you're here poll checks each quest against the log itself),
---       empty before the first.
+--       Built one dungeon at a time, a few of its plan's travel estimates a
+--       call (each dungeon's plan is a pick-up guide's worth of work: all at
+--       once, the rebuilds after an auto accept or hand-in held the game for
+--       seconds, #5045; one whole plan a call still made frames of up to
+--       290 ms and 14 MB, #5237), started again when the quest log changes
+--       (an accept, a hand-in, an abandon) or the level does; until a build
+--       finishes, the last finished list stands (the While you're here poll
+--       checks each quest against the log itself), empty before the first.
 --   Dungeons.TAKE_AHEAD = 10   -- levels a dungeon's floor may be above the character
 --   Dungeons.TAKE_ROOM = 5     -- free quest log slots (Own.logRoom) a dungeon pick-up leaves
 
@@ -46,11 +54,22 @@ local function open(id)
 	return not (C.IsOnQuest(id) or C.IsQuestCompleted(id))
 end
 
+-- Building the quest chains takes time of its own. Allow one new route
+-- alongside that work so a single trip can finish straight away. Calls
+-- doing only queued travel estimates can still handle four (#5237).
+local PLANS_WITH_QUESTS, PLANS_PER_BATCH = 1, 4
+
 -- The dungeons whose quests `level` may take, in Dungeons.List()'s order, as a build to step through.
 local function begin(level)
-	local w = { level = level, side = SIDE[UnitFactionGroup("player") or ""], dungeons = {}, i = 1, out = {}, seen = {} }
+	local faction = ns.Compat and ns.Compat.GetPlayerFaction and ns.Compat.GetPlayerFaction()
+	if faction == nil and not (ns.Compat and ns.Compat.GetPlayerFaction) and UnitFactionGroup then
+		faction = UnitFactionGroup("player")
+		if issecretvalue and issecretvalue(faction) then faction = nil end
+	end
+	local w = { level = level, side = SIDE[faction or ""], dungeons = {}, i = 1, out = {}, seen = {} }
 	if not (w.side and Dungeons.IsEnabled() and Dungeons.PickupPlan and Dungeons.PreDone) then return w end
 	w.from = ns.PlayerPoint()
+	w.kept = Dungeons.CanBudget() and Dungeons.Kept() or nil
 	for _, d in ipairs(Dungeons.List()) do
 		local floor = d.floor or d.minLevel
 		if d.kind == "dungeon" and floor and floor <= level + Dungeons.TAKE_AHEAD and not (d.maxLevel and level > d.maxLevel)
@@ -61,18 +80,41 @@ local function begin(level)
 	return w
 end
 
--- The build's next dungeon: its pick-up plan's quests into w.out.
-local function step(w)
-	local d = w.dungeons[w.i]
-	w.i = w.i + 1
-	if not d then return end
-	local level, seen, out = w.level, w.seen, w.out
+-- The items quest `id` asks for when it is handed in at one talk and never
+-- enters the log (the Codex's `direct`: the second Blackmaw Pouches, 5
+-- Blackmaw Pouches to Ekkal, #6897): { { id, count }, ... }; false for a
+-- direct quest that asks for anything but items (nothing in the bags can
+-- tell it is ready); nil for any other quest.
+local function directItems(id, rec)
+	local C = ns.Codex
+	local r = C and C.Quest and C.Quest(id)
+	if not ((r and r.direct) or (rec and rec.direct)) then return nil end
+	local items = {}
+	for _, o in ipairs((r and r.objectives) or (rec and rec.objectives) or {}) do
+		if o.type ~= "item" or not o.id then return false end
+		items[#items + 1] = { id = o.id, count = o.count or 1 }
+	end
+	return #items > 0 and items or false
+end
+
+-- Dungeon d's quests to take now, by its pick-up plan, past those `seen` already: { entry, ... }.
+local function quests(w, d)
+	local level, found, mine = w.level, {}, {}
 	local plan = Dungeons.PickupPlan(d.key)
 	for _, t in ipairs(plan and plan.take or {}) do
 		-- The first open quest of its chain, else the planned quest itself.
-		local id, rec, giver, first
+		-- One of the chain still in the log, not ready to hand in, holds the
+		-- planned quest back (#5409: Kharan Mighthammer offered with The
+		-- Smoldering Ruins of Thaurissan in the log; #5403: The Final Tablets
+		-- offered while The Lost Tablets of Mosh'aru was open); once it is
+		-- ready, the planned quest is the pick-up after its hand-in. An open
+		-- quest of the chain is still looked at: one that waits for the quest
+		-- in the log fails PreDone, one on another branch can be taken.
+		local id, rec, giver, first, held
 		for _, r in ipairs(t.pre or {}) do
-			if open(r.id) then
+			if ns.Compat.IsOnQuest(r.id) then
+				if not ns.Compat.IsQuestReadyForTurnIn(r.id) then held = true end
+			elseif open(r.id) then
 				first = r
 				break
 			end
@@ -80,15 +122,48 @@ local function step(w)
 		if first then
 			id, rec = first.id, first
 			if Dungeons.PreDone(first) then giver = Dungeons.Giver({ id = id }, w.from, first) end
-		else
+		elseif not held then
 			id, rec, giver = t.quest.id, t.rec, t.giver
 		end
 		local lowest = (rec and rec.minLevel) or (not first and t.quest.minLevel) or 1
-		if giver and giver.kind ~= "drop" and giver.map and giver.x and giver.y and lowest <= level and not seen[id] and open(id) then
-			seen[id] = true
-			out[#out + 1] = { quest = id, title = (rec and rec.title) or (not first and t.quest.title) or nil, key = d.key, name = d.name,
-				minLevel = d.minLevel, maxLevel = d.maxLevel, giver = giver, forQuest = first and t.quest or nil }
+		-- One handed in at one talk has no accept to take: it comes with the
+		-- items it asks for, and the While you're here poll offers it as a
+		-- hand-in only while the bags hold them (#6897: a level 60 was told to
+		-- take the second Blackmaw Pouches from Ekkal with no pouch in the bags).
+		local items = id and directItems(id, rec)
+		if items ~= false and giver and giver.kind ~= "drop" and giver.map and giver.x and giver.y and lowest <= level and not w.seen[id] and not mine[id] and open(id) then
+			mine[id] = true
+			found[#found + 1] = { quest = id, title = (rec and rec.title) or (not first and t.quest.title) or nil, key = d.key, name = d.name,
+				minLevel = d.minLevel, maxLevel = d.maxLevel, giver = giver, forQuest = first and t.quest or nil, items = items }
 		end
+	end
+	return found
+end
+
+-- The build's next piece of work: the queued estimates, or its next dungeon's quests into w.out once its plan
+-- needed no estimate past the call's share (until then the same dungeon again on the next call).
+local function step(w)
+	local d = w.dungeons[w.i]
+	if not d then
+		w.i = w.i + 1
+		return
+	end
+	local kept = w.kept
+	if kept and #kept.queue > 0 then
+		Dungeons.PlanQueued(kept, PLANS_PER_BATCH)
+		return
+	end
+	local found, whole
+	if kept then
+		found, whole = Dungeons.WithKept(kept, PLANS_WITH_QUESTS, quests, w, d)
+	else
+		found, whole = quests(w, d), true
+	end
+	if not whole then return end
+	w.i = w.i + 1
+	for _, e in ipairs(found) do
+		w.seen[e.quest] = true
+		w.out[#w.out + 1] = e
 	end
 end
 

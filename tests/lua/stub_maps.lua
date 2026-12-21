@@ -80,8 +80,8 @@ m.travel = {
 			ab = 90, ba = 90, waitA = 40, waitB = 40, faction = 2, id = "zeppelin-red", kind = "zeppelin" },
 	},
 	inns = {
-		{ c = 0, f = "e", map = 9000, names = { "West Hold" }, npc = 100, wx = 10, wy = 790, x = 10.5, y = 49.5 },
-		{ c = 0, f = "e", map = 9000, names = { "Mid Camp", "Camp Inn" }, npc = 101, wx = 610, wy = 10, x = 49.5, y = 19.5 },
+		{ c = 0, f = "e", map = 9000, names = { "West Hold" }, faction = 1, npc = 100, wx = 10, wy = 790, x = 10.5, y = 49.5 },
+		{ c = 0, f = "e", map = 9000, names = { "Mid Camp", "Camp Inn" }, faction = 3, npc = 101, wx = 610, wy = 10, x = 49.5, y = 19.5 },
 	},
 }
 
@@ -205,6 +205,7 @@ function m.withMapCanvas()
 	m.canvas:SetSize(1000, 1000)
 	function map.GetMapID() return m.viewMap end
 	function map.GetCanvasScale() return m.canvasScale or 1 end
+	function m.canvas.GetScale(self) return self.scale or m.canvasScale or 1 end
 	function map.IsCanvasMouseFocus() return m.cursor ~= nil end
 	function map.GetNormalizedCursorPosition()
 		if not m.cursor then return nil end

@@ -17,14 +17,15 @@ return {
 	["Lower {area:1583}: Halycon's pups"] = "Lower {area:1583}: os filhotes de Halycon",
 	-- {npc:10584} Urok Doomhowl
 	["Halycon's pups are deep in Lower Blackrock Spire (not Upper), beyond {npc:10584}'s ogres: a group dungeon for five, level 55-60. The cage works only on a living pup, and taking damage interrupts it."] = "",
-	-- {area:1583} Blackrock Spire
-	["Lower {area:1583}"] = "{area:1583} Inferior",
+	-- {area:1583} Blackrock Spire · {zone:1428} Burning Steppes
+	["Lower {area:1583} ({zone:1428} entrance)"] = "",
 
 	-- Step 3: Back to Kibler
 	-- {npc:10260} Kibler
 	["Back to {npc:10260}"] = "De volta a {npc:10260}",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
+	-- ["Lower {area:1583}"] = "{area:1583} Inferior",
 	-- ["The pups are in Lower Blackrock Spire (a group of five, level 55-60), not Upper: they run with Halycon, the great worg, deep in the dungeon beyond {npc:10584}'s ogres. Use the cage on a living {npc:10221} before the pack is dead. Taking damage interrupts the cast, so let the tank hold the pups and cage one from the side. A rogue or druid can sneak in, cage a pup from a corner, then vanish."] = "Os filhotes ficam em Lower Blackrock Spire (grupo de cinco, nível 55-60), não na Upper: eles andam com Halycon, o grande worg, no fundo da masmorra, depois dos ogros de {npc:10584}. Use a gaiola num {npc:10221} vivo antes de o bando morrer. Sofrer dano interrompe a conjuração, então deixe o tanque segurar os filhotes e capture um pelo lado. Um ladino ou druida pode entrar escondido, capturar um filhote de um canto e depois sumir.",
 	-- ["Upper {area:1583}"] = "{area:1583} Superior",
 	-- ["Upper {area:1583} is a raid group of up to ten, level 58-60. Use {npc:10260}'s cage on a {npc:10221} (Halycon's den) to get the {item:12263}."] = "{area:1583} Superior é para um grupo de raide de até dez, nível 58-60. Use a jaula de {npc:10260} num {npc:10221} (covil de Halycon) para obter o {item:12263}.",

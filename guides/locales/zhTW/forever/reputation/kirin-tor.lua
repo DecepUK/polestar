@@ -31,7 +31,9 @@ return {
 	-- Step 4: The City of Dalaran
 	["The City of Dalaran"] = "達拉然城",
 	-- {quest:92457} Starving Arcane · {npc:246020} Shade of the Archmage · {npc:246748} Archmage Modera · {item:251961} Arcane Mote · {faction:2740} Kirin Tor
-	["The City of Dalaran is a dungeon for levels 28 to 33: go in through the sewers with the key Modera gave you. The arcane elementals throughout the city count for {quest:92457}. The {npc:246020}, the last boss, waits in the Purple Parlor above the Violet Citadel (a portal by {npc:246748} in the Citadel takes you up) and drops the {item:251961}. Beta players saw every kill in the dungeon pay {faction:2740} reputation, the bosses the most. Group of five advised below level 35."] = "“達拉然城”是28到33級的地城：用茉德拉給你的鑰匙從下水道進入。城中各處的奧術元素都計入{quest:92457}。最後的首領{npc:246020}在紫羅蘭城堡上方的紫色會客廳等待（城堡裡{npc:246748}旁有傳送門送你上去），並掉落{item:251961}。測試服玩家看到地城裡每次擊殺都給{faction:2740}聲望，首領給得最多。35級以下建議五人隊。",
+	-- was: ["The City of Dalaran is a dungeon for levels 28 to 33: go in through the sewers with the key Modera gave you. The arcane elementals throughout the city count for {quest:92457}. The {npc:246020}, the last boss, waits in the Purple Parlor above the Violet Citadel (a portal by {npc:246748} in the Citadel takes you up) and drops the {item:251961}. Beta players saw every kill in the dungeon pay {faction:2740} reputation, the bosses the most. Group of five advised below level 35."] = "“達拉然城”是28到33級的地城：用茉德拉給你的鑰匙從下水道進入。城中各處的奧術元素都計入{quest:92457}。最後的首領{npc:246020}在紫羅蘭城堡上方的紫色會客廳等待（城堡裡{npc:246748}旁有傳送門送你上去），並掉落{item:251961}。測試服玩家看到地城裡每次擊殺都給{faction:2740}聲望，首領給得最多。35級以下建議五人隊。"
+	["The City of Dalaran is a dungeon for levels 28 to 33: with the Dalaran Sewer Key Modera gave you, enter through the western sewer grate (8.5,59.3). The arcane elementals throughout the city count for {quest:92457}. The {npc:246020}, the last boss, waits in the Purple Parlor above the Violet Citadel (a portal by {npc:246748} in the Citadel takes you up) and drops the {item:251961}. Beta players saw every kill in the dungeon pay {faction:2740} reputation, the bosses the most. Group of five advised below level 35."] = "",
+	["City of Dalaran sewer entrance"] = "",
 	-- {item:251961} Arcane Mote · {npc:246020} Shade of the Archmage
 	["{item:251961}, from the {npc:246020}"] = "{item:251961}，來自{npc:246020}",
 
@@ -75,4 +77,7 @@ return {
 	["The {item:285327}"] = "{item:285327}（肯瑞託戰袍）",
 	-- {npc:32287} Archmage Alvareaux · {npc:28776} Elizabeth Ross · {area:279} Dalaran · {item:285327} Kirin Tor Tabard
 	["{npc:32287} and {npc:28776}, the tabard vendor in {area:279}, sell the {item:285327} at Exalted for 25g."] = "{npc:32287}和{area:279}的戰袍商人{npc:28776}在崇拜時以25金出售{item:285327}。",
+
+	-- No longer in the guide (its English changed or it went away): reuse or delete.
+	-- ["The City of Dalaran is a dungeon for levels 28 to 33: go in through the sewers with the key Modera gave you. The arcane elementals throughout the city count for {quest:92457}. The {npc:246020}, the last boss, waits in the Purple Parlor above the Violet Citadel (a portal by {npc:246748} in the Citadel takes you up) and drops the {item:251961}. Beta players saw every kill in the dungeon pay {faction:2740} reputation, the bosses the most. Group of five advised below level 35."] = "“達拉然城”是28到33級的地城：用茉德拉給你的鑰匙從下水道進入。城中各處的奧術元素都計入{quest:92457}。最後的首領{npc:246020}在紫羅蘭城堡上方的紫色會客廳等待（城堡裡{npc:246748}旁有傳送門送你上去），並掉落{item:251961}。測試服玩家看到地城裡每次擊殺都給{faction:2740}聲望，首領給得最多。35級以下建議五人隊。",
 }

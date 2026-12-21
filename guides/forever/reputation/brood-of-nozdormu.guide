@@ -87,8 +87,7 @@ step The Charge of the Dragonflights
   zone Tanaris
   tip Anachronos now offers the Signet Ring of the Bronze Dragonflight in three kinds: the Path of the Protector (tanks), of the Conqueror (melee fighters) or of the Invoker (casters). Take one: the other two close. Each standing from Friendly to Exalted brings an upgrade of the same ring, 100 reputation each. The Charge of the Dragonflights sends you after the three shards of the Scepter of the Shifting Sands.
   turnin 8519                         -- 100
-  accept 8555
-  turnin 8555                         -- 10
+  turnin 8555 direct                  -- 10
   talk 15192 optional                 -- Pick one: The Path of the Protector, the Conqueror or the Invoker, 100
 
 step The red shard: Vaelastrasz
@@ -106,8 +105,7 @@ step Narain Soothfancy
   zone Tanaris
   tip Narain Soothfancy, a goblin seer, lives in a hut north-east of Gadgetzan. He sends you three ways at once: to Stewvul's crate in Silverpine Forest, to an island off the south coast of Tanaris, and to Dirge Quikcleave in Gadgetzan.
   turnin 8575                         -- 10
-  accept 8576 optional
-  turnin 8576 optional                -- 10
+  turnin 8576 direct optional         -- 10
   accept 8577 optional
   accept 8597 optional
   accept 8584 optional
@@ -233,16 +231,13 @@ step The Scepter of the Shifting Sands
   turnin 8730 optional                -- Red Scepter Shard: 200
   turnin 8729 optional                -- Blue Scepter Shard: 200
   turnin 8741                         -- Green Scepter Shard: 100
-  accept 8742 optional
-  turnin 8742 optional                -- 200 (and 200 Cenarion Circle)
+  turnin 8742 direct optional         -- 200 (and 200 Cenarion Circle)
 
 step The Scarab Gong
   zone Silithus
   tip The Scarab Gong hangs before the gates of Ahn'Qiraj. Jonathan the Revelator appears beside it once the gong has been rung, with Treasure of the Timeless One: a weapon and 200 reputation.
-  accept 8743 optional                -- The Scarab Gong
-  turnin 8743 optional                -- 200 (and 200 Cenarion Circle)
-  accept 8745 optional                -- Jonathan the Revelator
-  turnin 8745 optional                -- 200
+  turnin 8743 direct optional         -- The Scarab Gong: 200 (and 200 Cenarion Circle)
+  turnin 8745 direct optional         -- Jonathan the Revelator: 200
 
 step Neutral to Friendly in the Temple
   zone Silithus

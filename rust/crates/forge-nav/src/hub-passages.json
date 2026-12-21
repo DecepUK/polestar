@@ -13,5 +13,21 @@
 			"road": [[-4082, -2710], [-4090, -2415], [-4027, -2377], [-4115, -2469], [-4306, -2465], [-4423, -2485], [-4447, -2640], [-4510, -2698], [-4720, -2698]],
 			"why": "The only road between the Eastern Kingdoms' north (the Wetlands, Arathi, Hillsbrad) and its south (Loch Modan, the Badlands, the Burning Steppes) runs through the Alliance posts at Dun Algaz. Priced as hostile ground, Horde walks between them went round the coast past Stormwind: Thandol Span to the Valley of Fangs 19,014 yd against about 5,700 on the road, and six more guide walks 7,000 to 13,000 yd longer."
 		}
+	],
+	"sentries": [
+		{
+			"id": "maestras-post-sentry",
+			"side": "Alliance",
+			"map": 1,
+			"at": [3223.5, 229.0],
+			"why": "Forever posts an exposed Alliance sentinel on the road edge of Maestra's Post; keeping this fixed post sentry ensures Maestra's Post stays an Alliance hub with road clearance even when reactive town-defense sightings are filtered out."
+		},
+		{
+			"id": "astranaar-north-sentry",
+			"side": "Alliance",
+			"map": 1,
+			"at": [2851.5, -343.0],
+			"why": "Forever posts an exposed Alliance sentinel on the north-west approach to Astranaar; keeping this fixed post sentry preserves the road detour clearance around Astranaar when reactive town-defense sightings are filtered out."
+		}
 	]
 }

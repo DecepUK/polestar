@@ -32,6 +32,7 @@ end
 
 const VERDICTS: &str = r#"
 local G, Q = Polestar.Gear, Polestar.QuestDB
+G.UsesFLB = function() return true end
 G.IsUpgrade = function(link) return link == "item:9002" end
 G.FillsEmptySlot = function() return false end
 Q.IsRunning = function() return true end
@@ -406,4 +407,38 @@ emit(xs)
 fn ellesmere_keep_lock_sits_in_the_corner_and_moves_aside_only_for_a_quest_icon() {
 	let out = run(ELLESMERE, &[VERDICTS, STEP_ITEMS, ELLESMERE_LOCK_ASIDE].concat());
 	assert_eq!(out[0], json!([-1, -17, -1, -17, -1, -17, -1, -17, -1]));
+}
+
+const AUCTIONATOR: &str = r#"
+g = stub.gear
+AuctionatorGroupsViewItemMixin = { SetItemInfo = function() end, EmptyButton = function() end }
+"#;
+
+#[test]
+fn auctionator_selling_buttons_show_and_clear_quest_marks_6470() {
+	let out = run(
+		AUCTIONATOR,
+		&[
+			VERDICTS,
+			r#"
+local b1 = CreateFrame("Button", nil, UIParent)
+local b2 = CreateFrame("Button", nil, UIParent)
+b1:Show(); b2:Show()
+AuctionatorGroupsViewItemMixin.SetItemInfo(b1, { itemLink = "item:9002" })
+AuctionatorGroupsViewItemMixin.SetItemInfo(b2, { itemLink = "item:9005" })
+local function questShown(b) local q = markLook(b).quest; return q ~= nil and q.shown or false end
+local shown1 = questShown(b1)
+local shown2 = questShown(b2)
+Polestar.Set("qol.questBagMarks", false)
+local afterOff = questShown(b1)
+Polestar.Set("qol.questBagMarks", true)
+local afterOn = questShown(b1)
+AuctionatorGroupsViewItemMixin.EmptyButton(b1)
+local afterEmpty = questShown(b1)
+emit({ shown1 = shown1, shown2 = shown2, afterOff = afterOff, afterOn = afterOn, afterEmpty = afterEmpty })
+"#,
+		]
+		.concat(),
+	);
+	assert_eq!(out[0], json!({ "shown1": true, "shown2": false, "afterOff": false, "afterOn": true, "afterEmpty": false }));
 }

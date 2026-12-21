@@ -66,7 +66,11 @@
 		"forever": false,
 		"key": "ahnqiraj-temple",
 		"kind": "raid",
-		"levels": null,
+		"levels": [
+			null,
+			60,
+			60
+		],
 		"map": 531,
 		"name": "Ahn'Qiraj Temple"
 	},
@@ -127,8 +131,8 @@
 		"kind": "dungeon",
 		"levels": [
 			15,
-			22,
-			22
+			24,
+			32
 		],
 		"map": 48,
 		"name": "Blackfathom Deeps"
@@ -278,8 +282,8 @@
 		"kind": "dungeon",
 		"levels": [
 			42,
-			48,
-			59
+			52,
+			60
 		],
 		"map": 230,
 		"name": "Blackrock Depths"
@@ -383,8 +387,8 @@
 		"kind": "dungeon",
 		"levels": [
 			48,
-			53,
-			53
+			55,
+			60
 		],
 		"map": 229,
 		"name": "Blackrock Spire"
@@ -528,7 +532,7 @@
 		"levels": [
 			null,
 			28,
-			28
+			35
 		],
 		"map": 2959,
 		"name": "City of Dalaran"
@@ -596,8 +600,8 @@
 		"kind": "dungeon",
 		"levels": [
 			10,
-			16,
-			16
+			17,
+			26
 		],
 		"map": 36,
 		"name": "Deadmines"
@@ -732,7 +736,7 @@
 		"levels": [
 			31,
 			54,
-			54
+			60
 		],
 		"map": 429,
 		"name": "Dire Maul"
@@ -777,7 +781,7 @@
 		"levels": [
 			null,
 			26,
-			26
+			33
 		],
 		"map": 2998,
 		"name": "Excavation Site: Wetlands"
@@ -827,8 +831,8 @@
 		"kind": "dungeon",
 		"levels": [
 			19,
-			25,
-			25
+			29,
+			38
 		],
 		"map": 90,
 		"name": "Gnomeregan"
@@ -896,8 +900,8 @@
 		"kind": "dungeon",
 		"levels": [
 			25,
-			42,
-			42
+			46,
+			55
 		],
 		"map": 349,
 		"name": "Maraudon"
@@ -963,12 +967,6 @@
 				"encounter": 672,
 				"items": [],
 				"name": "Ragnaros",
-				"npc": null
-			},
-			{
-				"encounter": 3018,
-				"items": [],
-				"name": "The Molten Core",
 				"npc": null
 			}
 		],
@@ -1092,7 +1090,11 @@
 		"forever": false,
 		"key": "naxxramas",
 		"kind": "raid",
-		"levels": null,
+		"levels": [
+			null,
+			60,
+			60
+		],
 		"map": 533,
 		"name": "Naxxramas"
 	},
@@ -1115,7 +1117,11 @@
 		"forever": false,
 		"key": "onyxias-lair",
 		"kind": "raid",
-		"levels": null,
+		"levels": [
+			null,
+			60,
+			60
+		],
 		"map": 249,
 		"name": "Onyxia's Lair"
 	},
@@ -1165,7 +1171,7 @@
 		"levels": [
 			10,
 			13,
-			16
+			18
 		],
 		"map": 389,
 		"name": "Ragefire Chasm"
@@ -1224,8 +1230,8 @@
 		"kind": "dungeon",
 		"levels": [
 			35,
-			35,
-			41
+			37,
+			46
 		],
 		"map": 129,
 		"name": "Razorfen Downs"
@@ -1281,8 +1287,8 @@
 		"kind": "dungeon",
 		"levels": [
 			25,
-			25,
-			25
+			29,
+			38
 		],
 		"map": 47,
 		"name": "Razorfen Kraul"
@@ -1336,7 +1342,11 @@
 		"forever": false,
 		"key": "ruins-of-ahnqiraj",
 		"kind": "raid",
-		"levels": null,
+		"levels": [
+			null,
+			60,
+			60
+		],
 		"map": 509,
 		"name": "Ruins of Ahn'Qiraj"
 	},
@@ -1398,7 +1408,7 @@
 		"levels": [
 			null,
 			15,
-			15
+			22
 		],
 		"map": 2999,
 		"name": "Ruins of Lordaeron"
@@ -1461,7 +1471,7 @@
 		"levels": [
 			20,
 			30,
-			30
+			46
 		],
 		"map": 189,
 		"name": "Scarlet Monastery"
@@ -1565,8 +1575,8 @@
 		"kind": "dungeon",
 		"levels": [
 			33,
-			57,
-			57
+			58,
+			60
 		],
 		"map": 289,
 		"name": "Scholomance"
@@ -1634,8 +1644,8 @@
 		"kind": "dungeon",
 		"levels": [
 			11,
-			18,
-			18
+			20,
+			30
 		],
 		"map": 33,
 		"name": "Shadowfang Keep"
@@ -1685,8 +1695,8 @@
 		"kind": "dungeon",
 		"levels": [
 			15,
-			23,
-			23
+			24,
+			32
 		],
 		"map": 34,
 		"name": "Stormwind Stockade"
@@ -1820,8 +1830,8 @@
 		"kind": "dungeon",
 		"levels": [
 			37,
-			55,
-			55
+			58,
+			60
 		],
 		"map": 329,
 		"name": "Stratholme"
@@ -1889,8 +1899,8 @@
 		"kind": "dungeon",
 		"levels": [
 			45,
-			45,
-			45
+			50,
+			60
 		],
 		"map": 109,
 		"name": "Sunken Temple"
@@ -1935,7 +1945,7 @@
 		"levels": [
 			null,
 			13,
-			13
+			18
 		],
 		"map": 3065,
 		"name": "The Hall of Thanes"
@@ -2003,8 +2013,8 @@
 		"kind": "dungeon",
 		"levels": [
 			30,
-			35,
-			35
+			41,
+			51
 		],
 		"map": 70,
 		"name": "Uldaman"
@@ -2073,7 +2083,7 @@
 		"levels": [
 			10,
 			17,
-			17
+			24
 		],
 		"map": 43,
 		"name": "Wailing Caverns"
@@ -2141,8 +2151,8 @@
 		"kind": "dungeon",
 		"levels": [
 			39,
-			42,
-			42
+			44,
+			54
 		],
 		"map": 209,
 		"name": "Zul'Farrak"

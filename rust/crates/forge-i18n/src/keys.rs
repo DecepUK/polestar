@@ -84,7 +84,7 @@ pub fn keys_in_source(src: &str, file: &str) -> Result<Vec<(String, usize)>, Str
 /// values come from; a value added there is added here.
 pub const DATA_KEYS: &[(&str, &[&str])] = &[
 	// The guide format's categories (docs/GUIDE_FORMAT.md, `category`; UI/Picker.lua CATEGORIES, UI.Category).
-	("UI/Picker.lua", &["Leveling", "Class", "Professions", "Reputation", "Exploration", "Legacy", "Collectibles", "Miscellaneous"]),
+	("UI/Picker.lua", &["Leveling", "Class", "Professions", "Reputation", "Exploration", "Legacy", "Collectibles", "Events", "Miscellaneous"]),
 	// UI.RaceName: Forever's race files (forge-guide races.rs) as RACE_NAMES words them, where the client has
 	// no name for the race (Skyborne) or no C_CreatureInfo.GetRaceInfo; UI.ClassName when the client has no
 	// LOCALIZED_CLASS_NAMES_MALE.
@@ -96,15 +96,17 @@ pub const DATA_KEYS: &[(&str, &[&str])] = &[
 	("Core/Engine.lua", &["Riding"]),
 	// ns.stage (Core/Init.lua), the chip beside the version (Theme/Widgets.lua).
 	("Core/Init.lua", &["Beta"]),
+	// UI.ProfessionGroup's folder labels (UI/UI.lua PROFESSION_GROUPS), shown through L[label] in Browse.
+	("UI/UI.lua", &["Gathering", "Crafting", "Secondary", "Paired guides"]),
 	// Forever Leveling BiS's specs that Polestar folds into its own (Gear/FLB.lua SPEC_OF), shown through
 	// L[label] in "Scored by Forever Leveling BiS (%s)".
 	("Gear/FLB.lua", &["Bear", "Survival (melee)"]),
 ];
 
-/// The spec labels of Gear/Weights.lua (`label = "..."` in a spec row), shown through L[spec.label].
+/// The spec labels of Gear/Gear.lua (or legacy Gear/Weights.lua) (`label = "..."` in a spec row), shown through L[spec.label].
 fn spec_labels(addon_dir: &Path) -> Vec<String> {
 	static RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r#"\{\s*key\s*=\s*"[^"]+",\s*label\s*=\s*"((?:[^"\\]|\\.)*)""#).unwrap());
-	let Ok(src) = std::fs::read_to_string(addon_dir.join("Gear/Weights.lua")) else { return Vec::new() };
+	let Ok(src) = std::fs::read_to_string(addon_dir.join("Gear/Gear.lua")).or_else(|_| std::fs::read_to_string(addon_dir.join("Gear/Weights.lua"))) else { return Vec::new() };
 	RE.captures_iter(&src).map(|m| m[1].to_string()).collect()
 }
 
@@ -162,8 +164,9 @@ fn lua_files(dir: &Path, skip: &Path, out: &mut Vec<PathBuf>) -> Result<(), Stri
 /// the games to play on a flight, loaded on the first Play (Freedoom Arcade has no strings of Polestar's; the other
 /// games use Polestar's). Polestar_FreeMode holds the quest-log modes, Free mode and the finished-quest guide's
 /// planner, loaded when one of them opens. Polestar_Skins holds the looks and their layouts (Atlas), which show
-/// Polestar's texts through Core.tr.
-pub const PARTS: &[(&str, &[&str])] = &[("Polestar", &["Polestar_Options", "Polestar_Arcade", "Polestar_FreeMode", "Polestar_Skins"])];
+/// Polestar's texts through Core.tr. Polestar_GroundTrail holds the ground trail's painter and introduction,
+/// loaded when the trail is turned on or its introduction opens.
+pub const PARTS: &[(&str, &[&str])] = &[("Polestar", &["Polestar_Options", "Polestar_Arcade", "Polestar_FreeMode", "Polestar_Skins", "Polestar_GroundTrail"])];
 
 /// The keys of the .lua files under `dir` (its `Locales` folder skipped) into `keys`, each use under its
 /// path inside `dir`, in the order the folder loads them (TOC, XML manifests; a folder without a TOC, a
@@ -210,10 +213,18 @@ pub fn extract_keys(root: &Path, addon_dir: &Path) -> Result<Keys, String> {
 		}
 	}
 	for key in spec_labels(addon_dir) {
-		keys.add(key, data("Gear/Weights.lua"));
+		keys.add(key, data("Gear/Gear.lua"));
 	}
 	for key in talent_specs(addon_dir) {
 		keys.add(key, data("Talents/Builds.lua"));
+	}
+	let mechanics = root.join("data/mechanics-public.json");
+	if addon_dir.join("Lookup/Guide.lua").exists() && mechanics.is_file() {
+		let text = std::fs::read_to_string(&mechanics).map_err(|e| format!("{}: {e}", mechanics.display()))?;
+		let doc = parse_json(&text).map_err(|e| format!("{}: {e}", mechanics.display()))?;
+		for key in forge_data::codex::merge::quest_tip_keys(&doc) {
+			keys.add(key, data("Lookup/Guide.lua"));
+		}
 	}
 	for key in attunement_notes(root, addon_dir)? {
 		keys.add(key, data("Dungeons/Attune.lua"));

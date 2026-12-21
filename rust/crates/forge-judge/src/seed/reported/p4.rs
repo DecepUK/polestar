@@ -793,15 +793,8 @@ fn how_big_a_threat(ctx: &Ctx, c: &mut Check) {
 
 fn ghost_o_plasm(ctx: &Ctx, c: &mut Check) {
 	let Some(list) = goals(ctx, c, "forever/horde/30-40/04-dustwallow-marsh.guide") else { return };
-	let Some(plasm) = at(c, &list, "collect 15849 (Ghost-o-plasm)", collect(15849.0, Some(Some(6134.0)))) else { return };
-	let goal = &list[plasm].goal;
-	c.ok(num_is(goal, "map", 1443.0), "the goal is on Desolace");
-	let Some(y) = yards(ctx, c, goal, &pt(1443.0, 63.77, 91.6)) else { return };
-	c.ok(y <= 200.0, &format!("the arrow at {},{} is in the Valley of Bones, not {} yd off", goal.get("x").to_js_string(), goal.get("y").to_js_string(), round(y)));
-	let Some(melizza) = at(c, &list, "turnin 6132 (Melizza)", is("turnin", 6132)) else { return };
-	c.ok(melizza < plasm, "Melizza's escort comes first");
-	let Some(b) = before_at(c, &list, plasm, "turnin 6134", is("turnin", 6134)) else { return };
-	c.ok(b, "the plasm is collected before Hornizz is handed it");
+	c.ok(list.iter().any(|r| is("turnin", 6132)(&r.goal)), "Melizza's escort runs on the second Desolace visit");
+	c.ok(!list.iter().any(|r| num_is(&r.goal, "quest", 6134.0)), "6134 (38-39 spectres beside 45 elites) is skipped at zero-grind 34.8");
 }
 
 fn junior_trainers(ctx: &Ctx, c: &mut Check) {

@@ -60,21 +60,29 @@ return {
 	-- {npc:6546} Tabetha · {zone:1445} Dustwallow Marsh · {zone:1413} Barrens · {npc:6549} Demon of the Orb · {spell:710} Banish
 	["{npc:6546} lives at her farm in the middle of {zone:1445}, south of the road from the {zone:1413} and south-west of Theramore; a spirit healer stands beside it. Deadmire, a level 45 crocolisk, patrols the creeks just north-east. Hand in the orb now; Cleansing waits for level 40. Before you accept it, clear the spiders and crocolisks around her paddock. Accepting starts a 3-minute timer: she walks to the paddock and lets the {npc:6549} out. It is elite (level 40): grouping up is encouraged; a warlock of about 40 can solo it with Fear or {spell:710} and damage over time, a level 38 one brings a friend. The timer keeps running after the kill, so hand in at once. If time runs out, abandon the quest and take it from {npc:6546} again."] = "{npc:6546} vit dans sa ferme au milieu du {zone:1445}, au sud de la route venant des {zone:1413} et au sud-ouest de Theramore ; un gardien des âmes se tient à côté. Mortebourbe, un crocilisque de niveau 45, patrouille les ruisseaux juste au nord-est. Rendez l'orbe maintenant ; la purification attend le niveau 40. Avant de l'accepter, nettoyez les araignées et les crocilisques autour de son enclos. Accepter lance un compte à rebours de 3 minutes : elle marche jusqu'à l'enclos et libère le {npc:6549}. Il est élite (niveau 40) : mieux vaut former un groupe ; un démoniste d'environ 40 peut le battre seul avec Peur ou {spell:710} et des dégâts sur la durée, un démoniste de niveau 38 vient avec un ami. Le compte à rebours continue après la victoire, rendez donc la quête aussitôt. Si le temps s'écoule, abandonnez la quête et reprenez-la auprès de {npc:6546}.",
 
-	-- Step 10: The Orb of Dar'Orahil
+	-- Step 10: Return to Menara Voidrender
+	-- {npc:6266} Menara Voidrender
+	["Return to {npc:6266}"] = "",
+	-- {npc:6266} Menara Voidrender · {area:392} Ratchet
+	["Back to {npc:6266} in the tower above {area:392} with the cleansed orb."] = "",
+
+	-- Step 11: The Orb of Dar'Orahil
 	-- {item:15108} Orb of Dar'Orahil
 	["The {item:15108}"] = "L'{item:15108}",
-	-- {npc:6266} Menara Voidrender · {area:392} Ratchet · {item:15108} Orb of Dar'Orahil
-	["Back to {npc:6266} in the tower above {area:392} with the cleansed orb. On the felhound path, accept her last quest and wait beside her while she completes the {item:15108} (do not attack her: the quest log calls it a kill), then speak to her again and pick the off-hand orb or the staff."] = "Retournez voir {npc:6266} dans la tour au-dessus de {area:392} avec l'orbe purifiée. Sur la voie du chien corrompu, acceptez sa dernière quête et attendez à côté d'elle pendant qu'elle termine l'{item:15108} (ne l'attaquez pas : le journal de quêtes parle de la tuer), puis parlez-lui de nouveau et choisissez l'orbe de main gauche ou le bâton.",
+	-- {item:15108} Orb of Dar'Orahil
+	-- was: ["Back to {npc:6266} in the tower above {area:392} with the cleansed orb. On the felhound path, accept her last quest and wait beside her while she completes the {item:15108} (do not attack her: the quest log calls it a kill), then speak to her again and pick the off-hand orb or the staff."] = "Retournez voir {npc:6266} dans la tour au-dessus de {area:392} avec l'orbe purifiée. Sur la voie du chien corrompu, acceptez sa dernière quête et attendez à côté d'elle pendant qu'elle termine l'{item:15108} (ne l'attaquez pas : le journal de quêtes parle de la tuer), puis parlez-lui de nouveau et choisissez l'orbe de main gauche ou le bâton."
+	["On the felhound path, accept her last quest and wait beside her while she completes the {item:15108} (do not attack her: the quest log calls it a kill), then speak to her again and pick the off-hand orb or the staff."] = "",
 	-- {npc:6266} Menara Voidrender
 	["Wait beside {npc:6266} while she makes the orb"] = "Attendez à côté de {npc:6266} pendant qu'elle fabrique l'orbe",
 
-	-- Step 11: The Orb of Noh'Orahil
+	-- Step 12: The Orb of Noh'Orahil
 	-- {item:15107} Orb of Noh'Orahil
 	["The {item:15107}"] = "L'{item:15107}",
 	-- {npc:6266} Menara Voidrender · {item:15107} Orb of Noh'Orahil
 	["On the infernal path, accept her last quest and wait beside {npc:6266} while she completes the {item:15107}, then speak to her again and pick the off-hand orb or the staff."] = "Sur la voie de l'infernal, acceptez sa dernière quête et attendez à côté de {npc:6266} pendant qu'elle termine l'{item:15107}, puis parlez-lui de nouveau et choisissez l'orbe de main gauche ou le bâton.",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
+	-- ["Back to {npc:6266} in the tower above {area:392} with the cleansed orb. On the felhound path, accept her last quest and wait beside her while she completes the {item:15108} (do not attack her: the quest log calls it a kill), then speak to her again and pick the off-hand orb or the staff."] = "Retournez voir {npc:6266} dans la tour au-dessus de {area:392} avec l'orbe purifiée. Sur la voie du chien corrompu, acceptez sa dernière quête et attendez à côté d'elle pendant qu'elle termine l'{item:15108} (ne l'attaquez pas : le journal de quêtes parle de la tuer), puis parlez-lui de nouveau et choisissez l'orbe de main gauche ou le bâton.",
 	-- ["Back to {npc:6266} in the tower above {area:392} with the cleansed orb. On the felhound path, wait while she completes the {item:15108}, then speak to her again."] = "Retournez voir {npc:6266} dans la tour au-dessus de {area:392} avec l'orbe purifié. Sur la voie du gangrechien, attendez qu'elle achève l'{item:15108}, puis parlez-lui à nouveau.",
 	-- ["Back to {npc:6266} in the tower above {area:392} with the spirit first: {npc:6546}'s cleansing follows it."] = "Retournez d'abord voir {npc:6266} dans la tour au-dessus de {area:392} avec l'esprit : la purification de {npc:6546} vient ensuite.",
 	-- ["On the infernal path, wait while {npc:6266} completes the {item:15107}, then speak to her again."] = "Sur la voie de l'infernal, attendez que {npc:6266} achève l'{item:15107}, puis parlez-lui à nouveau.",

@@ -69,7 +69,7 @@ return {
 	-- {area:279} Dalaran
 	["Skyboat from {area:279}"] = "从{area:279}乘天空飞船",
 	-- {spell:5487} Bear Form · {zone:2521} Zephras Isle · {area:279} Dalaran
-	["{spell:5487} is taught on {zone:2521}. Skip this if you are still on the isle; otherwise take the skyboat from the north side of {area:279}."] = "{spell:5487}在{zone:2521}教授。如果你还在岛上就跳过这一步；否则从{area:279}北侧乘天空飞船。",
+	["{spell:5487} is taught on {zone:2521}. Take the skyboat from the north side of {area:279}."] = "去{zone:2521}学习{spell:5487}。在{area:279}北侧搭乘天空飞船。",
 	-- {zone:2521} Zephras Isle
 	["Skyboat to {zone:2521}"] = "乘天空飞船前往{zone:2521}",
 
@@ -77,7 +77,7 @@ return {
 	-- {zone:1456} Thunder Bluff
 	["Skyboat from {zone:1456}"] = "从{zone:1456}乘天空飞船",
 	-- {spell:5487} Bear Form · {zone:2521} Zephras Isle · {area:17045} Skywatcher Plateau · {zone:1456} Thunder Bluff
-	["{spell:5487} is taught on {zone:2521}. Skip this if you are still on the isle; otherwise take the skyboat from the cliffs south of {area:17045}, north of {zone:1456}."] = "{spell:5487}在{zone:2521}教授。如果你还在岛上就跳过这一步；否则从{area:17045}南边的悬崖乘天空飞船，就在{zone:1456}北边。",
+	["{spell:5487} is taught on {zone:2521}. Take the skyboat from the cliffs south of {area:17045}, north of {zone:1456}."] = "去{zone:2521}学习{spell:5487}。在{zone:1456}以北、{area:17045}南边的悬崖上搭乘天空飞船。",
 
 	-- Step 22: Lotheluum Starbreeze
 	-- {npc:252359} Lotheluum Starbreeze · {area:16638} Valanaar
@@ -107,15 +107,21 @@ return {
 	-- {npc:3033} Turak Runetotem · {area:1639} Elder Rise · {spell:18960} Teleport: Moonglade
 	["{npc:3033} trains druids in the druids' hut on {area:1639}, over the rope bridges east of the lifts. He teaches you {spell:18960} with the next quest (it stays in your spellbook, Balance tab)."] = "{npc:3033} 在 {area:1639} 的德鲁伊小屋内训练德鲁伊，穿过升降梯东侧的绳桥便能到达。他会在下一个任务中教你 {spell:18960}（学会后会一直保留在法术书的平衡分页中）。",
 
-	-- Step 28: Child of Nature
+	-- Step 28: Skycutter to Dalaran
+	-- {area:279} Dalaran
+	["Skycutter to {area:279}"] = "乘天空快船前往{area:279}",
+	-- {npc:270459} Alfina Nightgaze · {area:279} Dalaran · {zone:2521} Zephras Isle · {area:16638} Valanaar
+	["{npc:270459} waits by the Skyborne Portal west of {area:279}, where the skycutter from {zone:2521} lands. Board it at the dock tower south-east of {area:16638}: follow the paths through {area:16638} rather than dropping off the cliffs."] = "{npc:270459}在{area:279}西边的天裔传送门旁等你，从{zone:2521}出发的天空快艇就在那里降落。到{area:16638}东南边的码头高塔登船。沿小路穿过{area:16638}，别从悬崖上跳下去。",
+
+	-- Step 29: Child of Nature
 	-- {npc:270459} Alfina Nightgaze · {npc:259084} Denaaris Stargale · {area:279} Dalaran · {zone:2521} Zephras Isle · {npc:2543} Archmage Ansirem Runeweaver
 	["{npc:270459} stands beside {npc:259084} and the Skyborne Portal, west of {area:279}, where the skycutter from {zone:2521} lands. {npc:2543} offers the same quest."] = "{npc:270459}站在{npc:259084}和天裔传送门旁，位于{area:279}西边，从{zone:2521}来的天空快船在此降落。{npc:2543}也提供同样的任务。",
 
-	-- Step 29: Sheldras Moontree
+	-- Step 30: Sheldras Moontree
 	-- {zone:1453} Stormwind · {npc:5504} Sheldras Moontree · {spell:18960} Teleport: Moonglade
 	["The Skyborne Portal takes you to {zone:1453}. {npc:5504} is the city's druid trainer (the arrow points at him); he teaches you {spell:18960} with the next quest (it stays in your spellbook, Balance tab)."] = "天裔传送门会将你送到{zone:1453}。{npc:5504}是城里的德鲁伊训练师（箭头指向他）；通过下一个任务，他会教你{spell:18960}（学会后会一直保留在法术书的平衡分页中）。",
 
-	-- Step 30: Dendrite Starblaze
+	-- Step 31: Dendrite Starblaze
 	-- {spell:18960} Teleport: Moonglade · {npc:11802} Dendrite Starblaze · {area:2361} Nighthaven · {area:493} Moonglade · {npc:12740} Faustron · {npc:10897} Sindrayl
 	["Cast {spell:18960}: it lands you beside the building where {npc:11802} stands upstairs, in {area:2361}. Learn the {area:493} flight path while you are here ({npc:12740} for the Horde, south-west of the lake; {npc:10897} for the Alliance, south of it)."] = "施放 {spell:18960}：落点旁的建筑里，{npc:11802} 就在 {area:2361} 的楼上。趁在这里，学会 {area:493} 的飞行路线（部落找湖西南的 {npc:12740}；联盟找湖南边的 {npc:10897}）。",
 
@@ -134,4 +140,6 @@ return {
 	-- ["{npc:3033} stands on {area:1639}."] = "{npc:3033}站在{area:1639}。",
 	-- ["{npc:3033} trains druids on {area:1639}."] = "{npc:3033}在{area:1639}训练德鲁伊。",
 	-- ["{npc:4217} stands in the {area:1658}."] = "{npc:4217}站在{area:1658}。",
+	-- ["{spell:5487} is taught on {zone:2521}. Skip this if you are still on the isle; otherwise take the skyboat from the cliffs south of {area:17045}, north of {zone:1456}."] = "{spell:5487}在{zone:2521}教授。如果你还在岛上就跳过这一步；否则从{area:17045}南边的悬崖乘天空飞船，就在{zone:1456}北边。",
+	-- ["{spell:5487} is taught on {zone:2521}. Skip this if you are still on the isle; otherwise take the skyboat from the north side of {area:279}."] = "{spell:5487}在{zone:2521}教授。如果你还在岛上就跳过这一步；否则从{area:279}北侧乘天空飞船。",
 }

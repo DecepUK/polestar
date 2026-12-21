@@ -83,6 +83,7 @@ step Impsy
 
 step Impsy: Hot and Itchy
   tip Impsy waits beside Niby the Almighty on a rise just north-east of Bloodvenom Post: coming north over the Bloodvenom Falls bridge, they stand off the road to the east, past a few oozes. Take his own Hot and Itchy and hand him the cloth at once. Next he wants ten Rotting Wood and four Bloodvenom Essence.
+  when !onquest 8419
   when !turnedin 8419
   level 51
   accept 8420                         -- Impsy: Hot and Itchy

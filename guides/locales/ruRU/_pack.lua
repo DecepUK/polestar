@@ -15,6 +15,7 @@ return {
 	["Companion pets · Legacy"] = "Питомцы · Наследие",
 	["Companion pets · Quests"] = "Питомцы · Задания",
 	["Companion pets · Vendors"] = "Питомцы · Торговцы",
+	["Feast of Winter Veil"] = "Зимний Покров",
 	["Mounts · Drops"] = "Транспорт · Добыча",
 	["Mounts · Legacy"] = "Транспорт · Наследие",
 	["Mounts · Level 40"] = "Транспорт · 40-й уровень",

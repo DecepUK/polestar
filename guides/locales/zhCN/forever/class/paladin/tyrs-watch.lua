@@ -33,28 +33,34 @@ return {
 	["At 8 {npc:246152} in {area:159} sends you to the order's keep on the west coast. {quest:91317} in {area:16881} and the crypt under it hit hard at 8-9: come at 10 or later."] = "8级时，{area:159}的{npc:246152}会让你去西海岸的教团要塞。{area:16881}及其下方墓穴里的{quest:91317}对8-9级角色威胁很大：建议10级或更高再来。",
 
 	-- Step 5: Bandarion Keep
-	-- {area:16602} Bandarion Keep · {area:156} Solliden Farmstead · {npc:246349} Breton Samuels · {npc:246389} Hilda the Breaker · {npc:259190} Ephram Barbaro · {quest:96896} A Righteous Cause · {npc:267009} Hadric Harlson · {area:159} Brill
-	["{area:16602} stands on the bluffs north-west of the {area:156} (the road west starts near 29,46). {npc:246349} waits at the gate. {npc:246389}, the keep's trainer, and {npc:259190}, its stable master, stand at the forest's edge just south of him. They only have work for you from level 10 and after {quest:96896} from Leonid at the keep, the end of {npc:267009}'s chain that starts south-east of {area:159}; take their quests when you see them."] = "{area:16602}位于{area:156}西北的悬崖上（向西的道路始于29,46附近）。{npc:246349}在大门口等候。要塞的训练师{npc:246389}和兽栏管理员{npc:259190}站在他南边不远处的森林边缘。他们要到你10级、并完成要塞中列奥尼德的{quest:96896}之后才有任务给你，该任务是{npc:267009}任务链的最后一环，任务链起始于{area:159}东南；看到他们的任务就接受。",
+	-- {area:16602} Bandarion Keep · {area:156} Solliden Farmstead · {npc:246349} Breton Samuels
+	["{area:16602} stands on the bluffs north-west of the {area:156} (the road west starts near 29,46). {npc:246349} waits at the gate."] = "{area:16602}坐落在{area:156}西北边的高崖上，向西的路口在29,46附近。{npc:246349}在大门口等你。",
 
-	-- Step 6: Murlocs at the Gates
-	-- {area:16881} Shadowvale
-	["The Vile Fin murlocs (level 9-11) lurk on the bluffs along the road east of the keep and in the camps around the lake to the south-west, on the way down to {area:16881}."] = "邪鳍鱼人（9-11级）潜伏在城堡东侧道路沿线的高地上，以及西南方湖泊周围的营地中，就在下行前往{area:16881}的途中。",
+	-- Step 6: Hilda the Breaker and Ephram Barbaro
+	-- {npc:246389} Hilda the Breaker · {npc:259190} Ephram Barbaro
+	["{npc:246389} and {npc:259190}"] = "{npc:246389}和{npc:259190}",
+	-- {npc:246389} Hilda the Breaker · {npc:259190} Ephram Barbaro · {quest:96896} A Righteous Cause · {npc:267009} Hadric Harlson · {area:159} Brill
+	["{npc:246389}, the keep's trainer, and {npc:259190}, its stable master, stand at the forest's edge just south of the gate. They only have work for you from level 10 and after {quest:96896} from Leonid at the keep, the end of {npc:267009}'s chain that starts south-east of {area:159}; take their quests when you see them."] = "要塞的训练师{npc:246389}和兽栏管理员{npc:259190}就在大门南边的林地边缘。你得达到10级，并完成要塞里莱尼德给的“{quest:96896}”，才能接到他们的任务。这是{npc:267009}在{area:159}东南方开启的任务链的最后一环。看到两人有任务就接。",
+
+	-- Step 7: Murlocs at the Gates
+	-- {npc:246349} Breton Samuels · {area:16881} Shadowvale
+	["{npc:246349} at the gate sends you after the Vile Fin murlocs (level 9-11) on the bluffs along the road east of the keep and in the camps around the lake to the south-west, on the way down to {area:16881}."] = "门口的{npc:246349}要你击杀邪鳍鱼人（9-11级）。要塞东边沿路的高崖上，以及西南方湖边的几处营地里都有，前往{area:16881}时顺路就能打。",
 	-- plural, as words: Vile Fin Attackers = {npc:250283} Vile Fin Attacker
 	["Vile Fin Attackers x8"] = "邪鳍攻击者 x8",
 	-- plural, as words: Vile Fin Seers = {npc:250282} Vile Fin Seer
 	["Vile Fin Seers x8"] = "邪鳍先知 x8",
 
-	-- Step 7: Touring the Grounds
+	-- Step 8: Touring the Grounds
 	-- {npc:246349} Breton Samuels · {npc:246389} Hilda the Breaker · {npc:246394} Ander Solliden · {npc:246393} Jorin Croge · {npc:246378} Danitha Morr
 	["{npc:246349} gives you a weapon, then sends you round the keep to speak with four of its people: {npc:246389} just south of the gate, {npc:246394}, the lookout, who walks the road south-east of the keep, then {npc:246393} and {npc:246378} inside the keep. Pick the conversation option with each."] = "{npc:246349}会给一件武器，然后让你在城堡周围与四个人交谈：城门正南的{npc:246389}，在城堡东南道路上巡逻的哨兵{npc:246394}，然后是城堡内的{npc:246393}和{npc:246378}。与每个人交谈时都要选择对话选项。",
 	-- {npc:246349} Breton Samuels · {item:246164} Skullthumper · {item:246165} Driftwood Smasher
 	["{npc:246349}: {item:246164} or {item:246165}"] = "{npc:246349}：{item:246164}或{item:246165}",
 
-	-- Step 8: Danitha Morr
+	-- Step 9: Danitha Morr
 	-- {npc:246378} Danitha Morr · {npc:246393} Jorin Croge · {quest:91317} The Tarnished
 	["{npc:246378} leads the order from inside the keep; {npc:246393} stands beside it. {quest:91317} need level 9."] = "{npc:246378}在城堡内领导教团；{npc:246393}站在城堡旁。{quest:91317}需要9级。",
 
-	-- Step 9: Shadowvale
+	-- Step 10: Shadowvale
 	-- {quest:91317} The Tarnished · {area:16881} Shadowvale · {area:16616} Whispering Forest · {npc:259431} Rudolph Gelhardt
 	["{quest:91317} (level 8-9) hold the ruined village of {area:16881} in the {area:16616}, south-west of the keep. Commander {npc:259431} (level 10) stands on the upper floor of a house, with Drudges below him: clear the ground floor first."] = "{quest:91317}（8-9级）占据了要塞西南面{area:16616}中的废弃村庄{area:16881}。指挥官{npc:259431}（10级）站在一栋房子的楼上，楼下有苦工：先清掉一楼。",
 	-- plural, as words: Tarnished Drudges = {npc:259434} Tarnished Drudge
@@ -62,7 +68,7 @@ return {
 	-- plural, as words: Tarnished Zealots = {npc:259433} Tarnished Zealot
 	["Tarnished Zealots x6"] = "黯淡的狂热者 x6",
 
-	-- Step 10: The crypt under Shadowvale
+	-- Step 11: The crypt under Shadowvale
 	-- {area:16881} Shadowvale
 	["The crypt under {area:16881}"] = "{area:16881}下方的墓穴",
 	-- {item:246213} Sturdy Lumber · {npc:260396} Whispering Horror
@@ -71,7 +77,7 @@ return {
 	-- plural, as words: Lumber Piles = {object:554626} Lumber Pile
 	["Lumber Piles, in the cellar: the way down is here"] = "木材堆在地窖里：下去的入口就在这里",
 
-	-- Step 11: Hilda the Breaker's bones
+	-- Step 12: Hilda the Breaker's bones
 	-- {npc:246389} Hilda the Breaker
 	["{npc:246389}'s bones"] = "{npc:246389} 的骸骨",
 	-- plural, as words: Shadowvale Lurchers = {npc:260428} Shadowvale Lurcher · Faintly Glowing Bones = {item:286259} Faintly Glowing Bone
@@ -79,41 +85,41 @@ return {
 	-- plural, as words: Faintly Glowing Bones = {item:286259} Faintly Glowing Bone
 	["Faintly Glowing Bones x6"] = "散发微光的骸骨 x6",
 
-	-- Step 12: Ephram Barbaro's crystal
+	-- Step 13: Ephram Barbaro's crystal
 	-- {npc:259190} Ephram Barbaro
 	["{npc:259190}'s crystal"] = "{npc:259190}的水晶",
 	-- {item:286269} Glowing Crystal Fragment
 	["The {item:286269}, a green crystal, lies on the floor in the left-hand part of the crypt."] = "{item:286269}是一块绿色水晶，就在墓穴左侧区域的地面上。",
 
-	-- Step 13: Back to the keep
+	-- Step 14: Back to the keep
 	["Back to the keep"] = "回到要塞",
 	-- {npc:246378} Danitha Morr · {npc:259431} Rudolph Gelhardt
 	["{npc:246378} hands you {npc:259431}'s head for Sylvanas: keep it in your bags, it is what you hand in."] = "{npc:246378} 会给你 {npc:259431} 的头颅，让你交给希尔瓦娜斯：把它留在背包里，这是交还任务需要的物品。",
 
-	-- Step 14: Hilda the Breaker
+	-- Step 15: Hilda the Breaker
 	-- {npc:246389} Hilda the Breaker · {npc:259190} Ephram Barbaro
 	["{npc:246389} and {npc:259190} wait at the forest's edge south of the gate."] = "{npc:246389}和{npc:259190}在大门南方的森林边缘等候。",
 
-	-- Step 15: Ephram Barbaro
+	-- Step 16: Ephram Barbaro
 	-- {npc:259190} Ephram Barbaro · {npc:246389} Hilda the Breaker
 	["{npc:259190} waits at the forest's edge south of the gate, a few steps west of {npc:246389}."] = "{npc:259190}在大门南面的森林边缘等候，位于{npc:246389}西边几步远处。",
 
-	-- Step 16: A Lesson in Divinity
+	-- Step 17: A Lesson in Divinity
 	-- {npc:246378} Danitha Morr · {item:2589} Linen Cloth · {zone:1458} Undercity
 	["{npc:246378} offers the first Lesson in Divinity at level 12. Bring 10 {item:2589} if you have it: the {zone:1458} asks for it next."] = "{npc:246378}在12级时提供第一个神性一课任务。如果有，带上10块{item:2589}：接下来{zone:1458}会用到。",
 
-	-- Step 17: The Undercity
+	-- Step 18: The Undercity
 	-- {area:159} Brill · {area:153} Ruins of Lordaeron · {zone:1458} Undercity · {npc:10181} Lady Sylvanas Windrunner · {object:36126} Royal Quarter · {npc:257648} Tanis Alderwood · {object:36078} Trade Quarter
 	["Walk south from {area:159} to the {area:153} and down into the {zone:1458}. {npc:10181} holds court in the {object:36126}; {npc:257648} begs in the {object:36078}."] = "从{area:159}向南走到{area:153}，再下到{zone:1458}。{npc:10181}在{object:36126}接见臣民；{npc:257648}在{object:36078}乞讨。",
 
-	-- Step 18: Linen Cloth
+	-- Step 19: Linen Cloth
 	-- {npc:257648} Tanis Alderwood · {item:2589} Linen Cloth
 	-- plural, as words: Scarlet Zealots = {npc:1537} Scarlet Zealot
 	["{npc:257648} needs 10 {item:2589}. Humanoids drop it: the Scarlet Zealots and Friars of the glades about three kills in ten. The Undercity Auction House sells it too."] = "{npc:257648}需要10块{item:2589}。人型生物会掉落：林地里的血色狂热者和修士约每击杀10个掉3次。幽暗城拍卖行也有出售。",
 	-- {item:2589} Linen Cloth
 	["{item:2589} x10"] = "{item:2589} × 10",
 
-	-- Step 20: The Symbol of Life
+	-- Step 21: The Symbol of Life
 	-- {item:6866} Symbol of Life
 	["The {item:6866}"] = "{item:6866}",
 	-- {area:16602} Bandarion Keep · {npc:246378} Danitha Morr · {item:6866} Symbol of Life · {npc:257655} Deathguard Billmuth
@@ -121,18 +127,18 @@ return {
 	-- {npc:257655} Deathguard Billmuth
 	["{npc:257655}, downstairs"] = "{npc:257655}，在楼下",
 
-	-- Step 21: Deathguard Falgan
+	-- Step 22: Deathguard Falgan
 	-- {area:812} Venomweb Vale · {item:6866} Symbol of Life
 	-- plural, as words: Scarlet Crusaders = {npc:238286} Scarlet Crusader
 	["{area:812} is at the far east end of the glades, a long walk. Falgan lies dead among the Scarlet Crusaders there. Raised with the {item:6866}, he does not stay alive long, and another player may have raised him already."] = "{area:812} 在林地最东端，要走很远。亡灵卫兵法尔甘的尸体躺在那里的血色十字军当中。用 {item:6866} 复活他后，他活不了多久。到达时也可能已经有其他玩家复活了他。",
 
-	-- Step 22: The Scarlet attack plans
+	-- Step 23: The Scarlet attack plans
 	["The Scarlet attack plans"] = "血色十字军的进攻计划",
 	-- {area:812} Venomweb Vale
 	-- plural, as words: Scarlet Zealots = {npc:1537} Scarlet Zealot
 	["The Scarlet Zealots (level 8-9), Friars (9-10) and Tarnished around {area:812} carry the attack plans. They run for help at low health and respawn in five minutes."] = "{area:812} 周围的血色狂热者（8-9 级）、血色修士（9-10 级）和黯淡者携带进攻计划。它们在生命值低时会逃跑求援，每五分钟刷新。",
 
-	-- Step 23: Redemption
+	-- Step 24: Redemption
 	-- {area:16602} Bandarion Keep · {npc:246378} Danitha Morr · {spell:7328} Redemption
 	["Back to {area:16602}, across the whole glades: Billmuth downstairs takes the plans, then {npc:246378}, back upstairs in the keep, teaches you {spell:7328}."] = "穿过整片林地，回到 {area:16602}：先把计划交给楼下的亡灵卫兵比尔穆斯，再回城堡楼上找 {npc:246378} 学习 {spell:7328}。",
 	-- {npc:246378} Danitha Morr · {spell:7328} Redemption
@@ -144,10 +150,12 @@ return {
 	-- ["Tarnished Drudges"] = "{npc:259434}",
 	-- ["Tarnished Zealots"] = "{npc:259433}",
 	-- ["The Scarlet Crusaders camped around {area:812} carry the attack plans."] = "在{area:812}周围扎营的{npc:239036}身上带着进攻计划。",
+	-- ["The Vile Fin murlocs (level 9-11) lurk on the bluffs along the road east of the keep and in the camps around the lake to the south-west, on the way down to {area:16881}."] = "邪鳍鱼人（9-11级）潜伏在城堡东侧道路沿线的高地上，以及西南方湖泊周围的营地中，就在下行前往{area:16881}的途中。",
 	-- ["The Vile Fin murlocs lurk on the bluffs along the road east of the keep and in the camps around the lake to the west."] = "邪鳍鱼人潜伏在要塞东边道路沿线的悬崖上，以及西边湖泊周围的营地里。",
 	-- ["Tyr's Watch and {spell:7328}"] = "Tyr's Watch与{spell:7328}",
 	-- ["Vile Fin Attackers"] = "{npc:250283}",
 	-- ["Vile Fin Seers"] = "{npc:250282}",
+	-- ["{area:16602} stands on the bluffs north-west of the {area:156} (the road west starts near 29,46). {npc:246349} waits at the gate. {npc:246389}, the keep's trainer, and {npc:259190}, its stable master, stand at the forest's edge just south of him. They only have work for you from level 10 and after {quest:96896} from Leonid at the keep, the end of {npc:267009}'s chain that starts south-east of {area:159}; take their quests when you see them."] = "{area:16602}位于{area:156}西北的悬崖上（向西的道路始于29,46附近）。{npc:246349}在大门口等候。要塞的训练师{npc:246389}和兽栏管理员{npc:259190}站在他南边不远处的森林边缘。他们要到你10级、并完成要塞中列奥尼德的{quest:96896}之后才有任务给你，该任务是{npc:267009}任务链的最后一环，任务链起始于{area:159}东南；看到他们的任务就接受。",
 	-- ["{area:16602} stands on the bluffs north-west of the {area:156}. {npc:246349} waits at the gate."] = "{area:16602}位于{area:156}西北的悬崖上。{npc:246349}在大门口等候。",
 	-- ["{area:812} is at the far east end of the glades, a long walk. Falgan lies dead among the Scarlet Crusaders there: target his body and use the {item:6866}, then talk to him at once, as he does not stay alive long. If he is already up (another player), just talk to him; if he died again, raise him again."] = "{area:812} 位于林地最东端，路途很远。亡灵卫兵法尔甘的尸体躺在那里的血色十字军中：选中尸体使用 {item:6866}，随后立刻与他交谈，因为他活不了多久。如果他已经被其他玩家复活，直接交谈即可；如果又死了，就再复活一次。",
 	-- ["{area:812} is at the far east end of the glades. Use the {item:6866} on {npc:257663}, then speak to him. If you lose the symbol, {npc:246378} gives you another."] = "{area:812}位于林地的最东端。对{npc:257663}使用{item:6866}，然后与他交谈。如果弄丢了圣物，{npc:246378}会再给你一个。",

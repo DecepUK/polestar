@@ -41,6 +41,11 @@ step Buy 5 Simple Wood
   tip One Simple Wood makes one Basic Campfire Kit.
   buy 4470 x5 nearest
 
+step Buy Flint and Tinder
+  tip A tool in your bags for Basic Campfire Kits.
+  when !has 4471 x1
+  buy 4471 x1 nearest
+
 step Craft 5 Basic Campfire Kits
   tip Kits stack in one slot; friends can use the spares.
   craft 1229737 x5
@@ -97,9 +102,11 @@ step Buy 1 Simple Wood
   when skill Enchanting 20
   buy 4470 x1 nearest
 
-step Buy 1 Strange Dust
+step Get 1 Strange Dust
+  tip Limited stock: vendor, disenchanting or Auction House.
   when skill Enchanting 20
   buy 10940 x1 nearest
+  auction 10940 x1
 
 step Craft 1 Enchanted Lute
   when skill Enchanting 20
@@ -117,9 +124,11 @@ step Get 1 Handful of Copper Bolts
   collect 4359 x1 anywhere
   auction 4359 x1
 
-step Buy 1 Copper Tube
+step Get 1 Copper Tube
+  tip Limited stock: vendors, Engineering 50, Auction House.
   when skill Engineering 20
   buy 4361 x1 nearest
+  auction 4361 x1
 
 step Craft 1 Reagent Bot
   when skill Engineering 20
@@ -142,6 +151,14 @@ step Craft 1 Camp Tent
   craft 1229432 x1
 
 step Learn Faction Banner
+  only Alliance
+  tip A camp item: needs Tailoring skill 20.
+  when skill Tailoring 20
+  when !knows 1263425
+  learn 1263425
+
+step Learn Faction Banner
+  only Horde
   tip A camp item: needs Tailoring skill 20.
   when skill Tailoring 20
   when !knows 1229504
@@ -158,6 +175,12 @@ step Buy 1 Coarse Thread
   buy 2320 x1 nearest
 
 step Craft 1 Faction Banner
+  only Alliance
+  when skill Tailoring 20
+  craft 1263425 x1
+
+step Craft 1 Faction Banner
+  only Horde
   when skill Tailoring 20
   craft 1229504 x1
 
@@ -295,6 +318,13 @@ step Place your Camp Tent by the campfire
   use 279978 anywhere
 
 step Place your Faction Banner by the campfire
+  only Alliance
+  tip One camp item a player, then an hour before the next.
+  when skill Tailoring 20
+  use 279973 anywhere
+
+step Place your Faction Banner by the campfire
+  only Horde
   tip One camp item a player, then an hour before the next.
   when skill Tailoring 20
   use 279972 anywhere

@@ -30,7 +30,8 @@ const KEYS_NODE: &[&str] = &["map", "x", "y", "z", "radius", "caption", "back", 
 /// (`box`: x1, y1, x2, y2 in map percent of the area's uiMap.)
 /// (`z`: min and max, a height range: a place only the portals that land in it reach.)
 /// (`subzone`: AreaTable id for a height-ranged place that also contains heightless goals.)
-const KEYS_AREA: &[&str] = &["id", "name", "map", "box", "z", "subzone", "note", "source"];
+/// (`target`: true for a height-ranged plateau with no ground targets under it, so heightless targets match.)
+const KEYS_AREA: &[&str] = &["id", "name", "map", "box", "z", "subzone", "target", "openTo", "note", "source"];
 
 /// A checked point: map percent, radius, world position (and a chain node's captions).
 #[derive(Clone, Debug)]
@@ -98,6 +99,10 @@ pub struct Area {
 	pub z: Option<(f64, f64)>,
 	/// AreaTable id for a height-ranged area that also holds heightless goals in its box.
 	pub subzone: Option<f64>,
+	/// Neighbour directly walkable from this area in either direction.
+	pub open_to: Option<f64>,
+	/// True when heightless targets (not ground paths/players) in this height-ranged box belong here.
+	pub target: bool,
 }
 
 #[derive(Clone, Debug, Default)]
@@ -432,16 +437,37 @@ pub fn validate_crossings(doc: &V, frames: &Frames) -> (Vec<String>, Set) {
 			}
 		};
 		let subzone = e.get("subzone");
-		let subzone = if subzone.is_undef() {
-			None
+		let Some(subzone) = (if subzone.is_undef() {
+			Some(None)
 		} else if let Some(id) = is_integer(&subzone).filter(|&id| id > 0.0 && z.is_some()) {
-			Some(id)
+			Some(Some(id))
 		} else {
 			errors.push(format!("{at}: subzone must be a positive AreaTable id and requires z"));
+			None
+		}) else {
+			continue;
+		};
+		let target_v = e.get("target");
+		let target = if target_v.is_undef() {
+			false
+		} else if matches!(target_v, V::Bool(b) if !b || z.is_some()) {
+			if z.is_none() {
+				errors.push(format!("{at}: target must be true or false and requires z"));
+				continue;
+			}
+			matches!(target_v, V::Bool(true))
+		} else {
+			errors.push(format!("{at}: target must be true or false and requires z"));
 			continue;
 		};
 		let Some(map) = map else { continue };
 		let (Some(a), Some(b)) = (frames.to_world(map as i64, x1, y1), frames.to_world(map as i64, x2, y2)) else { continue };
+		let open = e.get("openTo");
+		let open_to = is_integer(&open).filter(|&m| m != map && z.is_none() && frames.frame(m as i64).is_some_and(|f| f.c == a.c));
+		if !open.is_undef() && open_to.is_none() {
+			errors.push(format!("{at}: openTo requires a different zone on this continent and no height range"));
+			continue;
+		}
 		out.areas.push(Area {
 			id: e.get("id").to_js_string(),
 			name: name.to_js_string(),
@@ -453,6 +479,8 @@ pub fn validate_crossings(doc: &V, frames: &Frames) -> (Vec<String>, Set) {
 			right: round(b.wy, 1),
 			z,
 			subzone,
+			open_to,
+			target,
 		});
 	}
 	(errors, out)
@@ -557,6 +585,9 @@ fn zone_table(set: &Set, frames: &Frames, complete: bool, live: &Live) -> (Vec<Z
 	}
 	for a in &set.areas {
 		maps.insert(a.map as i64);
+		if let Some(other) = a.open_to {
+			maps.insert(other as i64);
+		}
 	}
 	let frame_of = |map: i64| live.get(&map.to_string()).copied().or_else(|| frames.frame(map));
 	let mut sorted: Vec<i64> = maps.iter().copied().collect();
@@ -665,8 +696,10 @@ pub fn crossings_lua(set: &Set, frames: &Frames, complete: bool, live: &Live) ->
 		for a in &set.areas {
 			let z = a.z.map_or(String::new(), |(lo, hi)| format!(", zmin = {}, zmax = {}", num_str(lo), num_str(hi)));
 			let subzone = a.subzone.map_or(String::new(), |id| format!(", subzone = {}", num_str(id)));
+			let target = if a.target { ", target = true" } else { "" };
+			let open = a.open_to.map_or(String::new(), |id| format!(", openTo = {}", num_str(id)));
 			l.push(format!(
-				"\t\t{{ id = {}, name = {}, map = {}, c = {}, top = {}, bottom = {}, left = {}, right = {}{z}{subzone} }},",
+				"\t\t{{ id = {}, name = {}, map = {}, c = {}, top = {}, bottom = {}, left = {}, right = {}{z}{subzone}{target}{open} }},",
 				lua_str(&a.id),
 				lua_str(&a.name),
 				num_str(a.map),

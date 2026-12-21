@@ -1,32 +1,32 @@
 ## Interface: 16001
 ## Title: Polestar Nav (Eastern Kingdoms)
-## Notes: Walking maps of the Eastern Kingdoms for Polestar's arrow, from Leffe's navigation maps. Loaded on demand on that continent.
+## Notes: 3D walking maps of the Eastern Kingdoms for Polestar's arrow, compiled from 3D navigation meshes and game client data. Loaded on demand on that continent.
 ## Title-deDE: Polestar Navigation (Östliche Königreiche)
-## Notes-deDE: Laufkarten der Östlichen Königreiche für Polestars Pfeil, aus Leffes Navigationskarten. Wird auf diesem Kontinent bei Bedarf geladen.
+## Notes-deDE: Laufkarten der Östlichen Königreiche für Polestars Pfeil, aus Sefus 3D-Navigationsnetzen und Spieldaten. Wird auf diesem Kontinent bei Bedarf geladen.
 ## Title-esES: Polestar: navegación (Reinos del Este)
-## Notes-esES: Mapas a pie de los Reinos del Este para la flecha de Polestar, a partir de los mapas de navegación de Leffe. Se carga bajo demanda en ese continente.
+## Notes-esES: Mapas a pie de los Reinos del Este para la flecha de Polestar, a partir de las mallas de navegación 3D de Sefu y los datos del juego. Se carga bajo demanda en ese continente.
 ## Title-esMX: Polestar: navegación (Reinos del Este)
-## Notes-esMX: Mapas a pie de los Reinos del Este para la flecha de Polestar, a partir de los mapas de navegación de Leffe. Se carga bajo demanda en ese continente.
+## Notes-esMX: Mapas a pie de los Reinos del Este para la flecha de Polestar, a partir de las mallas de navegación 3D de Sefu y los datos del juego. Se carga bajo demanda en ese continente.
 ## Title-frFR: Polestar : navigation (Royaumes de l'Est)
-## Notes-frFR: Cartes de marche des Royaumes de l'Est pour la flèche de Polestar, tirées des cartes de navigation de Leffe. Chargé à la demande sur ce continent.
+## Notes-frFR: Cartes de marche des Royaumes de l'Est pour la flèche de Polestar, tirées des maillages de navigation 3D de Sefu et des données du jeu. Chargé à la demande sur ce continent.
 ## Title-koKR: Polestar 길찾기 (동부 왕국)
-## Notes-koKR: Polestar 화살표용 동부 왕국 도보 지도. Leffe의 길찾기 지도에서 만들었습니다. 그 대륙에서 필요할 때 불러옵니다.
+## Notes-koKR: Polestar 화살표용 동부 왕국 도보 지도. Sefu의 3D 내비게이션 메시와 게임 데이터로 만들었습니다. 그 대륙에서 필요할 때 불러옵니다.
 ## Title-ptBR: Polestar: navegação (Reinos do Leste)
-## Notes-ptBR: Mapas a pé dos Reinos do Leste para a seta do Polestar, a partir dos mapas de navegação do Leffe. Carregado sob demanda nesse continente.
+## Notes-ptBR: Mapas a pé dos Reinos do Leste para a seta do Polestar, a partir das malhas de navegação 3D de Sefu e dos dados do jogo. Carregado sob demanda nesse continente.
 ## Title-ruRU: Polestar: навигация (Восточные королевства)
-## Notes-ruRU: Пешие карты Восточных королевств для стрелки Polestar, из навигационных карт Leffe. Загружается по требованию на этом континенте.
+## Notes-ruRU: Пешие карты Восточных королевств для стрелки Polestar, на основе трёхмерных навигационных сеток Sefu и игровых данных. Загружается по требованию на этом континенте.
 ## Title-zhCN: Polestar 导航（东部王国）
-## Notes-zhCN: Polestar 箭头使用的东部王国步行地图，来自 Leffe 的导航地图。在该大陆上按需加载。
+## Notes-zhCN: Polestar 箭头使用的东部王国步行地图，根据 Sefu 的三维导航网格和游戏数据制作。在该大陆上按需加载。
 ## Title-zhTW: Polestar 導航（東部王國）
-## Notes-zhTW: Polestar 箭頭使用的東部王國步行地圖，來自 Leffe 的導航地圖。在該大陸上按需載入。
-## Author: Polestar; walking maps: Leffe's navigation maps
-## Version: 0.4.4.2
+## Notes-zhTW: Polestar 箭頭使用的東部王國步行地圖，根據 Sefu 的三維導航網格和遊戲資料製作。在該大陸上按需載入。
+## Author: Polestar; 3D navigation meshes: Sefu (Swiftpath, GPL-3.0)
+## Version: 0.5.1
 ## Category: Polestar
 ## Group: Polestar
 ## LoadOnDemand: 1
 ## Dependencies: Polestar_Nav
 ## X-License: GPL-3.0-or-later
-# Written by forge nav pack: the map parts Polestar_Nav's router loads when it first searches the Eastern Kingdoms.
+# Written by forge nav pack-mesh: the 3D navmesh parts Polestar_Nav loads on the Eastern Kingdoms.
 
 Nav0_1.lua
 Nav0_2.lua
@@ -51,75 +51,3 @@ Nav0_20.lua
 Nav0_21.lua
 Nav0_22.lua
 Nav0_23.lua
-Nav0_24.lua
-Nav0_25.lua
-Nav0_26.lua
-Nav0_27.lua
-Nav0_28.lua
-Nav0_29.lua
-Nav0_30.lua
-Nav0_31.lua
-Nav0_32.lua
-Nav0_33.lua
-Nav0_34.lua
-Nav0_35.lua
-Nav0_36.lua
-Nav0_37.lua
-Nav0_38.lua
-Nav0_39.lua
-Nav0_40.lua
-Nav0_41.lua
-Region0_10_10.lua
-Region0_10_7.lua
-Region0_10_8.lua
-Region0_10_9.lua
-Region0_11_10.lua
-Region0_11_5.lua
-Region0_11_7.lua
-Region0_11_8.lua
-Region0_11_9.lua
-Region0_12_10.lua
-Region0_12_6.lua
-Region0_12_7.lua
-Region0_12_8.lua
-Region0_12_9.lua
-Region0_13_10.lua
-Region0_13_6.lua
-Region0_13_7.lua
-Region0_13_8.lua
-Region0_13_9.lua
-Region0_14_6.lua
-Region0_14_7.lua
-Region0_14_8.lua
-Region0_14_9.lua
-Region0_15_6.lua
-Region0_15_7.lua
-Region0_15_8.lua
-Region0_15_9.lua
-Region0_1_0.lua
-Region0_4_10.lua
-Region0_4_9.lua
-Region0_5_10.lua
-Region0_5_9.lua
-Region0_6_10.lua
-Region0_6_11.lua
-Region0_6_6.lua
-Region0_6_7.lua
-Region0_6_8.lua
-Region0_6_9.lua
-Region0_7_10.lua
-Region0_7_11.lua
-Region0_7_6.lua
-Region0_7_7.lua
-Region0_7_8.lua
-Region0_7_9.lua
-Region0_8_10.lua
-Region0_8_6.lua
-Region0_8_7.lua
-Region0_8_8.lua
-Region0_8_9.lua
-Region0_9_10.lua
-Region0_9_6.lua
-Region0_9_7.lua
-Region0_9_8.lua
-Region0_9_9.lua

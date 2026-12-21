@@ -102,7 +102,7 @@ function emitLua(t) {
 	lines.push('\t},');
 	lines.push(`\t-- bind location names (as GetBindLocation reports them), AreaTable area (WoW Forever client build ${t.areaBuild || 'none'}), innkeeper NPC, position`);
 	lines.push('\tinns = {');
-	for (const i of t.inns) lines.push(`\t\t${luaVal({ names: i.names, ...(i.area ? { area: i.area } : {}), npc: i.npc, c: i.c, wx: i.wx, wy: i.wy, map: i.map, x: i.x, y: i.y, f: i.f })},`);
+	for (const i of t.inns) lines.push(`\t\t${luaVal({ names: i.names, ...(i.area ? { area: i.area } : {}), npc: i.npc, faction: i.faction, c: i.c, wx: i.wx, wy: i.wy, map: i.map, x: i.x, y: i.y, f: i.f })},`);
 	lines.push('\t},');
 	lines.push('})');
 	lines.push(...transitLua(t.transit));

@@ -1,0 +1,24 @@
+[package]
+name = "forge-navmesh"
+description = "3D convex-polygon navigation mesh compiler (format 6), binary VXL2+ codec, macro portal graph builder, pack checker, and shared Rust router."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+homepage.workspace = true
+publish = false
+
+[dependencies]
+serde.workspace = true
+serde_json = { workspace = true, features = ["float_roundtrip", "preserve_order"] }
+rustc-hash.workspace = true
+flate2 = { version = "1", default-features = false, features = ["zlib-rs"] }
+rayon = "1"
+sha2 = "0.10"
+forge-core = { path = "../forge-core" }
+forge-guide = { path = "../forge-guide", default-features = false }
+forge-nav = { path = "../forge-nav" }
+
+[lints]
+workspace = true

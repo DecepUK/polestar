@@ -18,6 +18,9 @@ const CITY_MAPS: [f64; 6] = [1453.0, 1454.0, 1455.0, 1456.0, 1457.0, 1458.0];
 const MAX_PER_GROUP: f64 = 120.0;
 const SERVICE_ROLES: [&str; 3] = ["vendor", "innkeeper", "repair"];
 const SAME_SPOT_YARDS: f64 = 100.0;
+/// Desolace's Gizelton Caravan vendors (Vendor-Tron 1000 and Super-Seller 680): they appear only briefly while the
+/// caravan stops and despawn on the road, so smart targets leave them out whenever a permanent vendor exists (#5213).
+const CARAVAN_VENDORS: [f64; 2] = [12245.0, 12246.0];
 
 /// How near two candidates stand to be one hub: CITY_HUB_YARDS on the same city map, else HUB_YARDS.
 fn hub_yards(a: &V, b: &V) -> f64 {
@@ -271,6 +274,9 @@ pub fn build_candidates(data: &Data, entries: &[V], opts: &V) -> V {
 			all.push(Entry { cand: cv, c, w, d });
 		}
 	}
+	let is_caravan = |a: &Entry| CARAVAN_VENDORS.contains(&a.cand.get("npc").num());
+	let has_permanent: Vec<(V, bool)> = sides.iter().map(|s| (s.clone(), all.iter().any(|a| !is_caravan(a) && usable_by(a.cand.get("faction").as_str(), s)))).collect();
+	let all: Vec<Entry> = all.into_iter().filter(|a| !is_caravan(a) || has_permanent.iter().any(|(s, has)| usable_by(a.cand.get("faction").as_str(), s) && !*has)).collect();
 	let coverage = obj! {};
 	for s in &sides {
 		coverage.set(&s.to_js_string(), all.iter().any(|a| usable_by(a.cand.get("faction").as_str(), s)));

@@ -87,3 +87,49 @@ fn a_point_picked_by_hand_holds_until_reached_then_the_arrow_moves_on() {
 		emit(r)"#);
 	assert_eq!(out, json!({ "start": 40, "picked": 3, "held": 52, "reached": 46 }));
 }
+
+// #6745: looting an exact object (like Marsh Gas Vial) records quest progress via Spots.noteWork, which
+// sets Spots.lastWork for Spots.SETTLE (5 s). Exact points are consumed once picked up, so picking up
+// back-to-back spawns within 5 s must still check each point and move the arrow on immediately (while
+// still holding steady during active combat and advancing as soon as combat ends).
+#[test]
+fn exact_points_advance_immediately_after_pickup_and_after_combat_6745() {
+	let out = run(r#"
+		w.onQuest(96063, { 8 })
+		Polestar.RegisterGuide({ id = "test/vials", pack = "test", title = "Vials", zone = 1429, steps = {
+			{ title = "Gaseous Gold", goals = {
+				{ t = "collect", item = 272004, itemName = "Marsh Gas Vial", count = 8, quest = 96063, oi = 1,
+					map = 1429, x = 40, y = 50,
+					spotsPacked = "40,50,,0;46,50,,0;52,50,,0;70,50,,0",
+					from = "Marsh Gas Vial", fromKind = "object", fromId = 649232 },
+			} },
+			{ goals = { { t = "level", level = 60 } } },
+		} })
+		E.SetGuide("test/vials"); stub.advance(0.25)
+		local r = { start = at(30) }
+		-- Trigger progress right before arriving at vial 1 (as when looting an adjacent vial or finishing a kill).
+		w.moveTo(1429, 39.5, 50); stub.advance(0.5)
+		w.progress(96063, 1, 1); stub.advance(0.5)
+		-- Immediately reach vial 1 within 1 s (inside Spots.SETTLE): must still check vial 1 and move on to vial 2.
+		r.vial1 = at(40)
+		-- Trigger progress again and reach vial 2 within 1 s: must move on to vial 3.
+		w.progress(96063, 1, 2); stub.advance(0.5)
+		r.vial2 = at(46)
+		-- Reach vial 3 while fighting: arrow holds during combat, but vial 3 is marked checked and advances once combat ends.
+		stub.inCombat = true
+		r.inCombat = at(52)
+		stub.inCombat = false
+		stub.advance(1)
+		r.afterCombat = E.GetWaypoint().x
+		emit(r)"#);
+	assert_eq!(
+		out,
+		json!({
+			"start": 40,
+			"vial1": 46,
+			"vial2": 52,
+			"inCombat": 52,
+			"afterCombat": 70,
+		})
+	);
+}

@@ -25,13 +25,13 @@ zone Stormwind City
 
 step Lil Timmy
   only Alliance
+  when !knows 10679
   tip Lil Timmy sells the White Kitten (60s). He starts at Cathedral Square and walks through the Trade District, Old Town and the Dwarven District before he vanishes near the square again; if he is not around, wait for him at Cathedral Square. By beta reports he carries one kitten at a time: if he has none, someone just bought it. Each pet item teaches its companion when you use it; the goal stays ticked afterwards.
-  vendor 8666                         -- Lil Timmy
-  buy 8489 npc 8666 optional          -- Cat Carrier (White Kitten), 60s
+  buy 8489 npc 8666                   -- Cat Carrier (White Kitten), 60s
 
 step Xaphod Bizznox
   only Horde
   zone Stonetalon Mountains
+  when !knows 10679
   tip Horde players buy the White Kitten (60s) from Xaphod Bizznox, a trader new in Forever, at Malaka'jin, the Darkspear camp at the southern tip of Stonetalon Mountains, on the way up from the Barrens. He keeps one kitten at a time: if he has none, someone just bought it. Each pet item teaches its companion when you use it; the goal stays ticked afterwards.
-  vendor 262471                       -- Xaphod Bizznox
-  buy 8489 npc 262471 optional        -- Cat Carrier (White Kitten), 60s
+  buy 8489 npc 262471                 -- Cat Carrier (White Kitten), 60s

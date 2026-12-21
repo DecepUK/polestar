@@ -33,12 +33,18 @@ fn or_null(v: V) -> V {
 	}
 }
 
-fn place_of(kind: &str, id: &V, codex: &V) -> V {
+fn place_of(kind: &str, id: &V, codex: &V, prefer_map: Option<f64>) -> V {
 	if !id.truthy() {
 		return V::Null;
 	}
 	let rec = codex.get(if kind == "object" { "objects" } else { "npcs" }).get(&kstr(id));
-	let s = if rec.truthy() { rec.get("spawns").at(0) } else { V::Undef };
+	let spawns = if rec.truthy() { rec.get("spawns").items() } else { Vec::new() };
+	let s = prefer_map
+		.and_then(|pm| spawns.iter().find(|x| x.get("map").as_num() == Some(pm)))
+		.or_else(|| spawns.iter().find(|x| x.get("f").as_str() != Some("e")))
+		.or_else(|| spawns.first())
+		.cloned()
+		.unwrap_or(V::Undef);
 	let o = Obj::new();
 	o.set("kind", kind);
 	o.set("id", id.clone());
@@ -69,6 +75,15 @@ fn source_steps(item_id: &V, codex: &V, drops: bool, grants: bool) -> Vec<V> {
 	if drops {
 		let mut found: Vec<V> =
 			src.iter().filter(|s| (s.get("type").as_str() == Some("drop") && s.get("npc").truthy()) || (s.get("type").as_str() == Some("object") && s.get("object").truthy())).cloned().collect();
+		// When a guaranteed (100%) source exists (Doan's Strongbox for The Scarlet Key), drop unrated
+		// legacy entries whose rate is null.
+		if found.iter().any(|s| s.get("chance").as_num().is_some_and(|c| c >= 100.0)) {
+			found.retain(|s| s.get("chance").is_num());
+		}
+		let web_only = |s: &V| -> i32 {
+			let from = s.get("from").items();
+			i32::from(!from.is_empty() && from.iter().all(|f| f.as_str() == Some("web")))
+		};
 		let idof = |s: &V| {
 			let n = s.get("npc");
 			if n.truthy() {
@@ -78,6 +93,10 @@ fn source_steps(item_id: &V, codex: &V, drops: bool, grants: bool) -> Vec<V> {
 			}
 		};
 		found.sort_by(|a, b| {
+			let w = web_only(a) - web_only(b);
+			if w != 0 {
+				return w.cmp(&0);
+			}
 			let d = or_m1(&b.get("chance")) - or_m1(&a.get("chance"));
 			ord(if d != 0.0 && !d.is_nan() { d } else { idof(a) - idof(b) })
 		});
@@ -86,7 +105,7 @@ fn source_steps(item_id: &V, codex: &V, drops: bool, grants: bool) -> Vec<V> {
 			if s.get("type").as_str() == Some("drop") {
 				o.set("kind", "drop");
 				o.set("item", item.clone());
-				o.set("npc", place_of("npc", &s.get("npc"), codex));
+				o.set("npc", place_of("npc", &s.get("npc"), codex, None));
 				o.set("chance", nn(s.get("chance")));
 				let inst = s.get("instance");
 				let ni = codex.get("npcs").get(&kstr(&s.get("npc")));
@@ -105,7 +124,7 @@ fn source_steps(item_id: &V, codex: &V, drops: bool, grants: bool) -> Vec<V> {
 				// to its entrance.
 				o.set("kind", "object");
 				o.set("item", item.clone());
-				o.set("object", place_of("object", &s.get("object"), codex));
+				o.set("object", place_of("object", &s.get("object"), codex, None));
 				o.set("chance", nn(s.get("chance")));
 				let inst = s.get("instance");
 				let oi = codex.get("objects").get(&kstr(&s.get("object")));
@@ -134,7 +153,7 @@ fn source_steps(item_id: &V, codex: &V, drops: bool, grants: bool) -> Vec<V> {
 				let o = Obj::new();
 				o.set("kind", "gift");
 				o.set("item", item.clone());
-				o.set("npc", place_of("npc", &s.get("npc"), codex));
+				o.set("npc", place_of("npc", &s.get("npc"), codex, None));
 				out.push(V::Obj(o));
 			}
 		}
@@ -172,11 +191,11 @@ fn quest_step(q: &V, codex: &V, after: &[V], after_any: &[V]) -> V {
 		V::Null
 	};
 	let place = |p: &V, codex: &V| {
-		let n = place_of("npc", &first(&p.get("npc")), codex);
+		let n = place_of("npc", &first(&p.get("npc")), codex, None);
 		if n.truthy() {
 			n
 		} else {
-			place_of("object", &first(&p.get("object")), codex)
+			place_of("object", &first(&p.get("object")), codex, None)
 		}
 	};
 	let o = Obj::new();
@@ -290,20 +309,26 @@ fn build_one(entry: &V, codex: &V, warn: &mut Vec<String>, inside: &[V]) -> V {
 			return;
 		}
 		let link = links.get(&kstr(id));
-		let mut pre: Vec<V> = Vec::new();
-		for p in q.get("pre").items().into_iter().chain(if link.truthy() { link.get("pre").items() } else { Vec::new() }) {
-			if !has_v(&pre, &p) {
-				pre.push(p);
+		let mut any: Vec<V> = Vec::new();
+		for p in q.get("preAny").items().into_iter().chain(if link.truthy() { link.get("preAny").items() } else { Vec::new() }) {
+			if !p.strict_eq(id) && quests.get(&kstr(&p)).truthy() && !has_v(&any, &p) {
+				any.push(p);
 			}
 		}
-		pre.retain(|p| !p.strict_eq(id) && quests.get(&kstr(p)).truthy());
-		let mut any: Vec<V> = q.get("preAny").items().into_iter().filter(|p| !p.strict_eq(id) && quests.get(&kstr(p)).truthy()).collect();
 		if any.len() > 1 {
 			let mine: Vec<V> = any.iter().filter(|p| fits(p)).cloned().collect();
 			if !mine.is_empty() {
 				any = mine;
 			}
 		}
+		let mut pre: Vec<V> = Vec::new();
+		for p in q.get("pre").items().into_iter().chain(if link.truthy() { link.get("pre").items() } else { Vec::new() }) {
+			if !has_v(&pre, &p) {
+				pre.push(p);
+			}
+		}
+		let link_any = link.truthy() && !link.get("preAny").items().is_empty();
+		pre.retain(|p| !p.strict_eq(id) && quests.get(&kstr(p)).truthy() && !(link_any && has_v(&any, p)));
 		for p in &pre {
 			visit(p, quests, links, codex, eid, steps, seen, warn, fits);
 		}
@@ -372,7 +397,31 @@ fn build_one(entry: &V, codex: &V, warn: &mut Vec<String>, inside: &[V]) -> V {
 		steps.extend(sources);
 		if use_at.truthy() {
 			let kind = if use_at.get("kind").as_str() == Some("object") { "object" } else { "npc" };
-			let at = place_of(kind, &use_at.get("id"), codex);
+			let prefer_map = use_at.get("map").as_num();
+			let mut at = place_of(kind, &use_at.get("id"), codex, prefer_map);
+			if (!at.truthy() || at.get("map").is_nullish()) && use_at.get("map").is_num() && use_at.get("x").is_num() && use_at.get("y").is_num() {
+				let ao = Obj::new();
+				ao.set("kind", kind);
+				ao.set("id", nn(use_at.get("id")));
+				let nm = use_at.get("name");
+				ao.set(
+					"name",
+					if nm.truthy() {
+						nm
+					} else if at.truthy() {
+						or_null(at.get("name"))
+					} else {
+						V::Null
+					},
+				);
+				ao.set("map", use_at.get("map"));
+				ao.set("x", use_at.get("x"));
+				ao.set("y", use_at.get("y"));
+				ao.set("f", V::Null);
+				at = V::Obj(ao);
+			} else if at.truthy() && use_at.get("name").truthy() {
+				at.set("name", use_at.get("name"));
+			}
 			if at.truthy() && !at.get("map").is_nullish() {
 				let o = Obj::new();
 				o.set("kind", "use");
@@ -449,6 +498,10 @@ fn build_one(entry: &V, codex: &V, warn: &mut Vec<String>, inside: &[V]) -> V {
 	// the Attunements page and the guide say so. Absent while it is open.
 	if matches!(entry.get("open"), V::Bool(false)) {
 		o.set("open", false);
+	}
+	// `optional: true`: an inside-dropped shortcut or wing key not required to enter the main entrance (#5932).
+	if matches!(entry.get("optional"), V::Bool(true)) {
+		o.set("optional", true);
 	}
 	o.set("goal", V::from(goal));
 	let inside_v = placed_inside(&steps, codex, inside);
@@ -646,5 +699,54 @@ mod tests {
 		assert!(by_key.iter().all(|(_, l)| l.is_empty()), "no attunement built");
 		let (_, warnings) = attunements_of(&codex, &table(""));
 		assert_eq!(warnings, vec!["core: goal quest 7848 is not in the Codex".to_string()]);
+	}
+
+	#[test]
+	fn links_pre_any_use_at_fallback_optional_and_source_filtering() {
+		let codex = parse_json(
+			r#"{ "instances": { "onyxias-lair": {}, "scarlet-monastery": {}, "zulfarrak": {} },
+				"quests": {
+					"6402": { "id": 6402, "title": "Stormwind Rendezvous", "pre": [], "preAny": [], "start": { "npc": [], "object": [], "item": [] }, "end": { "npc": [], "object": [] } },
+					"6403": { "id": 6403, "title": "The Great Masquerade", "pre": [], "preAny": [6402], "start": { "npc": [], "object": [], "item": [] }, "end": { "npc": [], "object": [] } },
+					"99435": { "id": 99435, "title": "The Great Masquerade", "pre": [], "preAny": [6402], "start": { "npc": [], "object": [], "item": [] }, "end": { "npc": [], "object": [] } },
+					"6501": { "id": 6501, "title": "The Dragon's Eye", "pre": [6403], "preAny": [6403], "start": { "npc": [], "object": [], "item": [] }, "end": { "npc": [], "object": [] } }
+				},
+				"items": {
+					"7146": { "name": "The Scarlet Key", "quality": 2, "sources": [
+						{ "type": "drop", "npc": 4291, "from": ["questie", "pfquest"], "instance": "scarlet-monastery" },
+						{ "type": "object", "object": 103821, "chance": 100, "from": ["recordings", "questie"], "instance": "scarlet-monastery" }
+					] },
+					"9240": { "name": "Mallet of Zul'Farrak", "quality": 2, "sources": [] },
+					"9241": { "name": "Sacred Mallet", "quality": 1, "sources": [{ "type": "drop", "npc": 7996, "chance": 100 }] }
+				},
+				"npcs": { "7996": { "name": "Qiaga the Keeper", "spawns": [{ "map": 1425, "x": 48.6, "y": 68.2 }] } },
+				"objects": { "103821": { "name": "Doan's Strongbox", "spawns": [] } } }"#,
+		)
+		.unwrap();
+		let table = parse_json(
+			r#"{ "attunements": [
+				{ "key": "onyxias-lair", "id": "drakefire-a", "name": "Drakefire Amulet", "kind": "key", "need": "each", "faction": "A", "goal": [6501],
+				  "links": { "6501": { "preAny": [6403, 99435] } }, "note": "n" },
+				{ "key": "scarlet-monastery", "id": "scarlet-key", "name": "The Scarlet Key", "kind": "key", "need": "one", "optional": true, "item": 7146, "note": "n" },
+				{ "key": "zulfarrak", "id": "mallet", "name": "Mallet of Zul'Farrak", "kind": "item", "need": "one", "item": 9240, "via": 9241,
+				  "useAt": { "kind": "object", "id": 142180, "map": 1425, "x": 59.7, "y": 77.8, "name": "Jintha'Alor Altar" }, "note": "n" }
+			] }"#,
+		)
+		.unwrap();
+		let (by_key, warnings) = attunements_of(&codex, &table);
+		assert!(warnings.is_empty(), "{warnings:?}");
+		let ony = &by_key.iter().find(|(k, _)| k == "onyxias-lair").unwrap().1[0];
+		let q6501 = ony.get("steps").items().into_iter().find(|s| s.get("id").num() == 6501.0).unwrap();
+		assert!(q6501.get("after").items().is_empty(), "6403 dropped from after when link.preAny provides alternatives");
+		assert_eq!(q6501.get("afterAny").items().iter().map(V::num).collect::<Vec<_>>(), vec![6403.0, 99435.0]);
+		let sm = &by_key.iter().find(|(k, _)| k == "scarlet-monastery").unwrap().1[0];
+		assert!(matches!(sm.get("optional"), V::Bool(true)));
+		assert_eq!(sm.get("steps").items().len(), 1, "unrated mob drop filtered when 100% chest exists");
+		let zf = &by_key.iter().find(|(k, _)| k == "zulfarrak").unwrap().1[0];
+		let zsteps = zf.get("steps").items();
+		assert_eq!(zsteps.len(), 2);
+		assert_eq!(zsteps[1].get("kind").as_str(), Some("use"));
+		assert_eq!(zsteps[1].get("at").get("id").num(), 142180.0);
+		assert_eq!(zsteps[1].get("at").get("map").num(), 1425.0);
 	}
 }

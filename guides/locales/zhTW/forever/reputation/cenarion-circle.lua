@@ -165,30 +165,31 @@ return {
 	["Optional: {quest:1123}'s chain pays 525 Cenarion reputation over seven quests of level 55 to 57, full at 60. {npc:10881} sends you to {npc:5769} on {area:1639}, who sends you to {quest:1123} in {area:2361}, {zone:1450}."] = "可選：{quest:1123}的任務鏈在七個55到57級任務中共給525點塞納里奧聲望，60級時給全額。{npc:10881}讓你去{area:1639}的{npc:5769}那裡，後者再讓你去{zone:1450}的{area:2361}找{quest:1123}。",
 
 	-- Step 24: The New Frontier, Darnassus
-	-- {quest:6762} Rabine Saturna · {npc:10878} Herald Moonstalker · {npc:3516} Arch Druid Fandral Staghelm · {npc:4217} Mathrengyl Bearwalker · {area:2361} Nighthaven · {zone:1450} Moonglade
-	["Optional: {quest:6762}'s chain pays 525 Cenarion reputation over seven quests of level 55 to 57, full at 60. {npc:10878} sends you to {npc:3516}, who sends you to {npc:4217}, who sends you to {quest:6762} in {area:2361}, {zone:1450}."] = "可選：{quest:6762}的任務鏈在七個55到57級任務中共給525點塞納里奧聲望，60級時給全額。{npc:10878}讓你去{npc:3516}那裡，後者讓你去{npc:4217}那裡，再讓你去{zone:1450}的{area:2361}找{quest:6762}。",
+	-- {quest:1123} Rabine Saturna · {npc:10878} Herald Moonstalker · {npc:3516} Arch Druid Fandral Staghelm · {npc:4217} Mathrengyl Bearwalker · {area:2361} Nighthaven · {zone:1450} Moonglade
+	-- was: ["Optional: {quest:6762}'s chain pays 525 Cenarion reputation over seven quests of level 55 to 57, full at 60. {npc:10878} sends you to {npc:3516}, who sends you to {npc:4217}, who sends you to {quest:6762} in {area:2361}, {zone:1450}."] = "可選：{quest:6762}的任務鏈在七個55到57級任務中共給525點塞納里奧聲望，60級時給全額。{npc:10878}讓你去{npc:3516}那裡，後者讓你去{npc:4217}那裡，再讓你去{zone:1450}的{area:2361}找{quest:6762}。"
+	["Optional: {quest:1123}'s chain pays 525 Cenarion reputation over seven quests of level 55 to 57, full at 60. {npc:10878} sends you to {npc:3516}, who sends you to {npc:4217}, who sends you to {quest:1123} in {area:2361}, {zone:1450}."] = "",
 
-	-- Step 25: Rabine Saturna
+	-- Step 29: Rabine Saturna
 	-- {quest:1123} Rabine Saturna · {area:2361} Nighthaven · {npc:13220} Layo Starstrike · {area:3077} Valor's Rest · {zone:1451} Silithus
 	["{quest:1123} lives in {area:2361}. She sends you to {npc:13220} at {area:3077}, the camp in the north-east corner of {zone:1451}."] = "{quest:1123}住在{area:2361}。她讓你去{area:3077}的{npc:13220}那裡，那是{zone:1451}東北角的營地。",
 
-	-- Step 26: Southwind Village
+	-- Step 30: Southwind Village
 	-- {area:2738} Southwind Village · {area:3425} Cenarion Hold · {object:178553} Hive'Ashi Pod
 	-- plural, as words: Tortured Druids = {npc:12178} Tortured Druid
 	["The Tortured Druids and Sentinels roam the ruins of {area:2738}, south-east of {area:3425}; the {object:178553} sits on the top floor of its wasp-circled tower."] = "受折磨的德魯伊和哨兵在{area:2738}的廢墟中游蕩，位於{area:3425}東南；{object:178553}在它那座被黃蜂環繞的塔頂。",
 
-	-- Step 27: Umber in Nighthaven
+	-- Step 31: Umber in Nighthaven
 	-- {npc:11939} Umber · {area:2361} Nighthaven
 	["{npc:11939} in {area:2361}"] = "{area:2361}的{npc:11939}",
 
-	-- Step 28: Quests elsewhere
+	-- Step 32: Quests elsewhere
 	["Quests elsewhere"] = "其他地區的任務",
 	-- {faction:609} Cenarion Circle · {zone:1414} Kalimdor · {npc:10739} Mulgris Deepriver · {zone:1422} Western Plaguelands · {area:2100} Maraudon · {quest:1123} Rabine Saturna · {item:18501} Felvine Shard · {area:2577} Dire Maul
 	["The {faction:609}'s other quests are spread over {zone:1414} and the Plaguelands. Forever pays them in full at any level: The Wildlife Suffers Too ({npc:10739}, {zone:1422}, levels 54 and 56) 75 and 75, Corruption of Earth and Seed ({area:2100}, level 51) 150. Shards of the Felvine ({quest:1123}, level 60, the {item:18501} from Alzzin in {area:2577}) pays 150 and its Reliquary 100 at any level."] = "{faction:609}的其他任務分佈在{zone:1414}和瘟疫之地。Forever 裡任何等級都足額給分：《野生動物也受苦》（{npc:10739}，{zone:1422}，54級和56級）75和75，《大地與種子的腐化》（{area:2100}，51級）150。《惡魔藤蔓的碎片》（{quest:1123}，60級，{item:18501}來自{area:2577}的阿茲辛）給150，它的聖物箱任務任何等級再給100。",
-	-- {zone:1422} Western Plaguelands · {area:2100} Maraudon
-	["Do the {zone:1422} and {area:2100} quests while you level; at 60 they may pay a fraction."] = "升級時就做{zone:1422}和{area:2100}的任務；到60級時它們可能只給一小部分獎勵。",
+	-- {zone:1422} Western Plaguelands · {area:2100} Maraudon · {area:2577} Dire Maul · {faction:609} Cenarion Circle
+	["The {zone:1422}, {area:2100} and {area:2577} quests all pay full {faction:609} reputation at any level in Forever."] = "",
 
-	-- Step 29: Encrypted Twilight Texts to Revered
+	-- Step 33: Encrypted Twilight Texts to Revered
 	-- {quest:8319} Encrypted Twilight Texts
 	["{quest:8319} to Revered"] = "{quest:8319}到崇敬",
 	-- {npc:15306} Bor Wildmane · {quest:8319} Encrypted Twilight Texts · {npc:14479} Twilight Lord Everun · {item:20733} Formula: Enchant Cloak - Greater Nature Resistance · {item:22773} Pattern: Sylvan Crown
@@ -196,7 +197,7 @@ return {
 	-- {npc:15306} Bor Wildmane
 	["{npc:15306}: 10 texts, 100"] = "{npc:15306}：10份文字，100",
 
-	-- Step 30: Field Duty, level 60
+	-- Step 34: Field Duty, level 60
 	-- {quest:8507} Field Duty
 	["{quest:8507}, level 60"] = "{quest:8507}，60級",
 	-- {npc:15540} Windcaller Kaldon · {area:3425} Cenarion Hold · {quest:8507} Field Duty · {npc:15440} Captain Blackanvil · {area:2743} Hive'Zora · {npc:15612} Krug Skullsplit · {area:2744} Hive'Regal · {item:20809} Tactical Assignment · {item:7936} Ornate Mithril Boots · {npc:15542} Twilight Marauder · {quest:9338} Allegiance to Cenarion Circle
@@ -207,7 +208,7 @@ return {
 	-- {quest:8800} Cenarion Battlegear · {npc:15176} Vargus
 	["{quest:8800}: {npc:15176}'s badge gear"] = "{quest:8800}：{npc:15176}的徽章裝備",
 
-	-- Step 31: Templars and the Abyssal Council
+	-- Step 35: Templars and the Abyssal Council
 	["Templars and the Abyssal Council"] = "聖殿騎士與深淵議會",
 	-- {object:180456} Lesser Wind Stone · {item:20513} Abyssal Crest · {quest:8361} Abyssal Contacts · {npc:15270} Huum Wildmane · {quest:8331} Aurel Goldleaf · {item:14344} Large Brilliant Shard · {object:180461} Wind Stone · {item:20514} Abyssal Signet
 	["Wearing a full set of Twilight Trappings (cultist Cowl, Mantle and Robe, about 8%, 8% and 6% per cultist) lets you use a {object:180456}: two stand in each of the three western camps. A random Abyssal Templar appears: a level 60 elite for 1 to 3 players, 5 reputation until the top of Honored and an {item:20513} 93% of the time. The summon uses up the set (and later the medallion and ring too), and if the elemental gets away they are gone: summon only when you can win. {quest:8361} pays 100 for the first crest; after that Bor takes 3 crests for 50. From Friendly, {npc:15270} sends you to {quest:8331}: 3 crests and a {item:14344} buy the Medallion of Station that, worn with a set, opens the larger {object:180461} for a Duke (level 62 elite, group of 5; 25 reputation, {item:20514} 85%)."] = "穿齊一套暮光裝束（教徒的頭巾、披肩和長袍，每隻教徒約8%、8%和6%）就能使用{object:180456}：三個西部營地各立著兩個。會隨機出現一位深淵聖殿騎士：60級精英，適合1到3名玩家，給5點聲望直到尊敬滿，並且93%機率掉落{item:20513}。召喚會消耗整套裝束（之後還要消耗勳章和戒指），而且如果元素逃掉，它們就沒了：只在有把握取勝時才召喚。{quest:8361}為第一枚紋章給100點；之後博爾收3枚紋章給50點。從友善起，{npc:15270}會讓你去接{quest:8331}：3枚紋章和一塊{item:14344}可換身份勳章；它與套裝一起穿戴時，能開啟更大的{object:180461}，召喚一位公爵（62級精英，5人隊伍；25點聲望，85%機率掉{item:20514}）。",
@@ -220,7 +221,7 @@ return {
 	-- {item:20514} Abyssal Signet
 	["{item:20514}: Duke, group of 5"] = "{item:20514}：公爵，5人隊伍",
 
-	-- Step 32: Signets and scepters to Exalted
+	-- Step 36: Signets and scepters to Exalted
 	["Signets and scepters to Exalted"] = "印戒與權杖：到崇拜",
 	-- {quest:8363} Abyssal Signets · {npc:15282} Aurel Goldleaf · {item:20515} Abyssal Scepter · {quest:9248} A Humble Offering · {quest:8343} Goldleaf's Discovery · {quest:8341} Lords of the Council · {object:180466} Greater Wind Stone · {item:22252} Satchel of Cenarius · {item:22660} Gaea's Embrace · {item:22756} Sylvan Vest · {npc:15176} Vargus
 	-- plural, as words: Large Brilliant Shards = {item:14344} Large Brilliant Shard
@@ -237,13 +238,13 @@ return {
 	-- {quest:8364} Abyssal Scepters
 	["3 {quest:8364}: 150, Revered"] = "3個{quest:8364}：150，崇敬",
 
-	-- Step 33: The Ruins of Ahn'Qiraj, when they open
+	-- Step 37: The Ruins of Ahn'Qiraj, when they open
 	-- {area:3454} Ruins of Ahn'Qiraj
 	["The {area:3454}, when they open"] = "{area:3454}，開放後",
 	-- {area:2737} Scarab Wall · {zone:1451} Silithus · {quest:8791} The Fall of Ossirian · {npc:15185} Brood of Nozdormu · {npc:15498} Windcaller Yessendra · {npc:15500} Keyl Swiftclaw · {npc:15499} Warden Haro · {npc:16091} Dirk Thunderwood · {quest:9023} The Perfect Poison · {item:22217} Kurinnaxx's Venom Sac · {area:19} Zul'Gurub · {npc:15471} Lieutenant General Andorov · {item:22219} Plans: Jagged Obsidian Shield · {item:22191} Obsidian Mail Tunic
 	["A 20-player raid behind the {area:2737} in the far south-west of {zone:1451}. A full clear is about 1,600 Cenarion reputation: the trash 3 each until 20,999 of 21,000 Revered, Kurinnaxx, Moam, Buru and Ayamiss 150 each and Ossirian 300, to Exalted. Ossirian's head starts {quest:8791} (200 here and 200 {npc:15185}). Their drops buy the ring (Honored), cloak (Revered) and weapon (Exalted) quests of {npc:15498}, {npc:15500} and {npc:15499} in the Hold, 100 reputation each. {npc:16091} in the Hold pays 100 once for {quest:9023}: {item:22217} from here and Venoxis's from {area:19}. {npc:15471} sells {item:22219} (Revered, 5g) and {item:22191} (Exalted, 8g) inside."] = "位於{zone:1451}最西南{area:2737}之後的20人團隊副本。全通約1,600點塞納里奧聲望：小怪每隻3點，直到崇敬的20,999/21,000；庫林納克斯、莫阿姆、布魯和阿亞米斯各150點，奧西里安300點，直到崇拜。奧西里安的頭顱會開啟{quest:8791}（這裡200點，另加{npc:15185}的200點）。他們的掉落可以換取要塞裡{npc:15498}、{npc:15500}和{npc:15499}的戒指（尊敬）、披風（崇敬）和武器（崇拜）任務，各100點聲望。要塞的{npc:16091}為{quest:9023}一次性支付100點：這裡的{item:22217}和{area:19}溫諾希斯的物品。{npc:15471}在裡面出售{item:22219}（崇敬，5金）和{item:22191}（崇拜，8金）。",
 
-	-- Step 34: Venoxis's Venom Sac, Zul'Gurub
+	-- Step 38: Venoxis's Venom Sac, Zul'Gurub
 	-- {quest:9023} The Perfect Poison · {npc:14507} High Priest Venoxis · {area:19} Zul'Gurub · {zone:1434} Stranglethorn Vale
 	["Optional, for {quest:9023}: {npc:14507} is the first boss of {area:19}, a 20-player raid in north-east {zone:1434}."] = "可選，為{quest:9023}：{npc:14507}是{area:19}的第一個首領，那是{zone:1434}東北的20人團隊副本。",
 	-- {item:22216} Venoxis's Venom Sac
@@ -251,11 +252,13 @@ return {
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Abyssal Crests, Abyssal Signets and Abyssal Scepters are repeatable at {npc:15306} once their opening quests are done."] = "深淵紋章、深淵徽記和深淵節杖在完成各自的開頭任務後，就能在{npc:15306}處重複繳交。",
+	-- ["Do the {zone:1422} and {area:2100} quests while you level; at 60 they may pay a fraction."] = "升級時就做{zone:1422}和{area:2100}的任務；到60級時它們可能只給一小部分獎勵。",
 	-- ["Encrypted Twilight Texts repeats: {npc:15306} takes more texts again and again. The cultist camps are the place to farm them."] = "暮光加密文件可重複：{npc:15306}會一再收取更多文件。教徒營地是收集它們的地方。",
 	-- ["From here on, the {area:3454} raid and the Abyssal Council turn-ins (crests, signets, scepters) carry most of the reputation."] = "從這裡開始，{area:3454}團隊副本和深淵議會的繳交物（紋章、徽記、節杖）提供大部分聲望。",
 	-- ["Keep farming the Twilight camps. Wearing the Twilight Trappings (the Twilight cultist set plus a Medallion of Station, from {npc:15282}'s Medallion of Station quest) lets you summon Abyssal Templars at the Wind Stones; their Abyssal Crests go to {npc:15306}."] = "繼續在暮光營地刷。穿上暮光服飾（暮光教徒套裝加上身份勳章，來自{npc:15282}的身份勳章任務）就能在風之石召喚深淵聖殿騎士；牠們的深淵紋章交給{npc:15306}。",
 	-- ["Keep running the {area:3454} and turning in Abyssal Council insignia until Exalted."] = "繼續打{area:3454}並繳交深淵議會的徽章，直到崇拜。",
 	-- ["Optional, 100 reputation once: {quest:9419}. Your side's camp sits by a hive: {npc:17080}'s by {area:2743} (Alliance), {npc:17079}'s by {area:2744} (Horde). Silithyst rises from glowing geysers around the desert: walk through one, carry the Silithyst to your camp's Silithyst Extractor, then talk to the camp's leader. It is a world PvP objective: players of the other side can take it from you."] = "可選，一次性100點聲望：{quest:9419}。你所在陣營的營地就在蟲巢旁：{npc:17080}的營地在{area:2743}旁（聯盟），{npc:17079}的在{area:2744}旁（部落）。希利蘇斯晶體從沙漠各處的發光噴泉升起：走進其中一個，把晶體帶到你營地的希利蘇斯晶體萃取器，然後和營地首領交談。這是一個世界PvP目標：敵對陣營的玩家可以從你手中奪走它。",
+	-- ["Optional: {quest:6762}'s chain pays 525 Cenarion reputation over seven quests of level 55 to 57, full at 60. {npc:10878} sends you to {npc:3516}, who sends you to {npc:4217}, who sends you to {quest:6762} in {area:2361}, {zone:1450}."] = "可選：{quest:6762}的任務鏈在七個55到57級任務中共給525點塞納里奧聲望，60級時給全額。{npc:10878}讓你去{npc:3516}那裡，後者讓你去{npc:4217}那裡，再讓你去{zone:1450}的{area:2361}找{quest:6762}。",
 	-- ["Silithyst"] = "希利蘇斯晶體",
 	-- ["The dwarves' camp in the south of {zone:1451}. Talk {npc:15171} and {npc:15170} through their whole stories for {quest:8304}. {item:20379} lies on the mountain south-east of the camp. {npc:15196} lives up the trail east of the camp: an elite, and his {spell:10101} can throw you off the cliff."] = "矮人營地在{zone:1451}南部。把{npc:15171}和{npc:15170}的完整故事聽完，可獲得{quest:8304}。{item:20379}在營地東南的山上。{npc:15196}住在營地以東的小路上：他是精英，他的{spell:10101}能把你打下懸崖。",
 	-- ["Twilight's Hammer cultists hold the camps in western {zone:1451}. {quest:8320} and Stonecallers mix here; any cultist can drop an {item:20404}. Every cultist kill also counts toward the {faction:609}. The Geolords count for {quest:8320} only if you are 60 and took it."] = "暮光之錘教徒佔據{zone:1451}西部的營地。{quest:8320}和暮光喚石者混雜在這裡；任何教徒都可能掉落{item:20404}。每擊殺一個教徒也會計入{faction:609}聲望。只有在你60級並接了{quest:8320}時，擊殺地王才會計入該任務。",

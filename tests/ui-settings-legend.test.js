@@ -237,10 +237,38 @@ test('the current page keeps its band header', () => {
 		emit({ legend = lg ~= nil and lg:IsShown() or false, header = card.Header:IsShown(),
 			switch = card.psToggle ~= nil and card.psToggle.psHeaderSwitch == true,
 			rowShown = w and w:IsShown() or false, offNote = rawget(card, "OffNote") and card.OffNote:IsShown() or false })`,
-	'PolestarDB = { settings = {} }');
+	'PolestarDB = { settings = {}, optionsLayout = "classic" }');
 	assert.equal(out.legend, false);
 	assert.equal(out.header, true);
 	assert.equal(out.switch, true);
 	assert.equal(out.rowShown, true, 'the current page shows the rows of a module that is off');
 	assert.equal(out.offNote, false);
+});
+
+test('PillSwitch track and knob use the crisp disc texture instead of circle + white (#6477)', () => {
+	const [out] = run(`
+		Polestar.UI.ShowOptions()
+		local c = rowPage("rares.founder")
+		local card = cardNamed(c.psSection.name)
+		local p = rawget(card, "Legend").Pill
+		local function tex(t) return tostring(t:GetTexture() or ""):gsub("\\\\", "/") end
+		local function tc(t) return t.texCoord or { 0, 1, 0, 1 } end
+		emit({
+			edge = { { tex(p.Edge[1]), tc(p.Edge[1]) }, { tex(p.Edge[2]), tc(p.Edge[2]) }, { tex(p.Edge[3]), tc(p.Edge[3]) } },
+			fill = { { tex(p.Fill[1]), tc(p.Fill[1]) }, { tex(p.Fill[2]), tc(p.Fill[2]) }, { tex(p.Fill[3]), tc(p.Fill[3]) } },
+			knob = { tex(p.Knob), tc(p.Knob) },
+		})`);
+	for (const [label, parts] of [['edge', out.edge], ['fill', out.fill]]) {
+		assert.equal(parts.length, 3, label);
+		for (const [i, [tex]] of parts.entries()) {
+			assert.match(tex, /disc-\d+$/, `${label}[${i}] uses sharp disc media (${tex})`);
+		}
+		assert.equal(parts[0][0], parts[1][0], `${label}: mid shares disc resolution with left cap`);
+		assert.equal(parts[1][0], parts[2][0], `${label}: right cap shares disc resolution with mid`);
+		assert.deepEqual(parts[0][1], [0, 0.5, 0, 1], `${label} left cap texcoord`);
+		assert.deepEqual(parts[1][1], [0.5, 0.5, 0, 1], `${label} middle span uses disc center column`);
+		assert.deepEqual(parts[2][1], [0.5, 1, 0, 1], `${label} right cap texcoord`);
+	}
+	assert.match(out.knob[0], /disc-\d+$/, `knob uses sharp disc media (${out.knob[0]})`);
+	assert.deepEqual(out.knob[1], [0, 1, 0, 1], 'knob uses full disc texcoord');
 });

@@ -571,7 +571,7 @@ fn the_minimap_button_s_logo_and_hover_are_polestar_s_files_the_hover_a_quarter_
 	assert_eq!(out["named"], true);
 	let rest = &out["rest"];
 	assert!(rest["icon"].as_str().unwrap().ends_with("Polestar\\Media\\UI\\logo"), "{rest}");
-	assert!(rest["hover"].as_str().unwrap().ends_with("Polestar\\Media\\UI\\circle"));
+	assert!(rest["hover"].as_str().unwrap().ends_with("Polestar\\Media\\UI\\disc-32"));
 	assert_eq!(rest["layer"], "HIGHLIGHT");
 	for k in ["rest", "enter", "leave", "bar", "repainted"] {
 		assert!((out[k]["strength"].as_f64().unwrap() - 0.25).abs() < 1e-6, "{k}: the hover at 25 %: {}", out[k]);

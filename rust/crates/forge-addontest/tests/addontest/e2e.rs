@@ -321,6 +321,8 @@ fn the_map_page_gathers_every_map_setting_from_its_modules_into_the_declared_tab
 			Polestar.UI.LoadOptions()
 			local O = Polestar.UI.Options
 			Polestar.UI.ShowOptions("map")
+			-- NPC services folds while its header switch is off in grouped mode; turn it on to scan all rows.
+			Polestar.Set("maps.servicePins", true)
 			local tabs = {}
 			for _, p in ipairs(O.Pages()) do if p.key == "map" then tabs = p.tabs end end
 			local out = { tabs = tabs, sections = {}, keys = {} }
@@ -367,6 +369,7 @@ fn the_map_page_gathers_every_map_setting_from_its_modules_into_the_declared_tab
 			"qol.lowLevelQuests",
 			"qol.mapObjectives",
 			"qol.minimapObjectives",
+			"qol.nameplateShow",
 			"qol.objectiveAreaAlpha",
 			"qol.objectiveSpots",
 			"qol.questDB",
@@ -377,7 +380,10 @@ fn the_map_page_gathers_every_map_setting_from_its_modules_into_the_declared_tab
 	);
 	assert_eq!(out["trail"], json!({ "shown": true, "enabled": true }), "route lines off: the trail dots' row");
 	let mut rares: Vec<String> =
-		["maps.dockPins", "maps.dungeonPins", "maps.innPins", "maps.taxiPins", "maps.travelMinimap", "maps.serviceMinimap", "maps.servicePins"].iter().map(|s| s.to_string()).collect();
+		["maps.dockPins", "maps.dungeonPins", "maps.innPins", "maps.taxiPins", "maps.travelMinimap", "maps.serviceKnownProfessions", "maps.serviceMinimap", "maps.servicePins"]
+			.iter()
+			.map(|s| s.to_string())
+			.collect();
 	rares.extend(
 		["repair", "mailbox", "class", "weapon", "auctioneer", "banker", "battlemaster", "spirithealer", "stablemaster", "transmogrifier", "trainer", "vendor"]
 			.iter()

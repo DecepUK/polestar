@@ -13,42 +13,47 @@ return {
 
 	-- Step 1: Refuge Pointe
 	-- {zone:1461} Arathi Basin
-	["{zone:1461} is a 15 against 15 battle over five bases, from level 20: hold bases to gather resources, and the first team to 2000 wins. Queue at any battlemaster in the capitals or from the battleground screen. In Classic every 200 resources your team gathers pay everyone 10 reputation, so a win pays 100 and a close loss nearly as much; a game also pays 3 Arathi Basin Marks of Honor for a win, 1 for a loss. The three quests here pay 500 reputation together (200, 200 and 100), once. Forever's Legacy Diplomat perk adds up to 10% to every number in this guide."] = "{zone:1461}是15對15、圍繞五座基地的戰場，20級起可進：佔領基地以採集資源，先到2000點的一方獲勝。可在任意主城的戰場軍官處排隊，或用戰場介面排隊。原版中你的隊伍每採集200點資源，全隊每人得10聲望，所以一場勝利給100，惜敗也差不多；一場勝利還給3枚阿拉希盆地榮譽徽記，失敗給1枚。這裡的三個任務合計給500聲望（200、200和100），僅一次。Forever的傳承專長“外交家”會使本攻略中的所有數值最多增加10%。",
+	-- was: ["{zone:1461} is a 15 against 15 battle over five bases, from level 20: hold bases to gather resources, and the first team to 2000 wins. Queue at any battlemaster in the capitals or from the battleground screen. In Classic every 200 resources your team gathers pay everyone 10 reputation, so a win pays 100 and a close loss nearly as much; a game also pays 3 Arathi Basin Marks of Honor for a win, 1 for a loss. The three quests here pay 500 reputation together (200, 200 and 100), once. Forever's Legacy Diplomat perk adds up to 10% to every number in this guide."] = "{zone:1461}是15對15、圍繞五座基地的戰場，20級起可進：佔領基地以採集資源，先到2000點的一方獲勝。可在任意主城的戰場軍官處排隊，或用戰場介面排隊。原版中你的隊伍每採集200點資源，全隊每人得10聲望，所以一場勝利給100，惜敗也差不多；一場勝利還給3枚阿拉希盆地榮譽徽記，失敗給1枚。這裡的三個任務合計給500聲望（200、200和100），僅一次。Forever的傳承專長“外交家”會使本攻略中的所有數值最多增加10%。"
+	["{zone:1461} is a 15 against 15 battle over five bases, from level 20: hold bases to gather resources, and the first team to 2000 wins. Queue at any battlemaster in the capitals or from the battleground screen. In Classic every 200 resources your team gathers pay everyone 10 reputation, so a win pays 100 and a close loss nearly as much; a game also pays 3 Arathi Basin Marks of Honor for a win, 1 for a loss. The two quests here pay 300 reputation together (200 and 100), once. Forever's Legacy Diplomat perk adds up to 10% to every number in this guide."] = "",
 	-- {npc:14983} Field Marshal Oslight
 	["{npc:14983}: assault four bases, 200"] = "{npc:14983}：突襲四座基地，200",
-	-- {npc:14984} Sergeant Maclear
-	["{npc:14984}: one mark, 200"] = "{npc:14984}：一枚徽記，200",
 	-- {npc:15351} Alliance Brigadier General
 	["{npc:15351}: three marks, 100"] = "{npc:15351}：三枚徽記，100",
 
-	-- Step 2: Arathi Basin
-	-- {npc:14984} Sergeant Maclear · {zone:1461} Arathi Basin
-	["Assaulting a base means clicking its banner until it turns: you need not hold it. Four marks in all: one for {npc:14984}, three for the Brigadier General. Forever's PvP gear also costs Marks of Honor along with honor: decide what you want before you hand them in. You can carry at most 30 {zone:1461} marks: hand in or spend them before you reach that."] = "突襲基地就是點選它的旗幟直到旗幟變色：你不需要守在那裡。總共四枚徽記：一枚交給{npc:14984}，三枚交給准將。Forever的PvP裝備除了榮譽還要花榮譽徽記：交之前先想好想要什麼。你最多隻能攜帶30枚{zone:1461}徽記：在達到上限前交掉或用掉。",
+	-- Step 2: Arathi Basin (battleground)
+	-- {zone:1461} Arathi Basin
+	["{zone:1461} (battleground)"] = "",
+	-- {zone:1461} Arathi Basin
+	-- was: ["Assaulting a base means clicking its banner until it turns: you need not hold it. Four marks in all: one for {npc:14984}, three for the Brigadier General. Forever's PvP gear also costs Marks of Honor along with honor: decide what you want before you hand them in. You can carry at most 30 {zone:1461} marks: hand in or spend them before you reach that."] = "突襲基地就是點選它的旗幟直到旗幟變色：你不需要守在那裡。總共四枚徽記：一枚交給{npc:14984}，三枚交給准將。Forever的PvP裝備除了榮譽還要花榮譽徽記：交之前先想好想要什麼。你最多隻能攜帶30枚{zone:1461}徽記：在達到上限前交掉或用掉。"
+	["Assaulting a base means clicking its banner until it turns: you need not hold it. The Brigadier General asks for three marks. Forever's PvP gear also costs Marks of Honor along with honor: decide what you want before you hand them in. You can carry at most 30 {zone:1461} marks: hand in or spend them before you reach that."] = "",
+	-- {zone:1461} Arathi Basin
+	["Queue for the {zone:1461} battleground at any battlemaster or from the battleground screen."] = "",
 	["Assault the Mine banner"] = "突襲礦洞旗幟",
 	-- {area:3422} Lumber Mill
 	["Assault the {area:3422} banner"] = "突襲{area:3422}旗幟",
 	["Assault the Blacksmith banner"] = "突襲鐵匠鋪旗幟",
 	["Assault the Farm banner"] = "突襲農場旗幟",
-	-- {item:20559} Arathi Basin Mark of Honor
-	["one {item:20559}"] = "一個{item:20559}",
-	["three more marks"] = "再交三枚徽記",
+	["three Arathi Basin Marks of Honor"] = "",
 
 	-- Step 3: Back to Refuge Pointe
 	-- {area:320} Refuge Pointe
 	["Back to {area:320}"] = "回到{area:320}",
-	["hand in the three marks first"] = "先交三枚徽記",
+	-- {npc:15351} Alliance Brigadier General
+	["{npc:15351}: three marks"] = "",
 
 	-- Step 4: League of Arathor to Friendly
 	["League of Arathor to Friendly"] = "阿拉索聯軍到友好",
 	-- {quest:8374} Claiming Arathi Basin · {area:320} Refuge Pointe
-	["Neutral to Friendly is 3000 reputation. In Classic a win paid 100 and its 3 marks bring 50 more at the Brigadier General ({quest:8374}, again and again): about 150 a win, some 20 wins. Forever has not published its battleground rates, so count the games as a rough guide. Below level 50 the quests at {area:320} come in a version for your bracket (from level 20): 200 for assaulting the bases, 200 for one mark, then 100 and 50 per 3 marks at the Brigadier General."] = "中立到友善需要3000聲望。原版中一場勝利給100，3枚徽記在准將處（{quest:8374}，可反覆交）再換50：每場約150，約20場。Forever沒有公佈戰場聲望速率，所以把場次當作粗略參考。50級以下時，{area:320}的任務會提供適合你等級段的版本（20級起）：突襲各基地200，交一枚徽記200，之後在准將處每3枚徽記得100和50。",
+	-- was: ["Neutral to Friendly is 3000 reputation. In Classic a win paid 100 and its 3 marks bring 50 more at the Brigadier General ({quest:8374}, again and again): about 150 a win, some 20 wins. Forever has not published its battleground rates, so count the games as a rough guide. Below level 50 the quests at {area:320} come in a version for your bracket (from level 20): 200 for assaulting the bases, 200 for one mark, then 100 and 50 per 3 marks at the Brigadier General."] = "中立到友善需要3000聲望。原版中一場勝利給100，3枚徽記在准將處（{quest:8374}，可反覆交）再換50：每場約150，約20場。Forever沒有公佈戰場聲望速率，所以把場次當作粗略參考。50級以下時，{area:320}的任務會提供適合你等級段的版本（20級起）：突襲各基地200，交一枚徽記200，之後在准將處每3枚徽記得100和50。"
+	["Neutral to Friendly is 3000 reputation. In Classic a win paid 100 and its 3 marks bring 50 more at the Brigadier General ({quest:8374}, again and again): about 150 a win, some 20 wins. Forever has not published its battleground rates, so count the games as a rough guide. Below level 50 the quests at {area:320} come in a version for your bracket (from level 20): 200 for assaulting the bases, then 100 and 50 per 3 marks at the Brigadier General."] = "",
 	-- {npc:15351} Alliance Brigadier General · {quest:8374} Claiming Arathi Basin
 	["{npc:15351}: {quest:8374} again, 50 reputation for 3 marks"] = "{npc:15351}：再次交{quest:8374}，3枚徽記換50聲望",
 
 	-- Step 5: Control Four Bases
 	-- {npc:14983} Field Marshal Oslight · {quest:8115} Control Five Bases
 	["At level 60 and Friendly, {npc:14983} asks your team to hold four bases at the same time: 200 reputation, once. It opens {quest:8115} for Exalted."] = "60級且友善時，{npc:14983}要求你的隊伍同時佔領四座基地：200聲望，僅一次。它會解鎖崇拜階段的{quest:8115}。",
-	["four bases held at once"] = "同時佔領四座基地",
+	-- {zone:1461} Arathi Basin
+	["Inside the {zone:1461} battleground (queue at any battlemaster or the battleground screen): four bases held at once"] = "",
 
 	-- Step 6: League of Arathor to Honored
 	["League of Arathor to Honored"] = "阿拉索聯軍到尊敬",
@@ -80,30 +85,33 @@ return {
 	-- Step 10: Control Five Bases
 	-- {npc:14983} Field Marshal Oslight · {item:20132} Arathor Battle Tabard
 	["At Exalted, {npc:14983} asks your team to hold all five bases at the same time. It pays 200 reputation and the {item:20132}, the only way to get it."] = "崇拜時，{npc:14983}要求你的隊伍同時佔領全部五座基地。獎勵200聲望和{item:20132}，這是獲得它的唯一途徑。",
-	["all five bases held at once"] = "同時佔領全部五座基地",
+	-- {zone:1461} Arathi Basin
+	["Inside the {zone:1461} battleground (queue at any battlemaster or the battleground screen): all five bases held at once"] = "",
 
 	-- Step 11: Hammerfall
 	-- {npc:15021} Deathmaster Dwire
 	["{npc:15021}: assault four bases, 200"] = "{npc:15021}：突襲四座基地，200",
-	-- {npc:15022} Deathstalker Mortis
-	["{npc:15022}: one mark, 200"] = "{npc:15022}：一枚徽記，200",
 	-- {npc:15350} Horde Warbringer
 	["{npc:15350}: three marks, 100"] = "{npc:15350}：三枚徽記，100",
 
-	-- Step 12: Arathi Basin
-	-- {npc:15022} Deathstalker Mortis · {zone:1461} Arathi Basin
-	["Assaulting a base means clicking its banner until it turns: you need not hold it. Four marks in all: one for {npc:15022}, three for the Warbringer. Forever's PvP gear also costs Marks of Honor along with honor: decide what you want before you hand them in. You can carry at most 30 {zone:1461} marks: hand in or spend them before you reach that."] = "突襲基地就是點選它的旗幟直到旗幟變色：你不需要守在那裡。總共四枚徽記：一枚交給{npc:15022}，三枚交給戰爭使者。Forever的PvP裝備除了榮譽還要花榮譽徽記：交之前先想好想要什麼。你最多隻能攜帶30枚{zone:1461}徽記：在達到上限前交掉或用掉。",
+	-- Step 12: Arathi Basin (battleground)
+	-- {zone:1461} Arathi Basin
+	-- was: ["Assaulting a base means clicking its banner until it turns: you need not hold it. Four marks in all: one for {npc:15022}, three for the Warbringer. Forever's PvP gear also costs Marks of Honor along with honor: decide what you want before you hand them in. You can carry at most 30 {zone:1461} marks: hand in or spend them before you reach that."] = "突襲基地就是點選它的旗幟直到旗幟變色：你不需要守在那裡。總共四枚徽記：一枚交給{npc:15022}，三枚交給戰爭使者。Forever的PvP裝備除了榮譽還要花榮譽徽記：交之前先想好想要什麼。你最多隻能攜帶30枚{zone:1461}徽記：在達到上限前交掉或用掉。"
+	["Assaulting a base means clicking its banner until it turns: you need not hold it. The Warbringer asks for three marks. Forever's PvP gear also costs Marks of Honor along with honor: decide what you want before you hand them in. You can carry at most 30 {zone:1461} marks: hand in or spend them before you reach that."] = "",
 	["Assault the Stables banner"] = "突襲獸欄旗幟",
 
 	-- Step 13: Back to Hammerfall
 	-- {area:321} Hammerfall
 	["Back to {area:321}"] = "返回{area:321}",
+	-- {npc:15350} Horde Warbringer
+	["{npc:15350}: three marks"] = "",
 
 	-- Step 14: The Defilers to Friendly
 	-- {faction:510} The Defilers
 	["{faction:510} to Friendly"] = "{faction:510}到友好",
 	-- {quest:8370} Conquering Arathi Basin · {area:321} Hammerfall
-	["Neutral to Friendly is 3000 reputation. In Classic a win paid 100 and its 3 marks bring 50 more at the Warbringer ({quest:8370}, again and again): about 150 a win, some 20 wins. Forever has not published its battleground rates, so count the games as a rough guide. Below level 50 the quests at {area:321} come in a version for your bracket (from level 20): 200 for assaulting the bases, 200 for one mark, then 100 and 50 per 3 marks at the Warbringer."] = "中立到友善需要3000聲望。原版中一場勝利給100，3枚徽記在戰爭使者處（{quest:8370}，可反覆交）再換50：每場約150，約20場。Forever沒有公佈戰場聲望速率，所以把場次當作粗略參考。50級以下時，{area:321}的任務會提供適合你等級段的版本（20級起）：突襲各基地200，交一枚徽記200，之後在戰爭使者處每3枚徽記得100和50。",
+	-- was: ["Neutral to Friendly is 3000 reputation. In Classic a win paid 100 and its 3 marks bring 50 more at the Warbringer ({quest:8370}, again and again): about 150 a win, some 20 wins. Forever has not published its battleground rates, so count the games as a rough guide. Below level 50 the quests at {area:321} come in a version for your bracket (from level 20): 200 for assaulting the bases, 200 for one mark, then 100 and 50 per 3 marks at the Warbringer."] = "中立到友善需要3000聲望。原版中一場勝利給100，3枚徽記在戰爭使者處（{quest:8370}，可反覆交）再換50：每場約150，約20場。Forever沒有公佈戰場聲望速率，所以把場次當作粗略參考。50級以下時，{area:321}的任務會提供適合你等級段的版本（20級起）：突襲各基地200，交一枚徽記200，之後在戰爭使者處每3枚徽記得100和50。"
+	["Neutral to Friendly is 3000 reputation. In Classic a win paid 100 and its 3 marks bring 50 more at the Warbringer ({quest:8370}, again and again): about 150 a win, some 20 wins. Forever has not published its battleground rates, so count the games as a rough guide. Below level 50 the quests at {area:321} come in a version for your bracket (from level 20): 200 for assaulting the bases, then 100 and 50 per 3 marks at the Warbringer."] = "",
 	-- {npc:15350} Horde Warbringer · {quest:8370} Conquering Arathi Basin
 	["{npc:15350}: {quest:8370} again, 50 reputation for 3 marks"] = "{npc:15350}：再次交{quest:8370}，3枚徽記換50聲望",
 
@@ -146,15 +154,27 @@ return {
 	["At Exalted, {npc:15021} asks your team to hold all five bases at the same time. It pays 200 reputation and the {item:20131}, the only way to get it."] = "崇拜時，{npc:15021}要求你的隊伍同時佔領全部五座基地。獎勵200聲望和{item:20131}，這是獲得它的唯一途徑。",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
+	-- ["Assaulting a base means clicking its banner until it turns: you need not hold it. Four marks in all: one for {npc:14984}, three for the Brigadier General. Forever's PvP gear also costs Marks of Honor along with honor: decide what you want before you hand them in. You can carry at most 30 {zone:1461} marks: hand in or spend them before you reach that."] = "突襲基地就是點選它的旗幟直到旗幟變色：你不需要守在那裡。總共四枚徽記：一枚交給{npc:14984}，三枚交給准將。Forever的PvP裝備除了榮譽還要花榮譽徽記：交之前先想好想要什麼。你最多隻能攜帶30枚{zone:1461}徽記：在達到上限前交掉或用掉。",
+	-- ["Assaulting a base means clicking its banner until it turns: you need not hold it. Four marks in all: one for {npc:15022}, three for the Warbringer. Forever's PvP gear also costs Marks of Honor along with honor: decide what you want before you hand them in. You can carry at most 30 {zone:1461} marks: hand in or spend them before you reach that."] = "突襲基地就是點選它的旗幟直到旗幟變色：你不需要守在那裡。總共四枚徽記：一枚交給{npc:15022}，三枚交給戰爭使者。Forever的PvP裝備除了榮譽還要花榮譽徽記：交之前先想好想要什麼。你最多隻能攜帶30枚{zone:1461}徽記：在達到上限前交掉或用掉。",
 	-- ["Exalted with the League of Arathor earns a Legacy Point."] = "與阿拉索聯軍達到崇拜可獲得1點傳承點數。",
 	-- ["Exalted with {faction:510} earns a Legacy Point."] = "與{faction:510}達到崇拜可獲得1點傳承點數。",
 	-- ["Keep playing {zone:1461}. On Call to Arms: {zone:1461} weekends the {npc:15350} in the capitals takes three Arathi Basin Marks of Honor for extra reputation."] = "繼續打{zone:1461}。在「作戰召集：{zone:1461}」週末，各主城的{npc:15350}會收取三枚阿拉希盆地榮譽獎章，換取額外聲望。",
 	-- ["Keep playing {zone:1461}. On Call to Arms: {zone:1461} weekends the {npc:15351} in the capitals takes three Arathi Basin Marks of Honor for extra reputation."] = "繼續打{zone:1461}。在「作戰召集：{zone:1461}」週末，各主城的{npc:15351}會收取三枚阿拉希盆地榮譽獎章，換取額外聲望。",
 	-- ["Keep playing {zone:1461}; wins with many bases held pay the most."] = "繼續打{zone:1461}；佔領很多基地的勝利給的聲望最多。",
+	-- ["Neutral to Friendly is 3000 reputation. In Classic a win paid 100 and its 3 marks bring 50 more at the Brigadier General ({quest:8374}, again and again): about 150 a win, some 20 wins. Forever has not published its battleground rates, so count the games as a rough guide. Below level 50 the quests at {area:320} come in a version for your bracket (from level 20): 200 for assaulting the bases, 200 for one mark, then 100 and 50 per 3 marks at the Brigadier General."] = "中立到友善需要3000聲望。原版中一場勝利給100，3枚徽記在准將處（{quest:8374}，可反覆交）再換50：每場約150，約20場。Forever沒有公佈戰場聲望速率，所以把場次當作粗略參考。50級以下時，{area:320}的任務會提供適合你等級段的版本（20級起）：突襲各基地200，交一枚徽記200，之後在准將處每3枚徽記得100和50。",
+	-- ["Neutral to Friendly is 3000 reputation. In Classic a win paid 100 and its 3 marks bring 50 more at the Warbringer ({quest:8370}, again and again): about 150 a win, some 20 wins. Forever has not published its battleground rates, so count the games as a rough guide. Below level 50 the quests at {area:321} come in a version for your bracket (from level 20): 200 for assaulting the bases, 200 for one mark, then 100 and 50 per 3 marks at the Warbringer."] = "中立到友善需要3000聲望。原版中一場勝利給100，3枚徽記在戰爭使者處（{quest:8370}，可反覆交）再換50：每場約150，約20場。Forever沒有公佈戰場聲望速率，所以把場次當作粗略參考。50級以下時，{area:321}的任務會提供適合你等級段的版本（20級起）：突襲各基地200，交一枚徽記200，之後在戰爭使者處每3枚徽記得100和50。",
+	-- ["all five bases held at once"] = "同時佔領全部五座基地",
+	-- ["four bases held at once"] = "同時佔領四座基地",
+	-- ["hand in the three marks first"] = "先交三枚徽記",
+	-- ["one {item:20559}"] = "一個{item:20559}",
+	-- ["three more marks"] = "再交三枚徽記",
 	-- ["{faction:509} fights for {zone:1461} from {area:320}. Their reputation comes from the battleground: the resources your team gathers pay it to everyone, so holding more bases for longer pays more. Queue at any battlemaster. Forever's Legacy Diplomat perk increases reputation gains."] = "{faction:509}從{area:320}為{zone:1461}而戰。他們的聲望來自戰場：你的隊伍收集的資源會給每個人聲望，所以佔領越多基地、越久，聲望就越多。在任何戰場軍官處排隊。Forever的傳承外交官天賦可提高聲望獲取。",
 	-- ["{faction:510} fight for {zone:1461} from {area:321}. Their reputation comes from the battleground: the resources your team gathers pay it to everyone, so holding more bases for longer pays more. Queue at any battlemaster. Forever's Legacy Diplomat perk increases reputation gains."] = "{faction:510}從{area:321}為{zone:1461}而戰。他們的聲望來自戰場：你的隊伍收集的資源會給每個人聲望，所以佔領越多基地、越久，聲望就越多。在任何戰場軍官處排隊。Forever的傳承外交官天賦可提高聲望獲取。",
 	-- ["{npc:14983}'s The Battle for {zone:1461}! (assault every base) and Control Four Bases / Control Five Bases are one-time quests; {npc:14984} beside him takes Arathi Resource Crates."] = "{npc:14983}的「{zone:1461}之戰！」（突襲每座基地）以及「控制四座基地」/「控制五座基地」是一次性任務；他旁邊的{npc:14984}收取阿拉希資源箱。",
+	-- ["{npc:14984}: one mark, 200"] = "{npc:14984}：一枚徽記，200",
 	-- ["{npc:15021}'s The Battle for {zone:1461}! (assault every base) and Take Four Bases / Take Five Bases are one-time quests; {npc:15022} beside him takes Arathi Resource Crates."] = "{npc:15021}的「{zone:1461}之戰！」（突襲每座基地）以及「奪取四座基地」/「奪取五座基地」是一次性任務；他旁邊的{npc:15022}收取阿拉希資源箱。",
+	-- ["{npc:15022}: one mark, 200"] = "{npc:15022}：一枚徽記，200",
 	-- ["{npc:15126} hands out one Defiler's care package by level"] = "{npc:15126}依等級發放一個汙染者醫療包",
 	-- ["{npc:15127} hands out one Arathor care package by level"] = "{npc:15127}依等級發放一個阿拉索醫療包",
+	-- ["{zone:1461} is a 15 against 15 battle over five bases, from level 20: hold bases to gather resources, and the first team to 2000 wins. Queue at any battlemaster in the capitals or from the battleground screen. In Classic every 200 resources your team gathers pay everyone 10 reputation, so a win pays 100 and a close loss nearly as much; a game also pays 3 Arathi Basin Marks of Honor for a win, 1 for a loss. The three quests here pay 500 reputation together (200, 200 and 100), once. Forever's Legacy Diplomat perk adds up to 10% to every number in this guide."] = "{zone:1461}是15對15、圍繞五座基地的戰場，20級起可進：佔領基地以採集資源，先到2000點的一方獲勝。可在任意主城的戰場軍官處排隊，或用戰場介面排隊。原版中你的隊伍每採集200點資源，全隊每人得10聲望，所以一場勝利給100，惜敗也差不多；一場勝利還給3枚阿拉希盆地榮譽徽記，失敗給1枚。這裡的三個任務合計給500聲望（200、200和100），僅一次。Forever的傳承專長“外交家”會使本攻略中的所有數值最多增加10%。",
 }

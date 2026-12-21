@@ -58,24 +58,24 @@ step Lieutenant Haggerdin
   accept 7102                          -- destroy a tower or bunker banner, 100
   accept 7122                          -- capture a mine, 100
 
-step Dun Baldar
+step Dun Baldar (Alterac Valley battleground)
   only Alliance
   zone Alterac Valley
   tip Queue at the gate, at any battlemaster or from the battleground screen; you enter at Dun Baldar in the north. Before the gates open, take the quests in the town: they are done during the battle.
-  accept 7121                          -- Mountaineer Boombellow: The Quartermaster, 10
-  turnin 7121
-  accept 7223                          -- Murgot Deepforge: 20 Armor Scraps, 100
-  accept 7282                          -- Commander Karl Philips: Brotherly Love, 100
-  accept 7301                          -- Commander Duffy: Fallen Sky Lords, 100
-  accept 7367                          -- Stormpike Explosives Expert: Defusing the Threat, 100
+  accept 7121                          -- Inside the Alterac Valley battleground (queue at any battlemaster or the battleground screen): The Quartermaster, 10
+  turnin 7121                          -- Inside the Alterac Valley battleground
+  accept 7223                          -- Inside the Alterac Valley battleground (queue at any battlemaster or the battleground screen): 20 Armor Scraps, 100
+  accept 7282                          -- Inside the Alterac Valley battleground: Brotherly Love, 100
+  accept 7301                          -- Inside the Alterac Valley battleground: Fallen Sky Lords, 100
+  accept 7367                          -- Inside the Alterac Valley battleground: Defusing the Threat, 100
 
-step Icewing Cavern
+step Icewing Cavern (Alterac Valley battleground)
   only Alliance
   zone Alterac Valley
   tip Icewing Cavern lies southwest of Dun Baldar. The Stormpike Banner stands at the back of the cave, past the yetis and harpies.
-  collect 17849 quest 7162.1           -- Stormpike Banner
+  collect 17849 quest 7162.1           -- Stormpike Banner (inside the Alterac Valley battleground)
 
-step The battle
+step The battle (Alterac Valley battleground)
   only Alliance
   zone Alterac Valley
   tip Most of this happens on the way to Drek'Thar. Loot Armor Scraps from Horde players and guards you kill. Assault the Snowfall Graveyard or any Horde graveyard, burn a Horde tower (click its banner), and take Coldtooth Mine. Commander Louis Philips stands at Tower Point; the Frostwolf Explosives Expert at Frostwolf Village. Fallen Sky Lords asks you to find where the three wing commanders landed. In Classic every tower, graveyard or mine paid 12 reputation, Captain Galvangar 125 and Drek'Thar about 300.
@@ -89,13 +89,13 @@ step The battle
   kill 14030 quest 7301.3              -- Wing Commander Slidore's spot
   kill 13597 quest 7367.1              -- Frostwolf Explosives Expert
 
-step Back in Dun Baldar
+step Back in Dun Baldar (Alterac Valley battleground)
   only Alliance
   zone Alterac Valley
-  turnin 7223
-  turnin 7282
-  turnin 7301
-  turnin 7367
+  turnin 7223                          -- Inside the Alterac Valley battleground
+  turnin 7282                          -- Inside the Alterac Valley battleground
+  turnin 7301                          -- Inside the Alterac Valley battleground
+  turnin 7367                          -- Inside the Alterac Valley battleground
 
 step Back at the gate
   only Alliance
@@ -106,7 +106,7 @@ step Back at the gate
   turnin 7102
   turnin 7122
   accept 8375
-  collect 20560 x3 quest 8375.1 @39.3,82.3  -- Alterac Valley Marks of Honor: play games
+  collect 20560 x3 quest 8375.1 @39.3,82.3  -- Queue for the Alterac Valley battleground: earn 3 Alterac Valley Marks of Honor
   turnin 8375
 
 step Stormpike Guard to Friendly
@@ -115,16 +115,14 @@ step Stormpike Guard to Friendly
   tip Prospector Stonehewer by the gate wants Drek'Thar dead: win a game in which your team kills him. Then he lets you pick a weapon (Hero of the Stormpike).
   accept 7141 optional                 -- The Battle of Alterac, 200
   turnin 7141 optional
-  accept 8271 optional
-  turnin 8271 optional                 -- Hero of the Stormpike, 10 and a weapon
+  turnin 8271 direct optional          -- Hero of the Stormpike, 10 and a weapon
   rep 730 Friendly
 
 step Rise and Be Recognized
   only Alliance
   zone Alterac Mountains
   tip Friendly lets Lieutenant Haggerdin upgrade your insignia: 100 reputation. Friendly to Honored is 6000 reputation. In Classic a full win paid 300 to 700 with its 3 marks; the Brigadier General keeps taking 3 marks for 100. Inside, Master Ryson's All Seeing Eye (75, from the Winterax caves) repeats every game; Korrak the Bloodrager (200, when he appears in the middle of the valley) goes back to Lieutenant Haggerdin here. Friendly opens the Stormpike Battle Tabard (1g) and the Superior Healing and Mana Draughts (5s) at Thanthaldis Snowgleam beside him.
-  accept 7168
-  turnin 7168
+  turnin 7168 direct optional
   buy 19032 npc 13217                  -- Stormpike Battle Tabard, 1g
   talk 15351 optional                  -- Alliance Brigadier General: Remember Alterac Valley! again, 100 for 3 marks
   rep 730 Honored
@@ -133,8 +131,7 @@ step Honored Amongst the Guard
   only Alliance
   zone Alterac Mountains
   tip Honored: insignia rank 3, 100 reputation. Honored to Revered is 12000 reputation. Thanthaldis Snowgleam beside Lieutenant Haggerdin sells the Stormpike Soldier's and Sage's Cloaks and Pendants (about 7g each), the Stormpike belts (4g74s to 7g12s) and the Major Healing and Mana Draughts (10s).
-  accept 7169
-  turnin 7169
+  turnin 7169 direct optional
   talk 13217 optional                  -- Thanthaldis Snowgleam
   talk 15351 optional                  -- Alliance Brigadier General: 100 for 3 marks
   rep 730 Revered
@@ -143,8 +140,7 @@ step Earned Reverence
   only Alliance
   zone Alterac Mountains
   tip Revered: insignia rank 4, 150 reputation. Revered to Exalted is 21000 reputation, half the climb. Revered opens the weapons at Thanthaldis Snowgleam: Electrified Dagger, Crackling Staff and Stormstrike Hammer (31g65s to 39g85s), and the Stormpike Battle Standard (5g). At 51 and up Concerted Efforts (3 marks each from Alterac Valley, Arathi Basin and Warsong Gulch) pays 200 the first time and 150 after, plus reputation for the other two battlegrounds.
-  accept 7170
-  turnin 7170
+  turnin 7170 direct optional
   talk 15351 optional                  -- Alliance Brigadier General: Concerted Efforts
   talk 13217 optional                  -- Thanthaldis Snowgleam: Revered rewards
   rep 730 Exalted
@@ -153,10 +149,8 @@ step Legendary Heroes
   only Alliance
   zone Alterac Mountains
   tip Exalted gives the Legacy Point "Master of Alterac Valley" and the last two insignia, 400 reputation that no longer counts for anything but the insignia. Thanthaldis Snowgleam sells the Stormpike Battle Charger (200g, level 60; its own guide), Don Julio's Band and Don Rodrigo's Band (75g56s), The Unstoppable Force (156g49s), The Immovable Object (79g53s), The Lobotomizer (125g66s) and the 50g tomes and off-hands.
-  accept 7171
-  turnin 7171
-  accept 7172
-  turnin 7172
+  turnin 7171 direct optional
+  turnin 7172 direct optional
   talk 13217 optional                  -- Thanthaldis Snowgleam: Exalted rewards
 
 step Frostwolf Ambassador Rokhstrom
@@ -175,24 +169,24 @@ step Warmaster Laggrond
   accept 7101                          -- capture a tower or bunker, 100
   accept 7124                          -- capture a mine, 100
 
-step Frostwolf Village
+step Frostwolf Village (Alterac Valley battleground)
   only Horde
   zone Alterac Valley
   tip Queue at the gate, at any battlemaster or from the battleground screen; you enter at Frostwolf Village in the south. Before the gates open, take the quests in the village: they are done during the battle.
-  accept 7123                          -- Jotek: Speak with our Quartermaster, 10
-  turnin 7123
-  accept 7224                          -- Smith Regzar: 20 Armor Scraps, 100
-  accept 7281                          -- Commander Louis Philips: Brotherly Love, 100
-  accept 7302                          -- Commander Mulfort: Fallen Sky Lords, 100
-  accept 7368                          -- Frostwolf Explosives Expert: Defusing the Threat, 100
+  accept 7123                          -- Inside the Alterac Valley battleground (queue at any battlemaster or the battleground screen): Speak with our Quartermaster, 10
+  turnin 7123                          -- Inside the Alterac Valley battleground
+  accept 7224                          -- Inside the Alterac Valley battleground (queue at any battlemaster or the battleground screen): 20 Armor Scraps, 100
+  accept 7281                          -- Inside the Alterac Valley battleground: Brotherly Love, 100
+  accept 7302                          -- Inside the Alterac Valley battleground: Fallen Sky Lords, 100
+  accept 7368                          -- Inside the Alterac Valley battleground: Defusing the Threat, 100
 
-step Wildpaw Cavern
+step Wildpaw Cavern (Alterac Valley battleground)
   only Horde
   zone Alterac Valley
   tip Wildpaw Cavern lies south of Frostwolf Keep. The Frostwolf Banner stands at the back of the cave, past the gnolls.
-  collect 17850 quest 7161.1           -- Frostwolf Banner
+  collect 17850 quest 7161.1           -- Frostwolf Banner (inside the Alterac Valley battleground)
 
-step The battle
+step The battle (Alterac Valley battleground)
   only Horde
   zone Alterac Valley
   tip Most of this happens on the way to Vanndar Stormpike. Loot Armor Scraps from Alliance players and guards you kill. Assault the Snowfall Graveyard or any Alliance graveyard, burn an Alliance bunker (click its banner), and take Irondeep Mine. Commander Karl Philips stands at Icewing Bunker; the Stormpike Explosives Expert in Dun Baldar. Fallen Sky Lords asks you to find where the three wing commanders landed. In Classic every tower, graveyard or mine paid 12 reputation, Captain Balinda Stonehearth 125 and Vanndar about 300.
@@ -206,13 +200,13 @@ step The battle
   kill 14027 quest 7302.3              -- Wing Commander Mulverick's spot
   kill 13598 quest 7368.1              -- Stormpike Explosives Expert
 
-step Back in Frostwolf Village
+step Back in Frostwolf Village (Alterac Valley battleground)
   only Horde
   zone Alterac Valley
-  turnin 7224
-  turnin 7281
-  turnin 7302
-  turnin 7368
+  turnin 7224                          -- Inside the Alterac Valley battleground
+  turnin 7281                          -- Inside the Alterac Valley battleground
+  turnin 7302                          -- Inside the Alterac Valley battleground
+  turnin 7368                          -- Inside the Alterac Valley battleground
 
 step Back at the gate
   only Horde
@@ -223,7 +217,7 @@ step Back at the gate
   turnin 7101
   turnin 7124
   accept 8369
-  collect 20560 x3 quest 8369.1 @63.1,59.9  -- Alterac Valley Marks of Honor: play games
+  collect 20560 x3 quest 8369.1 @63.1,59.9  -- Queue for the Alterac Valley battleground: earn 3 Alterac Valley Marks of Honor
   turnin 8369
 
 step Frostwolf Clan to Friendly
@@ -232,16 +226,14 @@ step Frostwolf Clan to Friendly
   tip Voggah Deathgrip by the gate wants Vanndar Stormpike dead: win a game in which your team kills him. Then he lets you pick a weapon (Hero of the Frostwolf).
   accept 7142 optional                 -- The Battle for Alterac, 200
   turnin 7142 optional
-  accept 8272 optional
-  turnin 8272 optional                 -- Hero of the Frostwolf, 10 and a weapon
+  turnin 8272 direct optional          -- Hero of the Frostwolf, 10 and a weapon
   rep 729 Friendly
 
 step Rise and Be Recognized
   only Horde
   zone Alterac Mountains
   tip Friendly lets Warmaster Laggrond upgrade your insignia: 100 reputation. Friendly to Honored is 6000 reputation. In Classic a full win paid 300 to 700 with its 3 marks; the Warbringer keeps taking 3 marks for 100. Inside, Master Ryson's All Seeing Eye (75, from the Winterax caves) repeats every game; The Legend of Korrak (200, when he appears in the middle of the valley) goes back to Warmaster Laggrond here. Friendly opens the Frostwolf Battle Tabard (1g) and the Superior Healing and Mana Draughts (5s) at Jekyll Flandring beside him.
-  accept 7163
-  turnin 7163
+  turnin 7163 direct optional
   buy 19031 npc 13219                  -- Frostwolf Battle Tabard, 1g
   talk 15350 optional                  -- Horde Warbringer: Invaders of Alterac Valley again, 100 for 3 marks
   rep 729 Honored
@@ -250,8 +242,7 @@ step Honored Amongst the Clan
   only Horde
   zone Alterac Mountains
   tip Honored: insignia rank 3, 100 reputation. Honored to Revered is 12000 reputation. Jekyll Flandring beside Warmaster Laggrond sells the Frostwolf Legionnaire's and Advisor's Cloaks and Pendants (about 7g each), the Frostwolf belts (5g9s to 7g66s) and the Major Healing and Mana Draughts (10s).
-  accept 7164
-  turnin 7164
+  turnin 7164 direct optional
   talk 13219 optional                  -- Jekyll Flandring
   talk 15350 optional                  -- Horde Warbringer: 100 for 3 marks
   rep 729 Revered
@@ -260,8 +251,7 @@ step Earned Reverence
   only Horde
   zone Alterac Mountains
   tip Revered: insignia rank 4, 150 reputation. Revered to Exalted is 21000 reputation, half the climb. Revered opens the weapons at Jekyll Flandring: Glacial Blade, Whiteout Staff and Frostbite (31g53s to 39g71s), and the Frostwolf Battle Standard (5g). At 51 and up For Great Honor (3 marks each from Alterac Valley, Arathi Basin and Warsong Gulch) pays 200 the first time and 150 after, plus reputation for the other two battlegrounds.
-  accept 7165
-  turnin 7165
+  turnin 7165 direct optional
   talk 15350 optional                  -- Horde Warbringer: For Great Honor
   talk 13219 optional                  -- Jekyll Flandring: Revered rewards
   rep 729 Exalted
@@ -270,8 +260,6 @@ step Legendary Heroes
   only Horde
   zone Alterac Mountains
   tip Exalted gives the Legacy Point "Master of Alterac Valley" and the last two insignia, 400 reputation that no longer counts for anything but the insignia. Jekyll Flandring sells the Horn of the Frostwolf Howler (200g, level 60; its own guide), Don Julio's Band and Don Rodrigo's Band (75g56s), The Unstoppable Force (156g49s), The Immovable Object (79g53s), The Lobotomizer (125g66s) and the 50g tomes and off-hands.
-  accept 7166
-  turnin 7166
-  accept 7167
-  turnin 7167
+  turnin 7166 direct optional
+  turnin 7167 direct optional
   talk 13219 optional                  -- Jekyll Flandring: Exalted rewards

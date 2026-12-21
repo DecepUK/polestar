@@ -753,6 +753,140 @@ fn changing_how_long_a_pause_lasts_while_armed_counts_from_when_it_was_armed_478
 	);
 }
 
+// "Until I resume it" (pause.lasts = "never"): only the player ends the pause — leaving an instance alive (whether
+// paused outside before going in, paused inside, or reloaded outside) keeps Polestar paused, and the pause line does
+// not promise an automatic resume on leaving.
+#[test]
+fn until_i_resume_it_stays_paused_after_leaving_an_instance() {
+	let out = run_qol(
+		"",
+		"",
+		&[
+			QOL_PRE,
+			TIMER_PRE,
+			r#"
+		local function said(needle)
+			local n = 0
+			for _, m in ipairs(stub.messages) do if m:find(needle, 1, true) then n = n + 1 end end
+			return n
+		end
+		Polestar.Set("pause.lasts", "never")
+		Polestar.SetPaused(true, "hand")
+		local pausedLine = ((stub.messages[#stub.messages] or ""):gsub("^.-Polestar|r: ", ""))
+		q.enterInstance(36)
+		local inside = mode()
+		q.leaveInstance()
+		local afterLeave = mode()
+		-- Pause inside an instance directly, then leave alive: still paused.
+		Polestar.SetPaused(false, "hand")
+		q.enterInstance(36)
+		Polestar.SetPaused(true, "hand")
+		q.leaveInstance()
+		local pausedInsideThenLeft = mode()
+		-- Switching back to 2h later while outside does not claim we just left a dungeon, and times from then.
+		Polestar.Set("pause.lasts", "2h")
+		stub.fire("PLAYER_ENTERING_WORLD", false, false); stub.runTimers()
+		local afterSwitch = mode()
+		jump(7201)
+		local after2h = mode()
+		emit({
+			pausedLine = pausedLine,
+			inside = inside,
+			afterLeave = afterLeave,
+			pausedInsideThenLeft = pausedInsideThenLeft,
+			afterSwitch = afterSwitch,
+			after2h = after2h,
+			leftLines = said("you are back out of the dungeon"),
+		})"#,
+		]
+		.concat(),
+	)
+	.remove(0);
+	assert!(!out["pausedLine"].as_str().unwrap().contains("resumes by itself when you leave the dungeon"), "pause line must not promise auto-resume on dungeon leave: {}", out["pausedLine"]);
+	assert_eq!(out["inside"], "inside");
+	assert_eq!(out["afterLeave"], "armed", "leaving a dungeon alive with Until I resume it stays paused");
+	assert_eq!(out["pausedInsideThenLeft"], "armed", "pausing inside and leaving alive stays paused");
+	assert_eq!(out["afterSwitch"], "armed", "switching back to 2h outside does not falsely resume for an earlier dungeon");
+	assert_eq!(out["after2h"], false, "after switching to 2h, the outside timer runs as normal");
+	assert_eq!(out["leftLines"], 0, "no 'back out of the dungeon' resume line");
+
+	// Reloading outside after being saved inside with pause.lasts = "never" also stays paused.
+	let saved = r#"PolestarDB = { schema = 1, settings = { pause = { lasts = "never" } } } PolestarCharDB = { schema = 1, pause = { state = "inside", at = 1791000000, map = 36 } }"#;
+	let reload = run_qol(
+		"",
+		saved,
+		&[QOL_PRE, r#"local said = 0; for _, m in ipairs(stub.messages) do if m:find("you are back out of the dungeon", 1, true) then said = said + 1 end end; emit({ mode(), said })"#].concat(),
+	);
+	assert_eq!(reload, vec![json!(["armed", 0])], "reloading outside with Until I resume it stays paused");
+}
+
+// Turning off "Auto-resume when leaving a dungeon" (pause.resumeOnLeave = false) keeps Polestar paused on instance exit
+// even when pause.lasts has a timer, never expires mid-instance, and starts the outside timer cleanly after leaving.
+#[test]
+fn turning_off_auto_resume_when_leaving_a_dungeon_keeps_polestar_paused_after_an_instance() {
+	let out = run_qol(
+		"",
+		"",
+		&[
+			QOL_PRE,
+			TIMER_PRE,
+			r#"
+		local function said(needle)
+			local n = 0
+			for _, m in ipairs(stub.messages) do if m:find(needle, 1, true) then n = n + 1 end end
+			return n
+		end
+		Polestar.Set("pause.resumeOnLeave", false)
+		Polestar.SetPaused(true, "hand")
+		local pausedLine = ((stub.messages[#stub.messages] or ""):gsub("^.-Polestar|r: ", ""))
+		q.enterInstance(36)
+		-- 3 hours inside a raid does not expire the pause.
+		jump(3 * 3600)
+		local stillIn = mode()
+		q.leaveInstance()
+		local afterLeave = mode()
+		-- Turning resumeOnLeave back on outside does not resume for the dungeon already left.
+		Polestar.Set("pause.resumeOnLeave", true)
+		stub.fire("PLAYER_ENTERING_WORLD", false, false); stub.runTimers()
+		local toggledOutside = mode()
+		-- Entering and leaving a new dungeon with it back on resumes again.
+		q.enterInstance(36)
+		q.leaveInstance()
+		local resumedNewRun = mode()
+		-- Back off: leaving starts a fresh 2h outside timer from when we left.
+		Polestar.Set("pause.resumeOnLeave", false)
+		Polestar.SetPaused(true, "hand")
+		q.enterInstance(36)
+		jump(3 * 3600)
+		q.leaveInstance()
+		jump(7199)
+		local before2h = mode()
+		jump(2)
+		local after2h = mode()
+		emit({
+			pausedLine = pausedLine,
+			stillIn = stillIn,
+			afterLeave = afterLeave,
+			toggledOutside = toggledOutside,
+			resumedNewRun = resumedNewRun,
+			before2h = before2h,
+			after2h = after2h,
+			leftLines = said("you are back out of the dungeon"),
+		})"#,
+		]
+		.concat(),
+	)
+	.remove(0);
+	assert!(!out["pausedLine"].as_str().unwrap().contains("resumes by itself when you leave the dungeon"), "pause line must not promise auto-resume on dungeon leave: {}", out["pausedLine"]);
+	assert_eq!(out["stillIn"], "inside", "inside an instance never expires");
+	assert_eq!(out["afterLeave"], "armed", "leaving alive with resumeOnLeave off stays paused");
+	assert_eq!(out["toggledOutside"], "armed", "re-enabling resumeOnLeave outside does not resume for an old run");
+	assert_eq!(out["resumedNewRun"], false, "a new dungeon run with resumeOnLeave on resumes on leave");
+	assert_eq!(out["before2h"], "armed", "fresh 2h outside timer runs from leaving the instance");
+	assert_eq!(out["after2h"], false, "outside timer expires 2h after leaving");
+	assert_eq!(out["leftLines"], 1, "only the run with resumeOnLeave on printed the dungeon-leave resume line");
+}
+
 // ------------------------------------------------------------------------------------------------------------
 // The extras and the nudges
 // ------------------------------------------------------------------------------------------------------------

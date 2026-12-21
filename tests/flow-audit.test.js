@@ -7,7 +7,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
-const { runAudit } = require('../tools/lib/flow/audit');
+const { runAudit, renderMd, wastedMin } = require('../tools/lib/flow/audit');
 const { Walk, Router, whenOk } = require('../tools/lib/flow/walk');
 const { loadData, pyRound } = require('../tools/lib/flow/data');
 const { compare, reasonFor } = require('../tools/lib/flow/gate');
@@ -419,4 +419,211 @@ test('numbers round as the audit always printed them: an exact tie goes to the e
 	assert.equal(pyRound(2.5), 2);
 	assert.equal(pyRound(0.15, 1), 0.1);
 	assert.equal(pyRound(1234.5678, 1), 1234.6);
+});
+
+// Two adjacent zones (Map 1 "North" 0..100000, Map 2 "South" 100000..200000 in wx) with taxi nodes in each.
+function multiZoneDataDir(t) {
+	const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'flow-audit-mz-'));
+	t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+	const write = (f, v) => fs.writeFileSync(path.join(dir, f), JSON.stringify(v));
+	write('map-frames.json', {
+		era: {
+			1: { c: 0, top: 0, bottom: 100000, left: 0, right: 100000 },
+			2: { c: 0, top: 100000, bottom: 200000, left: 0, right: 100000 },
+		},
+	});
+	write('quests.json', {
+		1: { level: 5, xp: 100, objectives: [{ type: 'monster' }] },
+		2: { level: 5, xp: 100, objectives: [{ type: 'monster' }] },
+		3: { level: 5, xp: 100, objectives: [{ type: 'monster' }] },
+		4: { level: 5, xp: 100, objectives: [{ type: 'monster' }] },
+		5: { level: 5, xp: 100, objectives: [{ type: 'monster' }] },
+	});
+	write('races.json', { Orc: { Horde: { classes: ['WARRIOR'] } } });
+	write('travel.json', {
+		taxi: {
+			nodes: [
+				{ id: 10, c: 0, wx: 10000, wy: 10000 }, // North hub (10, 10)
+				{ id: 20, c: 0, wx: 110000, wy: 10000 }, // South hub A (10, 10 on map 2)
+				{ id: 30, c: 0, wx: 150000, wy: 50000 }, // South hub B (50, 50 on map 2)
+			],
+		},
+		inns: [],
+	});
+	write('zones.json', { 1: { name: 'North' }, 2: { name: 'South' } });
+	return dir;
+}
+
+const atMap = (map, x, y) => ({ map, x, y });
+const fly = (node, location) => ({ t: 'fly', node, location });
+
+test('transport metrics surface flight_count, transit_min, thin_transport_visits, thin_round_trips, and zone_bounces', (t) => {
+	const dir = multiZoneDataDir(t);
+	// Fly North -> South for 1 quest (turnin 1) -> Fly back to North: thin round-trip + zone bounce!
+	const roundTrip = [guide('test/rt', [
+		[accept(1, 1, 10, 10), kill(1, 10.1, 10)],
+		[fly(20, 'South A'), { t: 'turnin', quest: 1, title: 'Quest 1', npc: 2, npcName: 'Npc 2', ...atMap(2, 10.02, 10) }, fly(10, 'North')],
+		[goto_(10.05, 10)],
+	], { races: ['Orc'] })];
+	const resRt = runAudit({ guides: roundTrip, legs: {} }, dir, { dynamic: null, longFly: 0 });
+	const gRt = resRt.guides['test/rt'];
+	assert.equal(gRt.mean.flight_count, 2);
+	assert.ok(gRt.mean.transit_min > 10, `expected >10 min flight transit, got ${gRt.mean.transit_min}`);
+	assert.equal(gRt.mean.thin_transport_visits, 1);
+	assert.equal(gRt.mean.thin_round_trips, 1);
+	assert.ok(gRt.mean.thin_transport_min > 10);
+	assert.ok(wastedMin(gRt.mean) >= gRt.mean.thin_transport_min, 'thin_transport_min contributes to wastedMin');
+	assert.equal(gRt.mean.zone_bounces, 1);
+	assert.equal(gRt.mean.zone_hops, 2);
+	assert.equal(resRt.branches[0].flight_count, 2);
+	assert.equal(resRt.branches[0].thin_round_trips, 1);
+	assert.equal(resRt.branches[0].zone_bounces, 1);
+	const md = renderMd(resRt);
+	assert.match(md, /thin round-trip/);
+	assert.match(md, /zone bounce: North → South → North/);
+
+	// One-way 1-quest flight hop (North -> South A -> South B): thin_transport_visit=1, thin_round_trips=0.
+	const oneWay = [guide('test/hop', [
+		[accept(1, 1, 10, 10), kill(1, 10.1, 10)],
+		[fly(20, 'South A'), { t: 'turnin', quest: 1, title: 'Quest 1', npc: 2, npcName: 'Npc 2', ...atMap(2, 10.02, 10) }, fly(30, 'South B')],
+		[{ t: 'goto', ...atMap(2, 50.02, 50) }],
+	], { races: ['Orc'] })];
+	const gHop = runAudit({ guides: oneWay, legs: {} }, dir, { dynamic: null, longFly: 0 }).guides['test/hop'];
+	assert.equal(gHop.mean.thin_transport_visits, 1);
+	assert.equal(gHop.mean.thin_round_trips, 0);
+
+	// 2 distinct quests between flights AND 0-quest pure transit stop are NOT thin transport visits.
+	const busy = [guide('test/busy', [
+		[accept(1, 1, 10, 10), accept(2, 1, 10, 10), kill(1, 10.1, 10), kill(2, 10.1, 10)],
+		[fly(20, 'South A'),
+			{ t: 'turnin', quest: 1, title: 'Quest 1', npc: 2, npcName: 'Npc 2', ...atMap(2, 10.02, 10) },
+			{ t: 'turnin', quest: 2, title: 'Quest 2', npc: 2, npcName: 'Npc 2', ...atMap(2, 10.02, 10) },
+			fly(30, 'South B')],
+		[fly(10, 'North')],
+		[goto_(10.05, 10)],
+	], { races: ['Orc'] })];
+	const gBusy = runAudit({ guides: busy, legs: {} }, dir, { dynamic: null, longFly: 0 }).guides['test/busy'];
+	assert.equal(gBusy.mean.thin_transport_visits, 0);
+	assert.equal(gBusy.mean.thin_round_trips, 0);
+
+	// Border straddling (< 1000 yd walk across North/South boundary and back) is NOT a zone bounce,
+	// while a > 1000 yd walk bounce with <= 2 quests IS a zone bounce.
+	const border = [guide('test/border', [
+		[{ t: 'accept', quest: 1, title: 'Quest 1', npc: 1, npcName: 'Npc 1', ...atMap(1, 50, 99.8) }], // 200 yd north of border
+		[{ t: 'kill', quest: 1, title: 'Quest 1', oi: 1, npc: 99, target: 'Boar', count: 1, ...atMap(2, 50, 0.2) }], // 200 yd south of border (400 yd each way = 800 yd <= 1000)
+		[{ t: 'turnin', quest: 1, title: 'Quest 1', npc: 1, npcName: 'Npc 1', ...atMap(1, 50, 99.8) }],
+	], { races: ['Orc'] })];
+	assert.equal(runAudit({ guides: border, legs: {} }, dir, { dynamic: null, longFly: 0 }).guides['test/border'].mean.zone_bounces, 0);
+
+	const farWalkBounce = [guide('test/farwalk', [
+		[{ t: 'accept', quest: 1, title: 'Quest 1', npc: 1, npcName: 'Npc 1', ...atMap(1, 50, 99.5) }], // 500 yd north of border
+		[{ t: 'kill', quest: 1, title: 'Quest 1', oi: 1, npc: 99, target: 'Boar', count: 1, ...atMap(2, 50, 0.5) }], // 500 yd south (1000 yd in + 1000 yd out = 2000 yd > 1000)
+		[{ t: 'turnin', quest: 1, title: 'Quest 1', npc: 1, npcName: 'Npc 1', ...atMap(1, 50, 99.5) }],
+	], { races: ['Orc'] })];
+	assert.equal(runAudit({ guides: farWalkBounce, legs: {} }, dir, { dynamic: null, longFly: 0 }).guides['test/farwalk'].mean.zone_bounces, 1);
+});
+
+test('hoard metrics flag unnecessary_carries (giver revisited before work), extreme_carries (span >= 6), and max_carry_span', (t) => {
+	const dir = dataDir(t);
+	// 6-guide chain:
+	// - Quest 1 accepted at Npc 1 (10,10) in g1, Npc 1 revisited in g3 before work/turnin in g4 (span 4 -> unnecessary carry!)
+	// - Quest 2 accepted at Npc 2 (20,20) in g1, never revisited, turned in in g6 (span 6 -> extreme carry, NOT unnecessary!)
+	const guides = [
+		guide('test/g1', [[accept(1, 1, 10, 10), accept(2, 2, 20, 20)]], { races: ['Orc'], next: 'test/g2' }),
+		guide('test/g2', [[goto_(30, 30)]], { next: 'test/g3' }),
+		guide('test/g3', [[accept(3, 1, 10, 10), turnin(3, 1, 10, 10)]], { next: 'test/g4' }),
+		guide('test/g4', [[kill(1, 35, 35), turnin(1, 7, 35.02, 35)]], { next: 'test/g5' }),
+		guide('test/g5', [[goto_(40, 40)]], { next: 'test/g6' }),
+		guide('test/g6', [[kill(2, 45, 45), turnin(2, 8, 45.02, 45)]]),
+	];
+	const res = runAudit({ guides, legs: {} }, dir, { dynamic: null, longFly: 0 });
+	const b = res.branches[0];
+	const g1 = res.guides['test/g1'];
+	assert.equal(b.unnecessary_carries, 1);
+	assert.equal(b.extreme_carries, 1);
+	assert.equal(b.max_carry_span, 6);
+	assert.equal(g1.mean.unnecessary_carries, 1);
+	assert.equal(g1.mean.extreme_carries, 1);
+	assert.equal(g1.mean.max_carry_span, 6);
+	assert.deepEqual(g1.unnecessary.map((c) => [c.quest, c.revisit_gid, c.span]), [[1, 'test/g3', 4]]);
+	const md = renderMd(res);
+	assert.match(md, /unnecessary carry: Quest 1 \(1\) accepted s1 of test\/g1, giver revisited in test\/g3 s1, \+3g \//);
+});
+
+test('gate enforces quest-scoped never_handed sets, numeric max/delta ceilings, log_target, and new transport/hoard checks', () => {
+	// Quest-scoped never_handed: wildcard branch:"*" without quest does NOT waive a new never_handed quest ID,
+	// and swapping one quest ID for another with the same count still fails.
+	const beforeQ = audit({ branch: { never_handed: 1, never_quests: [8470] } });
+	const afterAdded = audit({ branch: { never_handed: 2, never_quests: [8470, 1078] } });
+	const afterSwapped = audit({ branch: { never_handed: 1, never_quests: [1078] } });
+	const wildcard = [{ check: 'never_handed', branch: '*', mode: '*', faction: 'Horde', reason: 'stale wildcard' }];
+	const wrongQuest = [{ check: 'never_handed', branch: '*', quest: 8470, mode: '*', faction: 'Horde', reason: 'rep gated' }];
+	const rightQuest = [{ check: 'never_handed', branch: '*', quest: 1078, mode: '*', faction: 'Horde', reason: 'known quest' }];
+	assert.deepEqual(compare(beforeQ, afterAdded, wildcard, { mode: 'skip', faction: 'Horde' }).fail.map((f) => [f.check, f.quest]), [['never_handed', 1078]]);
+	assert.deepEqual(compare(beforeQ, afterAdded, wrongQuest, { mode: 'skip', faction: 'Horde' }).fail.map((f) => [f.check, f.quest]), [['never_handed', 1078]]);
+	assert.deepEqual(compare(beforeQ, afterAdded, rightQuest, { mode: 'skip', faction: 'Horde' }).fail, []);
+	assert.deepEqual(compare(beforeQ, afterSwapped, wrongQuest, { mode: 'skip', faction: 'Horde' }).fail.map((f) => [f.check, f.quest]), [['never_handed', 1078]]);
+
+	// Numeric `max` and `delta` ceilings on waivers.
+	const before = audit();
+	const carried6 = audit({ branch: { carried_far: 6 } });
+	const carried7 = audit({ branch: { carried_far: 7 } });
+	const cappedMax = [{ check: 'carried_far', branch: '*', max: 6, mode: '*', faction: 'Horde', reason: 'capped at 6' }];
+	assert.deepEqual(compare(before, carried6, cappedMax, { mode: 'skip', faction: 'Horde' }).fail, []);
+	assert.deepEqual(compare(before, carried7, cappedMax, { mode: 'skip', faction: 'Horde' }).fail.map((f) => f.check), ['carried_far']);
+
+	const hrs115 = audit({ branch: { carried_hours: 115 } });
+	const hrs130 = audit({ branch: { carried_hours: 130 } });
+	const cappedDelta = [{ check: 'carried_hours', branch: '*', delta: 20, mode: '*', faction: 'Horde', reason: 'up to +20h' }];
+	assert.deepEqual(compare(before, hrs115, cappedDelta, { mode: 'skip', faction: 'Horde' }).fail, []);
+	assert.deepEqual(compare(before, hrs130, cappedDelta, { mode: 'skip', faction: 'Horde' }).fail.map((f) => f.check), ['carried_hours']);
+
+	// New transport and hoard gate checks fail on regression (and thin_round_trips also raises composite score).
+	const regressed = audit({
+		score: { thin_round_trips: 1, zone_bounces: 1 },
+		branch: { unnecessary_carries: 1, extreme_carries: 1 },
+	});
+	assert.deepEqual(
+		compare(before, regressed).fail.map((f) => f.check).sort(),
+		['extreme_carries', 'score', 'thin_round_trips', 'unnecessary_carries', 'zone_bounces'],
+	);
+	// Even on a large guide where +1 round-trip stays under TOL.score (10/50 = 0.2 < 0.3), thin_round_trips fails directly.
+	assert.deepEqual(
+		compare(audit({ score: { quests: 50 } }), audit({ score: { quests: 50, thin_round_trips: 1 } })).fail.map((f) => f.check),
+		['thin_round_trips'],
+	);
+
+	// Soft log_target cap (> 34 in solo mode) requires an exact guide waiver (not guide:"*").
+	const highLog = audit();
+	highLog.guides['forever/horde/a'].max = { log_max: 35 };
+	assert.deepEqual(compare(before, highLog, [{ check: 'log_target', guide: '*', reason: 'wildcard' }]).fail.map((f) => f.check), ['log_target']);
+	assert.deepEqual(compare(before, highLog, [{ check: 'log_target', guide: 'forever/horde/a', reason: 'named guide' }]).fail, []);
+
+	// Comparing audits from different flow-audit schema versions (e.g. legacy v1 without audit_version vs v2) fails clearly.
+	const v2 = { ...audit(), audit_version: 2 };
+	assert.throws(() => compare(before, v2), /different flow-audit versions/);
+});
+
+test('adjacent one-quest transport visits do not double-count their shared transport leg in thin_transport_min', (t) => {
+	const dir = multiZoneDataDir(t);
+	// Three flights: North(10) -> South A(20) [1q] -> South B(30) [1q] -> North(10).
+	// The middle leg (20 -> 30) exits visit 1 and enters visit 2; thin_transport_min must count each leg once
+	// so thin_transport_min <= transit_min (not transit_min + middle_leg).
+	const adjacent = [guide('test/adj', [
+		[accept(1, 1, 10, 10), accept(2, 1, 10, 10), kill(1, 10.1, 10), kill(2, 10.1, 10)],
+		[fly(20, 'South A'), { t: 'turnin', quest: 1, title: 'Quest 1', npc: 2, npcName: 'Npc 2', ...atMap(2, 10.02, 10) }],
+		[fly(30, 'South B'), { t: 'turnin', quest: 2, title: 'Quest 2', npc: 3, npcName: 'Npc 3', ...atMap(2, 50.02, 50) }],
+		[fly(10, 'North'), goto_(10.05, 10)],
+	], { races: ['Orc'] })];
+	const res = runAudit({ guides: adjacent, legs: {} }, dir, { dynamic: null, longFly: 0 });
+	const g = res.guides['test/adj'];
+	const b = res.branches[0];
+	assert.equal(res.audit_version, 2);
+	assert.equal(g.mean.flight_count, 3);
+	assert.equal(g.mean.thin_transport_visits, 2);
+	assert.equal(g.mean.thin_transport_min, g.mean.transit_min, 'three unique flight legs counted once each, never double-counting the shared middle leg');
+	assert.equal(b.thin_transport_min, b.transit_min);
+	for (const ex of g.thin_transport) {
+		assert.equal('_entry_idx' in ex, false, 'internal leg indices must not leak into serialized examples');
+	}
 });

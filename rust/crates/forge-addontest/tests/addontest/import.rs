@@ -415,6 +415,7 @@ fn a_damaged_truncated_oversized_foreign_or_code_carrying_string_is_refused_with
 	assert!(is_match(text(&r["newerFormat"]), r"needs a newer Polestar"));
 	assert!(is_match(text(&r["luaChunk"]), r"damaged or incomplete"));
 	assert!(is_match(text(&r["unknownField"]), r"field Polestar does not read \(guide\.onLoad\)"));
+	assert!(!is_match(text(&r["unknownField"]), r"newer Polestar"), "unknown field must not suggest a newer Polestar");
 	assert!(is_match(text(&r["noGuide"]), r"holds no guide"));
 	assert!(is_match(text(&r["nullValue"]), r"damaged or incomplete"));
 	assert!(is_match(text(&r["deep"]), r"damaged or incomplete"));

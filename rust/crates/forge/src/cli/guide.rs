@@ -8,7 +8,7 @@
 //! even with errors; lint's `--sim <dir>` (default <checkout>/data/sim with the default data) reads
 //! world-<faction>.json's `excluded` for the solo policy, skipping a world built from other data.
 //!
-//! `forge guide bake --guides <dir>[,<dir>...] [--grid <dir>] [--leffe <dir>] [--root <repo>] [--data <dir>] [--threads N]`:
+//! `forge guide bake --guides <dir>[,<dir>...] [--grid <dir>] [--leffe <dir>] [--navmesh <dir>] [--style <name>] [--root <repo>] [--data <dir>] [--threads N]`:
 //! the baked legs of written guide trees (forge::bake).
 
 use forge_guide::data::Data;
@@ -206,7 +206,7 @@ fn bake(args: &[String]) -> i32 {
 		eprintln!("forge guide: {m}\n(forge guide --help for the options)");
 		2
 	};
-	if let Err(e) = super::check_args(args, &["--guides", "--grid", "--leffe", "--root", "--data", "--threads"], &[], 0) {
+	if let Err(e) = super::check_args(args, &["--guides", "--grid", "--leffe", "--navmesh", "--style", "--root", "--data", "--threads"], &[], 0) {
 		return usage(&e);
 	}
 	let opt = |k: &str| args.iter().position(|a| a == k).and_then(|i| args.get(i + 1)).cloned().or_else(|| args.iter().find_map(|a| a.strip_prefix(k)?.strip_prefix('=').map(String::from)));
@@ -217,28 +217,55 @@ fn bake(args: &[String]) -> i32 {
 		return usage("no Polestar checkout (addon/Polestar/Polestar.toc and guides/pack.json) above here or the forge binary: pass --root <checkout>");
 	};
 	let data = opt("--data").map(|d| cwd.join(d)).unwrap_or_else(|| root.join("data/forever"));
-	let grid = forge::grid_dir(opt("--grid").map(|g| cwd.join(g)).as_deref(), &root);
-	let leffe = forge::find_leffe(opt("--leffe").map(|l| cwd.join(l)).as_deref());
 	let threads = match opt("--threads").map(|t| t.parse::<usize>()) {
 		Some(Ok(t)) => t,
 		Some(Err(_)) => return usage("--threads needs a number"),
 		None => 4,
 	};
-	let src = forge_world::data::DirSource::repo(&root);
-	let Some(build) = forge_world::data::forever_build(&src) else { return usage(&format!("no cached Forever AreaTable in {}/data/sources/wago", root.display())) };
-	let area_table = root.join(format!("data/sources/wago/{build}/AreaTable.csv"));
 	let say = |m: &str| eprintln!("forge guide bake: {m}");
-	let r = forge::bake::bake_trees(&forge::bake::BakeIn {
-		trees: &trees,
-		data: &data,
-		grid: &grid,
-		leffe: leffe.as_deref(),
-		area_table: &area_table,
-		zones: &data.join("zones.json"),
-		chokepoints: &root.join("addon/Polestar_Nav/Nav/Chokepoints.lua"),
-		threads,
-		log: &say,
-	});
+	let r = if let Some(navmesh_arg) = opt("--navmesh") {
+		if opt("--grid").is_some() || opt("--leffe").is_some() {
+			return usage("--navmesh cannot be combined with --grid or --leffe");
+		}
+		let style = match opt("--style").as_deref() {
+			None | Some("balanced") => forge_navmesh::cost::Style::Balanced,
+			Some("fastest") => forge_navmesh::cost::Style::Fastest,
+			Some("roads") => forge_navmesh::cost::Style::Roads,
+			Some("safest") => forge_navmesh::cost::Style::Safest,
+			Some(other) => return usage(&format!("unknown --style {other} (use fastest, balanced, roads or safest)")),
+		};
+		let navmesh = cwd.join(navmesh_arg);
+		let fallback_chokes = root.join("addon/Polestar_Nav/Nav/Chokepoints.lua");
+		forge::bake::bake_trees_navmesh(&forge::bake::NavmeshBakeIn {
+			trees: &trees,
+			data: &data,
+			navmesh: &navmesh,
+			chokepoints: fallback_chokes.is_file().then_some(fallback_chokes.as_path()),
+			style,
+			threads,
+			log: &say,
+		})
+	} else {
+		if opt("--style").is_some() {
+			return usage("--style requires --navmesh");
+		}
+		let grid = forge::grid_dir(opt("--grid").map(|g| cwd.join(g)).as_deref(), &root);
+		let leffe = forge::find_leffe(opt("--leffe").map(|l| cwd.join(l)).as_deref());
+		let src = forge_world::data::DirSource::repo(&root);
+		let Some(build) = forge_world::data::forever_build(&src) else { return usage(&format!("no cached Forever AreaTable in {}/data/sources/wago", root.display())) };
+		let area_table = root.join(format!("data/sources/wago/{build}/AreaTable.csv"));
+		forge::bake::bake_trees(&forge::bake::BakeIn {
+			trees: &trees,
+			data: &data,
+			grid: &grid,
+			leffe: leffe.as_deref(),
+			area_table: &area_table,
+			zones: &data.join("zones.json"),
+			chokepoints: &root.join("addon/Polestar_Nav/Nav/Chokepoints.lua"),
+			threads,
+			log: &say,
+		})
+	};
 	match r {
 		Ok(o) => {
 			eprintln!("forge guide bake: {}", o.stats);
@@ -615,7 +642,12 @@ fn run() -> i32 {
 			forge_guide::revisit::check_second_visits(&built.project.guides, &route_leftout(&root), &mut diag);
 			// Tips that give an order no goal row does (tipactions.rs), with the list of those not fixed yet.
 			let pending = std::fs::read_to_string(root.join("guides/tip-actions-pending.json")).ok().and_then(|t| parse_json(&t).ok()).unwrap_or(V::Null);
-			forge_guide::tipactions::check(&forge_guide::project::read_sources(&pack_dir, &built.project.sources), &data, &pending, &mut diag);
+			let sources = forge_guide::project::read_sources(&pack_dir, &built.project.sources);
+			forge_guide::tipactions::check(&sources, &data, &pending, &mut diag);
+			// The questing hub's bind (hubbind.rs): the main hub bound on its first visit, or a `# Hearthstone:` line.
+			if !no_data {
+				forge_guide::hubbind::check_hub_binds(&built.project.guides, &sources, &data, &mut diag);
+			}
 		}
 	}
 	let t_built = t0.elapsed();

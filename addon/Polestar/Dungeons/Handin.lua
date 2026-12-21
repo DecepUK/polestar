@@ -39,7 +39,9 @@
 --       the one a quest of `after` is turned in to or within NEAR seconds of
 --       it (ns.TravelCost); ender: where one among them is turned in when
 --       nothing is left to do once it is taken (no objectives: Earthen Echo,
---       #1748; only items the bags hold: Prehistoric Prism, #1817), or once
+--       #1748; only items the bags hold, less those the trip's turn-ins before
+--       it take: Blackmaw Pouches, #6631, or that it hands over when taken:
+--       Prehistoric Prism's Titan Relic, #1817), or once
 --       its errand is done, this character's side's; errand: for one of this
 --       dungeon's own page quests done outside it, the collect goals of its
 --       objectives when every one is an errand item, one to be had out in the
@@ -110,6 +112,9 @@ local Dungeons = ns.Dungeons
 local type, ipairs, format, concat, sort = type, ipairs, string.format, table.concat, table.sort
 
 local KIND = "handin"
+-- Several dungeons' hand-in trip (Dungeons.HandinsGuide): "lookup/handins/<key>,<key>,...".
+local MULTI = "handins"
+Dungeons.HANDINS_KIND = MULTI
 local NEAR = 60 -- seconds of travel from a turn-in to a follow-up's giver
 local SAME_STOP = 60 -- yards: one stop's reach, the pick-up guide's (Dungeons/Pickup.lua)
 
@@ -129,7 +134,7 @@ end
 
 -- Lookup.QuestEnd's { npc|object, name, spawn } -> a point.
 local function endPoint(e)
-	if not (e and e.spawn) then return nil end
+	if not (e and not e.hostile and e.spawn) then return nil end
 	local s = e.spawn
 	return { kind = e.npc and "npc" or "object", id = e.npc or e.object, name = e.name, map = s.map, x = s.x, y = s.y, f = s.f }
 end
@@ -164,14 +169,42 @@ local function finished(id, rec)
 end
 
 -- Nothing left to do once quest record `rec` is taken: it has no objectives
--- (a delivery), or only items the bags hold enough of (Prehistoric Prism
--- asks for the Titan Relic that Lost Relic Carry was, #1817).
-local function carried(rec)
+-- (a delivery), or only items the bags hold enough of, less those `owed`
+-- (item -> count) to the trip's turn-ins before it (Ekkal's second Blackmaw
+-- Pouches asks for 5 pouches more than the first takes, #6631), or that it
+-- hands over when taken (the quest database's QuestDB.HandsOver: Prehistoric
+-- Prism, the Titan Relic Prospector Whelgar gives, #1817; never one handed in
+-- at one talk, which is never taken).
+local function handsOver(rec, id)
+	local Q = ns.QuestDB
+	return not rec.direct and Q and Q.IsLoaded() and Q.HandsOver(rec.id, id) or false
+end
+
+local function carried(rec, owed)
 	local C = ns.Compat
 	for _, o in ipairs(rec.objectives or {}) do
-		if not (o.type == "item" and o.id and C.GetItemCount(o.id) >= (o.count or 1)) then return false end
+		if not (o.type == "item" and o.id and (C.GetItemCount(o.id) - (owed and owed[o.id] or 0) >= (o.count or 1)
+			or handsOver(rec, o.id))) then return false end
 	end
 	return true
+end
+
+-- Adds the item objectives of quest record `rec` to `owed` (item -> count): what its turn-in takes from
+-- the bags. `taking`: a follow-up the trip has yet to take, whose item it hands over when taken
+-- (handsOver) comes with it, not from the bags; one in the log has it there already.
+local function owe(owed, rec, taking)
+	for _, o in ipairs(rec and rec.objectives or {}) do
+		if o.type == "item" and o.id and not (taking and handsOver(rec, o.id)) then owed[o.id] = (owed[o.id] or 0) + (o.count or 1) end
+	end
+end
+
+-- Whether the character holds the standing quest record `rec` names (the
+-- Codex's `r` field), true when it names none: Master Smith Burninate takes
+-- Gaining Acceptance's Dark Iron Residue only from one Friendly with the
+-- Thorium Brotherhood (#3914). As the pick-up guide's errands (Pickup.lua).
+local function standingHeld(rec)
+	if not (rec.repFaction and rec.repStanding) then return true end
+	return (tonumber((ns.Compat.GetFactionStanding(rec.repFaction))) or 4) >= rec.repStanding
 end
 
 -- The client's quest-log lines of quest record `rec`'s objectives `objs`, as
@@ -353,10 +386,12 @@ end
 -- places on the continent of the quest's turn-in (#3084: Rot and Regret's
 -- "Woodwyrd extinguished" in Shen'dralas, after Maraudon gave the vial), as
 -- points with the line's `oi` (an event's: kind "event", its text as the
--- name); nil when a line is anything else (a kill, an item, an unplaced
--- event, one the Codex does not know) or none is open. The client's lines
--- decide which are open (each read as linesOf binds it to its objective);
--- without them, every line of the Codex quest is.
+-- name, and the Codex's `useItem`, the item it is done with: the Vial of
+-- Earth Song Water on Woodwyrd, #4377); nil when a line is anything else (a
+-- kill, an item, an unplaced event, one the Codex does not know) or none is
+-- open. The client's lines decide which are open (each read as linesOf
+-- binds it to its objective); without them, every line of the Codex quest
+-- is.
 local function talksLeft(id, rec, from, p)
 	local objs = rec and rec.objectives
 	if type(objs) ~= "table" or #objs == 0 then return nil end
@@ -381,7 +416,9 @@ local function talksLeft(id, rec, from, p)
 					endC = continentOf(endPoint(e)) or false
 				end
 				if not endC or continentOf(o) ~= endC then return nil end
-				out[#out + 1] = { kind = "event", id = id * 100 + oi, name = o.text or rec.title, map = o.map, x = o.x, y = o.y, f = o.f, oi = oi, event = true }
+				local use = type(o.useItem) == "number" and o.useItem > 0 and o.useItem or nil
+				out[#out + 1] = { kind = "event", id = id * 100 + oi, name = o.text or rec.title, map = o.map, x = o.x, y = o.y, f = o.f, oi = oi, event = true,
+					useItem = use }
 			else
 				return nil
 			end
@@ -391,6 +428,18 @@ local function talksLeft(id, rec, from, p)
 end
 
 local function titleOf(pq, rec) return pq.title or (rec and rec.title) or "" end
+
+-- A placed event's goal (talksLeft), read by its quest-log line: a use of the
+-- item it is done with when the Codex names one (#4377: the Vial of Earth Song
+-- Water on Woodwyrd, as Lookup.QuestStep's placed events, #4270), else a
+-- kill-like line at its place.
+local function eventGoal(at, quest, title)
+	local use = at.useItem
+	local C = ns.Codex
+	local itemName = use and ((C.Name and C.Name("item", use)) or (L["Item"] .. " " .. use)) or nil
+	return { t = use and "use" or "kill", item = use, itemName = itemName, logLine = true, target = at.name, quest = quest, title = title,
+		count = 1, map = at.map, x = at.x, y = at.y, f = at.f == "e" and "e" or nil }
+end
 
 -- An errand's item sources (#2173): a vendor, or an NPC that drops it or an
 -- object it lies in, spawned outside any instance, that gives it at least
@@ -552,9 +601,11 @@ function Dungeons.HandinPlan(key)
 			-- One handed in at one talk and never in the log (the page's
 			-- `direct`: Pozzik's Indurium Ore, #2241), once the bags hold
 			-- every item it asks and its giver would take it (Lookup's
-			-- QuestBlock, its prerequisites done): handed in at its ender.
+			-- QuestBlock, the standing it names, its prerequisites done):
+			-- handed in at its ender.
 			local rec = C.Quest(pq.id)
-			if rec and #(rec.objectives or {}) > 0 and carried(rec) and not Lk.QuestBlock(rec, p) and Dungeons.PreDone(rec) then
+			if rec and #(rec.objectives or {}) > 0 and carried(rec) and not Lk.QuestBlock(rec, p) and standingHeld(rec)
+				and Dungeons.PreDone(rec) then
 				local ender = Dungeons.Ender(pq, from, rec)
 				if ender then plan.hand[#plan.hand + 1] = { quest = pq, rec = rec, ender = ender, direct = true } end
 			end
@@ -568,8 +619,16 @@ function Dungeons.HandinFollowUps(plan)
 	local out = {}
 	if not (Lk and C and C.FollowUps and #plan.hand > 0) then return out end
 	local p = Lk.PlayerInfo()
-	local handed = {}
-	for _, h in ipairs(plan.hand) do handed[h.quest.id] = h end
+	-- The quest database knows the items a follow-up hands over when taken (carried); it loads
+	-- only while a quest feature wants it, as for the pick-up guide.
+	local Q = ns.QuestDB
+	if Q and Q.Load and not Q.IsLoaded() then Q.Load() end
+	-- owed: the items the trip's turn-ins take, so far (carried).
+	local handed, owed = {}, {}
+	for _, h in ipairs(plan.hand) do
+		handed[h.quest.id] = h
+		owe(owed, h.rec)
+	end
 	local function behind(id) return done(id) or handed[id] ~= nil end
 	local seen = {}
 	-- The places the trip goes anyway (its turn-ins, talk lines and errands,
@@ -664,30 +723,35 @@ function Dungeons.HandinFollowUps(plan)
 					-- Handed in on the same route when nothing is left to do
 					-- once it is taken (Earthen Echo, from Bashana to Muln
 					-- Earthfury, #1748; Prehistoric Prism, the Titan Relic from
-					-- Prospector Whelgar to High Explorer Magellas, #1817), or
+					-- Prospector Whelgar to High Explorer Magellas, #1817; the
+					-- second Blackmaw Pouches only with 5 pouches beyond the
+					-- first's, #6631), or
 					-- once its errand out in the world is done (Unending
 					-- Torment's three Undercity items, #2173), or its talks and
 					-- placed events (talksLeft: Eitrigg's Wisdom's council with
 					-- Eitrigg in Orgrimmar), wherever they are, when that adds
 					-- no more than a breadcrumb may (below).
-					local errand = not carried(f) and errandGoals(plan.dungeon.key, f, giver, p, f.direct) or nil
-					if not (errand or carried(f) or f.direct) then
+					local held = carried(f, owed)
+					local errand = not held and errandGoals(plan.dungeon.key, f, giver, p, f.direct) or nil
+					if not (errand or held or f.direct) then
 						local talks = talksLeft(f.id, f, giver, p)
 						if talks then
 							errand = {}
 							for _, t in ipairs(talks) do
-								local g = { quest = f.id, oi = t.oi, title = f.title, map = t.map, x = t.x, y = t.y, f = t.f == "e" and "e" or nil }
+								local g
 								if t.event then
-									g.t, g.logLine, g.target, g.count = "kill", true, t.name, 1
+									g = eventGoal(t, f.id, f.title)
 								else
-									g.t, g.npc, g.npcName = "talk", t.id, t.name
+									g = { t = "talk", npc = t.id, npcName = t.name, quest = f.id, title = f.title, map = t.map, x = t.x, y = t.y,
+										f = t.f == "e" and "e" or nil }
 								end
+								g.oi = t.oi
 								errand[#errand + 1] = g
 							end
 						end
 					end
 					local last = errand and errand[#errand]
-					local e = (carried(f) or errand) and Lk.QuestEnd(f["end"], last or giver, p) or nil
+					local e = (held or errand) and Lk.QuestEnd(f["end"], last or giver, p) or nil
 					local ender = e and not e.hostile and endPoint(e) or nil
 					if errand and not ender then errand = nil end
 					-- Its turn-in only when it adds no more than a breadcrumb may
@@ -721,6 +785,7 @@ function Dungeons.HandinFollowUps(plan)
 							detour = ender and cost or nil, turnin = far }
 						if ender then
 							handed[f.id] = { ender = ender }
+							owe(owed, f, true)
 							sources[#sources + 1] = { id = f.id, ender = ender }
 							places[#places + 1] = ender
 						end
@@ -772,7 +837,7 @@ local function stopsOf(plan, follow)
 			-- One done before something wears off (the Codex's `timed`: Mother's
 			-- Milk's poison): its how on the step, and the stop is led first.
 			if h.rec and h.rec.timed then
-				s.note = s.note or (type(h.rec.how) == "string" and h.rec.how ~= "" and h.rec.how or nil)
+				s.note = s.note or (type(h.rec.how) == "string" and h.rec.how ~= "" and L[h.rec.how] or nil)
 				s.timed = true
 			end
 			before[#before + 1] = byKey[k]
@@ -815,10 +880,14 @@ local function stopsOf(plan, follow)
 			-- (whenever the route likes: the items need nothing taken), then
 			-- its hand-in, after the turn-ins it waits on.
 			local need = deps
+			-- Its errand carries the quest's Codex `how` as the step's note, as a
+			-- carried quest's does: what the items are for (#5408: Bloodpetal
+			-- Sprouts, picked from plants for a quest that never shows in the log).
+			local how = type(f.rec.how) == "string" and f.rec.how ~= "" and L[f.rec.how] or nil
 			if f.errand then
 				local k = "r" .. f.rec.id
 				local r = stops[byKey[k] or 0] or add({ key = k, npcKey = k, at = { name = f.rec.title }, inP = f.errand[1],
-					outP = f.errand[#f.errand], deps = {}, talks = {}, turnins = {}, accepts = {}, errand = f })
+					outP = f.errand[#f.errand], deps = {}, talks = {}, turnins = {}, accepts = {}, errand = f, note = how })
 				need = { byKey[r.key] }
 				for _, i in ipairs(deps) do need[#need + 1] = i end
 			end
@@ -848,8 +917,9 @@ local function stopsOf(plan, follow)
 			if f.errand then
 				local first, last = f.errand[1], f.errand[#f.errand]
 				local k = "r" .. f.rec.id .. "<" .. s.key
+				local how = type(f.rec.how) == "string" and f.rec.how ~= "" and L[f.rec.how] or nil
 				before = stops[byKey[k] or 0] or add({ key = k, npcKey = k, at = { name = f.rec.title }, inP = first, outP = last,
-					deps = { byKey[s.key] }, talks = {}, turnins = {}, accepts = {}, errand = f })
+					deps = { byKey[s.key] }, talks = {}, turnins = {}, accepts = {}, errand = f, note = how })
 			end
 			-- A follow-up handed in on the way: after it, at its ender.
 			if f.ender then
@@ -885,55 +955,91 @@ local function nextRun(rec, where, key)
 		n = n, xp = xp, run = run, of = of }
 end
 
-function Dungeons.HandinGuide(key)
-	local plan, err = Dungeons.HandinPlan(key)
-	if not plan then return nil, err end
-	if #plan.hand == 0 and #plan.errands == 0 and #plan.unfinished == 0 then return nil, "nothing" end
-	local d = plan.dungeon
-	local from = startPoint(key)
-	-- The errands of quests in the log, placed from where the player stands;
-	-- one that cannot be placed after all stays a "Not finished yet" note.
-	local p, placed, led = LK().PlayerInfo(), {}, {}
-	for _, x in ipairs(plan.errands) do
-		local errand = errandGoals(key, x.rec, from, p)
-		local ender = errand and Dungeons.Ender(x.quest, errand[#errand], x.rec)
-		if ender then
-			placed[#placed + 1] = { quest = x.quest, rec = x.rec, errand = errand, ender = ender }
-			led[x.quest.id] = true
+-- Where a trip starts: where the player stands; inside an instance, the way in of the chosen dungeon the player is
+-- in (Dungeons.Run.Key), else of the first (startPoint).
+local function startOf(keys)
+	if #keys > 1 and ns.Compat.IsInInstance() then
+		local here = Dungeons.Run and Dungeons.Run.Key and Dungeons.Run.Key()
+		for _, k in ipairs(keys) do
+			if k == here then return startPoint(k) end
 		end
 	end
-	-- The other unfinished quests turned in outside: their work out in the
-	-- world (Dungeons.WorkLeft, the pick-up guide's, placed from the way in as
-	-- there) is a step before the turn-in when it is all that is left. One
-	-- with objectives or parts only an instance gives still open (The
-	-- Pariah's Instructions' fourth and fifth gems) says what is left inside;
-	-- one with anything else open (a herb, a crafted item, an item the run
-	-- gives too: The Love Potion's Gromsblood) says what it still needs.
-	local e = d.entrance
-	local here = e and e.map and e.x and e.y and { map = e.map, x = e.x, y = e.y, f = e.f == "e" and "e" or nil } or nil
-	local left = {}
-	for _, pq in ipairs(plan.unfinished) do
-		local rec = not led[pq.id] and ns.Codex.Quest(pq.id) or nil
-		if rec then
-			local within = pq.finish and pq.finish.inside
-			local goals, inside, other = Dungeons.WorkLeft(rec, here)
-			local ender = not within and #inside == 0 and #goals > 0 and #other == 0 and Dungeons.Ender(pq, goals[#goals], rec)
-			if ender then
-				local how = type(rec.how) == "string" and rec.how ~= "" and rec.how or nil
-				placed[#placed + 1] = { quest = pq, rec = rec, errand = goals, ender = ender, note = how }
-				led[pq.id] = true
-			elseif #inside > 0 then
-				left[pq.id] = format(L["%s: inside %s."], concat(inside, ", "), d.name)
-			elseif #goals + #other > 0 then
-				-- Turned in inside the dungeon (The Love Potion, to Mistress
-				-- Nagmara), or anything not led open: what it still needs.
-				left[pq.id] = format(L["Still to do: %s"], concat(stillNeeded(pq.id, rec, goals, other), ", "))
+	return startPoint(keys[1])
+end
+
+-- keys (one dungeon, or several: Dungeons.HandinsGuide) -> steps | nil, reason: the hand-in trip. Each dungeon's
+-- plan is placed as its own guide's is (its errands, its unfinished quests' work); then every plan's hand-ins,
+-- errands and follow-ups (a quest two pages list once) are one set of stops, in one order from where the player
+-- stands, with no fixed end; the last step's notes list each dungeon's quests not handed in.
+local function handinSteps(keys)
+	local from = startOf(keys)
+	local p = LK().PlayerInfo()
+	local merged = { hand = {}, errands = {}, unfinished = {}, inside = {}, unplaced = {} }
+	local follow, led, left = {}, {}, {}
+	local seen = {}
+	local function add(list, kind, id, v)
+		if seen[kind .. id] then return end
+		seen[kind .. id] = true
+		list[#list + 1] = v
+	end
+	local any, err = false, nil
+	for _, key in ipairs(keys) do
+		local plan, why = Dungeons.HandinPlan(key)
+		if not plan then
+			err = err or why
+		elseif #plan.hand > 0 or #plan.errands > 0 or #plan.unfinished > 0 then
+			any = true
+			local d = plan.dungeon
+			-- The errands of quests in the log, placed from where the player stands;
+			-- one that cannot be placed after all stays a "Not finished yet" note.
+			local placed = {}
+			for _, x in ipairs(plan.errands) do
+				local errand = errandGoals(key, x.rec, from, p)
+				local ender = errand and Dungeons.Ender(x.quest, errand[#errand], x.rec)
+				if ender then
+					placed[#placed + 1] = { quest = x.quest, rec = x.rec, errand = errand, ender = ender }
+					led[x.quest.id] = true
+				end
+			end
+			local e = d.entrance
+			local here = e and e.map and e.x and e.y and { map = e.map, x = e.x, y = e.y, f = e.f == "e" and "e" or nil } or nil
+			for _, pq in ipairs(plan.unfinished) do
+				local rec = not led[pq.id] and ns.Codex.Quest(pq.id) or nil
+				if rec then
+					local within = pq.finish and pq.finish.inside
+					local goals, inside, other = Dungeons.WorkLeft(rec, here)
+					local ender = not within and #inside == 0 and #goals > 0 and #other == 0 and Dungeons.Ender(pq, goals[#goals], rec)
+					if ender then
+						local how = type(rec.how) == "string" and rec.how ~= "" and L[rec.how] or nil
+						placed[#placed + 1] = { quest = pq, rec = rec, errand = goals, ender = ender, note = how }
+						led[pq.id] = true
+					elseif #inside > 0 then
+						left[pq.id] = format(L["%s: inside %s."], concat(inside, ", "), d.name)
+					elseif #goals + #other > 0 then
+						-- Turned in inside the dungeon (The Love Potion, to Mistress
+						-- Nagmara), or anything not led open: what it still needs.
+						left[pq.id] = format(L["Still to do: %s"], concat(stillNeeded(pq.id, rec, goals, other), ", "))
+					end
+				end
+			end
+			plan.errands = placed
+			for _, pq in ipairs(plan.unfinished) do add(merged.unfinished, "u", pq.id, pq) end
+			for _, pq in ipairs(plan.inside) do add(merged.inside, "i", pq.id, pq) end
+			for _, pq in ipairs(plan.unplaced) do add(merged.unplaced, "n", pq.id, pq) end
+			if #plan.hand > 0 or #plan.errands > 0 then
+				for _, h in ipairs(plan.hand) do add(merged.hand, "h", h.quest.id, h) end
+				for _, x in ipairs(plan.errands) do add(merged.errands, "e", x.quest.id, x) end
+				-- A follow-up knows its dungeon: its next run is "another" when it is not that one's (nextRun).
+				for _, f in ipairs(Dungeons.HandinFollowUps(plan)) do
+					if not seen["f" .. f.rec.id] then f.key = key end
+					add(follow, "f", f.rec.id, f)
+				end
 			end
 		end
 	end
-	plan.errands = placed
-	if #plan.hand == 0 and #plan.errands == 0 then return nil, "nothing" end
-	local stops = stopsOf(plan, Dungeons.HandinFollowUps(plan))
+	if not any then return nil, err or "nothing" end
+	if #merged.hand == 0 and #merged.errands == 0 then return nil, "nothing" end
+	local stops = stopsOf(merged, follow)
 	-- A quest done before something wears off (Mother's Milk: Ragged John
 	-- milks the player only while Mother Smolderweb's poison is on) is led
 	-- first: every other stop waits for its turn-in, but those it waits on.
@@ -956,7 +1062,9 @@ function Dungeons.HandinGuide(key)
 			end
 		end
 	end
-	local order = Dungeons.OrderStops(stops, from, nil, "dungeonHandin", key)
+	local kept = concat(keys, ",")
+	local order = Dungeons.OrderStops(stops, from, nil, #keys > 1 and "dungeonHandins" or "dungeonHandin", kept)
+	if #keys > 1 then Dungeons.PruneOrders("dungeonHandins", MULTI, kept) end
 	local steps, lastKey, lastAt = {}, nil, nil
 	for _, i in ipairs(order) do
 		local s = stops[i]
@@ -991,8 +1099,7 @@ function Dungeons.HandinGuide(key)
 		for _, t in ipairs(s.talks) do
 			local goal
 			if t.at.event then
-				goal = { t = "kill", logLine = true, target = t.at.name, quest = t.quest.id, title = titleOf(t.quest, t.rec), count = 1,
-					map = t.at.map, x = t.at.x, y = t.at.y, f = t.at.f == "e" and "e" or nil }
+				goal = eventGoal(t.at, t.quest.id, titleOf(t.quest, t.rec))
 			else
 				goal = questGoal("talk", t.quest.id, titleOf(t.quest, t.rec), t.at)
 			end
@@ -1023,12 +1130,13 @@ function Dungeons.HandinGuide(key)
 			local n, where = runNote(f.rec, here)
 			if where and not f.rec.repeatable then
 				step.nextRun = step.nextRun or {}
-				step.nextRun[#step.nextRun + 1] = nextRun(f.rec, where[1], key)
+				step.nextRun[#step.nextRun + 1] = nextRun(f.rec, where[1], f.key or keys[1])
 			end
 			n = n or farNote(f, here)
 			if n then goal.note = goal.note and (goal.note .. " " .. n) or n end
 			step.goals[#step.goals + 1] = goal
 		end
+		LK().InsertRevealGoals(step.goals)
 		lastKey, lastAt = s.npcKey, here
 	end
 	if #steps == 0 then return nil, "nothing" end
@@ -1043,10 +1151,39 @@ function Dungeons.HandinGuide(key)
 			end
 		end
 	end
-	note(L["Not finished yet: %s"], plan.unfinished)
-	note(L["Turned in inside the dungeon: %s"], plan.inside)
-	note(L["Where it is turned in is not known: %s"], plan.unplaced)
-	return { title = format(L["%s: hand in the quests"], d.name), steps = steps, dungeon = key, kind = "handin" }
+	note(L["Not finished yet: %s"], merged.unfinished)
+	note(L["Turned in inside the dungeon: %s"], merged.inside)
+	note(L["Where it is turned in is not known: %s"], merged.unplaced)
+	return steps
+end
+
+function Dungeons.HandinGuide(key)
+	local steps, why = handinSteps({ key })
+	if not steps then return nil, why end
+	local d = Dungeons.Get(key)
+	return { title = format(L["%s: hand in the quests"], d and d.name or key), steps = steps, dungeon = key, kind = "handin" }
+end
+
+--   Dungeons.HandinsGuide(id) -> def | nil, reason   -- id: "a,b,c" (Dungeons.PickupKeys)
+--       several dungeons' hand-in trip: every chosen dungeon's quests in the log on one route (handinSteps),
+--       with the "handin" kind's regions (a follow-up for another run offers its choice there too).
+function Dungeons.HandinsGuide(id)
+	local keys = Dungeons.PickupKeys(id)
+	if #keys == 0 then return nil, "unknown" end
+	local steps, why = handinSteps(keys)
+	if not steps then return nil, why end
+	local names = {}
+	for i, k in ipairs(keys) do
+		local d = Dungeons.Get(k)
+		names[i] = d and d.name or k
+	end
+	-- "3 dungeons: hand in the quests", and the dungeons by name on the first goal (as the pick-up's).
+	local first = steps[1] and steps[1].goals and steps[1].goals[1]
+	if first then
+		local text = format(L["Dungeons: %s."], concat(names, ", "))
+		first.note = first.note and (text .. " " .. first.note) or text
+	end
+	return { title = format(L["%s: hand in the quests"], format(L["%d dungeons"], #names)), steps = steps, dungeons = keys, kind = "handin" }
 end
 
 -- Why a plan has nothing to hand in, in one line.
@@ -1109,17 +1246,51 @@ function Dungeons.HandIn(key)
 	return gid
 end
 
+-- keys (a list, the hub's order) -> guideId | nil, reason: several dungeons' hand-in trip, built, registered and
+-- opened in a new tab, in the place of their pick-up guide (Dungeons.PickUpAll's) when that one is open; one key is
+-- that dungeon's own hand-in guide (Dungeons.HandIn).
+function Dungeons.HandInAll(keys)
+	if not Dungeons.IsEnabled() then return nil, "off" end
+	local Lk = LK()
+	if not (Lk and Lk.Guide) then return nil, "missing" end
+	local list = Dungeons.PickupKeys(keys)
+	if #list == 0 then return nil, "unknown" end
+	if #list == 1 then return Dungeons.HandIn(list[1]) end
+	local id = concat(list, ",")
+	local E = ns.Engine
+	local pickupId = Lk.GuideId and Lk.GuideId(Dungeons.PICKUPS_KIND or "pickups", id)
+	local gid, reason = Lk.Guide(MULTI, id)
+	if not (gid and pickupId and E and E.GetTabs) then return gid, reason end
+	local at, from
+	for i, t in ipairs(E.GetTabs()) do
+		if t.guideId == pickupId then at = i end
+		if t.guideId == gid then from = i end
+	end
+	if at and from then
+		E.CloseTab(at, true)
+		if at < from then from = from - 1 end
+		E.MoveTab(from, at)
+	end
+	return gid
+end
+
 -- The hand-in guide in the active tab keeps up with the log (#1748): a page
 -- quest that becomes ready to hand in after the guide was built (Earthen
 -- Echo, taken from Bashana in Thunder Bluff once the guide was open; one
 -- finished later that the guide listed as not finished yet) and that none of
 -- its turn-ins hands in rebuilds it in its tab, so the guide is not "complete"
 -- with a quest still to hand in.
+-- The active tab's hand-in guide: kind (KIND or MULTI), id, guide | nil.
 local function openKey()
 	local E = ns.Engine
 	local g = E and E.GetGuide and E.GetGuide()
 	local id = g and g.id
-	return type(id) == "string" and id:match("^lookup/" .. KIND .. "/(.+)$") or nil, g
+	if type(id) ~= "string" then return nil end
+	local one = id:match("^lookup/" .. KIND .. "/(.+)$")
+	if one then return KIND, one, g end
+	local several = id:match("^lookup/" .. MULTI .. "/(.+)$")
+	if several then return MULTI, several, g end
+	return nil
 end
 
 function Dungeons.HandinStale(key, guide)
@@ -1139,8 +1310,15 @@ end
 local pending = false
 local function keepUp()
 	pending = false
-	local key, guide = openKey()
-	if key and Dungeons.IsEnabled() and Dungeons.HandinStale(key, guide) then LK().Guide(KIND, key) end
+	local kind, id, guide = openKey()
+	if not (kind and Dungeons.IsEnabled()) then return end
+	-- Several dungeons' trip: stale when any of them is.
+	for _, key in ipairs(kind == MULTI and Dungeons.PickupKeys(id) or { id }) do
+		if Dungeons.HandinStale(key, guide) then
+			LK().Guide(kind, id)
+			return
+		end
+	end
 end
 local function soon()
 	if pending then return end
@@ -1148,7 +1326,7 @@ local function soon()
 	ns.After(0.5, keepUp)
 end
 ns.RegisterEvent("QUEST_ACCEPTED", soon)
-ns.RegisterEvent("QUEST_LOG_UPDATE", soon)
+ns.On("QUEST_LOG_REFRESH", soon)
 ns.On("GUIDE_CHANGED", soon)
 
 -- The handin kind builds only while Dungeons is on.
@@ -1158,6 +1336,13 @@ if ns.Lookup and ns.Lookup.RegisterPlanner then
 		local ok, reason = Dungeons.Load()
 		if not ok then return nil, reason end
 		return Dungeons.HandinGuide(key)
+	end)
+	-- Several dungeons' hand-in trip (Dungeons.HandinsGuide): id "<key>,<key>,...".
+	ns.Lookup.RegisterPlanner(MULTI, function(id)
+		if not Dungeons.IsEnabled() then return nil, "off" end
+		local ok, reason = Dungeons.Load()
+		if not ok then return nil, reason end
+		return Dungeons.HandinsGuide(id)
 	end)
 end
 

@@ -130,6 +130,11 @@ function Flight.Destination()
 	return nil
 end
 
+local function reachable(slot)
+	local kind = TaxiNodeGetType and TaxiNodeGetType(slot)
+	return kind == nil or kind == "REACHABLE"
+end
+
 -- The open flight master's slot for a nodeID it can fly to (C_TaxiMap), or
 -- nil: unknown there, unreachable, or the node you stand at. The second
 -- value says the client listed this map's nodes (no name fallback then).
@@ -143,15 +148,13 @@ function Flight.SlotOf(nodeID)
 		local n = nodes[i]
 		local slot = n.slotIndex
 		if n.nodeID == nodeID and slot and slot >= 1 and slot <= count and slot % 1 == 0 then
-			local kind = TaxiNodeGetType and TaxiNodeGetType(slot)
-			if kind == nil or kind == "REACHABLE" then return slot, true end
-			return nil, true
+			return reachable(slot) and slot or nil, true
 		end
 	end
 	return nil, true
 end
 
--- Taxi node index whose name matches `dest` (full name, or the part before the comma).
+-- Name-only steps use the same reachability check as routes with node IDs.
 function Flight.FindNode(dest)
 	if not (dest and NumTaxiNodes and TaxiNodeName) then return nil end
 	local want, wantShort = lower(dest), short(dest)
@@ -159,11 +162,11 @@ function Flight.FindNode(dest)
 	for i = 1, NumTaxiNodes() do
 		local name = TaxiNodeName(i)
 		if type(name) == "string" then
-			if lower(name) == want then return i end
+			if lower(name) == want then return reachable(i) and i or nil end
 			if not fallback and short(name) == wantShort then fallback = i end
 		end
 	end
-	return fallback
+	return fallback and reachable(fallback) and fallback or nil
 end
 
 ---------------------------------------------------------------------------
@@ -273,8 +276,55 @@ local function nodeLabel(index, dest)
 	return name:match("^([^,]+),") or name
 end
 
+-- OpenMap Flightmap 1.0.13 leaves Blizzard's buttons shown at zero alpha.
+-- Only this adapter knows its pin pool and view. Flightmap owns all input,
+-- layout and routes. A child marker moves and hides with the destination.
+local Flightmap = {}
+
+function Flightmap.Visible()
+	local view = _G.STBU_OpenMapFlightContainer
+	return view and view.IsVisible and view:IsVisible()
+end
+
+local function matchesSlot(pin, index)
+	local node = pin.node
+	return type(node) == "table" and node.isTaxiSlot and node.slot == index and node.state == "REACHABLE"
+end
+
+function Flightmap.Pin(index)
+	local addon = _G.STBU_OpenMapFlightmap
+	local engine = type(addon) == "table" and addon.MapEngine
+	if type(engine) ~= "table" or type(engine.PinRoot) ~= "function" then return end
+	local ok, root = pcall(engine.PinRoot)
+	if not ok or type(root) ~= "table" or type(root.GetChildren) ~= "function" then return end
+	-- A search often leaves the same button on this slot. Recheck both the
+	-- parent and the slot before reusing it: the pool can reassign buttons.
+	local previous = mark and mark:GetParent()
+	if previous and previous:GetParent() == root and matchesSlot(previous, index) then return previous end
+	for _, pin in ipairs({ root:GetChildren() }) do
+		if matchesSlot(pin, index) then return pin end
+	end
+end
+
+-- Neither switching views nor rebuilding pins reopens the taxi map.
+-- Refresh the picture only. Panning and zooming need no hook.
+function Flightmap.Watch(redraw)
+	local addon = _G.STBU_OpenMapFlightmap
+	local map = type(addon) == "table" and addon.TaxiMap
+	if type(map) ~= "table" or map == Flightmap.watched or not hooksecurefunc then return end
+	if type(map.RebuildPins) ~= "function" or type(map.UpdateModeUI) ~= "function" then return end
+	Flightmap.watched = map
+	hooksecurefunc(map, "RebuildPins", ns.Hook("hook RebuildPins Flight", function()
+		if Flight.open and Flight.node and Flightmap.Visible() then redraw() end
+	end))
+	hooksecurefunc(map, "UpdateModeUI", ns.Hook("hook UpdateModeUI Flight", function()
+		if Flight.open and Flight.node and not Flightmap.Visible() then redraw() end
+	end))
+end
+
 local function nodeFrame(index)
 	if TaxiFrame and TaxiFrame.IsShown and TaxiFrame:IsShown() then
+		if Flightmap.Visible() then return Flightmap.Pin(index), true end
 		local b = _G["TaxiButton" .. index]
 		if b and b:IsShown() then return b end
 	end
@@ -321,7 +371,7 @@ function Flight.DrawRoute(slot)
 	hideLines()
 	drawnSlot = nil
 	local map = TaxiRouteMap
-	if ns.GamepadUI() or not (slot and map and TaxiFrame and TaxiFrame:IsShown() and GetNumRoutes and TaxiGetNodeSlot and DrawLine) then return 0 end
+	if ns.GamepadUI() or Flightmap.Visible() or not (slot and map and TaxiFrame and TaxiFrame:IsShown() and GetNumRoutes and TaxiGetNodeSlot and DrawLine) then return 0 end
 	local hops = GetNumRoutes(slot) or 0
 	local previous
 	for hop = 1, hops do
@@ -377,40 +427,54 @@ Flight.destination, Flight.node = nil, nil
 -- not again on every replan while it stays open.
 local told = false
 
-local function markNode()
-	Flight.destination, Flight.node = nil, nil
-	if mark then mark:Hide() end
+local function drawMark()
 	hideLines()
-	if not QoL.On("flightHighlight") then return end
-	local dest, nodeID = Flight.Destination()
-	local index, listed
-	if nodeID then index, listed = Flight.SlotOf(nodeID) end
-	if not index and not listed then index = Flight.FindNode(dest) end
-	if not index then return end
-	Flight.destination, Flight.node = dest or (TaxiNodeName and TaxiNodeName(index)), index
+	drawnSlot = nil
+	local index, dest = Flight.node, Flight.destination
 	-- While Polestar is hidden the step key still flies there; nothing is drawn.
-	if ns.Hidden() then return end
-	local anchor = nodeFrame(index)
-	if anchor then
-		local m = markFrame()
-		m:SetParent(anchor)
+	if not index or ns.Hidden() then
+		if mark then mark:Hide() end
+		return
+	end
+	local anchor, onFlightmap = nodeFrame(index)
+	if not anchor then
+		if mark then mark:Hide() end
+		if not told and dest then
+			told = true
+			ns.Notice(format(L["Route: fly to %s."], (TaxiNodeName and TaxiNodeName(index)) or dest))
+		end
+		return
+	end
+	local m = markFrame()
+	if m:GetParent() ~= anchor then
 		m:ClearAllPoints()
+		m:SetParent(anchor)
 		m:SetPoint("CENTER", anchor, "CENTER", 0, 0)
-		m:SetFrameLevel((anchor:GetFrameLevel() or 1) + 5)
-		m.Label:SetText(nodeLabel(index, dest))
-		m:Show()
-		animate(m)
+	end
+	m:SetFrameLevel((anchor:GetFrameLevel() or 1) + 5)
+	m.Label:SetText(nodeLabel(index, dest))
+	m:Show()
+	animate(m)
+	if not onFlightmap then
 		hookButtons()
 		Flight.DrawRoute(index)
-	elseif not told then
-		told = true
-		ns.Notice(format(L["Route: fly to %s."], TaxiNodeName(index) or dest))
 	end
 end
 
 -- Mark the node; FLIGHT_MARK_CHANGED(slot or nil) tells the step key.
 function Flight.Highlight()
-	markNode()
+	Flight.destination, Flight.node = nil, nil
+	if QoL.On("flightHighlight") then
+		local dest, nodeID = Flight.Destination()
+		local index, listed
+		if nodeID then index, listed = Flight.SlotOf(nodeID) end
+		if not index and not listed then index = Flight.FindNode(dest) end
+		if index then
+			Flight.destination = dest or (TaxiNodeName and TaxiNodeName(index))
+			Flight.node = index
+		end
+	end
+	drawMark()
 	ns.Fire("FLIGHT_MARK_CHANGED", Flight.node)
 end
 
@@ -422,8 +486,7 @@ function Flight.TakeSlot()
 	if not (slot and Flight.open) then return nil end
 	local E = ns.Engine
 	if E and E.GetLiveStep and E.GetStepIndex and E.GetLiveStep() ~= E.GetStepIndex() then return nil end
-	local kind = TaxiNodeGetType and TaxiNodeGetType(slot)
-	if kind ~= nil and kind ~= "REACHABLE" then return nil end
+	if not reachable(slot) then return nil end
 	return slot, TaxiNodeCost and tonumber(TaxiNodeCost(slot)) or 0
 end
 
@@ -457,6 +520,8 @@ end
 
 -- The map's own work on opening: mark the node, then take the flight.
 local function onOpen()
+	if not Flight.open then return end
+	Flightmap.Watch(drawMark)
 	Flight.Highlight()
 	Flight.AutoTake()
 end
@@ -481,12 +546,16 @@ end)
 -- A route planned while the map is open (a flight path just learned), and
 -- Polestar hidden or back.
 local function remark()
-	if TaxiFrame and TaxiFrame:IsShown() then Flight.Highlight() end
+	if Flight.open then Flight.Highlight() end
 end
 ns.On("ROUTE_CHANGED", remark)
 ns.On("POLESTAR_HIDDEN", remark)
 -- ui.reduceMotion stops or restarts the mark's loops at once.
 ns.On("SETTING_CHANGED", function(path)
-	if path ~= "" and path ~= "ui" and path ~= "ui.reduceMotion" then return end
-	if mark and mark:IsShown() then animate(mark) end
+	if not Flight.open then return end
+	if path == "" or path == "qol" or path == "qol.flightHighlight" then
+		Flight.Highlight()
+	elseif (path == "ui" or path == "ui.reduceMotion") and mark and mark:IsShown() then
+		animate(mark)
+	end
 end)

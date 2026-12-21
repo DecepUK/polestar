@@ -42,7 +42,7 @@ return {
 	-- Step 7: Mannoroc Coven
 	-- {item:7291} Infernal Orb
 	-- plural, as words: Burning Blade Summoners = {npc:4668} Burning Blade Summoner · Mana Eaters = {npc:4678} Mana Eater · Mage Hunters = {npc:4681} Mage Hunter · Ley Hunters = {npc:4685} Ley Hunter · Lesser Infernals = {npc:4676} Lesser Infernal
-	["Burning Blade Summoners (38-39, warlocks with imps) always drop the {item:7291}. The gems do no damage, so the demon has to die while the channel runs. The ruby works on felhounds: Mana Eaters (37-38) in the north, Mage Hunters (38) and Ley Hunters (39) further south. The emerald works on Lesser Infernals (36-37, fire-resistant)."] = "",
+	["Burning Blade Summoners (38-39, warlocks with imps) always drop the {item:7291}. The gems do no damage, so the demon has to die while the channel runs. The ruby works on felhounds: Mana Eaters (37-38) in the north, Mage Hunters (38) and Ley Hunters (39) further south. The emerald works on Lesser Infernals (36-37, fire-resistant)."] = "Los invocadores Filo Ardiente (38-39, brujos con diablillos) siempre sueltan {item:7291}. Las gemas no hacen daño, así que el demonio tiene que morir mientras dura la canalización. El rubí funciona con los canes manáfagos: devoradores de maná (37-38) en el norte, cazadores de magos (38) y cazadores Ley (39) más al sur. La esmeralda funciona con los infernales inferiores (36-37, resistentes al fuego).",
 	-- {item:7291} Infernal Orb
 	-- plural, as words: Burning Blade Summoners = {npc:4668} Burning Blade Summoner
 	["{item:7291}, from the Burning Blade Summoners"] = "{item:7291}, de los Invocadores Filo Ardiente",
@@ -60,21 +60,29 @@ return {
 	-- {npc:6546} Tabetha · {zone:1445} Dustwallow Marsh · {zone:1413} Barrens · {npc:6549} Demon of the Orb · {spell:710} Banish
 	["{npc:6546} lives at her farm in the middle of {zone:1445}, south of the road from the {zone:1413} and south-west of Theramore; a spirit healer stands beside it. Deadmire, a level 45 crocolisk, patrols the creeks just north-east. Hand in the orb now; Cleansing waits for level 40. Before you accept it, clear the spiders and crocolisks around her paddock. Accepting starts a 3-minute timer: she walks to the paddock and lets the {npc:6549} out. It is elite (level 40): grouping up is encouraged; a warlock of about 40 can solo it with Fear or {spell:710} and damage over time, a level 38 one brings a friend. The timer keeps running after the kill, so hand in at once. If time runs out, abandon the quest and take it from {npc:6546} again."] = "{npc:6546} vive en su granja, en el centro de {zone:1445}, al sur del camino que viene de {zone:1413} y al suroeste de Theramore; a su lado hay un Ángel de la Resurrección. Lodomuerto, un crocolisco de nivel 45, patrulla los arroyos justo al noreste. Entrega ahora el orbe; “La purificación” espera al nivel 40. Antes de tomarla, limpia las arañas y los crocoliscos de alrededor de su corral. Al tomarla empieza un temporizador de 3 minutos: ella va al corral y suelta al {npc:6549}. Es élite (nivel 40): se recomienda ir en grupo; un brujo de nivel 40 aproximadamente puede hacerlo solo con Miedo o {spell:710} y daño periódico; uno de nivel 38 debería llevar a un amigo. El temporizador sigue corriendo después de la muerte, así que entrega de inmediato. Si se acaba el tiempo, abandona la misión y vuelve a tomarla de {npc:6546}.",
 
-	-- Step 10: The Orb of Dar'Orahil
+	-- Step 10: Return to Menara Voidrender
+	-- {npc:6266} Menara Voidrender
+	["Return to {npc:6266}"] = "",
+	-- {npc:6266} Menara Voidrender · {area:392} Ratchet
+	["Back to {npc:6266} in the tower above {area:392} with the cleansed orb."] = "",
+
+	-- Step 11: The Orb of Dar'Orahil
 	-- {item:15108} Orb of Dar'Orahil
 	["The {item:15108}"] = "{item:15108}",
-	-- {npc:6266} Menara Voidrender · {area:392} Ratchet · {item:15108} Orb of Dar'Orahil
-	["Back to {npc:6266} in the tower above {area:392} with the cleansed orb. On the felhound path, accept her last quest and wait beside her while she completes the {item:15108} (do not attack her: the quest log calls it a kill), then speak to her again and pick the off-hand orb or the staff."] = "De vuelta con {npc:6266}, en la torre sobre {area:392}, con el orbe purificado. En el camino del can vil, acepta su última misión y espera a su lado mientras completa {item:15108} (no la ataques: el registro de misiones lo llama matar), luego vuelve a hablarle y elige el orbe de mano izquierda o el bastón.",
+	-- {item:15108} Orb of Dar'Orahil
+	-- was: ["Back to {npc:6266} in the tower above {area:392} with the cleansed orb. On the felhound path, accept her last quest and wait beside her while she completes the {item:15108} (do not attack her: the quest log calls it a kill), then speak to her again and pick the off-hand orb or the staff."] = "De vuelta con {npc:6266}, en la torre sobre {area:392}, con el orbe purificado. En el camino del can vil, acepta su última misión y espera a su lado mientras completa {item:15108} (no la ataques: el registro de misiones lo llama matar), luego vuelve a hablarle y elige el orbe de mano izquierda o el bastón."
+	["On the felhound path, accept her last quest and wait beside her while she completes the {item:15108} (do not attack her: the quest log calls it a kill), then speak to her again and pick the off-hand orb or the staff."] = "",
 	-- {npc:6266} Menara Voidrender
 	["Wait beside {npc:6266} while she makes the orb"] = "Espera junto a {npc:6266} mientras hace el orbe",
 
-	-- Step 11: The Orb of Noh'Orahil
+	-- Step 12: The Orb of Noh'Orahil
 	-- {item:15107} Orb of Noh'Orahil
 	["The {item:15107}"] = "{item:15107}",
 	-- {npc:6266} Menara Voidrender · {item:15107} Orb of Noh'Orahil
 	["On the infernal path, accept her last quest and wait beside {npc:6266} while she completes the {item:15107}, then speak to her again and pick the off-hand orb or the staff."] = "En el camino del infernal, acepta su última misión y espera junto a {npc:6266} mientras completa {item:15107}, luego vuelve a hablarle y elige el orbe de mano izquierda o el bastón.",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
+	-- ["Back to {npc:6266} in the tower above {area:392} with the cleansed orb. On the felhound path, accept her last quest and wait beside her while she completes the {item:15108} (do not attack her: the quest log calls it a kill), then speak to her again and pick the off-hand orb or the staff."] = "De vuelta con {npc:6266}, en la torre sobre {area:392}, con el orbe purificado. En el camino del can vil, acepta su última misión y espera a su lado mientras completa {item:15108} (no la ataques: el registro de misiones lo llama matar), luego vuelve a hablarle y elige el orbe de mano izquierda o el bastón.",
 	-- ["Back to {npc:6266} in the tower above {area:392} with the cleansed orb. On the felhound path, wait while she completes the {item:15108}, then speak to her again."] = "Regresa con {npc:6266} a la torre sobre {area:392} con el orbe purificado. En el camino del can manáfago, espera mientras completa {item:15108} y luego vuelve a hablar con ella.",
 	-- ["Back to {npc:6266} in the tower above {area:392} with the spirit first: {npc:6546}'s cleansing follows it."] = "Regresa primero con el espíritu con {npc:6266}, en la torre sobre {area:392}: después sigue la purificación de {npc:6546}.",
 	-- ["On the infernal path, wait while {npc:6266} completes the {item:15107}, then speak to her again."] = "En el camino del infernal, espera mientras {npc:6266} completa {item:15107} y luego vuelve a hablar con ella.",

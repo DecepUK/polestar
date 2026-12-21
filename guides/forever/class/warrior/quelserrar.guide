@@ -52,7 +52,7 @@ step Lorekeeper Lydros
 step Onyxia's breath
   zone Dustwallow Marsh
   tip Onyxia is the 40-player raid boss of Onyxia's Lair, a cave in the Wyrmbog of southern Dustwallow Marsh; she returns once a week. Tell the raid first. Late in the fight (around 10-15% health, when she has landed again) use the Unfired Ancient Blade to plant it in the path of her fire breath, usually by the main tank's feet. When her breath has heated it, click the Ancient Heated Blade to take the Heated Ancient Blade: from then you have 20 minutes. Her breath can kill you while you plant or pick up the blade; if you die and nobody brings you back before she dies, wait for next week. Planted in the wrong place? Abandon the quest, take it again from Lydros for a new blade.
-  use 18489 @52.1,75.8 group 40               -- Unfired Ancient Blade: plant it in her breath
+  use 18489 optional @52.1,75.8 group 40      -- Unfired Ancient Blade: plant it in her breath
   collect 18488 "Heated Ancient Blade" @52.1,75.8 -- click the heated blade on the ground
 
 step Onyxia's corpse

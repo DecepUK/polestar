@@ -72,6 +72,7 @@ pub struct FallsInto {
 }
 
 /// A linked tile (format.js decodeTile; only tiles with links are routed).
+#[cfg_attr(test, derive(Default))]
 pub struct Tile {
 	pub c: u32,
 	pub col: u32,

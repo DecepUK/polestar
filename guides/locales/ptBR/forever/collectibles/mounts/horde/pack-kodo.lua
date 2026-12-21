@@ -12,7 +12,7 @@ return {
 	-- {faction:2587} Durotar Supply and Logistics
 	["{faction:2587} camp"] = "Acampamento de {faction:2587}",
 
-	-- Step 2: Pack Kodo
+	-- Step 2: Reins of the Pack Kodo
 	["The reins need level 60 and Journeyman Riding to ride (Forever client); you can buy them earlier."] = "As rédeas exigem nível 60 e Equitação de Profissional para montar (cliente Forever); dá para comprar antes.",
 	["6,000 Merchant's Favor"] = "6.000 de Merchant's Favor",
 

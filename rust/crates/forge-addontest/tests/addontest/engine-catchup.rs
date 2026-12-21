@@ -293,16 +293,51 @@ fn in_a_guide_the_character_is_past_a_low_chain_stays_only_when_three_quests_fro
 }
 
 // Yendi: the guide list's check means every quest of the guide is done; a guide the catch-up passed whole with
-// grey quests never done is not checked. A guide all done, opened by the player, stays open, finished.
+// grey quests never done is not done but passed (#5389, Rivolf: "Guides are not marked as finished"), with how many
+// of its quests are not done, over a reload too. A guide all done, opened by the player, stays open, finished.
 #[test]
 fn a_guide_the_catch_up_passed_whole_is_done_for_the_list_only_once_all_its_quests_are_opened_by_hand_it_stays() {
 	let all_done = "stub.world.complete({ 101, 102, 104, 204 }); stub.world.onQuest(206, {})";
-	let passed = run(DONE, GUIDES, &pick_off(), r#"E.StartGuide(); flush(); emit({ guide = E.GetGuide().id, low = E.GetGuideState("test/low") })"#);
-	assert_eq!(passed, json!({ "guide": "test/mid", "low": "started" }), "passed with a grey quest never done: not done");
+	let passed = run(
+		DONE,
+		GUIDES,
+		&pick_off(),
+		r#"E.StartGuide(); flush()
+		local state, _, _, short = E.GetGuideState("test/low")
+		emit({ guide = E.GetGuide().id, low = state, short = short or false, saved = PolestarCharDB.guidePassed["test/low"] or false,
+			done = PolestarCharDB.guideDone["test/low"] or false })"#,
+	);
+	assert_eq!(passed, json!({ "guide": "test/mid", "low": "passed", "short": 2, "saved": true, "done": false }), "passed with grey quests never done (102, 104): passed, not done");
 	let by_hand = run(DONE, GUIDES, &on(), r#"E.SetGuide("test/low"); flush(); emit({ guide = E.GetGuide().id, at = E.GetStepIndex() or false, low = E.GetGuideState("test/low") })"#);
-	assert_eq!(by_hand, json!({ "guide": "test/low", "at": false, "low": "started" }), "opened by hand: it stays, not done for the list");
+	assert_eq!(by_hand, json!({ "guide": "test/low", "at": false, "low": "passed" }), "opened by hand: it stays, passed");
+	// Over a reload: still passed; once its quests are all done, done.
+	let saved = r#"PolestarDB = { schema = 1, settings = { behavior = { autoSelectGuide = false } } }; PolestarCharDB = { schema = 1, guidePassed = { ["test/low"] = true } }"#;
+	let reload = run(DONE, GUIDES, saved, r#"emit(E.GetGuideState("test/low"))"#);
+	assert_eq!(reload, json!("passed"), "kept over a reload");
+	let caught_up = run(all_done, GUIDES, saved, r#"emit(E.GetGuideState("test/low"))"#);
+	assert_eq!(caught_up, json!("done"), "every quest turned in later: done");
 	let opened = run(all_done, GUIDES, &on(), r#"E.SetGuide("test/low"); flush(); emit({ guide = E.GetGuide().id, at = E.GetStepIndex() or false, low = E.GetGuideState("test/low") })"#);
 	assert_eq!(opened, json!({ "guide": "test/low", "at": false, "low": "done" }), "all done and opened by hand: it stays, finished");
+}
+
+// #5472 (code, Westfall): the guide played to its end was never ticked in the guide list. Its Camping 101 hand-ins
+// in Stormwind are steps only for players who took those quests in Elwynn (`when onquest`); a character who never
+// had them still counted them as quests not done, so the guide passed at its end read as not done. A held-only
+// step's quest counts only once the character has it.
+#[test]
+fn a_held_only_step_s_quest_never_held_leaves_the_guide_done_for_the_list_5472() {
+	let guides = r#"
+Polestar.RegisterGuide({ id = "test/held", pack = "test", title = "Held", faction = "Alliance", minLevel = 1, maxLevel = 12, steps = {
+	{ goals = { { t = "accept", quest = 301, title = "Own quest", qlvl = 5 } } },
+	{ goals = { { t = "turnin", quest = 301, title = "Own quest" } } },
+	{ when = { { k = "onquest", q = { 302 } } }, goals = { { t = "turnin", quest = 302, title = "Taken elsewhere" } } },
+} })
+"#;
+	let script = r#"E.SetGuide("test/held"); flush(); emit({ at = E.GetStepIndex() or false, held = E.GetGuideState("test/held") })"#;
+	let never = run("stub.world.complete({ 301 })", guides, &on(), script);
+	assert_eq!(never, json!({ "at": false, "held": "done" }), "the hand-in of a quest never held is not this character's");
+	let carried = run("stub.world.complete({ 301 }); stub.world.onQuest(302, {})", guides, &on(), script);
+	assert_ne!(carried["held"], "done", "carried, it is still to do: {carried}");
 }
 
 // Yendi: a catch-up stopped at the end of a guide ("Guide complete, Up next") on a second try in the session
@@ -346,6 +381,29 @@ fn start_guide_goes_on_through_guides_with_every_quest_done_the_list_keeps_such_
 	assert_eq!(start, json!({ "none": true, "guide": "test/mid", "at": 5 }));
 	let list = run(all_done, GUIDES, &saved, r#"E.OpenTab("test/low"); flush(); emit({ guide = E.GetGuide().id, at = E.GetStepIndex() or false })"#);
 	assert_eq!(list, json!({ "guide": "test/low", "at": false }));
+}
+
+// Found while investigating #6081. A starter guide's Learn Cooking step must not block automatic
+// catch-up or record a skill the player never learned. A manual visit still offers the training.
+#[test]
+fn start_guide_passes_a_learn_cooking_step_in_a_guide_passed_whole_for_the_session_only_6081() {
+	let guides = GUIDES.replacen(
+		r#"{ goals = { { t = "fly", location = "Stormwind City" } } },"#,
+		r#"{ goals = { { t = "train", skill = "Cooking", skillLine = 185, rank = 1, npc = 1355, npcName = "Cook" }, { t = "sethome", location = "Goldshire" } } },
+	{ goals = { { t = "fly", location = "Stormwind City" } } },"#,
+		1,
+	);
+	let script = r#"E.StartGuide(); flush()
+		local m = PolestarCharDB.manual["test/low"] or {}
+		emit({ guide = E.GetGuide().id, at = E.GetStepIndex() or false, chain = PLACED[#PLACED] and PLACED[#PLACED].chain or false, cooking = m["6:1"] or false })"#;
+	let out = run(DONE, &guides, &pick_off(), script);
+	assert_eq!(out, json!({ "guide": "test/mid", "at": 5, "chain": "test/low", "cooking": false }), "without Cooking: through to the next guide, nothing stored");
+	let login = run(DONE, &guides, &on(), "emit(E.GetGuide().id)");
+	assert_eq!(login, "test/mid", "automatic placement at login");
+	let manual = run(DONE, &guides, &pick_off(), r#"E.StartGuide(); flush(); E.SetGuide("test/low"); flush(); emit({ id = E.GetGuide().id, at = E.GetStepIndex() or false })"#);
+	assert_eq!(manual, json!({ "id": "test/low", "at": 6 }), "reopening the starter guide still offers Cooking");
+	let cook = run(&format!("{DONE}; stub.world.learnSkill(185, \"Cooking\", 1, 75)"), &guides, &pick_off(), script);
+	assert_eq!(cook["guide"], "test/mid", "with Cooking, as before: {cook}");
 }
 
 // Review of #300: a character who did nothing in a guide got its flight path, hearth and class training stored
@@ -533,4 +591,211 @@ fn turning_skip_grey_quests_off_brings_back_what_the_catch_up_left_out() {
 	assert_eq!(out["before"], "na");
 	assert_ne!(out["after"], "na", "{out}");
 	assert_eq!(out["out"], 0);
+}
+
+// #5186 (Ashenvale & Silverpine, Vorsha the Lasher): the escort's step walks to the naga brazier, then completes the
+// quest there. With the escort grey and left out, its objectives went with it, but the way to the brazier still
+// held the step and sent the player there. A goto that leads only to quest work left out passes with it; one
+// that leads to work still the character's holds.
+#[test]
+fn a_goto_that_leads_only_to_quest_work_left_out_passes_with_it_5186() {
+	let guide = r#"
+		Polestar.RegisterGuide({ id = "test/escort", pack = "test", title = "Escort", faction = "Alliance", minLevel = 15, maxLevel = 22, steps = {
+			{ goals = { { t = "accept", quest = 301, title = "Grey escort", qlvl = 12 }, { t = "accept", quest = 302, title = "Green", qlvl = 19 } } },
+			{ goals = { { t = "goto", map = 1429, x = 40, y = 40, label = "Brazier" }, { t = "complete", quest = 301, title = "Grey escort" } } },
+			{ goals = { { t = "goto", map = 1429, x = 45, y = 45, label = "Camp" }, { t = "complete", quest = 302, title = "Green" } } },
+			{ goals = { { t = "turnin", quest = 301, title = "Grey escort" }, { t = "turnin", quest = 302, title = "Green" } } },
+		} })
+	"#;
+	let out = run(
+		"stub.world.onQuest(302, { { required = 5, fulfilled = 1 } })",
+		guide,
+		&on(),
+		r#"E.SetGuide("test/escort"); flush()
+		emit({ at = E.GetStepIndex(), brazier = E.GetStepView(2).goals[1].status, camp = E.GetStepView(3).goals[1].status })"#,
+	);
+	assert_eq!(out["brazier"], "done", "the way to the left-out escort leads nowhere: {out}");
+	assert_eq!(out["camp"], "active", "the way to work still in the log holds: {out}");
+	assert_eq!(out["at"], 3, "{out}");
+}
+
+// #6179 (Eldann, Horde Hillsbrad Foothills): an accept of a quest only carried to a later guide (never worked or
+// turned in in this one), a group-quest accept (`when group`), or any unstarted late-guide accept taken early in
+// town while earlier quests of this guide are still active in the log must not yank anchorStep to the end of the
+// guide, drop active earlier quests via catch-up, or mark the guide complete.
+#[test]
+fn an_early_carryover_or_late_accept_does_not_yank_anchor_or_complete_the_guide_6179() {
+	let guide = r#"
+		Polestar.RegisterGuide({ id = "test/carry-end", pack = "test", title = "Carry End", faction = "Alliance", minLevel = 18, maxLevel = 20, next = "test/mid", steps = {
+			{ title = "Hub", goals = { { t = "accept", quest = 701, title = "Early low", qlvl = 14, map = 1429, x = 20, y = 20 },
+				{ t = "accept", quest = 702, title = "Early active", qlvl = 14, map = 1429, x = 20, y = 20 } } },
+			{ title = "Field", goals = { { t = "kill", target = "Kobold", npc = 6, count = 4, quest = 701, oi = 1, map = 1429, x = 25, y = 25 },
+				{ t = "kill", target = "Wolf", npc = 7, count = 4, quest = 702, oi = 1, map = 1429, x = 25, y = 25 } } },
+			{ title = "Hand in", goals = { { t = "turnin", quest = 701, title = "Early low", map = 1429, x = 20, y = 20 },
+				{ t = "turnin", quest = 702, title = "Early active", map = 1429, x = 20, y = 20 } } },
+			{ title = "Late hub", goals = { { t = "accept", quest = 703, title = "Later work", qlvl = 20, map = 1429, x = 90, y = 90 } } },
+			{ title = "Late camp", goals = { { t = "kill", target = "Gnoll", npc = 8, count = 4, quest = 703, oi = 1, map = 1429, x = 92, y = 92 } } },
+			{ title = "Late hand in", goals = { { t = "turnin", quest = 703, title = "Later work", map = 1429, x = 90, y = 90 } } },
+			{ title = "Carryover", goals = { { t = "accept", quest = 704, title = "For next guide", qlvl = 20, map = 1429, x = 95, y = 95 } } },
+		} })
+	"#;
+	// Case 1: Only the end-of-guide carryover accept (704) is in the log (picked up early in town before starting
+	// the guide). Level 20 hits maxLevel, and 701/702 pay 80% XP far from step 7: the guide must start at step 1,
+	// not drop 701/702 or mark itself complete.
+	let only_carry = run(
+		"stub.world.onQuest(704, { { required = 1, fulfilled = 0 } })",
+		guide,
+		&on(),
+		&(STATUSES.to_owned()
+			+ r#"
+			E.SetGuide("test/carry-end"); flush()
+			emit({ at = E.GetStepIndex() or false, live = E.GetLiveStep() or false, statuses = statuses() })"#),
+	);
+	assert_eq!(only_carry["live"], 1, "carryover accept at end must not yank anchor or complete guide: {only_carry}");
+	assert_ne!(only_carry["statuses"][0], "na", "earlier reduced-XP accepts must stay open: {only_carry}");
+
+	// Case 2: Player is actively working 702 (3/4 kills) and carrying 701 (0/4) at step 2, and picked up both the
+	// later non-carryover quest 703 (0/4) and carryover 704 (0/1) early in town. Reloading must stay on step 2 and
+	// keep both 701 and 702 (neither dropped by catch-up).
+	let mid_work = run(
+		r#"stub.world.onQuest(701, { { required = 4, fulfilled = 0 } })
+		stub.world.onQuest(702, { { required = 4, fulfilled = 3 } })
+		stub.world.onQuest(703, { { required = 4, fulfilled = 0 } })
+		stub.world.onQuest(704, { { required = 1, fulfilled = 0 } })"#,
+		guide,
+		&catch_up_on("", r#"PolestarCharDB = { schema = 1, tabs = { "test/carry-end" }, activeTab = 1 }"#),
+		&(STATUSES.to_owned() + r#"emit({ live = E.GetLiveStep() or false, statuses = statuses() })"#),
+	);
+	assert_eq!(mid_work["live"], 2, "must resume on active step 2, not drop earlier quests: {mid_work}");
+	assert_eq!(mid_work["statuses"][1], "active", "active reduced-XP work at step 2 stays open: {mid_work}");
+
+	// Case 3: Genuine returning player who actually started killing for 703 (1/4) with no earlier quests in the
+	// log still anchors at step 5 and drops outdated detour quests 701/702 behind it.
+	let returning = run(
+		"stub.world.onQuest(703, { { required = 4, fulfilled = 1 } })",
+		guide,
+		&on(),
+		&(STATUSES.to_owned()
+			+ r#"
+			E.SetGuide("test/carry-end"); flush()
+			emit({ live = E.GetLiveStep() or false, statuses = statuses() })"#),
+	);
+	assert_eq!(returning["live"], 5, "genuine returning player resumes at step 5: {returning}");
+	assert_eq!(returning["statuses"][0], "na", "outdated detour accepts behind genuine progress still drop: {returning}");
+}
+
+// #6179 exact Hillsbrad Foothills reproduction on the compiled Horde guide: a level 31 Orc Warrior working around
+// the smithy/mine with active Hillsbrad quests (546, 529, 567 3/4, 547, 544, 93680, 556, 676, 533, 1146) visits
+// Undercity and accepts Thundering Hearts (97985, step 57, `when group 97985`) via "While you're here". Neither
+// the pickup in-session nor a subsequent reload (even with a stale guideEnds entry from before the fix) may mark
+// Hillsbrad complete or drop Souvenirs of Death (546).
+#[test]
+fn hillsbrad_early_thundering_hearts_pickup_does_not_complete_guide_or_drop_active_quests_6179() {
+	let dir = forge_addontest::run::addons_dir();
+	let before = r#"local w = stub.world
+w.race, w.raceName, w.faction, w.class, w.className = "Orc", "Orc", "Horde", "WARRIOR", "Warrior"
+w.level = 31
+w.setXP(620, 1000)
+w.complete({ 1153, 1145, 527, 528, 498, 509, 552, 7321 })
+w.onQuest(1146, {})
+w.onQuest(529, { { required = 1, fulfilled = 0 }, { required = 4, fulfilled = 0 }, { required = 1, fulfilled = 0 } })
+w.onQuest(567, { { required = 1, fulfilled = 1 }, { required = 1, fulfilled = 1 }, { required = 1, fulfilled = 0 }, { required = 1, fulfilled = 1 } })
+w.onQuest(546, { { required = 30, fulfilled = 0 } })
+w.onQuest(547, { { required = 1, fulfilled = 0 } })
+w.onQuest(533, { { required = 1, fulfilled = 0 } })
+w.onQuest(544, { { required = 4, fulfilled = 0 } })
+w.onQuest(93680, { { required = 1, fulfilled = 0 } })
+w.onQuest(556, { { required = 1, fulfilled = 0 } })
+w.onQuest(676, { { required = 2, fulfilled = 0 } })
+"#;
+	// Part 1: In-session — walk to Calder Gray in Undercity, take 97985 via While you're here.
+	let in_session = emitted(&RunAddon {
+		stubs: vec!["stub_world.lua"],
+		before: before.to_string(),
+		addons: vec![Addon::files("Polestar", &["Core/Core.xml"]), Addon::dir("Polestar_Guides", dir.join("Polestar_Guides")), Addon::dir("Polestar_Guides_Horde", dir.join("Polestar_Guides_Horde"))],
+		saved: vec![(
+			"Polestar".into(),
+			r#"PolestarDB = { schema = 1, settings = { behavior = { skipGrey = true, groupQuests = "do", whileHere = true, whileHereTurnins = true } } }
+PolestarCharDB = { schema = 1, tabs = { "forever/horde/30-40/01-hillsbrad-foothills" }, activeTab = 1 }"#
+				.into(),
+		)],
+		script: r#"
+			E = Polestar.Engine
+			local w = stub.world
+			for id, b in pairs(Polestar.MapFrames.era) do w.addMap(id, b) end
+			w.moveTo(1424, 45.09, 38.14); w.setZone("Hillsbrad Foothills", "")
+			stub.login(); stub.advance(0.25)
+			stub.fire("QUEST_LOG_UPDATE"); stub.advance(11)
+			local liveBefore = E.GetLiveStep()
+			local ends = {}
+			Polestar.On("GUIDE_END", function(id) ends[#ends + 1] = id end)
+			Polestar.On("GUIDE_COMPLETED", function(id) ends[#ends + 1] = "COMPLETED:" .. id end)
+			-- Visit Calder Gray in Undercity and accept Thundering Hearts (97985).
+			w.moveTo(1458, 49.42, 70.69); w.setZone("Undercity", "The Apothecarium")
+			stub.advance(2)
+			local wh = {}
+			for _, line in ipairs(E.GetWhileHereList() or {}) do wh[#wh + 1] = line.quest end
+			w.accept(97985, { { required = 1, fulfilled = 0 } })
+			stub.advance(1)
+			local liveAfter = E.GetLiveStep()
+			emit({
+				liveBefore = liveBefore or false,
+				liveAfter = liveAfter or false,
+				ended = E.GuideEnded("forever/horde/30-40/01-hillsbrad-foothills"),
+				ends = ends,
+				wh = wh,
+				savedEnd = PolestarCharDB.guideEnds and PolestarCharDB.guideEnds["forever/horde/30-40/01-hillsbrad-foothills"] or false,
+			})
+		"#
+		.into(),
+		..Default::default()
+	})
+	.remove(0);
+	assert!(in_session["liveBefore"].as_u64().is_some_and(|s| s < 50), "starts on active Hillsbrad step: {in_session}");
+	assert_eq!(in_session["liveAfter"], in_session["liveBefore"], "taking 97985 must keep the live Hillsbrad step: {in_session}");
+	assert_eq!(in_session["ended"], false, "guide must not be marked ended: {in_session}");
+	assert_eq!(in_session["savedEnd"], false, "guideEnds must not be recorded: {in_session}");
+	assert_eq!(in_session["ends"], json!({}), "no GUIDE_END or GUIDE_COMPLETED fired: {in_session}");
+
+	// Part 2: Reload after taking 97985 (even with a stale guideEnds entry saved before the fix): must stay on
+	// the active Hillsbrad step, clear the stale end, and keep Souvenirs of Death (546) in the route.
+	let reload = emitted(&RunAddon {
+		stubs: vec!["stub_world.lua"],
+		before: format!("{before}\nw.onQuest(97985, {{ {{ required = 1, fulfilled = 0 }} }})\n"),
+		addons: vec![Addon::files("Polestar", &["Core/Core.xml"]), Addon::dir("Polestar_Guides", dir.join("Polestar_Guides")), Addon::dir("Polestar_Guides_Horde", dir.join("Polestar_Guides_Horde"))],
+		saved: vec![(
+			"Polestar".into(),
+			r#"PolestarDB = { schema = 1, settings = { behavior = { skipGrey = true, groupQuests = "do" } } }
+PolestarCharDB = { schema = 1, tabs = { "forever/horde/30-40/01-hillsbrad-foothills" }, activeTab = 1, guideEndsV = 3, guideEnds = { ["forever/horde/30-40/01-hillsbrad-foothills"] = true } }"#
+				.into(),
+		)],
+		script: r#"
+			E = Polestar.Engine
+			local w = stub.world
+			for id, b in pairs(Polestar.MapFrames.era) do w.addMap(id, b) end
+			w.moveTo(1424, 45.09, 38.14); w.setZone("Hillsbrad Foothills", "")
+			stub.login(); stub.advance(0.25)
+			stub.fire("QUEST_LOG_UPDATE"); stub.advance(11)
+			local g = E.GetGuide()
+			local skullStatus = nil
+			for i, step in ipairs(g.steps) do
+				for gi, goal in ipairs(step.goals) do
+					if goal.t == "collect" and goal.quest == 546 then skullStatus = E.GetStepView(i).goals[gi].status end
+				end
+			end
+			emit({
+				live = E.GetLiveStep() or false,
+				ended = E.GuideEnded("forever/horde/30-40/01-hillsbrad-foothills"),
+				savedEnd = PolestarCharDB.guideEnds and PolestarCharDB.guideEnds["forever/horde/30-40/01-hillsbrad-foothills"] or false,
+				skullStatus = skullStatus or false,
+			})
+		"#
+		.into(),
+		..Default::default()
+	})
+	.remove(0);
+	assert!(reload["live"].as_u64().is_some_and(|s| s < 50), "reload must resume on active Hillsbrad step, not complete: {reload}");
+	assert_eq!(reload["ended"], false, "stale guideEnds must be cleared on reload: {reload}");
+	assert_eq!(reload["savedEnd"], false, "stale guideEnds must be cleared in SavedVariables: {reload}");
+	assert_ne!(reload["skullStatus"], "na", "Souvenirs of Death (546) must not be dropped by catch-up: {reload}");
 }

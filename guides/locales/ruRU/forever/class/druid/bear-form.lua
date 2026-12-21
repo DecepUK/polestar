@@ -69,7 +69,7 @@ return {
 	-- {area:279} Dalaran
 	["Skyboat from {area:279}"] = "Небесный корабль: {area:279}",
 	-- {spell:5487} Bear Form · {zone:2521} Zephras Isle · {area:279} Dalaran
-	["{spell:5487} is taught on {zone:2521}. Skip this if you are still on the isle; otherwise take the skyboat from the north side of {area:279}."] = "{spell:5487} обучают здесь: {zone:2521}. Пропустите, если вы еще на острове; иначе сядьте на небесный корабль с северной стороны места {area:279}.",
+	["{spell:5487} is taught on {zone:2521}. Take the skyboat from the north side of {area:279}."] = "",
 	-- {zone:2521} Zephras Isle
 	["Skyboat to {zone:2521}"] = "Небесный корабль: {zone:2521}",
 
@@ -77,7 +77,7 @@ return {
 	-- {zone:1456} Thunder Bluff
 	["Skyboat from {zone:1456}"] = "Небесный корабль: {zone:1456}",
 	-- {spell:5487} Bear Form · {zone:2521} Zephras Isle · {area:17045} Skywatcher Plateau · {zone:1456} Thunder Bluff
-	["{spell:5487} is taught on {zone:2521}. Skip this if you are still on the isle; otherwise take the skyboat from the cliffs south of {area:17045}, north of {zone:1456}."] = "{spell:5487} обучают здесь: {zone:2521}. Пропустите, если вы еще на острове; иначе сядьте на небесный корабль со скал к югу от места {area:17045}, к северу от {zone:1456}.",
+	["{spell:5487} is taught on {zone:2521}. Take the skyboat from the cliffs south of {area:17045}, north of {zone:1456}."] = "",
 
 	-- Step 22: Lotheluum Starbreeze
 	-- {npc:252359} Lotheluum Starbreeze · {area:16638} Valanaar
@@ -107,15 +107,21 @@ return {
 	-- {npc:3033} Turak Runetotem · {area:1639} Elder Rise · {spell:18960} Teleport: Moonglade
 	["{npc:3033} trains druids in the druids' hut on {area:1639}, over the rope bridges east of the lifts. He teaches you {spell:18960} with the next quest (it stays in your spellbook, Balance tab)."] = "",
 
-	-- Step 28: Child of Nature
+	-- Step 28: Skycutter to Dalaran
+	-- {area:279} Dalaran
+	["Skycutter to {area:279}"] = "Небесный катер: {area:279}",
+	-- {npc:270459} Alfina Nightgaze · {area:279} Dalaran · {zone:2521} Zephras Isle · {area:16638} Valanaar
+	["{npc:270459} waits by the Skyborne Portal west of {area:279}, where the skycutter from {zone:2521} lands. Board it at the dock tower south-east of {area:16638}: follow the paths through {area:16638} rather than dropping off the cliffs."] = "",
+
+	-- Step 29: Child of Nature
 	-- {npc:270459} Alfina Nightgaze · {npc:259084} Denaaris Stargale · {area:279} Dalaran · {zone:2521} Zephras Isle · {npc:2543} Archmage Ansirem Runeweaver
 	["{npc:270459} stands beside {npc:259084} and the Skyborne Portal, west of {area:279}, where the skycutter from {zone:2521} lands. {npc:2543} offers the same quest."] = "{npc:270459} стоит рядом с NPC {npc:259084} и порталом Небеснорожденных к западу от места {area:279}, где приземляется небесный катер с острова ({zone:2521}). {npc:2543} дает то же задание.",
 
-	-- Step 29: Sheldras Moontree
+	-- Step 30: Sheldras Moontree
 	-- {zone:1453} Stormwind · {npc:5504} Sheldras Moontree · {spell:18960} Teleport: Moonglade
 	["The Skyborne Portal takes you to {zone:1453}. {npc:5504} is the city's druid trainer (the arrow points at him); he teaches you {spell:18960} with the next quest (it stays in your spellbook, Balance tab)."] = "",
 
-	-- Step 30: Dendrite Starblaze
+	-- Step 31: Dendrite Starblaze
 	-- {spell:18960} Teleport: Moonglade · {npc:11802} Dendrite Starblaze · {area:2361} Nighthaven · {area:493} Moonglade · {npc:12740} Faustron · {npc:10897} Sindrayl
 	["Cast {spell:18960}: it lands you beside the building where {npc:11802} stands upstairs, in {area:2361}. Learn the {area:493} flight path while you are here ({npc:12740} for the Horde, south-west of the lake; {npc:10897} for the Alliance, south of it)."] = "Примените {spell:18960}: вы окажетесь у здания, где наверху стоит {npc:11802} ({area:2361}). Заодно откройте маршрут полета {area:493} ({npc:12740} для Орды, к юго-западу от озера; {npc:10897} для Альянса, к югу от него).",
 
@@ -130,4 +136,6 @@ return {
 	-- ["{npc:3033} stands on {area:1639}."] = "{npc:3033} стоит здесь: {area:1639}.",
 	-- ["{npc:3033} trains druids on {area:1639}."] = "{npc:3033} обучает друидов здесь: {area:1639}.",
 	-- ["{npc:4217} stands in the {area:1658}."] = "{npc:4217} стоит здесь: {area:1658}.",
+	-- ["{spell:5487} is taught on {zone:2521}. Skip this if you are still on the isle; otherwise take the skyboat from the cliffs south of {area:17045}, north of {zone:1456}."] = "{spell:5487} обучают здесь: {zone:2521}. Пропустите, если вы еще на острове; иначе сядьте на небесный корабль со скал к югу от места {area:17045}, к северу от {zone:1456}.",
+	-- ["{spell:5487} is taught on {zone:2521}. Skip this if you are still on the isle; otherwise take the skyboat from the north side of {area:279}."] = "{spell:5487} обучают здесь: {zone:2521}. Пропустите, если вы еще на острове; иначе сядьте на небесный корабль с северной стороны места {area:279}.",
 }

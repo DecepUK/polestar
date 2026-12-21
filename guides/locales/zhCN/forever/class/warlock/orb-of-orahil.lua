@@ -60,21 +60,28 @@ return {
 	-- {npc:6546} Tabetha · {zone:1445} Dustwallow Marsh · {zone:1413} Barrens · {npc:6549} Demon of the Orb · {spell:710} Banish
 	["{npc:6546} lives at her farm in the middle of {zone:1445}, south of the road from the {zone:1413} and south-west of Theramore; a spirit healer stands beside it. Deadmire, a level 45 crocolisk, patrols the creeks just north-east. Hand in the orb now; Cleansing waits for level 40. Before you accept it, clear the spiders and crocolisks around her paddock. Accepting starts a 3-minute timer: she walks to the paddock and lets the {npc:6549} out. It is elite (level 40): grouping up is encouraged; a warlock of about 40 can solo it with Fear or {spell:710} and damage over time, a level 38 one brings a friend. The timer keeps running after the kill, so hand in at once. If time runs out, abandon the quest and take it from {npc:6546} again."] = "{npc:6546}住在{zone:1445}中部自己的农场里，位于从{zone:1413}过来的道路以南、塞拉摩西南面；旁边站着一名灵魂医者。45级鳄鱼死沼巨鳄在东北不远处的溪流间巡逻。现在先交还宝珠；“奥拉赫宝珠的净化”要等到40级。接受它之前，先清掉她围场周围的蜘蛛和鳄鱼。接受后会开始3分钟倒计时：她走到围场，放出{npc:6549}。它是40级精英：建议组队；40级左右的术士可用恐惧术或{spell:710}配合持续伤害单刷，38级的术士则带个朋友。击杀后计时仍在继续，务必立刻交还任务。如果超时，放弃任务后重新向{npc:6546}接受。",
 
-	-- Step 10: The Orb of Dar'Orahil
+	-- Step 10: Return to Menara Voidrender
+	-- {npc:6266} Menara Voidrender
+	["Return to {npc:6266}"] = "回去找{npc:6266}",
+	-- {npc:6266} Menara Voidrender · {area:392} Ratchet
+	["Back to {npc:6266} in the tower above {area:392} with the cleansed orb."] = "带着净化后的宝珠，回到{area:392}上方的高塔里找{npc:6266}。",
+
+	-- Step 11: The Orb of Dar'Orahil
 	-- {item:15108} Orb of Dar'Orahil
 	["The {item:15108}"] = "{item:15108}",
-	-- {npc:6266} Menara Voidrender · {area:392} Ratchet · {item:15108} Orb of Dar'Orahil
-	["Back to {npc:6266} in the tower above {area:392} with the cleansed orb. On the felhound path, accept her last quest and wait beside her while she completes the {item:15108} (do not attack her: the quest log calls it a kill), then speak to her again and pick the off-hand orb or the staff."] = "带着净化后的宝珠返回 {area:392} 上方高塔中的 {npc:6266} 处。如果走的是地狱猎犬路线，接受她的最后一个任务，留在她身旁等她完成 {item:15108}（不要攻击她：任务日志将其描述为击杀），再与她交谈，选择副手宝珠或法杖。",
+	-- {item:15108} Orb of Dar'Orahil
+	["On the felhound path, accept her last quest and wait beside her while she completes the {item:15108} (do not attack her: the quest log calls it a kill), then speak to her again and pick the off-hand orb or the staff."] = "如果选了地狱犬路线，就接下她的最后一个任务，在旁边等她做完{item:15108}。虽然任务日志写着要击杀她，但千万别动手。完成后再与她交谈，从副手宝珠和法杖中任选一件。",
 	-- {npc:6266} Menara Voidrender
 	["Wait beside {npc:6266} while she makes the orb"] = "在 {npc:6266} 旁等待她制作宝珠",
 
-	-- Step 11: The Orb of Noh'Orahil
+	-- Step 12: The Orb of Noh'Orahil
 	-- {item:15107} Orb of Noh'Orahil
 	["The {item:15107}"] = "{item:15107}",
 	-- {npc:6266} Menara Voidrender · {item:15107} Orb of Noh'Orahil
 	["On the infernal path, accept her last quest and wait beside {npc:6266} while she completes the {item:15107}, then speak to her again and pick the off-hand orb or the staff."] = "选择地狱火路线时，接受她的最后一个任务，留在{npc:6266}旁，等她完成{item:15107}，然后再次与她交谈，选择副手宝珠或法杖。",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
+	-- ["Back to {npc:6266} in the tower above {area:392} with the cleansed orb. On the felhound path, accept her last quest and wait beside her while she completes the {item:15108} (do not attack her: the quest log calls it a kill), then speak to her again and pick the off-hand orb or the staff."] = "带着净化后的宝珠返回 {area:392} 上方高塔中的 {npc:6266} 处。如果走的是地狱猎犬路线，接受她的最后一个任务，留在她身旁等她完成 {item:15108}（不要攻击她：任务日志将其描述为击杀），再与她交谈，选择副手宝珠或法杖。",
 	-- ["Back to {npc:6266} in the tower above {area:392} with the cleansed orb. On the felhound path, wait while she completes the {item:15108}, then speak to her again."] = "带着净化后的宝珠回到{area:392}上方塔里找{npc:6266}。地狱犬路线：等她完成{item:15108}，然后再次与她交谈。",
 	-- ["Back to {npc:6266} in the tower above {area:392} with the spirit first: {npc:6546}'s cleansing follows it."] = "先带着灵魂回到{area:392}上方塔里找{npc:6266}：之后是{npc:6546}的净化。",
 	-- ["On the infernal path, wait while {npc:6266} completes the {item:15107}, then speak to her again."] = "地狱火路线：等{npc:6266}完成{item:15107}，然后再次与她交谈。",

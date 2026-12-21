@@ -94,12 +94,22 @@ return {
 	-- {npc:2243} Syndicate Sentry
 	["{npc:2243}, level 36-37"] = "{npc:2243}, nivel 36-37",
 
-	-- Step 12: A Simple Request, rogues 50+
+	-- Step 12: A Simple Request, rogues 50+ (Alliance)
 	-- {quest:8233} A Simple Request
-	["{quest:8233}, rogues 50+"] = "{quest:8233}, pícaros 50+",
-	-- {npc:6768} Lord Jorach Ravenholdt · {quest:8234} Sealed Azure Bag · {zone:1447} Azshara · {quest:8235} Encoded Fragments · {quest:8236} The Azure Key · {area:1477} Temple of Atal'Hakkar
+	-- was: ["{quest:8233}, rogues 50+"] = "{quest:8233}, pícaros 50+"
+	["{quest:8233}, rogues 50+ (Alliance)"] = "",
+	-- {area:3486} Ravenholdt Manor
+	["At level 50 your class trainer has another letter for you, starting a short chain at {area:3486} worth 360 reputation in all."] = "",
+
+	-- Step 13: A Simple Request, rogues 50+ (Horde)
+	-- {quest:8233} A Simple Request
+	-- was: ["{quest:8233}, rogues 50+"] = "{quest:8233}, pícaros 50+"
+	["{quest:8233}, rogues 50+ (Horde)"] = "",
+
+	-- Step 15: Azshara: Archmage Xylem
+	-- {quest:8234} Sealed Azure Bag · {zone:1447} Azshara · {quest:8235} Encoded Fragments
 	-- plural, as words: Timbermaw Shamans = {npc:6188} Timbermaw Shaman · Forest Oozes = {npc:8766} Forest Ooze
-	["At level 50 your class trainer has another letter for you, and {npc:6768} a short chain: 360 reputation in all. The {quest:8234} drops from Timbermaw Shamans in northern {zone:1447} (about 1 in 27, or pick their pockets); the {quest:8235} from Forest Oozes in {zone:1447} (4 in 5). {quest:8236} comes from Morphaz, an elite drake deep in the {area:1477}: a five-player dungeon, group up."] = "A nivel 50 el instructor de tu clase tiene otra carta para ti, y {npc:6768} una cadena corta: 360 de reputación en total. La {quest:8234} la sueltan los chamanes Fauces de Madera del norte de {zone:1447} (más o menos 1 de cada 27, o róbales los bolsillos); los {quest:8235}, los mocos del bosque de {zone:1447} (4 de cada 5). {quest:8236} sale de Morphaz, un dragón élite en lo hondo de {area:1477}: una mazmorra de cinco jugadores, agrúpate.",
+	["The {quest:8234} drops from Timbermaw Shamans in northern {zone:1447} (about 1 in 27, or pick their pockets); the {quest:8235} drop from Forest Oozes in {zone:1447} (4 in 5)."] = "",
 	-- {quest:8234} Sealed Azure Bag
 	-- plural, as words: Timbermaw Shamans = {npc:6188} Timbermaw Shaman
 	["{quest:8234}: Timbermaw Shamans"] = "{quest:8234}: chamanes Fauces de Madera",
@@ -107,10 +117,20 @@ return {
 	-- {item:20023} Encoded Fragment
 	-- plural, as words: Forest Oozes = {npc:8766} Forest Ooze
 	["{item:20023}: Forest Oozes"] = "{item:20023}: mocos del bosque",
+
+	-- Step 16: Temple of Atal'Hakkar: the Azure Key
+	-- {area:1477} Temple of Atal'Hakkar · {item:20022} Azure Key
+	["{area:1477}: the {item:20022}"] = "",
+	-- {quest:8236} The Azure Key · {area:1477} Temple of Atal'Hakkar
+	["{quest:8236} comes from Morphaz, an elite drake deep in the {area:1477}: a five-player dungeon, group up."] = "",
 	-- {item:20022} Azure Key · {area:1477} Temple of Atal'Hakkar
 	["{item:20022}: Morphaz, {area:1477} (group)"] = "{item:20022}: Morphaz, {area:1477} (en grupo)",
 
-	-- Step 13: Heavy Junkboxes to Exalted
+	-- Step 17: Return to Ravenholdt Manor
+	-- {area:3486} Ravenholdt Manor
+	["Return to {area:3486}"] = "",
+
+	-- Step 18: Heavy Junkboxes to Exalted
 	["Heavy Junkboxes to Exalted"] = "Cajas fuertes pesadas hasta Exaltado",
 	-- {quest:8249} Junkboxes Needed · {npc:6707} Fahrad · {item:20086} Dusksteel Throwing Knife · {area:1583} Blackrock Spire · {area:1584} Blackrock Depths
 	["From the top of Honored to Exalted is 21,001 reputation, and {quest:8249} is the only way: {npc:6707} pays 50 and a {item:20086} for every five Heavy Junkboxes (Classic Era paid 75), 421 turn-ins and 2,105 boxes. Boxes count at any standing, so take the cheap kills to their cap first. Any class can hand them in. Rogues get them by picking the pockets of humanoids around level 50 and up: Lower {area:1583} and {area:1584} are the classic spots, pick every pocket, reset and go again. The boxes do not bind, so everyone else buys them from rogues or at the auction house. Hand them in unopened; an opened box you empty vanishes, so leave one item in it."] = "Desde lo alto de Honorable hasta Exaltado son 21.001 de reputación, y {quest:8249} es la única forma: {npc:6707} paga 50 y un {item:20086} por cada cinco cajas fuertes pesadas (Classic Era pagaba 75), 421 entregas y 2.105 cajas. Las cajas cuentan con cualquier reputación, así que primero lleva las muertes baratas hasta su tope. Cualquier clase puede entregarlas. Los pícaros las consiguen robando los bolsillos de humanoides de nivel 50 o más: {area:1583} inferior y {area:1584} son los lugares clásicos; roba todos los bolsillos, reinicia y repite. Las cajas no se ligan, así que los demás se las compran a pícaros o en la casa de subastas. Entrégalas sin abrir; una caja abierta que vacías desaparece, así que deja un objeto adentro.",
@@ -120,5 +140,7 @@ return {
 	["{npc:6707}: 50 per five boxes, handed in from his window"] = "{npc:6707}: 50 por cada cinco cajas, se entrega desde su ventana",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
+	-- ["At level 50 your class trainer has another letter for you, and {npc:6768} a short chain: 360 reputation in all. The {quest:8234} drops from Timbermaw Shamans in northern {zone:1447} (about 1 in 27, or pick their pockets); the {quest:8235} from Forest Oozes in {zone:1447} (4 in 5). {quest:8236} comes from Morphaz, an elite drake deep in the {area:1477}: a five-player dungeon, group up."] = "A nivel 50 el instructor de tu clase tiene otra carta para ti, y {npc:6768} una cadena corta: 360 de reputación en total. La {quest:8234} la sueltan los chamanes Fauces de Madera del norte de {zone:1447} (más o menos 1 de cada 27, o róbales los bolsillos); los {quest:8235}, los mocos del bosque de {zone:1447} (4 de cada 5). {quest:8236} sale de Morphaz, un dragón élite en lo hondo de {area:1477}: una mazmorra de cinco jugadores, agrúpate.",
 	-- ["{item:275709}, in Anastasia's Stash upstairs"] = "{item:275709}, en el alijo de Anastasia, arriba",
+	-- ["{quest:8233}, rogues 50+"] = "{quest:8233}, pícaros 50+",
 }

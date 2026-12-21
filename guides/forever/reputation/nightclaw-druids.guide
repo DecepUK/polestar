@@ -9,7 +9,7 @@ collects 280363
 reward item 280363
 reward item 280347
 reward text 48 Blacksmithing, Leatherworking and Tailoring patterns
-why Zephras Isle's hidden druids: five cultist ears pay 1000 reputation, best done before you outlevel the isle.
+why Zephras Isle's hidden druids: five cultist ears pay 200 reputation after the opening storyline and first ear hand-in.
 
 # Nightclaw Druids (2758): Forever's druid circle of the Shadowgale Forest on
 # Zephras Isle, open to both factions and every race (Forever's faction
@@ -19,9 +19,9 @@ why Zephras Isle's hidden druids: five cultist ears pay 1000 reputation, best do
 # Lady 94485 500, Feathers for Binding 94486 500, Unwanted and Unworthy 94487
 # 500, The Ties That Bind 94488 1000, The Wounds of Betrayal 94489 500,
 # Ripped Missive 94490 500, The Fate of the Den 94491 500 (storyline 4100),
-# Mercy Falls on Deaf Ears 93165 1000 (10 ears, one of three green pieces),
-# then the repeatable More Al'Aketh Ears 93459, 1000 for 5 ears (the world
-# database's objective). A Sacrifice in Vain 94493 (100) is Elegael's own
+# Mercy Falls on Deaf Ears 93165 1000 (5 ears, one of three green pieces),
+# then the repeatable More Al'Aketh Ears 93459, 200 for 5 ears (confirmed in
+# game at level 15, #6408; the world database row still had 1000). A Sacrifice in Vain 94493 (100) is Elegael's own
 # start of the same storyline, for those who skip Lotheluum: it cannot be
 # taken with 94484. Skyborne druids get 100 more each from Strength and
 # Mercy 94638 and Child of Nature 94911/94912 (the class guide for Bear
@@ -34,16 +34,10 @@ why Zephras Isle's hidden druids: five cultist ears pay 1000 reputation, best do
 # skill 55 at 11s), 16 at Honored (skill 60, 12s 50c), the Shadowgale
 # Squirrel at Revered (50s), the Nightclaw Mantle at Exalted (8s 16c,
 # level 15). Skyboats: as in the Shadowgale Squirrel guide.
-# Level: in Classic a quest pays less once it is 6 or more levels below
-# you (a fifth less per level, down to a fifth). More Al'Aketh Ears is a
-# level 13 quest: 1000 up to level 18, then 800, 600, 400 and 200 from
-# level 22. One beta player reported 200 for it, which fits that rule. The
-# storyline quests are level 11 to 13.
-# INGAME: low-level quest reputation for More Al'Aketh Ears: players'
-# recordings show quests paying in full far above their level (72 turn-ins
+# Level: Forever pays quests in full above their level (72 recorded turn-ins
 # 10 to 29 levels over, 2026-11-09; Mercy Falls on Deaf Ears paid 1000 at 21),
-# but one beta report had 200 for this repeatable at 22+. Check one turn-in
-# above level 18.
+# and More Al'Aketh Ears pays 200 base reputation even at level 15 (#6408). The
+# storyline quests are level 11 to 13.
 # Numbers are base reputation; the Legacy perk Diplomat adds up to 10%.
 # INGAME: the world database marks the ears as quest drops (only while an ear
 # quest wants them); a beta guide says to bank them. Check whether ears keep
@@ -111,7 +105,7 @@ step Ears at the Shrine of Akir
   collect 258771 quest 93165.1
 
 step Mercy Falls on Deaf Ears
-  tip Back to Vayn inside the den. Ten ears for 1000 reputation and a green piece: leather gloves, cloth pants or mail boots. Vayn then takes ears five at a time, for 1000 each, as often as you like, up to level 18; in Classic the pay drops from level 19 and is 200 from level 22. The Legacy perk Diplomat adds up to 10% to every gain.
+  tip Back to Vayn inside the den. Five ears for 1000 reputation and a green piece: leather gloves, cloth pants or mail boots. Vayn then takes ears five at a time, for 200 reputation each, as often as you like. Forever pays low-level quests in full at any level. The Legacy perk Diplomat adds up to 10% to every gain.
   turnin 93165 choose 263306 263307 263308   -- 1000 reputation
 
 step Back to Valanaar
@@ -119,24 +113,24 @@ step Back to Valanaar
   turnin 94491                                -- 500 reputation
 
 step Friendly to Honored
-  tip The storyline and Vayn's first quest leave you at Friendly with 2100 to spare. Honored is 3900 more: four turn-ins of five ears up to level 18, twenty from level 22. Friendly opens 32 of Vayn's patterns, in two colours, Cloudy and Azure: Blacksmithing Skyforged Wristguards and Chain (skill 50, 9s 50c), Gauntlets and Greaves (55, 11s); Leatherworking Gustwoven and Windraveled bracers and belts (50) and gloves and boots (55); Tailoring Stormsewn Cuffs and Cord (50), Handwraps and Shoes (55). They bind when you buy them, so buy them on the crafter.
+  tip The storyline and Vayn's first quest leave you at Friendly with 2100 to spare. Honored is 3900 more: 20 turn-ins of five ears (100 ears) at 200 each. Friendly opens 32 of Vayn's patterns, in two colours, Cloudy and Azure: Blacksmithing Skyforged Wristguards and Chain (skill 50, 9s 50c), Gauntlets and Greaves (55, 11s); Leatherworking Gustwoven and Windraveled bracers and belts (50) and gloves and boots (55); Tailoring Stormsewn Cuffs and Cord (50), Handwraps and Shoes (55). They bind when you buy them, so buy them on the crafter.
   rep 2758 Honored
   collect 258771 x5 optional                  -- five ears per turn-in
-  turnin 93459 direct optional                -- More Al'Aketh Ears: 1000 reputation, handed in from Vayn's window
+  turnin 93459 direct optional                -- More Al'Aketh Ears: 200 reputation, handed in from Vayn's window
   vendor 254151 optional                      -- Vayn's patterns
 
 step Honored to Revered
-  tip Honored opens the chest and leg patterns (skill 60, 12s 50c): Skyforged chainmail and legguards, Gustwoven harness and trousers, Windraveled jerkin and pants, Stormsewn vest and leggings. Revered is 12000 more: 12 turn-ins (60 ears, about 160 cultist kills at the Shrine) up to level 18, 60 turn-ins (300 ears) from level 22.
+  tip Honored opens the chest and leg patterns (skill 60, 12s 50c): Skyforged chainmail and legguards, Gustwoven harness and trousers, Windraveled jerkin and pants, Stormsewn vest and leggings. Revered is 12000 more: 60 turn-ins (300 ears, about 800 cultist kills at the Shrine) at 200 each.
   rep 2758 Revered
   collect 258771 x5 optional                  -- five ears per turn-in
-  turnin 93459 direct optional                -- More Al'Aketh Ears: 1000 reputation, handed in from Vayn's window
+  turnin 93459 direct optional                -- More Al'Aketh Ears: 200 reputation, handed in from Vayn's window
   vendor 254151 optional                      -- Vayn's patterns
 
 step Revered to Exalted
-  tip Revered opens the Shadowgale Squirrel, a companion pet, for 50s. Exalted is 21000 more: 21 turn-ins (105 ears, about 280 kills) up to level 18, 105 turn-ins (525 ears) from level 22.
+  tip Revered opens the Shadowgale Squirrel, a companion pet, for 50s. Exalted is 21000 more: 105 turn-ins (525 ears, about 1400 kills) at 200 each.
   rep 2758 Exalted
   collect 258771 x5 optional                  -- five ears per turn-in
-  turnin 93459 direct optional                -- More Al'Aketh Ears: 1000 reputation, handed in from Vayn's window
+  turnin 93459 direct optional                -- More Al'Aketh Ears: 200 reputation, handed in from Vayn's window
   buy 280347 npc 254151 optional              -- Shadowgale Squirrel, 50s
 
 step The Nightclaw Mantle

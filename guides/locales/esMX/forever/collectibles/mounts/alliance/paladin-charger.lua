@@ -89,12 +89,13 @@ return {
 	["Enriched Manna Biscuits: {npc:10857}, {area:3197}"] = "Galletas enriquecidas con maná: {npc:10857}, {area:3197}",
 
 	-- Step 13: Merideth Carlson
-	-- {npc:2357} Merideth Carlson · {area:271} Southshore · {quest:7645} Manna-Enriched Horse Feed
-	["{npc:2357} breeds horses in {area:271}'s stable. She makes the {quest:7645} from the 20 biscuits and 50 gold, taken at the hand-in."] = "{npc:2357} cría caballos en el establo de {area:271}. Prepara el {quest:7645} con las 20 galletas y 50 de oro, que se cobran al entregar.",
+	-- {npc:2357} Merideth Carlson · {area:271} Southshore · {quest:7645} Manna-Enriched Horse Feed · {npc:10857} Argent Quartermaster Lightspark · {area:3197} Chillwind Camp
+	-- plural, as words: Enriched Manna Biscuits = {item:13724} Enriched Manna Biscuit
+	["{npc:2357} breeds horses in {area:271}'s stable. She makes the {quest:7645} from the 20 Enriched Manna Biscuits (buy them from {npc:10857} at {area:3197} if you haven't yet) and 50 gold, taken at the hand-in."] = "",
 
 	-- Step 14: Dire Maul: Tendris Warpwood
 	-- {area:2577} Dire Maul · {zone:1444} Feralas · {item:18249} Crescent Key · {npc:11489} Tendris Warpwood · {npc:11459} Ironbark Protector · {quest:7643} Ancient Equine Spirit · {item:18753} Arcanite Barding
-	["{area:2577} lies in central {zone:1444}. From the gate at the foot of the ruins, walk up through the outer courtyards to the West wing's door at their north end; it needs a {item:18249} (from Pusillin in Dire Maul East) or a rogue's lockpicking. {npc:11489} (level 60 elite) stands at the far end of the West wing's first courtyard. Once attacked he calls every {npc:11459} still alive in the courtyard: kill them first. His death frees the {quest:7643}: talk to it to give it the horse feed and the {item:18753}, and it blesses the barding. A group of five at 60."] = "{area:2577} está en el centro de {zone:1444}. Desde la puerta al pie de las ruinas, sube por los patios exteriores hasta la puerta del ala Oeste, en su extremo norte; necesita una {item:18249} (de Pusillin, en La Masacre Este) o la ganzúa de un pícaro. {npc:11489} (élite de nivel 60) está al fondo del primer patio del ala Oeste. Cuando lo atacas llama a todos los {npc:11459} que sigan vivos en el patio: mátalos primero. Su muerte libera al {quest:7643}: háblale para darle el forraje y la {item:18753}, y bendice la barda. Un grupo de cinco a nivel 60.",
+	["{area:2577} lies in central {zone:1444}. From the gate at the foot of the ruins, walk up through the outer courtyards to the West wing's door at their north end; it needs a {item:18249} (from Pusillin in Dire Maul East) or a rogue's lockpicking. {npc:11489} (level 60 elite) stands at the far end of the West wing's first courtyard. Once attacked he calls every {npc:11459} still alive in the courtyard: kill them first. His death frees the {quest:7643}: talk to it to give it the horse feed and the {item:18753}, and it blesses the barding. A group of five at 60."] = "{area:2577} está en el centro de {zone:1444}. Desde la puerta al pie de las ruinas, sube por los patios exteriores hasta la puerta del ala Oeste, en su extremo norte; necesita una {item:18249} (de Pusillín, en La Masacre Este) o la ganzúa de un pícaro. {npc:11489} (élite de nivel 60) está al fondo del primer patio del ala Oeste. Cuando lo atacas llama a todos los {npc:11459} que sigan vivos en el patio: mátalos primero. Su muerte libera al {quest:7643}: háblale para darle el forraje y la {item:18753}, y bendice la barda. Un grupo de cinco a nivel 60.",
 	["Dire Maul West's door"] = "La puerta de La Masacre Oeste",
 	-- {npc:11489} Tendris Warpwood
 	["{npc:11489}, inside the West wing"] = "{npc:11489}, dentro del ala oeste",
@@ -103,6 +104,10 @@ return {
 	["Two diamonds"] = "Dos diamantes",
 	-- {item:12800} Azerothian Diamond · {item:18335} Pristine Black Diamond · {npc:14695} Lord Blackwood
 	["An {item:12800} comes from Thorium veins and obsidian, about one vein in a hundred; a {item:18335} drops rarely from elites of level 59 and up (Revanchion and {npc:14695} about one kill in nine and one in a hundred). The Auction House is the usual source of both."] = "Un {item:12800} sale de vetas de torio y de obsidiana, más o menos una veta de cada cien; un {item:18335} lo sueltan muy de vez en cuando los élites de nivel 59 o más (Revanchion y {npc:14695}, más o menos una muerte de cada nueve y una de cada cien). La casa de subastas es la fuente habitual de ambos.",
+	-- {item:12800} Azerothian Diamond
+	["{item:12800}: Trade District Auction House"] = "",
+	-- {item:18335} Pristine Black Diamond
+	["{item:18335}: Trade District Auction House"] = "",
 
 	-- Step 17: Lord Grayson Shadowbreaker
 	-- {item:18804} Lord Grayson's Satchel · {item:18746} Divination Scryer · {item:18792} Blessed Arcanite Barding
@@ -132,6 +137,7 @@ return {
 	-- ["{item:14047} drops from humanoids around level 50 and up; {item:8836} is an herb of the Plaguelands and {zone:1448}; Arcanite Bars are an {skill:171} transmute. The Auction House in {zone:1453}'s {object:2096} sells all three, and so do crafters."] = "El {item:14047} lo sueltan humanoides de nivel 50 en adelante; {item:8836} es una hierba de las Tierras de la Peste y de {zone:1448}; las Barras de arcanita son una transmutación de {skill:171}. La casa de subastas de {object:2096} de {zone:1453} vende las tres, y también los artesanos.",
 	-- ["{npc:11406} is in {zone:1455}'s {object:32362}. Bring 150 gold: the censer is yours for a donation."] = "{npc:11406} está en {object:32362} de {zone:1455}. Lleva 150 de oro: el incensario es tuyo a cambio de una donación.",
 	-- ["{npc:1416} works in {zone:1453}'s {object:28027}."] = "{npc:1416} trabaja en {object:28027} de {zone:1453}.",
+	-- ["{npc:2357} breeds horses in {area:271}'s stable. She makes the {quest:7645} from the 20 biscuits and 50 gold, taken at the hand-in."] = "{npc:2357} cría caballos en el establo de {area:271}. Prepara el {quest:7645} con las 20 galletas y 50 de oro, que se cobran al entregar.",
 	-- ["{npc:2357} breeds horses in {area:271}. She also wants 50 gold."] = "{npc:2357} cría caballos en {area:271}. También quiere 50 de oro.",
 	-- ["{object:2160} quartermasters sell the biscuits in fives once the {object:92525} is Friendly with you: {npc:10857} at {area:3197}, {npc:11536} at {area:2268}, {npc:10856} at the {area:813}."] = "Los intendentes de {object:2160} venden las galletas de cinco en cinco cuando eres Amistoso con {object:92525}: {npc:10857} en el {area:3197}, {npc:11536} en la {area:2268}, {npc:10856} en {area:813}.",
 }

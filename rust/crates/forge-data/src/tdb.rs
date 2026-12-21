@@ -759,7 +759,7 @@ pub fn extract(file: &Path) -> Result<V, String> {
 /// without the waypoint tables gives none.
 fn walks(db: &rusqlite::Connection) -> Result<V, String> {
 	let has = |t: &str| db.query_row("select count(*) from sqlite_master where type = 'table' and name = ?", [t], |r| r.get::<_, i64>(0)).unwrap_or(0) > 0;
-	if !["waypoint_path", "waypoint_path_node", "creature_addon", "creature_template_addon"].iter().all(|t| has(*t)) {
+	if !["waypoint_path", "waypoint_path_node", "creature_addon", "creature_template_addon"].iter().all(|t| has(t)) {
 		return Ok(V::obj());
 	}
 	let err = |e: rusqlite::Error| e.to_string();

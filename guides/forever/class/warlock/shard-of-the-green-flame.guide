@@ -65,7 +65,7 @@ step Impsy
 step Kroshius
   tip Kroshius' remains lie in Shatter Scar Vale, the burnt crater north of Niby: follow the road north from his camp; the remains lie a little east of it. Use the Fel Fire beside them and wait for him to rise. Kroshius is elite (level 55): grouping up is encouraged; a warlock of 55 or more can solo him with Fear and damage over time, or with Enslave Demon, but fire spells do nothing to him and he knocks you back. If you die he heals to full; he rises again three minutes after he dies. An elite infernal patrols the pool south of the remains: pull Kroshius away from it. He always drops his core. Lost the Fel Fire? Abandon the quest and take it again from Impsy.
   level 54
-  use 18626 @45.7,34.8                -- Fel Fire, at Kroshius' Remains
+  use 18626 optional @45.7,34.8       -- Fel Fire, at Kroshius' Remains
   kill 14467 quest 7603.1             -- Kroshius
   collect 18625 quest 7603.2          -- Kroshius' Infernal Core
 

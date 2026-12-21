@@ -56,7 +56,7 @@ test('an account from an older version still sees the settings that came after i
 test('a new setting is a quiet ring on its row, its page one ring in the sidebar: no count, no pill', () => {
 	const out = runAddon({
 		stubs: ['stub_ui.lua'],
-		saved: { Polestar: 'PolestarDB = { settings = {} }' },
+		saved: { Polestar: 'PolestarDB = { settings = {}, optionsLayout = "classic" }' },
 		addons: [{ name: 'Polestar', files: ALL }],
 		script: `Polestar.UI.LoadOptions()
 			uistub.install()
@@ -67,7 +67,7 @@ test('a new setting is a quiet ring on its row, its page one ring in the sidebar
 				for _, b in ipairs(PolestarOptions.navButtons) do if b:IsShown() and b.psKey == key then return b end end
 			end
 			local b = navRow("guidewindow")
-			local side = { count = b.Count:IsShown(), mark = b.Changed:IsShown() and tostring(b.Changed:GetTexture()):match("[^\\\\/]+$") or false }
+			local side = { count = rawget(b, "Count") ~= nil and b.Count:IsShown(), mark = rawget(b, "Changed") ~= nil and b.Changed:IsShown() and tostring(b.Changed:GetTexture()):match("[^\\\\/]+$") or false }
 			O.Select("guidewindow", Polestar.L["Window"])
 			local rows = O.Controls("guidewindow", Polestar.L["Window"])
 			local function ring(key) local r = rawget(rows[key], "NewRing") return r ~= nil and r:IsShown() end
@@ -86,7 +86,7 @@ test('a new setting is a quiet ring on its row, its page one ring in the sidebar
 test('the sidebar ring and the gold dot explain themselves; a new row\'s tooltip says which release it came in', () => {
 	const out = runAddon({
 		stubs: ['stub_ui.lua'],
-		saved: { Polestar: 'PolestarDB = { settings = {} }' },
+		saved: { Polestar: 'PolestarDB = { settings = {}, optionsLayout = "classic" }' },
 		addons: [{ name: 'Polestar', files: ALL }],
 		script: `Polestar.UI.LoadOptions()
 			uistub.install()

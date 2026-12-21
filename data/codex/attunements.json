@@ -1,5 +1,5 @@
 {
-	"_about": "Attunements and keys per Codex instance (tools/lib/codex/attunements.js, docs/ARCHITECTURE.md, 'Codex'). Each entry names only its goal (the quests that end the chain, or the key item) and our own one-line note; the steps are built from the Codex's quests (pre, preAny), items (sources) and npcs. `via` names the item a goal item is made from (its drops become the steps; the note says how it is made); `useAt` ({ kind, id }) names the NPC or object standing where `via` is used, which adds a use step there. `viaWhere` says where in its instance the `via` item lies, shown on the guide's step for it (#4424). `onAccept` says the goal quests hand over the item as they are taken (a provided item), so the chain ends at their accept. `open: false` marks a raid Forever has not opened yet, with `openSource` saying how that is known (the Attunements page shows 'Not open on Forever yet' instead of its progress, and the guide's last step says it); remove both once the raid opens. `links` adds a prerequisite our quest data lacks, each with its public source. `inside` places an NPC or object of a chain that has no open-world spawn and that the Codex places in no instance (a quest giver, turn-in or objective inside a dungeon), with its public source. `removed` lists what Forever took out, with the evidence. Sources checked on 2026-11-22 against client build 1.60.1.70532 and the Codex of 1.60.1.70888.",
+	"_about": "Attunements and keys per Codex instance (tools/lib/codex/attunements.js, docs/ARCHITECTURE.md, 'Codex'). Each entry names only its goal (the quests that end the chain, or the key item) and our own one-line note; the steps are built from the Codex's quests (pre, preAny), items (sources) and npcs. `via` names the item a goal item is made from (its drops become the steps; the note says how it is made); `useAt` ({ kind, id, map?, x?, y?, name? }) names the NPC or object standing where `via` is used (with optional cited coordinates when the object is not in the Codex's object table), which adds a use step there. `viaWhere` says where in its instance the `via` item lies, shown on the guide's step for it (#4424). `onAccept` says the goal quests hand over the item as they are taken (a provided item), so the chain ends at their accept. `optional: true` marks an inside-dropped shortcut or wing key not required to enter the main entrance (shown as an optional note on entry rather than blocking pre-entry steps). `open: false` marks a raid Forever has not opened yet, with `openSource` saying how that is known (the Attunements page shows 'Not open on Forever yet' instead of its progress, and the guide's last step says it); remove both once the raid opens. `links` adds a prerequisite (`pre` or `preAny`) our quest data lacks, each with its public source. `inside` places an NPC or object of a chain that has no open-world spawn and that the Codex places in no instance (a quest giver, turn-in or objective inside a dungeon), with its public source. `removed` lists what Forever took out, with the evidence. Sources checked on 2026-11-22 against client build 1.60.1.70532 and the Codex of 1.60.1.70888.",
 	"attunements": [
 		{
 			"key": "molten-core",
@@ -47,6 +47,12 @@
 			"faction": "A",
 			"item": 16309,
 			"goal": [6502],
+			"links": {
+				"6501": {
+					"preAny": [6403, 99435],
+					"source": { "edition": "forever", "kind": "quest", "id": 99435, "note": "Forever's alternate The Great Masquerade from Squire Rowe; mutually exclusive with 6403, either opens The Dragon's Eye (6501)" }
+				}
+			},
 			"note": "Everyone entering Onyxia's Lair carries the Drakefire Amulet.",
 			"sources": [{ "edition": "forever", "kind": "quest", "id": 6502 }, { "edition": "forever", "kind": "item", "id": 16309 }, "https://www.warcrafttavern.com/forever/news/onyxias-lair-raid-will-still-require-attunement-in-wow-forever"]
 		},
@@ -116,6 +122,7 @@
 			"name": "Prison Cell Key",
 			"kind": "key",
 			"need": "one",
+			"optional": true,
 			"item": 11140,
 			"note": "Opens the cells of Blackrock Depths' prison.",
 			"sources": [{ "edition": "forever", "kind": "item", "id": 11140 }]
@@ -126,6 +133,7 @@
 			"name": "Key to the City",
 			"kind": "key",
 			"need": "one",
+			"optional": true,
 			"item": 12382,
 			"note": "Opens the Eastwall Gate into Stratholme's Scourge-held districts.",
 			"sources": [{ "edition": "forever", "kind": "item", "id": 12382 }, "https://warcraft.wiki.gg/wiki/Key_to_the_City"]
@@ -136,6 +144,7 @@
 			"name": "Crescent Key",
 			"kind": "key",
 			"need": "one",
+			"optional": true,
 			"item": 18249,
 			"note": "Opens the inner doors of Dire Maul's North and West wings.",
 			"sources": [{ "edition": "forever", "kind": "item", "id": 18249 }, "https://warcraft.wiki.gg/wiki/Crescent_Key"]
@@ -146,6 +155,7 @@
 			"name": "Workshop Key",
 			"kind": "key",
 			"need": "one",
+			"optional": true,
 			"item": 6893,
 			"note": "Opens Gnomeregan's back door, the Workshop entrance.",
 			"sources": [{ "edition": "forever", "kind": "item", "id": 6893 }, "https://warcraft.wiki.gg/wiki/Workshop_Key"]
@@ -156,6 +166,7 @@
 			"name": "The Scarlet Key",
 			"kind": "key",
 			"need": "one",
+			"optional": true,
 			"item": 7146,
 			"note": "Opens the doors of the Armory and the Cathedral.",
 			"sources": [{ "edition": "forever", "kind": "item", "id": 7146 }, "https://warcraft.wiki.gg/wiki/The_Scarlet_Key"]
@@ -170,8 +181,8 @@
 			"item": 277507,
 			"goal": [96984],
 			"onAccept": true,
-			"note": "Opens the gate of the Horde's way into the City of Dalaran; one key opens it for the group. The Image of Archmage Modera gives it with Heart of Disruption: keep that quest in your log until you are inside. The Alliance walks in through the sewer pipe in Cantrips & Crows.",
-			"sources": [{ "edition": "forever", "kind": "item", "id": 277507 }, { "edition": "forever", "kind": "quest", "id": 96984, "note": "provided item: Dalaran Sewer Key (277507), handed over at the accept" }, { "edition": "forever", "kind": "guide", "ref": "city-of-dalaran-dungeon-overview-location-rewards" }]
+			"note": "Opens the gate of the Horde's way into the City of Dalaran; one key opens it for the group. The Image of Archmage Modera gives it with Heart of Disruption: keep that quest in your log until you are inside. Alliance characters can enter through the sewer pipe in Cantrips & Crows without a key, or use the sewer grate while holding their Heart of Disruption key.",
+			"sources": [{ "edition": "forever", "kind": "item", "id": 277507 }, { "edition": "forever", "kind": "quest", "id": 96984, "note": "provided item: Dalaran Sewer Key (277507), handed over at the accept" }, { "edition": "forever", "kind": "quest", "id": 92458, "note": "Alliance Heart of Disruption also provides Dalaran Sewer Key (277507) on accept" }, { "edition": "forever", "kind": "guide", "ref": "city-of-dalaran-dungeon-overview-location-rewards" }]
 		},
 		{
 			"key": "city-of-dalaran",
@@ -192,6 +203,7 @@
 			"name": "Scepter of Celebras",
 			"kind": "key",
 			"need": "one",
+			"optional": true,
 			"item": 17191,
 			"goal": [7046],
 			"note": "Opens a portal from the first khan's spot in Maraudon's outer caves to Earth Song Falls in inner Maraudon; the group walks through it. Celebras the Redeemed makes it once Celebras the Cursed is dead inside.",
@@ -203,6 +215,7 @@
 			"name": "Krol'dok Compound Key",
 			"kind": "key",
 			"need": "one",
+			"optional": true,
 			"faction": "A",
 			"item": 267089,
 			"goal": [94981],
@@ -215,6 +228,7 @@
 			"name": "Krol'dok Compound Key",
 			"kind": "key",
 			"need": "one",
+			"optional": true,
 			"faction": "H",
 			"item": 267089,
 			"goal": [94974],
@@ -229,8 +243,20 @@
 			"need": "one",
 			"item": 9240,
 			"via": 9241,
+			"useAt": { "kind": "object", "id": 142180, "map": 1425, "x": 59.7, "y": 77.8, "name": "Jintha'Alor Altar" },
 			"note": "Rings the gong by the sacred pool in Zul'Farrak to call Gahz'rilla; one mallet does it for the group. Qiaga the Keeper (elite) on top of the Altar of Zul in the Hinterlands drops the Sacred Mallet: use it at the altar at the very top of Jintha'Alor and it becomes the Mallet of Zul'Farrak. Both places are full of elites.",
-			"sources": [{ "edition": "forever", "kind": "item", "id": 9240 }, { "edition": "forever", "kind": "item", "id": 9241 }, { "edition": "forever", "kind": "npc", "id": 7996 }]
+			"sources": [{ "edition": "forever", "kind": "item", "id": 9240 }, { "edition": "forever", "kind": "item", "id": 9241 }, { "edition": "forever", "kind": "npc", "id": 7996 }, { "edition": "forever", "kind": "object", "id": 142180, "note": "Jintha'Alor Altar (Hinterlands 59.7, 77.8; SpellFocus 263 for Sacred Mallet)" }]
+		},
+		{
+			"key": "the-barrow-deeps",
+			"id": "brooch-of-the-wardens",
+			"name": "Brooch of the Wardens",
+			"kind": "key",
+			"need": "one",
+			"optional": true,
+			"item": 277136,
+			"note": "Grants access to the Vord'anaar Prison within Barrow Deeps.",
+			"sources": [{ "edition": "forever", "kind": "item", "id": 277136, "note": "ItemSparse 1.60.1.70888: Grants access to the Vord'anaar Prison within Barrow Deeps" }]
 		}
 	],
 	"inside": [

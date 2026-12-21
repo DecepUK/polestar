@@ -22,11 +22,9 @@ zone Stormwind City
 # Eastern Kingdoms then Kalimdor and ending at the library, so the first
 # milestone reward (Friend of the Library, a level 23 necklace) comes after
 # the low-level books instead of after Tanaris. Alliance-only: Antonidas and Rumi (the wiki names only
-# Garion Wendell for them), Theocritus, Runes of the Sorcerer-Kings and both
-# Greater Friend of the Library quests (their race masks in data/forever).
-# Horde-only: Ta'zo (the wiki) and the Apothecary's Primer (race mask).
-# Ta'zo, Demons and You and Legends of the Tidesages are items data/forever
-# lacks, so they carry their names here (lint warns that it cannot fill them).
+# Garion Wendell for them), Theocritus and Runes of the Sorcerer-Kings.
+# Horde-only: Ta'zo (the wiki), the Apothecary's Primer and Ataeric (inside
+# the Sepulcher, a Horde town).
 #
 # Sources (facts only):
 # - Quests, items, librarians: data/forever (QuestieDB Forever).
@@ -56,27 +54,18 @@ zone Stormwind City
 #   the 25th (books handed in earlier count towards each; three beta write-ups
 #   agree on 20, one gives 25). Forever's data has no count. In-game check:
 #   the librarian.
-# INGAME: does Owen Thadd offer the two Greater Friend of the Library quests to
-#   the Horde? Forever's quest pages list them for both sides (ending at Owen
-#   Thadd too), and the knowledge base saw 82208 handed in to him;
-#   data/forever's race masks are Alliance-only.
-# INGAME: where does Ataeric: On Arcane Curiosities (item 210177, quest 79096,
-#   Horde, Owen Thadd; on Forever's quest pages, not in data/forever) lie on
-#   Forever? In Season of Discovery it was in the Sepulcher's main building in
-#   Silverpine; beta write-ups have not found it there yet.
-# ASSUMED: the level 60 books (Jennea Cannon and Oran Snakewrithe, the mage
-#   trainers beside the librarians, take them: Forever's quest pages and
-#   data/forever) lie where one beta write-up placed them on the live map;
-#   Forever's data has no spawn for them. Undead Potatoes, The Knight and the
-#   Lady and Scourge: Undead Menace or Misunderstood? (84395, 84400, 84401) are
-#   on Forever's quest pages but not in data/forever, so the guide collects
-#   their books and names the hand-in in a tip. Magma or Lava? (84396) was a
-#   mage quest in Season of Discovery; Forever opened it to every class (its
-#   change notes: "Classes none instead of Mage"; forever-db/corrections).
+# - Both Greater Friend of the Library quests (79536, 82208) are neutral in
+#   data/forever (start/end at both Garion Wendell 211033 and Owen Thadd 211022).
+# - Ataeric: On Arcane Curiosities (item 210177, quest 79096) drops from
+#   Arcane Secrets (object 410299, Silverpine Forest 43.34, 41.22, inside the
+#   Sepulcher's main building) and is verified in data/forever and recordings.
+# ASSUMED: the level 60 books (Jennea Cannon 5497 and Oran Snakewrithe 7825,
+#   the mage trainers beside the librarians, take all eight in data/forever:
+#   84395-84402, neutral) lie where beta write-ups placed them on the live map;
+#   Forever's data has no spawn for them. Magma or Lava? (84396) was a mage
+#   quest in Season of Discovery; Forever opened it to every class (its change
+#   notes: "Classes none instead of Mage"; forever-db/corrections).
 #   In-game check: each spot.
-# INGAME: does Oran Snakewrithe take the level 60 books from the Horde?
-#   Forever's quest pages list them for both sides and end them at him too;
-#   data/forever gives them Alliance race masks, so the Horde step is a `talk`.
 # - The Mo'grosh ogres guarding Runes of the Sorcerer-Kings are elite
 #   (npcs 1178-1181, 1183: rank 1, level 18-19).
 # Not play-tested on Forever yet.
@@ -118,8 +107,9 @@ step Wetlands
 
 step Silverpine Forest
   zone Silverpine Forest
-  tip At Ambermill, the mage village in south-eastern Silverpine.
+  tip The Dalaran Digest lies at Ambermill, the mage village in south-eastern Silverpine. Horde: Ataeric: On Arcane Curiosities lies inside the Sepulcher's main building.
   collect 209844 @63.5,63.2                  -- The Dalaran Digest
+  collect 210177 @43.3,41.2 only Horde       -- Ataeric: On Arcane Curiosities
 
 step Tirisfal Glades
   only Horde
@@ -198,6 +188,8 @@ step The library: first books (Horde)
   turnin 78146 npc 211022
   accept 78127 npc 211022
   turnin 78127 npc 211022
+  accept 79096 npc 211022
+  turnin 79096 npc 211022
   accept 79095 npc 211022
   turnin 79095 npc 211022
   accept 78124 npc 211022
@@ -304,11 +296,12 @@ step The library: second books (Horde)
   turnin 79952 npc 211022
 
 step Greater Friend of the Library
-  only Alliance
-  tip From level 20, with 20 different books handed in, Garion Wendell offers Greater Friend of the Library: Field Researcher's Loop or Philanthropist's Ring.
+  tip From level 20, with 20 different books handed in, the librarian offers Greater Friend of the Library: Field Researcher's Loop or Philanthropist's Ring.
   level 20
-  accept 79536 npc 211033 optional
-  turnin 79536 npc 211033 optional
+  accept 79536 npc 211033 optional only Alliance
+  turnin 79536 npc 211033 optional only Alliance
+  accept 79536 npc 211022 optional only Horde
+  turnin 79536 npc 211022 optional only Horde
 
 # ---------------------------------------------------------------- Part 3: books in level 40-55 zones
 
@@ -376,11 +369,12 @@ step The library: third books (Horde)
   turnin 81949 npc 211022
 
 step The second Greater Friend of the Library
-  only Alliance
-  tip From level 35, with 25 different books handed in, Garion Wendell offers the second Greater Friend of the Library: Truthseeker's Bow, Crest of Elucidation or Researcher's Night Light (level 40 to equip).
+  tip From level 35, with 25 different books handed in, the librarian offers the second Greater Friend of the Library: Truthseeker's Bow, Crest of Elucidation or Researcher's Night Light (level 40 to equip).
   level 35
-  accept 82208 npc 211033 optional
-  turnin 82208 npc 211033 optional
+  accept 82208 npc 211033 optional only Alliance
+  turnin 82208 npc 211033 optional only Alliance
+  accept 82208 npc 211022 optional only Horde
+  turnin 82208 npc 211022 optional only Horde
 
 # ---------------------------------------------------------------- Part 4: level 60 books
 
@@ -416,11 +410,17 @@ step Level 60 books: Blackrock Mountain
 step The level 60 books: Jennea Cannon
   only Alliance
   zone Stormwind City
-  tip Jennea Cannon, the mage trainer beside Garion Wendell in the Wizard's Sanctum, takes the level 60 books: she offers each book's quest while the book is in your bags. Hand in Undead Potatoes, The Knight and the Lady and Scourge: Undead Menace or Misunderstood? the same way (their quests are not in Polestar's data yet).
+  tip Jennea Cannon, the mage trainer beside Garion Wendell in the Wizard's Sanctum, takes the level 60 books: she offers each book's quest while the book is in your bags. Take and hand them in one at a time, and skip any book you did not find.
   accept 84402 npc 5497
   turnin 84402 npc 5497
+  accept 84395 npc 5497
+  turnin 84395 npc 5497
   accept 84398 npc 5497
   turnin 84398 npc 5497
+  accept 84400 npc 5497
+  turnin 84400 npc 5497
+  accept 84401 npc 5497
+  turnin 84401 npc 5497
   accept 84397 npc 5497
   turnin 84397 npc 5497
   accept 84399 npc 5497
@@ -431,5 +431,20 @@ step The level 60 books: Jennea Cannon
 step The level 60 books: Oran Snakewrithe
   only Horde
   zone Undercity
-  tip Oran Snakewrithe, beside Owen Thadd in the Magic Quarter, takes the level 60 books: each book's quest is offered while the book is in your bags. Take and hand them in one at a time (Polestar cannot track these quests for the Horde yet).
-  talk 7825
+  tip Oran Snakewrithe, beside Owen Thadd in the Magic Quarter, takes the level 60 books: he offers each book's quest while the book is in your bags. Take and hand them in one at a time, and skip any book you did not find.
+  accept 84402 npc 7825
+  turnin 84402 npc 7825
+  accept 84395 npc 7825
+  turnin 84395 npc 7825
+  accept 84398 npc 7825
+  turnin 84398 npc 7825
+  accept 84400 npc 7825
+  turnin 84400 npc 7825
+  accept 84401 npc 7825
+  turnin 84401 npc 7825
+  accept 84397 npc 7825
+  turnin 84397 npc 7825
+  accept 84399 npc 7825
+  turnin 84399 npc 7825
+  accept 84396 npc 7825
+  turnin 84396 npc 7825

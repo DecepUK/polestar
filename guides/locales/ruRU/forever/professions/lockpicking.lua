@@ -37,9 +37,9 @@ return {
 	-- {area:68} Lake Everstill
 	["north of {area:68}, Redridge"] = "",
 
-	-- Step 6: Reach level 20
-	["Reach level 20"] = "",
-	["Needs level 20: the skill stops at 5 times it."] = "",
+	-- Step 6: Reach level 17
+	["Reach level 17"] = "",
+	["Needs level 17 to pass 80; 100 at level 20."] = "",
 
 	-- Step 7: Pick the Buccaneer's Strongboxes until 100 · the pirate ship near Ratchet · Pick Lock: Spellbook (P by default)
 	-- {area:392} Ratchet · {spell:1804} Pick Lock
@@ -49,11 +49,19 @@ return {
 	-- {area:68} Lake Everstill · {spell:1804} Pick Lock
 	["Pick the Practice Lockboxes until 100 · north of {area:68}, Redridge · {spell:1804}: Spellbook (P by default)"] = "",
 
-	-- Step 9: Reach level 30
-	["Reach level 30"] = "",
-	["Needs level 30: the skill stops at 5 times it."] = "",
+	-- Step 9: Reach level 21
+	["Reach level 21"] = "",
+	["Needs level 21 to pass 100; 150 at level 30."] = "",
 
-	-- Step 10: Pick the Waterlogged Footlockers until 150 · Zoram Strand shore, Ashenvale · Pick Lock: Spellbook (P by default)
+	-- Step 10: Pick the Waterlogged Footlockers until 150 · Lake Everstill, Redridge · Pick Lock: Spellbook (P by default)
+	-- {area:68} Lake Everstill · {spell:1804} Pick Lock
+	-- plural, as words: Waterlogged Footlockers = {object:179487} Waterlogged Footlocker
+	["Pick the Waterlogged Footlockers until 150 · {area:68}, Redridge · {spell:1804}: Spellbook (P by default)"] = "",
+	["Underwater in the lake; deeper ones work from 110."] = "",
+	-- {area:68} Lake Everstill
+	["{area:68}, Redridge"] = "",
+
+	-- Step 11: Pick the Waterlogged Footlockers until 150 · Zoram Strand shore, Ashenvale · Pick Lock: Spellbook (P by default)
 	-- {area:414} Zoram Strand · {zone:1440} Ashenvale · {spell:1804} Pick Lock
 	-- plural, as words: Waterlogged Footlockers = {object:179487} Waterlogged Footlocker
 	["Pick the Waterlogged Footlockers until 150 · {area:414} shore, {zone:1440} · {spell:1804}: Spellbook (P by default)"] = "",
@@ -61,21 +69,21 @@ return {
 	-- {area:414} Zoram Strand · {zone:1440} Ashenvale
 	["{area:414} shore, {zone:1440}"] = "",
 
-	-- Step 11: Reach level 45
-	["Reach level 45"] = "",
-	["Needs level 45: the skill stops at 5 times it."] = "",
+	-- Step 12: Reach level 31
+	["Reach level 31"] = "",
+	["Needs level 31 to pass 150; 225 at level 45."] = "",
 
-	-- Step 12: Pick the Battered Footlockers until 225 · Angor Fortress, Badlands · Pick Lock: Spellbook (P by default)
+	-- Step 13: Pick the Battered Footlockers until 225 · Angor Fortress, Badlands · Pick Lock: Spellbook (P by default)
 	-- {area:338} Angor Fortress · {zone:1418} Badlands · {spell:1804} Pick Lock
 	-- plural, as words: Battered Footlockers = {object:179486} Battered Footlocker
 	["Pick the Battered Footlockers until 225 · {area:338}, {zone:1418} · {spell:1804}: Spellbook (P by default)"] = "",
 	["From 175 Dented ones count too, a point each to 215."] = "",
 
-	-- Step 13: Reach level 60
-	["Reach level 60"] = "",
-	["Needs level 60: the skill stops at 5 times it."] = "",
+	-- Step 14: Reach level 46
+	["Reach level 46"] = "",
+	["Needs level 46 to pass 225; 300 at level 60."] = "",
 
-	-- Step 14: Pick the Dented Footlockers until 300 · The Slag Pit, Searing Gorge or Lost Rigger Cove, Tanaris · Pick Lock: Spellbook (P by default)
+	-- Step 15: Pick the Dented Footlockers until 300 · The Slag Pit, Searing Gorge or Lost Rigger Cove, Tanaris · Pick Lock: Spellbook (P by default)
 	-- {area:1443} The Slag Pit · {zone:1427} Searing Gorge · {area:1336} Lost Rigger Cove · {zone:1446} Tanaris · {spell:1804} Pick Lock
 	-- plural, as words: Dented Footlockers = {object:179492} Dented Footlocker
 	["Pick the Dented Footlockers until 300 · {area:1443}, {zone:1427} or {area:1336}, {zone:1446} · {spell:1804}: Spellbook (P by default)"] = "",

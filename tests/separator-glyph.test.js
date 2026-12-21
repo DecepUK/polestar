@@ -108,6 +108,48 @@ emit({ tip = fs:GetText(), line = added[1], chat = stub.messages[#stub.messages]
 	assert.match(en.chat, new RegExp(`a ${DOT} b$`));
 });
 
+test('#6542: Theme.TipDots switches Turkish tooltip lines to Fira Sans and restores the original font on reuse or clear', () => {
+	const [out] = lua(`
+local tip = CreateFrame("Frame", "TrTip", UIParent)
+tip.NumLines = function() return 2 end
+local l1 = tip:CreateFontString("TrTipTextLeft1", "OVERLAY")
+local l2 = tip:CreateFontString("TrTipTextLeft2", "OVERLAY")
+l1:SetFont("Fonts\\\\FRIZQT__.TTF", 13, "OUTLINE")
+l2:SetFont("Fonts\\\\FRIZQT__.TTF", 11, "")
+l1:SetText("ba\\196\\159lant\\196\\177 \\194\\183 i\\197\\159aretlemek \\194\\183 sa\\196\\159")
+l2:SetText("Plain English line")
+Polestar.Theme.TipDots(tip)
+local trFace, trSize, trFlags = l1:GetFont()
+local trText = l1:GetText()
+local plainFace = (l2:GetFont())
+l1:SetText("Now plain")
+Polestar.Theme.TipDots(tip)
+local reusedFace, reusedSize, reusedFlags = l1:GetFont()
+l1:SetText("\\196\\176\\197\\158\\196\\158 Turkish again")
+Polestar.Theme.TipDots(tip)
+local againFace = (l1:GetFont())
+for _, fn in ipairs(tip.hooks.OnTooltipCleared or {}) do
+	fn(tip)
+end
+local clearedFace = (l1:GetFont())
+emit({
+	trFace = trFace, trSize = trSize, trFlags = trFlags, trText = trText,
+	plainFace = plainFace,
+	reusedFace = reusedFace, reusedSize = reusedSize, reusedFlags = reusedFlags,
+	againFace = againFace, clearedFace = clearedFace,
+})`);
+	assert.match(out.trFace, /FiraSans-Regular\.ttf$/);
+	assert.equal(out.trSize, 13);
+	assert.equal(out.trFlags, 'OUTLINE');
+	assert.equal(out.trText, `bağlantı ${DOT} işaretlemek ${DOT} sağ`);
+	assert.equal(out.plainFace, 'Fonts\\FRIZQT__.TTF');
+	assert.equal(out.reusedFace, 'Fonts\\FRIZQT__.TTF');
+	assert.equal(out.reusedSize, 13);
+	assert.equal(out.reusedFlags, 'OUTLINE');
+	assert.match(out.againFace, /FiraSans-Regular\.ttf$/);
+	assert.equal(out.clearedFace, 'Fonts\\FRIZQT__.TTF');
+});
+
 test('every Polestar tooltip goes through Theme.TipDots before it shows', () => {
 	const out = [];
 	const walk = (dir) => {

@@ -17,14 +17,15 @@ return {
 	["Lower {area:1583}: Halycon's pups"] = "{area:1583} inférieur : les chiots de Halycon",
 	-- {npc:10584} Urok Doomhowl
 	["Halycon's pups are deep in Lower Blackrock Spire (not Upper), beyond {npc:10584}'s ogres: a group dungeon for five, level 55-60. The cage works only on a living pup, and taking damage interrupts it."] = "",
-	-- {area:1583} Blackrock Spire
-	["Lower {area:1583}"] = "{area:1583} inférieur",
+	-- {area:1583} Blackrock Spire · {zone:1428} Burning Steppes
+	["Lower {area:1583} ({zone:1428} entrance)"] = "",
 
 	-- Step 3: Back to Kibler
 	-- {npc:10260} Kibler
 	["Back to {npc:10260}"] = "Retour à {npc:10260}",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
+	-- ["Lower {area:1583}"] = "{area:1583} inférieur",
 	-- ["The pups are in Lower Blackrock Spire (a group of five, level 55-60), not Upper: they run with Halycon, the great worg, deep in the dungeon beyond {npc:10584}'s ogres. Use the cage on a living {npc:10221} before the pack is dead. Taking damage interrupts the cast, so let the tank hold the pups and cage one from the side. A rogue or druid can sneak in, cage a pup from a corner, then vanish."] = "Les chiots sont dans le Pic Rochenoire inférieur (un groupe de cinq, niveau 55-60), pas dans le supérieur : ils accompagnent Halycon, la grande worg, au fond du donjon, au-delà des ogres de {npc:10584}. Utilisez la cage sur un {npc:10221} vivant avant que la meute soit morte. Les dégâts subis interrompent l'incantation : laissez le tank retenir les chiots et capturez-en un par le côté. Un voleur ou un druide peut se faufiler, capturer un chiot depuis un coin, puis disparaître.",
 	-- ["Upper {area:1583}"] = "{area:1583} supérieur",
 	-- ["Upper {area:1583} is a raid group of up to ten, level 58-60. Use {npc:10260}'s cage on a {npc:10221} (Halycon's den) to get the {item:12263}."] = "{area:1583} supérieur est un raid jusqu'à dix joueurs, niveau 58-60. Utilisez la cage de {npc:10260} sur un {npc:10221} (repaire de Halycon) pour obtenir le {item:12263}.",

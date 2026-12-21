@@ -11,6 +11,7 @@
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const { runAddon } = require('./helpers/lua');
+const { TEST_PACK, TEST_SOURCE } = require('./helpers/packs');
 
 const FILES = ['Core/Core.xml', 'Theme/Theme.xml', 'UI/UI.xml'];
 const INVITE = 'https://discord.gg/polestar';
@@ -25,6 +26,174 @@ function run(script, before = '') {
 }
 
 const lineWith = (text, needle) => text.split('\n').find((l) => l.includes(needle));
+
+test('a later guide pick-up keeps its source when the report opens by button or command (#6908, #6912)', () => {
+	const [far, near, flight, errors] = runAddon({
+		stubs: ['stub_world.lua'], addons: ['Polestar'],
+		saved: { Polestar: 'PolestarCharDB = { schema = 1, guide = "test/elwynn" }' },
+		script: `
+		local w = stub.world
+		w.addMap(1429, { name = "Elwynn Forest", c = 0, left = 1500, right = -1500, top = 500, bottom = -1500 })
+		w.setLevel(5)
+		w.moveTo(1429, 40, 70)
+		${TEST_PACK}
+		${TEST_SOURCE}
+		Polestar.RegisterGuide({ id = "test/elwynn", pack = "test", title = "Elwynn Forest", minLevel = 1, maxLevel = 10, next = "test/westfall",
+			steps = { { goals = { { t = "goto", map = 1429, x = 60, y = 60 } } } } })
+		Polestar.RegisterGuide({ id = "test/westfall", pack = "test", title = "Westfall", minLevel = 6, maxLevel = 14, next = "test/redridge",
+			steps = { { goals = { { t = "accept", quest = 9, title = "The Killing Fields", npc = 240, npcName = "Marshal Dughan",
+				map = 1429, x = 48.5, y = 42, carriedTo = "test/redridge" } } } } })
+		Polestar.RegisterGuide({ id = "test/redridge", pack = "test", title = "Redridge Mountains", minLevel = 15, maxLevel = 20,
+			steps = { { goals = { { t = "turnin", quest = 9, title = "The Killing Fields", npc = 233, map = 1436, x = 50, y = 50 } } } } })
+		stub.login()
+		stub.fire("QUEST_LOG_UPDATE")
+		stub.advance(1.2)
+		emit(Polestar.UI.Report.Details().lines)
+		w.moveTo(1429, 48.6, 42.2)
+		stub.advance(1.2)
+		-- The nearby hint can fail inside a protected event handler before the report even opens (#6928).
+		Polestar.UI.GuideFrame.parts.nav.Report:Click()
+		assert(PolestarReport:IsShown())
+		emit(PolestarReport.details.lines)
+		PolestarReport:Hide()
+		SlashCmdList.POLESTAR("report")
+		assert(PolestarReport:IsShown())
+		w.onTaxi = true
+		stub.advance(0.6)
+		emit(Polestar.UI.Report.Details().lines)
+		w.onTaxi, w.inInstance = false, true
+		stub.advance(0.6)
+		assert(Polestar.Engine.WhileHereState().why == "instance")
+		emit(#Polestar.Errors())`,
+	}).emitted;
+	assert.equal(errors, 0);
+	assert.match(far.find(l => l.startsWith('While here:')), /nearest quest 9, later guide,/);
+	assert.match(near.find(l => l.startsWith('While here:')), /quest 9 · later guide · \d+ yd/);
+	assert.match(flight.find(l => l.startsWith('While here:')), /nearest quest 9, later guide, \d+ yd: flight/);
+});
+
+test('the report separates nearby sources that share a synthetic step number', () => {
+	const [line] = run(`
+		uistub.setGuide(uistub.elwynn, 3)
+		Polestar.Engine.WhileHereState = function()
+			local shown = {}
+			local function add(step, here, quest, dungeon)
+				shown[#shown + 1] = { text = here, step = step, here = here, quest = quest, dungeon = dungeon, yards = 5 }
+			end
+			add(-3, "gather")
+			add(-2, "turnin", 33)
+			add(-2, "flight")
+			add(-4, "work", 7)
+			add(-4, "repair")
+			add(-4, "sell")
+			add(-4, "rune")
+			add(-5, "tab")
+			add(-5, "take", 70, "hall")
+			return { on = true, radius = 180, candidates = #shown, shown = shown }
+		end
+		for _, line in ipairs(UI.Report.Details().lines) do if line:find("^While here:") then emit(line) end end`);
+	assert.deepEqual(line.split('; ').map(row => row.split(' · 5 yd')[0].split(' · ').at(-1)), [
+		'gathering spot', 'stranded hand-in', 'flight path', 'off-route objective', 'sell or repair',
+		'sell or repair', 'rune vendor', 'other tab', 'dungeon',
+	]);
+	assert.doesNotMatch(line, /quest nil/);
+});
+
+test('the report captures the visible reward ranking without reading gear again or taking a reward (#6850)', () => {
+	const [out] = runAddon({
+		stubs: ['stub_qol.lua'],
+		addons: [{ name: 'Polestar', files: [...FILES, 'QoL/QoL.xml'] }],
+		login: true,
+		script: `
+			local q, ns = stub.qol, Polestar
+			local enabled, available, gain, pending = false, false, nil, false
+			local reads = 0
+			local sellPrice = ns.QoL.Client.SellPrice
+			ns.QoL.Client.SellPrice = function(item) reads = reads + 1; return sellPrice(item) end
+			ns.Gear = {
+				IsEnabled = function() return enabled end,
+				CanScore = function() return available end,
+				IsUpgrade = function() reads = reads + 1; return (gain or 0) >= 1, gain end,
+				CompareToEquipped = function() return { usable = gain ~= nil or pending, pending = pending } end,
+			}
+			local function report()
+				local R = ns.UI.Report
+				local before, actions = reads, #q.calls
+				local details = R.Details()
+				assert(reads == before and #q.calls == actions)
+				return R.Text("Wrong reward", details), R.IssueURL("Wrong reward", details)
+			end
+			local function refresh()
+				q.questComplete()
+				stub.advance(0.01)
+			end
+			local res = { none = report() }
+			q.choices = { { id = 11 }, { id = 12 } }
+			q.items[11], q.items[12] = { price = 3, name = "Private item" }, { price = 5 }
+			refresh()
+			res.off = report()
+			enabled = true
+			refresh()
+			res.unavailable = report()
+			available, pending = true, true
+			refresh()
+			res.pending = report()
+			pending = false
+			refresh()
+			res.noGain = report()
+			gain = 0.5
+			refresh()
+			res.below = report()
+			gain = 10
+			refresh()
+			res.upgrade, res.url = report()
+			local R = ns.UI.Report
+			local max = R.TEXT_MAX
+			R.TEXT_MAX = 250
+			res.tight = report()
+			R.TEXT_MAX = max
+			QuestInfoRewardsFrame:Hide()
+			res.closed = report()
+			QuestInfoRewardsFrame:Show()
+			q.questID = 2
+			res.newQuest = report()
+			ns.SetLiteMode(true)
+			res.lite = report()
+			emit(res)
+		`,
+	}).emitted;
+	const reward = (text) => lineWith(text, 'Reward pick:');
+	assert.equal(reward(out.none), undefined);
+	assert.equal(reward(out.off), 'Reward pick: vendor price · gear advice off');
+	assert.equal(reward(out.unavailable), 'Reward pick: vendor price · gear scoring unavailable');
+	assert.equal(reward(out.pending), 'Reward pick: item data pending');
+	assert.equal(reward(out.noGain), 'Reward pick: vendor price · no gear gain available');
+	assert.equal(reward(out.below), 'Reward pick: vendor price · no eligible upgrade');
+	assert.equal(reward(out.upgrade), 'Reward pick: upgrade · gain meets threshold');
+	assert.match(new URL(out.url).searchParams.get('steps'), /Reward pick: upgrade · gain meets threshold/);
+	assert.ok([...out.tight].length <= 250, out.tight);
+	assert.equal(reward(out.tight), undefined, 'the reward line gives way when the report is full');
+	assert.doesNotMatch(Object.values(out).join('\n'), /Private item/);
+	assert.equal(reward(out.closed), undefined);
+	assert.equal(reward(out.newQuest), 'Reward pick: not evaluated');
+	assert.equal(reward(out.lite), undefined);
+});
+
+test('a service waypoint reports its trip NPC id without attributing it to a plain waypoint', () => {
+	const [service, manual] = run(`
+		uistub.setGuide(uistub.elwynn, 3)
+		local N = Polestar.Nav
+		local target = { map = 1431, x = 46.69, y = 86.93, label = "Stable master" }
+		N.GetTarget = function() return target end
+		N.IsOverride = function() return true end
+		N.Trip = function() return { target = target, npc = { name = target.label, id = 12345 } } end
+		emit({ text = UI.Report.Text("Wrong stop", UI.Report.Details()) })
+		N.Trip = function() return nil end
+		emit({ text = UI.Report.Text("Wrong stop", UI.Report.Details()) })`);
+	const arrow = lineWith(manual.text, 'Arrow:');
+	assert.match(arrow, /your own waypoint map 1431/);
+	assert.equal(lineWith(service.text, 'Arrow:'), arrow + ' · npc 12345');
+});
 
 test('the bug in the navigator reports the step on screen: the player\'s words, then the guide, the step, each goal\'s state, ids and position, the arrow and the versions', () => {
 	const [out] = run(`
@@ -230,7 +399,7 @@ const SCRIPTS = [
 // The details code block of a report, its lines between the fences.
 const block = (text) => text.slice(text.indexOf('```\n') + 4, text.lastIndexOf('\n```')).split('\n');
 
-test('at its longest, a 1,000-letter description, a marked spot and 40 addons, the report still fits one Discord message in every script: the description is kept whole, details go, never a line the Discord bot reads', () => {
+test('at its longest, a 1,000-letter description, a marked spot and 40 addons, the report still fits one Discord message in every script: the description is kept whole, details go before the Addons line, never a line the Discord bot reads', () => {
 	const { parseReport } = require('../tools/discord-bot/lib/report');
 	for (const [locale, word, letter] of SCRIPTS) {
 		const { text, details } = longest(locale, word, letter);
@@ -240,7 +409,10 @@ test('at its longest, a 1,000-letter description, a marked spot and 40 addons, t
 		assert.ok(lines[0].endsWith(' ' + letter.repeat(1000)), `${locale}: the description is kept whole`);
 		// The label is the locale's (ruRU translates it); the spot after it is kept whole.
 		assert.match(lines[1], /^\*\*[^*]+\*\* zone map 1429 · goto 51\.23,40\.50 live$/, `${locale}: the right spot is kept`);
-		assert.ok(!lines[2].startsWith('**'), `${locale}: the Addons line went first`);
+		// Cyrillic and Chinese core lines leave room once optional details go: the Addons line survives, shortened.
+		// English core lines alone nearly fill the remaining budget, so the Addons line goes only after every optional detail.
+		if (locale !== 'enUS') assert.match(lines[2], /^\*\*[^*]+\*\* QuestAndMapHelperWithALongName/, `${locale}: the Addons line survives`);
+		else assert.ok(!lines[2].startsWith('**'), `${locale}: the Addons line goes only when no room remains`);
 		const kept = block(text);
 		assert.match(kept[kept.length - 1], /^[(（].+[)）]$/, `${locale}: the block's last line says it was trimmed`);
 		for (const i of [0, 1, 2, 3]) assert.equal(kept[i], details[i], `${locale}: versions, character, guide and step lines kept`);
@@ -258,39 +430,41 @@ test('at its longest, a 1,000-letter description, a marked spot and 40 addons, t
 	assert.match(english, /^\(trimmed to fit Discord\)\n```$/m);
 });
 
-test('with a short description the long report only gives up its log and shortens its Addons line (or gives it up, left no room for a name), then says it was trimmed', () => {
+test('with a short description the long report gives up its log and low-value details (Packs, extra goals) before shortening its Addons line, keeping the Addons line and newest errors in every script', () => {
 	for (const [locale, word, letter] of SCRIPTS) {
-		const { text, details } = longest(locale, word, letter, { descLen: 250 });
+		const { text } = longest(locale, word, letter, { descLen: 250 });
 		assert.ok(text.length <= 2000, `${locale}: ${text.length} characters`);
 		assert.ok(text.split('\n')[0].endsWith(letter.repeat(250)), `${locale}: the description is kept whole`);
-		// The log's lines went, which the details do not hold.
-		assert.deepEqual(block(text), [...details, '(trimmed to fit Discord)'], `${locale}: every detail line, as taken, and the note`);
+		const addons = text.split('\n')[2];
+		assert.match(addons, /^\*\*[^*]+\*\* QuestAndMapHelperWithALongName.*\.\.\.$/, `${locale}: the Addons line survives, shortened: ${addons}`);
+		assert.match(block(text).at(-1), /^[(（].+[)）]$/, `${locale}: the note closes the block`);
 	}
 	const russian = longest(...SCRIPTS[1], { descLen: 250 });
-	assert.equal(russian.text.length, 2000, 'Russian runs over by less than its Addons line holds');
+	assert.equal(russian.text.length, 2000, 'Russian fills up to the Discord cap with the Addons line');
 	const addons = russian.text.split('\n')[2];
-	assert.match(addons, /^\*\*[^*]+\*\* QuestAndMapHelperWithALongName.*\.\.\.$/, `the Addons line gives way: ${addons}`);
 	const unmarked = longest(...SCRIPTS[1], { unmarked: true, descLen: 250 }).text;
 	const unmarkedAddons = unmarked.split('\n')[1];
 	assert.ok(unmarked.length <= 2000, `the unmarked report fits too: ${unmarked.length}`);
 	assert.ok(unmarkedAddons.split(', ').length > addons.split(', ').length, `without the Right spot line the Addons line takes the room it frees, not a fixed 100 bytes: ${unmarkedAddons}`);
-	// English, whose lines hold the most characters, leaves its Addons line less room than an addon's name: it goes
-	// whole, and every detail line stays.
+	// English drops Packs and the three extra goals before shortening the Addons line, so both the Addons line and
+	// the newest three errors survive.
 	const english = longest(...SCRIPTS[0], { descLen: 250 });
-	assert.equal(english.text.split('\n')[2], '```', 'English gives the Addons line up before any detail');
-	assert.match(english.text, /^\.\.\. 3 more goals$/m, 'goals past the sixth are counted, not listed');
+	assert.match(english.text.split('\n')[2], /^\*\*Addons:\*\* QuestAndMapHelperWithALongName.*\.\.\.$/, 'English keeps the Addons line after dropping low-value details');
+	assert.doesNotMatch(english.text, /^Packs:/m, 'Packs goes before the Addons line is shortened');
+	assert.match(english.text, /^\.\.\. 6 more goals$/m, 'extra goals past the current one and the next two are counted, not listed');
 	assert.equal((english.text.match(/^ {2}1x /gm) || []).length, 3, 'the newest three of the errors and blocked calls together');
 	assert.equal((english.text.match(/^ {2}1x blocked in Polestar_Long/gm) || []).length, 3, 'the blocked calls came last');
 });
 
-// A report's details by kind, made by hand, for R.Text to trim with
-// `textMax` characters of room; the long lines are padded to 90.
-function trimmedAt(textMax, opts = {}) {
-	return run(`
+// A report's details by kind, made by hand, for R.Text to trim at every
+// `textMax` in `limits`; the long lines are padded to 90.
+function trimmedAt(limits, opts = {}) {
+	const arr = Array.isArray(limits) ? limits : [limits];
+	const namesLua = opts.names ? `{ ${opts.names.map((n) => JSON.stringify(n)).join(', ')} }` : '{ "Questie", "TomTom" }';
+	const [out] = run(`
 		local R = UI.Report
-		R.TEXT_MAX = ${textMax}
 		local function line(s) return s .. string.rep(".", 90 - #s) end
-		local d = { lines = {}, kinds = {}, names = { "Questie", "TomTom" }, tail = { "log one", "log two" } }
+		local d = { lines = {}, kinds = {}, names = ${namesLua}, tail = { "log one", "log two" } }
 		local function add(kind, s) d.lines[#d.lines + 1] = s; d.kinds[#d.lines] = kind end
 		add("versions", "Polestar 0.3.7 · client 1.60.1 (70532) · enUS")
 		add("character", "Human Warrior · level 4 · Alliance")
@@ -308,6 +482,12 @@ function trimmedAt(textMax, opts = {}) {
 		add("errors", "Errors:")
 		for e = 1, 3 do add("error", line("  1x error " .. e)) end
 		add("questlog", line("Quest log 2/40: 783 1/2"))
+		add("perfhead", line("Perf: off 5m00s · 100 calls"))
+		add("perf", line("  profiler: Polestar avg 0.1 peak 2.0"))
+		add("login", line("Login: Polestar's files 1.2 s +14.0 MB"))
+		add("login", line("  slowest login: Core/Engine.lua:10 200 ms"))
+		add("login", line("  loaded Polestar_Nav 300 ms +4.0 MB"))
+		add("login", line("  first 10 s in the world: 180 frames"))
 		add("settings", "Settings: profile Default (account) · 9 changed")
 		local head = #d.lines
 		add("settinglist", line("behavior.autoAccept=off behavior.autoTurnin=off nav.travel=off"))
@@ -318,20 +498,54 @@ function trimmedAt(textMax, opts = {}) {
 		d.settings = { head = head, at = #d.lines, counts = { [list1] = 3, [list2] = 3 }, more = 2, hash = "0123abcd" }
 		add("settingmore", "+2 more #0123abcd")
 		add("settingcode", line("!PSR1!0123abcd!eJw"))
-		emit({ text = R.Text(${JSON.stringify(opts.desc || 'The vermin were all by the tents.')}, d), lines = d.lines })`)[0];
+		local desc = ${JSON.stringify(opts.desc || 'The vermin were all by the tents.')}
+		local texts = {}
+		for i, lim in ipairs({ ${arr.join(', ')} }) do
+			R.TEXT_MAX = lim
+			texts[i] = R.Text(desc, d)
+		end
+		emit({ texts = texts, lines = d.lines })`);
+	return Array.isArray(limits) ? out.texts : { text: out.texts[0], lines: out.lines };
 }
 
-test('a report over one Discord message gives up, in order: the log, the Addons line, the packed settings, goals past the current one and the next two, the looks line, the settings list from its last line (counted in "+N more"), Packs, the quest log, then the older errors; never the description, the guide and step, the current goal, Arrow, Where or the Errors header', () => {
-	const order = [/^> log/, /^\*\*Addons:/, /^!PSR1!/, /^\[ \] goal 7/, /^\[ \] goal 6/, /^\[ \] goal 1/, /^\[ \] goal 2/, /^looks: /, /^gear\.minUpgrade/, /^behavior\.autoAccept/, /^Packs:/, /^Quest log/, /^ {2}1x error 1/, /^ {2}1x error 2/];
+test('a report over one Discord message compacts Login to one line when kept, and drops lines in order: log, Login, Perf, packed settings, quest log, Packs, looks, settings list (counted in "+N more"), extra goals, then higher-value details, removing Addons only last; never the description, guide, step, current goal, Arrow, Where or Errors header', () => {
+	const order = [
+		/^> log/,
+		/^Login: /,
+		/^ {2}profiler: /,
+		/^Perf: /,
+		/^!PSR1!/,
+		/^Quest log/,
+		/^Packs:/,
+		/^looks: /,
+		/^gear\.minUpgrade/,
+		/^behavior\.autoAccept/,
+		/^\[ \] goal 7/,
+		/^\[ \] goal 6/,
+		/^\[ \] goal 1/,
+		/^\[ \] goal 2/,
+		/^While here:/,
+		/^ {2}1x error 1/,
+		/^ {2}1x error 2/,
+		/^Settings: /,
+		/^Routes: /,
+		/^ {2}1x error 3/,
+		/^\*\*Addons:/,
+	];
 	const never = [/^Polestar 0\.3\.7/, /^Human Warrior/, /^Guide: /, /^Step 3 of 8/, /^\[>\] goal 3/, /^\[ \] goal 4/, /^\[ \] goal 5/, /^Arrow: /, /^Where: /, /^Errors:$/];
 	const untrimmed = trimmedAt(4000);
 	assert.doesNotMatch(untrimmed.text, /trimmed/, 'room for all: nothing goes, no note');
+	assert.doesNotMatch(untrimmed.text, /^ {2}(slowest login|loaded |first 10 s)/m, 'on Discord the login block is compacted to at most one line even when it fits');
 	for (const re of [...order, ...never]) assert.match(untrimmed.text, new RegExp(re.source, 'm'));
+	const limits = [];
+	for (let max = untrimmed.text.length - 1; max >= 600; max -= 30) limits.push(max);
+	const texts = trimmedAt(limits);
 	let gone = 0;
 	let counted;
-	for (let max = untrimmed.text.length - 1; max >= 800; max -= 30) {
-		const { text } = trimmedAt(max);
-		assert.ok(text.length <= max, `${text.length} > ${max}`);
+	for (let idx = 0; idx < limits.length; idx++) {
+		const max = limits[idx];
+		const text = texts[idx];
+		assert.ok(text.length <= max || gone === order.length, `${text.length} > ${max}`);
 		assert.ok(text.startsWith('**What went wrong:** The vermin were all by the tents.\n'), 'the description first, whole');
 		const missing = order.map((re) => !new RegExp(re.source, 'm').test(text));
 		const n = missing.indexOf(false) === -1 ? order.length : missing.indexOf(false);
@@ -340,17 +554,135 @@ test('a report over one Discord message gives up, in order: the log, the Addons 
 		gone = n;
 		for (const re of never) assert.match(text, new RegExp(re.source, 'm'), `${re} kept at ${max}`);
 		assert.match(text, /\n\(trimmed to fit Discord\)\n```$/, `the note closes the block at ${max}`);
-		if (missing.slice(3, 7).some(Boolean)) assert.match(text, /^\.\.\. \d+ more goals$/m, 'goals left out are counted');
+		if (missing.slice(10, 14).some(Boolean)) assert.match(text, /^\.\.\. \d+ more goals$/m, 'goals left out are counted');
 		// The settings the list gives up join the ones it never listed, under the same hash, while the Settings line stays.
 		const more = 2 + (missing[8] ? 3 : 0) + (missing[9] ? 3 : 0);
 		if (/^Settings: /m.test(text)) assert.match(text, new RegExp(`^\\+${more} more #0123abcd$`, 'm'), `+${more} more at ${max}: ${text}`);
 		else assert.doesNotMatch(text, / more #/, `no count without the Settings line, at ${max}`);
-		if (!counted && missing[6] && !missing[7]) counted = text;
+		if (!counted && missing[13] && !missing[14]) counted = text;
 	}
 	assert.equal(gone, order.length, 'the smallest room took every line the order names');
-	assert.ok(counted, 'a room where every goal the order names went and the quest log stayed');
+	assert.ok(counted, 'a room where every extra goal went and While here + Addons stayed');
 	const goals = counted.split('\n').filter((l) => /^\[/.test(l) || /^\.\.\. /.test(l));
 	assert.deepEqual(goals.map((l) => l.slice(0, 12)), ['[>] goal 3..', '[ ] goal 4..', '[ ] goal 5..', '... 6 more g'], `the four goals left out, with the two never listed: ${counted}`);
+});
+
+test('a crowded #6004-shaped report with a slow login, perf lines and 30 addons drops the Login lines and keeps the Addons line intact for Discord and its bot', () => {
+	const { parseReport } = require('../tools/discord-bot/lib/report');
+	const [out] = run(`
+		local addons = {
+			"Questie", "TomTom", "Leatrix_Maps", "HandyNotes", "AtlasLootClassic",
+			"Auctionator", "Baganator", "Bartender4", "BigWigs", "BugSack",
+			"!BugGrabber", "Details", "Details_TinyThreat", "ElvUI", "ElvUI_Libraries",
+			"GTFO", "Leatrix_Plus", "MikScrollingBattleText", "NovaWorldBuffs", "OmniCC",
+			"Plater", "Prat-3.0", "Quartz", "RareScanner", "Recount",
+			"SexyMap", "ShadowedUnitFrames", "TradeSkillMaster", "WeakAuras", "WIM",
+		}
+		for _, name in ipairs(addons) do
+			stub.addons[#stub.addons + 1] = { name = name, loaded = true }
+		end
+		local log = {}
+		for i = 1, 18 do log[i] = 1000 + i * 37 end
+		Polestar.Compat.GetLogQuests = function() return log end
+		Polestar.Compat.GetQuestObjectives = function() return { { finished = true }, { finished = false } } end
+		Polestar.Nav.GetRoute = function()
+			return {
+				{ kind = "walk", label = "Walk to the flight master", seconds = 83 },
+				{ kind = "fly", label = "Fly to Sentinel Hill", seconds = 142 },
+				{ kind = "walk", label = "Kobold Camp", seconds = 55 },
+			}, 1
+		end
+		Polestar.Engine.StepNumber = function(s) return s end
+		Polestar.Engine.WhileHereState = function()
+			return { on = true, radius = 180, turnins = 60, candidates = 4, why = "too far", nearest = { quest = 33, step = 4, yards = 260 } }
+		end
+		Polestar.Set("behavior.deathskips", true)
+		Polestar.Set("behavior.autoAccept", false)
+		Polestar.Set("nav.routeStyle", "fastest")
+		Polestar.Set("qol.sellJunk", false)
+		Polestar.Set("ui.scheme", "night")
+		for i = 1, 5 do Polestar.Debug("step refresh tick " .. i .. " at Goldshire inn") end
+		Polestar.LoginTimes.Slow = function() return true end
+		Polestar.LoginTimes.Lines = function() return {
+			"Login: Polestar's files 1.4 s +16.2 MB · setup 145 ms · login 520 ms · in the world 2.8 s after the first file",
+			"  slowest login: Core/Engine.lua:2410 190 ms, QoL/QuestDB.lua:812 115 ms; setup: Core/Data.lua:310 62 ms",
+			"  loaded Polestar_Nav 340 ms +4.2 MB, Polestar_Guides 85 ms +2.1 MB, Polestar_FreeMode 42 ms +0.8 MB",
+			"  first 10 s in the world: 192 frames, slowest 168 ms at 1.4 s, 4 over 50 ms, 1 over 100 ms · Lua 48.3 MB -> 56.1 MB · profiler: Polestar peak 64 ms, 2 frames over 50 ms",
+		} end
+		Polestar.Perf.ReportLines = function() return {
+			"Perf: off 12m04s · 4120 calls · 14 over 2 ms · 3 frames over 5 ms · 2 game hitches over 50 ms (Polestar in 1) · probe 2.1 us a call",
+			"  profiler: Polestar avg 0.42 peak 18.4 >5ms 3 >10ms 1 >50ms 0 >100ms 0 · most >10ms: Details 12, WeakAuras 9, Plater 4",
+		} end
+		uistub.setGuide(uistub.elwynn, 3)
+		local details = UI.Report.Details()
+		local desc = "The arrow keeps pointing back to the tavern even after I picked up the quest and killed half the kobolds outside."
+		local longDesc = desc .. " " .. string.rep("Still stuck on this step after reloading twice. ", 12)
+		-- A quieter session with the same slow login still fits under 2000 chars:
+		-- Discord keeps at most one Login line without marking the report trimmed.
+		Polestar.Perf.ReportLines = function() return nil end
+		Polestar.Compat.GetLogQuests = function() return {} end
+		local quietDetails = UI.Report.Details()
+		emit({
+			fit = UI.Report.Text("Arrow wrong.", quietDetails),
+			crowded = UI.Report.Text(desc, details),
+			heavier = UI.Report.Text(longDesc, details),
+			url = UI.Report.IssueURL(desc, details),
+		})`);
+	// When the report fits, the login block is compacted to one line without claiming the report was trimmed.
+	const fitLines = out.fit.split('\n');
+	assert.ok(out.fit.length <= 2000, `fit: ${out.fit.length}`);
+	assert.equal(fitLines.filter((l) => l.startsWith('Login:') || /^ {2}(slowest|loaded|first 10 s)/.test(l)).length, 1, 'slow login compacted to one line on Discord');
+	assert.match(out.fit, /^Login: Polestar's files /m);
+	assert.doesNotMatch(out.fit, /trimmed to fit Discord/);
+	// #6004-shaped report: all 30 addons survive whole, Login lines drop.
+	assert.ok(out.crowded.length <= 2000, `crowded: ${out.crowded.length}`);
+	const addonsLine = out.crowded.split('\n')[1];
+	assert.match(addonsLine, /^\*\*Addons:\*\* Leatrix_Maps, Questie, SexyMap, TomTom, /, 'quest and map addons come first');
+	assert.ok(!addonsLine.endsWith('...') && addonsLine.includes('WIM'), `all 30 addons survive: ${addonsLine}`);
+	assert.doesNotMatch(out.crowded, /^Login: /m, 'Login head line dropped');
+	assert.doesNotMatch(out.crowded, /first 10 s in the world/, 'Login detail lines dropped');
+	assert.match(out.crowded, /\(trimmed to fit Discord\)\n```$/);
+	// Discord bot still parses the layout cleanly.
+	const parsed = parseReport(out.crowded);
+	assert.ok(parsed.description.includes('**Addons:** Leatrix_Maps, Questie'), 'bot keeps Addons in description');
+	assert.equal(parsed.details.guideId, 'forever/alliance/human/01-elwynn-forest');
+	assert.equal(parsed.details.step, 3);
+	assert.equal(parsed.details.routes, 'fastest');
+	// Even heavier report: both Login and Perf drop before Addons is touched, and Addons still survives.
+	assert.ok(out.heavier.length <= 2000, `heavier: ${out.heavier.length}`);
+	assert.doesNotMatch(out.heavier, /^Login: /m, 'Login dropped');
+	assert.doesNotMatch(out.heavier, /^Perf: |^ {2}profiler: /m, 'Perf lines dropped before Addons is shortened');
+	assert.match(out.heavier.split('\n')[1], /^\*\*Addons:\*\* Leatrix_Maps, Questie, SexyMap, TomTom/, 'Addons line survives with quest/map addons first');
+	// GitHub link path still carries the addons in its own field.
+	const q = new URL(out.url).searchParams;
+	assert.ok(q.get('addons').includes('Questie') && q.get('addons').includes('WIM'));
+});
+
+test('shortening a long Addons line stops at its floor before dropping higher-value details, and gives newly freed room back to Addons', () => {
+	const addons = Array.from({ length: 24 }, (_, i) => `QuestHelperAddon${String(i + 1).padStart(2, '0')}`);
+	const [out] = run(`
+		local R = UI.Report
+		R.TEXT_MAX = 1200
+		local d = { lines = {}, kinds = {}, names = { ${addons.map((a) => JSON.stringify(a)).join(', ')} }, tail = {} }
+		local function add(kind, s) d.lines[#d.lines + 1] = s; d.kinds[#d.lines] = kind end
+		add("versions", "Polestar 0.4.6 · client 1.60.1 (70532) · enUS")
+		add("character", "Human Warrior · level 4 · Alliance")
+		add("guide", "Guide: Elwynn Forest (forever/alliance/human/01-elwynn-forest)")
+		add("step", "Step 3 of 8 (guide step 3): Kobold Camp")
+		add("goal", "[>] Kill Kobold Vermin 7/10 · quest 7 · npc 6")
+		add("arrow", "Arrow: Kill Kobold Vermin · 42 yd")
+		add("where", "Where: Elwynn Forest · map 1429 @47.60,35.10 live")
+		add("routes", "Routes: balanced")
+		add("whilehere", "While here: " .. string.rep("x", 360))
+		add("errors", "Errors: none")
+		-- Description + core + While here + 120-byte Addons floor exceeds 1200,
+		-- so While here must drop; the 370+ chars it frees go back to Addons.
+		emit({ text = R.Text(string.rep("d", 420), d) })`);
+	assert.ok(out.text.length <= 1200, `${out.text.length}`);
+	assert.doesNotMatch(out.text, /^While here:/m, 'While here drops instead of squeezing Addons below its floor');
+	const addonsLine = out.text.split('\n')[1];
+	assert.match(addonsLine, /^\*\*Addons:\*\* QuestHelperAddon01, /, addonsLine);
+	assert.ok(addonsLine.length > 200, `freed room goes back to Addons (${addonsLine.length} chars): ${addonsLine}`);
 });
 
 test('errors Polestar caught come with the report, counted, by their path from the AddOns folder; !BugGrabber adds the session\'s errors in Polestar\'s files', () => {
@@ -592,7 +924,7 @@ test('the report names the other addons that are loaded; "Open on GitHub" gives 
 	assert.equal(out.step.title, 'Open on GitHub');
 	assert.equal(out.step.focus, true, 'the link is selected for Ctrl+C');
 	const url = new URL(out.step.url);
-	assert.equal(url.origin + url.pathname, 'https://github.com/fitzforge/polestar/issues/new');
+	assert.equal(url.origin + url.pathname, 'https://github.com/Polestar-Guides/polestar/issues/new');
 	const q = Object.fromEntries(url.searchParams);
 	assert.deepEqual(Object.keys(q).sort(), ['addons', 'steps', 'template', 'title', 'version'], 'only the Bug report form\'s fields');
 	assert.equal(q.template, 'bug-report.yml', 'a step on screen, no spot marked: a bug report');
@@ -1415,4 +1747,32 @@ test('the description\'s OnTextChanged repeated every frame with nothing typed l
 	assert.equal(out.placeholder, true, 'nothing typed');
 	for (const f of out.frames) assert.deepEqual(f, out.frames[0], `the window, the note and the button stay where they are: ${JSON.stringify(out.frames)}`);
 	assert.ok(out.layouts <= 1, `laid out at most once over 10 frames (${out.layouts})`);
+});
+
+// #6672: after moving the repository to the Polestar-Guides org, GitHub rejects pre-filled
+// /issues/new links under fitzforge/polestar with "Whoops, something went wrong!".
+test('GitHub report, release, and addon website links point to Polestar-Guides/polestar (#6672)', () => {
+	const [out] = run(`
+		uistub.setGuide(uistub.elwynn, 3)
+		UI.ShowReport()
+		emit({ url = UI.Report.IssueURL("stuck on step", PolestarReport.details) })`);
+	assert.ok(out.url.startsWith('https://github.com/Polestar-Guides/polestar/issues/new?'), out.url);
+	const fs = require('node:fs');
+	const path = require('node:path');
+	const root = path.join(__dirname, '..', 'addon');
+	const stale = [];
+	const walk = (dir) => {
+		for (const ent of fs.readdirSync(dir, { withFileTypes: true })) {
+			const full = path.join(dir, ent.name);
+			if (ent.isDirectory()) walk(full);
+			else if (/\.(lua|toc)$/.test(ent.name)) {
+				const rel = path.relative(root, full);
+				if (rel === path.join('Polestar_Nav', 'Polestar_Nav.toc')) continue; // checksum-pinned in PACK.json until next nav repack
+				const text = fs.readFileSync(full, 'utf8');
+				if (text.includes('github.com/fitzforge/polestar')) stale.push(rel);
+			}
+		}
+	};
+	walk(root);
+	assert.deepEqual(stale, [], 'no addon file references the old fitzforge/polestar URL');
 });

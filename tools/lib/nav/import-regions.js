@@ -1,5 +1,5 @@
 'use strict';
-// node tools/lib/nav/import-regions.js <derived AddOns folder> <output AddOns folder>
+// node tools/lib/nav/import-regions.js <derived AddOns folder> <output AddOns folder> [lift grid]
 // Import the reviewed, already baked 70532 walking maps, never client archives, player files or addon code.
 // Input pins cover the forge nav pack after the reviewed occupied_floor cluster rebuilds (forge-nav/examples)
 // and the three derived terminal-mask sidecars. PACK.json records the manifest before the rebuild as well.
@@ -10,12 +10,14 @@ const assert = require('node:assert/strict');
 const crypto = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');
+const { liftWalks } = require('./lift-walks');
+const { passageField } = require('./passage-field');
 
 const sha = bytes => crypto.createHash('sha256').update(bytes).digest('hex');
 const hash = (key, bytes) => key.endsWith('.toc')
 	? sha(bytes.toString('utf8').split('\n').filter(l => !/^## (?:Version|(?:Title|Notes)(?:-[a-z]{2}[A-Z]{2})?):/.test(l)).join('\n'))
 	: sha(bytes);
-const inputManifest = 'd2492c4a3b5edca7e00db8bd5d3bf2f24d0c264c933659c26e09ae3005924fc7';
+const inputManifest = 'ef17364938d1816b51f71942fb02fc5d29ec391c40dc63dcd436d71966430d8c';
 const terminal = {
 	0: '38288a037e6fb2397f1cd26f36cd9f8bfa74a743508c3408e12db62ff40cff7a',
 	1: '823b7365bf07629fc79c187decf2921f18e6dd518255b9ad1266d5814e842a75',
@@ -32,9 +34,21 @@ function literal(bytes) {
 	// Match forge-nav's zlib_literals; the remaining bytes are valid Lua 5.1 string contents as-is.
 	return bytes.toString('latin1').replace(/[\x00\n\r\x1a"\\]/g, s => `\\${String(s.charCodeAt(0)).padStart(3, '0')}`);
 }
-function importRegions(source, dest) {
+function importRegions(source, dest, grid) {
 	assert.notEqual(fs.realpathSync(source), fs.realpathSync(dest), 'use a separate output folder');
 	const manifest = JSON.parse(pinned(source, 'Polestar_Nav/PACK.json', inputManifest));
+	// A repack supplies its grid explicitly. Check all detail pages before
+	// writing anything. A plain regional import needs no grid.
+	const lifts = grid === undefined ? new Map() : liftWalks(grid, manifest.grid,
+		pinned(source, 'Polestar_Nav/Nav/Chokepoints.lua', manifest.files['Nav/Chokepoints.lua']).toString('utf8'));
+	for (const map of lifts.keys()) {
+		assert(manifest.maps[map]?.blocks === 'zlib' && manifest.files[`${part[map]}/Nav${map}_1.lua`], `no packed lift map ${map}`);
+	}
+	const passages = grid === undefined ? new Map() : passageField(grid, manifest.grid,
+		key => pinned(source, full(key), manifest.files[key])).pages;
+	for (const [map, pages] of passages) {
+		assert(pages.size && manifest.maps[map]?.blocks === 'zlib' && manifest.files[`${part[map]}/Nav${map}_1.lua`], `no packed passages for map ${map}`);
+	}
 	const outputManifest = path.join(dest, 'Polestar_Nav/PACK.json');
 	const previous = fs.existsSync(outputManifest) ? JSON.parse(fs.readFileSync(outputManifest, 'utf8')) : {};
 	const files = {}, loaders = {}, regions = new Map(), metadata = new Map();
@@ -95,7 +109,7 @@ function importRegions(source, dest) {
 		if (field === 'ground') return [Math.floor(k/64), k%64];
 		if (field === 'nativeTerrain' || field === 'terminalGround') return tile('ground', Math.floor(k/16));
 		const r = Math.floor(k/1024), c = k%1024;
-		if (field === 'astraSurfaces' || field === 'solidColumns') return [Math.floor(r/16), Math.floor(c/16)];
+		if (field === 'astraSurfaces' || field === 'solidColumns' || field === 'passages') return [Math.floor(r/16), Math.floor(c/16)];
 		if (field === 'obstructionBounds') return [Math.floor(k/512), k%512].map(v => Math.floor(32 - (v-256+.5)*.24));
 		assert(field === 'lines' || field === 'approachLines');
 		return [r,c].map(v => Math.floor(32 + ((v+.5)*64-17067)*3/1600));
@@ -135,8 +149,21 @@ function importRegions(source, dest) {
 			const refs = new Map();
 			detail(text.slice(at), map, refs);
 			detail(pinned(source, full(`${part[map]}/TerminalGround.lua`), terminal[map]).toString('ascii'), map, refs);
+			if (passages.has(map)) {
+				const entries = [];
+				for (const [k, bytes] of passages.get(map)) {
+					const [group, id] = region(map, ...tile('passages', k));
+					add(group, 'passages', k, bytes);
+					entries.push([k, id]);
+				}
+				refs.set('passages', entries);
+			}
 			text = text.slice(0,at);
 			index = `data.localWalk={}\ndata.detailMap=${map}\ndata.regions={}\n`;
+			if (lifts.has(map)) {
+				index += 'data.packed.liftWalk={}\n';
+				for (const [i, bytes] of lifts.get(map)) index += `data.packed.liftWalk[${i}]="${literal(bytes)}"\n`;
+			}
 			for (const [field, entries] of refs) {
 				// Fixed-width sorted keys let the client find an exact page without expanding the directory.
 				const rows = Buffer.allocUnsafe(4*entries.length);
@@ -204,7 +231,7 @@ function importRegions(source, dest) {
 	console.log(`${regions.size} regions, ${Object.keys(files).length} data parts, ${Object.keys(loaders).length} loaders`);
 }
 if (require.main === module) {
-	const [source, dest] = process.argv.slice(2);
-	assert(source && dest, 'usage: node tools/lib/nav/import-regions.js <derived AddOns> <output AddOns>');
-	importRegions(source,dest);
+	const [source, dest, grid] = process.argv.slice(2);
+	assert(source && dest && process.argv.length <= 5, 'usage: node tools/lib/nav/import-regions.js <derived AddOns> <output AddOns> [walking grid]');
+	importRegions(source, dest, grid);
 }

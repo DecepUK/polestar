@@ -40,6 +40,11 @@ why The Ruby-Adorned Blade, C's payment for a solo job in the Scarlet Monastery,
 # the invitation at 30 after the horn job and a city visit. This is
 # player evidence, not a guaranteed mail level or a level-gate change.
 
+step Prerequisite: The Horn of Xelthos
+  when !turnedin 78307
+  tip C's second job only unlocks after you finish The Horn of Xelthos and hand in its payment at the Dead Drop near Pyrewood Village. Open the "The Horn of Xelthos" class guide first.
+  task "Finish The Horn of Xelthos first"
+
 step C's dead drop
   when turnedin 78307
   tip C's next job comes by letter: once you are level 30 and have done the horn job (The Horn of Xelthos, its payment from this Dead Drop handed in), visit any capital city and C's letter arrives in the mailbox; only then does the Dead Drop near Pyrewood Village, in southern Silverpine just south of Shadowfang Keep, offer it. The quest data lists a minimum of 25, but players get the letter, and the job, at 30.

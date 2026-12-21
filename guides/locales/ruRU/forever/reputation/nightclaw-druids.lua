@@ -10,7 +10,7 @@ return {
 	-- plural, as words: Nightclaw Druids = {npc:254152} Nightclaw Druid
 	["Nightclaw Druids Reputation"] = "Репутация: Друиды Ночного Когтя",
 	-- {zone:2521} Zephras Isle
-	["{zone:2521}'s hidden druids: five cultist ears pay 1000 reputation, best done before you outlevel the isle."] = "Скрытые друиды зоны {zone:2521}: пять ушей культистов дают 1000 репутации. Лучше выполнить, пока ваш уровень не перерос остров.",
+	["{zone:2521}'s hidden druids: five cultist ears pay 200 reputation after the opening storyline and first ear hand-in."] = "",
 	-- {skill:164} Blacksmithing · {skill:165} Leatherworking · {skill:197} Tailoring
 	["48 {skill:164}, {skill:165} and {skill:197} patterns"] = "48 рецептов: {skill:164}, {skill:165} и {skill:197}",
 
@@ -74,7 +74,7 @@ return {
 
 	-- Step 11: Mercy Falls on Deaf Ears
 	-- {npc:254151} Vayn Moongaze
-	["Back to {npc:254151} inside the den. Ten ears for 1000 reputation and a green piece: leather gloves, cloth pants or mail boots. {npc:254151} then takes ears five at a time, for 1000 each, as often as you like, up to level 18; in Classic the pay drops from level 19 and is 200 from level 22. The Legacy perk Diplomat adds up to 10% to every gain."] = "",
+	["Back to {npc:254151} inside the den. Five ears for 1000 reputation and a green piece: leather gloves, cloth pants or mail boots. {npc:254151} then takes ears five at a time, for 200 reputation each, as often as you like. Forever pays low-level quests in full at any level. The Legacy perk Diplomat adds up to 10% to every gain."] = "",
 
 	-- Step 12: Back to Valanaar
 	-- {area:16638} Valanaar
@@ -85,21 +85,22 @@ return {
 	-- Step 13: Friendly to Honored
 	["Friendly to Honored"] = "«Дружелюбие» — «Уважение»",
 	-- {npc:254151} Vayn Moongaze
-	["The storyline and {npc:254151}'s first quest leave you at Friendly with 2100 to spare. Honored is 3900 more: four turn-ins of five ears up to level 18, twenty from level 22. Friendly opens 32 of {npc:254151}'s patterns, in two colours, Cloudy and Azure: Blacksmithing Skyforged Wristguards and Chain (skill 50, 9s 50c), Gauntlets and Greaves (55, 11s); Leatherworking Gustwoven and Windraveled bracers and belts (50) and gloves and boots (55); Tailoring Stormsewn Cuffs and Cord (50), Handwraps and Shoes (55). They bind when you buy them, so buy them on the crafter."] = "",
+	["The storyline and {npc:254151}'s first quest leave you at Friendly with 2100 to spare. Honored is 3900 more: 20 turn-ins of five ears (100 ears) at 200 each. Friendly opens 32 of {npc:254151}'s patterns, in two colours, Cloudy and Azure: Blacksmithing Skyforged Wristguards and Chain (skill 50, 9s 50c), Gauntlets and Greaves (55, 11s); Leatherworking Gustwoven and Windraveled bracers and belts (50) and gloves and boots (55); Tailoring Stormsewn Cuffs and Cord (50), Handwraps and Shoes (55). They bind when you buy them, so buy them on the crafter."] = "",
 	["five ears per turn-in"] = "",
 	-- {quest:93459} More Al'Aketh Ears · {npc:254151} Vayn Moongaze
-	["{quest:93459}: 1000 reputation, handed in from {npc:254151}'s window"] = "{quest:93459}: 1000 репутации, сдается через окно NPC {npc:254151}",
+	-- was: ["{quest:93459}: 1000 reputation, handed in from {npc:254151}'s window"] = "{quest:93459}: 1000 репутации, сдается через окно NPC {npc:254151}"
+	["{quest:93459}: 200 reputation, handed in from {npc:254151}'s window"] = "",
 	-- {npc:254151} Vayn Moongaze
 	["{npc:254151}'s patterns"] = "",
 
 	-- Step 14: Honored to Revered
 	["Honored to Revered"] = "«Уважение» — «Почтение»",
-	["Honored opens the chest and leg patterns (skill 60, 12s 50c): Skyforged chainmail and legguards, Gustwoven harness and trousers, Windraveled jerkin and pants, Stormsewn vest and leggings. Revered is 12000 more: 12 turn-ins (60 ears, about 160 cultist kills at the Shrine) up to level 18, 60 turn-ins (300 ears) from level 22."] = "",
+	["Honored opens the chest and leg patterns (skill 60, 12s 50c): Skyforged chainmail and legguards, Gustwoven harness and trousers, Windraveled jerkin and pants, Stormsewn vest and leggings. Revered is 12000 more: 60 turn-ins (300 ears, about 800 cultist kills at the Shrine) at 200 each."] = "",
 
 	-- Step 15: Revered to Exalted
 	["Revered to Exalted"] = "От «Почтения» до «Превознесения»",
 	-- {item:280347} Shadowgale Squirrel
-	["Revered opens the {item:280347}, a companion pet, for 50s. Exalted is 21000 more: 21 turn-ins (105 ears, about 280 kills) up to level 18, 105 turn-ins (525 ears) from level 22."] = "",
+	["Revered opens the {item:280347}, a companion pet, for 50s. Exalted is 21000 more: 105 turn-ins (525 ears, about 1400 kills) at 200 each."] = "",
 	-- {item:280347} Shadowgale Squirrel
 	["{item:280347}, 50s"] = "{item:280347}, 50 с",
 
@@ -108,4 +109,8 @@ return {
 	["The {item:280363}"] = "{item:280363}",
 	-- {item:280363} Nightclaw Mantle
 	["Exalted opens the {item:280363}, green cloth shoulders for level 15, for 8s 16c."] = "",
+
+	-- No longer in the guide (its English changed or it went away): reuse or delete.
+	-- ["{quest:93459}: 1000 reputation, handed in from {npc:254151}'s window"] = "{quest:93459}: 1000 репутации, сдается через окно NPC {npc:254151}",
+	-- ["{zone:2521}'s hidden druids: five cultist ears pay 1000 reputation, best done before you outlevel the isle."] = "Скрытые друиды зоны {zone:2521}: пять ушей культистов дают 1000 репутации. Лучше выполнить, пока ваш уровень не перерос остров.",
 }

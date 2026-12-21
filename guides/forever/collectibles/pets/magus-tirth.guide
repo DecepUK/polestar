@@ -13,6 +13,6 @@ zone Thousand Needles
 # item teaches its companion when used).
 
 step Magus Tirth
+  when !knows 10685
   tip Magus Tirth at the Mirage Raceway, the goblin and gnome racetrack in the Shimmering Flats of south-eastern Thousand Needles, sells the Ancona Chicken (1g) to both sides. The nearest flight paths are Freewind Post (Horde) and Gadgetzan in Tanaris (both sides); from Gadgetzan, ride north into the Shimmering Flats. Each pet item teaches its companion when you use it; the goal stays ticked afterwards.
-  vendor 6548                         -- Magus Tirth
-  buy 11023 npc 6548 optional         -- Ancona Chicken, 1g
+  buy 11023 npc 6548                  -- Ancona Chicken, 1g

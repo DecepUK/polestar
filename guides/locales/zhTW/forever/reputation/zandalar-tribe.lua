@@ -35,23 +35,32 @@ return {
 	-- {item:19766} Pattern: Bloodvine Boots · {item:19687} Primal Batskin Bracers · {item:19778} Plans: Bloodsoul Gauntlets · {item:19695} Darksoul Shoulders · {item:20001} Schematic: Bloodvine Lens · {item:20012} Recipe: Greater Dreamless Sleep · {item:20757} Formula: Brilliant Mana Oil
 	["At Friendly your class's trainer on the isle gives a necklace for free (100 reputation); the same NPC upgrades it at Honored, Revered and Exalted (100 each) with no raid item needed. Friendly also opens Rin'wosho's first recipes ({item:19766}, {item:19687}, {item:19778}, {item:19695}, {item:20001}, {item:20012}, 5g each; {item:20757}, 4g) and the Paragons of Power bracers (150 for the Primal Hakkari bracer token of your class)."] = "友善時，島上你職業的訓練師會免費給你一條項鍊（100點聲望）；同一個NPC會在尊敬、崇敬和崇拜時升級它（每次100點），不需要團隊副本物品。友善還會開放林沃紹的第一批配方（{item:19766}、{item:19687}、{item:19778}、{item:19695}、{item:20001}、{item:20012}，每張5金；{item:20757}，4金）以及力量典範護腕（用你職業的原始哈卡萊護腕徽記加150點）。",
 	-- {npc:14902} Jin'rokh the Breaker · {item:19574} Strength of Mugamba
-	["{npc:14902}: {item:19574}, Friendly"] = "{npc:14902}：{item:19574}，友善",
+	-- was: ["{npc:14902}: {item:19574}, Friendly"] = "{npc:14902}：{item:19574}，友善"
+	["{npc:14902}: {item:19574}, Friendly, 100"] = "",
 	-- {npc:14902} Jin'rokh the Breaker · {item:19579} Heathen's Brand
-	["{npc:14902}: {item:19579}, Friendly"] = "{npc:14902}：{item:19579}，友善",
+	-- was: ["{npc:14902}: {item:19579}, Friendly"] = "{npc:14902}：{item:19579}，友善"
+	["{npc:14902}: {item:19579}, Friendly, 100"] = "",
 	-- {npc:14903} Al'tabim the All-Seeing · {quest:8049} The Eye of Zuldazar
-	["{npc:14903}: {quest:8049}, Friendly"] = "{npc:14903}：{quest:8049}，友善",
+	-- was: ["{npc:14903}: {quest:8049}, Friendly"] = "{npc:14903}：{quest:8049}，友善"
+	["{npc:14903}: {quest:8049}, Friendly, 100"] = "",
 	-- {npc:14903} Al'tabim the All-Seeing · {item:19598} Pebble of Kajaro
-	["{npc:14903}: {item:19598}, Friendly"] = "{npc:14903}：{item:19598}，友善",
+	-- was: ["{npc:14903}: {item:19598}, Friendly"] = "{npc:14903}：{item:19598}，友善"
+	["{npc:14903}: {item:19598}, Friendly, 100"] = "",
 	-- {npc:14903} Al'tabim the All-Seeing · {quest:8106} Kezan's Taint
-	["{npc:14903}: {quest:8106}, Friendly"] = "{npc:14903}：{quest:8106}，友善",
+	-- was: ["{npc:14903}: {quest:8106}, Friendly"] = "{npc:14903}：{quest:8106}，友善"
+	["{npc:14903}: {quest:8106}, Friendly, 100"] = "",
 	-- {npc:14904} Maywiki of Zuldazar · {quest:8110} Enchanted South Seas Kelp
-	["{npc:14904}: {quest:8110}, Friendly"] = "{npc:14904}：{quest:8110}，友善",
+	-- was: ["{npc:14904}: {quest:8110}, Friendly"] = "{npc:14904}：{quest:8110}，友善"
+	["{npc:14904}: {quest:8110}, Friendly, 100"] = "",
 	-- {npc:14904} Maywiki of Zuldazar · {quest:8116} Vision of Voodress
-	["{npc:14904}: {quest:8116}, Friendly"] = "{npc:14904}：{quest:8116}，友善",
+	-- was: ["{npc:14904}: {quest:8116}, Friendly"] = "{npc:14904}：{quest:8116}，友善"
+	["{npc:14904}: {quest:8116}, Friendly, 100"] = "",
 	-- {npc:14905} Falthir the Sightless · {quest:8141} Zandalarian Shadow Talisman
-	["{npc:14905}: {quest:8141}, Friendly"] = "{npc:14905}：{quest:8141}，友善",
+	-- was: ["{npc:14905}: {quest:8141}, Friendly"] = "{npc:14905}：{quest:8141}，友善"
+	["{npc:14905}: {quest:8141}, Friendly, 100"] = "",
 	-- {npc:14905} Falthir the Sightless · {item:19618} Maelstrom's Tendril
-	["{npc:14905}: {item:19618}, Friendly"] = "{npc:14905}：{item:19618}，友善",
+	-- was: ["{npc:14905}: {item:19618}, Friendly"] = "{npc:14905}：{item:19618}，友善"
+	["{npc:14905}: {item:19618}, Friendly, 100"] = "",
 
 	-- Step 5: Zanza the Restless's enchants, from Friendly
 	-- {npc:15042} Zanza the Restless
@@ -79,23 +88,32 @@ return {
 	-- plural, as words: Large Brilliant Shards = {item:14344} Large Brilliant Shard
 	["{npc:15042} takes an {item:18331}, Rapidity or Focus for the {item:22635} head and leg enchant: 200 reputation each, again and again. The Arcanum binds to you, so it never sells: {npc:14368} in the library of {area:2577} makes it from the matching Libram ({area:2577} drops, and on the auction house), a {item:18335} and Large Brilliant Shards, plus {item:12735}, two {item:12938} or two {item:12753}. {npc:14921} trades {quest:8196} for an Honor Token."] = "{npc:15042}接受{item:18331}——迅速或專注——用於{item:22635}的頭部和腿部附魔：每次給200點聲望，可反覆交。秘文拾取即繫結，所以永遠不會出售：{area:2577}圖書館裡的{npc:14368}會用對應的聖典（{area:2577}掉落，也在拍賣行有售）、一個{item:18335}和大塊魔光碎片，再加上{item:12735}、兩個{item:12938}或兩個{item:12753}來製作。{npc:14921}可用{quest:8196}換一枚榮譽徽章。",
 	-- {npc:14902} Jin'rokh the Breaker · {item:19574} Strength of Mugamba
-	["{npc:14902}: {item:19574}, Honored"] = "{npc:14902}：{item:19574}，尊敬",
+	-- was: ["{npc:14902}: {item:19574}, Honored"] = "{npc:14902}：{item:19574}，尊敬"
+	["{npc:14902}: {item:19574}, Honored, 100"] = "",
 	-- {npc:14902} Jin'rokh the Breaker · {item:19579} Heathen's Brand
-	["{npc:14902}: {item:19579}, Honored"] = "{npc:14902}：{item:19579}，尊敬",
-	-- {npc:14903} Al'tabim the All-Seeing · {quest:8049} The Eye of Zuldazar
-	["{npc:14903}: {quest:8049}, Honored"] = "{npc:14903}：{quest:8049}，尊敬",
+	-- was: ["{npc:14902}: {item:19579}, Honored"] = "{npc:14902}：{item:19579}，尊敬"
+	["{npc:14902}: {item:19579}, Honored, 100"] = "",
+	-- {npc:14903} Al'tabim the All-Seeing · {quest:8050} The Eye of Zuldazar
+	-- was: ["{npc:14903}: {quest:8049}, Honored"] = "{npc:14903}：{quest:8049}，尊敬"
+	["{npc:14903}: {quest:8050}, Honored, 100"] = "",
 	-- {npc:14903} Al'tabim the All-Seeing · {item:19598} Pebble of Kajaro
-	["{npc:14903}: {item:19598}, Honored"] = "{npc:14903}：{item:19598}，尊敬",
-	-- {npc:14903} Al'tabim the All-Seeing · {quest:8106} Kezan's Taint
-	["{npc:14903}: {quest:8106}, Honored"] = "{npc:14903}：{quest:8106}，尊敬",
-	-- {npc:14904} Maywiki of Zuldazar · {quest:8110} Enchanted South Seas Kelp
-	["{npc:14904}: {quest:8110}, Honored"] = "{npc:14904}：{quest:8110}，尊敬",
-	-- {npc:14904} Maywiki of Zuldazar · {quest:8116} Vision of Voodress
-	["{npc:14904}: {quest:8116}, Honored"] = "{npc:14904}：{quest:8116}，尊敬",
-	-- {npc:14905} Falthir the Sightless · {quest:8141} Zandalarian Shadow Talisman
-	["{npc:14905}: {quest:8141}, Honored"] = "{npc:14905}：{quest:8141}，尊敬",
+	-- was: ["{npc:14903}: {item:19598}, Honored"] = "{npc:14903}：{item:19598}，尊敬"
+	["{npc:14903}: {item:19598}, Honored, 100"] = "",
+	-- {npc:14903} Al'tabim the All-Seeing · {quest:8107} Kezan's Taint
+	-- was: ["{npc:14903}: {quest:8106}, Honored"] = "{npc:14903}：{quest:8106}，尊敬"
+	["{npc:14903}: {quest:8107}, Honored, 100"] = "",
+	-- {npc:14904} Maywiki of Zuldazar · {quest:8111} Enchanted South Seas Kelp
+	-- was: ["{npc:14904}: {quest:8110}, Honored"] = "{npc:14904}：{quest:8110}，尊敬"
+	["{npc:14904}: {quest:8111}, Honored, 100"] = "",
+	-- {npc:14904} Maywiki of Zuldazar · {quest:8117} Vision of Voodress
+	-- was: ["{npc:14904}: {quest:8116}, Honored"] = "{npc:14904}：{quest:8116}，尊敬"
+	["{npc:14904}: {quest:8117}, Honored, 100"] = "",
+	-- {npc:14905} Falthir the Sightless · {quest:8142} Zandalarian Shadow Talisman
+	-- was: ["{npc:14905}: {quest:8141}, Honored"] = "{npc:14905}：{quest:8141}，尊敬"
+	["{npc:14905}: {quest:8142}, Honored, 100"] = "",
 	-- {npc:14905} Falthir the Sightless · {item:19618} Maelstrom's Tendril
-	["{npc:14905}: {item:19618}, Honored"] = "{npc:14905}：{item:19618}，尊敬",
+	-- was: ["{npc:14905}: {item:19618}, Honored"] = "{npc:14905}：{item:19618}，尊敬"
+	["{npc:14905}: {item:19618}, Honored, 100"] = "",
 	-- {quest:8196} Essence Mangoes · {item:19858} Zandalar Honor Token
 	["{quest:8196}: one {item:19858}"] = "{quest:8196}：一個{item:19858}",
 
@@ -111,23 +129,32 @@ return {
 	-- {npc:15042} Zanza the Restless · {item:22635} Savage Guard · {item:20081} Swiftness of Zanza
 	["Trash stopped counting at 11,999 Honored. Revered to Exalted is 21,000: bosses give about 1,350 a clear, and now the saved coins and bijous pay: 75 per bijou (280 bijous alone), 25 per coin set. Coins and bijous are tradeable, so the auction house is the only solo way. Each Paragons piece pays 150, each {npc:15042} enchant 100, each {item:22635} 200. Rin'wosho trades one of {npc:15042}'s potables (Spirit, Sheen or {item:20081}) for an Honor Token."] = "小怪的計數在尊敬的11,999處停止。崇敬到崇拜是21,000點：首領每趟約給1,350點，而現在之前攢下的硬幣和小飾物開始生效：每枚小飾物75點（僅小飾物就有280枚），每套硬幣25點。硬幣和小飾物可以交易，所以拍賣行是唯一的單人途徑。每件力量典範部件給150點，每個{npc:15042}的附魔給100點，每個{item:22635}給200點。林沃紹可用一瓶{npc:15042}的藥水（靈魂、光澤或{item:20081}）換一枚榮譽徽章。",
 	-- {npc:14902} Jin'rokh the Breaker · {item:19575} Strength of Mugamba
-	["{npc:14902}: {item:19575}, Revered"] = "{npc:14902}：{item:19575}，崇敬",
+	-- was: ["{npc:14902}: {item:19575}, Revered"] = "{npc:14902}：{item:19575}，崇敬"
+	["{npc:14902}: {item:19575}, Revered, 100"] = "",
 	-- {npc:14902} Jin'rokh the Breaker · {item:19585} Heathen's Brand
-	["{npc:14902}: {item:19585}, Revered"] = "{npc:14902}：{item:19585}，崇敬",
-	-- {npc:14903} Al'tabim the All-Seeing · {quest:8050} The Eye of Zuldazar
-	["{npc:14903}: {quest:8050}, Revered"] = "{npc:14903}：{quest:8050}，崇敬",
+	-- was: ["{npc:14902}: {item:19585}, Revered"] = "{npc:14902}：{item:19585}，崇敬"
+	["{npc:14902}: {item:19585}, Revered, 100"] = "",
+	-- {npc:14903} Al'tabim the All-Seeing · {quest:8051} The Eye of Zuldazar
+	-- was: ["{npc:14903}: {quest:8050}, Revered"] = "{npc:14903}：{quest:8050}，崇敬"
+	["{npc:14903}: {quest:8051}, Revered, 100"] = "",
 	-- {npc:14903} Al'tabim the All-Seeing · {item:19599} Pebble of Kajaro
-	["{npc:14903}: {item:19599}, Revered"] = "{npc:14903}：{item:19599}，崇敬",
-	-- {npc:14903} Al'tabim the All-Seeing · {quest:8107} Kezan's Taint
-	["{npc:14903}: {quest:8107}, Revered"] = "{npc:14903}：{quest:8107}，崇敬",
-	-- {npc:14904} Maywiki of Zuldazar · {quest:8111} Enchanted South Seas Kelp
-	["{npc:14904}: {quest:8111}, Revered"] = "{npc:14904}：{quest:8111}，崇敬",
-	-- {npc:14904} Maywiki of Zuldazar · {quest:8117} Vision of Voodress
-	["{npc:14904}: {quest:8117}, Revered"] = "{npc:14904}：{quest:8117}，崇敬",
-	-- {npc:14905} Falthir the Sightless · {quest:8142} Zandalarian Shadow Talisman
-	["{npc:14905}: {quest:8142}, Revered"] = "{npc:14905}：{quest:8142}，崇敬",
+	-- was: ["{npc:14903}: {item:19599}, Revered"] = "{npc:14903}：{item:19599}，崇敬"
+	["{npc:14903}: {item:19599}, Revered, 100"] = "",
+	-- {npc:14903} Al'tabim the All-Seeing · {quest:8108} Kezan's Taint
+	-- was: ["{npc:14903}: {quest:8107}, Revered"] = "{npc:14903}：{quest:8107}，崇敬"
+	["{npc:14903}: {quest:8108}, Revered, 100"] = "",
+	-- {npc:14904} Maywiki of Zuldazar · {quest:8112} Enchanted South Seas Kelp
+	-- was: ["{npc:14904}: {quest:8111}, Revered"] = "{npc:14904}：{quest:8111}，崇敬"
+	["{npc:14904}: {quest:8112}, Revered, 100"] = "",
+	-- {npc:14904} Maywiki of Zuldazar · {quest:8118} Vision of Voodress
+	-- was: ["{npc:14904}: {quest:8117}, Revered"] = "{npc:14904}：{quest:8117}，崇敬"
+	["{npc:14904}: {quest:8118}, Revered, 100"] = "",
+	-- {npc:14905} Falthir the Sightless · {quest:8143} Zandalarian Shadow Talisman
+	-- was: ["{npc:14905}: {quest:8142}, Revered"] = "{npc:14905}：{quest:8142}，崇敬"
+	["{npc:14905}: {quest:8143}, Revered, 100"] = "",
 	-- {npc:14905} Falthir the Sightless · {item:19619} Maelstrom's Tendril
-	["{npc:14905}: {item:19619}, Revered"] = "{npc:14905}：{item:19619}，崇敬",
+	-- was: ["{npc:14905}: {item:19619}, Revered"] = "{npc:14905}：{item:19619}，崇敬"
+	["{npc:14905}: {item:19619}, Revered, 100"] = "",
 	-- {npc:15070} Vinchaxa
 	["{npc:15070}: 3 coins, 25 and a token"] = "{npc:15070}：3枚硬幣，25點和一枚徽章",
 	["25 and a token"] = "25點和一枚徽章",
@@ -141,23 +168,70 @@ return {
 	-- plural, as words: Zandalar Honor Tokens = {item:19858} Zandalar Honor Token
 	["At Exalted your necklace takes its last upgrade, Rin'wosho sells {item:20013} (5g), and Rin'wosho trades 15 Zandalar Honor Tokens for one Signet of the Zandalar, the shoulder enchant: Might (attack power), Mojo (spell damage) or Serenity (healing)."] = "崇拜時，你的項鍊完成最後一次升級，林沃紹出售{item:20013}（5金），並且林沃紹可用15枚贊達拉榮譽徽章換一枚贊達拉徽記，即肩部附魔：力量（攻擊強度）、魔精（法術傷害）或寧靜（治療）。",
 	-- {npc:14902} Jin'rokh the Breaker · {item:19576} Strength of Mugamba
-	["{npc:14902}: {item:19576}, Exalted"] = "{npc:14902}：{item:19576}，崇拜",
+	-- was: ["{npc:14902}: {item:19576}, Exalted"] = "{npc:14902}：{item:19576}，崇拜"
+	["{npc:14902}: {item:19576}, Exalted, 100"] = "",
 	-- {npc:14902} Jin'rokh the Breaker · {item:19586} Heathen's Brand
-	["{npc:14902}: {item:19586}, Exalted"] = "{npc:14902}：{item:19586}，崇拜",
-	-- {npc:14903} Al'tabim the All-Seeing · {quest:8051} The Eye of Zuldazar
-	["{npc:14903}: {quest:8051}, Exalted"] = "{npc:14903}：{quest:8051}，崇拜",
+	-- was: ["{npc:14902}: {item:19586}, Exalted"] = "{npc:14902}：{item:19586}，崇拜"
+	["{npc:14902}: {item:19586}, Exalted, 100"] = "",
+	-- {npc:14903} Al'tabim the All-Seeing · {item:19593} The Eye of Zuldazar
+	-- was: ["{npc:14903}: {quest:8051}, Exalted"] = "{npc:14903}：{quest:8051}，崇拜"
+	["{npc:14903}: {item:19593}, Exalted, 100"] = "",
 	-- {npc:14903} Al'tabim the All-Seeing · {item:19600} Pebble of Kajaro
-	["{npc:14903}: {item:19600}, Exalted"] = "{npc:14903}：{item:19600}，崇拜",
-	-- {npc:14903} Al'tabim the All-Seeing · {quest:8108} Kezan's Taint
-	["{npc:14903}: {quest:8108}, Exalted"] = "{npc:14903}：{quest:8108}，崇拜",
-	-- {npc:14904} Maywiki of Zuldazar · {quest:8112} Enchanted South Seas Kelp
-	["{npc:14904}: {quest:8112}, Exalted"] = "{npc:14904}：{quest:8112}，崇拜",
-	-- {npc:14904} Maywiki of Zuldazar · {quest:8118} Vision of Voodress
-	["{npc:14904}: {quest:8118}, Exalted"] = "{npc:14904}：{quest:8118}，崇拜",
-	-- {npc:14905} Falthir the Sightless · {quest:8143} Zandalarian Shadow Talisman
-	["{npc:14905}: {quest:8143}, Exalted"] = "{npc:14905}：{quest:8143}，崇拜",
+	-- was: ["{npc:14903}: {item:19600}, Exalted"] = "{npc:14903}：{item:19600}，崇拜"
+	["{npc:14903}: {item:19600}, Exalted, 100"] = "",
+	-- {npc:14903} Al'tabim the All-Seeing · {item:19604} Kezan's Taint
+	-- was: ["{npc:14903}: {quest:8108}, Exalted"] = "{npc:14903}：{quest:8108}，崇拜"
+	["{npc:14903}: {item:19604}, Exalted, 100"] = "",
+	-- {npc:14904} Maywiki of Zuldazar · {item:19612} Enchanted South Seas Kelp
+	-- was: ["{npc:14904}: {quest:8112}, Exalted"] = "{npc:14904}：{quest:8112}，崇拜"
+	["{npc:14904}: {item:19612}, Exalted, 100"] = "",
+	-- {npc:14904} Maywiki of Zuldazar · {item:19608} Vision of Voodress
+	-- was: ["{npc:14904}: {quest:8118}, Exalted"] = "{npc:14904}：{quest:8118}，崇拜"
+	["{npc:14904}: {item:19608}, Exalted, 100"] = "",
+	-- {npc:14905} Falthir the Sightless · {item:19616} Zandalarian Shadow Talisman
+	-- was: ["{npc:14905}: {quest:8143}, Exalted"] = "{npc:14905}：{quest:8143}，崇拜"
+	["{npc:14905}: {item:19616}, Exalted, 100"] = "",
 	-- {npc:14905} Falthir the Sightless · {item:19620} Maelstrom's Tendril
-	["{npc:14905}: {item:19620}, Exalted"] = "{npc:14905}：{item:19620}，崇拜",
+	-- was: ["{npc:14905}: {item:19620}, Exalted"] = "{npc:14905}：{item:19620}，崇拜"
+	["{npc:14905}: {item:19620}, Exalted, 100"] = "",
 	-- {quest:8246} Signets of the Zandalar
 	["{quest:8246}: 15 Honor Tokens"] = "{quest:8246}：15枚榮譽徽章",
+
+	-- No longer in the guide (its English changed or it went away): reuse or delete.
+	-- ["{npc:14902}: {item:19574}, Friendly"] = "{npc:14902}：{item:19574}，友善",
+	-- ["{npc:14902}: {item:19574}, Honored"] = "{npc:14902}：{item:19574}，尊敬",
+	-- ["{npc:14902}: {item:19575}, Revered"] = "{npc:14902}：{item:19575}，崇敬",
+	-- ["{npc:14902}: {item:19576}, Exalted"] = "{npc:14902}：{item:19576}，崇拜",
+	-- ["{npc:14902}: {item:19579}, Friendly"] = "{npc:14902}：{item:19579}，友善",
+	-- ["{npc:14902}: {item:19579}, Honored"] = "{npc:14902}：{item:19579}，尊敬",
+	-- ["{npc:14902}: {item:19585}, Revered"] = "{npc:14902}：{item:19585}，崇敬",
+	-- ["{npc:14902}: {item:19586}, Exalted"] = "{npc:14902}：{item:19586}，崇拜",
+	-- ["{npc:14903}: {item:19598}, Friendly"] = "{npc:14903}：{item:19598}，友善",
+	-- ["{npc:14903}: {item:19598}, Honored"] = "{npc:14903}：{item:19598}，尊敬",
+	-- ["{npc:14903}: {item:19599}, Revered"] = "{npc:14903}：{item:19599}，崇敬",
+	-- ["{npc:14903}: {item:19600}, Exalted"] = "{npc:14903}：{item:19600}，崇拜",
+	-- ["{npc:14903}: {quest:8049}, Friendly"] = "{npc:14903}：{quest:8049}，友善",
+	-- ["{npc:14903}: {quest:8049}, Honored"] = "{npc:14903}：{quest:8049}，尊敬",
+	-- ["{npc:14903}: {quest:8050}, Revered"] = "{npc:14903}：{quest:8050}，崇敬",
+	-- ["{npc:14903}: {quest:8051}, Exalted"] = "{npc:14903}：{quest:8051}，崇拜",
+	-- ["{npc:14903}: {quest:8106}, Friendly"] = "{npc:14903}：{quest:8106}，友善",
+	-- ["{npc:14903}: {quest:8106}, Honored"] = "{npc:14903}：{quest:8106}，尊敬",
+	-- ["{npc:14903}: {quest:8107}, Revered"] = "{npc:14903}：{quest:8107}，崇敬",
+	-- ["{npc:14903}: {quest:8108}, Exalted"] = "{npc:14903}：{quest:8108}，崇拜",
+	-- ["{npc:14904}: {quest:8110}, Friendly"] = "{npc:14904}：{quest:8110}，友善",
+	-- ["{npc:14904}: {quest:8110}, Honored"] = "{npc:14904}：{quest:8110}，尊敬",
+	-- ["{npc:14904}: {quest:8111}, Revered"] = "{npc:14904}：{quest:8111}，崇敬",
+	-- ["{npc:14904}: {quest:8112}, Exalted"] = "{npc:14904}：{quest:8112}，崇拜",
+	-- ["{npc:14904}: {quest:8116}, Friendly"] = "{npc:14904}：{quest:8116}，友善",
+	-- ["{npc:14904}: {quest:8116}, Honored"] = "{npc:14904}：{quest:8116}，尊敬",
+	-- ["{npc:14904}: {quest:8117}, Revered"] = "{npc:14904}：{quest:8117}，崇敬",
+	-- ["{npc:14904}: {quest:8118}, Exalted"] = "{npc:14904}：{quest:8118}，崇拜",
+	-- ["{npc:14905}: {item:19618}, Friendly"] = "{npc:14905}：{item:19618}，友善",
+	-- ["{npc:14905}: {item:19618}, Honored"] = "{npc:14905}：{item:19618}，尊敬",
+	-- ["{npc:14905}: {item:19619}, Revered"] = "{npc:14905}：{item:19619}，崇敬",
+	-- ["{npc:14905}: {item:19620}, Exalted"] = "{npc:14905}：{item:19620}，崇拜",
+	-- ["{npc:14905}: {quest:8141}, Friendly"] = "{npc:14905}：{quest:8141}，友善",
+	-- ["{npc:14905}: {quest:8141}, Honored"] = "{npc:14905}：{quest:8141}，尊敬",
+	-- ["{npc:14905}: {quest:8142}, Revered"] = "{npc:14905}：{quest:8142}，崇敬",
+	-- ["{npc:14905}: {quest:8143}, Exalted"] = "{npc:14905}：{quest:8143}，崇拜",
 }

@@ -18,6 +18,8 @@ return {
 	-- {area:1583} Blackrock Spire · {area:254} Blackrock Mountain · {npc:10596} Mother Smolderweb
 	-- plural, as words: Spire Spider Eggs = {item:12530} Spire Spider Egg
 	["Lower {area:1583} is a group of five, level 55-60, inside {area:254}. The Spire Spider Eggs lie around {npc:10596}'s nest in the Skitterweb Tunnels, the spider halls: click them until you have 15 (each gives one to three). Hard-hitting spiderlings can hatch as you loot. By player reports the eggs cannot be looted in a raid group, so keep the party at five or fewer."] = "Le {area:1583} inférieur est un donjon pour un groupe de cinq, niveau 55-60, dans le {area:254}. Les Œufs d'araignée du pic se trouvent autour du nid de la {npc:10596}, dans les tunnels des araignées : cliquez dessus jusqu'à en avoir 15 (chacun en donne un à trois). Des araignées qui frappent fort peuvent éclore pendant que vous ramassez. D'après des joueurs, les œufs ne peuvent pas être ramassés en groupe de raid : restez à cinq au maximum.",
+	-- {area:1583} Blackrock Spire · {zone:1428} Burning Steppes
+	["Lower {area:1583} ({zone:1428} entrance)"] = "",
 
 	-- Step 3: Back to Kibler
 	-- {npc:10260} Kibler

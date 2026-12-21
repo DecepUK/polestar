@@ -44,7 +44,7 @@ step Splinters of Atiesh
   tip Forty Splinters of Atiesh drop in Naxxramas, the 40-player raid in the necropolis over the Plaguewood in Eastern Plaguelands: each of its twelve bosses before Sapphiron and Kel'Thuzad, and the Four Horsemen's chest, drops one about a third of the time, and the raid shares them out. It takes many weeks of clears. Keep every splinter in one stack.
   level 60
   collect 22726 x40 group 40                  -- Splinter of Atiesh
-  use 22726                                   -- Forming Frame of Atiesh: forty splinters become the Frame of Atiesh
+  use 22726 optional anywhere                 -- Forming Frame of Atiesh: forty splinters become the Frame of Atiesh
 
 step Anachronos
   tip Right-click the Frame of Atiesh to start the quest, then take it to Anachronos, the bronze dragon in elf form who stands outside the Caverns of Time in eastern Tanaris. Fly to Gadgetzan and ride east.
@@ -69,7 +69,7 @@ step Back to Anachronos
 step Atiesh, Hand of Sargeras
   zone Eastern Plaguelands
   tip Take the befouled staff to Stratholme, the dungeon at the north end of Eastern Plaguelands, through the main gate. On Festival Lane find the patch of Consecrated Earth with a small white flame on it, stand on it and use the staff: Atiesh, Hand of Sargeras (level 63 boss) steps out. Bring a strong group: his Unholy Aura hurts everyone and cannot be dispelled (shadow resistance helps), his Breath of Sargeras curse must be removed at once, and a warrior's Disarm makes him drop his sword, which a melee player can pick up and use against him. He stays up to two and a half hours, so you can regroup.
-  use 22737 @26.11,11.13                      -- the befouled staff, on the Consecrated Earth inside Stratholme
+  use 22737 optional @26.11,11.13             -- the befouled staff, on the Consecrated Earth inside Stratholme
   kill 16387 quest 9270.1 @26.11,11.13 only Mage group      -- Atiesh, Hand of Sargeras
   kill 16387 quest 9257.1 @26.11,11.13 only Priest group
   kill 16387 quest 9271.1 @26.11,11.13 only Warlock group

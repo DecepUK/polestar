@@ -22,6 +22,7 @@ return {
 	["The relics of the Barrow Dens"] = "兽穴的圣物",
 	-- {quest:98394} The Great Cat Spirit · {area:493} Moonglade · {npc:272054} Avatar of Saeyleenan · {area:2361} Nighthaven · {area:2363} Stormrage Barrow Dens
 	["{quest:98394} (Night Elves) waits on the hill above the bridge in southern {area:493}; the {npc:272054} (Skyborne) stands on high ground past the twin bridges, south-west of {area:2361}: climb up to it. The relics lie in the {area:2363} east of the lake: leave your form and click the statue at the den's entrance for a short stealth (five minutes), then go deep into the cave and over the bridge. Enraged spirits guard the relics and attack anything they see: stay in the statue's stealth and keep moving. Each relic is a small orb beside a cat statue in an alcove: the Fang and the Claw have one spot each, the Silent Shadow two, and it is the one players camp. A relic shows as unusable while another player loots it: wait a moment and try again. Stealth gone? Walk back to the entrance statue for more."] = "{quest:98394}（暗夜精灵）在 {area:493} 南部桥上方的山丘上等你；{npc:272054}（天裔）站在双桥另一侧的高地，位于 {area:2361} 西南方：需要爬上去。遗物位于湖东侧的 {area:2363}：先解除形态，点击洞穴入口的雕像，获得持续五分钟的短暂潜行，然后深入洞穴并过桥。愤怒的灵魂守卫着遗物，会攻击看到的任何目标：保持雕像给予的潜行，不要停留。每件遗物都是壁龛中猫雕像旁的小球：獠牙和利爪各有一个刷新点，静影圣物 有两个刷新点，而且玩家通常会蹲守它。其他玩家正在拾取遗物时，它会显示为无法使用：稍等片刻再试。潜行消失了？走回入口雕像处重新获取。",
+	["Click the entrance statue for stealth before entering"] = "进洞前先点击洞口的雕像，获得潜行效果",
 
 	-- Step 5: Back to Dendrite Starblaze
 	-- {npc:11802} Dendrite Starblaze

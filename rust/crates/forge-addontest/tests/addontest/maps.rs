@@ -314,6 +314,34 @@ fn estimates_route_only_over_known_flight_masters() {
 }
 
 #[test]
+fn faster_flights_scale_unflown_estimates_and_drop_stale_learned_times() {
+	let out = run(r#"
+		known(1, 2, 3)
+		M.LearnFlight(1, 2, nil, nil, 71)
+		local before, beforeSrc = M.FlightSeconds(1, 2)
+		M.LearnFlight(1, 3, nil, nil, 25)
+		local stale = M.LearnedFlight(1, 2) or false
+		local scaled, scaledSrc = M.FlightSeconds(1, 2)
+		local fast, fastSrc = M.FlightSeconds(1, 3)
+		M.LearnFlight(1, 3, nil, nil, 35)
+		local reset, resetSrc = M.FlightSeconds(1, 2)
+		emit({
+			before = { before, beforeSrc },
+			stale = stale,
+			scaled = { scaled, scaledSrc },
+			fast = { fast, fastSrc },
+			reset = { reset, resetSrc },
+			scale = M.FlightScale(),
+		})"#);
+	assert_eq!(out["before"], json!([71, "learned"]));
+	assert_eq!(out["stale"], false, "stale normal-speed time is cleared once a faster flight is recorded");
+	assert_eq!(out["scaled"], json!([50, "estimate"]), "unflown routes scale to the faster speed");
+	assert_eq!(out["fast"], json!([25, "learned"]));
+	assert_eq!(out["reset"], json!([71, "estimate"]), "returning to normal speed restores unscaled estimates");
+	assert_eq!(out["scale"], 1);
+}
+
+#[test]
 fn a_flight_that_does_not_end_at_its_destination_is_not_learned_the_timer_counts_past_zero_as_landing() {
 	let out = run(&[
 		FLY,
@@ -857,6 +885,7 @@ fn every_maps_setting_is_registered_with_a_label_and_help_map_features_on_the_ma
 		"maps.travelMinimap",
 		"maps.zoneLevels",
 		"maps.servicePins",
+		"maps.serviceKnownProfessions",
 		"maps.serviceMinimap",
 	]
 	.iter()

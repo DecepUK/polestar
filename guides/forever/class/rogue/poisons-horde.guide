@@ -61,7 +61,7 @@ step The Shattered Salute
 step Taskmaster Fizzule
   zone The Barrens
   tip The Venture Co. tower is above the Sludge Fen, north of the Crossroads. Fizzule stands under a tree east of the tower, outside it, and is hostile until signalled. The Flare Gun, fired twice at him from about 50 yards, then a /salute in front of him, is the signal: in any other order he attacks. Shenthul gives a new Flare Gun when the quest is taken again.
-  use 8051 @55.4,5.6                          -- Flare Gun, twice, at Fizzule
+  use 8051 optional @55.4,5.6                 -- Flare Gun, twice, at Fizzule
   task "/salute in front of Fizzule" optional
   turnin 2458 reward 8066                     -- Taskmaster Fizzule: Fizzule's Whistle
   accept 2478
@@ -99,6 +99,6 @@ step Serge Hinott
   getfp "Tarren Mill" optional
   turnin 2479                                 -- Serge Hinott
   accept 2480
-  complete 2480                               -- Wait for the cure
+  complete 2480 @61.47,19.15 live             -- Wait for the cure
   turnin 2480 reward 8095                     -- Serge Hinott: Poisons
   use 8095 optional @61.63,19.19              -- Hinott's Oil: clears the Touch of Zanzil

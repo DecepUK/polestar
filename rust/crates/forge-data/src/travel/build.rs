@@ -235,6 +235,7 @@ fn inn_v(i: &Inn) -> V {
 		("names", strs(&i.names)),
 		("area", opt(i.area)),
 		("npc", i.npc.into()),
+		("faction", i.faction.into()),
 		("npcName", i.npc_name.as_str().into()),
 		("c", i.c.into()),
 		("wx", i.wx.into()),
@@ -308,6 +309,9 @@ fn set_v(s: &Set) -> V {
 			}
 			if let Some(id) = a.subzone {
 				pairs.push(("subzone", id.into()));
+			}
+			if let Some(other) = a.open_to {
+				pairs.push(("openTo", other.into()));
 			}
 			obj(pairs)
 		};
@@ -607,6 +611,7 @@ fn emit_lua(t: &Emit) -> Result<String, String> {
 			("names", strs(&i.names)),
 			("area", opt(i.area)),
 			("npc", i.npc.into()),
+			("faction", i.faction.into()),
 			("c", i.c.into()),
 			("wx", i.wx.into()),
 			("wy", i.wy.into()),

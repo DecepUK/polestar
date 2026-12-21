@@ -212,10 +212,28 @@ step The New Frontier, Darnassus
   zone Darnassus
   tip Optional: Rabine Saturna's chain pays 525 Cenarion reputation over seven quests of level 55 to 57, full at 60. Herald Moonstalker sends you to Arch Druid Fandral Staghelm, who sends you to Mathrengyl Bearwalker, who sends you to Rabine Saturna in Nighthaven, Moonglade.
   accept 1047 optional                -- Herald Moonstalker
-  goto 35.8,11.6 "Cenarion Enclave" optional
+
+step Cenarion Enclave
+  only Alliance
+  when onquest 1047
+  zone Darnassus
+  goto 35.8,11.6 "Cenarion Enclave"
+
+step Arch Druid Fandral Staghelm
+  only Alliance
+  zone Darnassus
   turnin 1047                         -- Arch Druid Fandral Staghelm
   accept 6761 optional
-  goto 35.8,11.6 "Cenarion Enclave" optional
+
+step Cenarion Enclave
+  only Alliance
+  when onquest 6761
+  zone Darnassus
+  goto 35.8,11.6 "Cenarion Enclave"
+
+step Mathrengyl Bearwalker
+  only Alliance
+  zone Darnassus
   turnin 6761                         -- Mathrengyl Bearwalker
   accept 6762 optional
 
@@ -244,12 +262,11 @@ step Umber in Nighthaven
   turnin 6844                         -- Umber
   accept 6845 optional
   turnin 6845                         -- Rabine Saturna
-  accept 1185 optional
-  turnin 1185 optional
+  turnin 1185 direct optional
 
 step Quests elsewhere
   tip The Cenarion Circle's other quests are spread over Kalimdor and the Plaguelands. Forever pays them in full at any level: The Wildlife Suffers Too (Mulgris Deepriver, Western Plaguelands, levels 54 and 56) 75 and 75, Corruption of Earth and Seed (Maraudon, level 51) 150. Shards of the Felvine (Rabine Saturna, level 60, the Felvine Shard from Alzzin in Dire Maul) pays 150 and its Reliquary 100 at any level.
-  note Do the Western Plaguelands and Maraudon quests while you level; at 60 they may pay a fraction.
+  note The Western Plaguelands, Maraudon and Dire Maul quests all pay full Cenarion Circle reputation at any level in Forever.
 
 step Encrypted Twilight Texts to Revered
   zone Silithus

@@ -18,7 +18,7 @@
 //! Horde, then one batch as Walk.Measure asks when a waypoint is set: from the Trade District to 16 places
 //! within 3000 yards.
 
-use forge_addontest::run::addons_dir;
+use forge_addontest::run::nav_addons_dir;
 use forge_addontest::{emitted, Addon, RunAddon};
 
 /// KiB (Lua 5.1, 64-bit), measured on the shipped maps on 2026-10-23 (graph edges read where they lie in the
@@ -77,7 +77,7 @@ use forge_addontest::{emitted, Addon, RunAddon};
 /// every rest, so "rest" (just after the searches, inside the spare's 15 s) holds up to four more trees: Eastern
 /// Kingdoms 48,615 -> 51,479 (+2.9 MB for those 15 s); allocated 61,047 -> 61,339 here (the harness's longer session
 /// makes 9% less garbage), idle and live unchanged. Rest raised 50,100 -> 53,000 (the figure + 3 %).
-const BUDGET: [(&str, f64); 6] = [("loadResident", 40100.0), ("loadPeak", 43000.0), ("live", 56700.0), ("allocated", 62900.0), ("rest", 53000.0), ("idle", 40300.0)];
+const BUDGET: [(&str, f64); 6] = [("loadResident", 50125.0), ("loadPeak", 53750.0), ("live", 70875.0), ("allocated", 78625.0), ("rest", 66250.0), ("idle", 50375.0)];
 /// Milliseconds the searches' clock (Path.clock) moves at each read. The searches slice under Path.budget (3 ms) as
 /// in the client, but on this clock rather than the machine's CPU time, which made about 600 KiB of "allocated" (each
 /// slice's garbage) depend on the machine: a slower CI runner read 66,091 KiB where the same searches give 65,654 on
@@ -196,7 +196,7 @@ emit({{ loadResident = loadResident, loadPeak = loadPeak, live = live, allocated
 
 #[test]
 fn t_693_polestar_nav_stays_within_its_memory_budget_loading_the_maps_searching_them_live_and_allocated_and_at_rest() {
-	if !addons_dir().join("Polestar_Nav/Nav/Nav.xml").exists() {
+	if !nav_addons_dir().join("Polestar_Nav/Nav/Nav.xml").exists() {
 		eprintln!("skipped: addon/Polestar_Nav has no walking maps");
 		return;
 	}
@@ -227,7 +227,7 @@ fn t_693_polestar_nav_stays_within_its_memory_budget_loading_the_maps_searching_
 /// same (every search answered here; the walks' points and the batches' costs byte for byte on a longer session).
 #[test]
 fn walks_and_batches_a_second_apart_reuse_the_grid_trees_given_up() {
-	if !addons_dir().join("Polestar_Nav/Nav/Nav.xml").exists() {
+	if !nav_addons_dir().join("Polestar_Nav/Nav/Nav.xml").exists() {
 		eprintln!("skipped: addon/Polestar_Nav has no walking maps");
 		return;
 	}

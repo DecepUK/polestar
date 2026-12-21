@@ -29,7 +29,8 @@ fn hubs_layer_matches_the_js() {
 	};
 	let zone_at = |c: u32, x: f64, y: f64| frames.zone_area_at(c, x, y);
 	let maps = [0, 1, 2991];
-	let out = build_hubs(&HubsIn { spawns: &spawns, templates: &templates, faction_templates: &factions, area_table: &areas, area_at: &area_at, zone_at: Some(&zone_at), maps: &maps }).unwrap();
+	let out =
+		build_hubs(&HubsIn { spawns: &spawns, templates: &templates, moves: None, faction_templates: &factions, area_table: &areas, area_at: &area_at, zone_at: Some(&zone_at), maps: &maps }).unwrap();
 	let doc = hubs_doc(&out, "1.60.0.99999", "22b51464f1625f6ef6275771de1f5466c6f5d19e", &maps);
 	assert_eq!(doc, read(&g.join("nav-layers/hubs.json")));
 }
@@ -115,7 +116,7 @@ fn issue_1961_forever_npcs_classic_db_lacks_join_the_hubs_kirin_tor_guards_make_
 	assert_eq!(spawns["246848"], json!([[0, -27.5, 33.0], [0, -12.0, 80.0]]), "its NPC spawns, not an object's");
 	assert_eq!(spawns["2"], json!([[1, 100.0, 100.0, 5.0]]), "classic-db's own spawns stay");
 	let area_at = |_: u32, _: f64, _: f64| 279;
-	let out = build_hubs(&HubsIn { spawns: &spawns, templates: &templates, faction_templates: &factions, area_table: &areas, area_at: &area_at, zone_at: None, maps: &[0] }).unwrap();
+	let out = build_hubs(&HubsIn { spawns: &spawns, templates: &templates, moves: None, faction_templates: &factions, area_table: &areas, area_at: &area_at, zone_at: None, maps: &[0] }).unwrap();
 	let hubs = &out[0].1;
 	let dalaran: Vec<&Value> = hubs.iter().filter(|h| h["side"] == "Alliance").collect();
 	assert_eq!(dalaran.len(), 1, "{hubs:?}");
@@ -155,9 +156,105 @@ fn issue_3830_forever_npcs_without_a_faction_template_take_the_codex_side_rogmar
 	assert_eq!(add_forever(&mut templates, &mut spawns, &npcs, &spawn_rows, &forever_flags(&codex, &json!({})), &sides), 2, "the two one-sided NPCs; not the goblin innkeeper nor one with no side");
 	assert_eq!(templates["255996"]["side"], "Horde");
 	let area_at = |_: u32, x: f64, _: f64| if x > -8500.0 { 16600 } else { 16601 };
-	let out = build_hubs(&HubsIn { spawns: &spawns, templates: &templates, faction_templates: &factions, area_table: &areas, area_at: &area_at, zone_at: None, maps: &[0] }).unwrap();
+	let out = build_hubs(&HubsIn { spawns: &spawns, templates: &templates, moves: None, faction_templates: &factions, area_table: &areas, area_at: &area_at, zone_at: None, maps: &[0] }).unwrap();
 	let hubs: Vec<(&str, &str, u64)> = out[0].1.iter().map(|h| (h["side"].as_str().unwrap(), h["name"].as_str().unwrap(), h["guards"].as_u64().unwrap())).collect();
 	assert_eq!(hubs, [("Alliance", "Farholde Keep", 1), ("Horde", "Rog'mar", 1)]);
+}
+
+// #7021: roaming road patrols (classic-db long patrol radius or Forever wide-spread guard sightings), dynamic
+// town-raid response guards and civilian quest givers with guard words in their names must not invent static
+// hostile-town bubbles, while fixed town/camp guards stay intact and kited outliers past a city core are trimmed.
+#[test]
+fn issue_7021_roaming_patrols_reactive_guards_and_civilians_make_no_hostile_hubs() {
+	let head = "ID,Faction,FactionGroup,EnemyGroup,Enemies_0,Friend_0\n";
+	let rows = "1,1,3,12,0,0\n3,3,3,12,0,0\n4,4,3,12,0,0\n115,115,3,12,0,0\n2,2,5,10,0,0\n5,5,5,10,0,0\n6,6,5,10,0,0\n116,116,5,10,0,0\n11,72,2,4,0,0\n85,76,4,2,0,0\n3681,2740,3,12,0,0\n";
+	let factions = csv_rows(&format!("{head}{rows}"));
+	let areas = csv_rows("ID,AreaName_lang,ParentAreaID,Flags_0\n1,Zone,0,0\n10,Fixed Camp,1,0\n11,Dalaran,1,0\n12,Terral's Watch,1,0\n");
+
+	// Classic-db: stationary guard stays, patrolling spawn of the same template (r >= 120) is skipped, civilian
+	// quest-giver/trainer (ExtraFlags & 0x2) is a service NPC rather than a guard.
+	let mut templates = json!({
+		"1423": { "name": "Stormwind Guard", "faction": 11, "npcFlags": 1, "extraFlags": 0x400, "rank": 0, "minLevel": 25 },
+		"5476": { "name": "Watcher Biggs", "faction": 11, "npcFlags": 2, "extraFlags": 0x10002, "rank": 0, "minLevel": 33 },
+		"5690": { "name": "Clyde Kellen", "faction": 85, "npcFlags": 0x13, "extraFlags": 0x10402, "rank": 0, "minLevel": 16 }
+	});
+	let mut spawns = json!({
+		"1423": [[0, 100.0, 100.0, 0.0], [0, 2000.0, 2000.0, 0.0]],
+		"5476": [[0, 3000.0, 3000.0, 0.0]],
+		"5690": [[0, 4000.0, 4000.0, 0.0]]
+	});
+	let moves = json!({
+		"1423": [[0, 2000.0, 2000.0, 2050.0, 2000.0, 238.1]]
+	});
+
+	// Forever-db: roaming Cavalry Guard patrol (median radius >= 200) omitted; reactive Furious guard omitted;
+	// Forever quest-giver Watcher Cornelius treated as civilian service NPC; compact Rog'mar Grunt kept;
+	// Kirin Tor Enforcer keeps its city core and trims a kited road outlier past 250 yd.
+	let npcs: Vec<Value> = [
+		json!({ "id": 257080, "name": "Cavalry Guard", "level_min": 42, "rank": 0 }),
+		json!({ "id": 259352, "name": "Watcher Cornelius", "level_min": 40, "rank": 0 }),
+		json!({ "id": 275022, "name": "Furious Astranaar Sentinel", "level_min": 40, "rank": 0 }),
+		json!({ "id": 255996, "name": "Rog'mar Grunt", "level_min": 55, "rank": 0 }),
+		json!({ "id": 276215, "name": "Kirin Tor Enforcer", "level_min": 55, "faction_template": 3681, "rank": 0 }),
+	]
+	.into();
+	let sp = |id: u64, x: f64, y: f64| json!({ "id": id, "kind": "npc", "map": 0, "x": x, "y": y });
+	let spawn_rows = vec![
+		// Cavalry Guard stretched 900 yd down the road (median radius ~300 yd)
+		sp(257080, -8200.0, -4600.0),
+		sp(257080, -8450.0, -4600.0),
+		sp(257080, -8750.0, -4600.0),
+		sp(257080, -9100.0, -4600.0),
+		// Watcher Cornelius quest giver alone at Terral's Watch
+		sp(259352, -8535.0, -4779.0),
+		// Reactive town-raid guard
+		sp(275022, -6000.0, -6000.0),
+		// Compact fixed Rog'mar Grunt camp
+		sp(255996, -8080.0, -4800.0),
+		sp(255996, -8100.0, -4820.0),
+		sp(255996, -8060.0, -4780.0),
+		// Fixed Dalaran city guard with one kited road outlier 600 yd away
+		sp(276215, -20.0, 30.0),
+		sp(276215, -40.0, 50.0),
+		sp(276215, 0.0, 20.0),
+		sp(276215, -30.0, 40.0),
+		sp(276215, 550.0, 440.0),
+	];
+	let codex = json!({
+		"257080": { "faction": "A" },
+		"259352": { "faction": "A" },
+		"275022": { "faction": "A" },
+		"255996": { "faction": "H" },
+		"276215": { "faction": "A" }
+	});
+	let quests = json!({ "9001": { "start": { "npc": [259352] }, "end": { "npc": [] } } });
+	add_forever(&mut templates, &mut spawns, &npcs, &spawn_rows, &forever_flags(&codex, &quests), &forever_sides(&codex));
+
+	let area_at = |_: u32, x: f64, _: f64| {
+		if x < -8150.0 {
+			12
+		} else if x < -7000.0 {
+			10
+		} else if x < 50.0 {
+			11
+		} else {
+			10
+		}
+	};
+	let out =
+		build_hubs(&HubsIn { spawns: &spawns, templates: &templates, moves: Some(&moves), faction_templates: &factions, area_table: &areas, area_at: &area_at, zone_at: None, maps: &[0] }).unwrap();
+	let hubs = &out[0].1;
+	let has_near = |x: f64, y: f64| hubs.iter().any(|h| h["disks"].as_array().unwrap().iter().any(|d| (d[0].as_f64().unwrap() - x).hypot(d[1].as_f64().unwrap() - y) <= 50.0));
+	assert!(has_near(100.0, 100.0), "stationary Stormwind Guard stays a hub");
+	assert!(!has_near(2000.0, 2000.0), "roaming Stormwind Guard spawn (r=238 yd) is skipped");
+	assert!(!has_near(3000.0, 3000.0), "civilian quest giver Watcher Biggs makes no hub");
+	assert!(!has_near(4000.0, 4000.0), "civilian trainer Clyde Kellen makes no hub");
+	assert!(!has_near(-8450.0, -4600.0), "roaming Cavalry Guard road patrol makes no hub");
+	assert!(!has_near(-8535.0, -4779.0), "lone Forever quest giver Watcher Cornelius makes no hub");
+	assert!(!has_near(-6000.0, -6000.0), "reactive Furious guard makes no hub");
+	assert!(has_near(-8080.0, -4800.0), "compact fixed Rog'mar Grunt camp stays a hub");
+	assert!(has_near(-20.0, 30.0), "Kirin Tor Enforcer city core stays a hub");
+	assert!(!has_near(550.0, 440.0), "kited Kirin Tor Enforcer road outlier is trimmed");
 }
 
 /// The hubs layer built for this checkout (<repo>/data/local/nav-layers/hubs.json), when there is one.

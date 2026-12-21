@@ -7,12 +7,12 @@
 //! and the names of people and projects are kept as they are).
 //!
 //!   toc_lines(addon) -> ["## Title-deDE: ...", "## Notes-deDE: ...", ...]
-//!     for every locale (LOCALE_CODES order). addon: the folder name;
+//!     for every client locale (CLIENT_LOCALE_CODES order). addon: the folder name;
 //!     the language folders Polestar_<locale> name their own language.
 
-use crate::locales::LOCALE_CODES;
+use crate::locales::CLIENT_LOCALE_CODES;
 
-/// Every Polestar addon with fixed AddOns-list texts: (addon, titles, notes), each in LOCALE_CODES order.
+/// Every Polestar addon with fixed AddOns-list texts: (addon, titles, notes), each in CLIENT_LOCALE_CODES order.
 static TEXT: &[(&str, [&str; 9], [&str; 9])] = &[
 	(
 		"Polestar",
@@ -123,30 +123,30 @@ static TEXT: &[(&str, [&str; 9], [&str; 9])] = &[
 		"Polestar_Nav_EK",
 		["Polestar Navigation (Östliche Königreiche)", "Polestar: navegación (Reinos del Este)", "Polestar: navegación (Reinos del Este)", "Polestar : navigation (Royaumes de l'Est)", "Polestar 길찾기 (동부 왕국)", "Polestar: navegação (Reinos do Leste)", "Polestar: навигация (Восточные королевства)", "Polestar 导航（东部王国）", "Polestar 導航（東部王國）"],
 		[
-			"Laufkarten der Östlichen Königreiche für Polestars Pfeil, aus Leffes Navigationskarten. Wird auf diesem Kontinent bei Bedarf geladen.",
-			"Mapas a pie de los Reinos del Este para la flecha de Polestar, a partir de los mapas de navegación de Leffe. Se carga bajo demanda en ese continente.",
-			"Mapas a pie de los Reinos del Este para la flecha de Polestar, a partir de los mapas de navegación de Leffe. Se carga bajo demanda en ese continente.",
-			"Cartes de marche des Royaumes de l'Est pour la flèche de Polestar, tirées des cartes de navigation de Leffe. Chargé à la demande sur ce continent.",
-			"Polestar 화살표용 동부 왕국 도보 지도. Leffe의 길찾기 지도에서 만들었습니다. 그 대륙에서 필요할 때 불러옵니다.",
-			"Mapas a pé dos Reinos do Leste para a seta do Polestar, a partir dos mapas de navegação do Leffe. Carregado sob demanda nesse continente.",
-			"Пешие карты Восточных королевств для стрелки Polestar, из навигационных карт Leffe. Загружается по требованию на этом континенте.",
-			"Polestar 箭头使用的东部王国步行地图，来自 Leffe 的导航地图。在该大陆上按需加载。",
-			"Polestar 箭頭使用的東部王國步行地圖，來自 Leffe 的導航地圖。在該大陸上按需載入。",
+			"Laufkarten der Östlichen Königreiche für Polestars Pfeil, aus Sefus 3D-Navigationsnetzen und Spieldaten. Wird auf diesem Kontinent bei Bedarf geladen.",
+			"Mapas a pie de los Reinos del Este para la flecha de Polestar, a partir de las mallas de navegación 3D de Sefu y los datos del juego. Se carga bajo demanda en ese continente.",
+			"Mapas a pie de los Reinos del Este para la flecha de Polestar, a partir de las mallas de navegación 3D de Sefu y los datos del juego. Se carga bajo demanda en ese continente.",
+			"Cartes de marche des Royaumes de l'Est pour la flèche de Polestar, tirées des maillages de navigation 3D de Sefu et des données du jeu. Chargé à la demande sur ce continent.",
+			"Polestar 화살표용 동부 왕국 도보 지도. Sefu의 3D 내비게이션 메시와 게임 데이터로 만들었습니다. 그 대륙에서 필요할 때 불러옵니다.",
+			"Mapas a pé dos Reinos do Leste para a seta do Polestar, a partir das malhas de navegação 3D de Sefu e dos dados do jogo. Carregado sob demanda nesse continente.",
+			"Пешие карты Восточных королевств для стрелки Polestar, на основе трёхмерных навигационных сеток Sefu и игровых данных. Загружается по требованию на этом континенте.",
+			"Polestar 箭头使用的东部王国步行地图，根据 Sefu 的三维导航网格和游戏数据制作。在该大陆上按需加载。",
+			"Polestar 箭頭使用的東部王國步行地圖，根據 Sefu 的三維導航網格和遊戲資料製作。在該大陸上按需載入。",
 		],
 	),
 	(
 		"Polestar_Nav_Kalimdor",
 		["Polestar Navigation (Kalimdor)", "Polestar: navegación (Kalimdor)", "Polestar: navegación (Kalimdor)", "Polestar : navigation (Kalimdor)", "Polestar 길찾기 (칼림도어)", "Polestar: navegação (Kalimdor)", "Polestar: навигация (Калимдор)", "Polestar 导航（卡利姆多）", "Polestar 導航（卡林多）"],
 		[
-			"Laufkarten von Kalimdor für Polestars Pfeil, aus Leffes Navigationskarten. Wird auf diesem Kontinent bei Bedarf geladen.",
-			"Mapas a pie de Kalimdor para la flecha de Polestar, a partir de los mapas de navegación de Leffe. Se carga bajo demanda en ese continente.",
-			"Mapas a pie de Kalimdor para la flecha de Polestar, a partir de los mapas de navegación de Leffe. Se carga bajo demanda en ese continente.",
-			"Cartes de marche de Kalimdor pour la flèche de Polestar, tirées des cartes de navigation de Leffe. Chargé à la demande sur ce continent.",
-			"Polestar 화살표용 칼림도어 도보 지도. Leffe의 길찾기 지도에서 만들었습니다. 그 대륙에서 필요할 때 불러옵니다.",
-			"Mapas a pé de Kalimdor para a seta do Polestar, a partir dos mapas de navegação do Leffe. Carregado sob demanda nesse continente.",
-			"Пешие карты Калимдора для стрелки Polestar, из навигационных карт Leffe. Загружается по требованию на этом континенте.",
-			"Polestar 箭头使用的卡利姆多步行地图，来自 Leffe 的导航地图。在该大陆上按需加载。",
-			"Polestar 箭頭使用的卡林多步行地圖，來自 Leffe 的導航地圖。在該大陸上按需載入。",
+			"Laufkarten von Kalimdor für Polestars Pfeil, aus Sefus 3D-Navigationsnetzen und Spieldaten. Wird auf diesem Kontinent bei Bedarf geladen.",
+			"Mapas a pie de Kalimdor para la flecha de Polestar, a partir de las mallas de navegación 3D de Sefu y los datos del juego. Se carga bajo demanda en ese continente.",
+			"Mapas a pie de Kalimdor para la flecha de Polestar, a partir de las mallas de navegación 3D de Sefu y los datos del juego. Se carga bajo demanda en ese continente.",
+			"Cartes de marche de Kalimdor pour la flèche de Polestar, tirées des maillages de navigation 3D de Sefu et des données du jeu. Chargé à la demande sur ce continent.",
+			"Polestar 화살표용 칼림도어 도보 지도. Sefu의 3D 내비게이션 메시와 게임 데이터로 만들었습니다. 그 대륙에서 필요할 때 불러옵니다.",
+			"Mapas a pé de Kalimdor para a seta do Polestar, a partir das malhas de navegação 3D de Sefu e dos dados do jogo. Carregado sob demanda nesse continente.",
+			"Пешие карты Калимдора для стрелки Polestar, на основе трёхмерных навигационных сеток Sefu и игровых данных. Загружается по требованию на этом континенте.",
+			"Polestar 箭头使用的卡利姆多步行地图，根据 Sefu 的三维导航网格和游戏数据制作。在该大陆上按需加载。",
+			"Polestar 箭頭使用的卡林多步行地圖，根據 Sefu 的三維導航網格和遊戲資料製作。在該大陸上按需載入。",
 		],
 	),
 	(
@@ -178,6 +178,38 @@ static TEXT: &[(&str, [&str; 9], [&str; 9])] = &[
 			"Часть Polestar: свободный режим, ваши собственные задания как гайд, и гайд для сдачи выполненных заданий. Загружается при открытии одного из них.",
 			"Polestar 的组成部分：自由模式（把你自己的任务当作指南）和交还已完成任务的指南。打开其中之一时加载。",
 			"Polestar 的一部分：自由模式（把你自己的任務當作指南）和繳交已完成任務的指南。開啟其中之一時載入。",
+		],
+	),
+	// The ground trail (#705): its painter and introduction, loaded when the trail is turned on or its introduction opens.
+	(
+		"Polestar_GroundTrail",
+		["Polestar-Bodenspur", "Polestar: rastro en el suelo", "Polestar: rastro en el suelo", "Polestar : traînée au sol", "Polestar 지면 길잡이", "Polestar: rastro no chão", "Polestar: след на земле", "Polestar 地面轨迹", "Polestar 地面軌跡"],
+		[
+			"Teil von Polestar: die Bodenspur, Funken vor dir entlang deiner Route. Wird geladen, wenn du sie einschaltest.",
+			"Parte de Polestar: el rastro en el suelo, destellos delante de ti a lo largo de tu ruta. Se carga al activarlo.",
+			"Parte de Polestar: el rastro en el suelo, destellos delante de ti a lo largo de tu ruta. Se carga al activarlo.",
+			"Fait partie de Polestar : la traînée au sol, des étincelles devant vous le long de votre itinéraire. Chargé quand vous l'activez.",
+			"Polestar의 일부: 지면 길잡이, 경로를 따라 앞쪽 바닥에 반짝임을 그립니다. 켤 때 불러옵니다.",
+			"Parte do Polestar: o rastro no chão, brilhos à sua frente ao longo da rota. Carregado ao ativá-lo.",
+			"Часть Polestar: след на земле, искры впереди вдоль вашего маршрута. Загружается, когда вы его включаете.",
+			"Polestar 的组成部分：地面轨迹，沿你的路线在前方地面上闪烁。开启时加载。",
+			"Polestar 的一部分：地面軌跡，沿你的路線在前方地面上閃爍。開啟時載入。",
+		],
+	),
+	// The Language setting's early copy (Polestar_Language): loaded before Polestar, so its files load in that language.
+	(
+		"Polestar_Language",
+		["Polestar-Sprache", "Polestar: idioma", "Polestar: idioma", "Polestar : langue", "Polestar 언어", "Polestar: idioma", "Polestar: язык", "Polestar 语言", "Polestar 語言"],
+		[
+			"Teil von Polestar: hält die in den Einstellungen gewählte Sprache bereit, schon während Polestar lädt, damit ganz Polestar in ihr erscheint.",
+			"Parte de Polestar: guarda el idioma elegido en la configuración para que Polestar lo lea ya al cargarse y se muestre entero en él.",
+			"Parte de Polestar: guarda el idioma elegido en la configuración para que Polestar lo lea ya al cargarse y se muestre entero en él.",
+			"Fait partie de Polestar : garde la langue choisie dans les réglages pour que Polestar la lise dès son chargement et s'affiche entièrement dans cette langue.",
+			"Polestar의 일부: 설정에서 고른 언어를 보관해 Polestar가 불러오는 순간부터 읽게 하여, Polestar 전체가 그 언어로 표시됩니다.",
+			"Parte do Polestar: guarda o idioma escolhido nas configurações para que o Polestar o leia já ao carregar e apareça todo nele.",
+			"Часть Polestar: хранит язык, выбранный в настройках, чтобы Polestar читал его уже при загрузке и весь отображался на нём.",
+			"Polestar 的组成部分：保存在设置中选择的语言，让 Polestar 加载时就能读取，使整个 Polestar 都以该语言显示。",
+			"Polestar 的一部分：保存在設定中選擇的語言，讓 Polestar 載入時就能讀取，使整個 Polestar 都以該語言顯示。",
 		],
 	),
 	// Polestar's ten skins and the Atlas layout (one folder since 0.4.3, #3507): loaded with the first one used or
@@ -227,22 +259,8 @@ static TEXT: &[(&str, [&str; 9], [&str; 9])] = &[
 			"在遊戲時記錄任務、路線與世界資料，用於撰寫 Polestar 指南。/psrec",
 		],
 	),
-	// The games to play on a flight (Maps/Arcade.lua): loaded the first time Play is pressed.
-	(
-		"Polestar_Arcade",
-		["Polestar Arcade", "Polestar: arcade", "Polestar: arcade", "Polestar : arcade", "Polestar 아케이드", "Polestar: arcade", "Polestar: аркада", "Polestar 街机", "Polestar 街機"],
-		[
-			"Teil von Polestar: Spiele zum Spielen während eines Flugs. Wird geladen, wenn du auf Spielen klickst.",
-			"Parte de Polestar: juegos para jugar durante un vuelo. Se carga cuando pulsas Jugar.",
-			"Parte de Polestar: juegos para jugar durante un vuelo. Se carga cuando pulsas Jugar.",
-			"Fait partie de Polestar : des jeux à jouer pendant un vol. Chargé quand vous cliquez sur Jouer.",
-			"Polestar의 일부: 비행 중에 즐기는 게임. 플레이를 누르면 불러옵니다.",
-			"Parte do Polestar: jogos para jogar durante um voo. Carregado quando você clica em Jogar.",
-			"Часть Polestar: игры, чтобы поиграть в полёте. Загружается, когда вы нажимаете «Играть».",
-			"Polestar 的组成部分：飞行途中可玩的游戏。点击“开始游戏”时加载。",
-			"Polestar 的一部分：飛行途中可玩的遊戲。點擊「開始遊戲」時載入。",
-		],
-	),
+	// Polestar_Arcade lives in its own repository (Polestar-Guides/polestar-arcade, checked out here as a
+	// submodule for tests) and owns its own TOC metadata and version.
 	// Polestar Diagnostics (a maintainer's addon): in the repository only, never in a release.
 	(
 		"Polestar_Diagnostics",
@@ -275,9 +293,24 @@ static TEXT: &[(&str, [&str; 9], [&str; 9])] = &[
 			"供皮膚作者參考的 Polestar 範例皮膚（Moonlit）。不屬於 Polestar 的發行版本。",
 		],
 	),
+	(
+		"Polestar_trTR",
+		["Polestar - Türkisch", "Polestar - turco", "Polestar - turco", "Polestar - turc", "Polestar - 터키어", "Polestar - turco", "Polestar - турецкий", "Polestar - 土耳其语", "Polestar - 土耳其語"],
+		[
+			"Oberfläche und Guide-Texte für Polestar. Sprache: Türkisch. Es gibt keinen türkischen Client: wird mit Polestars Spracheinstellung gewählt, die Spielnamen bleiben die des Clients.",
+			"Interfaz y textos de las guías de Polestar. Idioma: turco. No hay cliente en turco: se elige con el ajuste de idioma de Polestar y los nombres del juego siguen los del cliente.",
+			"Interfaz y textos de las guías de Polestar. Idioma: turco. No hay cliente en turco: se elige con el ajuste de idioma de Polestar y los nombres del juego siguen los del cliente.",
+			"Interface et textes des guides de Polestar. Langue : turc. Il n'y a pas de client turc : se choisit avec le réglage de langue de Polestar, les noms du jeu restent ceux du client.",
+			"Polestar 인터페이스와 가이드 텍스트. 언어: 터키어. 터키어 클라이언트가 없으므로 Polestar의 언어 설정에서 선택하며, 게임 이름은 클라이언트의 이름을 따릅니다.",
+			"Interface e textos dos guias do Polestar. Idioma: turco. Não há cliente em turco: escolhido na configuração de idioma do Polestar; os nomes do jogo continuam os do cliente.",
+			"Интерфейс и тексты гайдов Polestar. Язык: турецкий. Турецкого клиента нет: выбирается в настройке языка Polestar, названия из игры остаются как в клиенте.",
+			"Polestar 的界面和指南文本。语言：土耳其语。没有土耳其语客户端：在 Polestar 的语言设置中选择，游戏名称保持客户端的名称。",
+			"Polestar 的介面與指南文字。語言：土耳其語。沒有土耳其語用戶端：在 Polestar 的語言設定中選擇，遊戲名稱保持用戶端的名稱。",
+		],
+	),
 ];
 
-/// The per-language folders: (prefix, [(title, notes)] in LOCALE_CODES order), %1 the locale code, %2 the
+/// The per-language folders: (prefix, [(title, notes)] in CLIENT_LOCALE_CODES order), %1 the locale code, %2 the
 /// folder's language in this language. Polestar_<locale> holds our guides' texts and the game's names in
 /// that language (`language_addon`).
 static PER_LANGUAGE: &[(&str, [(&str, &str); 9])] = &[(
@@ -324,15 +357,18 @@ pub const LANGUAGE_FILES: [&str; 4] = [INTERFACE_FILE, "Names.lua", "Subzones.lu
 
 /// <Polestar_<locale>>.toc, written whole and alike by `forge guide compile` (Texts.lua), `forge data
 /// names` (Names.lua) and `forge data subzones` (Subzones.lua), so any may run first. `version`: the
-/// release's.
+/// release's. A language with no game client (trTR) has no names or subzones: its folder holds the
+/// interface strings and the guide texts, and the Language setting loads it.
 pub fn language_toc(locale: &str, iface: &str, version: &str) -> String {
 	let language = crate::locales::language(locale);
+	let client = crate::locales::locale(locale).is_some_and(|l| l.client);
 	let name = language_addon(locale);
-	let mut lines = vec![
-		format!("## Interface: {iface}"),
-		format!("## Title: Polestar - {language}"),
-		format!("## Notes: Guide texts and the game's names (quests, NPCs, objects, items, instances and more) in {language} for Polestar. Loaded on demand on a {language} client."),
-	];
+	let mut lines = vec![format!("## Interface: {iface}"), format!("## Title: Polestar - {language}")];
+	lines.push(if client {
+		format!("## Notes: Guide texts and the game's names (quests, NPCs, objects, items, instances and more) in {language} for Polestar. Loaded on demand on a {language} client.")
+	} else {
+		format!("## Notes: Interface and guide texts in {language} for Polestar. There is no {language} game client: chosen with Polestar's Language setting, the game's names stay the client's.")
+	});
 	lines.extend(toc_lines(&name));
 	lines.extend([
 		"## Author: Polestar".to_string(),
@@ -344,14 +380,22 @@ pub fn language_toc(locale: &str, iface: &str, version: &str) -> String {
 		"## X-Polestar-Texts: guides".into(),
 		format!("## X-Polestar-Locale: {locale}"),
 		"## X-License: GPL-3.0-only".into(),
-		format!("# {} (Texts.lua), `forge data names` (Names.lua) and `forge data subzones` (Subzones.lua). Do not edit: rebuild with those commands.", crate::format::GENERATED_MARKER),
+		if client {
+			format!("# {} (Texts.lua), `forge data names` (Names.lua) and `forge data subzones` (Subzones.lua). Do not edit: rebuild with those commands.", crate::format::GENERATED_MARKER)
+		} else {
+			format!("# {} (Texts.lua). Do not edit: rebuild with that command.", crate::format::GENERATED_MARKER)
+		},
 		String::new(),
 	]);
-	lines.extend(LANGUAGE_FILES.map(String::from));
+	if client {
+		lines.extend(LANGUAGE_FILES.map(String::from));
+	} else {
+		lines.extend([INTERFACE_FILE.to_string(), "Texts.lua".to_string()]);
+	}
 	format!("{}\n", lines.join("\n"))
 }
 
-/// Each language's name in each language: LANGUAGE_NAMES[in][of], both in LOCALE_CODES order.
+/// Each language's name in each language: LANGUAGE_NAMES[in][of], both in CLIENT_LOCALE_CODES order.
 static LANGUAGE_NAMES: [[&str; 9]; 9] = [
 	["Deutsch", "Spanisch (Spanien)", "Spanisch (Lateinamerika)", "Französisch", "Koreanisch", "Portugiesisch (Brasilien)", "Russisch", "Chinesisch (vereinfacht)", "Chinesisch (traditionell)"],
 	["alemán", "español (España)", "español (Latinoamérica)", "francés", "coreano", "portugués (Brasil)", "ruso", "chino (simplificado)", "chino (tradicional)"],
@@ -369,16 +413,16 @@ pub fn toc_addons() -> Vec<&'static str> {
 	TEXT.iter().map(|t| t.0).collect()
 }
 
-/// addon -> [(locale, title, notes)] in LOCALE_CODES order.
+/// addon -> [(locale, title, notes)] in CLIENT_LOCALE_CODES order.
 pub fn toc_text(addon: &str) -> Result<Vec<(&'static str, String, String)>, String> {
 	if let Some((_, titles, notes)) = TEXT.iter().find(|t| t.0 == addon) {
-		return Ok(LOCALE_CODES.iter().enumerate().map(|(i, l)| (*l, titles[i].to_string(), notes[i].to_string())).collect());
+		return Ok(CLIENT_LOCALE_CODES.iter().enumerate().map(|(i, l)| (*l, titles[i].to_string(), notes[i].to_string())).collect());
 	}
 	for (prefix, templates) in PER_LANGUAGE {
 		let Some(pack) = addon.strip_prefix(prefix) else { continue };
-		let Some(pi) = LOCALE_CODES.iter().position(|l| *l == pack) else { break };
+		let Some(pi) = CLIENT_LOCALE_CODES.iter().position(|l| *l == pack) else { break };
 		let fill = |s: &str, li: usize| s.replacen("%1", pack, 1).replacen("%2", LANGUAGE_NAMES[li][pi], 1);
-		return Ok(LOCALE_CODES.iter().enumerate().map(|(i, l)| (*l, fill(templates[i].0, i), fill(templates[i].1, i))).collect());
+		return Ok(CLIENT_LOCALE_CODES.iter().enumerate().map(|(i, l)| (*l, fill(templates[i].0, i), fill(templates[i].1, i))).collect());
 	}
 	Err(format!("no AddOns-list translations for {addon} (tools/lib/i18n/toc.js)"))
 }

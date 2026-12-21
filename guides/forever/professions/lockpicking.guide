@@ -43,9 +43,9 @@ step Pick the Practice Lockboxes until 80 · north of Lake Everstill, Redridge �
   goto 52.0,45.2 "north of Lake Everstill, Redridge" map 1433 r 30
   skill Lockpicking 80
 
-step Reach level 20
-  tip Needs level 20: the skill stops at 5 times it.
-  level 20
+step Reach level 17
+  tip Needs level 17 to pass 80; 100 at level 20.
+  level 17
 
 step Pick the Buccaneer's Strongboxes until 100 · the pirate ship near Ratchet · Pick Lock: Spellbook (P by default)
   only Horde
@@ -59,20 +59,27 @@ step Pick the Practice Lockboxes until 100 · north of Lake Everstill, Redridge 
 
 section Lockpicking 100-150
 
-step Reach level 30
-  tip Needs level 30: the skill stops at 5 times it.
-  level 30
+step Reach level 21
+  tip Needs level 21 to pass 100; 150 at level 30.
+  level 21
+
+step Pick the Waterlogged Footlockers until 150 · Lake Everstill, Redridge · Pick Lock: Spellbook (P by default)
+  tip Underwater in the lake; deeper ones work from 110.
+  only Alliance
+  goto 40.0,58.9 "Lake Everstill, Redridge" map 1433 live r 30
+  skill Lockpicking 150
 
 step Pick the Waterlogged Footlockers until 150 · Zoram Strand shore, Ashenvale · Pick Lock: Spellbook (P by default)
   tip From 110 the ones in the water work too.
+  only Horde
   goto 13.0,23.8 "Zoram Strand shore, Ashenvale" map 1440 r 30
   skill Lockpicking 150
 
 section Lockpicking 150-225
 
-step Reach level 45
-  tip Needs level 45: the skill stops at 5 times it.
-  level 45
+step Reach level 31
+  tip Needs level 31 to pass 150; 225 at level 45.
+  level 31
 
 step Pick the Battered Footlockers until 225 · Angor Fortress, Badlands · Pick Lock: Spellbook (P by default)
   tip From 175 Dented ones count too, a point each to 215.
@@ -81,9 +88,9 @@ step Pick the Battered Footlockers until 225 · Angor Fortress, Badlands · Pick
 
 section Lockpicking 225-300
 
-step Reach level 60
-  tip Needs level 60: the skill stops at 5 times it.
-  level 60
+step Reach level 46
+  tip Needs level 46 to pass 225; 300 at level 60.
+  level 46
 
 step Pick the Dented Footlockers until 300 · The Slag Pit, Searing Gorge or Lost Rigger Cove, Tanaris · Pick Lock: Spellbook (P by default)
   tip Points to 300; past 290 they come less often.

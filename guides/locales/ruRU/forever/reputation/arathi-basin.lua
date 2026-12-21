@@ -13,42 +13,44 @@ return {
 
 	-- Step 1: Refuge Pointe
 	-- {zone:1461} Arathi Basin
-	["{zone:1461} is a 15 against 15 battle over five bases, from level 20: hold bases to gather resources, and the first team to 2000 wins. Queue at any battlemaster in the capitals or from the battleground screen. In Classic every 200 resources your team gathers pay everyone 10 reputation, so a win pays 100 and a close loss nearly as much; a game also pays 3 Arathi Basin Marks of Honor for a win, 1 for a loss. The three quests here pay 500 reputation together (200, 200 and 100), once. Forever's Legacy Diplomat perk adds up to 10% to every number in this guide."] = "",
+	["{zone:1461} is a 15 against 15 battle over five bases, from level 20: hold bases to gather resources, and the first team to 2000 wins. Queue at any battlemaster in the capitals or from the battleground screen. In Classic every 200 resources your team gathers pay everyone 10 reputation, so a win pays 100 and a close loss nearly as much; a game also pays 3 Arathi Basin Marks of Honor for a win, 1 for a loss. The two quests here pay 300 reputation together (200 and 100), once. Forever's Legacy Diplomat perk adds up to 10% to every number in this guide."] = "",
 	-- {npc:14983} Field Marshal Oslight
 	["{npc:14983}: assault four bases, 200"] = "",
-	-- {npc:14984} Sergeant Maclear
-	["{npc:14984}: one mark, 200"] = "",
 	-- {npc:15351} Alliance Brigadier General
 	["{npc:15351}: three marks, 100"] = "",
 
-	-- Step 2: Arathi Basin
-	-- {npc:14984} Sergeant Maclear · {zone:1461} Arathi Basin
-	["Assaulting a base means clicking its banner until it turns: you need not hold it. Four marks in all: one for {npc:14984}, three for the Brigadier General. Forever's PvP gear also costs Marks of Honor along with honor: decide what you want before you hand them in. You can carry at most 30 {zone:1461} marks: hand in or spend them before you reach that."] = "",
+	-- Step 2: Arathi Basin (battleground)
+	-- {zone:1461} Arathi Basin
+	["{zone:1461} (battleground)"] = "",
+	-- {zone:1461} Arathi Basin
+	["Assaulting a base means clicking its banner until it turns: you need not hold it. The Brigadier General asks for three marks. Forever's PvP gear also costs Marks of Honor along with honor: decide what you want before you hand them in. You can carry at most 30 {zone:1461} marks: hand in or spend them before you reach that."] = "",
+	-- {zone:1461} Arathi Basin
+	["Queue for the {zone:1461} battleground at any battlemaster or from the battleground screen."] = "",
 	["Assault the Mine banner"] = "",
 	-- {area:3422} Lumber Mill
 	["Assault the {area:3422} banner"] = "",
 	["Assault the Blacksmith banner"] = "",
 	["Assault the Farm banner"] = "",
-	-- {item:20559} Arathi Basin Mark of Honor
-	["one {item:20559}"] = "",
-	["three more marks"] = "",
+	["three Arathi Basin Marks of Honor"] = "",
 
 	-- Step 3: Back to Refuge Pointe
 	-- {area:320} Refuge Pointe
 	["Back to {area:320}"] = "Назад: {area:320}",
-	["hand in the three marks first"] = "",
+	-- {npc:15351} Alliance Brigadier General
+	["{npc:15351}: three marks"] = "",
 
 	-- Step 4: League of Arathor to Friendly
 	["League of Arathor to Friendly"] = "Лига Аратора до уровня «Дружелюбие»",
 	-- {quest:8374} Claiming Arathi Basin · {area:320} Refuge Pointe
-	["Neutral to Friendly is 3000 reputation. In Classic a win paid 100 and its 3 marks bring 50 more at the Brigadier General ({quest:8374}, again and again): about 150 a win, some 20 wins. Forever has not published its battleground rates, so count the games as a rough guide. Below level 50 the quests at {area:320} come in a version for your bracket (from level 20): 200 for assaulting the bases, 200 for one mark, then 100 and 50 per 3 marks at the Brigadier General."] = "",
+	["Neutral to Friendly is 3000 reputation. In Classic a win paid 100 and its 3 marks bring 50 more at the Brigadier General ({quest:8374}, again and again): about 150 a win, some 20 wins. Forever has not published its battleground rates, so count the games as a rough guide. Below level 50 the quests at {area:320} come in a version for your bracket (from level 20): 200 for assaulting the bases, then 100 and 50 per 3 marks at the Brigadier General."] = "",
 	-- {npc:15351} Alliance Brigadier General · {quest:8374} Claiming Arathi Basin
 	["{npc:15351}: {quest:8374} again, 50 reputation for 3 marks"] = "",
 
 	-- Step 5: Control Four Bases
 	-- {npc:14983} Field Marshal Oslight · {quest:8115} Control Five Bases
 	["At level 60 and Friendly, {npc:14983} asks your team to hold four bases at the same time: 200 reputation, once. It opens {quest:8115} for Exalted."] = "",
-	["four bases held at once"] = "",
+	-- {zone:1461} Arathi Basin
+	["Inside the {zone:1461} battleground (queue at any battlemaster or the battleground screen): four bases held at once"] = "",
 
 	-- Step 6: League of Arathor to Honored
 	["League of Arathor to Honored"] = "Лига Аратора до уровня «Уважение»",
@@ -80,30 +82,31 @@ return {
 	-- Step 10: Control Five Bases
 	-- {npc:14983} Field Marshal Oslight · {item:20132} Arathor Battle Tabard
 	["At Exalted, {npc:14983} asks your team to hold all five bases at the same time. It pays 200 reputation and the {item:20132}, the only way to get it."] = "",
-	["all five bases held at once"] = "",
+	-- {zone:1461} Arathi Basin
+	["Inside the {zone:1461} battleground (queue at any battlemaster or the battleground screen): all five bases held at once"] = "",
 
 	-- Step 11: Hammerfall
 	-- {npc:15021} Deathmaster Dwire
 	["{npc:15021}: assault four bases, 200"] = "",
-	-- {npc:15022} Deathstalker Mortis
-	["{npc:15022}: one mark, 200"] = "",
 	-- {npc:15350} Horde Warbringer
 	["{npc:15350}: three marks, 100"] = "",
 
-	-- Step 12: Arathi Basin
-	-- {npc:15022} Deathstalker Mortis · {zone:1461} Arathi Basin
-	["Assaulting a base means clicking its banner until it turns: you need not hold it. Four marks in all: one for {npc:15022}, three for the Warbringer. Forever's PvP gear also costs Marks of Honor along with honor: decide what you want before you hand them in. You can carry at most 30 {zone:1461} marks: hand in or spend them before you reach that."] = "",
+	-- Step 12: Arathi Basin (battleground)
+	-- {zone:1461} Arathi Basin
+	["Assaulting a base means clicking its banner until it turns: you need not hold it. The Warbringer asks for three marks. Forever's PvP gear also costs Marks of Honor along with honor: decide what you want before you hand them in. You can carry at most 30 {zone:1461} marks: hand in or spend them before you reach that."] = "",
 	["Assault the Stables banner"] = "",
 
 	-- Step 13: Back to Hammerfall
 	-- {area:321} Hammerfall
 	["Back to {area:321}"] = "Назад: {area:321}",
+	-- {npc:15350} Horde Warbringer
+	["{npc:15350}: three marks"] = "",
 
 	-- Step 14: The Defilers to Friendly
 	-- {faction:510} The Defilers
 	["{faction:510} to Friendly"] = "{faction:510} до уровня «Дружелюбие»",
 	-- {quest:8370} Conquering Arathi Basin · {area:321} Hammerfall
-	["Neutral to Friendly is 3000 reputation. In Classic a win paid 100 and its 3 marks bring 50 more at the Warbringer ({quest:8370}, again and again): about 150 a win, some 20 wins. Forever has not published its battleground rates, so count the games as a rough guide. Below level 50 the quests at {area:321} come in a version for your bracket (from level 20): 200 for assaulting the bases, 200 for one mark, then 100 and 50 per 3 marks at the Warbringer."] = "",
+	["Neutral to Friendly is 3000 reputation. In Classic a win paid 100 and its 3 marks bring 50 more at the Warbringer ({quest:8370}, again and again): about 150 a win, some 20 wins. Forever has not published its battleground rates, so count the games as a rough guide. Below level 50 the quests at {area:321} come in a version for your bracket (from level 20): 200 for assaulting the bases, then 100 and 50 per 3 marks at the Warbringer."] = "",
 	-- {npc:15350} Horde Warbringer · {quest:8370} Conquering Arathi Basin
 	["{npc:15350}: {quest:8370} again, 50 reputation for 3 marks"] = "",
 

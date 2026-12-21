@@ -1,0 +1,75 @@
+guide forever/class/rogue/the-talisman-of-kazdor
+title The Talisman of Kazdor
+category Class
+class Rogue
+folder Rogue
+levels 49-50
+zone Alterac Mountains
+keywords The Talisman of Kazdor, Fool Me Twice, Best Laid Plans, One Last Drop, Biding Our Time, Fahrad, Zan Shivsproket, Ravenholdt Manor, Dead Drop, Pyrewood Village, Zul'Farrak, Spellbound War Chest, Filcher's Cowl, Rogue, solo dungeon, class quest
+reward item 219343
+why Filcher's Cowl and experience from Fahrad's solo Zul'Farrak job (49-50), following C's earlier jobs.
+
+# Forever's level 50 Rogue Ravenholdt / Zul'Farrak chain for both factions:
+# Fool Me Twice (80526, Fahrad at Ravenholdt Manor) -> The Talisman of Kazdor
+# (80411, solo stealth inside Zul'Farrak to loot the Spellbound War Chest
+# 433596 for Talisman of Kazdor 217609) -> Best Laid Plans (80453, Fahrad to
+# Zan Shivsproket 6777 in the basement) -> One Last Drop (80454, Modified
+# Talisman 217737 to the Dead Drop 410369 near Pyrewood Village) -> Biding Our
+# Time (80455, Dead Drop back to Fahrad for Filcher's Cowl 219343).
+# Sources: Forever's quest, NPC, object and item data (quests 80526, 80411,
+# 80453, 80454, 80455; NPCs 6707 Fahrad and 6777 Zan Shivsproket; objects
+# 433596 Spellbound War Chest and 410369 Dead Drop; items 217609, 217737 and
+# 219343). All five quests have live experience observed in Forever's game
+# data.
+# Invitation letter: Fool Me Twice (80526) is gated by a mailbox letter in a
+# capital city after C's earlier jobs (The Horn of Xelthos and The Eye of
+# Bhossca, 78699) are done; the game accepts it from 45, while the quests are
+# level 50 and solo stealthing Zul'Farrak is safer near 49-50, so each step
+# holds at 49 (one below quest level) and reminds players to check a mailbox.
+# Zul'Farrak entrance coordinate (Tanaris 38.7,20.0) matches the Tanaris
+# leveling guide and class/mage/celestial-orb.
+
+step Prerequisite: The Eye of Bhossca
+  when !turnedin 78699
+  tip Fahrad's job only unlocks after you finish The Eye of Bhossca and hand in its payment at the Dead Drop near Pyrewood Village. Open the "The Eye of Bhossca" class guide first.
+  task "Finish The Eye of Bhossca first"
+
+step Fahrad at Ravenholdt Manor
+  when turnedin 78699
+  zone Alterac Mountains
+  tip Fool Me Twice opens after a letter arrives in a capital city's mailbox once you have finished C's earlier jobs (The Horn of Xelthos and The Eye of Bhossca): check a capital mailbox before making the trip. Horde fly to Tarren Mill, Alliance to Southshore; the trail to Ravenholdt Manor starts behind the plateau north of Durnholde Keep and climbs through a small tunnel into Alterac Mountains. Do not attack anyone at the manor. Fahrad stands upstairs inside.
+  level 49
+  accept 80526                                -- Fahrad, after the letter arrives in a capital mailbox
+  turnin 80526                                -- Fahrad
+  accept 80411                                -- Fahrad: The Talisman of Kazdor
+
+step Zul'Farrak: Talisman of Kazdor
+  when turnedin 78699
+  zone Tanaris
+  tip Zul'Farrak lies in north-western Tanaris (fly to Gadgetzan and ride north-west). This job must be completed alone, out of any group: stealth inside the dungeon to the Spellbound War Chest and loot the Talisman of Kazdor. Bring Vanish and Flash Powder in case a pull goes wrong.
+  level 49
+  collect 217609 quest 80411.1 @38.7,20.0     -- Talisman of Kazdor, from the Spellbound War Chest inside Zul'Farrak
+
+step Ravenholdt Manor: Best Laid Plans
+  when turnedin 78699
+  zone Alterac Mountains
+  tip Return to Fahrad upstairs at Ravenholdt Manor, then carry the Talisman of Kazdor down to Zan Shivsproket in the basement. Zan hands you the Modified Talisman for Caius' dead drop.
+  level 49
+  turnin 80411                                -- Fahrad
+  accept 80453                                -- Fahrad
+  turnin 80453                                -- Zan Shivsproket, basement
+  accept 80454                                -- Zan Shivsproket: Modified Talisman
+
+step Caius' dead drop
+  when turnedin 78699
+  zone Silverpine Forest
+  tip Take the Modified Talisman to the Dead Drop chest near Pyrewood Village in southern Silverpine Forest, just south of Shadowfang Keep. Hand in One Last Drop there, then take Biding Our Time from the same chest.
+  level 49
+  turnin 80454 object 410369                  -- Dead Drop
+  accept 80455 object 410369                  -- Dead Drop
+
+step Report to Fahrad
+  when turnedin 78699
+  zone Alterac Mountains
+  tip Return to Fahrad upstairs at Ravenholdt Manor to finish the job and claim your reward.
+  turnin 80455 reward 219343                  -- Fahrad: Filcher's Cowl

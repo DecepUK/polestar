@@ -35,23 +35,32 @@ return {
 	-- {item:19766} Pattern: Bloodvine Boots · {item:19687} Primal Batskin Bracers · {item:19778} Plans: Bloodsoul Gauntlets · {item:19695} Darksoul Shoulders · {item:20001} Schematic: Bloodvine Lens · {item:20012} Recipe: Greater Dreamless Sleep · {item:20757} Formula: Brilliant Mana Oil
 	["At Friendly your class's trainer on the isle gives a necklace for free (100 reputation); the same NPC upgrades it at Honored, Revered and Exalted (100 each) with no raid item needed. Friendly also opens Rin'wosho's first recipes ({item:19766}, {item:19687}, {item:19778}, {item:19695}, {item:20001}, {item:20012}, 5g each; {item:20757}, 4g) and the Paragons of Power bracers (150 for the Primal Hakkari bracer token of your class)."] = "약간 우호적이면 섬의 직업 훈련사가 목걸이를 공짜로 주고(평판 100), 같은 NPC가 우호적, 매우 우호적, 확고한 동맹에서 강화합니다(각 100). 레이드 아이템은 필요 없습니다. 약간 우호적은 린워쇼의 첫 제조법({item:19766}, {item:19687}, {item:19778}, {item:19695}, {item:20001}, {item:20012}, 각 5골, {item:20757}은(는) 4골)과 권능의 표본 팔보호구(직업 프라이멀 하카리 팔보호구 토큰 하나에 150)도 엽니다.",
 	-- {npc:14902} Jin'rokh the Breaker · {item:19574} Strength of Mugamba
-	["{npc:14902}: {item:19574}, Friendly"] = "{npc:14902}: {item:19574}, 약간 우호적",
+	-- was: ["{npc:14902}: {item:19574}, Friendly"] = "{npc:14902}: {item:19574}, 약간 우호적"
+	["{npc:14902}: {item:19574}, Friendly, 100"] = "",
 	-- {npc:14902} Jin'rokh the Breaker · {item:19579} Heathen's Brand
-	["{npc:14902}: {item:19579}, Friendly"] = "{npc:14902}: {item:19579}, 약간 우호적",
+	-- was: ["{npc:14902}: {item:19579}, Friendly"] = "{npc:14902}: {item:19579}, 약간 우호적"
+	["{npc:14902}: {item:19579}, Friendly, 100"] = "",
 	-- {npc:14903} Al'tabim the All-Seeing · {quest:8049} The Eye of Zuldazar
-	["{npc:14903}: {quest:8049}, Friendly"] = "{npc:14903}: {quest:8049}, 약간 우호적",
+	-- was: ["{npc:14903}: {quest:8049}, Friendly"] = "{npc:14903}: {quest:8049}, 약간 우호적"
+	["{npc:14903}: {quest:8049}, Friendly, 100"] = "",
 	-- {npc:14903} Al'tabim the All-Seeing · {item:19598} Pebble of Kajaro
-	["{npc:14903}: {item:19598}, Friendly"] = "{npc:14903}: {item:19598}, 약간 우호적",
+	-- was: ["{npc:14903}: {item:19598}, Friendly"] = "{npc:14903}: {item:19598}, 약간 우호적"
+	["{npc:14903}: {item:19598}, Friendly, 100"] = "",
 	-- {npc:14903} Al'tabim the All-Seeing · {quest:8106} Kezan's Taint
-	["{npc:14903}: {quest:8106}, Friendly"] = "{npc:14903}: {quest:8106}, 약간 우호적",
+	-- was: ["{npc:14903}: {quest:8106}, Friendly"] = "{npc:14903}: {quest:8106}, 약간 우호적"
+	["{npc:14903}: {quest:8106}, Friendly, 100"] = "",
 	-- {npc:14904} Maywiki of Zuldazar · {quest:8110} Enchanted South Seas Kelp
-	["{npc:14904}: {quest:8110}, Friendly"] = "{npc:14904}: {quest:8110}, 약간 우호적",
+	-- was: ["{npc:14904}: {quest:8110}, Friendly"] = "{npc:14904}: {quest:8110}, 약간 우호적"
+	["{npc:14904}: {quest:8110}, Friendly, 100"] = "",
 	-- {npc:14904} Maywiki of Zuldazar · {quest:8116} Vision of Voodress
-	["{npc:14904}: {quest:8116}, Friendly"] = "{npc:14904}: {quest:8116}, 약간 우호적",
+	-- was: ["{npc:14904}: {quest:8116}, Friendly"] = "{npc:14904}: {quest:8116}, 약간 우호적"
+	["{npc:14904}: {quest:8116}, Friendly, 100"] = "",
 	-- {npc:14905} Falthir the Sightless · {quest:8141} Zandalarian Shadow Talisman
-	["{npc:14905}: {quest:8141}, Friendly"] = "{npc:14905}: {quest:8141}, 약간 우호적",
+	-- was: ["{npc:14905}: {quest:8141}, Friendly"] = "{npc:14905}: {quest:8141}, 약간 우호적"
+	["{npc:14905}: {quest:8141}, Friendly, 100"] = "",
 	-- {npc:14905} Falthir the Sightless · {item:19618} Maelstrom's Tendril
-	["{npc:14905}: {item:19618}, Friendly"] = "{npc:14905}: {item:19618}, 약간 우호적",
+	-- was: ["{npc:14905}: {item:19618}, Friendly"] = "{npc:14905}: {item:19618}, 약간 우호적"
+	["{npc:14905}: {item:19618}, Friendly, 100"] = "",
 
 	-- Step 5: Zanza the Restless's enchants, from Friendly
 	-- {npc:15042} Zanza the Restless
@@ -79,23 +88,32 @@ return {
 	-- plural, as words: Large Brilliant Shards = {item:14344} Large Brilliant Shard
 	["{npc:15042} takes an {item:18331}, Rapidity or Focus for the {item:22635} head and leg enchant: 200 reputation each, again and again. The Arcanum binds to you, so it never sells: {npc:14368} in the library of {area:2577} makes it from the matching Libram ({area:2577} drops, and on the auction house), a {item:18335} and Large Brilliant Shards, plus {item:12735}, two {item:12938} or two {item:12753}. {npc:14921} trades {quest:8196} for an Honor Token."] = "{npc:15042}가 {item:18331}, 신속 또는 집중을 {item:22635} 머리와 다리 마법부여로 받습니다: 각 200, 반복 가능. 아르카눔은 자신에게 귀속되어 팔리지 않으니, {area:2577} 도서관의 {npc:14368}이(가) 맞는 서적({area:2577} 드롭, 경매장도 가능), {item:18335}, 눈부신 큰 결정, 그리고 {item:12735}, {item:12938} 둘 또는 {item:12753} 둘로 만듭니다. {npc:14921}이(가) {quest:8196}을(를) 영예 토큰 하나와 교환합니다.",
 	-- {npc:14902} Jin'rokh the Breaker · {item:19574} Strength of Mugamba
-	["{npc:14902}: {item:19574}, Honored"] = "{npc:14902}: {item:19574}, 우호적",
+	-- was: ["{npc:14902}: {item:19574}, Honored"] = "{npc:14902}: {item:19574}, 우호적"
+	["{npc:14902}: {item:19574}, Honored, 100"] = "",
 	-- {npc:14902} Jin'rokh the Breaker · {item:19579} Heathen's Brand
-	["{npc:14902}: {item:19579}, Honored"] = "{npc:14902}: {item:19579}, 우호적",
-	-- {npc:14903} Al'tabim the All-Seeing · {quest:8049} The Eye of Zuldazar
-	["{npc:14903}: {quest:8049}, Honored"] = "{npc:14903}: {quest:8049}, 우호적",
+	-- was: ["{npc:14902}: {item:19579}, Honored"] = "{npc:14902}: {item:19579}, 우호적"
+	["{npc:14902}: {item:19579}, Honored, 100"] = "",
+	-- {npc:14903} Al'tabim the All-Seeing · {quest:8050} The Eye of Zuldazar
+	-- was: ["{npc:14903}: {quest:8049}, Honored"] = "{npc:14903}: {quest:8049}, 우호적"
+	["{npc:14903}: {quest:8050}, Honored, 100"] = "",
 	-- {npc:14903} Al'tabim the All-Seeing · {item:19598} Pebble of Kajaro
-	["{npc:14903}: {item:19598}, Honored"] = "{npc:14903}: {item:19598}, 우호적",
-	-- {npc:14903} Al'tabim the All-Seeing · {quest:8106} Kezan's Taint
-	["{npc:14903}: {quest:8106}, Honored"] = "{npc:14903}: {quest:8106}, 우호적",
-	-- {npc:14904} Maywiki of Zuldazar · {quest:8110} Enchanted South Seas Kelp
-	["{npc:14904}: {quest:8110}, Honored"] = "{npc:14904}: {quest:8110}, 우호적",
-	-- {npc:14904} Maywiki of Zuldazar · {quest:8116} Vision of Voodress
-	["{npc:14904}: {quest:8116}, Honored"] = "{npc:14904}: {quest:8116}, 우호적",
-	-- {npc:14905} Falthir the Sightless · {quest:8141} Zandalarian Shadow Talisman
-	["{npc:14905}: {quest:8141}, Honored"] = "{npc:14905}: {quest:8141}, 우호적",
+	-- was: ["{npc:14903}: {item:19598}, Honored"] = "{npc:14903}: {item:19598}, 우호적"
+	["{npc:14903}: {item:19598}, Honored, 100"] = "",
+	-- {npc:14903} Al'tabim the All-Seeing · {quest:8107} Kezan's Taint
+	-- was: ["{npc:14903}: {quest:8106}, Honored"] = "{npc:14903}: {quest:8106}, 우호적"
+	["{npc:14903}: {quest:8107}, Honored, 100"] = "",
+	-- {npc:14904} Maywiki of Zuldazar · {quest:8111} Enchanted South Seas Kelp
+	-- was: ["{npc:14904}: {quest:8110}, Honored"] = "{npc:14904}: {quest:8110}, 우호적"
+	["{npc:14904}: {quest:8111}, Honored, 100"] = "",
+	-- {npc:14904} Maywiki of Zuldazar · {quest:8117} Vision of Voodress
+	-- was: ["{npc:14904}: {quest:8116}, Honored"] = "{npc:14904}: {quest:8116}, 우호적"
+	["{npc:14904}: {quest:8117}, Honored, 100"] = "",
+	-- {npc:14905} Falthir the Sightless · {quest:8142} Zandalarian Shadow Talisman
+	-- was: ["{npc:14905}: {quest:8141}, Honored"] = "{npc:14905}: {quest:8141}, 우호적"
+	["{npc:14905}: {quest:8142}, Honored, 100"] = "",
 	-- {npc:14905} Falthir the Sightless · {item:19618} Maelstrom's Tendril
-	["{npc:14905}: {item:19618}, Honored"] = "{npc:14905}: {item:19618}, 우호적",
+	-- was: ["{npc:14905}: {item:19618}, Honored"] = "{npc:14905}: {item:19618}, 우호적"
+	["{npc:14905}: {item:19618}, Honored, 100"] = "",
 	-- {quest:8196} Essence Mangoes · {item:19858} Zandalar Honor Token
 	["{quest:8196}: one {item:19858}"] = "{quest:8196}: {item:19858} 하나",
 
@@ -111,23 +129,32 @@ return {
 	-- {npc:15042} Zanza the Restless · {item:22635} Savage Guard · {item:20081} Swiftness of Zanza
 	["Trash stopped counting at 11,999 Honored. Revered to Exalted is 21,000: bosses give about 1,350 a clear, and now the saved coins and bijous pay: 75 per bijou (280 bijous alone), 25 per coin set. Coins and bijous are tradeable, so the auction house is the only solo way. Each Paragons piece pays 150, each {npc:15042} enchant 100, each {item:22635} 200. Rin'wosho trades one of {npc:15042}'s potables (Spirit, Sheen or {item:20081}) for an Honor Token."] = "잡몹은 우호적 11,999에서 그만 셉니다. 매우 우호적에서 확고한 동맹은 21,000: 우두머리가 한 번 공략에 약 1,350을 주고, 이제 아껴 둔 동전과 비쥬가 치릅니다. 비쥬당 75(비쥬 280개만으로), 동전 세트당 25. 동전과 비쥬는 거래 가능하니 경매장이 유일한 솔로 방법입니다. 권능의 표본 부위마다 150, {npc:15042}의 마법부여마다 100, {item:22635}마다 200. 린워쇼가 {npc:15042}의 물약(영혼, 광채, {item:20081}) 하나를 영예 토큰과 교환합니다.",
 	-- {npc:14902} Jin'rokh the Breaker · {item:19575} Strength of Mugamba
-	["{npc:14902}: {item:19575}, Revered"] = "{npc:14902}: {item:19575}, 매우 우호적",
+	-- was: ["{npc:14902}: {item:19575}, Revered"] = "{npc:14902}: {item:19575}, 매우 우호적"
+	["{npc:14902}: {item:19575}, Revered, 100"] = "",
 	-- {npc:14902} Jin'rokh the Breaker · {item:19585} Heathen's Brand
-	["{npc:14902}: {item:19585}, Revered"] = "{npc:14902}: {item:19585}, 매우 우호적",
-	-- {npc:14903} Al'tabim the All-Seeing · {quest:8050} The Eye of Zuldazar
-	["{npc:14903}: {quest:8050}, Revered"] = "{npc:14903}: {quest:8050}, 매우 우호적",
+	-- was: ["{npc:14902}: {item:19585}, Revered"] = "{npc:14902}: {item:19585}, 매우 우호적"
+	["{npc:14902}: {item:19585}, Revered, 100"] = "",
+	-- {npc:14903} Al'tabim the All-Seeing · {quest:8051} The Eye of Zuldazar
+	-- was: ["{npc:14903}: {quest:8050}, Revered"] = "{npc:14903}: {quest:8050}, 매우 우호적"
+	["{npc:14903}: {quest:8051}, Revered, 100"] = "",
 	-- {npc:14903} Al'tabim the All-Seeing · {item:19599} Pebble of Kajaro
-	["{npc:14903}: {item:19599}, Revered"] = "{npc:14903}: {item:19599}, 매우 우호적",
-	-- {npc:14903} Al'tabim the All-Seeing · {quest:8107} Kezan's Taint
-	["{npc:14903}: {quest:8107}, Revered"] = "{npc:14903}: {quest:8107}, 매우 우호적",
-	-- {npc:14904} Maywiki of Zuldazar · {quest:8111} Enchanted South Seas Kelp
-	["{npc:14904}: {quest:8111}, Revered"] = "{npc:14904}: {quest:8111}, 매우 우호적",
-	-- {npc:14904} Maywiki of Zuldazar · {quest:8117} Vision of Voodress
-	["{npc:14904}: {quest:8117}, Revered"] = "{npc:14904}: {quest:8117}, 매우 우호적",
-	-- {npc:14905} Falthir the Sightless · {quest:8142} Zandalarian Shadow Talisman
-	["{npc:14905}: {quest:8142}, Revered"] = "{npc:14905}: {quest:8142}, 매우 우호적",
+	-- was: ["{npc:14903}: {item:19599}, Revered"] = "{npc:14903}: {item:19599}, 매우 우호적"
+	["{npc:14903}: {item:19599}, Revered, 100"] = "",
+	-- {npc:14903} Al'tabim the All-Seeing · {quest:8108} Kezan's Taint
+	-- was: ["{npc:14903}: {quest:8107}, Revered"] = "{npc:14903}: {quest:8107}, 매우 우호적"
+	["{npc:14903}: {quest:8108}, Revered, 100"] = "",
+	-- {npc:14904} Maywiki of Zuldazar · {quest:8112} Enchanted South Seas Kelp
+	-- was: ["{npc:14904}: {quest:8111}, Revered"] = "{npc:14904}: {quest:8111}, 매우 우호적"
+	["{npc:14904}: {quest:8112}, Revered, 100"] = "",
+	-- {npc:14904} Maywiki of Zuldazar · {quest:8118} Vision of Voodress
+	-- was: ["{npc:14904}: {quest:8117}, Revered"] = "{npc:14904}: {quest:8117}, 매우 우호적"
+	["{npc:14904}: {quest:8118}, Revered, 100"] = "",
+	-- {npc:14905} Falthir the Sightless · {quest:8143} Zandalarian Shadow Talisman
+	-- was: ["{npc:14905}: {quest:8142}, Revered"] = "{npc:14905}: {quest:8142}, 매우 우호적"
+	["{npc:14905}: {quest:8143}, Revered, 100"] = "",
 	-- {npc:14905} Falthir the Sightless · {item:19619} Maelstrom's Tendril
-	["{npc:14905}: {item:19619}, Revered"] = "{npc:14905}: {item:19619}, 매우 우호적",
+	-- was: ["{npc:14905}: {item:19619}, Revered"] = "{npc:14905}: {item:19619}, 매우 우호적"
+	["{npc:14905}: {item:19619}, Revered, 100"] = "",
 	-- {npc:15070} Vinchaxa
 	["{npc:15070}: 3 coins, 25 and a token"] = "{npc:15070}: 동전 3개, 25와 토큰",
 	["25 and a token"] = "25와 토큰",
@@ -141,23 +168,70 @@ return {
 	-- plural, as words: Zandalar Honor Tokens = {item:19858} Zandalar Honor Token
 	["At Exalted your necklace takes its last upgrade, Rin'wosho sells {item:20013} (5g), and Rin'wosho trades 15 Zandalar Honor Tokens for one Signet of the Zandalar, the shoulder enchant: Might (attack power), Mojo (spell damage) or Serenity (healing)."] = "확고한 동맹이면 목걸이가 마지막 강화를 받고, 린워쇼가 {item:20013}(5골)을(를) 팔며, 린워쇼가 잔달라 명예 징표 15개를 잔달라 인장 하나, 즉 어깨 마법부여와 교환합니다: 힘(공격력), 모조(주문 피해), 온화(치유).",
 	-- {npc:14902} Jin'rokh the Breaker · {item:19576} Strength of Mugamba
-	["{npc:14902}: {item:19576}, Exalted"] = "{npc:14902}: {item:19576}, 확고한 동맹",
+	-- was: ["{npc:14902}: {item:19576}, Exalted"] = "{npc:14902}: {item:19576}, 확고한 동맹"
+	["{npc:14902}: {item:19576}, Exalted, 100"] = "",
 	-- {npc:14902} Jin'rokh the Breaker · {item:19586} Heathen's Brand
-	["{npc:14902}: {item:19586}, Exalted"] = "{npc:14902}: {item:19586}, 확고한 동맹",
-	-- {npc:14903} Al'tabim the All-Seeing · {quest:8051} The Eye of Zuldazar
-	["{npc:14903}: {quest:8051}, Exalted"] = "{npc:14903}: {quest:8051}, 확고한 동맹",
+	-- was: ["{npc:14902}: {item:19586}, Exalted"] = "{npc:14902}: {item:19586}, 확고한 동맹"
+	["{npc:14902}: {item:19586}, Exalted, 100"] = "",
+	-- {npc:14903} Al'tabim the All-Seeing · {item:19593} The Eye of Zuldazar
+	-- was: ["{npc:14903}: {quest:8051}, Exalted"] = "{npc:14903}: {quest:8051}, 확고한 동맹"
+	["{npc:14903}: {item:19593}, Exalted, 100"] = "",
 	-- {npc:14903} Al'tabim the All-Seeing · {item:19600} Pebble of Kajaro
-	["{npc:14903}: {item:19600}, Exalted"] = "{npc:14903}: {item:19600}, 확고한 동맹",
-	-- {npc:14903} Al'tabim the All-Seeing · {quest:8108} Kezan's Taint
-	["{npc:14903}: {quest:8108}, Exalted"] = "{npc:14903}: {quest:8108}, 확고한 동맹",
-	-- {npc:14904} Maywiki of Zuldazar · {quest:8112} Enchanted South Seas Kelp
-	["{npc:14904}: {quest:8112}, Exalted"] = "{npc:14904}: {quest:8112}, 확고한 동맹",
-	-- {npc:14904} Maywiki of Zuldazar · {quest:8118} Vision of Voodress
-	["{npc:14904}: {quest:8118}, Exalted"] = "{npc:14904}: {quest:8118}, 확고한 동맹",
-	-- {npc:14905} Falthir the Sightless · {quest:8143} Zandalarian Shadow Talisman
-	["{npc:14905}: {quest:8143}, Exalted"] = "{npc:14905}: {quest:8143}, 확고한 동맹",
+	-- was: ["{npc:14903}: {item:19600}, Exalted"] = "{npc:14903}: {item:19600}, 확고한 동맹"
+	["{npc:14903}: {item:19600}, Exalted, 100"] = "",
+	-- {npc:14903} Al'tabim the All-Seeing · {item:19604} Kezan's Taint
+	-- was: ["{npc:14903}: {quest:8108}, Exalted"] = "{npc:14903}: {quest:8108}, 확고한 동맹"
+	["{npc:14903}: {item:19604}, Exalted, 100"] = "",
+	-- {npc:14904} Maywiki of Zuldazar · {item:19612} Enchanted South Seas Kelp
+	-- was: ["{npc:14904}: {quest:8112}, Exalted"] = "{npc:14904}: {quest:8112}, 확고한 동맹"
+	["{npc:14904}: {item:19612}, Exalted, 100"] = "",
+	-- {npc:14904} Maywiki of Zuldazar · {item:19608} Vision of Voodress
+	-- was: ["{npc:14904}: {quest:8118}, Exalted"] = "{npc:14904}: {quest:8118}, 확고한 동맹"
+	["{npc:14904}: {item:19608}, Exalted, 100"] = "",
+	-- {npc:14905} Falthir the Sightless · {item:19616} Zandalarian Shadow Talisman
+	-- was: ["{npc:14905}: {quest:8143}, Exalted"] = "{npc:14905}: {quest:8143}, 확고한 동맹"
+	["{npc:14905}: {item:19616}, Exalted, 100"] = "",
 	-- {npc:14905} Falthir the Sightless · {item:19620} Maelstrom's Tendril
-	["{npc:14905}: {item:19620}, Exalted"] = "{npc:14905}: {item:19620}, 확고한 동맹",
+	-- was: ["{npc:14905}: {item:19620}, Exalted"] = "{npc:14905}: {item:19620}, 확고한 동맹"
+	["{npc:14905}: {item:19620}, Exalted, 100"] = "",
 	-- {quest:8246} Signets of the Zandalar
 	["{quest:8246}: 15 Honor Tokens"] = "{quest:8246}: 영예 토큰 15개",
+
+	-- No longer in the guide (its English changed or it went away): reuse or delete.
+	-- ["{npc:14902}: {item:19574}, Friendly"] = "{npc:14902}: {item:19574}, 약간 우호적",
+	-- ["{npc:14902}: {item:19574}, Honored"] = "{npc:14902}: {item:19574}, 우호적",
+	-- ["{npc:14902}: {item:19575}, Revered"] = "{npc:14902}: {item:19575}, 매우 우호적",
+	-- ["{npc:14902}: {item:19576}, Exalted"] = "{npc:14902}: {item:19576}, 확고한 동맹",
+	-- ["{npc:14902}: {item:19579}, Friendly"] = "{npc:14902}: {item:19579}, 약간 우호적",
+	-- ["{npc:14902}: {item:19579}, Honored"] = "{npc:14902}: {item:19579}, 우호적",
+	-- ["{npc:14902}: {item:19585}, Revered"] = "{npc:14902}: {item:19585}, 매우 우호적",
+	-- ["{npc:14902}: {item:19586}, Exalted"] = "{npc:14902}: {item:19586}, 확고한 동맹",
+	-- ["{npc:14903}: {item:19598}, Friendly"] = "{npc:14903}: {item:19598}, 약간 우호적",
+	-- ["{npc:14903}: {item:19598}, Honored"] = "{npc:14903}: {item:19598}, 우호적",
+	-- ["{npc:14903}: {item:19599}, Revered"] = "{npc:14903}: {item:19599}, 매우 우호적",
+	-- ["{npc:14903}: {item:19600}, Exalted"] = "{npc:14903}: {item:19600}, 확고한 동맹",
+	-- ["{npc:14903}: {quest:8049}, Friendly"] = "{npc:14903}: {quest:8049}, 약간 우호적",
+	-- ["{npc:14903}: {quest:8049}, Honored"] = "{npc:14903}: {quest:8049}, 우호적",
+	-- ["{npc:14903}: {quest:8050}, Revered"] = "{npc:14903}: {quest:8050}, 매우 우호적",
+	-- ["{npc:14903}: {quest:8051}, Exalted"] = "{npc:14903}: {quest:8051}, 확고한 동맹",
+	-- ["{npc:14903}: {quest:8106}, Friendly"] = "{npc:14903}: {quest:8106}, 약간 우호적",
+	-- ["{npc:14903}: {quest:8106}, Honored"] = "{npc:14903}: {quest:8106}, 우호적",
+	-- ["{npc:14903}: {quest:8107}, Revered"] = "{npc:14903}: {quest:8107}, 매우 우호적",
+	-- ["{npc:14903}: {quest:8108}, Exalted"] = "{npc:14903}: {quest:8108}, 확고한 동맹",
+	-- ["{npc:14904}: {quest:8110}, Friendly"] = "{npc:14904}: {quest:8110}, 약간 우호적",
+	-- ["{npc:14904}: {quest:8110}, Honored"] = "{npc:14904}: {quest:8110}, 우호적",
+	-- ["{npc:14904}: {quest:8111}, Revered"] = "{npc:14904}: {quest:8111}, 매우 우호적",
+	-- ["{npc:14904}: {quest:8112}, Exalted"] = "{npc:14904}: {quest:8112}, 확고한 동맹",
+	-- ["{npc:14904}: {quest:8116}, Friendly"] = "{npc:14904}: {quest:8116}, 약간 우호적",
+	-- ["{npc:14904}: {quest:8116}, Honored"] = "{npc:14904}: {quest:8116}, 우호적",
+	-- ["{npc:14904}: {quest:8117}, Revered"] = "{npc:14904}: {quest:8117}, 매우 우호적",
+	-- ["{npc:14904}: {quest:8118}, Exalted"] = "{npc:14904}: {quest:8118}, 확고한 동맹",
+	-- ["{npc:14905}: {item:19618}, Friendly"] = "{npc:14905}: {item:19618}, 약간 우호적",
+	-- ["{npc:14905}: {item:19618}, Honored"] = "{npc:14905}: {item:19618}, 우호적",
+	-- ["{npc:14905}: {item:19619}, Revered"] = "{npc:14905}: {item:19619}, 매우 우호적",
+	-- ["{npc:14905}: {item:19620}, Exalted"] = "{npc:14905}: {item:19620}, 확고한 동맹",
+	-- ["{npc:14905}: {quest:8141}, Friendly"] = "{npc:14905}: {quest:8141}, 약간 우호적",
+	-- ["{npc:14905}: {quest:8141}, Honored"] = "{npc:14905}: {quest:8141}, 우호적",
+	-- ["{npc:14905}: {quest:8142}, Revered"] = "{npc:14905}: {quest:8142}, 매우 우호적",
+	-- ["{npc:14905}: {quest:8143}, Exalted"] = "{npc:14905}: {quest:8143}, 확고한 동맹",
 }

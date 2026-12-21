@@ -7,8 +7,6 @@
 -- The comments are rewritten by sync.
 return {
 	-- Step 2: Darkshire
-	-- {npc:6790} Innkeeper Trelayne
-	["{npc:6790}, Scarlet Raven Tavern"] = "{npc:6790}，血鸦旅店",
 	-- {npc:840} Watcher Backus · {area:42} Darkshire
 	["{npc:840}, at the north entrance of town; walks around {area:42}: look inside the circle on the map"] = "{npc:840}在城镇北侧入口附近巡逻；他会在{area:42}走动，请在地图标示的圆圈内寻找",
 
@@ -30,7 +28,8 @@ return {
 	["{quest:377}, from your {area:717} run: {npc:270} is in the town hall, beside Commander Althea."] = "{area:717}之行得到的{quest:377}：{npc:270}在市政厅，指挥官阿尔泰娅旁边。",
 
 	-- Step 7: Calor
-	["You missed this on the route's earlier visit here: it comes first now. It is quick and opens the quests after it."] = "你在路线之前来这里时错过了这一步：现在先做它。它很快，还会开启后面的任务。",
+	-- {npc:663} Calor · {area:42} Darkshire · {quest:173} Worgen in the Woods
+	["{npc:663} stands by the town hall in {area:42}; take {quest:173} before heading into Brightwood."] = "{npc:663}就在{area:42}的市政厅旁。进阳光树林前，接取“{quest:173}”。",
 	-- {npc:663} Calor
 	["{npc:663}, by the town hall"] = "{npc:663}，在市政厅旁",
 
@@ -73,13 +72,25 @@ return {
 	["The Defias camp lies in the south-west of {zone:1431}, south of {area:94} near the {zone:1436} border. The strongbox stands among the tents."] = "迪菲亚营地位于{zone:1431}西南部，{area:94}南边，靠近{zone:1436}边界。保险箱在帐篷之间。",
 	-- {item:5947} Defias Docket
 	["{item:5947}; inside"] = "{item:5947}：在屋内",
+	-- {npc:272284} Lost Defender · {quest:79363} Silvia's Sword
+	["Only if a {npc:272284} dropped {quest:79363}: right-click it"] = "仅当{npc:272284}掉落了{quest:79363}时：右键点击它",
 
 	-- Step 17: Raven Hill Cemetery: kill these as you meet them
 	-- {area:492} Raven Hill Cemetery
 	["{area:492}: kill these as you meet them"] = "{area:492}：沿途击杀以下目标",
-	-- {area:492} Raven Hill Cemetery · {npc:522} Mor'Ladim · {npc:311} Sven Yorgen
-	-- plural, as words: Plague Spreaders = {npc:604} Plague Spreader · Skeletal Raiders = {npc:1110} Skeletal Raider
-	["The Plague Spreaders walk the northern half of the {area:492}. {npc:522}, an elite, wanders the graves: keep away from him.\nSkeletal Raiders, Healers and Warders hold the west part of the cemetery, just east of {npc:311}'s camp.\nCareful: The skeletons in the catacombs are packed close together, so you can easily pull extra mobs."] = "瘟疫食尸鬼在{area:492}北半部游荡。精英{npc:522}会在墓地间巡逻：远离他。\n骷髅袭击者、骷髅医师和骷髅看守占据墓地西部，就在{npc:311}营地的东面。\n小心：地下墓穴里的骷髅十分密集，很容易引到额外的怪物。",
+	-- {area:492} Raven Hill Cemetery · {npc:522} Mor'Ladim · {npc:771} Commander Felstrom
+	-- plural, as words: Plague Spreaders = {npc:604} Plague Spreader · Skeletal Warders = {npc:785} Skeletal Warder
+	["The Plague Spreaders walk the northern half of the {area:492}. Work the Skeletal Warders, Raiders and Healers on the northern graves and crypt edge, well north of {npc:522}'s (35, elite) southern patrol loop and away from {npc:771} (32, rare).\nCareful: The skeletons in the catacombs are packed close together, so pull them one at a time on the northern edge."] = "瘟疫食尸鬼在{area:492}北半部游荡。到北部墓区和墓穴边缘击杀骷髅看守、骷髅袭击者和骷髅医师。尽量靠北，远离{npc:522}（35级精英）在南部的巡逻路线，也要避开{npc:771}（32级稀有）。\n小心，地下墓穴里的骷髅挤得很密，在北侧边缘一次只引一只。",
+	-- {npc:785} Skeletal Warder · {npc:522} Mor'Ladim
+	["{npc:785} (northern graves, away from {npc:522})"] = "{npc:785}（北部墓区，避开{npc:522}）",
+	-- {npc:1110} Skeletal Raider
+	["{npc:1110} (northern graves)"] = "{npc:1110}（北部墓区）",
+	-- {npc:787} Skeletal Healer
+	["{npc:787} (northern graves)"] = "{npc:787}（北部墓区）",
+	-- {npc:272291} Lost Knight · {quest:79362} Grant's Shield
+	["Only if a {npc:272291} dropped {quest:79362}: right-click it"] = "仅当{npc:272291}掉落了{quest:79362}时：右键点击它",
+	-- {item:281146} Grant's Mace
+	["{item:281146}, from the skeletons"] = "{item:281146}，从骷髅身上获得",
 
 	-- Step 18: The Weathered Grave
 	-- {npc:311} Sven Yorgen · {npc:268} Sirra Von'Indi · {area:42} Darkshire
@@ -94,8 +105,8 @@ return {
 	-- Step 20: Back to Darkshire
 	-- {area:42} Darkshire
 	["Back to {area:42}"] = "回到{area:42}",
-	-- {area:42} Darkshire · {npc:311} Sven Yorgen · {zone:1431} Duskwood
-	["Hearth back to {area:42} (bound at the start of this guide): {npc:311}'s camp is at the far west of {zone:1431}."] = "用炉石返回{area:42}（本指南开始时已绑定）：{npc:311}的营地在{zone:1431}最西边。",
+	-- {area:42} Darkshire · {area:150} Menethil Harbor
+	["Head back east along the road to {area:42} (keep your Hearthstone bound at {area:150} for the next guide)."] = "沿路向东返回{area:42}。炉石继续绑定在{area:150}，下一篇指南要用。",
 	-- {npc:263} Lord Ello Ebonlocke
 	["{npc:263}, in the town hall"] = "{npc:263}，在市政厅",
 	-- {npc:268} Sirra Von'Indi
@@ -145,6 +156,7 @@ return {
 	-- ["From Theramore follow the road west out of Dustwallow into the {zone:1413} and south along it; give {area:378} a wide berth. {area:485} at the {zone:1413}' south end takes you down into {zone:1441}. The journal lies at the foot of the lift."] = "从塞拉摩沿道路向西离开尘泥沼泽进入{zone:1413}，再沿路向南；远离{area:378}。{zone:1413}南端的{area:485}带你下到{zone:1441}。日记就在升降梯脚下。",
 	-- ["From {npc:352} in {zone:1453}"] = "来自{zone:1453}的{npc:352}",
 	-- ["Head south-west from {area:42} to the ogre mound. {object:119} sits in the camp at its entrance; Splinter Fist ogres guard it."] = "从{area:42}向西南前往食人魔山。{object:119}在入口处的营地里，有裂拳食人魔看守。",
+	-- ["Hearth back to {area:42} (bound at the start of this guide): {npc:311}'s camp is at the far west of {zone:1431}."] = "用炉石返回{area:42}（本指南开始时已绑定）：{npc:311}的营地在{zone:1431}最西边。",
 	-- ["Her house stands on the hill south-east of {area:42}."] = "她的房子在{area:42}东南方的山上。",
 	-- ["Nightbane Shadow Weavers"] = "夜行织影狼人",
 	-- ["Nightbane Vile Fangs and the {npc:511}"] = "夜行邪齿狼人和{npc:511}",
@@ -163,6 +175,7 @@ return {
 	-- ["The Defias camp lies in the south-west of {area:10}, south of {area:94} near the {zone:1436} border. The strongbox stands among the tents."] = "迪菲亚营地位于{area:10}西南部，{area:94}南边，靠近{zone:1436}边界。保险箱在帐篷之间。",
 	-- ["The Dragonmaw orcs camp east of the excavation site. Raiders and Swamprunners carry the war banners."] = "龙喉兽人在挖掘场东边扎营。龙喉袭击者和龙喉沼泽行者携带龙喉战旗。",
 	-- ["The Plague Spreaders walk the northern half of the {area:492}. {npc:522}, an elite, wanders the graves: keep away from him."] = "瘟疫食尸鬼在{area:492}北半部游荡。精英{npc:522}在墓地间徘徊：离他远点。",
+	-- ["The Plague Spreaders walk the northern half of the {area:492}. {npc:522}, an elite, wanders the graves: keep away from him.\nSkeletal Raiders, Healers and Warders hold the west part of the cemetery, just east of {npc:311}'s camp.\nCareful: The skeletons in the catacombs are packed close together, so you can easily pull extra mobs."] = "瘟疫食尸鬼在{area:492}北半部游荡。精英{npc:522}会在墓地间巡逻：远离他。\n骷髅袭击者、骷髅医师和骷髅看守占据墓地西部，就在{npc:311}营地的东面。\n小心：地下墓穴里的骷髅十分密集，很容易引到额外的怪物。",
 	-- ["The captain walks the deck of the wrecked ship; his strongbox sits in the hold."] = "船长在沉船甲板上走动；他的保险箱在货舱里。",
 	-- ["The dig and {npc:1353}"] = "挖掘场和{npc:1353}",
 	-- ["The grave stands among the skeletons at the cemetery's north-west corner, on the way to {npc:311}. Its quest and the next are talk-only, to {npc:268} and Commander Althea in {area:42}: level 35 from level 28, but no fight."] = "坟墓在墓地西北角的骷髅之间，前往{npc:311}时顺路经过。此任务和下一步都只需对话，去找{area:42}的{npc:268}和指挥官阿尔泰娅：28级即可接35级任务，但无需战斗。",
@@ -173,6 +186,7 @@ return {
 	-- ["The strongest worgen roam the woods south of {area:42}, west and south of the {area:121}. The {npc:511} hides in the small crypt by the cemetery.\nCareful: {spell:8282} lasts 10 minutes and adds 13 to each hit of physical damage you take.\nCareful: Some worgen outside the cave stand in groups, including one camp of four. To avoid adds, pull them one at a time from the raised ground next to the cave entrance."] = "最强的狼人出没于{area:42}南侧、{area:121}以西和以南的树林。{npc:511}藏在墓地旁的小墓穴内。\n注意：{spell:8282}持续 10 分钟，使你每次受到的物理伤害增加 13 点。\n注意：洞外部分狼人会成群站立，其中一个营地有四只。可在洞口旁高地逐个拉怪，避免引来额外敌人。",
 	-- ["The wreck of the Third Fleet"] = "第三舰队的残骸",
 	-- ["To Theramore"] = "前往塞拉摩",
+	-- ["You missed this on the route's earlier visit here: it comes first now. It is quick and opens the quests after it."] = "你在路线之前来这里时错过了这一步：现在先做它。它很快，还会开启后面的任务。",
 	-- ["{area:492}, west"] = "{area:492}，西部",
 	-- ["{item:2594}, from {npc:1464}"] = "{item:2594}，向{npc:1464}购买",
 	-- ["{item:2661}: the {object:331}"] = "{item:2661}：{object:331}",
@@ -187,6 +201,7 @@ return {
 	-- ["{npc:4454}: for Martek in the {zone:1418}, later"] = "{npc:4454}：交给{zone:1418}的马特克，以后",
 	-- ["{npc:661}, by {npc:633}'s house"] = "{npc:661}，在{npc:633}的房子旁",
 	-- ["{npc:663}, by the town hall"] = "{npc:663}，在市政厅旁",
+	-- ["{npc:6790}, Scarlet Raven Tavern"] = "{npc:6790}，血鸦旅店",
 	-- ["{npc:840}, at the north entrance of town"] = "{npc:840}，在镇子北入口",
 	-- ["{object:19868} lies all over the flats. Scorpid Reavers, Sparkleshell Tortoises and Saltstone Basilisks roam the north half, Crystalhides, Scorpid Terrors and Snappers the middle, and the Gazers (34-35, five levels above you: one at a time) the far south. Vultures circle over all of it."] = "{object:19868}散布在盐滩各处。恐蝎劫掠者、盐壳龟和盐石蜥蜴在北半部游荡，盐石水晶蜥蜴、恐蝎和盐壳钳嘴龟在中部，盐石凝视者（34-35级，比你高五级：一次一只）在最南端。秃鹫在整个盐滩上空盘旋。",
 	-- ["{quest:1738}: in {zone:1440}, on the way to {zone:1443}"] = "{quest:1738}：在{zone:1440}，前往{zone:1443}的路上",

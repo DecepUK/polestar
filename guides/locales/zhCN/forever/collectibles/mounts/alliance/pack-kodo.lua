@@ -12,7 +12,7 @@ return {
 	-- {faction:2586} Azeroth Commerce Authority
 	["{faction:2586} camp"] = "{faction:2586} 营地",
 
-	-- Step 2: Pack Kodo
+	-- Step 2: Reins of the Pack Kodo
 	["The reins need level 60 and Journeyman Riding to ride (Forever client); you can buy them earlier."] = "缰绳需要60级和中级骑术才能骑乘（无限 客户端）；可以提前购买。",
 	["6,000 Merchant's Favor"] = "6,000 商人青睐",
 

@@ -7,9 +7,48 @@
 use forge_addontest::{emitted, Addon, RunAddon};
 use serde_json::Value;
 
-// Each skin's id, the addon the picker names (Polestar: ours, all in Polestar_Skins/Skins), and its variants
-// (none: the skin alone). Also read by ui-switch.rs.
+// Curated bundled skins (18) plus restored legacy skins (9), all in Polestar_Skins/Skins.
+// Also read by ui-switch.rs.
+const CURATED_IDS: &[&str] = &[
+	"celestial",
+	"obsidian",
+	"folio",
+	"tactical",
+	"halo_craft",
+	"rose_pine",
+	"nord",
+	"ember",
+	"mocha",
+	"forest",
+	"class_warrior",
+	"class_paladin",
+	"class_hunter",
+	"class_rogue",
+	"class_priest",
+	"class_shaman",
+	"class_mage",
+	"class_warlock",
+];
+
 pub(crate) const SKINS: &[(&str, &str, &[&str])] = &[
+	("celestial", "Polestar", &[]),
+	("obsidian", "Polestar", &[]),
+	("folio", "Polestar", &[]),
+	("tactical", "Polestar", &[]),
+	("halo_craft", "Polestar", &[]),
+	("rose_pine", "Polestar", &[]),
+	("nord", "Polestar", &[]),
+	("ember", "Polestar", &[]),
+	("mocha", "Polestar", &[]),
+	("forest", "Polestar", &[]),
+	("class_warrior", "Polestar", &[]),
+	("class_paladin", "Polestar", &[]),
+	("class_hunter", "Polestar", &[]),
+	("class_rogue", "Polestar", &[]),
+	("class_priest", "Polestar", &[]),
+	("class_shaman", "Polestar", &[]),
+	("class_mage", "Polestar", &[]),
+	("class_warlock", "Polestar", &[]),
 	("vellum", "Polestar", &[]),
 	("lumen", "Polestar", &[]),
 	("beacon", "Polestar", &[]),
@@ -49,8 +88,8 @@ local out = {{ notes = {{}}, skins = {{}} }}
 for _, l in ipairs(Polestar.DebugLog(800)) do
 	if tostring(l):find("(Polestar)", 1, true) then out.notes[#out.notes + 1] = tostring(l) end
 end
-local listed = {{}}
-for _, c in ipairs(T.SkinChoices()) do listed[c.value] = c.addon or false end
+local listed, groups = {{}}, {{}}
+for _, c in ipairs(T.SkinChoices()) do listed[c.value] = c.addon or false; groups[c.value] = c.group or false end
 Polestar.Set("ui.shown", true)
 local function paint()
 	Polestar.UI.GuideFrame.Layout()
@@ -67,6 +106,7 @@ for _, s in ipairs(SKINS) do
 		out.skins[#out.skins + 1] = {{
 			key = s.id .. (v and ("/" .. v) or ""),
 			listed = listed[s.id] or false,
+			group = groups[s.id] or false,
 			inUse = T.SkinId() == s.id,
 			failed = info and info.failed or false,
 			legible = T.Legibility(T.Palette()) >= 1,
@@ -95,7 +135,12 @@ fn every_bundled_skin_registers_as_given_and_paints_polestar_in_each_variant_wit
 		let key = s["key"].as_str().unwrap();
 		let id = key.split('/').next().unwrap();
 		let addon = SKINS.iter().find(|(i, _, _)| *i == id).unwrap().1;
-		assert_eq!(s["listed"], addon, "{key}: in the picker with its addon");
+		assert_eq!(s["listed"], addon, "{key}: listed in the picker with its addon");
+		if CURATED_IDS.contains(&id) {
+			assert!(matches!(s["group"].as_str(), Some("polestar" | "class")), "{key}: curated skin group: {}", s["group"]);
+		} else {
+			assert_eq!(s["group"], "legacy", "{key}: legacy skin grouped under Old looks");
+		}
 		assert_eq!(s["inUse"], true, "{key}: in use once picked");
 		assert_eq!(s["failed"], false, "{key}: a painter or hook raised");
 		assert_eq!(s["legible"], true, "{key}: legible as painted");
@@ -164,6 +209,7 @@ fn every_bundled_skin_s_arrow_text_reads_over_a_night_zone() {
 	let script = format!(
 		r#"
 local T, N = Polestar.Theme, Polestar.Nav
+T._testShowHidden = true
 local A = N.arrow
 local out = {{}}
 local function rgb(fs) local r, g, b = fs:GetTextColor(); return {{ r, g, b }} end
@@ -212,6 +258,7 @@ fn every_look_s_lines_on_the_game_s_tooltip_read_at_4_5_1_on_its_dark_ground() {
 	let script = format!(
 		r#"
 local T, W, G = Polestar.Theme, Polestar.Widgets, Polestar.Gear
+T._testShowHidden = true
 local GROUND = {{ 0.09, 0.09, 0.19 }}
 Polestar.Set("gear.enabled", true)
 Polestar.Set("gear.tooltip", true)
@@ -452,8 +499,8 @@ emit(out)
 // A player on Discord (17 Nov, 0.3.7) saw his class guide take over the window: compact mode then hid the tab strip
 // whatever the number of tabs, so the Barrens guide's tab, still open, could not be seen. Every look, built in and
 // bundled (each variant), shows the strip with two guides open, normal and compact, at UI scales 0.64, 1 and 1.5:
-// the strip shown, each tab shown with its guide's title at a readable height. One guide open in compact mode: no
-// strip (the step bar names the guide).
+// the strip shown, each tab shown with its guide's title at a readable height. One guide open in compact mode: the
+// strip stays too (compact keeps its tabs; Parts > Tabs turns them off).
 #[test]
 fn every_look_shows_the_tab_strip_with_two_guides_open_normal_and_compact_at_every_ui_scale() {
 	let skins = SKINS
@@ -467,6 +514,7 @@ fn every_look_shows_the_tab_strip_with_two_guides_open_normal_and_compact_at_eve
 	let script = format!(
 		r#"
 local T, E, GF = Polestar.Theme, Polestar.Engine, Polestar.UI.GuideFrame
+T._testShowHidden = true
 Polestar.RegisterPack({{ addon = "Polestar_Test", id = "test", format = 1, title = "Test", author = "Test", version = "1", license = "MIT" }})
 for _, id in ipairs({{ "a", "b" }}) do
 	Polestar.RegisterGuide({{ id = "test/" .. id, pack = "test", title = "Guide " .. id:upper(), minLevel = 1, maxLevel = 60,
@@ -531,7 +579,7 @@ emit(out)
 		assert_eq!(titles, [&Value::from("Guide A"), &Value::from("Guide B")], "{key}: both tabs, titled: {l}");
 		assert!(tabs.iter().all(|t| t["h"].as_f64().unwrap() >= 16.0), "{key}: tabs a readable height: {l}");
 	}
-	assert_eq!(out["oneCompact"], false, "one guide in compact mode: no strip");
+	assert_eq!(out["oneCompact"], true, "one guide in compact mode: the strip stays");
 }
 
 // #3881: loading Polestar_Skins builds none of its ten skins; applying Atlas (skin and layout) builds Atlas alone, the
@@ -561,11 +609,189 @@ emit({{ atLoad = atLoad, afterAtlas = afterAtlas, inUse = inUse, afterList = #wa
 		ids.join(", ")
 	);
 	let out = emitted(&RunAddon { stubs: vec!["stub_world.lua"], addons: with_skins(), login: true, script, ..Default::default() }).remove(0);
-	assert_eq!(out["atLoad"], ids.len(), "loading the folder builds none: {out}");
+	assert_eq!(out["atLoad"], ids.len() - 1, "loading the folder builds only the default celestial skin: {out}");
 	assert_eq!(out["inUse"], "atlas", "{out}");
 	assert_eq!(out["atlasInfo"], true);
 	let after: Vec<&str> = out["afterAtlas"].as_array().unwrap().iter().map(|v| v.as_str().unwrap()).collect();
-	assert_eq!(after.len(), ids.len() - 1, "Atlas built alone: {out}");
+	assert_eq!(after.len(), ids.len() - 2, "Atlas built alone beside default celestial: {out}");
 	assert!(!after.contains(&"atlas"), "{out}");
+	assert!(!after.contains(&"celestial"), "{out}");
 	assert_eq!(out["afterList"], 0, "the settings' list builds the rest: {out}");
+}
+
+// Checkbox ticks must draw above their box in every look (never buried under the child box frame's fill, and never
+// reparented back onto the CheckButton by SetCheckedTexture), stay visible and properly textured across skin
+// switches between House/bundled skins and the game's looks, sync on SetChecked and PostClick, and keep >= 3.0:1
+// contrast in both Standard and transparent (psOnWorld) styles.
+#[test]
+fn checkbox_ticks_draw_above_their_box_and_keep_contrast_across_every_skin_and_switch() {
+	let list = SKINS
+		.iter()
+		.map(|(id, _, variants)| {
+			let v = variants.iter().map(|v| format!("{v:?}")).collect::<Vec<_>>().join(", ");
+			format!("{{ id = {id:?}, variants = {{ {v} }} }}")
+		})
+		.collect::<Vec<_>>()
+		.join(",\n");
+	let script = format!(
+		r#"
+local T, W = Polestar.Theme, Polestar.Widgets
+T._testShowHidden = true
+local c = W.Checkbox(UIParent)
+local cw = W.Checkbox(UIParent)
+cw.psOnWorld = true
+T.Repaint(cw)
+
+local function lum(r, g, b)
+	local function f(v) return v <= 0.03928 and v / 12.92 or ((v + 0.055) / 1.055) ^ 2.4 end
+	return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b)
+end
+local function cr(r1, g1, b1, r2, g2, b2)
+	local l1, l2 = lum(r1, g1, b1), lum(r2, g2, b2)
+	if l1 < l2 then l1, l2 = l2, l1 end
+	return (l1 + 0.05) / (l2 + 0.05)
+end
+local function blend(fr, fg, fb, fa, br, bg, bb)
+	return fr * fa + br * (1 - fa), fg * fa + bg * (1 - fa), fb * fa + bb * (1 - fa)
+end
+local function inRegions(parent, tex)
+	for _, r in ipairs(parent.regions or {{}}) do
+		if r == tex then return true end
+	end
+	return false
+end
+
+local cases = {{}}
+for _, sc in ipairs({{ "dusk", "night", "graphite" }}) do
+	cases[#cases + 1] = {{ id = "polestar", scheme = sc }}
+end
+for _, id in ipairs({{ "halo", "hearth", "forever", "blizzard", "classic" }}) do
+	cases[#cases + 1] = {{ id = id }}
+end
+for _, s in ipairs({{ {list} }}) do
+	if #s.variants > 0 then
+		for _, v in ipairs(s.variants) do cases[#cases + 1] = {{ id = s.id, variant = v }} end
+	else
+		cases[#cases + 1] = {{ id = s.id }}
+	end
+end
+
+local results = {{}}
+for _, cs in ipairs(cases) do
+	if cs.scheme then Polestar.Set("ui.scheme", cs.scheme) end
+	if cs.variant then Polestar.Set("ui.skinVariants." .. cs.id, cs.variant) end
+	Polestar.Set("ui.skin", cs.id)
+	c:SetChecked(true)
+	cw:SetChecked(true)
+	local d, dw = c.psSkin, cw.psSkin
+	local isGame = T.Kit() ~= nil
+	local layer, sub = d.check:GetDrawLayer()
+	local bgLayer = d.box.psSkin.bg:GetDrawLayer()
+	local kitBoxLayer = isGame and d.kit and d.kit.check and d.kit.check:GetDrawLayer() or false
+	local shownTrue = d.check:IsShown()
+	c:SetChecked(false)
+	local shownFalse = d.check:IsShown()
+	-- Live client toggles CheckButton state internally before firing OnClick/PostClick.
+	c.checked = true
+	c:Click()
+	local shownAfterClick = d.check:IsShown()
+	c:SetChecked(true)
+
+	local pr, pg, pb = T.Color("panel")
+	local br, bg, bb = T.Color("bg")
+	local fr, fg, fb, fa = d.box.psSkin.bg:GetVertexColor()
+	local wr, wg, wb, wa = dw.box.psSkin.bg:GetVertexColor()
+	local ckR, ckG, ckB = d.check:GetVertexColor()
+	local cR, cG, cB = blend(fr, fg, fb, fa or 1, pr, pg, pb)
+	local bR, bG, bB = blend(fr, fg, fb, fa or 1, br, bg, bb)
+	local wR, wG, wB = blend(wr, wg, wb, wa or 1, 0.45, 0.45, 0.45)
+	results[#results + 1] = {{
+		key = cs.id .. (cs.scheme and ("/" .. cs.scheme) or "") .. (cs.variant and ("/" .. cs.variant) or ""),
+		game = isGame,
+		boxShown = d.box:IsShown(),
+		parentOk = isGame and (d.check:GetParent() == c and inRegions(c, d.check)) or (d.check:GetParent() == d.box and inRegions(d.box, d.check)),
+		layer = layer,
+		sub = sub,
+		bgLayer = bgLayer,
+		kitBoxLayer = kitBoxLayer,
+		rectValid = d.check:IsRectValid(),
+		noCheckedTex = c.checkedTexture == nil,
+		shownTrue = shownTrue,
+		shownFalse = shownFalse,
+		shownAfterClick = shownAfterClick,
+		crPanel = math.floor(cr(ckR, ckG, ckB, cR, cG, cB) * 100 + 0.5) / 100,
+		crBg = math.floor(cr(ckR, ckG, ckB, bR, bG, bB) * 100 + 0.5) / 100,
+		crWorld = math.floor(cr(ckR, ckG, ckB, wR, wG, wB) * 100 + 0.5) / 100,
+	}}
+end
+
+local switches = {{}}
+c:SetChecked(true)
+for _, spec in ipairs({{ "celestial", "blizzard", "celestial", "vellum", "classic", "forever", "umbra/blizzard", "hearth", "halo", "polestar" }}) do
+	local id, var = spec:match("^([^/]+)/(.+)$")
+	if not id then id = spec end
+	if var then Polestar.Set("ui.skinVariants." .. id, var) end
+	Polestar.Set("ui.skin", id)
+	local d = c.psSkin
+	local isGame = T.Kit() ~= nil
+	local layer, sub = d.check:GetDrawLayer()
+	local tc = d.check.texCoord or {{ 0, 1, 0, 1 }}
+	switches[#switches + 1] = {{
+		skin = spec,
+		game = isGame,
+		boxShown = d.box:IsShown(),
+		parentOk = isGame and d.check:GetParent() == c or d.check:GetParent() == d.box,
+		shown = d.check:IsShown(),
+		layer = layer,
+		sub = sub,
+		w = d.check:GetWidth(),
+		h = d.check:GetHeight(),
+		tex = tostring(d.check:GetTexture() or ""),
+		tc = tc,
+		rectValid = d.check:IsRectValid(),
+	}}
+end
+
+emit({{ results = results, switches = switches }})
+"#
+	);
+	let out = emitted(&RunAddon { stubs: vec!["stub_world.lua"], addons: with_skins(), login: true, script, ..Default::default() }).remove(0);
+	let results = out["results"].as_array().unwrap();
+	let runs: usize = SKINS.iter().map(|(_, _, v)| v.len().max(1)).sum();
+	assert_eq!(results.len(), 3 + 5 + runs, "every built-in and bundled skin tested");
+	for r in results {
+		let key = r["key"].as_str().unwrap();
+		assert_eq!(r["parentOk"], true, "{key}: check parent and region list match box visibility");
+		assert_eq!(r["layer"], "OVERLAY", "{key}: check draws on OVERLAY");
+		assert_eq!(r["sub"], 7, "{key}: check draws at OVERLAY sublayer 7");
+		assert_eq!(r["rectValid"], true, "{key}: check anchors stay valid");
+		assert_eq!(r["noCheckedTex"], true, "{key}: SetCheckedTexture is not used");
+		assert_eq!(r["shownTrue"], true, "{key}: check shows when checked");
+		assert_eq!(r["shownFalse"], false, "{key}: check hides when unchecked");
+		assert_eq!(r["shownAfterClick"], true, "{key}: PostClick syncs check after user click");
+		if r["game"] == true {
+			assert_eq!(r["boxShown"], false, "{key}: game skin hides d.box");
+			assert_eq!(r["kitBoxLayer"], "ARTWORK", "{key}: game skin box on ARTWORK below OVERLAY check");
+		} else {
+			assert_eq!(r["boxShown"], true, "{key}: non-game skin shows d.box");
+			assert_eq!(r["bgLayer"], "BACKGROUND", "{key}: d.box fill on BACKGROUND below OVERLAY check");
+			assert!(r["crPanel"].as_f64().unwrap() >= 3.0, "{key}: panel contrast {}:1 < 3.0:1", r["crPanel"]);
+			assert!(r["crBg"].as_f64().unwrap() >= 3.0, "{key}: bg contrast {}:1 < 3.0:1", r["crBg"]);
+			assert!(r["crWorld"].as_f64().unwrap() >= 3.0, "{key}: psOnWorld contrast {}:1 < 3.0:1", r["crWorld"]);
+		}
+	}
+	for s in out["switches"].as_array().unwrap() {
+		let skin = s["skin"].as_str().unwrap();
+		assert_eq!(s["parentOk"], true, "switch {skin}: parent matches skin kind");
+		assert_eq!(s["shown"], true, "switch {skin}: tick stays shown");
+		assert_eq!(s["layer"], "OVERLAY", "switch {skin}: OVERLAY");
+		assert_eq!(s["sub"], 7, "switch {skin}: sublayer 7");
+		assert_eq!(s["rectValid"], true, "switch {skin}: rect valid");
+		if s["game"] == false {
+			assert_eq!(s["w"], 12, "switch {skin}: width reset to 12");
+			assert_eq!(s["h"], 12, "switch {skin}: height reset to 12");
+			assert!(s["tex"].as_str().unwrap().ends_with("check"), "switch {skin}: texture reset to check ({})", s["tex"]);
+			assert_eq!(s["tc"], serde_json::json!([0, 1, 0, 1]), "switch {skin}: texCoord reset");
+		}
+	}
 }

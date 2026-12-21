@@ -89,8 +89,9 @@ return {
 	["Enriched Manna Biscuits: {npc:10857}, {area:3197}"] = "可口的魔法點心：{npc:10857}，{area:3197}",
 
 	-- Step 13: Merideth Carlson
-	-- {npc:2357} Merideth Carlson · {area:271} Southshore · {quest:7645} Manna-Enriched Horse Feed
-	["{npc:2357} breeds horses in {area:271}'s stable. She makes the {quest:7645} from the 20 biscuits and 50 gold, taken at the hand-in."] = "{npc:2357}在{area:271}的馬廄養馬。她會用20個餅乾和50金幣製作{quest:7645}，在繳交時收取。",
+	-- {npc:2357} Merideth Carlson · {area:271} Southshore · {quest:7645} Manna-Enriched Horse Feed · {npc:10857} Argent Quartermaster Lightspark · {area:3197} Chillwind Camp
+	-- plural, as words: Enriched Manna Biscuits = {item:13724} Enriched Manna Biscuit
+	["{npc:2357} breeds horses in {area:271}'s stable. She makes the {quest:7645} from the 20 Enriched Manna Biscuits (buy them from {npc:10857} at {area:3197} if you haven't yet) and 50 gold, taken at the hand-in."] = "",
 
 	-- Step 14: Dire Maul: Tendris Warpwood
 	-- {area:2577} Dire Maul · {zone:1444} Feralas · {item:18249} Crescent Key · {npc:11489} Tendris Warpwood · {npc:11459} Ironbark Protector · {quest:7643} Ancient Equine Spirit · {item:18753} Arcanite Barding
@@ -103,6 +104,10 @@ return {
 	["Two diamonds"] = "兩顆鑽石",
 	-- {item:12800} Azerothian Diamond · {item:18335} Pristine Black Diamond · {npc:14695} Lord Blackwood
 	["An {item:12800} comes from Thorium veins and obsidian, about one vein in a hundred; a {item:18335} drops rarely from elites of level 59 and up (Revanchion and {npc:14695} about one kill in nine and one in a hundred). The Auction House is the usual source of both."] = "一個{item:12800}來自瑟銀礦脈和黑曜石，大約每一百個礦脈出一個；{item:18335}由59級以上精英稀有掉落（雷萬奇恩和{npc:14695}大約九次擊殺出一次、每一百次出一次）。兩者通常都在拍賣行買。",
+	-- {item:12800} Azerothian Diamond
+	["{item:12800}: Trade District Auction House"] = "",
+	-- {item:18335} Pristine Black Diamond
+	["{item:18335}: Trade District Auction House"] = "",
 
 	-- Step 17: Lord Grayson Shadowbreaker
 	-- {item:18804} Lord Grayson's Satchel · {item:18746} Divination Scryer · {item:18792} Blessed Arcanite Barding
@@ -129,4 +134,5 @@ return {
 	-- ["{area:2627} lies in the far north-west of the {zone:1423}, by the {zone:1422} border. Use the {item:18752} there to drive out the spirits, then defeat them."] = "{area:2627}位於{zone:1423}的最西北方，靠近{zone:1422}邊界。在那裡使用{item:18752}驅出靈魂，然後擊敗它們。",
 	-- ["{item:14047} drops from humanoids around level 50 and up; {item:8836} is an herb of the Plaguelands and {zone:1448}; Arcanite Bars are an {skill:171} transmute. The Auction House in {zone:1453}'s {object:2096} sells all three, and so do crafters."] = "{item:14047}由50級以上的人型生物掉落；{item:8836}是瘟疫之地和{zone:1448}的草藥；奧金錠是{skill:171}轉化產物。{zone:1453}{object:2096}的拍賣場三樣都有賣，工匠也有。",
 	-- ["{npc:11406} is in {zone:1455}'s {object:32362}. Bring 150 gold: the censer is yours for a donation."] = "{npc:11406}在{zone:1455}的{object:32362}。帶150金幣：捐獻後香爐就歸你。",
+	-- ["{npc:2357} breeds horses in {area:271}'s stable. She makes the {quest:7645} from the 20 biscuits and 50 gold, taken at the hand-in."] = "{npc:2357}在{area:271}的馬廄養馬。她會用20個餅乾和50金幣製作{quest:7645}，在繳交時收取。",
 }

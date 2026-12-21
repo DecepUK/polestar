@@ -60,21 +60,29 @@ return {
 	-- {npc:6546} Tabetha · {zone:1445} Dustwallow Marsh · {zone:1413} Barrens · {npc:6549} Demon of the Orb · {spell:710} Banish
 	["{npc:6546} lives at her farm in the middle of {zone:1445}, south of the road from the {zone:1413} and south-west of Theramore; a spirit healer stands beside it. Deadmire, a level 45 crocolisk, patrols the creeks just north-east. Hand in the orb now; Cleansing waits for level 40. Before you accept it, clear the spiders and crocolisks around her paddock. Accepting starts a 3-minute timer: she walks to the paddock and lets the {npc:6549} out. It is elite (level 40): grouping up is encouraged; a warlock of about 40 can solo it with Fear or {spell:710} and damage over time, a level 38 one brings a friend. The timer keeps running after the kill, so hand in at once. If time runs out, abandon the quest and take it from {npc:6546} again."] = "{npc:6546}住在{zone:1445}中部自己的農場，位於從{zone:1413}過來的道路以南、塞拉摩西南方；旁邊站著一名靈魂醫者。45級的鱷魚死沼巨鱷在東北方不遠處的溪流間巡邏。現在先繳交寶珠；「奧拉赫寶珠的淨化」要等到40級。接取之前，先清掉她圍場周圍的蜘蛛和鱷魚。接取後會開始3分鐘倒數：她走到圍場，放出{npc:6549}。牠是40級精英：建議組隊；40級左右的術士可用恐懼術或{spell:710}搭配持續傷害單刷，38級的術士則要帶個朋友。擊殺後倒數仍會繼續，務必立刻繳交。若時間用完，放棄任務後再向{npc:6546}重新接取。",
 
-	-- Step 10: The Orb of Dar'Orahil
+	-- Step 10: Return to Menara Voidrender
+	-- {npc:6266} Menara Voidrender
+	["Return to {npc:6266}"] = "",
+	-- {npc:6266} Menara Voidrender · {area:392} Ratchet
+	["Back to {npc:6266} in the tower above {area:392} with the cleansed orb."] = "",
+
+	-- Step 11: The Orb of Dar'Orahil
 	-- {item:15108} Orb of Dar'Orahil
 	["The {item:15108}"] = "{item:15108}",
-	-- {npc:6266} Menara Voidrender · {area:392} Ratchet · {item:15108} Orb of Dar'Orahil
-	["Back to {npc:6266} in the tower above {area:392} with the cleansed orb. On the felhound path, accept her last quest and wait beside her while she completes the {item:15108} (do not attack her: the quest log calls it a kill), then speak to her again and pick the off-hand orb or the staff."] = "帶著淨化過的寶珠回到{area:392}上方塔裡的{npc:6266}那裡。走地獄犬路線時，接下她的最後一個任務，在她旁邊等她完成{item:15108}（不要攻擊她：任務日誌把這稱為擊殺），然後再和她說話，選擇副手寶珠或法杖。",
+	-- {item:15108} Orb of Dar'Orahil
+	-- was: ["Back to {npc:6266} in the tower above {area:392} with the cleansed orb. On the felhound path, accept her last quest and wait beside her while she completes the {item:15108} (do not attack her: the quest log calls it a kill), then speak to her again and pick the off-hand orb or the staff."] = "帶著淨化過的寶珠回到{area:392}上方塔裡的{npc:6266}那裡。走地獄犬路線時，接下她的最後一個任務，在她旁邊等她完成{item:15108}（不要攻擊她：任務日誌把這稱為擊殺），然後再和她說話，選擇副手寶珠或法杖。"
+	["On the felhound path, accept her last quest and wait beside her while she completes the {item:15108} (do not attack her: the quest log calls it a kill), then speak to her again and pick the off-hand orb or the staff."] = "",
 	-- {npc:6266} Menara Voidrender
 	["Wait beside {npc:6266} while she makes the orb"] = "在{npc:6266}製作寶珠時守在她身旁",
 
-	-- Step 11: The Orb of Noh'Orahil
+	-- Step 12: The Orb of Noh'Orahil
 	-- {item:15107} Orb of Noh'Orahil
 	["The {item:15107}"] = "{item:15107}",
 	-- {npc:6266} Menara Voidrender · {item:15107} Orb of Noh'Orahil
 	["On the infernal path, accept her last quest and wait beside {npc:6266} while she completes the {item:15107}, then speak to her again and pick the off-hand orb or the staff."] = "走地獄火路線時，接下她的最後一個任務，在{npc:6266}旁邊等她完成{item:15107}，然後再和她說話，選擇副手寶珠或法杖。",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
+	-- ["Back to {npc:6266} in the tower above {area:392} with the cleansed orb. On the felhound path, accept her last quest and wait beside her while she completes the {item:15108} (do not attack her: the quest log calls it a kill), then speak to her again and pick the off-hand orb or the staff."] = "帶著淨化過的寶珠回到{area:392}上方塔裡的{npc:6266}那裡。走地獄犬路線時，接下她的最後一個任務，在她旁邊等她完成{item:15108}（不要攻擊她：任務日誌把這稱為擊殺），然後再和她說話，選擇副手寶珠或法杖。",
 	-- ["The demons of {area:602}, in southern {zone:1443}, have all you need. Burning Blade Summoners carry the {item:7291}. On the felhound path, use the {item:12647} on a {npc:4678}, a felhound, and kill it for its spirit; on the infernal path, use the {item:12646} on a {npc:4676} and kill it."] = "{zone:1443}南部{area:602}的惡魔有你需要的一切。火刃召喚師帶著{item:7291}。走地獄犬路線時，對地獄犬{npc:4678}使用{item:12647}，然後擊殺牠取得靈魂；走地獄火路線時，對{npc:4676}使用{item:12646}並擊殺牠。",
 	-- ["Wait for the orb"] = "等待寶珠完成",
 	-- ["{area:602} fills south-central {zone:1443}, east of {area:2408}. The Burning Blade Summoners (level 38-39, warlocks with imps) carry the {item:7291} every time. For the spirit, bring your demon to low health with your damage over time, then channel the ruby or the emerald on it and keep channelling while it dies, as with {spell:1120}: the gem does no damage of its own. The ruby works on the coven's felhounds: the two Mana Eaters (37-38) in the north, and the Mage Hunters (38) and Ley Hunters (39) further south. The emerald works on the Lesser Infernals (36-37, sixteen of them, fire-resistant)."] = "{area:602}佔據{zone:1443}中南部，在{area:2408}以東。燃燒之刃召喚者（38到39級，帶小鬼的術士）每次都帶著{item:7291}。要取靈魂，先用持續傷害把你的惡魔打到低血量，然後對它引導紅寶石或綠寶石，並在它死亡期間持續引導，方式類似{spell:1120}：寶石本身不造成傷害。紅寶石對燃燒之刃的地獄犬有效：北部的兩隻法力吞噬者（37到38級），以及更南邊的法師獵手（38級）和靈能獵手（39級）。綠寶石對次級地獄火有效（36到37級，共十六隻，抗火）。",

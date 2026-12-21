@@ -15,6 +15,7 @@ return {
 	["Companion pets · Legacy"] = "寵物 · 傳承",
 	["Companion pets · Quests"] = "寵物 · 任務",
 	["Companion pets · Vendors"] = "寵物 · 商人",
+	["Feast of Winter Veil"] = "冬幕節",
 	["Mounts · Drops"] = "坐騎 · 掉落",
 	["Mounts · Legacy"] = "坐騎 · 傳承",
 	["Mounts · Level 40"] = "坐騎 · 40級",

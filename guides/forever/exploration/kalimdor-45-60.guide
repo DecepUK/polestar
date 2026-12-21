@@ -8,12 +8,13 @@ zone map 1414
 
 # Every discoverable area of Tanaris, Un'Goro Crater, Silithus, Azshara,
 # Felwood, Moonglade, Winterspring, Mount Hyjal (88 map overlays), for both
-# factions. Each `explore` point is the centre of the area's map overlay hit
-# rect in the Forever client's tables (WorldMapOverlay, UiMapXMapArt, UiMap,
-# AreaTable via wago.tools, build 1.60.1.70338), in the map's live frame
-# (written `live` where Forever moved the map or added it, else the Era frame it
-# equals); area levels are AreaTable.ExplorationLevel; flight masters come from
-# data/forever/travel.json. Zone order and travel lines are
+# factions. An `explore` point uses a recorded discovery location where one is
+# specified in data/exploration-points.json, otherwise the centre of the area's
+# map overlay hit rect in the Forever client's tables (WorldMapOverlay,
+# UiMapXMapArt, UiMap, AreaTable via wago.tools, build 1.60.1.70338), in the
+# map's live frame (written `live` where Forever moved the map or added it, else
+# the Era frame it equals); area levels are AreaTable.ExplorationLevel; flight
+# masters come from data/forever/travel.json. Zone order and travel lines are
 # tools/lib/exploration/spec.js; inside a zone the areas are a shortest tour
 # from where you arrive towards the next zone.
 
@@ -96,7 +97,7 @@ step Azshara (1/3)
 step Azshara (2/3)
   zone Azshara
   explore 57.9,18 "Legashi Encampment"
-  explore 63.9,11.2 "Jagged Reef"
+  explore 66.12,9.07 "Jagged Reef"
   explore 76.6,19.5 "Bitter Reaches"
   explore 88.3,30.3 "Tower of Eldara"
   explore 76.6,41.2 "Temple of Arkkoran"
@@ -167,7 +168,7 @@ step Winterspring (2/2)
 step Mount Hyjal (1/2)
   zone Mount Hyjal
   tip 9 areas to discover here. Its creatures are level 54-60.
-  note "Mount Hyjal is reached from Winterspring through Darkwhisper Gorge in the south. It is Forever's endgame leveling zone."
+  note "Mount Hyjal is reached from Winterspring through Darkwhisper Gorge in the south. Elite demons line the gorge: Evie Whirlbrew in Everlook offers Shroud of the Winter Wilds (level 55+) for Potions of Winterspring Shrouding to ride past them safely. It is Forever's endgame leveling zone."
   note "Flight paths here: Summit of Eternity (Fayran Elthas), Tainted Foothills (Bluebell)."
   explore 70.6,73 "Tainted Foothills" live
   explore 50.6,59.1 "Shrine of Aviana" live

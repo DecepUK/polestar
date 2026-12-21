@@ -1751,7 +1751,7 @@ function objectiveFor(q, kind, id) {
 	return idx < 0 ? null : idx + 1;
 }
 
-const CATEGORIES = ['Leveling', 'Class', 'Professions', 'Reputation', 'Legacy', 'Exploration', 'Collectibles', 'Miscellaneous', 'Dungeons'];
+const CATEGORIES = ['Leveling', 'Class', 'Professions', 'Reputation', 'Legacy', 'Exploration', 'Collectibles', 'Events', 'Miscellaneous', 'Dungeons'];
 
 // Guide kinds (`kind`), each a set of guide window parts and menu entries (addon Core/GuideKinds.lua).
 const KINDS = ['leveling', 'profession', 'reputation', 'dungeon', 'class', 'collectible', 'exploration', 'misc'];

@@ -181,3 +181,27 @@ fn a_saved_tab_of_the_experimental_riverglades_opens_the_route_s_riverglades_gui
 	assert_eq!(riverglades_successor(2548, 40), json!({ "guide": "test/riverglades", "retired": true }), "from level 40, where the old guide started");
 	assert_eq!(riverglades_successor(1434, 41), json!({ "guide": "test/stv", "retired": true }), "elsewhere: the guide that fits there");
 }
+
+#[test]
+fn part_wants_ignores_secret_unit_class() {
+	let out = emitted(&RunAddon {
+		stubs: vec!["stub_world.lua"],
+		addons: vec![Addon::name("Polestar")],
+		script: r#"
+		local SECRET, asked = {}, false
+		local origSecret, origUnitClass = issecretvalue, UnitClass
+		issecretvalue = function(v)
+			if rawequal(v, SECRET) then asked = true return true end
+			return origSecret and origSecret(v) or false
+		end
+		UnitClass = function() return SECRET, SECRET end
+		local ok, wants = pcall(Polestar.PartWants, { "WARRIOR" })
+		UnitClass = origUnitClass
+		issecretvalue = origSecret
+		emit({ ok = ok, asked = asked, wants = wants })"#
+			.into(),
+		..Default::default()
+	})
+	.remove(0);
+	assert_eq!(out, json!({ "ok": true, "asked": true, "wants": true }));
+}

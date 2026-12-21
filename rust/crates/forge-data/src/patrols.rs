@@ -74,7 +74,7 @@ impl Walk {
 
 	pub fn of(v: &V) -> Option<Walk> {
 		let n = v.len();
-		if n < 6 || n % 2 != 0 {
+		if n < 6 || !n.is_multiple_of(2) {
 			return None;
 		}
 		let pts = (2..n).step_by(2).map(|i| (v.num_at(i), v.num_at(i + 1))).collect();
@@ -384,7 +384,7 @@ mod tests {
 		// Steelsnap's spawn lies on the Barrens frame too, listed first.
 		let spawns = [Spawn { map: 1413.0, x: 37.9, y: 91.2, era: true }, Spawn { map: 1441.0, x: 17.8, y: 19.8, era: true }];
 		let w = Walk { c: 1.0, closed: true, pts: vec![(-4547.17, -1216.3), (-4897.5, -1112.4), (-4691.7, -1257.0)] };
-		let v = codex_paths(&[w.clone()], "tdb", &spawns, &frames);
+		let v = codex_paths(std::slice::from_ref(&w), "tdb", &spawns, &frames);
 		assert_eq!(forge_guide::js::stringify(&v, None), r#"[{"kind":"w","closed":true,"map":1441,"f":"e","pts":[17.8,19.8,15.4,31.7,18.7,24.7]}]"#);
 		let small = Walk { c: 1.0, closed: true, pts: vec![(-4547.0, -1216.0), (-4560.0, -1216.0), (-4560.0, -1230.0)] };
 		assert_eq!(codex_paths(&[small], "tdb", &spawns, &frames).len(), 0, "under 100 yd across");

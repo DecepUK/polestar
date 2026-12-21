@@ -20,13 +20,16 @@ const TOL = {
 	backtracks_avoidable: 0.25, // a guide's mean: a quarter of its branches with one more
 	passed_givers_near: 0.25,
 	passed_enders: 0.25,
+	thin_round_trips: 0.25,     // a guide's mean: thin 1-quest transport round-trips
+	zone_bounces: 0.25,         // a guide's mean: A -> B -> A zone bounces
 	wasted_min: 5,              // a branch's wasted walking minutes: 5 min, or 3% when more
 	wasted_share: 0.03,
 	carried_hours_share: 0.05,  // a branch's hours carried: 5% plus an hour
 	carried_hours: 1,
 };
-// The game's quest log holds 40 quests.
+// The game's quest log holds 40 quests; solo leveling guides also aim to stay at or under LOG_TARGET.
 const LOG_CAP = 40;
+const LOG_TARGET = 34;
 // A guide whose quests changed by more than this share (split, merged) is compared through the branches only.
 const RESTRUCTURED = 0.25;
 
@@ -36,6 +39,8 @@ const GUIDE_CHECKS = [
 	['backtracks_avoidable', (m) => m.backtracks_avoidable, TOL.backtracks_avoidable, 'avoidable backtracks', ['solo', 'run']],
 	['passed_givers_near', (m) => m.passed_givers_near, TOL.passed_givers_near, 'givers passed within 40 yd, taken later', ['solo', 'run']],
 	['passed_enders', (m) => m.passed_enders, TOL.passed_enders, 'enders passed with the quest done, handed in later', ['run']],
+	['thin_round_trips', (m) => m.thin_round_trips || 0, TOL.thin_round_trips, 'thin 1-quest transport round-trips', ['solo']],
+	['zone_bounces', (m) => m.zone_bounces || 0, TOL.zone_bounces, 'zone bounces (A -> B -> A)', ['solo']],
 ];
 
 // One branch's chain-wide numbers, from its zone rows (the guide score's formula over the whole chain).
@@ -44,8 +49,11 @@ function branchMetrics(b) {
 	const s = (k) => z.reduce((t, r) => t + (r[k] || 0), 0);
 	const quests = s('quests');
 	const retraceMin = s('retrace_km') * 1000 / WALK_YPS / 60;
-	const wasted = s('flow_cost_min') + retraceMin + s('hub_zigzag_yd') / WALK_YPS / 60;
-	const irrit = IRRITATIONS.reduce((t, k) => t + s(k), 0);
+	const thinTransportMin = b.thin_transport_min != null ? b.thin_transport_min : s('thin_transport_min');
+	const thinTransportVisits = b.thin_transport_visits != null ? b.thin_transport_visits : s('thin_transport_visits');
+	const thinRoundTrips = b.thin_round_trips != null ? b.thin_round_trips : s('thin_round_trips');
+	const wasted = s('flow_cost_min') + retraceMin + s('hub_zigzag_yd') / WALK_YPS / 60 + thinTransportMin;
+	const irrit = IRRITATIONS.reduce((t, k) => t + s(k), 0) + thinTransportVisits + thinRoundTrips;
 	const hubVisits = s('hub_visits');
 	return {
 		hours: b.hours, quests, score: 10 * (wasted + irrit) / Math.max(quests, 5), wasted_min: wasted, retrace_min: retraceMin,
@@ -53,8 +61,13 @@ function branchMetrics(b) {
 		hub_revisits_avoidable: s('hub_revisits_avoidable'), passed_givers_near: s('passed_givers_near'), passed_givers_hub: s('passed_givers_hub'),
 		passed_enders: s('passed_enders'), deferred: s('deferred'), missed_merges: s('missed_merges'), thin_hub_visits: s('thin_hub_visits'),
 		hub_visits: hubVisits, handins_per_visit: s('hub_interactions') / Math.max(hubVisits, 1), walk_km: s('walk_km'),
+		flight_count: b.flight_count || 0, transit_min: b.transit_min != null ? b.transit_min : s('transit_min'),
+		thin_transport_visits: thinTransportVisits, thin_round_trips: thinRoundTrips, thin_transport_min: thinTransportMin,
+		zone_bounces: b.zone_bounces != null ? b.zone_bounces : s('zone_bounces'),
 		log_max: b.log_max, log_mean: b.log_mean || 0, carried: b.carried || 0, carried_far: b.carried_far || 0,
-		carried_hours: b.carried_hours || 0, early_pickups: b.early_pickups || 0, never_handed: b.never_handed || 0,
+		carried_hours: b.carried_hours || 0, unnecessary_carries: b.unnecessary_carries || 0,
+		extreme_carries: b.extreme_carries || 0, max_carry_span: b.max_carry_span || 0,
+		early_pickups: b.early_pickups || 0, never_handed: b.never_handed || 0,
 		dng_trips: b.dng_trips || 0, dng_trip_min: b.dng_trip_min || 0, dng_door_min: b.dng_door_min || 0,
 	};
 }
@@ -64,6 +77,8 @@ const BRANCH_CHECKS = [
 	['wasted_min', (m) => m.wasted_min, (b) => Math.max(TOL.wasted_min, b * TOL.wasted_share), 'wasted walking minutes', ['solo']],
 	['carried_far', (m) => m.carried_far, () => 0, 'quests carried far (through a whole guide, or 2+ hours)', ['solo']],
 	['carried_hours', (m) => m.carried_hours, (b) => b * TOL.carried_hours_share + TOL.carried_hours, 'hours of quests carried into later guides', ['solo']],
+	['unnecessary_carries', (m) => m.unnecessary_carries, () => 0, 'quests carried across guides where the giver is revisited before work', ['solo']],
+	['extreme_carries', (m) => m.extreme_carries, () => 0, 'quests carried across 5+ guide transitions', ['solo']],
 	['never_handed', (m) => m.never_handed, () => 0, 'quests picked up and never handed in', ['solo', 'run']],
 ];
 
@@ -72,9 +87,28 @@ const matches = (want, v) => want == null || want === '*' || want === v || (want
 
 // The reason (data/flow-gate.json `reasons`) that accepts a failure: the same check, mode and faction where the reason
 // names them, and the failing guide (a guide check) or branch (a branch check) by name, or "*" for all of them.
+// Quest-scoped `never_handed` failures (`f.quest != null`) require a matching `"quest"` id on the reason; `log_target`
+// requires an exact guide name (never "*"); optional numeric `max` and `delta` ceilings bound `f.after` and
+// `f.after - f.before`.
 function reasonFor(f, reasons, ctx) {
-	const target = (r) => (f.guide != null ? r.guide === f.guide || r.guide === '*' : r.branch === f.branch || r.branch === '*');
-	return reasons.find((r) => r.check === f.check && matches(r.mode, ctx.mode) && matches(r.faction, ctx.faction) && target(r)) || null;
+	const target = (r) => {
+		if (f.guide != null) return f.check === 'log_target' ? r.guide === f.guide : r.guide === f.guide || r.guide === '*';
+		return r.branch === f.branch || r.branch === '*';
+	};
+	const questOk = (r) => {
+		if (f.check === 'never_handed' && f.quest != null) {
+			if (r.quest == null) return false;
+			return Array.isArray(r.quest) ? r.quest.includes(f.quest) : r.quest === f.quest;
+		}
+		if (r.quest != null) return f.quest != null && (Array.isArray(r.quest) ? r.quest.includes(f.quest) : r.quest === f.quest);
+		return true;
+	};
+	const capOk = (r) => {
+		if (r.max != null && (f.after == null || f.after > r.max + 1e-9)) return false;
+		if (r.delta != null && (f.after == null || f.before == null || (f.after - f.before) > r.delta + 1e-9)) return false;
+		return true;
+	};
+	return reasons.find((r) => r.check === f.check && matches(r.mode, ctx.mode) && matches(r.faction, ctx.faction) && target(r) && questOk(r) && capOk(r)) || null;
 }
 
 // before / after: runAudit's output. ctx: { mode, faction } for the reasons; `run` (dungeons on) picks the run
@@ -84,6 +118,8 @@ function reasonFor(f, reasons, ctx) {
 // played by different While-here versions (--dynamic), play different routes: they are refused with an error.
 // -> { fail, accepted, notCompared, restructured, checked, kind }
 function compare(before, after, reasons = [], ctx = {}) {
+	const ver = (a) => a.audit_version ?? 1;
+	if (ver(before) !== ver(after)) throw new Error(`the audits are from different flow-audit versions (${ver(before)} and ${ver(after)}): re-run both audits with the same flow-audit version`);
 	const off = (a) => JSON.stringify(a.level_offset || 0);
 	if (off(before) !== off(after)) throw new Error(`the audits are of different level offsets (${off(before)} and ${off(after)}): run both with the same --level-offset or --level-offset-profile`);
 	const dyn = (a) => a.dynamic ?? null;
@@ -99,6 +135,10 @@ function compare(before, after, reasons = [], ctx = {}) {
 	const notCompared = [], restructured = [];
 	for (const [gid, ga] of Object.entries(after.guides)) {
 		const gb = before.guides[gid];
+		if (kind === 'solo' && ga.max && ga.max.log_max > LOG_TARGET) {
+			checked += 1;
+			add({ check: 'log_target', guide: gid, before: gb && gb.max ? gb.max.log_max : 0, after: ga.max.log_max, what: `quests in the log at once (solo target ${LOG_TARGET})` });
+		}
 		if (!gb) {
 			notCompared.push(gid);
 			continue;
@@ -115,6 +155,7 @@ function compare(before, after, reasons = [], ctx = {}) {
 		}
 	}
 	const bb = new Map(before.branches.map((b) => [b.branch, branchMetrics(b)]));
+	const bbRaw = new Map(before.branches.map((b) => [b.branch, b]));
 	for (const br of after.branches) {
 		const ma = branchMetrics(br);
 		checked += 1;
@@ -124,9 +165,19 @@ function compare(before, after, reasons = [], ctx = {}) {
 			notCompared.push(br.branch);
 			continue;
 		}
+		const bRaw = bbRaw.get(br.branch);
 		for (const [check, get, tol, what, modes] of BRANCH_CHECKS) {
 			if (!modes.includes(kind)) continue;
 			checked += 1;
+			if (check === 'never_handed' && Array.isArray(br.never_quests) && bRaw && Array.isArray(bRaw.never_quests)) {
+				const beforeSet = new Set(bRaw.never_quests);
+				const afterSet = new Set(br.never_quests);
+				const added = [...afterSet].filter((q) => !beforeSet.has(q)).sort((a, b) => a - b);
+				for (const q of added) {
+					add({ check, branch: br.branch, quest: q, before: beforeSet.size, after: afterSet.size, what: `quest ${q} picked up and never handed in` });
+				}
+				continue;
+			}
 			const b = get(mb), a = get(ma);
 			if (a > b + tol(b) + 1e-9) add({ check, branch: br.branch, before: b, after: a, what });
 		}
@@ -150,6 +201,12 @@ const TABLE_ROWS = [
 	['work passed, done on a later trip', 'deferred', 1, true],
 	['missed merges', 'missed_merges', 1, true],
 	['town visits with one quest', 'thin_hub_visits', 1, true],
+	['flights', 'flight_count', 1, true],
+	['non-walk transit, minutes', 'transit_min', 1, true],
+	['thin 1-quest transport visits', 'thin_transport_visits', 1, true],
+	['thin 1-quest transport round-trips', 'thin_round_trips', 1, true],
+	['thin transport, minutes', 'thin_transport_min', 1, true],
+	['zone bounces (A -> B -> A)', 'zone_bounces', 1, true],
 	['accepts and hand-ins per town visit', 'handins_per_visit', 2, false],
 	['quests handed in', 'quests', 0, false],
 	['quest log, peak', 'log_max', 0, true],
@@ -157,6 +214,9 @@ const TABLE_ROWS = [
 	['quests carried into a later guide', 'carried', 1, true],
 	['carried far (a whole guide, or 2+ hours)', 'carried_far', 1, true],
 	['hours of quests carried, summed', 'carried_hours', 0, true],
+	['unnecessary carries (giver revisited)', 'unnecessary_carries', 1, true],
+	['extreme carries (5+ guides)', 'extreme_carries', 1, true],
+	['longest carry span, guides', 'max_carry_span', 0, true],
 	['pick-ups an hour or more before their work', 'early_pickups', 1, true],
 	['picked up, never handed in', 'never_handed', 1, true],
 ];
@@ -198,4 +258,4 @@ function formatResult(res, title) {
 	return out.join('\n');
 }
 
-module.exports = { compare, table, formatResult, branchMetrics, reasonFor, TOL, LOG_CAP, RESTRUCTURED, GUIDE_CHECKS, BRANCH_CHECKS };
+module.exports = { compare, table, formatResult, branchMetrics, reasonFor, TOL, LOG_CAP, LOG_TARGET, RESTRUCTURED, GUIDE_CHECKS, BRANCH_CHECKS };

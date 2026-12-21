@@ -2,9 +2,11 @@
 // The pick-up guide's stops on the real dungeon pages (Dungeons/Pickup.lua, route): givers who stand within
 // the leveling stop's reach (60 yards) of one another are one step, not one step each. Stratholme's Light's
 // Hope givers (Betina Bigglezink, Smokey LaRue, Leonid Barthalomew, Duke Nicholas Zverenhoff stand within 2
-// map units of each other) and its two givers in one spot (Lilith the Lithe, Seril Scourgebane). Needs the
-// built Codex (local; skipped without it); a map unit is 10 yards here, the maps' own sizes are not in the
-// test world. The rule on a world of our own: tests/dungeon-outside.test.js.
+// map units of each other) and its two givers in one spot (Lilith the Lithe, Seril Scourgebane). Their quests
+// (Sweet Serenity, Corruption) are for Blacksmithing 250, so the character learns it; one without it gets
+// neither giver (Lookup.QuestBlock). Needs the built Codex (local; skipped without it); a map unit is 10 yards
+// here, the maps' own sizes are not in the test world. The rule on a world of our own:
+// tests/dungeon-outside.test.js.
 
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
@@ -15,7 +17,7 @@ const { localPacks } = require('./helpers/profile');
 
 const skip = !fs.existsSync(path.join(ADDONS, 'Polestar_Codex', 'Polestar_Codex.toc')) && 'the Codex is not built (forge data codex)';
 
-function steps(faction, race) {
+function steps(faction, race, smith) {
 	const packs = localPacks();
 	const [out] = runAddon({
 		stubs: ['stub_world.lua', ...packs.stubs],
@@ -26,6 +28,7 @@ function steps(faction, race) {
 local w = stub.world
 w.level, w.race, w.raceName, w.faction = 60, "${race}", "${race}", "${faction}"
 w.class, w.className = "WARRIOR", "WARRIOR"
+${smith ? 'w.learnSkill(164, "Blacksmithing", 300, 300)\nw.learnSpell(9787)' : ''}
 Polestar.Dungeons.Load()
 Polestar.Compat.MapToWorld = function(m, x, y) return 0, (x or 0) * 10, (y or 0) * 10 end
 local def = Polestar.Dungeons.PickupGuide("stratholme")
@@ -42,12 +45,15 @@ emit(out)`,
 
 for (const [faction, race] of [['Horde', 'Orc'], ['Alliance', 'Human']]) {
 	test(`Stratholme's givers who stand together are one step (${faction})`, { skip }, () => {
-		const list = steps(faction, race);
+		const list = steps(faction, race, true);
 		const has = (...names) => list.some((s) => names.every((n) => s.includes(n)));
 		assert.ok(has('Betina Bigglezink', 'Smokey LaRue', 'Leonid Barthalomew the Revered', 'Duke Nicholas Zverenhoff'), JSON.stringify(list.slice(0, 4)));
 		assert.ok(has('Lilith the Lithe', 'Seril Scourgebane'), JSON.stringify(list));
 		// Not one step for them all: the two places are a continent apart.
 		assert.ok(!has('Betina Bigglezink', 'Lilith the Lithe'));
+		// Not a blacksmith (or missing Weaponsmith): their Blacksmithing weapon mastery quests are not offered.
+		const plain = steps(faction, race, false).flat();
+		assert.ok(!plain.includes('Lilith the Lithe') && !plain.includes('Seril Scourgebane'), JSON.stringify(plain));
 	});
 }
 
@@ -80,14 +86,22 @@ for _, key in ipairs({ ${keys.map((k) => JSON.stringify(k)).join(', ')} }) do
 			first = first or (g.map and g)
 		end
 		local p = i > 1 and last(def.steps[i - 1].goals)
-		-- Two quests of one name from one giver stay apart (a step never shows one title twice at a giver).
+		-- Two quests of one name from one giver stay apart (a step never shows one title twice at a giver),
+		-- and steps with different group gates stay apart (#5090).
 		local twice = false
 		for _, a in ipairs(i > 1 and def.steps[i - 1].goals or {}) do
 			for _, g in ipairs(s.goals) do
 				if a.t == "accept" and g.t == "accept" and a.title == g.title and a.quest ~= g.quest then twice = true end
 			end
 		end
-		if onlyAccepts and not twice and p and first and p.map == first.map and math.abs(p.x - first.x) < 0.5 and math.abs(p.y - first.y) < 0.5 then
+		local function groupGate(w)
+			local ids = {}
+			for _, p in ipairs(w or {}) do if p.k == "group" then ids[#ids + 1] = tostring(p.q) end end
+			table.sort(ids)
+			return table.concat(ids, ",")
+		end
+		local sameGate = i <= 1 or groupGate(def.steps[i - 1].when) == groupGate(s.when)
+		if onlyAccepts and not twice and sameGate and p and first and p.map == first.map and math.abs(p.x - first.x) < 0.5 and math.abs(p.y - first.y) < 0.5 then
 			out.split[#out.split + 1] = key .. " " .. (i - 1) .. "-" .. i .. " " .. tostring(s.title)
 		end
 		local turn, take = false, false

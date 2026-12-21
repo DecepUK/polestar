@@ -59,8 +59,7 @@ return {
 
 	-- Step 10: PvP: battleground reputations (Alliance)
 	["PvP: battleground reputations (Alliance)"] = "JcJ: reputaciones de campos de batalla (Alianza)",
-	-- was: ["Exalted with each of the four battleground factions is worth a point. Follow the Polestar Reputation guides Warsong Gulch Reputation, Arathi Basin Reputation, Alterac Valley Reputation and Darkspear Islands Reputation (Forever's new battleground, open from level 30). The Diplomat Legacy perk increases reputation gains."] = "Exaltado con cada una de las cuatro facciones de campo de batalla vale un punto. Sigue las guías de reputación de Polestar de la Garganta Grito de Guerra, la Cuenca de Arathi, el Valle de Alterac y las Islas Lanza Negra (el nuevo campo de batalla de Forever, abierto desde el nivel 30). La ventaja Diplomático del Legado aumenta la reputación ganada."
-	["Exalted with each of the four battleground factions is worth a point. Polestar's Reputation guides Warsong Gulch Reputation, Arathi Basin Reputation, Alterac Valley Reputation and Darkspear Islands Reputation (Forever's new battleground, from level 30) cover them, and the Diplomat Legacy perk increases reputation gains."] = "",
+	["Exalted with each of the four battleground factions is worth a point. Polestar's Reputation guides Warsong Gulch Reputation, Arathi Basin Reputation, Alterac Valley Reputation and Darkspear Islands Reputation (Forever's new battleground, from level 30) cover them, and the Diplomat Legacy perk increases reputation gains."] = "Exaltado con cada una de las cuatro facciones de campo de batalla vale un punto. Las guías de reputación de Polestar de la Garganta Grito de Guerra, la Cuenca de Arathi, el Valle de Alterac y las Islas Lanza Negra (el nuevo campo de batalla de Forever, desde el nivel 30) las cubren, y la ventaja Diplomático del Legado aumenta la reputación ganada.",
 
 	-- Step 11: PvP: battleground reputations (Horde)
 	["PvP: battleground reputations (Horde)"] = "JcJ: reputaciones de campos de batalla (Horda)",
@@ -118,8 +117,9 @@ return {
 	["{area:2437}: {npc:11519} (or {area:16919})"] = "{area:2437}: {npc:11519} (o {area:16919})",
 	-- {area:16919} Hall of Thanes · {npc:261319} Durgen Dirgehammer · {area:2437} Ragefire Chasm
 	["{area:16919}: {npc:261319} (or {area:2437})"] = "{area:16919}: {npc:261319} (o {area:2437})",
-	-- {area:153} Ruins of Lordaeron · {zone:1420} Tirisfal Glades · {npc:256035} Viktor the Vile
-	["{area:153} (Forever's, {zone:1420}): {npc:256035}"] = "{area:153} (de Forever, {zone:1420}): {npc:256035}",
+	-- {area:153} Ruins of Lordaeron · {zone:1420} Tirisfal Glades · {npc:250657} Rath'mael
+	-- was: ["{area:153} (Forever's, {zone:1420}): {npc:256035}"] = "{area:153} (de Forever, {zone:1420}): {npc:256035}"
+	["{area:153} (Forever's, {zone:1420}): {npc:250657}"] = "",
 	-- {area:718} Wailing Caverns · {npc:3678} Disciple of Naralex
 	["{area:718} (appears after the {npc:3678}'s event)"] = "{area:718} (aparece tras el evento de {npc:3678})",
 	-- {area:17732} Excavation Site: Wetlands · {npc:260326} Relic Guardian
@@ -127,12 +127,12 @@ return {
 
 	-- Step 19: Dungeons: level 26-45
 	["Dungeons: level 26-45"] = "Calabozos: nivel 26-45",
-	-- {area:16550} The Drowned City · {area:17780} Krol'dok Stronghold · {zone:2548} Riverglades
-	["The final boss of every level 26-45 dungeon earns one point together. {area:16550} and {area:17780} (in the {zone:2548}) are new in Forever and not in our data: tick them off yourself."] = "El jefe final de cada mazmorra de nivel 26-45 da un punto entre todas. {area:16550} y {area:17780} (en {zone:2548}) son nuevas en Forever y no están en nuestros datos: márcalas tú.",
+	-- {area:17780} Krol'dok Stronghold
+	["The final boss of every level 26-45 dungeon earns one point together. {area:17780}'s final boss (Overseer Mugg) is not in our data yet: tick it off yourself."] = "",
 	-- {zone:1416} Alterac Mountains · {npc:246020} Shade of the Archmage
 	["City of Dalaran (Forever's, {zone:1416}): {npc:246020}"] = "Ciudad de Dalaran (de Forever, {zone:1416}): {npc:246020}",
-	-- {area:16550} The Drowned City
-	["the final boss of the {area:16550}"] = "el jefe final de {area:16550}",
+	-- {area:16550} The Drowned City · {npc:260243} Min'loth the Serpent
+	["{area:16550} (Forever's): {npc:260243}"] = "",
 	-- {area:796} Scarlet Monastery
 	["{area:796}: Graveyard"] = "{area:796}: Cementerio",
 	-- {area:796} Scarlet Monastery
@@ -142,16 +142,15 @@ return {
 	-- {area:796} Scarlet Monastery
 	["{area:796}: Cathedral"] = "{area:796}: Catedral",
 	-- {area:17780} Krol'dok Stronghold
-	["the final boss of {area:17780}"] = "el jefe final de {area:17780}",
+	["Overseer Mugg ({area:17780})"] = "",
 
 	-- Step 20: Dungeons: level 46-60
 	["Dungeons: level 46-60"] = "Calabozos: nivel 46-60",
-	-- {area:16620} Alcaz Prison · {area:1216} Blackmaw Hold · {area:16985} Shaper's Terrace
-	["The final boss of every level 46-60 dungeon earns one point together. {area:16620}, {area:1216} and the {area:16985} are new in Forever and not in our data: tick them off yourself."] = "El jefe final de cada mazmorra de nivel 46-60 da un punto entre todas. {area:16620}, {area:1216} y {area:16985} son nuevas en Forever y no están en nuestros datos: márcalas tú.",
-	-- {area:16620} Alcaz Prison
-	["the final boss of {area:16620}"] = "el jefe final de {area:16620}",
-	-- {area:1216} Blackmaw Hold
-	["the final boss of {area:1216}"] = "el jefe final de {area:1216}",
+	["The final boss of every level 46-60 dungeon earns one point together."] = "El jefe final de cada calabozo de nivel 46-60 otorga, en conjunto, un punto.",
+	-- {area:16620} Alcaz Prison · {npc:255702} Blazeroar
+	["{area:16620} (Forever's): {npc:255702}"] = "",
+	-- {area:1216} Blackmaw Hold · {npc:247231} Unbound Spirit
+	["{area:1216} (Forever's): {npc:247231}"] = "",
 	-- {area:1583} Blackrock Spire
 	["Lower {area:1583}"] = "{area:1583} inferior",
 	-- {area:1583} Blackrock Spire
@@ -163,25 +162,28 @@ return {
 	["Dire Maul East"] = "La Masacre: Este",
 	["Dire Maul North"] = "La Masacre: Norte",
 	["Dire Maul West"] = "La Masacre: Oeste",
-	-- {area:16985} Shaper's Terrace
-	["the final boss of the {area:16985}"] = "el jefe final de {area:16985}",
+	-- {area:16985} The Shaper's Terrace · {npc:261809} Nanaya
+	["{area:16985} (Forever's): {npc:261809}"] = "",
 
 	-- Step 21: Raids: Onyxia
 	-- {npc:10184} Onyxia
 	["Raids: {npc:10184}"] = "Bandas: {npc:10184}",
 	-- {npc:10184} Onyxia · {area:2159} Onyxia's Lair · {zone:1445} Dustwallow Marsh · {item:16309} Drakefire Amulet · {zone:1428} Burning Steppes · {area:340} Kargath · {zone:1418} Badlands · {npc:10363} General Drakkisath
-	["Killing {npc:10184} is a point. {area:2159} is a 40-player raid in {zone:1445}, open from 9 December. Every raider needs the {item:16309} in the bags: the Alliance chain starts with Dragonkin Menace in the {zone:1428}, the Horde chain with Blood and Thunder in {area:340} ({zone:1418}); both end in Upper Blackrock Spire with {npc:10363}."] = "Matar a {npc:10184} vale un punto. {area:2159} es una banda de 40 jugadores en {zone:1445}, abierta desde el 9 de diciembre. Cada miembro de la banda necesita el {item:16309} en las bolsas: la cadena de la Alianza empieza con Amenaza dracónida en {zone:1428}, la de la Horda con Sangre y trueno en {area:340} ({zone:1418}); ambas terminan en la Cumbre de Roca Negra superior con {npc:10363}.",
+	-- was: ["Killing {npc:10184} is a point. {area:2159} is a 40-player raid in {zone:1445}, open from 9 December. Every raider needs the {item:16309} in the bags: the Alliance chain starts with Dragonkin Menace in the {zone:1428}, the Horde chain with Blood and Thunder in {area:340} ({zone:1418}); both end in Upper Blackrock Spire with {npc:10363}."] = "Matar a {npc:10184} vale un punto. {area:2159} es una banda de 40 jugadores en {zone:1445}, abierta desde el 9 de diciembre. Cada miembro de la banda necesita el {item:16309} en las bolsas: la cadena de la Alianza empieza con Amenaza dracónida en {zone:1428}, la de la Horda con Sangre y trueno en {area:340} ({zone:1418}); ambas terminan en la Cumbre de Roca Negra superior con {npc:10363}."
+	["Killing {npc:10184} is a point. {area:2159} is a 40-player raid in {zone:1445}. Every raider needs the {item:16309} in the bags: the Alliance chain starts with Dragonkin Menace in the {zone:1428}, the Horde chain with Blood and Thunder in {area:340} ({zone:1418}); both end in Upper Blackrock Spire with {npc:10363}."] = "",
 
 	-- Step 22: Raids: Hyjal Summit
 	["Raids: Hyjal Summit"] = "Bandas: Hyjal Summit",
 	-- {zone:2482} Mount Hyjal
-	["All 13 Hyjal Summit bosses are a point. Hyjal Summit is a new 20-player Forever raid at the top of {zone:2482}, near Nordrassil, open from 9 December; its bosses are not in our data, so tick it off once all 13 are down."] = "Los 13 jefes de la Cima Hyjal valen un punto. La Cima Hyjal es una banda nueva de Forever de 20 jugadores en lo alto de {zone:2482}, cerca de Nordrassil, abierta desde el 9 de diciembre; sus jefes no están en nuestros datos, así que márcala cuando caigan los 13.",
+	-- was: ["All 13 Hyjal Summit bosses are a point. Hyjal Summit is a new 20-player Forever raid at the top of {zone:2482}, near Nordrassil, open from 9 December; its bosses are not in our data, so tick it off once all 13 are down."] = "Los 13 jefes de la Cima Hyjal valen un punto. La Cima Hyjal es una banda nueva de Forever de 20 jugadores en lo alto de {zone:2482}, cerca de Nordrassil, abierta desde el 9 de diciembre; sus jefes no están en nuestros datos, así que márcala cuando caigan los 13."
+	["All 13 Hyjal Summit bosses are a point. Hyjal Summit is a new 20-player Forever raid at the top of {zone:2482}, near Nordrassil; its bosses are not in our data, so tick it off once all 13 are down."] = "",
 	["all 13 Hyjal Summit bosses"] = "todos los 13 jefes de la Cima Hyjal",
 
 	-- Step 23: Raids: Barrow Deeps
 	["Raids: Barrow Deeps"] = "Bandas: Barrow Deeps",
 	-- {zone:2482} Mount Hyjal · {zone:1452} Winterspring · {area:1216} Blackmaw Hold
-	["All 8 Barrow Deeps bosses are a point. Barrow Deeps is a new 10-player Forever raid beneath {zone:2482}, entered from {zone:2482}, {zone:1452} or {area:1216} and open from 9 December; its bosses are not in our data, so tick it off once all 8 are down."] = "Los 8 jefes de las Profundidades del Túmulo valen un punto. Las Profundidades del Túmulo son una banda nueva de Forever de 10 jugadores debajo de {zone:2482}, con entrada desde {zone:2482}, {zone:1452} o {area:1216}, abierta desde el 9 de diciembre; sus jefes no están en nuestros datos, así que márcala cuando caigan los 8.",
+	-- was: ["All 8 Barrow Deeps bosses are a point. Barrow Deeps is a new 10-player Forever raid beneath {zone:2482}, entered from {zone:2482}, {zone:1452} or {area:1216} and open from 9 December; its bosses are not in our data, so tick it off once all 8 are down."] = "Los 8 jefes de las Profundidades del Túmulo valen un punto. Las Profundidades del Túmulo son una banda nueva de Forever de 10 jugadores debajo de {zone:2482}, con entrada desde {zone:2482}, {zone:1452} o {area:1216}, abierta desde el 9 de diciembre; sus jefes no están en nuestros datos, así que márcala cuando caigan los 8."
+	["All 8 Barrow Deeps bosses are a point. Barrow Deeps is a new 10-player Forever raid beneath {zone:2482}, entered from {zone:2482}, {zone:1452} or {area:1216}; its bosses are not in our data, so tick it off once all 8 are down."] = "",
 	["all 8 Barrow Deeps bosses"] = "todos los 8 jefes de las Profundidades de los Túmulos",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
@@ -189,7 +191,9 @@ return {
 	-- ["Adventure: {quest:8998} (Horde)"] = "Aventura: {quest:8998} (Horda)",
 	-- ["Adventure: {quest:8999} (Alliance)"] = "Aventura: {quest:8999} (Alianza)",
 	-- ["Adventure: {quest:9007} (Horde)"] = "Aventura: {quest:9007} (Horda)",
+	-- ["All 13 Hyjal Summit bosses are a point. Hyjal Summit is a new 20-player Forever raid at the top of {zone:2482}, near Nordrassil, open from 9 December; its bosses are not in our data, so tick it off once all 13 are down."] = "Los 13 jefes de la Cima Hyjal valen un punto. La Cima Hyjal es una banda nueva de Forever de 20 jugadores en lo alto de {zone:2482}, cerca de Nordrassil, abierta desde el 9 de diciembre; sus jefes no están en nuestros datos, así que márcala cuando caigan los 13.",
 	-- ["All 13 Hyjal Summit bosses are a point. Hyjal Summit is a new Forever raid; its bosses are not in our data, so tick it off once all 13 are down."] = "Los 13 jefes de Hyjal Summit valen un punto. Hyjal Summit es una nueva banda de Forever; sus jefes no están en nuestros datos, así que márcala cuando caigan los 13.",
+	-- ["All 8 Barrow Deeps bosses are a point. Barrow Deeps is a new 10-player Forever raid beneath {zone:2482}, entered from {zone:2482}, {zone:1452} or {area:1216} and open from 9 December; its bosses are not in our data, so tick it off once all 8 are down."] = "Los 8 jefes de las Profundidades del Túmulo valen un punto. Las Profundidades del Túmulo son una banda nueva de Forever de 10 jugadores debajo de {zone:2482}, con entrada desde {zone:2482}, {zone:1452} o {area:1216}, abierta desde el 9 de diciembre; sus jefes no están en nuestros datos, así que márcala cuando caigan los 8.",
 	-- ["All 8 Barrow Deeps bosses are a point. Barrow Deeps is a new Forever raid; its bosses are not in our data, so tick it off once all 8 are down."] = "Los 8 jefes de Barrow Deeps valen un punto. Barrow Deeps es una nueva banda de Forever; sus jefes no están en nuestros datos, así que márcala cuando caigan los 8.",
 	-- ["Blizzard counts four battleground reputations, but our faction data has three per side ({zone:1460}, {zone:1461}, {zone:1459}). The fourth is likely tied to Forever's new PvP content; check the in-game Legacy panel."] = "Blizzard cuenta cuatro reputaciones de campos de batalla, pero nuestros datos de facciones tienen tres por bando ({zone:1460}, {zone:1461}, {zone:1459}). La cuarta probablemente está ligada al nuevo contenido JcJ de Forever; revisa el panel de Legado en el juego.",
 	-- ["Exalted with each battleground faction is worth a point (4 in all; this page shows three, see the note). Follow the Polestar Reputation guides Warsong Gulch Reputation, Arathi Basin Reputation and Alterac Valley Reputation. The Diplomat Legacy perk increases reputation gains."] = "Ser Exaltado con cada facción de campo de batalla vale un punto (4 en total; esta página muestra tres, ver la nota). Sigue las guías de Reputación de Polestar: Reputación: Garganta Grito de Guerra, Reputación: Cuenca de Arathi y Reputación: Valle de Alterac. La ventaja Diplomático del Legado aumenta la reputación obtenida.",
@@ -199,17 +203,26 @@ return {
 	-- ["Forever adds the dungeons {area:16919} and {area:153}; their bosses and brackets are not in our data yet."] = "Forever añade los calabozos {area:16919} y {area:153}; sus jefes y rangos aún no están en nuestros datos.",
 	-- ["Forever's new dungeons"] = "Los nuevos calabozos de Forever",
 	-- ["Killing {npc:10184} is a point. In Classic her lair needs an attunement: {item:16309} for the Alliance, {item:16663} for the Horde."] = "Matar a {npc:10184} vale un punto. En Classic su guarida requiere una armonización: {item:16309} para la Alianza, {item:16663} para la Horda.",
+	-- ["Killing {npc:10184} is a point. {area:2159} is a 40-player raid in {zone:1445}, open from 9 December. Every raider needs the {item:16309} in the bags: the Alliance chain starts with Dragonkin Menace in the {zone:1428}, the Horde chain with Blood and Thunder in {area:340} ({zone:1418}); both end in Upper Blackrock Spire with {npc:10363}."] = "Matar a {npc:10184} vale un punto. {area:2159} es una banda de 40 jugadores en {zone:1445}, abierta desde el 9 de diciembre. Cada miembro de la banda necesita el {item:16309} en las bolsas: la cadena de la Alianza empieza con Amenaza dracónida en {zone:1428}, la de la Horda con Sangre y trueno en {area:340} ({zone:1418}); ambas terminan en la Cumbre de Roca Negra superior con {npc:10363}.",
 	-- ["The final boss of every level 15-25 dungeon earns one point together. Tick each boss off when you kill it; the grouping follows the usual Classic level ranges, so check the in-game Legacy panel for the exact list."] = "El jefe final de cada calabozo de nivel 15-25 otorga, en conjunto, un punto. Marca cada jefe cuando lo mates; la agrupación sigue los rangos de nivel habituales de Classic, así que revisa el panel de Legado en el juego para ver la lista exacta.",
 	-- ["The final boss of every level 26-45 dungeon earns one point together."] = "El jefe final de cada calabozo de nivel 26-45 otorga, en conjunto, un punto.",
+	-- ["The final boss of every level 26-45 dungeon earns one point together. {area:16550} and {area:17780} (in the {zone:2548}) are new in Forever and not in our data: tick them off yourself."] = "El jefe final de cada mazmorra de nivel 26-45 da un punto entre todas. {area:16550} y {area:17780} (en {zone:2548}) son nuevas en Forever y no están en nuestros datos: márcalas tú.",
 	-- ["The final boss of every level 46-60 dungeon earns one point together."] = "El jefe final de cada calabozo de nivel 46-60 otorga, en conjunto, un punto.",
+	-- ["The final boss of every level 46-60 dungeon earns one point together. {area:16620}, {area:1216} and the {area:16985} are new in Forever and not in our data: tick them off yourself."] = "El jefe final de cada mazmorra de nivel 46-60 da un punto entre todas. {area:16620}, {area:1216} y {area:16985} son nuevas en Forever y no están en nuestros datos: márcalas tú.",
 	-- ["The {npc:16042} questline is a point. It is the level 60 dungeon-set chain, from An Earnest Proposition to your class's {quest:8999}: {npc:16013} ({zone:1455}) or {npc:16012} ({zone:1454}) send you through In Search of Anthion and Anthion's Parting Words to {npc:16033} at {area:254}, whose Three Kings of Flame, the Left and Right Pieces of Lord Valthalak's Amulet, Final Preparations and {quest:8995} end with {quest:8996}. {quest:8997} then leads to {quest:8999}."] = "La cadena de {npc:16042} vale un punto. Es la cadena del conjunto de mazmorra de nivel 60, de Una propuesta sincera hasta {quest:8999} de tu clase: {npc:16013} ({zone:1455}) o {npc:16012} ({zone:1454}) te mandan, por En busca de Anthion y Las últimas palabras de Anthion, con {npc:16033} en {area:254}, cuyas Tres reyes de la llama, las partes izquierda y derecha del amuleto de Lord Valthalak, Preparativos finales y {quest:8995} terminan con {quest:8996}. {quest:8997} lleva luego a {quest:8999}.",
 	-- ["The {npc:16042} questline is a point. It is the level 60 dungeon-set chain: {npc:16013} ({zone:1455}) or {npc:16012} ({zone:1454}) send you through In Search of Anthion and Anthion's Parting Words to {npc:16033} at {area:254}, whose Three Kings of Flame, the Left and Right Pieces of Lord Valthalak's Amulet, Final Preparations and Mea Culpa, {npc:16042} end with {quest:8996}. {quest:8997} then leads to the class Saving the Best for Last quests."] = "La cadena de misiones de {npc:16042} vale un punto. Es la cadena del conjunto de calabozo de nivel 60: {npc:16013} ({zone:1455}) o {npc:16012} ({zone:1454}) te envían por Buscando a Anthion y La despedida de Anthion hasta {npc:16033} en {area:254}, cuyas Tres reyes de Fuego, las partes izquierda y derecha del Amuleto de Lord Valthalak, Últimos preparativos y Mea Culpa, {npc:16042} terminan con {quest:8996}. Después {quest:8997} lleva a las misiones de clase Guardar lo mejor para el final.",
 	-- ["The {npc:16042} questline is a point. It is the level 60 dungeon-set chain: {npc:16013} ({zone:1455}) or {npc:16012} ({zone:1454}) send you through In Search of Anthion and Anthion's Parting Words to {npc:16033} at {area:254}, whose Three Kings of Flame, the Left and Right Pieces of Lord Valthalak's Amulet, Final Preparations and {quest:8995} end with {quest:8996}. {quest:8997} then leads to the class Saving the Best for Last quests."] = "La cadena de misiones de {npc:16042} vale un punto. Es la cadena del conjunto de calabozo de nivel 60: {npc:16013} ({zone:1455}) o {npc:16012} ({zone:1454}) te envían por Buscando a Anthion y La despedida de Anthion hasta {npc:16033} en {area:254}, cuyas Tres reyes de Fuego, las partes izquierda y derecha del Amuleto de Lord Valthalak, Últimos preparativos y {quest:8995} terminan con {quest:8996}. Después {quest:8997} lleva a las misiones de clase Guardar lo mejor para el final.",
 	-- ["The {npc:16042} questline is a point. It is the level 60 dungeon-set chain: {npc:16013} ({zone:1455}) or {npc:16012} ({zone:1454}) send you through In Search of Anthion and Anthion's Parting Words to {npc:16033} at {area:254}, whose Three Kings of Flame, the Left and Right Pieces of {item:22048}, Final Preparations and Mea Culpa, {npc:16042} end with {quest:8996}. {quest:8997} then leads to the class Saving the Best for Last quests."] = "La cadena de misiones de {npc:16042} vale un punto. Es la cadena del conjunto de calabozo de nivel 60: {npc:16013} ({zone:1455}) o {npc:16012} ({zone:1454}) te envían por Buscando a Anthion y La despedida de Anthion hasta {npc:16033} en {area:254}, cuyas Tres reyes de Fuego, las partes izquierda y derecha de {item:22048}, Últimos preparativos y Mea Culpa, {npc:16042} terminan con {quest:8996}. Después {quest:8997} lleva a las misiones de clase Guardar lo mejor para el final.",
 	-- ["Which quest Blizzard counts as the end of the questline ({quest:8996} or your class's Saving the Best for Last) is unconfirmed until the Legacy data is recorded."] = "No se sabe qué misión cuenta Blizzard como el final de la cadena ({quest:8996} o Guardar lo mejor para el final de tu clase) hasta que se registren los datos de Legado.",
+	-- ["the final boss of the {area:16550}"] = "el jefe final de {area:16550}",
+	-- ["the final boss of the {area:16985}"] = "el jefe final de {area:16985}",
+	-- ["the final boss of {area:1216}"] = "el jefe final de {area:1216}",
 	-- ["the final boss of {area:153}"] = "jefe final de {area:153}",
+	-- ["the final boss of {area:16620}"] = "el jefe final de {area:16620}",
 	-- ["the final boss of {area:16919}"] = "jefe final de {area:16919}",
+	-- ["the final boss of {area:17780}"] = "el jefe final de {area:17780}",
 	-- ["{area:1517} (level 41-51; may count in the 46-60 bracket)"] = "{area:1517} (nivel 41-51; puede contar en el rango 46-60)",
+	-- ["{area:153} (Forever's, {zone:1420}): {npc:256035}"] = "{area:153} (de Forever, {zone:1420}): {npc:256035}",
 	-- ["{area:16919} and {area:153} are new in Forever. Their bosses, levels and Legacy bracket are not in our data, so tick them off yourself."] = "{area:16919} y {area:153} son nuevos en Forever. Sus jefes, niveles y rango de Legado no están en nuestros datos, así que márcalos tú mismo.",
 	-- ["{area:717}: the usual last kill; the {area:717} has no fixed final boss"] = "{area:717}: la última muerte habitual; {area:717} no tiene un jefe final fijo",
 	-- ["{npc:16012} then offers your class's Saving the Best for Last, the final upgrade of the dungeon set."] = "Después {npc:16012} ofrece Guardar lo mejor para el final de tu clase, la mejora final del conjunto de calabozo.",

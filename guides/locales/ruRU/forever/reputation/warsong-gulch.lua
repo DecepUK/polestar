@@ -14,13 +14,14 @@ return {
 	-- Step 1: Sentinel Farsong
 	-- {zone:1460} Warsong Gulch · {npc:14733} Sentinel Farsong
 	["{zone:1460} is a 10 against 10 capture-the-flag battle, from level 10. Queue at any battlemaster in the capitals or from the battleground screen. In Classic every flag your team captures pays everyone 35 reputation (45 on the {zone:1460} holiday weekend), and a game pays 3 Warsong Gulch Marks of Honor for a win, 1 for a loss. {npc:14733} pays 200 reputation for one mark, once per character: the best mark you will ever turn in. Forever's Legacy Diplomat perk adds up to 10% to every number in this guide."] = "",
-	-- {item:20558} Warsong Gulch Mark of Honor
-	["one {item:20558}: play a game"] = "",
+	-- {zone:1460} Warsong Gulch · {item:20558} Warsong Gulch Mark of Honor
+	["Queue for the {zone:1460} battleground: earn 1 {item:20558}"] = "",
 
 	-- Step 2: Alliance Brigadier General
 	-- {npc:15351} Alliance Brigadier General · {quest:8402} Fight for Warsong Gulch · {area:3319} Silverwing Grove · {npc:14733} Sentinel Farsong · {zone:1453} Stormwind · {zone:1455} Ironforge · {zone:1457} Darnassus · {area:320} Refuge Pointe · {zone:1417} Arathi Highlands · {zone:1459} Alterac Valley · {zone:1460} Warsong Gulch
 	["The {npc:15351} pays 100 reputation for 3 Warsong Gulch Marks of Honor the first time, then 50 for every 3 more ({quest:8402}). One stands right here at {area:3319} beside {npc:14733}; others in {zone:1453}, {zone:1455} and {zone:1457}, at {area:320} in the {zone:1417} and at both gates of {zone:1459}. Forever's PvP gear also costs Marks of Honor along with honor: decide what you want before you hand them in. You can carry at most 30 {zone:1460} marks: hand in or spend them before you reach that."] = "{npc:15351} дает 100 репутации за 3 почетных знака Ущелья Песни Войны в первый раз, затем по 50 за каждые следующие 3 ({quest:8402}). Один стоит прямо здесь ({area:3319}) рядом с NPC {npc:14733}; другие – {zone:1453}, {zone:1455} и {zone:1457}, {area:320} ({zone:1417}) и у обоих входов в {zone:1459}. PvP-снаряжение Forever стоит не только чести, но и почетных знаков: решите, что хотите, прежде чем сдавать их. Знаков ({zone:1460}) можно носить не больше 30: сдайте или потратьте их раньше.",
-	["three Warsong Gulch Marks of Honor"] = "",
+	-- {zone:1460} Warsong Gulch
+	["Queue for the {zone:1460} battleground: earn 3 Warsong Gulch Marks of Honor"] = "",
 
 	-- Step 3: Silverwing Sentinels to Friendly
 	-- {faction:890} Silverwing Sentinels

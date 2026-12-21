@@ -10,7 +10,7 @@ return {
 	-- plural, as words: Nightclaw Druids = {npc:254152} Nightclaw Druid
 	["Nightclaw Druids Reputation"] = "夜爪德魯伊聲望",
 	-- {zone:2521} Zephras Isle
-	["{zone:2521}'s hidden druids: five cultist ears pay 1000 reputation, best done before you outlevel the isle."] = "{zone:2521}的隱秘德魯伊：交出五隻邪教徒耳朵可獲得1000點聲望，最好在等級超過該島之前完成。",
+	["{zone:2521}'s hidden druids: five cultist ears pay 200 reputation after the opening storyline and first ear hand-in."] = "",
 	-- {skill:164} Blacksmithing · {skill:165} Leatherworking · {skill:197} Tailoring
 	["48 {skill:164}, {skill:165} and {skill:197} patterns"] = "48個{skill:164}、{skill:165}和{skill:197}圖樣",
 
@@ -74,7 +74,7 @@ return {
 
 	-- Step 11: Mercy Falls on Deaf Ears
 	-- {npc:254151} Vayn Moongaze
-	["Back to {npc:254151} inside the den. Ten ears for 1000 reputation and a green piece: leather gloves, cloth pants or mail boots. {npc:254151} then takes ears five at a time, for 1000 each, as often as you like, up to level 18; in Classic the pay drops from level 19 and is 200 from level 22. The Legacy perk Diplomat adds up to 10% to every gain."] = "回到巢穴裡的{npc:254151}。十隻耳朵換1000聲望和一件綠裝：皮手套、布褲或鎖甲靴。之後{npc:254151}每次收五隻耳朵，每份1000聲望，想交多少次都行，直到18級；經典舊世中19級起收益下降，22級起為200。傳承特長“外交家”使所有獲取提高最多10%。",
+	["Back to {npc:254151} inside the den. Five ears for 1000 reputation and a green piece: leather gloves, cloth pants or mail boots. {npc:254151} then takes ears five at a time, for 200 reputation each, as often as you like. Forever pays low-level quests in full at any level. The Legacy perk Diplomat adds up to 10% to every gain."] = "",
 
 	-- Step 12: Back to Valanaar
 	-- {area:16638} Valanaar
@@ -85,21 +85,23 @@ return {
 	-- Step 13: Friendly to Honored
 	["Friendly to Honored"] = "友善到尊敬",
 	-- {npc:254151} Vayn Moongaze
-	["The storyline and {npc:254151}'s first quest leave you at Friendly with 2100 to spare. Honored is 3900 more: four turn-ins of five ears up to level 18, twenty from level 22. Friendly opens 32 of {npc:254151}'s patterns, in two colours, Cloudy and Azure: Blacksmithing Skyforged Wristguards and Chain (skill 50, 9s 50c), Gauntlets and Greaves (55, 11s); Leatherworking Gustwoven and Windraveled bracers and belts (50) and gloves and boots (55); Tailoring Stormsewn Cuffs and Cord (50), Handwraps and Shoes (55). They bind when you buy them, so buy them on the crafter."] = "劇情線和{npc:254151}的第一個任務會讓你友善，還多出2100。尊敬還需3900：18級前四次交付、每次五隻耳朵，22級起二十次。友善開放{npc:254151}的32張圖樣，分兩種顏色：雲紋和碧藍：鍛造的天鍛護腕與鎖甲（技能50，9銀50銅）、手套與脛甲（55，11銀）；制皮的風織與風行護腕和腰帶（50）以及手套和靴子（55）；裁縫的風暴縫製護腕和腰帶（50）、手套和鞋子（55）。購買即繫結，所以在製作角色上買。",
+	-- was: ["The storyline and {npc:254151}'s first quest leave you at Friendly with 2100 to spare. Honored is 3900 more: four turn-ins of five ears up to level 18, twenty from level 22. Friendly opens 32 of {npc:254151}'s patterns, in two colours, Cloudy and Azure: Blacksmithing Skyforged Wristguards and Chain (skill 50, 9s 50c), Gauntlets and Greaves (55, 11s); Leatherworking Gustwoven and Windraveled bracers and belts (50) and gloves and boots (55); Tailoring Stormsewn Cuffs and Cord (50), Handwraps and Shoes (55). They bind when you buy them, so buy them on the crafter."] = "劇情線和{npc:254151}的第一個任務會讓你友善，還多出2100。尊敬還需3900：18級前四次交付、每次五隻耳朵，22級起二十次。友善開放{npc:254151}的32張圖樣，分兩種顏色：雲紋和碧藍：鍛造的天鍛護腕與鎖甲（技能50，9銀50銅）、手套與脛甲（55，11銀）；制皮的風織與風行護腕和腰帶（50）以及手套和靴子（55）；裁縫的風暴縫製護腕和腰帶（50）、手套和鞋子（55）。購買即繫結，所以在製作角色上買。"
+	["The storyline and {npc:254151}'s first quest leave you at Friendly with 2100 to spare. Honored is 3900 more: 20 turn-ins of five ears (100 ears) at 200 each. Friendly opens 32 of {npc:254151}'s patterns, in two colours, Cloudy and Azure: Blacksmithing Skyforged Wristguards and Chain (skill 50, 9s 50c), Gauntlets and Greaves (55, 11s); Leatherworking Gustwoven and Windraveled bracers and belts (50) and gloves and boots (55); Tailoring Stormsewn Cuffs and Cord (50), Handwraps and Shoes (55). They bind when you buy them, so buy them on the crafter."] = "",
 	["five ears per turn-in"] = "每次交付五隻耳朵",
 	-- {quest:93459} More Al'Aketh Ears · {npc:254151} Vayn Moongaze
-	["{quest:93459}: 1000 reputation, handed in from {npc:254151}'s window"] = "{quest:93459}：1000聲望，在{npc:254151}的視窗中直接繳交",
+	-- was: ["{quest:93459}: 1000 reputation, handed in from {npc:254151}'s window"] = "{quest:93459}：1000聲望，在{npc:254151}的視窗中直接繳交"
+	["{quest:93459}: 200 reputation, handed in from {npc:254151}'s window"] = "",
 	-- {npc:254151} Vayn Moongaze
 	["{npc:254151}'s patterns"] = "{npc:254151}的圖樣",
 
 	-- Step 14: Honored to Revered
 	["Honored to Revered"] = "尊敬到崇敬",
-	["Honored opens the chest and leg patterns (skill 60, 12s 50c): Skyforged chainmail and legguards, Gustwoven harness and trousers, Windraveled jerkin and pants, Stormsewn vest and leggings. Revered is 12000 more: 12 turn-ins (60 ears, about 160 cultist kills at the Shrine) up to level 18, 60 turn-ins (300 ears) from level 22."] = "尊敬開放胸甲和腿部圖樣（技能60，12銀50銅）：天鍛鎖甲與護腿、風織胸甲與長褲、風行之皮上衣與長褲、風暴縫製背心與護腿。崇敬還需12000：18級前12次交付（60隻耳朵，在神殿約160個邪教徒擊殺），22級起60次交付（300隻耳朵）。",
+	["Honored opens the chest and leg patterns (skill 60, 12s 50c): Skyforged chainmail and legguards, Gustwoven harness and trousers, Windraveled jerkin and pants, Stormsewn vest and leggings. Revered is 12000 more: 60 turn-ins (300 ears, about 800 cultist kills at the Shrine) at 200 each."] = "",
 
 	-- Step 15: Revered to Exalted
 	["Revered to Exalted"] = "崇敬到崇拜",
 	-- {item:280347} Shadowgale Squirrel
-	["Revered opens the {item:280347}, a companion pet, for 50s. Exalted is 21000 more: 21 turn-ins (105 ears, about 280 kills) up to level 18, 105 turn-ins (525 ears) from level 22."] = "崇敬開放{item:280347}，一隻小夥伴，售價50銀。崇拜還需21000：18級前21次交付（105隻耳朵，約280殺），22級起105次交付（525隻耳朵）。",
+	["Revered opens the {item:280347}, a companion pet, for 50s. Exalted is 21000 more: 105 turn-ins (525 ears, about 1400 kills) at 200 each."] = "",
 	-- {item:280347} Shadowgale Squirrel
 	["{item:280347}, 50s"] = "{item:280347}，50銀",
 
@@ -108,4 +110,12 @@ return {
 	["The {item:280363}"] = "{item:280363}",
 	-- {item:280363} Nightclaw Mantle
 	["Exalted opens the {item:280363}, green cloth shoulders for level 15, for 8s 16c."] = "崇拜開放{item:280363}，15級綠色布甲護肩，售價8銀16銅。",
+
+	-- No longer in the guide (its English changed or it went away): reuse or delete.
+	-- ["Back to {npc:254151} inside the den. Ten ears for 1000 reputation and a green piece: leather gloves, cloth pants or mail boots. {npc:254151} then takes ears five at a time, for 1000 each, as often as you like, up to level 18; in Classic the pay drops from level 19 and is 200 from level 22. The Legacy perk Diplomat adds up to 10% to every gain."] = "回到巢穴裡的{npc:254151}。十隻耳朵換1000聲望和一件綠裝：皮手套、布褲或鎖甲靴。之後{npc:254151}每次收五隻耳朵，每份1000聲望，想交多少次都行，直到18級；經典舊世中19級起收益下降，22級起為200。傳承特長“外交家”使所有獲取提高最多10%。",
+	-- ["Honored opens the chest and leg patterns (skill 60, 12s 50c): Skyforged chainmail and legguards, Gustwoven harness and trousers, Windraveled jerkin and pants, Stormsewn vest and leggings. Revered is 12000 more: 12 turn-ins (60 ears, about 160 cultist kills at the Shrine) up to level 18, 60 turn-ins (300 ears) from level 22."] = "尊敬開放胸甲和腿部圖樣（技能60，12銀50銅）：天鍛鎖甲與護腿、風織胸甲與長褲、風行之皮上衣與長褲、風暴縫製背心與護腿。崇敬還需12000：18級前12次交付（60隻耳朵，在神殿約160個邪教徒擊殺），22級起60次交付（300隻耳朵）。",
+	-- ["Revered opens the {item:280347}, a companion pet, for 50s. Exalted is 21000 more: 21 turn-ins (105 ears, about 280 kills) up to level 18, 105 turn-ins (525 ears) from level 22."] = "崇敬開放{item:280347}，一隻小夥伴，售價50銀。崇拜還需21000：18級前21次交付（105隻耳朵，約280殺），22級起105次交付（525隻耳朵）。",
+	-- ["The storyline and {npc:254151}'s first quest leave you at Friendly with 2100 to spare. Honored is 3900 more: four turn-ins of five ears up to level 18, twenty from level 22. Friendly opens 32 of {npc:254151}'s patterns, in two colours, Cloudy and Azure: Blacksmithing Skyforged Wristguards and Chain (skill 50, 9s 50c), Gauntlets and Greaves (55, 11s); Leatherworking Gustwoven and Windraveled bracers and belts (50) and gloves and boots (55); Tailoring Stormsewn Cuffs and Cord (50), Handwraps and Shoes (55). They bind when you buy them, so buy them on the crafter."] = "劇情線和{npc:254151}的第一個任務會讓你友善，還多出2100。尊敬還需3900：18級前四次交付、每次五隻耳朵，22級起二十次。友善開放{npc:254151}的32張圖樣，分兩種顏色：雲紋和碧藍：鍛造的天鍛護腕與鎖甲（技能50，9銀50銅）、手套與脛甲（55，11銀）；制皮的風織與風行護腕和腰帶（50）以及手套和靴子（55）；裁縫的風暴縫製護腕和腰帶（50）、手套和鞋子（55）。購買即繫結，所以在製作角色上買。",
+	-- ["{quest:93459}: 1000 reputation, handed in from {npc:254151}'s window"] = "{quest:93459}：1000聲望，在{npc:254151}的視窗中直接繳交",
+	-- ["{zone:2521}'s hidden druids: five cultist ears pay 1000 reputation, best done before you outlevel the isle."] = "{zone:2521}的隱秘德魯伊：交出五隻邪教徒耳朵可獲得1000點聲望，最好在等級超過該島之前完成。",
 }

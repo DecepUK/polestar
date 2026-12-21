@@ -158,16 +158,21 @@ pub fn build_logged(opts: &Options, log: &dyn Fn(&str)) -> Result<Output, String
 		}
 	};
 
-	// 4. SpecData.lua and its notices
-	let authored = specdata::authored_weights(&root.join("addon").join("Polestar").join("Gear").join("Weights.lua"))?;
-	let (bands, band_counts) = specdata::weight_bands(ws.as_ref(), &authored);
-	let spec_data = specdata::emit_spec_data(&bands, &rac, ws.is_some(), &t.build);
-	let mut parts = vec![format!("SpecData.lua: racial gear traits from the Forever client's racial spells (build {}), game data (c) Blizzard Entertainment, used as facts.\n", t.build)];
-	let ws_licence = sim_cache.join(wowsims::licence_rel());
-	if ws.is_some() && ws_licence.exists() {
-		parts.push(notice("SpecData.lua: stat weights derived from wowsims (https://github.com/wowsims):", &read_text(&ws_licence)?));
-	}
-	let gear_licence = parts.join("\n");
+	// 4. SpecData.lua and its notices (skipped when built-in weights were removed)
+	let weights_path = root.join("addon").join("Polestar").join("Gear").join("Weights.lua");
+	let spec_out = if weights_path.exists() {
+		let authored = specdata::authored_weights(&weights_path)?;
+		let (bands, band_counts) = specdata::weight_bands(ws.as_ref(), &authored);
+		let spec_data = specdata::emit_spec_data(&bands, &rac, ws.is_some(), &t.build);
+		let mut parts = vec![format!("SpecData.lua: racial gear traits from the Forever client's racial spells (build {}), game data (c) Blizzard Entertainment, used as facts.\n", t.build)];
+		let ws_licence = sim_cache.join(wowsims::licence_rel());
+		if ws.is_some() && ws_licence.exists() {
+			parts.push(notice("SpecData.lua: stat weights derived from wowsims (https://github.com/wowsims):", &read_text(&ws_licence)?));
+		}
+		Some((band_counts, spec_data, parts.join("\n")))
+	} else {
+		None
+	};
 
 	let report = Obj::new();
 	report.set("builtAt", V::str(&opts.built_at));
@@ -176,19 +181,7 @@ pub fn build_logged(opts: &Options, log: &dyn Fn(&str)) -> Result<Output, String
 	fc.set(
 		"hotfixes",
 		match &t.hotfix_dir {
-			Some(_) => V::Arr(Arr::from_vec(
-				t.applied
-					.iter()
-					.map(|a| {
-						let o = Obj::new();
-						o.set("table", V::str(&a.table));
-						o.set("replaced", V::Num(a.replaced as f64));
-						o.set("added", V::Num(a.added as f64));
-						o.set("deleted", V::Num(a.deleted as f64));
-						V::Obj(o)
-					})
-					.collect(),
-			)),
+			Some(_) => V::Arr(Arr::from_vec(t.applied.iter().map(client::Applied::to_v).collect())),
 			None => V::Null,
 		},
 	);
@@ -227,18 +220,20 @@ pub fn build_logged(opts: &Options, log: &dyn Fn(&str)) -> Result<Output, String
 	report.set("racials", V::Obj(rv));
 	report.set(
 		"wowsims",
-		match &ws {
-			Some(w) => {
+		match (&ws, &spec_out) {
+			(Some(w), Some((band_counts, _, _))) => {
 				let o = Obj::new();
 				o.set("meta", V::Obj(w.meta.clone()));
 				o.set("bands", band_counts.clone());
 				o.set("rejected", V::Num(w.rejected as f64));
 				V::Obj(o)
 			}
-			None => V::Null,
+			_ => V::Null,
 		},
 	);
-	report.set("specDataBytes", V::Num(spec_data.len() as f64));
+	if let Some((_, spec_data, _)) = &spec_out {
+		report.set("specDataBytes", V::Num(spec_data.len() as f64));
+	}
 	report.set("gaps", V::Arr(Arr::from_vec(gaps.iter().map(|g| V::str(g)).collect())));
 	let report = V::Obj(report);
 	let report_text = stringify(&report, Some("\t"));
@@ -259,7 +254,7 @@ pub fn build_logged(opts: &Options, log: &dyn Fn(&str)) -> Result<Output, String
 		to_fixed(pack.lua.len() as f64 / 1024.0, 0)
 	);
 	summary.push_str(&format!("racial traits: {} races\n", rac.len()));
-	if let Some(w) = ws.as_ref() {
+	if let (Some(w), Some((band_counts, _, _))) = (ws.as_ref(), &spec_out) {
 		summary.push_str(&format!(
 			"wowsims: {} specs, {} level bands blended with a sim, {} authored only; {} sim sets rejected\n",
 			band_counts.get("specs").to_js_string(),
@@ -268,24 +263,25 @@ pub fn build_logged(opts: &Options, log: &dyn Fn(&str)) -> Result<Output, String
 			w.rejected
 		));
 	}
-	summary.push_str(&format!("SpecData.lua {} KiB\n", to_fixed(spec_data.len() as f64 / 1024.0, 0)));
+	if let Some((_, spec_data, _)) = &spec_out {
+		summary.push_str(&format!("SpecData.lua {} KiB\n", to_fixed(spec_data.len() as f64 / 1024.0, 0)));
+	}
 	for g in &gaps {
 		summary.push_str(&format!("gap: {g}\n"));
 	}
 
-	Ok(Output {
-		files: vec![
-			(format!("addon/{ITEMDB}/Forever.lua"), pack.lua),
-			(format!("addon/{ITEMDB}/{ITEMDB}.toc"), toc),
-			(format!("addon/{ITEMDB}/LICENSE-DATA.txt"), item_licence),
-			("addon/Polestar/Gear/SpecData.lua".into(), spec_data),
-			("addon/Polestar/Gear/LICENSE-DATA.txt".into(), gear_licence),
-			("data/forever/gear/report.json".into(), report_text),
-		],
-		report,
-		warnings,
-		summary,
-	})
+	let mut files = vec![
+		(format!("addon/{ITEMDB}/Forever.lua"), pack.lua),
+		(format!("addon/{ITEMDB}/{ITEMDB}.toc"), toc),
+		(format!("addon/{ITEMDB}/LICENSE-DATA.txt"), item_licence),
+		("data/forever/gear/report.json".into(), report_text),
+	];
+	if let Some((_, spec_data, gear_licence)) = spec_out {
+		files.push(("addon/Polestar/Gear/SpecData.lua".into(), spec_data));
+		files.push(("addon/Polestar/Gear/LICENSE-DATA.txt".into(), gear_licence));
+	}
+
+	Ok(Output { files, report, warnings, summary })
 }
 
 #[cfg(test)]

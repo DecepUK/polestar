@@ -91,14 +91,26 @@ local NOTICE_LINES = 3
 local DEFAULT_Y = -72
 local banner
 
--- The ring's glyph and colour: a transport's (icon-boat, place), or the
--- emblem in the accent, which wears its own colours.
+-- The ring's glyph and colour: the transport's own 64px glyph (travel-boat,
+-- travel-zeppelin, travel-airship, travel-tram; place in the house look,
+-- accent in registered skins), or the emblem in the accent, which wears
+-- its own colours.
+local TRANSPORT_GLYPH = {
+	boat = "travel-boat",
+	zeppelin = "travel-zeppelin",
+	airship = "travel-airship",
+	tram = "travel-tram",
+}
+
 local function paintRing(f)
 	local Theme, W = ns.Theme, ns.Widgets
 	local skin = Theme.SkinKey()
-	local color = f.psNotice and "accent" or "place"
-	f.Glyph:SetTexture(Theme.Media(f.psNotice and "emblem" or "icon-boat"))
-	f.Glyph:SetSize(f.psNotice and 26 or 16, f.psNotice and 26 or 16)
+	local house = not Theme.House or Theme.House("toastBand") ~= nil
+	local color = f.psNotice and "accent" or (house and "place" or "accent")
+	local glyph = f.psNotice and "emblem" or (TRANSPORT_GLYPH[f.psKind] or "travel-boat")
+	if f.House then f.House:SetShown(house) end
+	f.Glyph:SetTexture(Theme.Media(glyph))
+	f.Glyph:SetSize(f.psNotice and 26 or 18, f.psNotice and 26 or 18)
 	f.Hot:SetShown(f.psNotice and true or false)
 	if skin == "polestar" then
 		f.Ring:SetTexture(Theme.Media("qol-ring"))
@@ -114,7 +126,7 @@ local function paintRing(f)
 		-- The hub's own mark: the emblem in the accent, its hot centre over it.
 		W.Color(f.Glyph, "accent")
 	else
-		W.Color(f.Glyph, skin == "polestar" and "place" or "accent")
+		W.Color(f.Glyph, (skin == "polestar" and house) and "place" or "accent")
 	end
 end
 
@@ -163,19 +175,30 @@ local function newBanner(parent, name, sandbox)
 	f.psLight = true
 	Theme.Skin(f, "window")
 
-	-- The night band under everything the banner says.
+	-- The house look's night band and rim over the card, hidden in other
+	-- themes so their own toast panels show through.
+	local house = CreateFrame("Frame", nil, f)
+	house:SetPoint("TOPLEFT", f, "TOPLEFT", 1, -1)
+	house:SetPoint("BOTTOMRIGHT", f, "BOTTOMRIGHT", -1, 1)
+	f.House = house
+	f.Night, f.Haze, f.Band = W.Night(house, { height = HEIGHT, sub = -6 }, true)
+	f.Band:SetTexCoord(Theme.BandCoords(WIDTH - 2, HEIGHT - 2))
+	if W.Rim then
+		local lit = CreateFrame("Frame", nil, house)
+		lit:SetAllPoints(f)
+		W.Rim(lit, { height = HEIGHT })
+	end
+
 	local head = CreateFrame("Frame", nil, f)
 	head:SetPoint("TOPLEFT", f, "TOPLEFT", 1, -1)
 	head:SetPoint("BOTTOMRIGHT", f, "BOTTOMRIGHT", -1, 1)
 	f.Head = head
-	f.Night, f.Haze, f.Band = W.Night(head, { height = HEIGHT, sub = -6 })
-	f.Band:SetTexCoord(Theme.BandCoords(WIDTH - 2, HEIGHT - 2))
 
 	f.Ring = W.Tex(head, "ARTWORK", "qol-ring", "place")
 	f.Ring:SetSize(RING, RING)
 	f.Ring:SetPoint("LEFT", f, "LEFT", PAD, 0)
-	f.Glyph = W.Tex(head, "OVERLAY", "icon-boat", "place")
-	f.Glyph:SetSize(16, 16)
+	f.Glyph = W.Tex(head, "OVERLAY", "travel-boat", "place")
+	f.Glyph:SetSize(18, 18)
 	f.Glyph:SetPoint("CENTER", f.Ring, "CENTER", 0, 0)
 	f.Hot = W.Tex(head, "OVERLAY", "emblem-hot")
 	f.Hot:SetAllPoints(f.Glyph)
@@ -207,10 +230,8 @@ local function newBanner(parent, name, sandbox)
 	f.Timer = W.ProgressLine(head, 2)
 	f.Timer:SetPoint("BOTTOMLEFT", f, "BOTTOMLEFT", 1, 1)
 	f.Timer:SetPoint("BOTTOMRIGHT", f, "BOTTOMRIGHT", -1, 1)
-	-- The rim's light kept inside the banner.
-	if W.Rim then W.Rim(f, { height = HEIGHT }) end
 	local TS = looks()
-	if TS then TS.Attach("transport", f, { titles = { f.Title }, bodies = { f.When }, sandbox = sandbox, relayout = layout }) end
+	if TS then TS.Attach("transport", f, { titles = { f.Title }, bodies = { f.When }, accents = { f.Timer.Fill }, sandbox = sandbox, relayout = layout }) end
 	return f
 end
 
@@ -218,8 +239,9 @@ end
 -- countdown (notice false) or one of Polestar's notices, `frac` of its line
 -- left.
 function Alerts.NewBanner(parent) return newBanner(parent, nil, true) end
-function Alerts.FillBanner(f, notice, title, line, frac)
+function Alerts.FillBanner(f, notice, title, line, frac, kind)
 	f.psNotice = notice and true or false
+	f.psKind = kind
 	f.Title:SetText(title)
 	f.When:SetText(line)
 	paintRing(f)
@@ -285,9 +307,10 @@ local function linger()
 end
 
 -- title: what is coming; whenFormat: "Arrives in %s" or the like.
-local function showBanner(title, whenFormat, seconds)
+local function showBanner(title, whenFormat, seconds, kind)
 	if not (ns.Theme and ns.Widgets and ns.Anim) then return end
 	if not banner then build() end
+	banner.psKind = kind
 	banner.Title:SetText(title)
 	banner.whenFormat = whenFormat
 	banner.linger = linger()
@@ -329,7 +352,7 @@ local function alert(key, kind, title, whenFormat, seconds)
 	local last = alerted[key]
 	if last and now - last < REPEAT then return false end
 	alerted[key] = now
-	if ns.Get("nav.alertBanner") then showBanner(title, whenFormat, seconds) end
+	if ns.Get("nav.alertBanner") then showBanner(title, whenFormat, seconds, kind) end
 	if ns.Get("nav.alertSound") then ns.PlaySoundFile(SOUND[kind], "Master") end
 	if ns.Get("nav.alertFlash") and FlashClientIcon then FlashClientIcon() end
 	ns.Fire("NAV_TRANSIT_ALERT", kind, title, seconds)
@@ -353,7 +376,7 @@ end
 -- One check; returns true when it alerted. Shortest Path Forever announces
 -- its own rides while the target is handed to it (Nav/Handoff.lua).
 function Alerts.Check()
-	if not ns.Get("nav.alerts") or not ns.GuideShown() or Nav.HandedOff() then return false end
+	if (ns.LiteMode and ns.LiteMode()) or not ns.Get("nav.alerts") or not ns.GuideShown() or Nav.HandedOff() then return false end
 	if InCombatLockdown and InCombatLockdown() then return false end
 	local X = ns.Transit
 	if type(X) ~= "table" then return false end
@@ -396,6 +419,6 @@ end)
 
 -- A sample, from the options page.
 function Alerts.ShowSample()
-	showBanner(format(ARRIVES.boat, L["Menethil Harbor"]), L["Arrives in %s"], AT_DOCK)
+	showBanner(format(ARRIVES.boat, L["Menethil Harbor"]), L["Arrives in %s"], AT_DOCK, "boat")
 	if ns.Get("nav.alertSound") then ns.PlaySoundFile(SOUND.boat, "Master") end
 end

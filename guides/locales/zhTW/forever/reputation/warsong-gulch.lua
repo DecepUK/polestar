@@ -14,13 +14,14 @@ return {
 	-- Step 1: Sentinel Farsong
 	-- {zone:1460} Warsong Gulch · {npc:14733} Sentinel Farsong
 	["{zone:1460} is a 10 against 10 capture-the-flag battle, from level 10. Queue at any battlemaster in the capitals or from the battleground screen. In Classic every flag your team captures pays everyone 35 reputation (45 on the {zone:1460} holiday weekend), and a game pays 3 Warsong Gulch Marks of Honor for a win, 1 for a loss. {npc:14733} pays 200 reputation for one mark, once per character: the best mark you will ever turn in. Forever's Legacy Diplomat perk adds up to 10% to every number in this guide."] = "{zone:1460}是10對10的奪旗戰，10級起可玩。可在主城任意戰場指揮官處或從戰場介面排隊。經典舊世中，你隊伍每奪一面旗給所有人35聲望（{zone:1460}節日週末為45），每局獲勝給3枚戰歌峽谷榮譽勳章，失敗給1枚。{npc:14733}用一枚勳章給200聲望，每個角色一次：這是你交過最值的勳章。Forever的傳承特長“外交家”使本指南中的每個數字最多提高10%。",
-	-- {item:20558} Warsong Gulch Mark of Honor
-	["one {item:20558}: play a game"] = "一枚{item:20558}：打一局",
+	-- {zone:1460} Warsong Gulch · {item:20558} Warsong Gulch Mark of Honor
+	["Queue for the {zone:1460} battleground: earn 1 {item:20558}"] = "",
 
 	-- Step 2: Alliance Brigadier General
 	-- {npc:15351} Alliance Brigadier General · {quest:8402} Fight for Warsong Gulch · {area:3319} Silverwing Grove · {npc:14733} Sentinel Farsong · {zone:1453} Stormwind · {zone:1455} Ironforge · {zone:1457} Darnassus · {area:320} Refuge Pointe · {zone:1417} Arathi Highlands · {zone:1459} Alterac Valley · {zone:1460} Warsong Gulch
 	["The {npc:15351} pays 100 reputation for 3 Warsong Gulch Marks of Honor the first time, then 50 for every 3 more ({quest:8402}). One stands right here at {area:3319} beside {npc:14733}; others in {zone:1453}, {zone:1455} and {zone:1457}, at {area:320} in the {zone:1417} and at both gates of {zone:1459}. Forever's PvP gear also costs Marks of Honor along with honor: decide what you want before you hand them in. You can carry at most 30 {zone:1460} marks: hand in or spend them before you reach that."] = "{npc:15351}第一次繳交3個戰歌峽谷榮譽印記可得100聲望，之後每3個得50（{quest:8402}）。這裡{area:3319}的{npc:14733}旁就有一位；其他位於{zone:1453}、{zone:1455}和{zone:1457}，{zone:1417}的{area:320}，以及{zone:1459}的兩座大門。Forever的PvP裝備除了榮譽外也需要榮譽印記：繳交前先決定你要什麼。{zone:1460}印記最多只能攜帶30個：達到上限前就繳交或花掉。",
-	["three Warsong Gulch Marks of Honor"] = "三枚戰歌峽谷榮譽勳章",
+	-- {zone:1460} Warsong Gulch
+	["Queue for the {zone:1460} battleground: earn 3 Warsong Gulch Marks of Honor"] = "",
 
 	-- Step 3: Silverwing Sentinels to Friendly
 	-- {faction:890} Silverwing Sentinels
@@ -118,6 +119,8 @@ return {
 	-- ["Keep playing {zone:1460} and capturing flags. On Call to Arms: {zone:1460} weekends the {npc:15351} in the capitals takes three Warsong Gulch Marks of Honor for extra reputation."] = "持續參加{zone:1460}並奪旗。在{zone:1460}戰場召集週末，主城的{npc:15351}會收取三枚戰歌峽谷榮譽獎章以提供額外聲望。",
 	-- ["The {faction:889} are the Orcs logging {zone:1440}. Their reputation comes from the battleground: every enemy flag your team captures pays it to the whole team. Queue at any battlemaster. Forever's Legacy Diplomat perk increases reputation gains."] = "{faction:889}是在{zone:1440}伐木的獸人。他們的聲望來自戰場：你的隊伍每奪下一面敵方旗幟，整個隊伍都會獲得聲望。在任何戰場軍官處排隊。Forever的傳承外交官天賦可提高聲望獲取。",
 	-- ["The {faction:890} are the Night Elves holding {zone:1460}. Their reputation comes from the battleground: every enemy flag your team captures pays it to the whole team. Queue at any battlemaster. Forever's Legacy Diplomat perk increases reputation gains."] = "{faction:890}是駐守{zone:1460}的夜精靈。他們的聲望來自戰場：你的隊伍每奪下一面敵方旗幟，整個隊伍都會獲得聲望。在任何戰場軍官處排隊。Forever的傳承外交官天賦可提高聲望獲取。",
+	-- ["one {item:20558}: play a game"] = "一枚{item:20558}：打一局",
+	-- ["three Warsong Gulch Marks of Honor"] = "三枚戰歌峽谷榮譽勳章",
 	-- ["{npc:14733} takes Warsong Gulch Marks of Honor for Vanquish the Invaders!, once per level bracket (data); check them live."] = "{npc:14733}收取戰歌峽谷榮譽獎章以完成「擊敗入侵者！」，每個等級區間一次（資料）；請在遊戲中確認。",
 	-- ["{npc:14753} hands out one Sentinel care package by level"] = "{npc:14753}依等級發放一份哨兵護理包",
 	-- ["{npc:14754} hands out one Outrider care package by level"] = "{npc:14754}依等級發放一份斥候護理包",

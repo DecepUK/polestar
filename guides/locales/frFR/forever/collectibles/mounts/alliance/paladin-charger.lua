@@ -89,8 +89,9 @@ return {
 	["Enriched Manna Biscuits: {npc:10857}, {area:3197}"] = "Biscuits enrichis en manne : {npc:10857}, {area:3197}",
 
 	-- Step 13: Merideth Carlson
-	-- {npc:2357} Merideth Carlson · {area:271} Southshore · {quest:7645} Manna-Enriched Horse Feed
-	["{npc:2357} breeds horses in {area:271}'s stable. She makes the {quest:7645} from the 20 biscuits and 50 gold, taken at the hand-in."] = "{npc:2357} élève des chevaux dans l'écurie d'{area:271}. Elle prépare le {quest:7645} avec les 20 biscuits et 50 pièces d'or, prélevées quand vous rendez la quête.",
+	-- {npc:2357} Merideth Carlson · {area:271} Southshore · {quest:7645} Manna-Enriched Horse Feed · {npc:10857} Argent Quartermaster Lightspark · {area:3197} Chillwind Camp
+	-- plural, as words: Enriched Manna Biscuits = {item:13724} Enriched Manna Biscuit
+	["{npc:2357} breeds horses in {area:271}'s stable. She makes the {quest:7645} from the 20 Enriched Manna Biscuits (buy them from {npc:10857} at {area:3197} if you haven't yet) and 50 gold, taken at the hand-in."] = "",
 
 	-- Step 14: Dire Maul: Tendris Warpwood
 	-- {area:2577} Dire Maul · {zone:1444} Feralas · {item:18249} Crescent Key · {npc:11489} Tendris Warpwood · {npc:11459} Ironbark Protector · {quest:7643} Ancient Equine Spirit · {item:18753} Arcanite Barding
@@ -103,6 +104,10 @@ return {
 	["Two diamonds"] = "Deux diamants",
 	-- {item:12800} Azerothian Diamond · {item:18335} Pristine Black Diamond · {npc:14695} Lord Blackwood
 	["An {item:12800} comes from Thorium veins and obsidian, about one vein in a hundred; a {item:18335} drops rarely from elites of level 59 and up (Revanchion and {npc:14695} about one kill in nine and one in a hundred). The Auction House is the usual source of both."] = "Un {item:12800} provient des filons de thorium et de l'obsidienne, environ un filon sur cent ; un {item:18335} tombe rarement sur les élites de niveau 59 et plus (Revanchion et {npc:14695}, environ une victime sur neuf et une sur cent). L'hôtel des ventes est la source habituelle des deux.",
+	-- {item:12800} Azerothian Diamond
+	["{item:12800}: Trade District Auction House"] = "",
+	-- {item:18335} Pristine Black Diamond
+	["{item:18335}: Trade District Auction House"] = "",
 
 	-- Step 17: Lord Grayson Shadowbreaker
 	-- {item:18804} Lord Grayson's Satchel · {item:18746} Divination Scryer · {item:18792} Blessed Arcanite Barding
@@ -132,6 +137,7 @@ return {
 	-- ["{item:14047} drops from humanoids around level 50 and up; {item:8836} is an herb of the Plaguelands and {zone:1448}; Arcanite Bars are an {skill:171} transmute. The Auction House in {zone:1453}'s {object:2096} sells all three, and so do crafters."] = "{item:14047} est lâchée par les humanoïdes à partir du niveau 50 environ ; {item:8836} est une herbe des Maleterres et de {zone:1448} ; les Barres d'arcanite sont une transmutation d'{skill:171}. L'hôtel des ventes de {zone:1453}, dans {object:2096}, vend les trois, tout comme les artisans.",
 	-- ["{npc:11406} is in {zone:1455}'s {object:32362}. Bring 150 gold: the censer is yours for a donation."] = "{npc:11406} est à {zone:1455}, dans {object:32362}. Apportez 150 pièces d'or : l'encensoir est à vous contre un don.",
 	-- ["{npc:1416} works in {zone:1453}'s {object:28027}."] = "{npc:1416} travaille à {zone:1453}, dans {object:28027}.",
+	-- ["{npc:2357} breeds horses in {area:271}'s stable. She makes the {quest:7645} from the 20 biscuits and 50 gold, taken at the hand-in."] = "{npc:2357} élève des chevaux dans l'écurie d'{area:271}. Elle prépare le {quest:7645} avec les 20 biscuits et 50 pièces d'or, prélevées quand vous rendez la quête.",
 	-- ["{npc:2357} breeds horses in {area:271}. She also wants 50 gold."] = "{npc:2357} élève des chevaux à {area:271}. Elle demande aussi 50 pièces d'or.",
 	-- ["{object:2160} quartermasters sell the biscuits in fives once the {object:92525} is Friendly with you: {npc:10857} at {area:3197}, {npc:11536} at {area:2268}, {npc:10856} at the {area:813}."] = "Les intendants de {object:2160} vendent les biscuits par cinq dès que vous êtes Amical avec {object:92525} : {npc:10857} à {area:3197}, {npc:11536} à {area:2268}, {npc:10856} à {area:813}.",
 }

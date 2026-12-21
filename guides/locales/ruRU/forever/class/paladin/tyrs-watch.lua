@@ -33,28 +33,36 @@ return {
 	["At 8 {npc:246152} in {area:159} sends you to the order's keep on the west coast. {quest:91317} in {area:16881} and the crypt under it hit hard at 8-9: come at 10 or later."] = "",
 
 	-- Step 5: Bandarion Keep
-	-- {area:16602} Bandarion Keep · {area:156} Solliden Farmstead · {npc:246349} Breton Samuels · {npc:246389} Hilda the Breaker · {npc:259190} Ephram Barbaro · {quest:96896} A Righteous Cause · {npc:267009} Hadric Harlson · {area:159} Brill
-	["{area:16602} stands on the bluffs north-west of the {area:156} (the road west starts near 29,46). {npc:246349} waits at the gate. {npc:246389}, the keep's trainer, and {npc:259190}, its stable master, stand at the forest's edge just south of him. They only have work for you from level 10 and after {quest:96896} from Leonid at the keep, the end of {npc:267009}'s chain that starts south-east of {area:159}; take their quests when you see them."] = "{area:16602} стоит на утесах к северо-западу (ориентир: {area:156}; дорога на запад начинается около 29,46). {npc:246349} ждет у ворот. {npc:246389}, учитель крепости, и {npc:259190}, смотритель стойл, стоят на опушке леса чуть южнее него. Работа для вас у них будет только с 10-го уровня и после задания {quest:96896} от Леонида в крепости, которым завершается цепочка NPC {npc:267009}, начинающаяся к юго-востоку от места {area:159}; берите их задания, когда увидите.",
+	-- {area:16602} Bandarion Keep · {area:156} Solliden Farmstead · {npc:246349} Breton Samuels
+	["{area:16602} stands on the bluffs north-west of the {area:156} (the road west starts near 29,46). {npc:246349} waits at the gate."] = "",
 
-	-- Step 6: Murlocs at the Gates
-	-- {area:16881} Shadowvale
-	["The Vile Fin murlocs (level 9-11) lurk on the bluffs along the road east of the keep and in the camps around the lake to the south-west, on the way down to {area:16881}."] = "Мурлоки из племени Злобного Плавника (9-11-й уровень) скрываются на утесах вдоль дороги к востоку от крепости и в лагерях вокруг озера к юго-западу, по пути вниз: {area:16881}.",
+	-- Step 6: Hilda the Breaker and Ephram Barbaro
+	-- {npc:246389} Hilda the Breaker · {npc:259190} Ephram Barbaro
+	["{npc:246389} and {npc:259190}"] = "{npc:246389} и {npc:259190}",
+	-- {npc:246389} Hilda the Breaker · {npc:259190} Ephram Barbaro · {quest:96896} A Righteous Cause · {npc:267009} Hadric Harlson · {area:159} Brill
+	-- was: ["{area:16602} stands on the bluffs north-west of the {area:156} (the road west starts near 29,46). {npc:246349} waits at the gate. {npc:246389}, the keep's trainer, and {npc:259190}, its stable master, stand at the forest's edge just south of him. They only have work for you from level 10 and after {quest:96896} from Leonid at the keep, the end of {npc:267009}'s chain that starts south-east of {area:159}; take their quests when you see them."] = "{area:16602} стоит на утесах к северо-западу (ориентир: {area:156}; дорога на запад начинается около 29,46). {npc:246349} ждет у ворот. {npc:246389}, учитель крепости, и {npc:259190}, смотритель стойл, стоят на опушке леса чуть южнее него. Работа для вас у них будет только с 10-го уровня и после задания {quest:96896} от Леонида в крепости, которым завершается цепочка NPC {npc:267009}, начинающаяся к юго-востоку от места {area:159}; берите их задания, когда увидите."
+	["{npc:246389}, the keep's trainer, and {npc:259190}, its stable master, stand at the forest's edge just south of the gate. They only have work for you from level 10 and after {quest:96896} from Leonid at the keep, the end of {npc:267009}'s chain that starts south-east of {area:159}; take their quests when you see them."] = "",
+
+	-- Step 7: Murlocs at the Gates
+	-- {npc:246349} Breton Samuels · {area:16881} Shadowvale
+	-- was: ["The Vile Fin murlocs (level 9-11) lurk on the bluffs along the road east of the keep and in the camps around the lake to the south-west, on the way down to {area:16881}."] = "Мурлоки из племени Злобного Плавника (9-11-й уровень) скрываются на утесах вдоль дороги к востоку от крепости и в лагерях вокруг озера к юго-западу, по пути вниз: {area:16881}."
+	["{npc:246349} at the gate sends you after the Vile Fin murlocs (level 9-11) on the bluffs along the road east of the keep and in the camps around the lake to the south-west, on the way down to {area:16881}."] = "",
 	-- plural, as words: Vile Fin Attackers = {npc:250283} Vile Fin Attacker
 	["Vile Fin Attackers x8"] = "Налетчики из племени Злобного Плавника x8",
 	-- plural, as words: Vile Fin Seers = {npc:250282} Vile Fin Seer
 	["Vile Fin Seers x8"] = "Провидцы из племени Злобного Плавника x8",
 
-	-- Step 7: Touring the Grounds
+	-- Step 8: Touring the Grounds
 	-- {npc:246349} Breton Samuels · {npc:246389} Hilda the Breaker · {npc:246394} Ander Solliden · {npc:246393} Jorin Croge · {npc:246378} Danitha Morr
 	["{npc:246349} gives you a weapon, then sends you round the keep to speak with four of its people: {npc:246389} just south of the gate, {npc:246394}, the lookout, who walks the road south-east of the keep, then {npc:246393} and {npc:246378} inside the keep. Pick the conversation option with each."] = "",
 	-- {npc:246349} Breton Samuels · {item:246164} Skullthumper · {item:246165} Driftwood Smasher
 	["{npc:246349}: {item:246164} or {item:246165}"] = "",
 
-	-- Step 8: Danitha Morr
+	-- Step 9: Danitha Morr
 	-- {npc:246378} Danitha Morr · {npc:246393} Jorin Croge · {quest:91317} The Tarnished
 	["{npc:246378} leads the order from inside the keep; {npc:246393} stands beside it. {quest:91317} need level 9."] = "{npc:246378} руководит орденом из крепости; {npc:246393} стоит рядом с ней. Для заданий {quest:91317} нужен 9-й уровень.",
 
-	-- Step 9: Shadowvale
+	-- Step 10: Shadowvale
 	-- {quest:91317} The Tarnished · {area:16881} Shadowvale · {area:16616} Whispering Forest · {npc:259431} Rudolph Gelhardt
 	["{quest:91317} (level 8-9) hold the ruined village of {area:16881} in the {area:16616}, south-west of the keep. Commander {npc:259431} (level 10) stands on the upper floor of a house, with Drudges below him: clear the ground floor first."] = "",
 	-- plural, as words: Tarnished Drudges = {npc:259434} Tarnished Drudge
@@ -62,7 +70,7 @@ return {
 	-- plural, as words: Tarnished Zealots = {npc:259433} Tarnished Zealot
 	["Tarnished Zealots x6"] = "Порочные фанатики x6",
 
-	-- Step 10: The crypt under Shadowvale
+	-- Step 11: The crypt under Shadowvale
 	-- {area:16881} Shadowvale
 	["The crypt under {area:16881}"] = "",
 	-- {item:246213} Sturdy Lumber · {npc:260396} Whispering Horror
@@ -71,7 +79,7 @@ return {
 	-- plural, as words: Lumber Piles = {object:554626} Lumber Pile
 	["Lumber Piles, in the cellar: the way down is here"] = "",
 
-	-- Step 11: Hilda the Breaker's bones
+	-- Step 12: Hilda the Breaker's bones
 	-- {npc:246389} Hilda the Breaker
 	["{npc:246389}'s bones"] = "",
 	-- plural, as words: Shadowvale Lurchers = {npc:260428} Shadowvale Lurcher · Faintly Glowing Bones = {item:286259} Faintly Glowing Bone
@@ -79,41 +87,41 @@ return {
 	-- plural, as words: Faintly Glowing Bones = {item:286259} Faintly Glowing Bone
 	["Faintly Glowing Bones x6"] = "",
 
-	-- Step 12: Ephram Barbaro's crystal
+	-- Step 13: Ephram Barbaro's crystal
 	-- {npc:259190} Ephram Barbaro
 	["{npc:259190}'s crystal"] = "",
 	-- {item:286269} Glowing Crystal Fragment
 	["The {item:286269}, a green crystal, lies on the floor in the left-hand part of the crypt."] = "",
 
-	-- Step 13: Back to the keep
+	-- Step 14: Back to the keep
 	["Back to the keep"] = "Назад в крепость",
 	-- {npc:246378} Danitha Morr · {npc:259431} Rudolph Gelhardt
 	["{npc:246378} hands you {npc:259431}'s head for Sylvanas: keep it in your bags, it is what you hand in."] = "",
 
-	-- Step 14: Hilda the Breaker
+	-- Step 15: Hilda the Breaker
 	-- {npc:246389} Hilda the Breaker · {npc:259190} Ephram Barbaro
 	["{npc:246389} and {npc:259190} wait at the forest's edge south of the gate."] = "",
 
-	-- Step 15: Ephram Barbaro
+	-- Step 16: Ephram Barbaro
 	-- {npc:259190} Ephram Barbaro · {npc:246389} Hilda the Breaker
 	["{npc:259190} waits at the forest's edge south of the gate, a few steps west of {npc:246389}."] = "",
 
-	-- Step 16: A Lesson in Divinity
+	-- Step 17: A Lesson in Divinity
 	-- {npc:246378} Danitha Morr · {item:2589} Linen Cloth · {zone:1458} Undercity
 	["{npc:246378} offers the first Lesson in Divinity at level 12. Bring 10 {item:2589} if you have it: the {zone:1458} asks for it next."] = "{npc:246378} дает первый урок божественности на 12-м уровне. Если есть, захватите {item:2589} (10 шт.): следом их попросят в городе {zone:1458}.",
 
-	-- Step 17: The Undercity
+	-- Step 18: The Undercity
 	-- {area:159} Brill · {area:153} Ruins of Lordaeron · {zone:1458} Undercity · {npc:10181} Lady Sylvanas Windrunner · {object:36126} Royal Quarter · {npc:257648} Tanis Alderwood · {object:36078} Trade Quarter
 	["Walk south from {area:159} to the {area:153} and down into the {zone:1458}. {npc:10181} holds court in the {object:36126}; {npc:257648} begs in the {object:36078}."] = "Идите на юг от места {area:159}. Цель: {area:153}; спуститесь в {zone:1458}. {npc:10181} принимает здесь: {object:36126}; {npc:257648} попрошайничает здесь: {object:36078}.",
 
-	-- Step 18: Linen Cloth
+	-- Step 19: Linen Cloth
 	-- {npc:257648} Tanis Alderwood · {item:2589} Linen Cloth
 	-- plural, as words: Scarlet Zealots = {npc:1537} Scarlet Zealot
 	["{npc:257648} needs 10 {item:2589}. Humanoids drop it: the Scarlet Zealots and Friars of the glades about three kills in ten. The Undercity Auction House sells it too."] = "{npc:257648} нужно 10 шт.: {item:2589}. Она падает с гуманоидов: с ревнителей и келейников Алого ордена в долине – примерно в трех случаях из десяти. Ее также продают на аукционе Подгорода.",
 	-- {item:2589} Linen Cloth
 	["{item:2589} x10"] = "",
 
-	-- Step 20: The Symbol of Life
+	-- Step 21: The Symbol of Life
 	-- {item:6866} Symbol of Life
 	["The {item:6866}"] = "{item:6866}",
 	-- {area:16602} Bandarion Keep · {npc:246378} Danitha Morr · {item:6866} Symbol of Life · {npc:257655} Deathguard Billmuth
@@ -121,18 +129,18 @@ return {
 	-- {npc:257655} Deathguard Billmuth
 	["{npc:257655}, downstairs"] = "",
 
-	-- Step 21: Deathguard Falgan
+	-- Step 22: Deathguard Falgan
 	-- {area:812} Venomweb Vale · {item:6866} Symbol of Life
 	-- plural, as words: Scarlet Crusaders = {npc:238286} Scarlet Crusader
 	["{area:812} is at the far east end of the glades, a long walk. Falgan lies dead among the Scarlet Crusaders there. Raised with the {item:6866}, he does not stay alive long, and another player may have raised him already."] = "",
 
-	-- Step 22: The Scarlet attack plans
+	-- Step 23: The Scarlet attack plans
 	["The Scarlet attack plans"] = "Планы атаки Алого ордена",
 	-- {area:812} Venomweb Vale
 	-- plural, as words: Scarlet Zealots = {npc:1537} Scarlet Zealot
 	["The Scarlet Zealots (level 8-9), Friars (9-10) and Tarnished around {area:812} carry the attack plans. They run for help at low health and respawn in five minutes."] = "",
 
-	-- Step 23: Redemption
+	-- Step 24: Redemption
 	-- {area:16602} Bandarion Keep · {npc:246378} Danitha Morr · {spell:7328} Redemption
 	["Back to {area:16602}, across the whole glades: Billmuth downstairs takes the plans, then {npc:246378}, back upstairs in the keep, teaches you {spell:7328}."] = "Назад через всю долину. Цель: {area:16602}. Билмут внизу примет планы, затем {npc:246378}, снова наверху в крепости, научит вас: {spell:7328}.",
 	-- {npc:246378} Danitha Morr · {spell:7328} Redemption
@@ -140,7 +148,9 @@ return {
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["The Scarlet Crusaders camped around {area:812} carry the attack plans."] = "Планы атаки – у крестоносцев Алого ордена, стоящих лагерем вокруг места {area:812}.",
+	-- ["The Vile Fin murlocs (level 9-11) lurk on the bluffs along the road east of the keep and in the camps around the lake to the south-west, on the way down to {area:16881}."] = "Мурлоки из племени Злобного Плавника (9-11-й уровень) скрываются на утесах вдоль дороги к востоку от крепости и в лагерях вокруг озера к юго-западу, по пути вниз: {area:16881}.",
 	-- ["Tyr's Watch and {spell:7328}"] = "Дозор Тира и {spell:7328}",
+	-- ["{area:16602} stands on the bluffs north-west of the {area:156} (the road west starts near 29,46). {npc:246349} waits at the gate. {npc:246389}, the keep's trainer, and {npc:259190}, its stable master, stand at the forest's edge just south of him. They only have work for you from level 10 and after {quest:96896} from Leonid at the keep, the end of {npc:267009}'s chain that starts south-east of {area:159}; take their quests when you see them."] = "{area:16602} стоит на утесах к северо-западу (ориентир: {area:156}; дорога на запад начинается около 29,46). {npc:246349} ждет у ворот. {npc:246389}, учитель крепости, и {npc:259190}, смотритель стойл, стоят на опушке леса чуть южнее него. Работа для вас у них будет только с 10-го уровня и после задания {quest:96896} от Леонида в крепости, которым завершается цепочка NPC {npc:267009}, начинающаяся к юго-востоку от места {area:159}; берите их задания, когда увидите.",
 	-- ["{area:16602} stands on the bluffs north-west of the {area:156}. {npc:246349} waits at the gate."] = "{area:16602} стоит на утесах к северо-западу (ориентир: {area:156}). {npc:246349} ждет у ворот.",
 	-- ["{area:812} is at the far east end of the glades. Use the {item:6866} on {npc:257663}, then speak to him. If you lose the symbol, {npc:246378} gives you another."] = "{area:812} – в дальнем восточном конце лесов. Используйте {item:6866} на цели {npc:257663}, затем поговорите с ним. Если потеряете символ, {npc:246378} даст новый.",
 	-- ["{npc:1569} gives you a {item:282423} after {quest:364}: read it, then bring it to {npc:244808} by the church. He asks you to heal five {npc:259377} lying around {area:154}. {spell:635} hurts a Forsaken paladin a little each time: watch your health."] = "{npc:1569} даст вам предмет {item:282423} после задания {quest:364}: прочтите его, затем отнесите NPC {npc:244808} у церкви. Он попросит вас исцелить пятерых NPC {npc:259377}, лежащих вокруг места {area:154}. {spell:635} каждый раз немного ранит паладина-Отрекшегося: следите за здоровьем.",

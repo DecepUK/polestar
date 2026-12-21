@@ -38,9 +38,8 @@ local DEMO_HEARTH_ICON = "Interface\\Icons\\INV_Misc_Rune_01"
 local DEMO_BAG_ICON = "Interface\\Icons\\INV_Misc_Bag_08"
 local SHOWN = { "bag", "hearth", "item", "target", "rare" }
 local SWITCH = { item = "itemButton", hearth = "hearthButton", target = "targetButton", rare = "rareButton", bag = "bagSpace" }
--- The room between two elements side by side; the travel button (Nav/Prompts.lua's SIZE);
--- a name's line over or under a button (the preset cards).
-local APART, TRAVEL, NAME_H = 56, 36, 18
+-- The room between two elements side by side; a name's line over or under a button (the preset cards).
+local APART, NAME_H = 56, 18
 -- The target list beside the target button (unless Simple target button is
 -- on): its first row close (green), the second with a count, the third an
 -- NPC's (Buttons.PaintListFaces' entries).
@@ -215,27 +214,26 @@ local function lineUp(items)
 end
 
 -- The travel button (Nav/Prompts.lua's PolestarTravelButton, the
--- Hearthstone's other button), alone: a plain frame in its look (the panel,
--- the icon, the hairline; never the secure button), holding your
--- Hearthstone, faint while it is turned off. nil without the prompts.
+-- Hearthstone's other button), alone: a plain frame in its look (the house
+-- button saying "Hearth"; never the secure button), faint while it is turned
+-- off. nil without the prompts.
 local function newTravel(f)
 	if not (ns.Nav and ns.Nav.prompts) then return nil end
 	local b = CreateFrame("Frame", nil, f)
-	b:SetSize(TRAVEL, TRAVEL)
-	W.Fill(b, "panel", "BACKGROUND")
-	b.Icon = b:CreateTexture(nil, "ARTWORK")
-	b.Icon:SetPoint("TOPLEFT", b, "TOPLEFT", 2, -2)
-	b.Icon:SetPoint("BOTTOMRIGHT", b, "BOTTOMRIGHT", -2, 2)
-	b.Icon:SetTexCoord(0.08, 0.92, 0.08, 0.92)
+	b:SetHeight(24)
+	b.psTextButton, b.psOnWorld = true, true
+	Theme.Skin(b, "button")
+	b.Label = W.Text(b, "label", "buttonText")
+	b.Label:SetPoint("CENTER")
 	hotspot(f, b, "nav.castPrompt")
 	f:Light("nav.castPrompt", b)
 	return b
 end
 
 local function paintTravel(b)
-	b.Icon:SetTexture(itemIcon(QoL.Client and QoL.Client.HEARTHSTONE, DEMO_HEARTH_ICON))
-	local r, g, bl, a = Theme.Color("border")
-	Theme.Border(b, r, g, bl, (a or 0.08) * 2.5)
+	b.Label:SetText(ns.LC("travel button", "Hearth"))
+	b:SetWidth(math.max(72, math.floor(b.Label:GetStringWidth() + 24 + 0.5)))
+	Theme.Repaint(b)
 	b:SetAlpha(ns.Get("nav.castPrompt") and 1 or 0.3)
 end
 
@@ -282,7 +280,7 @@ local function buildActionBand(view)
 	f:Light("buttons.targetSize", idle.rows.mark, fight.rows.mark)
 	local boxes = { idle.box, fight.box }
 	for key, parts in pairs({
-		["qol.buttonScale"] = boxes, ["buttons.layout"] = boxes, ["buttons.spacing"] = boxes,
+		["qol.buttonScale"] = boxes, ["buttons.layout"] = boxes, ["buttons.spacing"] = boxes, ["qol.buttonDock"] = boxes,
 		["buttons.idleAlpha"] = { idle.box }, ["buttons.alpha"] = { fight.box },
 		["buttons.itemSize"] = both("item"), ["buttons.hearthSize"] = both("hearth"), ["buttons.targetSize"] = both("target"),
 		["buttons.rareSize"] = both("rare"), ["buttons.bagSize"] = both("bag"),
@@ -367,76 +365,9 @@ local function buildLauncherBand(view)
 	return f
 end
 
--- Essentials, a band: its dropdown picks the action button set, the floating
--- button or the minimap button, shown alone at its real size; the set out of
--- combat, as the player laid it out. f.Faces, f.Pick: its parts and its pick,
--- for the tests.
-local function buildEssentialsBand(view)
-	local UI, Maps = ns.UI, ns.Maps
-	local pick = "action"
-	local choices = { { value = "action", label = L["Action buttons"] } }
-	local launcher = UI and UI.Launcher and UI.Launcher.Face
-	local minimap = Maps and Maps.MinimapButtonFace
-	if launcher then choices[#choices + 1] = { value = "launcher", label = L["Floating button"] } end
-	if minimap then choices[#choices + 1] = { value = "minimap", label = L["Minimap button"] } end
-	local f = ns.UI.Preview.Band(view, { watch = { "buttons.", "qol.", "ui.launcher", "maps.minimapButton" },
-		picker = { choices = choices, get = function() return pick end, set = function(v) pick = v end } })
-	local set = newSet(f, false)
-	local faces = set.faces
-	local target = faces.target
-	local hots = { set = {}, launcher = {}, minimap = {} }
-	hots.set = { f:Hot(faces.hearth, "buttons.hearthSize"), f:Hot(faces.item, "buttons.itemSize"), f:Hot(target, "buttons.targetSize"),
-		f:Hot(faces.rare, "buttons.rareSize") }
-	local names = { target.Label, faces.rare.Label }
-	for key, parts in pairs({
-		["qol.buttonScale"] = { set.box }, ["buttons.layout"] = { set.box }, ["buttons.idleAlpha"] = { set.box },
-		["buttons.itemSize"] = { faces.item }, ["buttons.hearthSize"] = { faces.hearth }, ["buttons.targetSize"] = { target },
-		["buttons.rareSize"] = { faces.rare }, ["buttons.bagSize"] = { faces.bag },
-		["qol.itemButton"] = { faces.item }, ["qol.hearthButton"] = { faces.hearth }, ["qol.targetButton"] = { target },
-		["qol.rareButton"] = { faces.rare }, ["qol.buttonTextSide"] = names,
-	}) do
-		f:Light(key, unpack(parts))
-	end
-	f:Light("qol.targetButton", set.rows.mark, unpack(set.rows.rows))
-	f:Light("buttons.targetSize", set.rows.mark)
-	local lb, mb
-	if launcher then
-		lb = launcher(CreateFrame("Button", nil, f))
-		hots.launcher = { f:Hot(lb, "ui.launcherSize") }
-		for _, key in ipairs({ "ui.launcherSize", "ui.launcher", "ui.launcherAlpha", "ui.launcherIcon", "ui.launcherBack" }) do f:Light(key, lb) end
-	end
-	if minimap then
-		mb = minimap(CreateFrame("Button", nil, f))
-		hots.minimap = { f:Hot(mb, "maps.minimapButtonSize") }
-		for _, key in ipairs({ "maps.minimapButtonSize", "maps.minimapButton", "maps.minimapButtonIcon" }) do f:Light(key, mb) end
-	end
-	f.Faces = function() return faces, lb, mb end
-	f.List = function() return set.rows end
-	f.Pick = function(v)
-		if v ~= nil then pick = v end
-		return pick
-	end
-	function f:Content()
-		local onSet = pick == "action"
-		set.group:SetShown(onSet)
-		set.box:SetShown(onSet)
-		if lb then lb:SetShown(pick == "launcher") end
-		if mb then mb:SetShown(pick == "minimap") end
-		for which, list in pairs(hots) do
-			local on = (which == "set" and onSet) or which == pick
-			for _, h in pairs(list) do h:SetShown(on) end
-		end
-		if pick == "launcher" and lb then return oneContent(self, lb, UI.Launcher.Paint) end
-		if pick == "minimap" and mb then return oneContent(self, mb, Maps.PaintMinimapButton) end
-		return setContent(self, set)
-	end
-	return f
-end
-
 -- The previews, for the tests: (parent) -> f.
 Buttons.ActionPreview = buildActionBand
 Buttons.LauncherPreview = buildLauncherBand
-Buttons.EssentialsPreview = buildEssentialsBand
 
 ---------------------------------------------------------------------------
 -- The controls (CONTRACT-V2 layout): one section per element in the order
@@ -501,8 +432,11 @@ local SPECS = {
 			help = L["How the set lines up from the quest item button: a column (Hearthstone above, target below) or a row either way. In a row, names read best above or below."],
 			search = "layout, direction, growth, grow, stack, column, row, horizontal, vertical, orientation",
 			choices = { { value = "column", label = L["Column"] }, { value = "row", label = L["Row"] }, { value = "rowReverse", label = L["Row, reversed"] } } },
+		{ kind = "toggle", key = "qol.buttonDock", label = L["Dock to window"], new = "0.4.3",
+			help = L["The buttons sit in a row along the bottom of the guide window and move with it. While the window is hidden they float where you last put them."],
+			search = "dock, attach, anchor, guide window, button row, buttons bar, follow the window, stick" },
 		{ kind = "toggle", key = "buttons.listUp", label = L["Target list upward"], new = "0.4.1",
-			disabled = function() return not QoL.On("targetButton") or QoL.On("targetSimple") end,
+			disabled = function() return not QoL.On("targetButton") or QoL.On("targetSimple") or QoL.On("buttonDock") end,
 			help = L["The target list's names go up from the target button instead of down, for buttons near the bottom of the screen."],
 			search = "target list, grow up, upward, upwards, above, direction, names, bottom of the screen" },
 		{ kind = "slider", key = "buttons.spacing", label = L["Spacing"], min = 0, max = 40, step = 1, format = px, new = NEW,
@@ -632,14 +566,12 @@ local SPECS = {
 }
 
 ---------------------------------------------------------------------------
--- Essentials (the page's lead tab): four looks of the button set as picture
--- cards, then the ten settings players change most, each a reference to its
--- row on Action buttons or Launcher & minimap.
+-- Presets, first on Action buttons: four looks of the button set as picture
+-- cards.
 ---------------------------------------------------------------------------
 
 local O = ns.UI and ns.UI.Options
-if O and O.PresetCards and O.Ref then
-	local R = O.Ref
+if O and O.PresetCards then
 	-- A preset's card: the Hearthstone, quest item and target buttons as the
 	-- set lines them up with the preset's values, drawn by the buttons' own
 	-- face code (Buttons.NewFace, Size, Paint, Offsets, Alpha) and fitted in;
@@ -729,17 +661,8 @@ if O and O.PresetCards and O.Ref then
 			help = L["Half seen out of combat, no glow and no background plate."],
 			set = { ["buttons.idleAlpha"] = 0.5, ["buttons.glow"] = false, ["buttons.backing"] = "none" } },
 	}
-	local ESSENTIALS = L["Essentials"]
-	local list = {
-		{ page = PAGE, tab = ESSENTIALS, lead = true, section = L["Presets"], preview = buildEssentialsBand,
-			controls = { O.PresetCards({ presets = PRESETS }) } },
-		{ page = PAGE, tab = ESSENTIALS, section = L["Buttons"], jump = { tab = ACTION, section = L["Buttons"] },
-			controls = { R("slider", "buttons.itemSize"), R("slider", "buttons.hearthSize"), R("slider", "buttons.targetSize"), R("slider", "buttons.rareSize") } },
-		{ page = PAGE, tab = ESSENTIALS, section = L["Button set"], jump = { tab = ACTION, section = L["Button set"] },
-			controls = { R("slider", "qol.buttonScale"), R("dropdown", "buttons.layout"), R("dropdown", "qol.buttonTextSide"), R("slider", "buttons.idleAlpha"),
-				R("slider", "ui.launcherSize"), R("slider", "maps.minimapButtonSize") } },
-	}
-	for _, spec in ipairs(list) do SPECS[#SPECS + 1] = spec end
+	SPECS[#SPECS + 1] = { page = PAGE, tab = ACTION, section = L["Presets"], first = true,
+		controls = { O.PresetCards({ presets = PRESETS }) } }
 end
 
 for _, spec in ipairs(SPECS) do

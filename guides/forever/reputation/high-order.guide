@@ -1,0 +1,341 @@
+guide forever/reputation/high-order
+title High Order Reputation
+category Reputation
+folder Reputation · Cities
+faction Alliance
+levels 12-60
+zone Alterac Mountains
+keywords High Order, Skyborne, Belanaa Windveil, cloth quartermaster, Additional Runecloth, Wool, Silk, Mageweave, Runecloth, Zephras Isle, Thendal Grove, Shen'dar Village, Valanaar, Dalaran, Galestrider, Genn Fairweather
+reward text Exalted with the High Order (Alliance Skyborne faction)
+reward text About 2,500 High Order reputation from optional Zephras Isle quests (open to all Alliance races)
+why Cloth donations at Belanaa Windveil outside Dalaran and the optional Zephras Isle quest hubs, all paying full reputation at any level in Forever.
+
+# High Order (2779, Alliance): the Alliance Skyborne faction.
+# Built from Forever's data: Faction table (parent 0, so High Order neither
+# receives nor gives the 25% city spillover shared by Stormwind, Ironforge,
+# Darnassus and Gnomeregan Exiles; Alliance Skyborne start at 3,100 = Friendly
+# 100, while Human, Dwarf, Night Elf and Gnome start at 0 = Neutral 0),
+# quests.json, npcs.json, items.json and the world database.
+# Cloth quartermaster: Belanaa Windveil (npc 276170, <High Order Cloth
+# Quartermaster>, outside Dalaran in the Alterac Mountains at 11.58,57.79).
+# Cloth donations: A Donation of Wool (99191, 60 Wool Cloth, 150), Silk (99192,
+# 60 Silk Cloth, 150), Mageweave (99193, 60 Mageweave Cloth, 150), Runecloth
+# (99194, 60 Runecloth, 150; requires Wool, Silk and Mageweave) and Additional
+# Runecloth (99195, 20 Runecloth, 50, repeatable).
+# The Zephras Isle quest hubs below are optional (each hub's first step carries
+# a label and its follow-ups check `when done`, so skipping the first step skips
+# the hub). Every included quest is open to all Alliance races; Skyborne-only
+# quests (Falling With Style 92474, Reading the Leylines 92597, Welcome to
+# Azeroth 94947, Journey to Sentinel Hill 98021) and class-only quests are left
+# out so any Alliance character can follow every hub.
+# Low-level quests pay their full reputation in Forever at any level: in
+# players' recordings every quest turn-in 10 to 29 levels above the quest paid
+# all of it (72 turn-ins, over 40 people, 2026-11-09).
+# Legacy Diplomat adds up to 10% to every gain; the numbers here leave it out.
+# No race has a reputation bonus in Forever (Diplomacy is gone).
+# Galestrider mounts: Genn Fairweather in Valanaar sells them for 20g (40) and
+# 200g (60); see the Galestrider and Swift Galestrider guides.
+
+step Belanaa Windveil, the cloth quartermaster
+  zone Alterac Mountains
+  tip Belanaa Windveil takes cloth for the High Order; she stands outside Dalaran in the Alterac Mountains, beside the Sky Enclave. Each first donation of 60 Wool, Silk, Mageweave and Runecloth pays 150 reputation once; after the Runecloth one, Additional Runecloth pays 50 for every 20 Runecloth, as often as you like. The Auction House is the quickest source of cloth. High Order is not linked to the four classic Alliance cities, so Stormwind, Ironforge, Darnassus and Gnomeregan gains do not spill over to it. Forever pays low-level quests in full at any level, so the optional Zephras Isle hubs after Wool pay full reputation whenever you visit (about 2,500 reputation in all), followed by Silk, Mageweave, Runecloth and Additional Runecloth to Exalted. Legacy Diplomat adds up to 10% to every gain.
+  level 12
+  collect 2592 x60 nearest            -- Wool Cloth: Defias, gnolls and kobolds in Westfall, Redridge and Loch Modan
+  turnin 99191 direct                 -- Belanaa Windveil: A Donation of Wool, +150
+
+step Skyboat from Dalaran (optional Zephras Isle hubs)
+  label ho-zephras
+  when !zone "Zephras Isle"
+  zone Alterac Mountains
+  tip Optional: Zephras Isle is the Skyborne starting island, open to every Alliance race, and its quests pay about 2,500 High Order reputation in full at any level. A skyboat leaves the north side of Dalaran about every five minutes. Skip this step and the hubs below if you prefer to climb with cloth alone.
+  goto 12.5,51.8 "Skyboat to Zephras Isle" live
+
+step Thendal Grove
+  label ho-thendal
+  zone Zephras Isle
+  tip Optional: the north end of Zephras Isle, about 550 High Order reputation in 25 minutes. Ailee Farheart, Rorian the Dayseeker and Elatrell Featherlight stand in the grove. Forever pays these low-level quests in full at any level. Skip this step to skip the hub.
+  accept 92460                        -- Ailee Farheart: Coming of Age, +25
+  turnin 92460                        -- Rorian the Dayseeker
+  accept 92461                        -- Harmony in Balance, +50
+  accept 92462                        -- Elatrell Featherlight: Infestation Investigation, +50
+  accept 94414                        -- Halaan Hawk-Eye, top of the watchtower: +10
+  complete 94414 @43.77,24.08 live    -- Listen to Halaan
+  turnin 94414
+
+step Thendal Grove: meadow and windstones
+  when done ho-thendal
+  zone Zephras Isle
+  tip Juvenile Vuldren and Pesky Cirrusflies roam south-east of the grove; Yala Windwatcher stands east of it, with Roiling Winds and Al'Aketh Converts just north of her.
+  kill 250873 quest 92461.1           -- Juvenile Vuldren
+  kill 251169 quest 92462.1           -- Pesky Cirrusfly
+  turnin 92461                        -- Rorian the Dayseeker
+  accept 92464                        -- Elemental Unrest, +50
+  turnin 92462                        -- Elatrell Featherlight
+  accept 92463                        -- The Cirrusfly Queen, +50
+  accept 93552                        -- Dalia the Collector: Harvesting Windstones, +50
+  collect 258772 quest 93552.1        -- Raw Windstones, south of the grove
+  turnin 93552
+  turnin 92464                        -- Yala Windwatcher
+  accept 92465                        -- Agitators, +50
+  kill 251160 quest 92465.1 @47.1,21.8 live -- Roiling Wind
+  kill 251143 quest 92465.2 @47.7,21.6 live -- Al'Aketh Convert
+  turnin 92465
+  accept 92469
+  kill 251404 quest 92463.1           -- The Cirrusfly Queen
+
+step Thendal Grove: the Ursera den and Hanaa
+  when done ho-thendal
+  zone Zephras Isle
+  tip The Ursera den lies west of the grove; Urs'anah waits at the back. Hanaa Nightwind camps south-west on the road to Shen'dar Village, with the Al'Aketh thugs just beyond her.
+  turnin 92463                        -- Elatrell Featherlight
+  turnin 92469                        -- Rorian the Dayseeker
+  accept 92471                        -- Aetheen of the Gales, +10
+  turnin 92471
+  accept 92470                        -- Foul Matriarch, +50
+  accept 92473                        -- Valreaa Valewind: Aggressive Encroachment, +50
+  kill 250937 quest 92470.1           -- Ursera Scavenger
+  collect 252665 quest 92470.2        -- Head of Urs'anah
+  collect 251918 quest 92473.1 @41.4,26.4 live
+  turnin 92473                        -- Valreaa Valewind
+  turnin 92470                        -- Aetheen of the Gales
+  accept 92472                        -- to Constable Aonda in Shen'dar Village
+  accept 92544                        -- Hanaa Nightwind: Al'Aketh Thugs, +50
+  kill 251145 quest 92544.1
+  kill 251448 quest 92544.2
+  kill 256935 quest 92544.3           -- Malduko Cloudcrush
+  turnin 92544
+
+step Shen'dar Village: The Next Step
+  when onquest 92472
+  zone Zephras Isle
+  turnin 92472                        -- Constable Aonda
+
+step Shen'dar Village
+  label ho-shendar
+  zone Zephras Isle
+  tip Optional: central Zephras Isle, about 800 High Order reputation in 30 minutes. Constable Aonda and Rathiril Sunlance stand in the middle of Shen'dar Village. Forever pays these quests in full at any level. Skip this step to skip the hub.
+  accept 93461                        -- Constable Aonda: Welcome to Shen'dar Village
+  accept 92596                        -- Rathiril Sunlance: The High Order, +50
+  talk 251903 quest 92596.1 @44.99,46.28 live
+  turnin 92596
+  accept 94413                        -- A Magical Affront, +100
+  talk 251903 quest 93461.1
+  talk 254089 quest 93461.2 @43.05,43.3 live
+  turnin 93461
+  accept 92517                        -- The Criminal Element, +50
+  accept 92515                        -- Indari Sunseam: The Problem With Prideclaws, +50
+  accept 93951                        -- Taleen Shimmerthread: A Little Beauty, +50
+  accept 92516                        -- Teeri Wellwind: Hippogryph Harassment, +50
+  accept 93319                        -- Pilfered Windstones, +50
+  accept 92553                        -- Zerril Softbreeze: Restocking the Larders, +50
+  accept 93318 optional               -- Bounty Board: WANTED: Vulgara the Insatiable, +50
+
+step Shen'dar Highlands: bandits and wildlife
+  when done ho-shendar
+  zone Zephras Isle
+  tip Galestriders and Prideclaws roam around the village; the Highlands Bandits camp north-east of it (Badwind Bennic at the far end).
+  collect 6889 quest 92553.1 @42.1,39.4 live
+  collect 5469 quest 92553.2
+  collect 252670 quest 92515.1
+  kill 251918 quest 92517.1           -- Highlands Bandit
+  collect 257945 quest 93319.1
+  kill 255534 quest 92517.2           -- "Badwind" Bennic
+  turnin 92553                        -- Zerril Softbreeze
+  turnin 92515                        -- Indari Sunseam
+  turnin 92517                        -- Constable Aonda
+  accept 93036                        -- Infiltrating the Cult, +50
+  turnin 93036                        -- Sania Silverstream
+  accept 92529
+  turnin 93319                        -- Teeri Wellwind
+
+step Falaath Village and the Western Watch
+  when done ho-shendar
+  zone Zephras Isle
+  tip Missionary Jasaan waits at the edge of Falaath Village, south of Shen'dar; Peacekeeper Vaaniel holds the watchtower south-west of it. Hippogryph nests sit on the western cliffs and Novice Seers practise west of Shen'dar.
+  turnin 92529                        -- Missionary Jasaan
+  accept 92528
+  complete 92528 @48.84,53.93 live    -- Search the wardrobe
+  collect 257942 quest 93318.1 optional -- Vulgara's Head, south-west of village
+  turnin 92528                        -- Constable Aonda
+  accept 92550                        -- Havoc in the Highlands, +50
+  accept 93926                        -- The Western Watch, +50
+  accept 92551                        -- Danarii Bellowveil: Stolen Supplies, +50
+  kill 251662 quest 92550.2
+  collect 252760 quest 92551.1
+  kill 252068 quest 92550.1
+  collect 252661 quest 92550.3        -- Commander Cyclas's Head
+  talk 252155 quest 93926.1 @42.34,62.1 live -- Peacekeeper Vaaniel
+  turnin 93926
+  accept 93927                        -- A Last Request, +50
+  collect 254871 quest 93927.1        -- Bloody Note
+  kill 256966 quest 93927.2           -- Skypriest Aanders
+  collect 263415 quest 93927.3        -- Raani's Lucky Feather
+  collect 263418 quest 93927.4        -- Shadowsong Family Signet
+  kill 251291 quest 92516.1
+  kill 251284 quest 92516.2
+  collect 263493 quest 93951.1
+  kill 251261 quest 92516.3
+  kill 257532 quest 94413.1           -- Novice Seers
+
+step Shen'dar Village: hand in and Fendaal
+  when done ho-shendar
+  zone Zephras Isle
+  tip Hand everything in at Shen'dar Village, then meet Fendaal Windstone on the road south-east to Valanaar.
+  turnin 92516                        -- Teeri Wellwind
+  turnin 93951                        -- Taleen Shimmerthread
+  turnin 92551                        -- Danarii Bellowveil
+  turnin 93318 optional               -- Danarii Bellowveil
+  turnin 92550                        -- Constable Aonda
+  turnin 93927
+  accept 92701                        -- to Valennia Stormfist in Valanaar
+  accept 93948                        -- Deliver the Signet, +50
+  turnin 94413                        -- Rathiril Sunlance
+  accept 98512                        -- Fendaal Windstone: Al'Aketh Assassins, +50
+  kill 254626 quest 98512.1           -- Al'Aketh Assassin
+  turnin 98512
+
+step Valanaar: Shen'dar hand-ins
+  when onquest 92701,93948
+  zone Zephras Isle
+  turnin 93948                        -- Talaanis Shadowsong, upstairs
+  turnin 92701                        -- Valennia Stormfist, upstairs
+
+step Valanaar and the High Order chain
+  label ho-valanaar
+  zone Zephras Isle
+  tip Optional: Valanaar, the Gustberry Lowlands and the Shrine of Akir, about 1,150 High Order reputation in 35 minutes. Continues from Shen'dar Village's To Valanaar (92701). Skip this step to skip the hub.
+  accept 92699                        -- The Supreme Magister, +50
+  turnin 92699                        -- Elaadrin Evengale
+  accept 92709                        -- A Grand Adventure, +10
+  talk 252475 quest 92709.1 @66.59,79.92 live
+  turnin 92709
+  accept 92727                        -- Dondallion Whisperwind: The Missing Scholar, +100
+  accept 92741                        -- Iaadaria Bitterwind: Unwelcome Visitors, +50
+
+step The Missing Scholar
+  when done ho-valanaar
+  zone Zephras Isle
+  tip Follow the path west of Valanaar to the Bloodstained Satchel, then north-west to Fillion's camp.
+  turnin 92727                        -- Bloodstained Satchel
+  accept 92849                        -- The Missing Scholar, +100
+  talk 253002 quest 92849.1
+  interact 581820 quest 92849.2
+  turnin 92849                        -- Fillion Flamebreeze
+  accept 92850                        -- The Missing Scholar, +100
+  collect 257107 quest 92850.1        -- Shriekling Matriarch's Head
+  turnin 92850                        -- Fillion Flamebreeze, back in Valanaar
+
+step Catching Wind
+  when done ho-valanaar
+  zone Zephras Isle
+  tip Report back to Elaadrin Evengale in Valanaar, then click the Windstone Formations north-west of town.
+  accept 99260                        -- Fillion's Mission, +10
+  turnin 99260                        -- Elaadrin Evengale
+  accept 92840                        -- Catching Wind, +100
+  interact 697118 quest 92840.1       -- Windstone Formations
+  turnin 92840                        -- Elaadrin Evengale
+  accept 92834                        -- Avenged Tenfold, +50
+  accept 92860                        -- In Service of Zephras, +50
+  turnin 92860                        -- Valennia Stormfist, upstairs
+  accept 93320                        -- Tower Defense, +50
+
+step Eastern Watchtower and the Turncoat
+  when done ho-valanaar
+  zone Zephras Isle
+  tip Yorana Windyreed holds the watchtower north of Valanaar; the Al'Aketh camp sits just west of it. The dead cultist lies in the secluded house north-west of Valanaar, just past Fendaal Windstone.
+  turnin 93320                        -- Yorana Windyreed
+  accept 92642                        -- Disrupting Logistics, +50
+  accept 92645                        -- Breaking the Breaker, +50
+  collect 255658 quest 92834.1        -- Windstone Charms
+  kill 252666 quest 92645.1           -- Commander Belguilos
+  kill 254596 quest 92642.1 @65.4,68.4 live
+  kill 270201 quest 92642.2
+  turnin 92642                        -- Yorana Windyreed
+  turnin 92645
+  accept 92880                        -- Return to Valanaar, +25
+  turnin 92834                        -- Elaadrin Evengale
+  turnin 92880                        -- Valennia Stormfist, upstairs
+  accept 92881                        -- The High Elder's Request, +10
+  turnin 92881                        -- Talaanis Shadowsong, upstairs
+  accept 92643                        -- The Turncoat, +50
+  complete 92643 @56.01,58.81 live    -- Search the dead cultist
+  turnin 92643
+  accept 92644                        -- Unfortunate News, +10
+
+step Desperate Times and the Shrine of Akir
+  when done ho-valanaar
+  zone Zephras Isle
+  tip For Desperate Times, speak to both Elaadrin Evengale and Ayessa Dawnsinger (Ayessa's name is red, but she still speaks with you). Shrieklings in Shadowgale Forest drop the talons for Unwelcome Visitors on the way to the Shrine of Akir. Take the Portal to Rohashi Spires inside the inner sanctum to confront Lorthuna.
+  turnin 92644                        -- Talaanis Shadowsong, upstairs
+  accept 94568                        -- The Cult's True Plans, +50
+  complete 94568 @66.17,76.51 live
+  turnin 94568
+  accept 92640                        -- Desperate Times, +50
+  talk 252383 quest 92640.1           -- Valennia Stormfist
+  talk 251968 quest 92640.2 @59.15,79.73 live -- Ayessa Dawnsinger
+  talk 252475 quest 92640.3           -- Elaadrin Evengale
+  turnin 92640                        -- Valennia Stormfist
+  accept 93065
+  talk 253844 quest 93065.1 @61.18,70.95 live -- Meet Valennia at the gate
+  turnin 93065
+  accept 92947                        -- Making Our Move, +50
+  collect 254378 quest 92741.1        -- Shriekling Talons, Shadowgale Forest
+  kill 252762 quest 92947.1 @64.0,52.1 live
+  kill 252763 quest 92947.2 @63.0,50.3 live
+  kill 252765 quest 92947.3 @62.9,50.3 live
+  talk 253576 quest 92947.4 @63.77,50.51 live -- Hyusaa Quickbreeze
+  turnin 92947
+  accept 93958                        -- The Inner Sanctum, +50
+  turnin 93958                        -- Valennia Stormfist, inside the sanctum
+  accept 93835                        -- Confront Lorthuna, +150
+  goto 65.6,50.3 "Portal to Rohashi Spires" live
+  complete 93835 @74.32,53.68 live    -- Confront Lorthuna
+  turnin 93835                        -- Elaadrin Evengale, back in Valanaar
+  accept 94369                        -- The Fate of Zephras, +25
+  turnin 92741                        -- Iaadaria Bitterwind
+  talk 252476 quest 94369.1 @66.17,76.51 live -- Talaanis Shadowsong
+  turnin 94369
+  accept 93089                        -- What Comes Next, +25
+  turnin 93089                        -- Elaadrin Evengale
+
+step A Donation of Silk
+  zone Alterac Mountains
+  tip Return to Belanaa Windveil outside Dalaran (take the skycutter from the dock south of Valanaar if you are on Zephras Isle). Silk Cloth drops from humanoids level 23 to 40: Syndicate in Alterac and Arathi, Defias at Raven Hill, Stranglethorn's trolls.
+  level 26
+  collect 4306 x60 nearest
+  turnin 99192 direct                 -- Belanaa Windveil: A Donation of Silk, +150
+
+step A Donation of Mageweave
+  zone Alterac Mountains
+  tip Mageweave Cloth drops from humanoids level 35 to 50: Dunemaul ogres in Tanaris, Hatecrest naga in Feralas, Shadowforge dwarves in the Badlands.
+  level 40
+  collect 4338 x60 nearest
+  turnin 99193 direct                 -- Belanaa Windveil: A Donation of Mageweave, +150
+
+step A Donation of Runecloth
+  zone Alterac Mountains
+  tip Runecloth drops from humanoids level 50 and up: Scourge cultists and Scarlet Crusade in the Plaguelands, Deadwood furbolgs in Felwood, Winterfall furbolgs in Winterspring. Keep any Runecloth past the first 60 for Additional Runecloth.
+  level 50
+  collect 14047 x60 nearest
+  turnin 99194 direct                 -- Belanaa Windveil: A Donation of Runecloth, +150
+
+step Additional Runecloth to Honored
+  zone Alterac Mountains
+  tip Additional Runecloth: 50 reputation for 20 Runecloth, as often as you like. Alliance Skyborne start at Friendly 100 of 6,000, so after the four first donations (600) Honored is 5,300 away: 106 turn-ins, 2,120 Runecloth (minus your Zephras Isle quests). Human, Dwarf, Night Elf and Gnome characters start at Neutral 0: after the four donations Friendly is 2,400 away (48 turn-ins, 960 Runecloth) and Honored is 8,400 away (168 turn-ins, 3,360 Runecloth); doing the optional Zephras Isle hubs above takes about 50 turn-ins (1,000 Runecloth) off. Hand in all your Runecloth at once.
+  collect 14047 x20 optional nearest
+  turnin 99195 direct optional        -- Belanaa Windveil: Additional Runecloth, +50
+  rep 2779 Honored
+
+step Additional Runecloth to Revered
+  zone Alterac Mountains
+  tip Honored to Revered is 12,000 reputation: 240 turn-ins, 4,800 Runecloth.
+  collect 14047 x20 optional nearest
+  turnin 99195 direct optional        -- Belanaa Windveil: Additional Runecloth, +50
+  rep 2779 Revered
+
+step Additional Runecloth to Exalted
+  zone Alterac Mountains
+  tip Revered to Exalted is 21,000 reputation: 420 turn-ins, 8,400 Runecloth. Genn Fairweather at the Fairweather Stables in Valanaar on Zephras Isle sells Galestriders (20g) and Swift Galestriders (200g); see the Galestrider and Swift Galestrider guides for riding requirements.
+  collect 14047 x20 optional nearest
+  turnin 99195 direct optional        -- Belanaa Windveil: Additional Runecloth, +50
+  rep 2779 Exalted

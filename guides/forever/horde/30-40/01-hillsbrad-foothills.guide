@@ -10,16 +10,18 @@ pitch For characters of 29 to 31: the Battle of Hillsbrad, Tarren Mill's errands
 # Forge's route search orders the quests of this guide and its guide writer writes the steps.
 # Fixes go into data/route-fixes.json, data/guide-fixes.json or forever-db/corrections, never
 # into this file.
-# Added here: The Swarm Grows (1145, 1146), and from the 23-25 Hillsbrad guide Battle of Hillsbrad
+# Added here: The Swarm Grows (1145, 1146), Scout Support and Valuable Vantages (98094, 98095),
+# Regthar Deathgate (1361, carried to Crossroads/Desolace in 30-40/04), Silky Sutures and Ward
+# Restocking (97539, 92519, Plains Creepers 32-33 beside Highland Striders south of Hammerfall),
+# and from the 23-25 Hillsbrad guide Battle of Hillsbrad
 # (529), Dangerous! (567), Elixir of Agony (509, 513); Soothing Turtle Bisque (7321, Christoph
 # Jeffcoat in Tarren Mill: the Snapjaws (29-31) of the river south of Tarren Mill drop the meat, and he
 # sells the spices); Souvenirs of Death (546, Deathguard Samsa in Tarren Mill, 2026-11-20: its
 # thirty skulls drop from the Hillsbrad townsfolk and miners this guide kills anyway at 29-30, instead
 # of the 23-25 guide's skull step in the fields, where players died among the Peasants' adds).
-# Left out: Regthar Deathgate (1361), Helcular's Revenge's second part (553), Elixir of Agony's
-# alchemy part (515, 517, 524), Scout Support and Valuable Vantages (98094,
-# 98095: the western vial goes on the Alterac peak among Ferocious Yetis 31-32 and Mountain Lions
-# 32-34, two to four over players at about 29.5; 33 of the 34 recorded players placed it on that top).
+# Left out: Elixir of Agony's alchemy part (515, 517, 524). Helcular's Revenge's second part (553)
+# waits for the 37-39 Alterac visit (30-40/05-arathi-highlands), where Mountain/Giant Yetis (32-34)
+# are well below the player.
 
 # Horde 30-40 in the order the zones' quest levels fit (2026-11-07 re-order; level tidy 2026-11-15):
 # Hillsbrad's 26-31 quests at 30-31, the Shimmering Flats and Desolace at 33-36, Stranglethorn at
@@ -43,19 +45,24 @@ pitch For characters of 29 to 31: the Battle of Hillsbrad, Tarren Mill's errands
 # Agony (509, the Mudsnout blossoms; 513 goes to Faranell on the Undercity stop at the end).
 #
 # Flow: Camp Taurajo (where the previous guide ends, 2026-11-20) -> fly to the Crossroads (Korran) ->
-# Orgrimmar (Belgrom, training) -> zeppelin to the Undercity -> fly to Tarren Mill -> south along the
+# Orgrimmar (Belgrom, training) -> zeppelin to the Undercity -> fly to Tarren Mill (bind) -> south along the
 # river (Snapjaws) to the Mudsnout blossoms -> north-east of Southshore and west to Hillsbrad's
 # smithy -> Tarren Mill (Darthalia, Lydon) -> the yeti caves and the town hall -> Tarren Mill -> the
 # Azurelode Mine -> Tarren Mill (every hand-in first, then, short of 30, a top-up on the river's
 # Snapjaws just east of the town: a grind comes after the ready hand-ins, #1431) -> fly to the
 # Undercity (Faranell, training), where the next guide takes the Orgrimmar zeppelin.
 #
-# Catch-up (#1660): a character who skipped forever/horde/06-hillsbrad-foothills arrives without
-# Darthalia's first Battle of Hillsbrad parts (527, 528) and Krusk's The Rescue (498).
-# For that character the guide does them first, from Tarren Mill, in the 23-25 guide's order: the
-# fields, Tarren Mill, the peasants, Tarren Mill, Durnholde Keep. Each of those steps is shown only
-# until its chain's last quest (529, 498) is handed in, so a character who did the 23-25 guide sees
-# only Battle of Hillsbrad 529 (#1776: Farmer Kalaba and Citizen Wilkes for Dangerous! with it).
+# Catch-up (#1660, #5241): a character who skipped forever/horde/06-hillsbrad-foothills arrives without
+# Darthalia's first Battle of Hillsbrad parts (527, 528) and Krusk's The Rescue (498). Each Battle part opens on the
+# hand-in of the one before at Tarren Mill, so each is a walk out and back: the old catch-up did them first, on trips
+# of their own (the fields, Tarren Mill, the peasants, Tarren Mill, Durnholde Keep, Tarren Mill), and players'
+# recordings show those characters walking out of Tarren Mill and back 12 times in this guide (median, 10 people),
+# against 5 for the others (10 people). Now they ride the three loops this guide walks anyway: The Rescue and the
+# fields (527) on the river loop (Durnholde Keep east of the river, the farms on the way to Hillsbrad town), the
+# peasants (528) on the yeti loop, the smithy (529) on the way to the mine. The town hall (532) and the mine's
+# foreman (539) would be two more trips from Tarren Mill: those characters leave them (their steps are `when
+# onquest`). The Rescue stays: the quest data gives Infiltration (533) it as its prerequisite, and Durnholde is a
+# short detour east of the river (about a minute's walk more than the loop without it).
 #
 # City of Dalaran (`when dungeon "City of Dalaran"`, dungeons in the route): for a character who runs it,
 # Melisara's The Grave Knight (96986) is taken on a Tarren Mill stop at about 30.5,
@@ -81,35 +88,41 @@ pitch For characters of 29 to 31: the Battle of Hillsbrad, Tarren Mill's errands
 #
 # Skyborne: Exploring the Horde (93739) is handed to Thrall on the Orgrimmar stop, optional.
 #
-# Hearthstone: this guide sets none and uses none.
-# The next guide leaves the Undercity by zeppelin for Orgrimmar.
+# Hearthstone: bound at Tarren Mill on arrival (Fitz, 2026-12-03: a levelling guide binds in the town it
+# quests from). The way back from the mine, the town hall and the smithy is three to four minutes on foot; the
+# arrow takes the Hearthstone for it when it is ready (once an hour). Players' recordings: 25 people bound here
+# by themselves; only 22 of 317 walks back to Tarren Mill went by Hearthstone with the bind left at Freewind Post.
+# The next guide leaves the Undercity by zeppelin for Orgrimmar and binds again at Freewind Post.
 
 # ---------------------------------------------------------------- To Orgrimmar
 
-step Camp Taurajo flight master
-  when turnedin 1153
-  zone The Barrens
-  tip Coming from the Thousand Needles guide, you stand beside Camp Taurajo's flight master: this guide flies on from here.
-  goto 44.4,59.1 "Camp Taurajo flight master"
+step Thunder Bluff flight master
+  when turnedin 5062
+  zone Thunder Bluff
+  tip Coming from the Ashenvale & Thousand Needles guide, you stand in Thunder Bluff: this guide flies on from here.
+  goto 46.7,49.9 "Thunder Bluff flight master"
 
 step Ratchet
+  skipto tarren-mill when !turnedin 5062
   only Shaman
   zone The Barrens
-  tip Fly to Ratchet (from Camp Taurajo if you come from the Thousand Needles guide, else from the flight master nearest you). Islen Waterseer camps on the coast a short walk south of the town; fly on to the Crossroads from Ratchet.
+  tip Fly to Ratchet (from Thunder Bluff if you come from the Thousand Needles guide, else from the flight master nearest you). Islen Waterseer camps on the coast a short walk south of the town; fly on to the Crossroads from Ratchet.
   fly "Ratchet"
   turnin 220 reward 6637              -- Islen Waterseer: your Water Sapta, for the brazier
   accept 63
 
 step Fly to the Crossroads
+  skipto tarren-mill when !turnedin 5062
   only Shaman
   zone The Barrens
   goto 63.1,37.1 "Ratchet flight master"
   fly "Crossroads"
 
 step Fly to the Crossroads
+  skipto tarren-mill when !turnedin 5062
   only !Shaman
   zone The Barrens
-  tip Fly to the Crossroads: from Camp Taurajo if you come from the Thousand Needles guide, else from the flight master nearest you.
+  tip Fly to the Crossroads: from Thunder Bluff if you come from the Thousand Needles guide, else from the flight master nearest you.
   fly "Crossroads"
 
 step Korran
@@ -191,74 +204,54 @@ step Fly to Tarren Mill
 # ---------------------------------------------------------------- Tarren Mill
 
 step Tarren Mill
+  label tarren-mill
   zone Hillsbrad Foothills
-  tip The Dangerous! poster hangs by the inn; Apothecary Lydon stands inside it. Christoph Jeffcoat, the cook by the inn, wants turtle meat and sells the spices for it.
+  tip The Dangerous! poster hangs by the inn; Apothecary Lydon stands inside it, beside Innkeeper Shay: bind your Hearthstone here, it brings you back from the mine and the town hall. Christoph Jeffcoat, the cook by the inn, wants turtle meat and sells the spices for it.
   accept 567                          -- Dangerous!, the poster by the inn
   accept 509                          -- Apothecary Lydon, inside
+  sethome "Tarren Mill" npc 2388      -- Innkeeper Shay
   accept 7321                         -- Christoph Jeffcoat: Soothing Turtle Bisque, the Snapjaws of the river south of town
   buy 3713 npc 2393                   -- Soothing Spices, from Christoph Jeffcoat
 
-# ---------------------------------------------------------------- Catch-up: the Battle of Hillsbrad and The Rescue
+step Apothecary Lydon: Blood of Innocents
+  when onquest 1065
+  zone Hillsbrad Foothills
+  tip Hand Zamah's Note to Apothecary Lydon inside the inn and take Blood of Innocents for the Syndicate Shadow Mages east at Durnholde Keep.
+  turnin 1065                         -- Apothecary Lydon, inside
+  accept 1066                         -- Blood of Innocents: Syndicate Shadow Mages at Durnholde Keep
+
+step Apothecary Lydon: Blood of Innocents
+  when turnedin 1065
+  when available 1066
+  zone Hillsbrad Foothills
+  tip If you already handed Zamah's Note in earlier, take Blood of Innocents from Apothecary Lydon inside the inn.
+  accept 1066                         -- Blood of Innocents: Syndicate Shadow Mages at Durnholde Keep
+
+# ---------------------------------------------------------------- Darthalia: the Battle of Hillsbrad
 
 step High Executor Darthalia
-  when !turnedin 528
+  when !turnedin 527
   zone Hillsbrad Foothills
-  tip You missed Darthalia's first errands, from the 23-25 Hillsbrad guide: they come first now. They are a few levels below you and quick, and they open the rest of the Battle of Hillsbrad in this guide.
+  tip You missed Darthalia's first errands, from the 23-25 Hillsbrad guide. They come along on this guide's loops: the fields on the way to Hillsbrad town, the peasants on the yeti loop, the smithy on the way to the mine.
   accept 527                          -- High Executor Darthalia
 
 step Krusk
   when !turnedin 498
   zone Hillsbrad Foothills
-  tip Krusk wants his two scouts freed from Durnholde Keep.
+  tip Krusk, inside the inn, wants his two scouts freed from Durnholde Keep: it is on the river loop, east of the river.
   accept 498                          -- Krusk, inside
 
-step Hillsbrad Fields
-  when !turnedin 528
-  zone Hillsbrad Foothills
-  tip West past the hills to the farms east of Hillsbrad town. Farmer Ray works the field by the northern farmhouse, Farmer Getz the one further south-east; Farmhands and Farmers are everywhere.
-  tip Careful: Kirin Tor Guards (55) patrol Hillsbrad's fields and roads and attack the Horde: keep an eye out for them and stay out of their way.
-  kill 2266 quest 527.1
-  kill 2360 quest 527.2
-  kill 232 quest 527.3
-  kill 2403 quest 527.4
-
-step Tarren Mill
-  when !turnedin 528
-  zone Hillsbrad Foothills
-  tip Back east to Tarren Mill.
-  turnin 527                          -- High Executor Darthalia
-  accept 528
-
-step Hillsbrad Peasants
-  when !turnedin 528
-  zone Hillsbrad Foothills
-  tip Back to the fields: the Peasants work south of the farmhouses. Careful: A fleeing peasant that reaches the town hall can bring back adds; snares or roots keep them from escaping.
-  kill 2267 quest 528.1
-
-step Tarren Mill
-  when !turnedin 528
-  zone Hillsbrad Foothills
-  turnin 528                          -- High Executor Darthalia
-
 step High Executor Darthalia
+  when turnedin 528
   when !turnedin 529
   zone Hillsbrad Foothills
   accept 529                          -- High Executor Darthalia
 
-step Durnholde Keep
-  when !turnedin 498
+step High Executor Darthalia: Scout Support
+  when turnedin 528
   zone Hillsbrad Foothills
-  tip South-east of Tarren Mill. Drull and Tog'thar are chained in the keep's courtyard buildings, and each lock needs its key: Jailor Eston carries the Dull Iron Key for Drull's, Jailor Marlgen the Burnished Gold Key for Tog'thar's, both in the keep. Kill them first, then open both locks.
-  collect 3467                        -- Dull Iron Key, from Jailor Eston
-  collect 3499                        -- Burnished Gold Key, from Jailor Marlgen
-  interact 1722 quest 498.2           -- Tog'thar's ball and chain
-  interact 1721 quest 498.1           -- Drull's ball and chain
-
-step Krusk
-  when !turnedin 498
-  zone Hillsbrad Foothills
-  tip Back to Tarren Mill.
-  turnin 498                          -- Krusk, inside
+  tip High Executor Darthalia sends you south along the river to Deathstalker Masoj, right on the way to the Mudsnout Blossoms.
+  accept 98094                        -- High Executor Darthalia: Scout Support, for Deathstalker Masoj south of Tarren Mill
 
 # ---------------------------------------------------------------- South: the river and the Mudsnout gnolls
 
@@ -267,20 +260,59 @@ step The river south of Tarren Mill: kill these as you meet them
   tip South from Tarren Mill along the river: Snapjaws (29-31) sun themselves on its banks all the way down to the hills above Southshore. Some of them carry Turtle Meat.
   collect 3712 quest 7321.1 @67.8,28.0 map 1424 -- Turtle Meat, from the Snapjaws
 
+step Deathstalker Masoj
+  when onquest 98094
+  zone Hillsbrad Foothills
+  tip Deathstalker Masoj scouts the hills south of the river bend, just north of the Mudsnout gnolls.
+  turnin 98094                        -- Deathstalker Masoj
+  accept 98095                        -- Deathstalker Masoj: Valuable Vantages, three vials placed on this guide's loops
+
+step Durnholde Keep: Blood of Innocents
+  when onquest 1066
+  zone Hillsbrad Foothills
+  tip East of the river at Durnholde Keep, collect five Vials of Innocent Blood from the Syndicate Shadow Mages (level 21-22).
+  collect 5620 quest 1066.1 @76.75,41.87 map 1424 -- Vial of Innocent Blood, from Syndicate Shadow Mages
+
+step Durnholde Keep
+  when onquest 498
+  zone Hillsbrad Foothills
+  tip From the river, east to Durnholde Keep. Drull and Tog'thar are chained in the keep's courtyard buildings, and each lock needs its key: Jailor Eston carries the Dull Iron Key for Drull's, Jailor Marlgen the Burnished Gold Key for Tog'thar's, both in the keep. Kill them first, then open both locks; then south-west to the Mudsnout gnolls.
+  collect 3467                        -- Dull Iron Key, from Jailor Eston
+  collect 3499                        -- Burnished Gold Key, from Jailor Marlgen
+  interact 1722 quest 498.2           -- Tog'thar's ball and chain
+  interact 1721 quest 498.1           -- Drull's ball and chain
+
 step Mudsnout Blossoms
   zone Hillsbrad Foothills
   tip South of the river's bend, the Mudsnout gnolls (26-28) camp in the hills above Dun Garok; the blossoms grow among their tents. The Shamans heal and call their friends: pull them first.
   collect 3502 quest 509 @64.2,61.4 map 1424 -- Mudsnout Blossoms
+
+step Southern vantage
+  when onquest 98095
+  zone Hillsbrad Foothills
+  tip Just east of the Mudsnout gnolls, climb the ridge above Dun Garok and place Masoj's southern vial.
+  use 279395 quest 98095.3 @73.78,72.73 map 1424 live -- Southern vial placed
 
 step North of Southshore
   zone Hillsbrad Foothills
   tip From the blossoms, back north along the river and then west to Hillsbrad town, well north of Southshore (its guards are 55).
   goto 60.0,42.0 map 1424 "North of Southshore"
 
+step Hillsbrad Fields
+  when onquest 527
+  zone Hillsbrad Foothills
+  tip West to the farms east of Hillsbrad town. Farmer Ray works the field by the northern farmhouse, Farmer Getz the one further south-east; Farmhands and Farmers are everywhere. Farmer Kalaba, for Dangerous!, works the field south-east of the town.
+  tip Careful: Kirin Tor Guards (55) patrol Hillsbrad's fields and roads and attack the Horde: keep an eye out for them and stay out of their way.
+  kill 2266 quest 527.1
+  kill 2360 quest 527.2
+  kill 232 quest 527.3
+  kill 2403 quest 527.4
+  kill 2451 quest 567.4
+
 # ---------------------------------------------------------------- The smithy and the fields
 
 step The smithy
-  when !turnedin 529
+  when onquest 529
   zone Hillsbrad Foothills
   tip West across the foothills to Hillsbrad town: the smithy stands in the middle of it. Blacksmith Verringtan and his apprentices work at the forge; the Shipment of Iron is stacked beside it. Citizen Wilkes walks the west side of the town; Farmer Kalaba works the field south-east of the town.
   kill 2404 quest 529.1
@@ -289,24 +321,50 @@ step The smithy
   kill 2449 quest 567.2 @30.6,40.5 map 1424 era -- Citizen Wilkes, on the west side of the town
   kill 2451 quest 567.4
 
-step Tarren Mill
+step Krusk
+  when onquest 498
+  zone Hillsbrad Foothills
+  tip Back east to Tarren Mill: Krusk is inside the inn.
+  turnin 498                          -- Krusk, inside
+
+step High Executor Darthalia
+  when !turnedin 528
+  zone Hillsbrad Foothills
+  tip Back east to Tarren Mill.
+  turnin 527                          -- High Executor Darthalia
+  accept 528                          -- the peasants, on the yeti loop
+
+# Not for the catch-up, which carries 528 here and takes 529 at the next stop: its 529 goes in at the last one.
+step High Executor Darthalia
+  when onquest 529
+  when !onquest 528
   zone Hillsbrad Foothills
   tip Back east to Tarren Mill.
   turnin 529                          -- High Executor Darthalia
   accept 532
+
+step Tarren Mill
+  zone Hillsbrad Foothills
   turnin 509                          -- Apothecary Lydon, inside
   accept 513                          -- for Master Apothecary Faranell, on the Undercity stop at the end of this guide
-  accept 552                          -- Novice Thaivand, in the town: Helcular's Rod, from the yetis on the way to the town hall
+  accept 552                          -- Novice Thaivand, in the town: Helcular's Rod, worked after Azurelode Mine at the end of this guide
   accept 546                          -- Deathguard Samsa, beside Christoph Jeffcoat: Hillsbrad Human Skulls, from the townsfolk and miners this guide fights next
 
-# ---------------------------------------------------------------- The yeti caves and the town hall
-
-step Helcular's Rod
+step Apothecary Lydon: Blood of Innocents hand-in
+  when complete 1066
   zone Hillsbrad Foothills
-  tip West of Tarren Mill, the Cave and Ferocious Yetis (30-32) fill the Foothill Caverns in the hills; about one in sixteen carries the rod. Stay in these caverns: the Mountain and Giant Yetis (32-34) of the cave further north carry it too, but they hit hard and come in pairs.
-  collect 3708 quest 552 @44.5,29.4
+  turnin 1066                         -- Apothecary Lydon, inside (skip Return to Thunder Bluff)
+
+# ---------------------------------------------------------------- The town hall
+
+step Hillsbrad Peasants
+  when onquest 528
+  zone Hillsbrad Foothills
+  tip West to the eastern fields north of the road, away from Hillsbrad town hall. Careful: A fleeing peasant that reaches the town hall can bring back adds; snares or roots keep them from escaping. Their skulls count for Samsa.
+  kill 2267 quest 528.1 @35.4,42.0 map 1424
 
 step Town hall
+  when onquest 532
   zone Hillsbrad Foothills
   tip On to Hillsbrad town, south-west of the yeti caves. The town hall is on the town's west side: Magistrate Burnside (30) and Clerk Horrace Whitesteed are inside with the Town Registry; the Proclamation is pinned up beside it. Councilmen walk the town. Every Hillsbrad human you kill from here on can drop a skull for Samsa: keep them.
   kill 2387 quest 532.2
@@ -315,30 +373,45 @@ step Town hall
   kill 2448 quest 567.1               -- Inside
   kill 2335 quest 532.1               -- Inside
 
-step Tarren Mill
+step Clerk Horrace Whitesteed
+  when !onquest 532
+  when onquest 567
+  zone Hillsbrad Foothills
+  tip On into Hillsbrad town: Clerk Horrace Whitesteed, for Dangerous!, is inside the town hall on the town's west side. Every Hillsbrad human you kill can drop a skull for Samsa: keep them.
+  kill 2448 quest 567.1               -- Inside
+
+step High Executor Darthalia
+  when onquest 528
+  zone Hillsbrad Foothills
+  tip Back east to Tarren Mill.
+  turnin 528                          -- High Executor Darthalia
+  accept 529                          -- the smithy, on the way to the mine
+
+step High Executor Darthalia
+  when onquest 532
   zone Hillsbrad Foothills
   tip Back east to Tarren Mill.
   turnin 532                          -- High Executor Darthalia
   accept 539
-  turnin 552                          -- Novice Thaivand
-  note Thaivand's next errand, the flames, sends you among the Mountain and Giant Yetis (32-34) and to Helcular's grave inside Southshore: leave it.
 
 step Melisara
   when dungeon "City of Dalaran"
+  when level>=30.5
   zone Hillsbrad Foothills
   tip For your City of Dalaran run, later in this guide: Melisara stands in Tarren Mill, a short walk east of Magus Wordeen Voidglare.
   accept 96986                        -- Melisara
 
 # ---------------------------------------------------------------- The mine
 
-step City of Dalaran
-  when dungeon "City of Dalaran"
-  when onquest 96986
-  zone Alterac Mountains
-  tip The City of Dalaran is a dungeon for a group of five, about levels 28 to 33, under the violet dome. Without the Dalaran Sewer Key, go in through the sewer pipe north-west of the crater: the arrow leads there.
-  tip Inside: Atrexis the Grave Knight is Melisara's. Rexxie Copperclutch, in the sewer, gives Opportunistic Education and takes it back there.
-  enter "City of Dalaran" @12.8,62.2 live
-  complete 96986 @12.8,62.2 live      -- The Grave Knight: Atrexis, inside
+step The smithy
+  when onquest 529
+  zone Hillsbrad Foothills
+  tip West across the foothills to Hillsbrad town, on the way to the mine: the smithy stands in the middle of it. Blacksmith Verringtan and his apprentices work at the forge; the Shipment of Iron is stacked beside it. Citizen Wilkes walks the west side of the town.
+  kill 2404 quest 529.1
+  kill 2265 quest 529.2
+  collect 3564 quest 529.3            -- Inside
+  kill 2449 quest 567.2 @30.6,40.5 map 1424 era -- Citizen Wilkes, on the west side of the town
+  kill 2451 quest 567.4
 
 # The miners work in the tunnels under the hill; the goto is the mine's south-west mouth, where players' recordings
 # walk in, not a point over the tunnels (#3642, #4238).
@@ -346,10 +419,30 @@ step Azurelode Mine
   zone Hillsbrad Foothills
   tip Head south-west past Hillsbrad town to the Azurelode Mine. The miners work inside the Azurelode Mine, below the hill: go in at its mouth on the west side, where the arrow leads first. Miners (26-27) work the tunnels; Foreman Bonds (30) and Miner Hackett (29) are deep inside. Keep killing Miners until Samsa's thirty skulls are in your bags: most Hillsbrad humans drop one.
   goto 27.6,59.6 "Azurelode Mine"
-  kill 2269 quest 539.2
   kill 2450 quest 567.3
-  kill 2305 quest 539.1               -- Inside Azurelode Mine
   collect 3692 quest 546.1            -- Hillsbrad Human Skull, from the Miners and every Hillsbrad human
+
+step Foreman Bonds
+  when onquest 539
+  zone Hillsbrad Foothills
+  tip The same tunnels: Darthalia's Miners and Foreman Bonds (30), deep inside. The miners work inside the Azurelode Mine, below the hill: go in at its mouth on the west side, where the arrow leads first.
+  goto 27.6,59.6 "Azurelode Mine"
+  kill 2269 quest 539.2
+  kill 2305 quest 539.1               -- Inside Azurelode Mine
+
+step Helcular's Rod
+  zone Hillsbrad Foothills
+  tip On your way back north-east to Tarren Mill, work the lower mouth of Foothill Caverns where Cave Yetis (30-31) spawn; about one in sixteen carries the rod. Stay in these caverns at the lower cave mouth: Hulking Mountain Lions (33-34) prowl the upper slope to the north-west, and Mountain and Giant Yetis (32-34) hold the cave further north.
+  loop
+  goto 45.3,33.6 map 1424 r 30
+  goto 46.3,31.9 map 1424 r 30
+  collect 3708 quest 552.1 npc 2248
+
+step Western vantage
+  when onquest 98095
+  zone Alterac Mountains
+  tip Climb the hill just north-west of the yeti caverns onto the Alterac border ridge, keeping clear of any Mountain Lions on the slope.
+  use 279395 quest 98095.1 @38.37,87.21 map 1416 live -- Western vial placed
 
 step Finish the Turtle Meat
   when onquest 7321
@@ -358,15 +451,48 @@ step Finish the Turtle Meat
   tip Still short of ten Turtle Meat? The Snapjaws line the river just east of Tarren Mill, a short way from town.
   collect 3712 quest 7321.1 @68.0,24.0 map 1424
 
+step High Executor Darthalia
+  when onquest 529
+  zone Hillsbrad Foothills
+  tip North-east back to Tarren Mill, passing well north of Southshore (its guards are 55).
+  turnin 529                          -- High Executor Darthalia
+  note Her next errands, the town hall and the mine's foreman, are two more walks out and back from here: this guide leaves them.
+
+step High Executor Darthalia
+  when onquest 539
+  zone Hillsbrad Foothills
+  tip North-east back to Tarren Mill, passing well north of Southshore (its guards are 55).
+  turnin 539                          -- High Executor Darthalia: her next Battle of Hillsbrad, and Deathguard Humbert's sword, are elite group quests at Dun Garok: take them only with a group
+
 step Tarren Mill
   zone Hillsbrad Foothills
   tip North-east back to Tarren Mill, passing well north of Southshore (its guards are 55).
   turnin 7321                         -- Christoph Jeffcoat
-  turnin 539                          -- High Executor Darthalia: her next Battle of Hillsbrad, and Deathguard Humbert's sword, are elite group quests at Dun Garok: take them only with a group
   turnin 567
   turnin 546                          -- Deathguard Samsa
-  accept 533                          -- Krusk, inside: Infiltration, worked on the 38-39 visit (its Syndicate are 32-35)
-  note Keep Infiltration in your log: its Syndicate (32-35) are over you now, and the 38-39 guide (Alterac and Arathi) works it on its first Tarren Mill loop.
+  turnin 552                          -- Novice Thaivand
+  note Thaivand's next errand, charging the three flames, waits for the 37-38 Alterac visit when the yetis and Southshore guards are easier to skirt.
+  accept 533                          -- Krusk, inside: buy Southshore Stout from the innkeeper for Henchman Valik right north of town
+
+step Southshore Stout
+  when onquest 533
+  when !complete 533
+  zone Hillsbrad Foothills
+  buy 3703 x1 npc 2388                -- Southshore Stout, for Henchman Valik
+
+step Henchman Valik
+  when onquest 533
+  when !complete 533
+  zone Alterac Mountains
+  tip Follow the road north out of Tarren Mill into the Alterac foothills: Valik waits by the Syndicate camp. Hand him the stout at once for the Syndicate Missive Krusk wants.
+  accept 535
+  turnin 535
+
+step Krusk
+  when onquest 533
+  zone Hillsbrad Foothills
+  tip Back south to Krusk inside Tarren Mill's inn.
+  turnin 533                          -- Krusk, inside (his follow-up Gol'dir waits for the 37-39 Alterac visit)
 
 step Level 30
   when level<30
@@ -375,15 +501,38 @@ step Level 30
   goto 68.0,24.0 map 1424 "Snapjaws"
   level 30 grind 2408                 -- grind on Snapjaw
 
-step Voidglare, Bel'varil and Tallow
+step Bel'varil and Krusk
   when level>=30
   zone Hillsbrad Foothills
-  tip Magus Wordeen Voidglare and Keeper Bel'varil are inside the inn, Tallow just outside it. Their quests are offered from level 30; below it, the 38-39 guide's first Tarren Mill stop takes them.
-  accept 544                          -- Magus Wordeen Voidglare, inside: Prison Break In, for the 38-39 visit (the Dalaran crater's traitors are 33-35)
-  accept 93680                        -- Magus Wordeen Voidglare: Key to the City, with Prison Break In on the 38-39 visit
-  accept 556                          -- Keeper Bel'varil, inside: Stone Tokens, with the crater on the 38-39 visit
-  accept 676                          -- Tallow, outside the inn: the Boulderfist ogres (32-34) on the 38-39 Arathi visit
-  note Keep these in your log: their camps are two to four levels over you now, and the 38-39 guide works them on its first Tarren Mill loop and in Hammerfall.
+  tip Keeper Bel'varil and Krusk are inside the inn. Prison Break In, Key to the City and The Hammer May Fall wait for the 35-38 return to Tarren Mill right before you work them.
+  accept 556                          -- Keeper Bel'varil, inside: Stone Tokens at the southern rim of the Dalaran crater next
+  accept 1361                         -- Krusk, inside: Regthar Deathgate, handed in by the Crossroads on the way to Dustwallow Marsh
+  note Keep Regthar Deathgate in your log for the Crossroads stop before Dustwallow Marsh.
+
+step The Dalaran crater: Stone Tokens
+  when onquest 556
+  zone Alterac Mountains
+  tip West along the foothills to the outer south-west edge of the Dalaran crater (14.2,88.4 to 17.6,91.2), staying well clear of the violet dome, Kegan Darkmar and the level 55 Kirin Tor Guards and Enforcers: Dalaran Shield Guards (31-32) here drop the Worn Stone Tokens safely.
+  loop
+  goto 14.2,88.4 map 1416 r 30
+  goto 17.6,91.2 map 1416 r 30
+  collect 3714 quest 556.1 npc 2271
+
+step City of Dalaran
+  when dungeon "City of Dalaran"
+  when level>=31.7
+  when onquest 96986
+  zone Alterac Mountains
+  tip The City of Dalaran is a dungeon for a group of five, about levels 28 to 33, under the violet dome. Without the Dalaran Sewer Key, go in through the sewer pipe north-west of the crater: the arrow leads there.
+  tip Inside: Atrexis the Grave Knight is Melisara's. Rexxie Copperclutch, in the sewer, gives Opportunistic Education and takes it back there.
+  enter "City of Dalaran" @12.8,62.2 live
+  complete 96986 @12.8,62.2 live      -- The Grave Knight: Atrexis, inside
+
+step Tarren Mill: Stone Tokens
+  when onquest 556
+  zone Hillsbrad Foothills
+  tip Head back east to Tarren Mill to hand in Bel'varil's Stone Tokens (Bracers of Binding waits for the 36-38 Alterac visit).
+  turnin 556                          -- Keeper Bel'varil, inside
 
 step Melisara
   when dungeon "City of Dalaran"
@@ -425,11 +574,73 @@ step Deathguard Humbert
   zone Hillsbrad Foothills
   turnin 547                          -- Deathguard Humbert
 
+# ---------------------------------------------------------------- Northern vantage & Hammerfall (30-31 loop)
+
+step Northern vantage
+  when onquest 98095
+  zone Hillsbrad Foothills
+  tip East of Tarren Mill on the ridge above Durnholde Keep, then dip south to Deathstalker Masoj before heading on into Arathi.
+  use 279395 quest 98095.2 @72.3,31.16 map 1424 live -- Northern vial placed
+
+step Deathstalker Masoj
+  when complete 98095
+  zone Hillsbrad Foothills
+  tip Dip south to Deathstalker Masoj to hand in Valuable Vantages, then head north-east through Thoradin's Wall into Arathi Highlands.
+  turnin 98095                        -- Deathstalker Masoj
+
+step Hammerfall
+  zone Arathi Highlands
+  tip Head east out of Tarren Mill through Thoradin's Wall and follow the road east to Hammerfall, the orc stronghold. Take its flight path and its lower-level Arathi quests (Highland Striders 30-31, Plains Creepers 32-33, and Northfold Manor 30-32).
+  accept 655                          -- Gor'mul, by the gate
+  getfp "Hammerfall"
+  turnin 655                          -- Tor'gan
+  accept 672                          -- Tor'gan: Highland Striders (30-31)
+  accept 671                          -- Tor'gan: Foul Magics at Northfold Manor (30-32)
+  accept 97539                        -- Doctor Gregory Victor, at the south gate: Plains Creepers (32-33). If he offers nothing, another player may be running Triage: wait a moment and talk to him again.
+
+step Highland Striders and Plains Creepers
+  zone Arathi Highlands
+  tip Head south from Hammerfall: Highland Striders (30-31) roam the hills south of town (stick to the Striders and leave the higher Highland Thrashers 33-34 alone), and Plains Creepers (32-33) spin their webs right beside them to the south-west for Surgical Spidersilk.
+  collect 4512 quest 672 npc 2559 @74.0,48.3 map 1417
+  collect 278225 quest 97539 npc 2563 @69.5,50.5 map 1417 -- Surgical Spidersilk, from Plains Creepers
+
+step Hammerfall: Raising Spirits and Doctor Gregory Victor
+  zone Arathi Highlands
+  tip Back north to Hammerfall for Tor'gan's quick chain and Doctor Gregory Victor at the south gate before heading west to Go'shek Farm and Northfold Manor.
+  turnin 672                          -- Tor'gan
+  accept 674
+  turnin 674                          -- Gor'mul
+  accept 675
+  turnin 675                          -- Tor'gan
+  turnin 97539                        -- Doctor Gregory Victor, at the south gate
+  accept 92519                        -- Doctor Gregory Victor: Packaged Tonics at Go'shek Farm, on the way west to Northfold Manor
+
+step Go'shek Farm
+  when onquest 92519
+  zone Arathi Highlands
+  tip Head west-south-west to Apothecary Jorell's lab shack at Go'shek Farm: the case of Packaged Tonics sits inside.
+  collect 278462 quest 92519 @60.1,59.3 map 1417 -- Packaged Tonics
+
+step Northfold Manor
+  when onquest 671
+  zone Arathi Highlands
+  tip Continue north-west across the highlands to the north-western edge of Northfold Manor (29.1,28.4 to 29.3,26.9): Syndicate Highwaymen (30-31) hold the western yards and drop Bloodstone Amulets for Tor'gan, clear of the rare mob Singer further south-east.
+  loop
+  goto 29.1,28.4 map 1417 r 30
+  goto 29.3,26.9 map 1417 r 30
+  collect 4495 quest 671.1 npc 2586 -- Bloodstone Amulet, north-west Northfold Manor Syndicate
+
+step Hammerfall
+  zone Arathi Highlands
+  tip Head back east along the road to Hammerfall for Tor'gan and Doctor Gregory Victor before flying to the Undercity.
+  turnin 671                          -- Tor'gan
+  turnin 92519                        -- Doctor Gregory Victor, at the south gate
+
 # ---------------------------------------------------------------- The Undercity
 
 step Fly to Undercity
-  zone Hillsbrad Foothills
-  goto 60.1,18.6 "Tarren Mill flight master"
+  zone Arathi Highlands
+  goto 73.1,32.7 "Hammerfall flight master"
   fly "Undercity"
   zone Undercity
 

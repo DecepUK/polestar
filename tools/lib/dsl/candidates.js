@@ -27,6 +27,9 @@ const CITY_MAPS = new Set([1453, 1454, 1455, 1456, 1457, 1458]);
 const MAX_PER_GROUP = 120;
 const SERVICE_ROLES = ['vendor', 'innkeeper', 'repair'];
 const SAME_SPOT_YARDS = 100;
+// Desolace's Gizelton Caravan vendors (Vendor-Tron 1000 and Super-Seller 680): they appear only briefly while the
+// caravan stops and despawn on the road, so smart targets leave them out whenever a permanent vendor exists (#5213).
+const CARAVAN_VENDORS = new Set([12245, 12246]);
 
 // How near two candidates stand to be one hub: CITY_HUB_YARDS on the same city
 // map, else HUB_YARDS.
@@ -160,8 +163,11 @@ function buildCandidates(data, entries, opts) {
 			all.push({ cand, c: w ? w.c : null, w, d: near ? Math.hypot(w.wx - ref.wx, w.wy - ref.wy) : null });
 		}
 	}
+	const hasPermanent = {};
+	for (const s of sides) hasPermanent[s] = all.some((a) => !CARAVAN_VENDORS.has(a.cand.npc) && usableBy(a.cand.faction, s));
+	const filtered = all.filter((a) => !CARAVAN_VENDORS.has(a.cand.npc) || sides.some((s) => usableBy(a.cand.faction, s) && !hasPermanent[s]));
 	const coverage = {};
-	for (const s of sides) coverage[s] = all.some((a) => usableBy(a.cand.faction, s));
+	for (const s of sides) coverage[s] = filtered.some((a) => usableBy(a.cand.faction, s));
 
 	const order = (a, b) => {
 		if ((a.d === null) !== (b.d === null)) return a.d === null ? 1 : -1;
@@ -169,7 +175,7 @@ function buildCandidates(data, entries, opts) {
 		return a.cand.map - b.cand.map || a.cand.npc - b.cand.npc;
 	};
 	const groups = new Map();
-	for (const a of all) {
+	for (const a of filtered) {
 		const key = `${a.c}|${a.cand.faction}|${(a.cand.classes || []).join(',')}`;
 		if (!groups.has(key)) groups.set(key, []);
 		groups.get(key).push(a);
@@ -196,4 +202,4 @@ function buildCandidates(data, entries, opts) {
 	return { candidates: kept.map((a) => a.cand), coverage };
 }
 
-module.exports = { buildCandidates, factionTag, usableBy, spawnPoints, worldPos, CAP };
+module.exports = { buildCandidates, factionTag, usableBy, spawnPoints, worldPos, CAP, CARAVAN_VENDORS };

@@ -52,7 +52,7 @@ const KEYS = {
 	node: ['map', 'x', 'y', 'z', 'radius', 'caption', 'back', 'alone', 'offMap'],
 	// (`box`: x1, y1, x2, y2 in map percent of the area's uiMap; `z`: min and max, a height range: a place only the
 	// portals that land in it reach.)
-	area: ['id', 'name', 'map', 'box', 'z', 'subzone', 'note', 'source'],
+	area: ['id', 'name', 'map', 'box', 'z', 'subzone', 'target', 'openTo', 'note', 'source'],
 };
 
 const isObj = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
@@ -254,10 +254,21 @@ function validateCrossings(doc, frames) {
 		if (e.subzone !== undefined && !(Number.isInteger(e.subzone) && e.subzone > 0 && zr)) {
 			return void errors.push(`${where}: subzone must be a positive AreaTable id and requires z`);
 		}
+		if (e.target !== undefined && (typeof e.target !== 'boolean' || !zr)) {
+			return void errors.push(`${where}: target must be true or false and requires z`);
+		}
 		if (!ok) return;
 		const a = frames.toWorld(e.map, x1, y1);
 		const far = frames.toWorld(e.map, x2, y2);
-		out.areas.push({ id: e.id, name: e.name, map: e.map, c: a.c, top: round(a.wx, 1), bottom: round(far.wx, 1), left: round(a.wy, 1), right: round(far.wy, 1), ...(zr || {}), ...(e.subzone === undefined ? {} : { subzone: e.subzone }) });
+		const area = { id: e.id, name: e.name, map: e.map, c: a.c, top: round(a.wx, 1), bottom: round(far.wx, 1), left: round(a.wy, 1), right: round(far.wy, 1), ...(zr || {}), ...(e.subzone === undefined ? {} : { subzone: e.subzone }), ...(e.target === true ? { target: true } : {}) };
+		if (e.openTo !== undefined) {
+			const other = Number.isInteger(e.openTo) && frames.frame(e.openTo);
+			if (!other || other.c !== a.c || e.openTo === e.map || zr) {
+				return void errors.push(`${where}: openTo requires a different zone on this continent and no height range`);
+			}
+			area.openTo = e.openTo;
+		}
+		out.areas.push(area);
 	});
 	return out;
 }
@@ -483,7 +494,10 @@ function zoneTable(set, frames, { complete, live = {} }) {
 	for (const e of set.crossings) maps.add(e.a.map).add(e.b.map);
 	for (const e of set.open) maps.add(e.a).add(e.b);
 	for (const ch of set.chains) for (const n of ch.nodes) maps.add(n.map);
-	for (const a of set.areas || []) maps.add(a.map);
+	for (const a of set.areas || []) {
+		maps.add(a.map);
+		if (a.openTo !== undefined) maps.add(a.openTo);
+	}
 	const frameOf = (map) => live[String(map)] || frames.frame(map);
 	const zones = [...maps].sort((a, b) => a - b).map((map) => {
 		const f = frameOf(map);
@@ -558,7 +572,9 @@ function crossingsLua(set, frames, { complete, live }) {
 		for (const a of set.areas) {
 			const z = a.zmin !== undefined ? `, zmin = ${num(a.zmin)}, zmax = ${num(a.zmax)}` : '';
 			const subzone = a.subzone === undefined ? '' : `, subzone = ${a.subzone}`;
-			L.push(`\t\t{ id = ${luaStr(a.id)}, name = ${luaStr(a.name)}, map = ${a.map}, c = ${a.c}, top = ${num(a.top)}, bottom = ${num(a.bottom)}, left = ${num(a.left)}, right = ${num(a.right)}${z}${subzone} },`);
+			const target = a.target ? ', target = true' : '';
+			const open = a.openTo === undefined ? '' : `, openTo = ${a.openTo}`;
+			L.push(`\t\t{ id = ${luaStr(a.id)}, name = ${luaStr(a.name)}, map = ${a.map}, c = ${a.c}, top = ${num(a.top)}, bottom = ${num(a.bottom)}, left = ${num(a.left)}, right = ${num(a.right)}${z}${subzone}${target}${open} },`);
 		}
 		L.push('\t},');
 	}

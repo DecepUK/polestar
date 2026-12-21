@@ -50,7 +50,11 @@ Sparkle.COLORS = {
 ---------------------------------------------------------------------------
 
 local function newRun(c, src)
-	return { c = c, kind = src.kind, later = src.later, xs = {}, ys = {}, cum = {}, n = 0, total = 0 }
+	return {
+		c = c, kind = src.kind, later = src.later,
+		walkLive = src.walkLive, walkGen = src.walkGen, walkAlongOffset = src.walkAlongOffset,
+		xs = {}, ys = {}, cum = {}, n = 0, total = 0,
+	}
 end
 
 local function add(run, x, y)

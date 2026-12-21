@@ -21,8 +21,9 @@ return {
 	["{npc:9017}, {area:1584}: 15, group up"] = "",
 
 	-- Step 2: Pyroguard Emberseer
-	-- {npc:9816} Pyroguard Emberseer · {area:254} Blackrock Mountain · {item:12344} Seal of Ascension
-	["{npc:9816} is a boss in Upper Blackrock Spire, inside {area:254}: a group of up to ten, and someone needs the {item:12344} to open the door. He pays 50 reputation per kill up to 11,999 of 12,000 Honored."] = "{npc:9816} – босс Верхней части Вершины Черной горы, внутри места {area:254}: группа до десяти человек, и кому-то нужна {item:12344}, чтобы открыть дверь. Он дает 50 репутации за убийство до 11 999 из 12 000 уважения.",
+	-- {npc:9816} Pyroguard Emberseer · {area:254} Blackrock Mountain
+	-- was: ["{npc:9816} is a boss in Upper Blackrock Spire, inside {area:254}: a group of up to ten, and someone needs the {item:12344} to open the door. He pays 50 reputation per kill up to 11,999 of 12,000 Honored."] = "{npc:9816} – босс Верхней части Вершины Черной горы, внутри места {area:254}: группа до десяти человек, и кому-то нужна {item:12344}, чтобы открыть дверь. Он дает 50 репутации за убийство до 11 999 из 12 000 уважения."
+	["{npc:9816} is a boss in Upper Blackrock Spire, inside {area:254}: a group of up to ten. He pays 50 reputation per kill up to 11,999 of 12,000 Honored."] = "",
 	-- {npc:9816} Pyroguard Emberseer
 	["{npc:9816}: raid of ten"] = "{npc:9816}: рейд на десятерых",
 
@@ -64,5 +65,6 @@ return {
 	-- ["{npc:12118}, {npc:12259}, {npc:12264} and {npc:12098} are {area:2717} bosses: each drops his hand for the quest."] = "{npc:12118}, {npc:12259}, {npc:12264} и {npc:12098} – боссы рейда {area:2717}: с каждого падает его рука для задания.",
 	-- ["{npc:13278} stands on a small island off the eastern coast of {zone:1447}; swim or walk the shallows out to him. The {faction:749} start out Neutral. Forever's Legacy Diplomat perk increases reputation gains."] = "{npc:13278} стоит на маленьком острове у восточного побережья зоны {zone:1447}; доплывите или дойдите по отмели. {faction:749}: начальная репутация – равнодушие. Бонус наследия Forever «Дипломат» ускоряет рост репутации.",
 	-- ["{npc:9816} in Upper Blackrock Spire drops the {quest:6821}. This needs a raid group."] = "{npc:9816} в верхней части Вершины Черной горы роняет предмет для задания {quest:6821}. Нужна рейдовая группа.",
+	-- ["{npc:9816} is a boss in Upper Blackrock Spire, inside {area:254}: a group of up to ten, and someone needs the {item:12344} to open the door. He pays 50 reputation per kill up to 11,999 of 12,000 Honored."] = "{npc:9816} – босс Верхней части Вершины Черной горы, внутри места {area:254}: группа до десяти человек, и кому-то нужна {item:12344}, чтобы открыть дверь. Он дает 50 репутации за убийство до 11 999 из 12 000 уважения.",
 	-- ["{quest:6823} needs Honored. At Honored, {npc:13278} hands out {item:17333}, used to douse the runes in the {area:2717} that summon {npc:12018}; at Revered, the reusable {item:22754}."] = "{quest:6823}: нужно «Уважение». На уровне «Уважение» {npc:13278} выдает {item:17333} – им гасят руны ({area:2717}), чтобы призвать босса ({npc:12018}); на уровне «Почтение» – многоразовую: {item:22754}.",
 }

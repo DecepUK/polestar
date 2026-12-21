@@ -25,16 +25,35 @@ return {
 	["destroy a tower or bunker banner, 100"] = "ein Banner eines Turms oder Bunkers zerstören, 100",
 	["capture a mine, 100"] = "eine Mine erobern, 100",
 
-	-- Step 3: Dun Baldar
+	-- Step 3: Dun Baldar (Alterac Valley battleground)
+	-- {area:2959} Dun Baldar · {zone:1459} Alterac Valley
+	["{area:2959} ({zone:1459} battleground)"] = "",
 	-- {area:2959} Dun Baldar
 	["Queue at the gate, at any battlemaster or from the battleground screen; you enter at {area:2959} in the north. Before the gates open, take the quests in the town: they are done during the battle."] = "Reihe dich am Tor, bei einem beliebigen Schlachtfeldmeister oder über den Schlachtfeld-Bildschirm in die Warteschlange ein; du betrittst das Schlachtfeld bei {area:2959} im Norden. Nimm vor dem Öffnen der Tore die Quests in der Stadt an: Sie werden während der Schlacht erledigt.",
+	-- {zone:1459} Alterac Valley · {quest:7121} The Quartermaster
+	["Inside the {zone:1459} battleground (queue at any battlemaster or the battleground screen): {quest:7121}, 10"] = "",
+	-- {zone:1459} Alterac Valley
+	["Inside the {zone:1459} battleground"] = "",
+	-- {zone:1459} Alterac Valley · {quest:7223} Armor Scraps
+	["Inside the {zone:1459} battleground (queue at any battlemaster or the battleground screen): 20 {quest:7223}, 100"] = "",
+	-- {zone:1459} Alterac Valley · {quest:7282} Brotherly Love
+	["Inside the {zone:1459} battleground: {quest:7282}, 100"] = "",
+	-- {zone:1459} Alterac Valley · {quest:7301} Fallen Sky Lords
+	["Inside the {zone:1459} battleground: {quest:7301}, 100"] = "",
+	-- {zone:1459} Alterac Valley · {quest:7367} Defusing the Threat
+	["Inside the {zone:1459} battleground: {quest:7367}, 100"] = "",
 
-	-- Step 4: Icewing Cavern
+	-- Step 4: Icewing Cavern (Alterac Valley battleground)
+	-- {area:3058} Icewing Cavern · {zone:1459} Alterac Valley
+	["{area:3058} ({zone:1459} battleground)"] = "",
 	-- {area:3058} Icewing Cavern · {area:2959} Dun Baldar · {item:17849} Stormpike Banner
 	["{area:3058} lies southwest of {area:2959}. The {item:17849} stands at the back of the cave, past the yetis and harpies."] = "{area:3058} liegt südwestlich von {area:2959}. Das {item:17849} steht hinten in der Höhle, hinter den Yetis und Harpyien.",
+	-- {item:17849} Stormpike Banner · {zone:1459} Alterac Valley
+	["{item:17849} (inside the {zone:1459} battleground)"] = "",
 
-	-- Step 5: The battle
-	["The battle"] = "Die Schlacht",
+	-- Step 5: The battle (Alterac Valley battleground)
+	-- {zone:1459} Alterac Valley
+	["The battle ({zone:1459} battleground)"] = "",
 	-- {npc:11946} Drek'Thar · {quest:7223} Armor Scraps · {area:3301} Snowfall Graveyard · {area:2963} Coldtooth Mine · {npc:13154} Commander Louis Philips · {area:2962} Tower Point · {npc:13597} Frostwolf Explosives Expert · {area:2961} Frostwolf Village · {quest:7301} Fallen Sky Lords · {npc:11947} Captain Galvangar
 	["Most of this happens on the way to {npc:11946}. Loot {quest:7223} from Horde players and guards you kill. Assault the {area:3301} or any Horde graveyard, burn a Horde tower (click its banner), and take {area:2963}. {npc:13154} stands at {area:2962}; the {npc:13597} at {area:2961}. {quest:7301} asks you to find where the three wing commanders landed. In Classic every tower, graveyard or mine paid 12 reputation, {npc:11947} 125 and {npc:11946} about 300."] = "Das meiste davon erledigst du auf dem Weg zu {npc:11946}. Plündere {quest:7223} von getöteten Spielern und Wachen der Horde. Greife den {area:3301} oder einen beliebigen Friedhof der Horde an, brenne einen Turm der Horde nieder (klicke sein Banner) und nimm {area:2963} ein. {npc:13154} steht bei {area:2962}, der {npc:13597} bei {area:2961}. {quest:7301} verlangt, dass du findest, wo die drei Flügelkommandanten gelandet sind. In Classic brachte jeder Turm, Friedhof oder jede Mine 12 Ruf, {npc:11947} 125 und {npc:11946} etwa 300.",
 	["assault a graveyard"] = "einen Friedhof angreifen",
@@ -46,15 +65,16 @@ return {
 	-- {npc:13438} Wing Commander Slidore
 	["{npc:13438}'s spot"] = "Position von {npc:13438}",
 
-	-- Step 6: Back in Dun Baldar
-	-- {area:2959} Dun Baldar
-	["Back in {area:2959}"] = "Zurück in {area:2959}",
+	-- Step 6: Back in Dun Baldar (Alterac Valley battleground)
+	-- {area:2959} Dun Baldar · {zone:1459} Alterac Valley
+	["Back in {area:2959} ({zone:1459} battleground)"] = "",
 
 	-- Step 7: Back at the gate
 	["Back at the gate"] = "Zurück am Tor",
 	-- {npc:15351} Alliance Brigadier General · {npc:13841} Lieutenant Haggerdin · {quest:8375} Remember Alterac Valley! · {zone:1459} Alterac Valley
 	["Your first Alterac Valley Marks of Honor go to the {npc:15351} beside {npc:13841}: 150 the first time ({quest:8375}), then 100 for every 3 more. Forever's PvP gear also costs Marks of Honor along with honor: decide what you want before you hand them in. You can carry at most 30 {zone:1459} marks: hand in or spend them before you reach that."] = "Deine ersten Ehrenabzeichen von Alterac Valley gehören dem {npc:15351} neben {npc:13841}: 150 beim ersten Mal ({quest:8375}), danach 100 für je 3 weitere. Auch Forevers PvP-Ausrüstung kostet neben Ehre Ehrenabzeichen: Entscheide dich, was du willst, bevor du sie abgibst. Du kannst höchstens 30 Abzeichen von {zone:1459} tragen: Gib sie ab oder gib sie aus, bevor du das erreichst.",
-	["Alterac Valley Marks of Honor: play games"] = "Ehrenabzeichen von Alterac Valley: Spiele spielen",
+	-- {zone:1459} Alterac Valley
+	["Queue for the {zone:1459} battleground: earn 3 Alterac Valley Marks of Honor"] = "",
 
 	-- Step 8: Stormpike Guard to Friendly
 	-- {faction:730} Stormpike Guard
@@ -106,15 +126,31 @@ return {
 	["{npc:13776}: assault a graveyard, 100"] = "{npc:13776}: einen Friedhof angreifen, 100",
 	["capture a tower or bunker, 100"] = "einen Turm oder Bunker erobern, 100",
 
-	-- Step 15: Frostwolf Village
+	-- Step 15: Frostwolf Village (Alterac Valley battleground)
+	-- {area:2961} Frostwolf Village · {zone:1459} Alterac Valley
+	["{area:2961} ({zone:1459} battleground)"] = "",
 	-- {area:2961} Frostwolf Village
 	["Queue at the gate, at any battlemaster or from the battleground screen; you enter at {area:2961} in the south. Before the gates open, take the quests in the village: they are done during the battle."] = "Reihe dich am Tor, bei einem beliebigen Schlachtfeldmeister oder über den Schlachtfeld-Bildschirm in die Warteschlange ein; du betrittst das Schlachtfeld bei {area:2961} im Süden. Nimm vor dem Öffnen der Tore die Quests im Dorf an: Sie werden während der Schlacht erledigt.",
+	-- {zone:1459} Alterac Valley · {quest:7123} Speak with our Quartermaster
+	["Inside the {zone:1459} battleground (queue at any battlemaster or the battleground screen): {quest:7123}, 10"] = "",
+	-- {zone:1459} Alterac Valley · {item:17422} Armor Scraps
+	["Inside the {zone:1459} battleground (queue at any battlemaster or the battleground screen): 20 {item:17422}, 100"] = "",
+	-- {zone:1459} Alterac Valley · {quest:7281} Brotherly Love
+	["Inside the {zone:1459} battleground: {quest:7281}, 100"] = "",
+	-- {zone:1459} Alterac Valley · {quest:7302} Fallen Sky Lords
+	["Inside the {zone:1459} battleground: {quest:7302}, 100"] = "",
+	-- {zone:1459} Alterac Valley · {quest:7368} Defusing the Threat
+	["Inside the {zone:1459} battleground: {quest:7368}, 100"] = "",
 
-	-- Step 16: Wildpaw Cavern
+	-- Step 16: Wildpaw Cavern (Alterac Valley battleground)
+	-- {area:3337} Wildpaw Cavern · {zone:1459} Alterac Valley
+	["{area:3337} ({zone:1459} battleground)"] = "",
 	-- {area:3337} Wildpaw Cavern · {area:2978} Frostwolf Keep · {item:17850} Frostwolf Banner
 	["{area:3337} lies south of {area:2978}. The {item:17850} stands at the back of the cave, past the gnolls."] = "{area:3337} liegt südlich von {area:2978}. Das {item:17850} steht hinten in der Höhle, hinter den Gnollen.",
+	-- {item:17850} Frostwolf Banner · {zone:1459} Alterac Valley
+	["{item:17850} (inside the {zone:1459} battleground)"] = "",
 
-	-- Step 17: The battle
+	-- Step 17: The battle (Alterac Valley battleground)
 	-- {npc:11948} Vanndar Stormpike · {item:17422} Armor Scraps · {area:3301} Snowfall Graveyard · {area:2957} Irondeep Mine · {npc:13320} Commander Karl Philips · {area:3304} Icewing Bunker · {npc:13598} Stormpike Explosives Expert · {area:2959} Dun Baldar · {quest:7302} Fallen Sky Lords · {npc:11949} Captain Balinda Stonehearth
 	["Most of this happens on the way to {npc:11948}. Loot {item:17422} from Alliance players and guards you kill. Assault the {area:3301} or any Alliance graveyard, burn an Alliance bunker (click its banner), and take {area:2957}. {npc:13320} stands at {area:3304}; the {npc:13598} in {area:2959}. {quest:7302} asks you to find where the three wing commanders landed. In Classic every tower, graveyard or mine paid 12 reputation, {npc:11949} 125 and Vanndar about 300."] = "Das meiste davon erledigst du auf dem Weg zu {npc:11948}. Plündere {item:17422} von getöteten Spielern und Wachen der Allianz. Greife den {area:3301} oder einen beliebigen Friedhof der Allianz an, brenne einen Bunker der Allianz nieder (klicke sein Banner) und nimm {area:2957} ein. {npc:13320} steht bei {area:3304}, der {npc:13598} in {area:2959}. {quest:7302} verlangt, dass du findest, wo die drei Flügelkommandanten gelandet sind. In Classic brachte jeder Turm, Friedhof oder jede Mine 12 Ruf, {npc:11949} 125 und Vanndar etwa 300.",
 	-- {area:3305} Stonehearth Bunker
@@ -126,9 +162,9 @@ return {
 	-- {npc:13181} Wing Commander Mulverick
 	["{npc:13181}'s spot"] = "Position von {npc:13181}",
 
-	-- Step 18: Back in Frostwolf Village
-	-- {area:2961} Frostwolf Village
-	["Back in {area:2961}"] = "Zurück in {area:2961}",
+	-- Step 18: Back in Frostwolf Village (Alterac Valley battleground)
+	-- {area:2961} Frostwolf Village · {zone:1459} Alterac Valley
+	["Back in {area:2961} ({zone:1459} battleground)"] = "",
 
 	-- Step 19: Back at the gate
 	-- {npc:15350} Horde Warbringer · {quest:8369} Invaders of Alterac Valley · {zone:1459} Alterac Valley
@@ -171,12 +207,16 @@ return {
 	["{npc:13219}: Exalted rewards"] = "{npc:13219}: Belohnungen für Ehrfürchtig",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
+	-- ["Alterac Valley Marks of Honor: play games"] = "Ehrenabzeichen von Alterac Valley: Spiele spielen",
+	-- ["Back in {area:2959}"] = "Zurück in {area:2959}",
+	-- ["Back in {area:2961}"] = "Zurück in {area:2961}",
 	-- ["Exalted with the {faction:729} earns a Legacy Point."] = "Ehrfürchtig beim {faction:729} bringt einen Vermächtnispunkt.",
 	-- ["Exalted with the {faction:730} earns a Legacy Point."] = "Ehrfürchtig bei der {faction:730} bringt einen Vermächtnispunkt.",
 	-- ["Full games that kill {npc:11946} after the towers fall pay the most."] = "Volle Partien, in denen {npc:11946} nach dem Fall der Türme getötet wird, bringen am meisten.",
 	-- ["Full games that kill {npc:11948} after the towers fall pay the most."] = "Volle Partien, in denen {npc:11948} nach dem Fall der Türme getötet wird, bringen am meisten.",
 	-- ["Keep winning {zone:1459}. More Booty! ({npc:13176}), {item:17306} for {npc:13236} (it summons {npc:13256}) and Alterac Ram Hides for the {npc:13441} all repeat."] = "Gewinn weiter im {zone:1459}. Mehr Beute! ({npc:13176}), {item:17306} für {npc:13236} (es beschwört {npc:13256}) und Alteracwidderbälge für {npc:13441} sind alle wiederholbar.",
 	-- ["Keep winning {zone:1459}. More {quest:7223} ({npc:13257}), Storm Crystals for {npc:13442} (they summon {npc:13419}) and Frostwolf Hides for the {npc:13577} all repeat."] = "Gewinn weiter im {zone:1459}. Weitere {quest:7223} ({npc:13257}), Sturmkristalle für {npc:13442} (sie beschwören {npc:13419}) und Frostwolfbälge für den {npc:13577} sind alle wiederholbar.",
+	-- ["The battle"] = "Die Schlacht",
 	-- ["The {faction:729} holds {area:2978} in the south of {zone:1459}. Destroying towers, taking graveyards and mines, and killing captains and generals all pay reputation to the whole team. Loot {item:17422} from fallen enemies for {npc:13176}. Forever's Legacy Diplomat perk increases reputation gains."] = "Der {faction:729} hält {area:2978} im Süden des {zone:1459}. Türme zerstören, Friedhöfe und Minen einnehmen sowie Hauptmänner und Generäle töten bringt dem ganzen Team Ruf. Plündere {item:17422} von gefallenen Gegnern für {npc:13176}. Forevers Vermächtnis-Vorteil „Diplomat“ erhöht den Rufgewinn.",
 	-- ["The {faction:730} holds {area:2959} in the north of {zone:1459}. Destroying towers, taking graveyards and mines, and killing captains and generals all pay reputation to the whole team. Loot {quest:7223} from fallen enemies for {npc:13257}. Forever's Legacy Diplomat perk increases reputation gains."] = "Die {faction:730} hält {area:2959} im Norden des {zone:1459}. Türme zerstören, Friedhöfe und Minen einnehmen sowie Hauptmänner und Generäle töten bringt dem ganzen Team Ruf. Plündere {quest:7223} von gefallenen Gegnern für {npc:13257}. Forevers Vermächtnis-Vorteil „Diplomat“ erhöht den Rufgewinn.",
 	-- ["{faction:729} to Exalted"] = "{faction:729} auf Ehrfürchtig",

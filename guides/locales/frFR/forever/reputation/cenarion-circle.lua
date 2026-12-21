@@ -165,30 +165,31 @@ return {
 	["Optional: {quest:1123}'s chain pays 525 Cenarion reputation over seven quests of level 55 to 57, full at 60. {npc:10881} sends you to {npc:5769} on {area:1639}, who sends you to {quest:1123} in {area:2361}, {zone:1450}."] = "Facultatif : la suite de {quest:1123} rapporte 525 de réputation cénarienne en sept quêtes de niveau 55 à 57, entières au niveau 60. {npc:10881} vous envoie auprès de l'{npc:5769} sur {area:1639}, qui vous envoie auprès de {quest:1123} à {area:2361}, {zone:1450}.",
 
 	-- Step 24: The New Frontier, Darnassus
-	-- {quest:6762} Rabine Saturna · {npc:10878} Herald Moonstalker · {npc:3516} Arch Druid Fandral Staghelm · {npc:4217} Mathrengyl Bearwalker · {area:2361} Nighthaven · {zone:1450} Moonglade
-	["Optional: {quest:6762}'s chain pays 525 Cenarion reputation over seven quests of level 55 to 57, full at 60. {npc:10878} sends you to {npc:3516}, who sends you to {npc:4217}, who sends you to {quest:6762} in {area:2361}, {zone:1450}."] = "Facultatif : la suite de {quest:6762} rapporte 525 de réputation cénarienne en sept quêtes de niveau 55 à 57, entières au niveau 60. {npc:10878} vous envoie auprès de l'{npc:3516}, qui vous envoie auprès de {npc:4217}, qui vous envoie auprès de {quest:6762} à {area:2361}, {zone:1450}.",
+	-- {quest:1123} Rabine Saturna · {npc:10878} Herald Moonstalker · {npc:3516} Arch Druid Fandral Staghelm · {npc:4217} Mathrengyl Bearwalker · {area:2361} Nighthaven · {zone:1450} Moonglade
+	-- was: ["Optional: {quest:6762}'s chain pays 525 Cenarion reputation over seven quests of level 55 to 57, full at 60. {npc:10878} sends you to {npc:3516}, who sends you to {npc:4217}, who sends you to {quest:6762} in {area:2361}, {zone:1450}."] = "Facultatif : la suite de {quest:6762} rapporte 525 de réputation cénarienne en sept quêtes de niveau 55 à 57, entières au niveau 60. {npc:10878} vous envoie auprès de l'{npc:3516}, qui vous envoie auprès de {npc:4217}, qui vous envoie auprès de {quest:6762} à {area:2361}, {zone:1450}."
+	["Optional: {quest:1123}'s chain pays 525 Cenarion reputation over seven quests of level 55 to 57, full at 60. {npc:10878} sends you to {npc:3516}, who sends you to {npc:4217}, who sends you to {quest:1123} in {area:2361}, {zone:1450}."] = "",
 
-	-- Step 25: Rabine Saturna
+	-- Step 29: Rabine Saturna
 	-- {quest:1123} Rabine Saturna · {area:2361} Nighthaven · {npc:13220} Layo Starstrike · {area:3077} Valor's Rest · {zone:1451} Silithus
 	["{quest:1123} lives in {area:2361}. She sends you to {npc:13220} at {area:3077}, the camp in the north-east corner of {zone:1451}."] = "{quest:1123} vit à {area:2361}. Elle vous envoie auprès de {npc:13220} à {area:3077}, le camp dans le coin nord-est de {zone:1451}.",
 
-	-- Step 26: Southwind Village
+	-- Step 30: Southwind Village
 	-- {area:2738} Southwind Village · {area:3425} Cenarion Hold · {object:178553} Hive'Ashi Pod
 	-- plural, as words: Tortured Druids = {npc:12178} Tortured Druid
 	["The Tortured Druids and Sentinels roam the ruins of {area:2738}, south-east of {area:3425}; the {object:178553} sits on the top floor of its wasp-circled tower."] = "Les Druides torturés et les Sentinelles errent dans les ruines de {area:2738}, au sud-est de {area:3425} ; la {object:178553} se trouve au dernier étage de sa tour entourée de guêpes.",
 
-	-- Step 27: Umber in Nighthaven
+	-- Step 31: Umber in Nighthaven
 	-- {npc:11939} Umber · {area:2361} Nighthaven
 	["{npc:11939} in {area:2361}"] = "{npc:11939} à {area:2361}",
 
-	-- Step 28: Quests elsewhere
+	-- Step 32: Quests elsewhere
 	["Quests elsewhere"] = "Quêtes ailleurs",
 	-- {faction:609} Cenarion Circle · {zone:1414} Kalimdor · {npc:10739} Mulgris Deepriver · {zone:1422} Western Plaguelands · {area:2100} Maraudon · {quest:1123} Rabine Saturna · {item:18501} Felvine Shard · {area:2577} Dire Maul
 	["The {faction:609}'s other quests are spread over {zone:1414} and the Plaguelands. Forever pays them in full at any level: The Wildlife Suffers Too ({npc:10739}, {zone:1422}, levels 54 and 56) 75 and 75, Corruption of Earth and Seed ({area:2100}, level 51) 150. Shards of the Felvine ({quest:1123}, level 60, the {item:18501} from Alzzin in {area:2577}) pays 150 and its Reliquary 100 at any level."] = "Les autres quêtes du {faction:609} sont réparties sur {zone:1414} et les Maleterres. Forever les paie en entier à tout niveau : La faune et la flore souffrent aussi ({npc:10739}, {zone:1422}, niveaux 54 et 56) 75 et 75, Corruption de la terre et de la graine ({area:2100}, niveau 51) 150. Fragment de la Gangrevigne ({quest:1123}, niveau 60, le {item:18501} d'Alzzin dans {area:2577}) rapporte 150 et son Reliquaire 100 à n'importe quel niveau.",
-	-- {zone:1422} Western Plaguelands · {area:2100} Maraudon
-	["Do the {zone:1422} and {area:2100} quests while you level; at 60 they may pay a fraction."] = "Faites les quêtes de {zone:1422} et de {area:2100} pendant que vous montez de niveau ; au niveau 60, elles ne rapportent peut-être qu'une fraction.",
+	-- {zone:1422} Western Plaguelands · {area:2100} Maraudon · {area:2577} Dire Maul · {faction:609} Cenarion Circle
+	["The {zone:1422}, {area:2100} and {area:2577} quests all pay full {faction:609} reputation at any level in Forever."] = "",
 
-	-- Step 29: Encrypted Twilight Texts to Revered
+	-- Step 33: Encrypted Twilight Texts to Revered
 	-- {quest:8319} Encrypted Twilight Texts
 	["{quest:8319} to Revered"] = "{quest:8319} jusqu'à Révéré",
 	-- {npc:15306} Bor Wildmane · {quest:8319} Encrypted Twilight Texts · {npc:14479} Twilight Lord Everun · {item:20733} Formula: Enchant Cloak - Greater Nature Resistance · {item:22773} Pattern: Sylvan Crown
@@ -196,7 +197,7 @@ return {
 	-- {npc:15306} Bor Wildmane
 	["{npc:15306}: 10 texts, 100"] = "{npc:15306} : 10 textes, 100",
 
-	-- Step 30: Field Duty, level 60
+	-- Step 34: Field Duty, level 60
 	-- {quest:8507} Field Duty
 	["{quest:8507}, level 60"] = "{quest:8507}, niveau 60",
 	-- {npc:15540} Windcaller Kaldon · {area:3425} Cenarion Hold · {quest:8507} Field Duty · {npc:15440} Captain Blackanvil · {area:2743} Hive'Zora · {npc:15612} Krug Skullsplit · {area:2744} Hive'Regal · {item:20809} Tactical Assignment · {item:7936} Ornate Mithril Boots · {npc:15542} Twilight Marauder · {quest:9338} Allegiance to Cenarion Circle
@@ -207,7 +208,7 @@ return {
 	-- {quest:8800} Cenarion Battlegear · {npc:15176} Vargus
 	["{quest:8800}: {npc:15176}'s badge gear"] = "{quest:8800} : l'équipement à insignes de {npc:15176}",
 
-	-- Step 31: Templars and the Abyssal Council
+	-- Step 35: Templars and the Abyssal Council
 	["Templars and the Abyssal Council"] = "Templiers et Conseil abyssal",
 	-- {object:180456} Lesser Wind Stone · {item:20513} Abyssal Crest · {quest:8361} Abyssal Contacts · {npc:15270} Huum Wildmane · {quest:8331} Aurel Goldleaf · {item:14344} Large Brilliant Shard · {object:180461} Wind Stone · {item:20514} Abyssal Signet
 	["Wearing a full set of Twilight Trappings (cultist Cowl, Mantle and Robe, about 8%, 8% and 6% per cultist) lets you use a {object:180456}: two stand in each of the three western camps. A random Abyssal Templar appears: a level 60 elite for 1 to 3 players, 5 reputation until the top of Honored and an {item:20513} 93% of the time. The summon uses up the set (and later the medallion and ring too), and if the elemental gets away they are gone: summon only when you can win. {quest:8361} pays 100 for the first crest; after that Bor takes 3 crests for 50. From Friendly, {npc:15270} sends you to {quest:8331}: 3 crests and a {item:14344} buy the Medallion of Station that, worn with a set, opens the larger {object:180461} for a Duke (level 62 elite, group of 5; 25 reputation, {item:20514} 85%)."] = "Porter une tenue du crépuscule complète (capuche, mantelet et robe de sectateur, environ 8 %, 8 % et 6 % par sectateur) permet d'utiliser une {object:180456} : il y en a deux dans chacun des trois camps de l'ouest. Un Templier abyssal aléatoire apparaît : un élite de niveau 60 pour 1 à 3 joueurs, 5 de réputation jusqu'au sommet d'Honoré et un {item:20513} 93 % du temps. L'invocation consomme la tenue (et plus tard aussi le médaillon et l'anneau), et si l'élémentaire s'échappe, ils sont perdus : n'invoquez que si vous pouvez gagner. {quest:8361} rapporte 100 pour le premier blason ; ensuite, Bor prend 3 blasons contre 50. Dès Amical, {npc:15270} vous envoie à {quest:8331} : 3 blasons et un {item:14344} achètent le Médaillon de statut qui, porté avec une tenue, ouvre la {object:180461}, plus grande, pour un Duc (élite de niveau 62, groupe de 5 ; 25 de réputation, {item:20514} à 85 %).",
@@ -220,7 +221,7 @@ return {
 	-- {item:20514} Abyssal Signet
 	["{item:20514}: Duke, group of 5"] = "{item:20514} : Duc, groupe de 5",
 
-	-- Step 32: Signets and scepters to Exalted
+	-- Step 36: Signets and scepters to Exalted
 	["Signets and scepters to Exalted"] = "Chevalières et sceptres jusqu'à Exalté",
 	-- {quest:8363} Abyssal Signets · {npc:15282} Aurel Goldleaf · {item:20515} Abyssal Scepter · {quest:9248} A Humble Offering · {quest:8343} Goldleaf's Discovery · {quest:8341} Lords of the Council · {object:180466} Greater Wind Stone · {item:22252} Satchel of Cenarius · {item:22660} Gaea's Embrace · {item:22756} Sylvan Vest · {npc:15176} Vargus
 	-- plural, as words: Large Brilliant Shards = {item:14344} Large Brilliant Shard
@@ -237,13 +238,13 @@ return {
 	-- {quest:8364} Abyssal Scepters
 	["3 {quest:8364}: 150, Revered"] = "3 {quest:8364} : 150, Révéré",
 
-	-- Step 33: The Ruins of Ahn'Qiraj, when they open
+	-- Step 37: The Ruins of Ahn'Qiraj, when they open
 	-- {area:3454} Ruins of Ahn'Qiraj
 	["The {area:3454}, when they open"] = "Les {area:3454}, à leur ouverture",
 	-- {area:2737} Scarab Wall · {zone:1451} Silithus · {quest:8791} The Fall of Ossirian · {npc:15185} Brood of Nozdormu · {npc:15498} Windcaller Yessendra · {npc:15500} Keyl Swiftclaw · {npc:15499} Warden Haro · {npc:16091} Dirk Thunderwood · {quest:9023} The Perfect Poison · {item:22217} Kurinnaxx's Venom Sac · {area:19} Zul'Gurub · {npc:15471} Lieutenant General Andorov · {item:22219} Plans: Jagged Obsidian Shield · {item:22191} Obsidian Mail Tunic
 	["A 20-player raid behind the {area:2737} in the far south-west of {zone:1451}. A full clear is about 1,600 Cenarion reputation: the trash 3 each until 20,999 of 21,000 Revered, Kurinnaxx, Moam, Buru and Ayamiss 150 each and Ossirian 300, to Exalted. Ossirian's head starts {quest:8791} (200 here and 200 {npc:15185}). Their drops buy the ring (Honored), cloak (Revered) and weapon (Exalted) quests of {npc:15498}, {npc:15500} and {npc:15499} in the Hold, 100 reputation each. {npc:16091} in the Hold pays 100 once for {quest:9023}: {item:22217} from here and Venoxis's from {area:19}. {npc:15471} sells {item:22219} (Revered, 5g) and {item:22191} (Exalted, 8g) inside."] = "Un raid à 20 joueurs derrière le {area:2737}, à l'extrême sud-ouest de {zone:1451}. Un nettoyage complet rapporte environ 1 600 de réputation cénarienne : les monstres ordinaires 3 chacun jusqu'à 20 999 sur 21 000 de Révéré, Kurinnaxx, Moam, Buru et Ayamiss 150 chacun et Ossirian 300, jusqu'à Exalté. La tête d'Ossirian lance {quest:8791} (200 ici et 200 {npc:15185}). Leurs butins achètent les quêtes d'anneau (Honoré), de cape (Révéré) et d'arme (Exalté) de {npc:15498}, {npc:15500} et {npc:15499} au Fort, 100 de réputation chacune. {npc:16091}, au Fort, paie 100 une fois pour {quest:9023} : la {item:22217} d'ici et celle de Venoxis à {area:19}. Le {npc:15471} vend les {item:22219} (Révéré, 5 po) et la {item:22191} (Exalté, 8 po) à l'intérieur.",
 
-	-- Step 34: Venoxis's Venom Sac, Zul'Gurub
+	-- Step 38: Venoxis's Venom Sac, Zul'Gurub
 	-- {quest:9023} The Perfect Poison · {npc:14507} High Priest Venoxis · {area:19} Zul'Gurub · {zone:1434} Stranglethorn Vale
 	["Optional, for {quest:9023}: {npc:14507} is the first boss of {area:19}, a 20-player raid in north-east {zone:1434}."] = "Facultatif, pour {quest:9023} : le {npc:14507} est le premier boss de {area:19}, un raid à 20 joueurs au nord-est de {zone:1434}.",
 	-- {item:22216} Venoxis's Venom Sac
@@ -251,6 +252,7 @@ return {
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Abyssal Crests, Abyssal Signets and Abyssal Scepters are repeatable at {npc:15306} once their opening quests are done."] = "Les blasons abyssaux, Les chevalières abyssales et Les sceptres abyssaux se répètent auprès de {npc:15306} une fois leurs quêtes d'ouverture terminées.",
+	-- ["Do the {zone:1422} and {area:2100} quests while you level; at 60 they may pay a fraction."] = "Faites les quêtes de {zone:1422} et de {area:2100} pendant que vous montez de niveau ; au niveau 60, elles ne rapportent peut-être qu'une fraction.",
 	-- ["Encrypted Twilight Texts repeats: {npc:15306} takes more texts again and again. The cultist camps are the place to farm them."] = "Les textes du crépuscule cryptés se répète : {npc:15306} reprend des textes encore et encore. Les camps de sectateurs sont l'endroit où les farmer.",
 	-- ["Encrypted Twilight Texts to Friendly"] = "Les textes du crépuscule cryptés jusqu'à Amical",
 	-- ["From here on, the {area:3454} raid and the Abyssal Council turn-ins (crests, signets, scepters) carry most of the reputation."] = "À partir d'ici, le raid {area:3454} et les remises du Conseil abyssal (blasons, chevalières, sceptres) apportent l'essentiel de la réputation.",
@@ -258,6 +260,7 @@ return {
 	-- ["Keep running the {area:3454} and turning in Abyssal Council insignia until Exalted."] = "Continuez les {area:3454} et les remises d'insignes du Conseil abyssal jusqu'à Exalté.",
 	-- ["Optional, 100 reputation once: {quest:9419}. Your side's camp sits by a hive: {npc:17080}'s by {area:2743} (Alliance), {npc:17079}'s by {area:2744} (Horde). Silithyst rises from glowing geysers around the desert: walk through one, carry the Silithyst to your camp's Silithyst Extractor, then talk to the camp's leader. It is a world PvP objective: players of the other side can take it from you."] = "Facultatif, 100 de réputation une fois : {quest:9419}. Le camp de votre faction se trouve près d'une ruche : celui du {npc:17080} près de {area:2743} (Alliance), celui du {npc:17079} près de {area:2744} (Horde). Le silithyste jaillit de geysers lumineux dans tout le désert : traversez-en un, portez le silithyste jusqu'à l'extracteur de silithyste de votre camp, puis parlez au chef du camp. C'est un objectif JcJ sauvage : les joueurs de l'autre faction peuvent vous le prendre.",
 	-- ["Optional, and needed only for the Dredge quests later: {npc:15188} sends you to {zone:1451} with {quest:8275}, a 10-reputation letter. Skip it if you are already in {zone:1451}."] = "Facultatif, et utile seulement pour les quêtes des térébrants plus tard : {npc:15188} vous envoie à {zone:1451} avec {quest:8275}, une lettre à 10 de réputation. Passez-la si vous êtes déjà à {zone:1451}.",
+	-- ["Optional: {quest:6762}'s chain pays 525 Cenarion reputation over seven quests of level 55 to 57, full at 60. {npc:10878} sends you to {npc:3516}, who sends you to {npc:4217}, who sends you to {quest:6762} in {area:2361}, {zone:1450}."] = "Facultatif : la suite de {quest:6762} rapporte 525 de réputation cénarienne en sept quêtes de niveau 55 à 57, entières au niveau 60. {npc:10878} vous envoie auprès de l'{npc:3516}, qui vous envoie auprès de {npc:4217}, qui vous envoie auprès de {quest:6762} à {area:2361}, {zone:1450}.",
 	-- ["Silithyst"] = "Silithyste",
 	-- ["The dwarves' camp in the south of {zone:1451}. Talk {npc:15171} and {npc:15170} through their whole stories for {quest:8304}. {item:20379} lies on the mountain south-east of the camp. {npc:15196} lives up the trail east of the camp: an elite, and his {spell:10101} can throw you off the cliff."] = "Le camp des nains au sud de {zone:1451}. Écoutez {npc:15171} et {npc:15170} raconter toute leur histoire pour {quest:8304}. La {item:20379} se trouve sur la montagne au sud-est du camp. {npc:15196} vit en haut du sentier à l'est du camp : un élite, et son {spell:10101} peut vous projeter du haut de la falaise.",
 	-- ["Twilight's Hammer cultists hold the camps in western {zone:1451}. {quest:8320} and Stonecallers mix here; any cultist can drop an {item:20404}. Every cultist kill also counts toward the {faction:609}. The Geolords count for {quest:8320} only if you are 60 and took it."] = "Les sectateurs du Marteau du crépuscule tiennent les camps de l'ouest de {zone:1451}. {quest:8320} et Invocateurs des pierres s'y mêlent ; tout sectateur peut laisser un {item:20404}. Chaque sectateur tué compte aussi pour le {faction:609}. Les Géoseigneurs ne comptent pour {quest:8320} que si vous êtes niveau 60 et avez pris la quête.",

@@ -17,6 +17,9 @@ const { loadData } = require('../tools/lib/dsl/data');
 const { DATA } = require('../tools/lib/paths');
 
 const skip = needs('quests.json', 'npcs.json', 'objects.json');
+// CI's public data omits private recorded patrol points (and professions.json), so Harbinger Balthazad's multi-spot
+// patrol height test runs on release data only.
+const hasReleaseData = !needs('quests.json', 'npcs.json', 'objects.json', 'professions.json');
 
 const CASES = [
 	{
@@ -40,6 +43,13 @@ const CASES = [
 		mouth: { map: 1426, x: 26.93, y: 80.03 }, // marked in game (PR #16)
 		tip: /inside the troll cave/,
 	})),
+	{
+		// Meta (#3996): the arrow led onto Dreadmaul Rock above Krom'Grul, who stands inside its caves.
+		guide: 'forever/horde/50-60/04-azshara.guide',
+		target: (g) => g.t === 'collect' && g.item === 11058, // Sha'ni's Nose-Ring, from Krom'Grul
+		mouth: { map: 1428, x: 82.7, y: 38.9 }, // where the reporter went in, read with /polestar where
+		tip: /caves and mine tunnels of Dreadmaul Rock/,
+	},
 	{
 		// Onrevax (#392): the Whispering Elixir bottles are in the basement under Shadowvale's ruined house.
 		guide: 'forever/horde/undead/01-tirisfal-glades.guide',
@@ -96,6 +106,14 @@ const CASES = [
 		target: (g) => g.t === 'kill' && g.npc === 2269 && g.quest === 539, // Hillsbrad Miner, the mine step's first kill
 		mouth: { map: 1424, x: 27.6, y: 59.6 }, // the mine's south-west mouth
 		tip: /inside the Azurelode Mine, below the hill: go in at its mouth/,
+	},
+	{
+		// ian-hawke1900 (#6813), Noah (#6837): with the Deadwood camps done, the arrow went straight for the Barkskin
+		// Matriarch and left them on the Cradle of Tranquility, about 260 yards above her floor in Deadwood Den.
+		guide: 'forever/50-60/mount-hyjal.guide',
+		target: (g) => g.t === 'accept' && g.quest === 91698, // Barkskin Breakout, from the Barkskin Matriarch
+		mouth: { map: 2482, x: 24.1, y: 63.7 }, // the walking grid: Malorne's Retreat's floor runs under the den's roof here
+		tip: /inside Deadwood Den, deep under the Cradle of Tranquility: go in at its mouth/,
 	},
 ];
 
@@ -182,7 +200,7 @@ const SPOTS = [
 	{
 		// gidi_ (#4352): the Incendosaurs' camps are in the tunnels under Searing Gorge, their centres 19 to 26 yd from
 		// the nearest spawn: each takes the nearest within its own radius.
-		guide: 'forever/horde/40-50/04-tanaris.guide',
+		guide: 'forever/horde/40-50/05-the-hinterlands.guide',
 		target: (g) => g.t === 'kill' && g.npc === 9318,
 		z: [136.1, 151.4, 166.3, 168.1],
 	},
@@ -190,18 +208,22 @@ const SPOTS = [
 		// gidi_ (#4363): Harbinger Balthazad walks round the Undercity's Trade Quarter; his spots take his one spawn's
 		// height, not the ruins' above, and his point the floor players stand on there (a goal-heights.json record: the
 		// spawn's -57.1 falls between the point's two floors, -62 and -52).
-		guide: 'forever/horde/50-60/01-un-goro-crater.guide',
+		guide: 'forever/horde/50-60/04-azshara.guide',
 		target: (g) => g.t === 'accept' && g.npc === 10879,
 		z: [-57.1, -57.1, -57.1],
 		point: -62,
+		releaseOnly: true,
 	},
 ];
 
 for (const c of SPOTS) {
-	test(`${c.guide}: every spawn spot of the goal carries its floor's height (${c.z.join(', ')})`, { skip }, () => {
+	const spotSkip = skip || (c.releaseOnly && !hasReleaseData && 'release data only: public data lacks Harbinger Balthazad patrol points');
+	test(`${c.guide}: every spawn spot of the goal carries its floor's height (${c.z.join(', ')})`, { skip: spotSkip }, () => {
 		const goal = compiled(c.guide).steps.flatMap((step) => step.goals).find(c.target);
 		assert.ok(goal, 'the target goal is in the guide');
-		assert.deepEqual((goal.spots || []).map((s) => s.z), c.z, JSON.stringify(goal.spots));
+		// Compare sorted heights so the tour's approach direction (north-to-south vs south-to-north) does not fail the floor-height check.
+		const sorted = (arr) => [...arr].sort((a, b) => a - b);
+		assert.deepEqual(sorted((goal.spots || []).map((s) => s.z)), sorted(c.z), JSON.stringify(goal.spots));
 		if (c.point !== undefined) assert.equal(goal.z, c.point, JSON.stringify(goal));
 	});
 }

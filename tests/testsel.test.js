@@ -109,3 +109,10 @@ test('CLI validates job counts and still runs tests with valid or default jobs',
 		});
 	}
 });
+
+test('addon changes still exercise all parts of both split suites', () => {
+	const { files } = picked(['addon/Polestar/Core/Core.lua']);
+	for (const pattern of ['tests/skin-audit*.test.js', 'tests/playtest-cli-*.test.js']) {
+		for (const file of require('node:fs').globSync(pattern)) assert.ok(files.includes(file), file);
+	}
+});

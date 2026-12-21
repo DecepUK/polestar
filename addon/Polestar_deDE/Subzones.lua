@@ -8,12 +8,15 @@
 local N = Polestar and Polestar.Names
 if not (N and N.AddChunk) then return end
 local function R(kind, lo, hi, text) N.AddChunk("deDE", kind, lo, hi, text) end
-R("subzone", 11811, 20292, [[
+R("subzone", 11810, 20270, [[
 
+11810	Die Todesminen
 11811	Die Todesminen
 11812	Die Todesminen
 11813	Die Todesminen
+11814	Die Todesminen
 11815	Die Todesminen
+11816	Die Todesminen
 11817	Die Todesminen
 11818	Die Todesminen
 12803	Zugdepot
@@ -96,13 +99,18 @@ R("subzone", 11811, 20292, [[
 18155	Taverne Zur Galgenschlinge
 18157	Schattengrab
 18158	Schattengrab
+18161	Schattengrab
 18162	Schattengrab
+18163	Schattengrab
 18197	Gruft der Familie Agamand
 18198	Gruft der Familie Agamand
 18199	Gruft der Familie Agamand
 18200	Gruft der Familie Agamand
 18201	Gruft der Familie Agamand
 18202	Gruft der Familie Agamand
+18203	Gruft der Familie Agamand
+18204	Gruft der Familie Agamand
+18205	Gruft der Familie Agamand
 18207	Gruft der Familie Agamand
 18209	Nachtwebergrund
 18210	Nachtwebergrund
@@ -502,17 +510,19 @@ R("subzone", 11811, 20292, [[
 20254	Burg Menethil
 20269	Ironbeards Grabmal
 20270	Ironbeards Grabmal
+]])
+R("subzone", 20271, 31840, [[
+
 20271	Ironbeards Grabmal
 20272	Ironbeards Grabmal
 20273	Ironbeards Grabmal
 20274	Ironbeards Grabmal
+20275	Ironbeards Grabmal
 20276	Ironbeards Grabmal
+20277	Ironbeards Grabmal
 20278	Ironbeards Grabmal
 20291	Nördliche Bankenhalle
 20292	Südliche Bankenhalle
-]])
-R("subzone", 20293, 31853, [[
-
 20293	Die versiegelte Halle
 20296	Grabung eins
 20297	Grabung eins
@@ -521,6 +531,7 @@ R("subzone", 20293, 31853, [[
 20301	Nördliche Bankenhalle
 20302	Südliche Bankenhalle
 20303	Halle der Bewahrer
+20304	Halle der Bewahrer
 20306	Die Staubspeiergrotte
 20307	Die Staubspeiergrotte
 20308	Die Staubspeiergrotte
@@ -1002,6 +1013,9 @@ R("subzone", 20293, 31853, [[
 31834	Schreckensfels
 31837	Schreckensfels
 31840	Schreckensfels
+]])
+R("subzone", 31842, 33811, [[
+
 31842	Schreckensfels
 31843	Schreckensfels
 31844	Schreckensfels
@@ -1013,9 +1027,6 @@ R("subzone", 20293, 31853, [[
 31850	Schreckensfels
 31851	Schreckensfels
 31853	Schreckensfels
-]])
-R("subzone", 31854, 33827, [[
-
 31854	Schreckensfels
 31855	Schreckensfels
 31856	Schreckensfels
@@ -1091,6 +1102,7 @@ R("subzone", 31854, 33827, [[
 32663	Seenhain
 32664	Seenhain
 32665	Seenhain
+32666	Seenhain
 32667	Seenhain
 32669	Renders Fels
 32672	Renders Fels
@@ -1140,6 +1152,7 @@ R("subzone", 31854, 33827, [[
 32745	Der Kessel
 32747	Ödland
 32748	Ödland
+32754	Echomokhöhle
 32757	Splittersteintal
 32760	Splittersteintal
 32763	Splittersteintal
@@ -1232,6 +1245,7 @@ R("subzone", 31854, 33827, [[
 32945	Die Faldirbucht
 32951	Burg Stromgarde
 32952	Burg Stromgarde
+32955	Burg Stromgarde
 32956	Burg Stromgarde
 32957	Burg Stromgarde
 32963	Ravenholdt-Anwesen
@@ -1242,6 +1256,7 @@ R("subzone", 31854, 33827, [[
 32973	Growlesshöhle
 33009	Das Grabmal
 33010	Das Grabmal
+33013	Das Grabmal
 33014	Das Grabmal
 33015	Das Grabmal
 33020	Federbarts Hütte
@@ -1484,6 +1499,7 @@ R("subzone", 31854, 33827, [[
 33558	Die Flüsternde Schlucht
 33575	Das Tiefgewölbe
 33576	Das Tiefgewölbe
+33579	Das Tiefgewölbe
 33580	Das Tiefgewölbe
 33581	Das Tiefgewölbe
 33584	Die Scharlachrote Basilika
@@ -1500,6 +1516,9 @@ R("subzone", 31854, 33827, [[
 33809	Burg Mardenholde
 33810	Burg Mardenholde
 33811	Burg Mardenholde
+]])
+R("subzone", 33812, 141181, [[
+
 33812	Burg Mardenholde
 33813	Burg Mardenholde
 33814	Burg Mardenholde
@@ -1516,9 +1535,6 @@ R("subzone", 31854, 33827, [[
 33825	Burg Mardenholde
 33826	Burg Mardenholde
 33827	Burg Mardenholde
-]])
-R("subzone", 33828, 141210, [[
-
 33828	Burg Mardenholde
 33830	Die Weinende Höhle
 33831	Die Weinende Höhle
@@ -1581,6 +1597,7 @@ R("subzone", 33828, 141210, [[
 34272	Tempel des Mondes
 34277	Die Tempelgärten
 34278	Die Tempelgärten
+34286	Die Terrasse der Handwerker
 34292	Die Terrasse der Handwerker
 34293	Die Terrasse der Handwerker
 34294	Die Terrasse der Handwerker
@@ -1603,6 +1620,7 @@ R("subzone", 33828, 141210, [[
 34359	Die Terrasse der Handwerker
 34361	Die Terrasse der Handwerker
 34362	Die Terrasse der Handwerker
+34364	Die Terrasse der Handwerker
 34365	Die Terrasse der Handwerker
 34367	Die Terrasse der Handwerker
 34368	Die Terrasse der Handwerker
@@ -1614,6 +1632,8 @@ R("subzone", 33828, 141210, [[
 34380	Die Terrasse der Händler
 34385	Die Terrasse der Händler
 34387	Die Terrasse der Händler
+34388	Die Terrasse der Händler
+34389	Die Terrasse der Händler
 34394	Die Terrasse der Händler
 34395	Die Terrasse der Händler
 34399	Die Enklave des Cenarius
@@ -1624,6 +1644,7 @@ R("subzone", 33828, 141210, [[
 34405	Die Enklave des Cenarius
 34406	Die Enklave des Cenarius
 34408	Die Enklave des Cenarius
+34409	Die Enklave des Cenarius
 34591	Waldpfotenbau
 34592	Waldpfotenbau
 34609	Steinschlagklamm
@@ -1774,6 +1795,7 @@ R("subzone", 33828, 141210, [[
 44787	Halle der Muße
 45535	Das Tribunal der Zeitalter
 46734	Holzschlundfeste
+46736	Shalzarus Unterschlupf
 47247	Nefarians Unterschlupf
 47248	Nefarians Unterschlupf
 52850	Die Türme der Rohashi
@@ -1992,10 +2014,14 @@ R("subzone", 33828, 141210, [[
 141169	Die Abwasserkanäle
 141174	Das Königsviertel
 141176	Das Apothekarium
+141177	Das Apothekarium
 141178	Das Apothekarium
 141179	Das Apothekarium
 141180	Das Magieviertel
 141181	Das Kriegsviertel
+]])
+R("subzone", 141182, 144201, [[
+
 141182	Das Schurkenviertel
 141183	Die Ruinen von Lordaeron
 141184	Die Ruinen von Lordaeron
@@ -2019,9 +2045,6 @@ R("subzone", 33828, 141210, [[
 141208	Das Kriegsviertel
 141209	Das Schurkenviertel
 141210	Das Magieviertel
-]])
-R("subzone", 141211, 144343, [[
-
 141211	Die Kanäle
 141212	Die Kanäle
 141213	Die Kanäle
@@ -2106,12 +2129,15 @@ R("subzone", 141211, 144343, [[
 142207	Das Militärviertel
 142208	Das Militärviertel
 142209	Die Halle der Forscher
+142214	Die Halle der Forscher
 142216	Das Mystikerviertel
+142217	Das Mystikerviertel
 142218	Die Große Schmiede
 142220	Die Halle der Forscher
 142221	Die Große Schmiede
 142222	Das Düstere Viertel
 142223	Die Große Schmiede
+142224	Das Militärviertel
 142225	Das Militärviertel
 142229	Das Düstere Viertel
 142230	Das Düstere Viertel
@@ -2122,9 +2148,13 @@ R("subzone", 141211, 144343, [[
 142235	Die Bibliothek
 142236	Die Bibliothek
 142237	Die Große Schmiede
+142238	Das Mystikerviertel
 142242	Das Militärviertel
 142243	Das Militärviertel
+142245	Das Militärviertel
+142246	Die Halle der Forscher
 142247	Das Mystikerviertel
+142248	Das Mystikerviertel
 142249	Das Mystikerviertel
 142250	Das Düstere Viertel
 142257	Die Große Schmiede
@@ -2179,6 +2209,8 @@ R("subzone", 141211, 144343, [[
 143168	Die Alte Hafenbehörde
 143169	Die Alte Hafenbehörde
 143170	Die Alte Hafenbehörde
+143175	Taverne Zum Salzigen Seemann
+143176	Taverne Zum Salzigen Seemann
 143177	Taverne Zum Salzigen Seemann
 143178	Taverne Zum Salzigen Seemann
 143179	Taverne Zum Salzigen Seemann
@@ -2262,6 +2294,7 @@ R("subzone", 141211, 144343, [[
 143962	Der Zwergendistrikt
 143963	Der Zwergendistrikt
 143964	Der Zwergendistrikt
+143965	Die Altstadt
 143966	Die Halsabschneidergasse
 143967	Der Handelsdistrikt
 143968	Der Handelsdistrikt
@@ -2310,6 +2343,7 @@ R("subzone", 141211, 144343, [[
 144016	Die Altstadt
 144017	Die Kanäle
 144018	Die Kanäle
+144019	Die Altstadt
 144020	Der Kathedralenplatz
 144021	Die Kanäle
 144022	Das Magierviertel
@@ -2331,6 +2365,8 @@ R("subzone", 141211, 144343, [[
 144039	Das Magierviertel
 144040	Das Magierviertel
 144041	Das Magierviertel
+144042	Das Magierviertel
+144043	Das Magierviertel
 144044	Das Magierviertel
 144045	Das Magierviertel
 144046	Das Magierviertel
@@ -2366,6 +2402,7 @@ R("subzone", 141211, 144343, [[
 144077	Die Altstadt
 144078	Die Altstadt
 144079	Die Altstadt
+144080	Die Altstadt
 144081	Zum Geschlachteten Lamm
 144082	Zum Geschlachteten Lamm
 144083	Zum Geschlachteten Lamm
@@ -2373,11 +2410,20 @@ R("subzone", 141211, 144343, [[
 144085	Zum Geschlachteten Lamm
 144086	Zum Geschlachteten Lamm
 144087	Zum Geschlachteten Lamm
+144088	Die Kathedrale des Lichts
 144089	Die Kathedrale des Lichts
 144090	Die Kathedrale des Lichts
 144091	Die Kathedrale des Lichts
 144092	Die Kathedrale des Lichts
+144093	Die Kathedrale des Lichts
+144094	Die Kathedrale des Lichts
+144095	Die Kathedrale des Lichts
 144096	Die Kathedrale des Lichts
+144097	Die Kathedrale des Lichts
+144098	Die Kathedrale des Lichts
+144099	Zum Geschlachteten Lamm
+144100	Zum Geschlachteten Lamm
+144101	Zum Geschlachteten Lamm
 144102	Zum Geschlachteten Lamm
 144103	Burg Stormwind
 144104	Die Königliche Bibliothek
@@ -2407,8 +2453,10 @@ R("subzone", 141211, 144343, [[
 144128	Sturmwind
 144129	Sturmwind
 144130	Sturmwind
+144131	Sturmwind
 144133	Der Handelsdistrikt
 144134	Die Altstadt
+144135	Die Altstadt
 144136	Der Kathedralenplatz
 144137	Die Altstadt
 144138	Der Handelsdistrikt
@@ -2429,6 +2477,7 @@ R("subzone", 141211, 144343, [[
 144153	Der Zwergendistrikt
 144154	Der Zwergendistrikt
 144155	Der Zwergendistrikt
+144156	Der Zwergendistrikt
 144157	Der Zwergendistrikt
 144158	Der Zwergendistrikt
 144159	Der Zwergendistrikt
@@ -2447,6 +2496,7 @@ R("subzone", 141211, 144343, [[
 144172	Der Park
 144173	Der Park
 144174	Der Park
+144175	Der Park
 144176	Der Park
 144177	Der Zwergendistrikt
 144178	Das Magierviertel
@@ -2456,7 +2506,9 @@ R("subzone", 141211, 144343, [[
 144183	Die Kommandozentrale
 144184	Die Kommandozentrale
 144185	Der Handelsdistrikt
+144186	Der Handelsdistrikt
 144187	Der Handelsdistrikt
+144188	Der Handelsdistrikt
 144189	Der Handelsdistrikt
 144190	Der Handelsdistrikt
 144191	Der Handelsdistrikt
@@ -2470,6 +2522,9 @@ R("subzone", 141211, 144343, [[
 144199	Der Handelsdistrikt
 144200	Das Magierviertel
 144201	Das Magierviertel
+]])
+R("subzone", 144202, 149286, [[
+
 144202	Das Magiersanktum
 144203	Der Zwergendistrikt
 144204	Der Zwergendistrikt
@@ -2477,7 +2532,10 @@ R("subzone", 141211, 144343, [[
 144206	Die Halle des Champions
 144216	Der Kathedralenplatz
 144217	Der Handelsdistrikt
+144218	Der Handelsdistrikt
 144219	Der Handelsdistrikt
+144220	Der Handelsdistrikt
+144221	Sturmwind
 144226	Hafen von Stormwind
 144237	Die Kammer des Bluts
 144238	Die Verheerte Halle
@@ -2494,9 +2552,20 @@ R("subzone", 141211, 144343, [[
 144275	Burg Farholde
 144276	Burg Farholde
 144279	Das Tal der Stärke
+144293	Die Gasse
+144294	Die Gasse
 144295	Die Gasse
 144296	Die Gasse
+144297	Die Gasse
+144298	Die Gasse
 144299	Die Gasse
+144300	Die Gasse
+144301	Die Gasse
+144302	Die Gasse
+144303	Die Gasse
+144304	Die Gasse
+144305	Die Gasse
+144306	Die Gasse
 144307	Die Gasse
 144308	Die Gasse
 144309	Die Gasse
@@ -2506,29 +2575,38 @@ R("subzone", 141211, 144343, [[
 144314	Die Gasse
 144315	Die Gasse
 144316	Die Gasse
+144317	Die Gasse
 144318	Die Gasse
 144319	Die Gasse
+144320	Die Gasse
 144321	Die Gasse
+144322	Die Gasse
 144323	Das Tal der Weisheit
 144324	Das Tal der Weisheit
 144325	Das Tal der Weisheit
 144326	Das Tal der Weisheit
+144327	Das Tal der Weisheit
 144331	Das Tal der Ehre
+144332	Das Tal der Ehre
+144333	Das Tal der Ehre
+144334	Das Tal der Ehre
 144335	Das Tal der Ehre
 144336	Das Tal der Ehre
+144337	Das Tal der Ehre
 144338	Das Tal der Ehre
 144339	Das Tal der Ehre
 144340	Das Tal der Ehre
 144341	Das Tal der Ehre
 144342	Das Tal der Ehre
 144343	Das Tal der Ehre
-]])
-R("subzone", 144346, 149286, [[
-
+144344	Das Tal der Ehre
+144345	Das Tal der Ehre
 144346	Das Tal der Ehre
+144347	Das Tal der Ehre
 144348	Das Tal der Ehre
 144349	Das Tal der Ehre
 144350	Das Tal der Ehre
+144351	Das Tal der Ehre
 144352	Das Tal der Ehre
 144354	Das Tal der Ehre
 144356	Die Kluft der Schatten
@@ -2537,20 +2615,27 @@ R("subzone", 144346, 149286, [[
 144359	Das Tal der Stärke
 144360	Das Tal der Stärke
 144361	Das Tal der Stärke
+144362	Das Tal der Stärke
 144363	Das Tal der Stärke
 144364	Das Tal der Stärke
+144365	Das Tal der Stärke
 144366	Das Tal der Stärke
 144367	Das Tal der Stärke
+144368	Das Tal der Stärke
 144369	Das Tal der Stärke
+144370	Das Tal der Stärke
 144371	Das Tal der Stärke
 144372	Das Tal der Stärke
+144373	Das Tal der Stärke
 144374	Das Tal der Stärke
 144375	Das Tal der Stärke
 144376	Das Tal der Stärke
+144377	Das Tal der Stärke
 144378	Das Tal der Stärke
 144379	Das Tal der Stärke
 144380	Das Tal der Stärke
 144381	Das Tal der Stärke
+144382	Das Tal der Stärke
 144383	Die Halle der Kriegerhelden
 144384	Die Halle der Kriegerhelden
 144385	Die Halle der Kriegerhelden
@@ -2604,6 +2689,7 @@ R("subzone", 144346, 149286, [[
 147970	Die Trostlose Grube
 147971	Die Trostlose Grube
 147972	Die Trostlose Grube
+148886	Burg Stormwind
 149044	Das Große Vestibül
 149045	Das Große Vestibül
 149049	Das Große Vestibül

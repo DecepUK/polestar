@@ -221,7 +221,7 @@ fn tracking_menus_offer_persistent_categories_and_minimap_opt_in() {
       hooks=#stub.menus.MENU_WORLD_MAP_TRACKING,frames=#P.GetMinimapFrames("maps.services")})
   "#);
 	assert_eq!(out["title"], "Polestar: NPC services");
-	assert_eq!(out["count"], 14);
+	assert_eq!(out["count"], 15);
 	assert_eq!(out["before"], true);
 	assert_eq!(out["after"], false);
 	assert_eq!(out["minimap"], true);
@@ -667,6 +667,33 @@ fn codex_weapon_masters_use_the_existing_npc_index_without_changing_shared_recor
   "#,
 	);
 	assert_eq!(out, json!({ "category": "weapon", "withoutProfession": 1, "withoutWeapon": 0, "professionOnly": 0, "roles": ["trainer"], "object": "mailbox" }));
+}
+
+#[test]
+fn known_professions_filter_keeps_only_trainers_for_learned_professions_and_refreshes_on_skill_change() {
+	let out = run(r#"
+    __npcs[10]={id=10,name="Smith Trainer",subName="Blacksmithing Trainer",faction="A",roles={"trainer","trainer:164"},spawns={{map=9000,x=49,y=50,f="l"}}}
+    Polestar.Fire("CODEX_LOADED")
+    stub.advance(0.25)
+    local function trainers()
+      local names={}
+      for _,p in ipairs(P.GetLayer("maps.services")) do
+        if p.category=="trainer" then names[#names+1]=p.name end
+      end
+      table.sort(names)
+      return table.concat(names,",")
+    end
+    local all=trainers()
+    Polestar.Set("maps.serviceKnownProfessions",true)
+    local none=trainers()
+    stub.world.learnSkill(171,"Alchemy",1,75)
+    local learned=trainers()
+    stub.world.skills[171]=nil
+    stub.fire("SKILL_LINES_CHANGED")
+    local unlearned=trainers()
+    emit({all=all,none=none,learned=learned,unlearned=unlearned})
+  "#);
+	assert_eq!(out, json!({ "all": "Alchemist,Smith Trainer", "none": "", "learned": "Alchemist", "unlearned": "" }));
 }
 
 #[test]

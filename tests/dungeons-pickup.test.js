@@ -241,3 +241,191 @@ QUESTS[99021] = {
 	assert.equal(out.crumbs['99021'].taken, false);
 	assert.ok(!out.accepts.includes(99021), 'afterOwn breadcrumb is dropped despite player starting beside its giver');
 });
+
+test('#6210: PickupGuide keeps entrance.z on the entrance goto goal', () => {
+	const [out] = runAddon({
+		stubs: ['stub_world.lua'],
+		addons: ['Polestar'],
+		login: true,
+		script: `
+local w = stub.world
+w.level, w.race, w.raceName, w.faction = 59, "NightElf", "Night Elf", "Alliance"
+w.class, w.className = "DRUID", "DRUID"
+w.moveTo(1447, 44.5, 38.3)
+Polestar.Compat.MapToWorld = function(m, px, py) return 1, (px or 0) * 10, (py or 0) * 10 end
+Polestar.TravelCost = function() return 10 end
+local NPCS = { [236573] = { id = 236573, name = "Gatekeeper Rageroar", faction = "A", spawns = { { map = 1447, x = 44.5, y = 38.3 } } } }
+local QUESTS = {
+	[92069] = { id = 92069, title = "Claws That Rend", level = 58, minLevel = 55, faction = "A", start = { npc = { 236573 }, object = {}, item = {} }, ["end"] = { npc = { 236573 }, object = {} }, objectives = { { type = "kill", id = 247000, count = 1, text = "Mob" } }, pre = {}, preAny = {} },
+}
+local PAGE = {
+	key = "blackmaw-hold", name = "Blackmaw Hold", map = 2974, minLevel = 55, maxLevel = 60,
+	entrance = { map = 1447, x = 35, y = 23.5, z = 166 },
+	quests = { { id = 92069, title = "Claws That Rend", faction = "Alliance", level = 58, minLevel = 55, chain = {} } },
+}
+local C = Polestar.Codex
+C.Ready = function() return true end
+C.Quest = function(id) return QUESTS[id] end
+C.Npc = function(id) return NPCS[id] end
+C.Object = function() return nil end
+C.Item = function() return nil end
+local D = Polestar.Dungeons
+D.Get = function(key) return key == PAGE.key and PAGE or nil end
+D.Quests = function(key) return key == PAGE.key and PAGE.quests or {} end
+D.Quest = function(key, id) return key == PAGE.key and PAGE.quests[1] or nil end
+local guide = D.PickupGuide(PAGE.key)
+local last = guide and guide.steps and guide.steps[#guide.steps]
+local gotos = {}
+for _, g in ipairs(last and last.goals or {}) do
+	if g.t == "goto" then gotos[#gotos + 1] = { map = g.map, x = g.x, y = g.y, z = g.z, entrance = g.entrance } end
+end
+emit(gotos)
+`,
+	}).emitted;
+	assert.deepEqual(out, [{ map: 1447, x: 35, y: 23.5, z: 166, entrance: true }]);
+});
+
+test('#6129: Stratholme Key to the City and entrance avoid the locked Eastwall Gate until the key is held', () => {
+	const [withoutKey, withKey, inBank] = runAddon({
+		stubs: ['stub_world.lua'],
+		addons: ['Polestar'],
+		login: true,
+		script: `
+local w = stub.world
+w.level, w.race, w.raceName, w.faction = 60, "Orc", "Orc", "Horde"
+w.class, w.className = "WARLOCK", "WARLOCK"
+-- Near Light's Hope Chapel in Eastern Plaguelands: closer to Eastwall Gate (41.6,16) than Main Gate (26.6,10.6).
+w.addMap(1423, { name = "Eastern Plaguelands", c = 0, left = 1000, right = -1000, top = 1000, bottom = -1000 })
+w.moveTo(1423, 81, 59)
+Polestar.Compat.MapToWorld = function(m, px, py)
+	if m ~= 1423 then return nil end
+	return 0, (px or 0) * 10, (py or 0) * 10
+end
+Polestar.TravelCost = function(a, b)
+	if not (a and b and a.map == 1423 and b.map == 1423) then return nil end
+	return 10 + math.abs(a.x - b.x) + math.abs(a.y - b.y)
+end
+
+local NPCS = {
+	[11036] = { id = 11036, name = "Leonid Barthalomew the Revered", faction = "H", spawns = { { map = 1423, x = 81.5, y = 59.8 } } },
+	[10435] = { id = 10435, name = "Magistrate Barthilas", instance = "stratholme", wing = "undead", spawns = {} },
+}
+local QUESTS = {
+	[5282] = {
+		id = 5282, title = "The Restless Souls", level = 60, minLevel = 55, faction = "H",
+		start = { npc = { 11036 }, object = {}, item = {} },
+		["end"] = { npc = { 11036 }, object = {} },
+		objectives = { { type = "kill", id = 10435, count = 1, text = "Magistrate Barthilas" } },
+		pre = {}, preAny = {},
+	},
+}
+local ITEMS = {
+	[12382] = { id = 12382, name = "Key to the City", sources = { { type = "drop", npc = 10435, chance = 100, instance = "stratholme" } } },
+}
+local INSTANCES = {
+	stratholme = {
+		key = "stratholme", name = "Stratholme", kind = "dungeon",
+		entrance = { map = 1423, x = 26.6, y = 10.6, doors = {
+			{ map = 1423, x = 26.6, y = 10.6, wing = "live" },
+			{ map = 1423, x = 41.6, y = 16.0, wing = "undead" },
+		} },
+	},
+}
+
+local C = Polestar.Codex
+C.Ready = function() return true end
+C.Load = function() return true end
+C.Quest = function(id) return QUESTS[id] end
+C.Npc = function(id) return NPCS[id] end
+C.Object = function() return nil end
+C.Item = function(id) return ITEMS[id] end
+C.Instance = function(key) return INSTANCES[key] end
+
+local D = Polestar.Dungeons
+D.Register("meta", { schema = 3 })
+D.Register("dungeon", {
+	stratholme = {
+		key = "stratholme", name = "Stratholme", kind = "dungeon",
+		minLevel = 58, maxLevel = 60, floor = 58, players = 5, zone = 1423,
+		entrance = INSTANCES.stratholme.entrance,
+		quests = { A = 1, H = 1 }, bosses = 0, attune = { A = 1, H = 1 },
+	},
+}, {
+	stratholme = [[return {
+		quests = { { id = 5282, title = "The Restless Souls", faction = "Horde", level = 60, minLevel = 55, chain = {},
+			objectives = { { k = "kill", id = 10435, name = "Magistrate Barthilas" } } } },
+		chain = {}, bosses = {},
+		attunement = { {
+			id = "key-to-the-city", name = "Key to the City", kind = "key", need = "one",
+			item = { id = 12382, name = "Key to the City" },
+			note = "Opens the Eastwall Gate into Stratholme's Scourge-held districts.",
+			steps = { { kind = "drop", instance = "stratholme", item = { id = 12382, name = "Key to the City" },
+				npc = { id = 10435, name = "Magistrate Barthilas" } } },
+		} },
+	}]],
+})
+
+local function pt(p) return p and { p.map, p.x, p.y } or false end
+local function collectPt(def)
+	for _, s in ipairs(def and def.steps or {}) do
+		for _, g in ipairs(s.goals or {}) do if g.t == "collect" and g.item == 12382 then return pt(g) end end
+	end
+	return false
+end
+local function entrancePt(def)
+	for _, s in ipairs(def and def.steps or {}) do
+		for _, g in ipairs(s.goals or {}) do if g.entrance then return pt(g), g.wing end end
+	end
+	return false
+end
+
+local function snapshot()
+	local pickup = D.PickupGuide("stratholme")
+	local way, wings = entrancePt(pickup)
+	local attune = D.AttuneGuide("stratholme", "key-to-the-city")
+	local dropRows = Polestar.Lookup.Sources("item", 12382)
+	local dropPt = false
+	for _, r in ipairs(dropRows or {}) do if r.type == "drop" then dropPt = pt(r) break end end
+	return {
+		pickupKey = collectPt(pickup),
+		pickupWay = way, wings = wings,
+		attuneKey = attune and collectPt(attune) or false,
+		attuneWay = attune and entrancePt(attune) or false,
+		insideNpc = pt(D.InsideEntrance("npc", 10435)),
+		explicitWing = { D.Entrance("stratholme", "undead") },
+		lookupDrop = dropPt,
+	}
+end
+
+emit(snapshot())
+w.addItem(12382)
+stub.advance(12)
+emit(snapshot())
+w.deposit(12382)
+stub.advance(12)
+emit(snapshot())
+`,
+	}).emitted;
+
+	const mainGate = [1423, 26.6, 10.6];
+	const serviceGate = [1423, 41.6, 16];
+	for (const result of [withoutKey, withKey, inBank]) {
+		assert.deepEqual(result.wings, { undead: true }, 'the search follows the quest even when the nearest open door changes');
+	}
+	assert.equal(withoutKey.pickupKey, false, 'without Key to the City, optional key collect step is omitted from pickup');
+	assert.deepEqual(withoutKey.pickupWay, mainGate, 'without Key to the City, pickup entrance routes to Main Gate');
+	assert.deepEqual(withoutKey.attuneKey, mainGate, 'without Key to the City, attune key step routes to Main Gate');
+	assert.deepEqual(withoutKey.attuneWay, mainGate, 'without Key to the City, attune entrance routes to Main Gate');
+	assert.deepEqual(withoutKey.insideNpc, mainGate, 'without Key to the City, InsideEntrance for Barthilas routes to Main Gate');
+	assert.deepEqual(withoutKey.lookupDrop, mainGate, 'without Key to the City, Lookup drop source for Key to the City routes to Main Gate');
+	assert.deepEqual(withoutKey.explicitWing, serviceGate, 'explicit wing query still returns the undead door');
+
+	assert.equal(withKey.pickupKey, false, 'with Key to the City held, pickup omits the key step');
+	assert.deepEqual(withKey.pickupWay, serviceGate, 'with Key to the City held, undead-wing pickup uses Service Entrance');
+	assert.deepEqual(withKey.insideNpc, serviceGate, 'with Key to the City held, InsideEntrance for Barthilas uses Service Entrance');
+	assert.deepEqual(withKey.lookupDrop, serviceGate, 'with Key to the City held, Lookup drop source uses Service Entrance');
+
+	// A key left in the bank cannot open the Service Entrance: the doors go back to the Main Gate.
+	assert.deepEqual(inBank.pickupWay, mainGate, 'with Key to the City in the bank, pickup entrance routes to Main Gate');
+	assert.deepEqual(inBank.insideNpc, mainGate, 'with Key to the City in the bank, InsideEntrance for Barthilas routes to Main Gate');
+});

@@ -3,7 +3,7 @@ guide forever/alliance/nightelf/02-darkshore
 title Darkshore
 race NightElf
 faction Alliance
-levels 13-16
+levels 12-15
 zone Darkshore
 next forever/alliance/02-westfall
 
@@ -59,6 +59,7 @@ step Auberdine
   zone Darkshore
   tip The boat docks west of the village. The flight master stands on the hill south of the inn; the quest givers are spread along the main street. Wizbang Cranktoggle stands upstairs in the inn: take the stairs inside, the arrow cannot tell the floors apart.
   accept 983                                  -- Wizbang Cranktoggle, upstairs in the inn
+  sethome "Auberdine"                         -- Innkeeper Shaussiy, in the same inn
   accept 4811 only NightElf                   -- Sentinel Glynda Nal'Shea
   turnin 1141 optional                        -- Gubber Blump
 
@@ -102,7 +103,7 @@ step Ameth'Aran
   turnin 953
 
 step The red crystal
-  tip Climb the eastern mountains east of Ameth'Aran; the Mysterious Red Crystal sits on a ledge.
+  tip The Mysterious Red Crystal sits on a ledge in the mountains east of Ameth'Aran.
   complete 4811 @47.2,48.7                    -- Mysterious Red Crystal
 
 step Bashal'Aran
@@ -123,28 +124,28 @@ step Buzzbox 411
   accept 1002
 
 step Auberdine
-  turnin 958
   turnin 984                                  -- Terenthis
   accept 985
   accept 4761                                 -- Terenthis: for Thundris Windweaver, at the north end of the village
-  accept 982                                  -- Gorbold Steelhand, on the way north: the bay wrecks, on your next Darkshore visit
-
-step Auberdine
   turnin 2118                                 -- Tharnariun Treetender
   accept 2138                                 -- Tharnariun Treetender: the bears are on the loop ahead
+  accept 982                                  -- Gorbold Steelhand, on the way north: the bay wrecks, on your next Darkshore visit
+  turnin 958                                  -- Thundris Windweaver, north end of the village
+  turnin 4761                                 -- Thundris Windweaver
+  accept 4762                                 -- Thundris Windweaver: his sample comes from the Cliffspring Falls, at the end of the next loop
+
+step Auberdine
   turnin 4811                                 -- Sentinel Glynda Nal'Shea
   accept 4812
   turnin 98025
-  turnin 4722                                 -- Gwennyth Bly'Leggonde
-  turnin 4723
-  turnin 4761                                 -- Thundris Windweaver, north end of the village
-  accept 4762                                 -- Thundris Windweaver: his sample comes from the Cliffspring Falls, at the end of the next loop
   use 14338 quest 4812.1 @37.8,44.0 map 1439
   collect 14339 quest 4812                    -- Fill the tube at the moonwell in the village
+  turnin 4722                                 -- Gwennyth Bly'Leggonde
+  turnin 4723
   vendor nearest
 
 step Cerellean Whiteclaw
-  tip Cerellean Whiteclaw waits where the pier meets the shore. Anaya Dawnrunner (16), whose pendant he wants, walks Ameth'Aran on the loop ahead: from level 14.5 you take it there, else on your next Darkshore visit.
+  tip Cerellean Whiteclaw waits where the pier meets the shore. Anaya Dawnrunner (16), whose pendant he wants, walks Ameth'Aran: from level 15 you take it after the second loop, else on your next Darkshore visit.
   accept 963                                  -- Cerellean Whiteclaw, on the pier
 
 step Rabid Thistle Bear on the way
@@ -153,7 +154,11 @@ step Rabid Thistle Bear on the way
 
 step Moonstalkers on the way
   along until q1002
+  loop
   tip The Moonstalkers (14-15) roam the hills of the loop ahead, south of Auberdine and around the Cliffspring River at its end: any of them drops the fangs. Leave the Moonstalker Sires (17-18) and Matriarchs (19-20) south of the Grove.
+  goto 38.0,59.7
+  goto 39.4,63.8
+  goto 40.6,70.0
   collect 5413 quest 1002                     -- Moonstalker Fangs
 
 # ---------------------------------------------------------------- Second loop
@@ -176,16 +181,10 @@ step Onu
 
 step Ameth'Aran
   label q2138
-  tip Back north to Ameth'Aran: the flame burns in the south of the ruins.
+  tip The flame burns in the south of the Ameth'Aran ruins, to the north.
   use 5338 quest 957.1 @42.4,61.8 map 1439
   interact 16393 quest 957.1 @42.4,61.8 map 1439 -- Ancient Flame
   kill 2164 quest 2138
-
-step Anaya's Pendant
-  when level>=14.5
-  when onquest 963
-  tip Careful: Anaya Dawnrunner (16) is over you: pull her on her own at full health. Lady Moongazer, a rare (17), also walks the ruins: leave her be.
-  collect 5382 quest 963                      -- Anaya's Pendant: Anaya Dawnrunner's ghost walks the ruins
 
 step The red crystal
   tip Back north-east into the mountains to the crystal.
@@ -207,7 +206,10 @@ step Cliffspring Falls
 
 step Buzzbox 323
   label q1002
+  loop
   tip Buzzbox 323 stands on the hill above the falls. He offers Buzzbox 525 next: its bears are far south, for your next Darkshore visit.
+  goto 49.5,27.0
+  goto 47.0,29.5
   collect 5413 quest 1002                     -- Moonstalker Fangs: the Moonstalkers around the river
   turnin 1002                                 -- Buzzbox 323
 
@@ -216,17 +218,13 @@ step Beached Sea Turtle
   accept 4725                                 -- Beached Sea Turtle
 
 step Auberdine
-  turnin 985                                  -- Terenthis
-  accept 965                                  -- Sentinel Elissa Starbreeze, beside Terenthis: for Balthule at the Tower of Althalaxx, on your next Darkshore visit
-  turnin 4813                                 -- Sentinel Glynda Nal'Shea
-  turnin 2138                                 -- Tharnariun Treetender
-  accept 2139                                 -- Tharnariun Treetender: the Den Mother, on your next Darkshore visit
-  accept 947                                  -- Barithras Moonshade: the cave by the Cliffspring Falls, on your next Darkshore visit
   turnin 4762                                 -- Thundris Windweaver, north end of the village
   accept 97914                                -- Thundris Windweaver: for Baros Alexston in Stormwind, on the walk from the boat
-  vendor nearest
-  turnin 4728                                 -- Gwennyth Bly'Leggonde
-  turnin 4725
+
+step Thundris Windweaver
+  when level>=15
+  tip From level 15 Thundris also has The Blackwood Corrupted: its samples come from the northern Blackwood camp on your next Darkshore visit. Fill its bowl at the moonwell as you walk south through the village.
+  accept 4763                                 -- Thundris Windweaver
 
 step Elisa Steelhand
   when onquest 97939
@@ -246,12 +244,31 @@ step Jenna Lemkenilli
   complete 97941 @38.23,41.07                 -- talk to the trainer
   turnin 97941                                -- Jenna Lemkenilli, beside Elisa: Camping 101: Engineering
 
-step Thundris Windweaver
-  when level>=15
-  tip From level 15 Thundris also has The Blackwood Corrupted: its samples come from the northern Blackwood camp on your next Darkshore visit. Fill its bowl at the moonwell in the middle of the village now.
-  accept 4763                                 -- Thundris Windweaver
+step Auberdine
+  turnin 985                                  -- Terenthis
+  accept 965                                  -- Sentinel Elissa Starbreeze, beside Terenthis: for Balthule at the Tower of Althalaxx, on your next Darkshore visit
+  turnin 2138                                 -- Tharnariun Treetender
+  accept 2139                                 -- Tharnariun Treetender: the Den Mother, on your next Darkshore visit
+  turnin 4813                                 -- Sentinel Glynda Nal'Shea
+  accept 947                                  -- Barithras Moonshade: the cave by the Cliffspring Falls, on your next Darkshore visit
+  vendor nearest
+
+step Auberdine Moonwell
+  when onquest 4763
+  tip Fill the Empty Cleansing Bowl at the moonwell in the middle of the village before heading south to Gwennyth.
   use 12346 @37.8,44.0 map 1439
   collect 12347                               -- Filled Cleansing Bowl: fill the Empty Cleansing Bowl at the Auberdine Moonwell
+
+step Gwennyth Bly'Leggonde
+  turnin 4728                                 -- Gwennyth Bly'Leggonde
+  turnin 4725
+
+step Anaya's Pendant
+  when level>=15
+  when onquest 963
+  tip From level 15: south-east to the Ameth'Aran ruins for Anaya's Pendant before the boat.
+  tip Careful: Anaya Dawnrunner (16) walks the ruins: pull her on her own at full health. Lady Moongazer, a rare (17), also walks the ruins: leave her be.
+  collect 5382 quest 963                      -- Anaya's Pendant: Anaya Dawnrunner's ghost walks the ruins
 
 step Cerellean Whiteclaw
   when complete 963
@@ -312,7 +329,7 @@ step Druid trainer
 step Elwynn Forest
   only NightElf
   zone Elwynn Forest
-  goto 43.5,65.3 "Elwynn Forest"
+  goto 43.5,65.3 "Goldshire"
 
 step Class trainer
   only Warrior,Paladin,Hunter,Rogue,Priest,Mage,Warlock

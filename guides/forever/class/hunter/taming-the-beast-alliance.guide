@@ -69,7 +69,7 @@ step Quel'ana Quickgale in Valanaar
 step Windsong Crawler
   only Skyborne
   tip Windsong Crawlers live only by water: the nearest scuttle along the shore south-west of Valanaar, among the crabs. The rod's channel only works on a living crawler, standing still while it hits you; moving, fighting back or anyone else's help breaks it and costs one of the rod's few charges. Killing one does not count. Each rod goes back to Quel'ana.
-  use 267272 quest 94978.1
+  use 267272 quest 94978.1 @51.8,73.2 live
   kill 254588 quest 94978.1 "Tame Windsong Crawler" -- Use the Taming Rod on a living crawler
   turnin 94978                                -- Quel'ana Quickgale
   accept 94979
@@ -105,7 +105,7 @@ step Large Crag Boar
   when !onquest 94792,94863,94864,94793
   when !turnedin 94792
   tip Large Crag Boars (level 6-7) root around the fields west, south and north-west of Kharanos and respawn every 3 minutes. The rod's channel only works on a living beast, standing still while it hits you. Moving, fighting back, being out of range or anyone else's help breaks it and costs one of the rod's few charges; with none left, the quest has to be taken again from Grif. The boars use Rushing Charge from 25 yards, so the rod comes before Auto Shot. Each rod goes back to Grif.
-  use 15911 quest 6064.1
+  use 15911 quest 6064.1 @45.2,45.3
   kill 1126 quest 6064.1 "Tame Large Crag Boar" -- Use the Taming Rod on a living boar
   turnin 6064                                 -- Grif Wildheart
   accept 6084
@@ -152,7 +152,7 @@ step Webwood Lurker
   when !onquest 94792,94863,94864,94793
   when !turnedin 94792
   tip Webwood Lurkers (level 5-6) creep through the woods just north-east, south-west and east of Dolanaar. The rod's channel only works on a living beast, standing still while it hits you; moving, attacking it or anyone else's help breaks it and costs one of the rod's few charges, and with none left the quest has to be taken again. Their Web roots you but does not break the channel. Each rod goes back to Dazalar.
-  use 15921 quest 6063.1
+  use 15921 quest 6063.1 @58.2,55.8
   kill 1998 quest 6063.1 "Tame Webwood Lurker" -- Use the Taming Rod on a living spider
   turnin 6063                                 -- Dazalar
   accept 6101
@@ -187,6 +187,8 @@ step Jocaste in Darnassus
 
 step Josephine Carson in Goldshire
   only Human,Skyborne
+  when !onquest 94978,94979,94013,94050
+  when !turnedin 94978
   zone Elwynn Forest
   skipto pet when turnedin 94013
   tip At 10 go to Josephine Carson, the hunter trainer who stands with the other trainers by the Lion's Pride Inn in Goldshire; Isaac Chan, the pet trainer, is beside her. Skyborne: this is for one who left Zephras Isle without taming; it teaches the same.
@@ -197,8 +199,11 @@ step Josephine Carson in Goldshire
 step Rockhide Boar
   when !turnedin 6064
   when !turnedin 6063
+  when !onquest 94978,94979,94013,94050
+  when !turnedin 94978
+  zone Elwynn Forest
   tip Rockhide Boars (level 7-8) graze in three herds south and south-east of Goldshire, toward the Maclure Vineyards. The rod's channel only works on a living beast, standing still while it hits you. Moving, fighting back, a heal from someone else or anyone else hitting the beast breaks it and costs one of the rod's few charges; with none left, the quest has to be taken again. The boars use Rushing Charge, so the rod comes before Auto Shot, and killing a boar does not count. Each rod goes back to Josephine. A Dwarf or Night Elf who took Josephine's rod instead of their home trainer's is led through Goldshire from here.
-  use 266158 quest 94792.1
+  use 266158 quest 94792.1 @46.4,80.2
   kill 524 quest 94792.1 "Tame Rockhide Boar" -- Use the Taming Rod on a living boar
   turnin 94792                                -- Josephine Carson
   accept 94863
@@ -206,6 +211,8 @@ step Rockhide Boar
 step Gray Forest Wolf
   when !turnedin 6064
   when !turnedin 6063
+  when !onquest 94978,94979,94013,94050
+  when !turnedin 94978
   tip Dismiss the boar first (right-click the pet portrait, Dismiss Pet): a released practice pet can turn on you. Gray Forest Wolves (level 7-8) run in the woods east of Goldshire, east of Crystal Lake.
   kill 1922 quest 94863.1 "Tame Gray Forest Wolf" -- Use the Taming Rod on a living wolf
   turnin 94863                                -- Josephine Carson
@@ -214,6 +221,8 @@ step Gray Forest Wolf
 step Young Forest Bear
   when !turnedin 6064
   when !turnedin 6063
+  when !onquest 94978,94979,94013,94050
+  when !turnedin 94978
   tip Dismiss the wolf. Young Forest Bears (level 8-9) roam the woods just south of Goldshire, with more south-west and south-east of town.
   kill 822 quest 94864.1 "Tame Young Forest Bear" -- Use the Taming Rod on a living bear
   turnin 94864                                -- Josephine Carson: Tame Beast

@@ -25,16 +25,35 @@ return {
 	["destroy a tower or bunker banner, 100"] = "탑이나 벙커 깃발 파괴, 100",
 	["capture a mine, 100"] = "광산 점령, 100",
 
-	-- Step 3: Dun Baldar
+	-- Step 3: Dun Baldar (Alterac Valley battleground)
+	-- {area:2959} Dun Baldar · {zone:1459} Alterac Valley
+	["{area:2959} ({zone:1459} battleground)"] = "",
 	-- {area:2959} Dun Baldar
 	["Queue at the gate, at any battlemaster or from the battleground screen; you enter at {area:2959} in the north. Before the gates open, take the quests in the town: they are done during the battle."] = "문에서, 아무 전장 사령관에게서나 전장 화면에서 줄을 서세요. 북쪽 {area:2959}에서 입장합니다. 문이 열리기 전에 마을의 퀘스트를 받으세요. 전투 중에 하는 것들입니다.",
+	-- {zone:1459} Alterac Valley · {quest:7121} The Quartermaster
+	["Inside the {zone:1459} battleground (queue at any battlemaster or the battleground screen): {quest:7121}, 10"] = "",
+	-- {zone:1459} Alterac Valley
+	["Inside the {zone:1459} battleground"] = "",
+	-- {zone:1459} Alterac Valley · {quest:7223} Armor Scraps
+	["Inside the {zone:1459} battleground (queue at any battlemaster or the battleground screen): 20 {quest:7223}, 100"] = "",
+	-- {zone:1459} Alterac Valley · {quest:7282} Brotherly Love
+	["Inside the {zone:1459} battleground: {quest:7282}, 100"] = "",
+	-- {zone:1459} Alterac Valley · {quest:7301} Fallen Sky Lords
+	["Inside the {zone:1459} battleground: {quest:7301}, 100"] = "",
+	-- {zone:1459} Alterac Valley · {quest:7367} Defusing the Threat
+	["Inside the {zone:1459} battleground: {quest:7367}, 100"] = "",
 
-	-- Step 4: Icewing Cavern
+	-- Step 4: Icewing Cavern (Alterac Valley battleground)
+	-- {area:3058} Icewing Cavern · {zone:1459} Alterac Valley
+	["{area:3058} ({zone:1459} battleground)"] = "",
 	-- {area:3058} Icewing Cavern · {area:2959} Dun Baldar · {item:17849} Stormpike Banner
 	["{area:3058} lies southwest of {area:2959}. The {item:17849} stands at the back of the cave, past the yetis and harpies."] = "{area:3058}은(는) {area:2959} 남서쪽에 있습니다. {item:17849}은(는) 유티와 하피를 지나 동굴 안쪽에 있습니다.",
+	-- {item:17849} Stormpike Banner · {zone:1459} Alterac Valley
+	["{item:17849} (inside the {zone:1459} battleground)"] = "",
 
-	-- Step 5: The battle
-	["The battle"] = "전투",
+	-- Step 5: The battle (Alterac Valley battleground)
+	-- {zone:1459} Alterac Valley
+	["The battle ({zone:1459} battleground)"] = "",
 	-- {npc:11946} Drek'Thar · {quest:7223} Armor Scraps · {area:3301} Snowfall Graveyard · {area:2963} Coldtooth Mine · {npc:13154} Commander Louis Philips · {area:2962} Tower Point · {npc:13597} Frostwolf Explosives Expert · {area:2961} Frostwolf Village · {quest:7301} Fallen Sky Lords · {npc:11947} Captain Galvangar
 	["Most of this happens on the way to {npc:11946}. Loot {quest:7223} from Horde players and guards you kill. Assault the {area:3301} or any Horde graveyard, burn a Horde tower (click its banner), and take {area:2963}. {npc:13154} stands at {area:2962}; the {npc:13597} at {area:2961}. {quest:7301} asks you to find where the three wing commanders landed. In Classic every tower, graveyard or mine paid 12 reputation, {npc:11947} 125 and {npc:11946} about 300."] = "이 대부분은 {npc:11946}에게 가는 길에서 벌어집니다. 처치하는 호드 플레이어와 경비병에게 {quest:7223}을(를) 전리하세요. {area:3301}이나 아무 호드 공동묘지를 공격하고, 호드 탑을 불태우고(깃발 클릭), {area:2963}을(를) 점령하세요. {npc:13154}은(는) {area:2962}에 서 있고, {npc:13597}은(는) {area:2961}에 있습니다. {quest:7301}은(는) 비행중대장 셋이 착지한 곳을 찾으라고 합니다. 고전에서는 탑, 공동묘지, 광산마다 평판 12, {npc:11947}에게 125, {npc:11946}에게 약 300이었습니다.",
 	["assault a graveyard"] = "공동묘지 공격",
@@ -46,15 +65,16 @@ return {
 	-- {npc:13438} Wing Commander Slidore
 	["{npc:13438}'s spot"] = "{npc:13438}의 자리",
 
-	-- Step 6: Back in Dun Baldar
-	-- {area:2959} Dun Baldar
-	["Back in {area:2959}"] = "{area:2959}로 돌아가기",
+	-- Step 6: Back in Dun Baldar (Alterac Valley battleground)
+	-- {area:2959} Dun Baldar · {zone:1459} Alterac Valley
+	["Back in {area:2959} ({zone:1459} battleground)"] = "",
 
 	-- Step 7: Back at the gate
 	["Back at the gate"] = "문으로 돌아가기",
 	-- {npc:15351} Alliance Brigadier General · {npc:13841} Lieutenant Haggerdin · {quest:8375} Remember Alterac Valley! · {zone:1459} Alterac Valley
 	["Your first Alterac Valley Marks of Honor go to the {npc:15351} beside {npc:13841}: 150 the first time ({quest:8375}), then 100 for every 3 more. Forever's PvP gear also costs Marks of Honor along with honor: decide what you want before you hand them in. You can carry at most 30 {zone:1459} marks: hand in or spend them before you reach that."] = "첫 알터랙 계곡 명예 훈장은 {npc:13841} 옆의 {npc:15351}에게 갑니다: 처음엔 150({quest:8375}), 이후엔 3개마다 100. Forever의 PvP 장비도 명예와 함께 명예 훈장을 요구하니 반납하기 전에 원하는 것을 정하세요. {zone:1459} 훈장은 최대 30개까지 지닐 수 있으니 그에 도달하기 전에 반납하거나 쓰세요.",
-	["Alterac Valley Marks of Honor: play games"] = "알터랙 계곡 명예 훈장: 게임을 하세요",
+	-- {zone:1459} Alterac Valley
+	["Queue for the {zone:1459} battleground: earn 3 Alterac Valley Marks of Honor"] = "",
 
 	-- Step 8: Stormpike Guard to Friendly
 	-- {faction:730} Stormpike Guard
@@ -106,15 +126,31 @@ return {
 	["{npc:13776}: assault a graveyard, 100"] = "{npc:13776}: 공동묘지 공격, 100",
 	["capture a tower or bunker, 100"] = "탑이나 벙커 점령, 100",
 
-	-- Step 15: Frostwolf Village
+	-- Step 15: Frostwolf Village (Alterac Valley battleground)
+	-- {area:2961} Frostwolf Village · {zone:1459} Alterac Valley
+	["{area:2961} ({zone:1459} battleground)"] = "",
 	-- {area:2961} Frostwolf Village
 	["Queue at the gate, at any battlemaster or from the battleground screen; you enter at {area:2961} in the south. Before the gates open, take the quests in the village: they are done during the battle."] = "문에서, 아무 전장 사령관에게서나 전장 화면에서 줄을 서세요. 남쪽 {area:2961}에서 입장합니다. 문이 열리기 전에 마을의 퀘스트를 받으세요. 전투 중에 하는 것들입니다.",
+	-- {zone:1459} Alterac Valley · {quest:7123} Speak with our Quartermaster
+	["Inside the {zone:1459} battleground (queue at any battlemaster or the battleground screen): {quest:7123}, 10"] = "",
+	-- {zone:1459} Alterac Valley · {item:17422} Armor Scraps
+	["Inside the {zone:1459} battleground (queue at any battlemaster or the battleground screen): 20 {item:17422}, 100"] = "",
+	-- {zone:1459} Alterac Valley · {quest:7281} Brotherly Love
+	["Inside the {zone:1459} battleground: {quest:7281}, 100"] = "",
+	-- {zone:1459} Alterac Valley · {quest:7302} Fallen Sky Lords
+	["Inside the {zone:1459} battleground: {quest:7302}, 100"] = "",
+	-- {zone:1459} Alterac Valley · {quest:7368} Defusing the Threat
+	["Inside the {zone:1459} battleground: {quest:7368}, 100"] = "",
 
-	-- Step 16: Wildpaw Cavern
+	-- Step 16: Wildpaw Cavern (Alterac Valley battleground)
+	-- {area:3337} Wildpaw Cavern · {zone:1459} Alterac Valley
+	["{area:3337} ({zone:1459} battleground)"] = "",
 	-- {area:3337} Wildpaw Cavern · {area:2978} Frostwolf Keep · {item:17850} Frostwolf Banner
 	["{area:3337} lies south of {area:2978}. The {item:17850} stands at the back of the cave, past the gnolls."] = "{area:3337}은(는) {area:2978} 남쪽에 있습니다. {item:17850}은(는) 그놀을 지나 동굴 안쪽에 있습니다.",
+	-- {item:17850} Frostwolf Banner · {zone:1459} Alterac Valley
+	["{item:17850} (inside the {zone:1459} battleground)"] = "",
 
-	-- Step 17: The battle
+	-- Step 17: The battle (Alterac Valley battleground)
 	-- {npc:11948} Vanndar Stormpike · {item:17422} Armor Scraps · {area:3301} Snowfall Graveyard · {area:2957} Irondeep Mine · {npc:13320} Commander Karl Philips · {area:3304} Icewing Bunker · {npc:13598} Stormpike Explosives Expert · {area:2959} Dun Baldar · {quest:7302} Fallen Sky Lords · {npc:11949} Captain Balinda Stonehearth
 	["Most of this happens on the way to {npc:11948}. Loot {item:17422} from Alliance players and guards you kill. Assault the {area:3301} or any Alliance graveyard, burn an Alliance bunker (click its banner), and take {area:2957}. {npc:13320} stands at {area:3304}; the {npc:13598} in {area:2959}. {quest:7302} asks you to find where the three wing commanders landed. In Classic every tower, graveyard or mine paid 12 reputation, {npc:11949} 125 and Vanndar about 300."] = "이 대부분은 {npc:11948}에게 가는 길에서 벌어집니다. 처치하는 얼라이언스 플레이어와 경비병에게 {item:17422}을(를) 전리하세요. {area:3301}이나 아무 얼라이언스 공동묘지를 공격하고, 얼라이언스 벙커를 불태우고(깃발 클릭), {area:2957}을(를) 점령하세요. {npc:13320}은(는) {area:3304}에 서 있고, {npc:13598}은(는) {area:2959}에 있습니다. {quest:7302}은(는) 비행중대장 셋이 착지한 곳을 찾으라고 합니다. 고전에서는 탑, 공동묘지, 광산마다 평판 12, {npc:11949}에게 125, 반다르에게 약 300이었습니다.",
 	-- {area:3305} Stonehearth Bunker
@@ -126,9 +162,9 @@ return {
 	-- {npc:13181} Wing Commander Mulverick
 	["{npc:13181}'s spot"] = "{npc:13181}의 자리",
 
-	-- Step 18: Back in Frostwolf Village
-	-- {area:2961} Frostwolf Village
-	["Back in {area:2961}"] = "{area:2961}로 돌아가기",
+	-- Step 18: Back in Frostwolf Village (Alterac Valley battleground)
+	-- {area:2961} Frostwolf Village · {zone:1459} Alterac Valley
+	["Back in {area:2961} ({zone:1459} battleground)"] = "",
 
 	-- Step 19: Back at the gate
 	-- {npc:15350} Horde Warbringer · {quest:8369} Invaders of Alterac Valley · {zone:1459} Alterac Valley
@@ -171,12 +207,16 @@ return {
 	["{npc:13219}: Exalted rewards"] = "{npc:13219}: 확고한 동맹 보상",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
+	-- ["Alterac Valley Marks of Honor: play games"] = "알터랙 계곡 명예 훈장: 게임을 하세요",
+	-- ["Back in {area:2959}"] = "{area:2959}로 돌아가기",
+	-- ["Back in {area:2961}"] = "{area:2961}로 돌아가기",
 	-- ["Exalted with the {faction:729} earns a Legacy Point."] = "{faction:729}와(과) 확고한 동맹이 되면 유산 점수 1점을 얻습니다.",
 	-- ["Exalted with the {faction:730} earns a Legacy Point."] = "{faction:730}와(과) 확고한 동맹이 되면 유산 점수 1점을 얻습니다.",
 	-- ["Full games that kill {npc:11946} after the towers fall pay the most."] = "탑을 모두 무너뜨린 뒤 {npc:11946}까지 처치하는 완전한 전투가 가장 많은 평판을 줍니다.",
 	-- ["Full games that kill {npc:11948} after the towers fall pay the most."] = "탑을 모두 무너뜨린 뒤 {npc:11948}까지 처치하는 완전한 전투가 가장 많은 평판을 줍니다.",
 	-- ["Keep winning {zone:1459}. More Booty! ({npc:13176}), {item:17306} for {npc:13236} (it summons {npc:13256}) and Alterac Ram Hides for the {npc:13441} all repeat."] = "{zone:1459}에서 계속 승리하세요. 추가 전리품!({npc:13176}), {npc:13236}에게 주는 {item:17306}({npc:13256} 소환), {npc:13441}에게 주는 {item:17642}은(는) 모두 반복할 수 있습니다.",
 	-- ["Keep winning {zone:1459}. More {quest:7223} ({npc:13257}), Storm Crystals for {npc:13442} (they summon {npc:13419}) and Frostwolf Hides for the {npc:13577} all repeat."] = "{zone:1459}에서 계속 승리하십시오. {quest:7223} 추가 제출({npc:13257}), {npc:13442}에게 폭풍 수정 제출({npc:13419} 소환), {npc:13577}에게 서리늑대 통가죽 제출은 모두 반복할 수 있습니다.",
+	-- ["The battle"] = "전투",
 	-- ["The {faction:729} holds {area:2978} in the south of {zone:1459}. Destroying towers, taking graveyards and mines, and killing captains and generals all pay reputation to the whole team. Loot {item:17422} from fallen enemies for {npc:13176}. Forever's Legacy Diplomat perk increases reputation gains."] = "{faction:729}은(는) {zone:1459} 남쪽의 {area:2978}을(를) 지키고 있습니다. 탑 파괴, 무덤과 광산 점령, 대위와 장군 처치는 모두 팀 전체에 평판을 줍니다. 쓰러진 적에게서 {item:17422}을(를) 획득해 {npc:13176}에게 가져가십시오. Forever의 외교관 유산 특전은 평판 획득량을 늘려 줍니다.",
 	-- ["The {faction:730} holds {area:2959} in the north of {zone:1459}. Destroying towers, taking graveyards and mines, and killing captains and generals all pay reputation to the whole team. Loot {quest:7223} from fallen enemies for {npc:13257}. Forever's Legacy Diplomat perk increases reputation gains."] = "{faction:730}은(는) {zone:1459} 북쪽의 {area:2959}을(를) 지키고 있습니다. 탑 파괴, 무덤과 광산 점령, 대위와 장군 처치는 모두 팀 전체에 평판을 줍니다. 쓰러진 적에게서 {quest:7223}을(를) 획득해 {npc:13257}에게 가져가십시오. Forever의 외교관 유산 특전은 평판 획득량을 늘려 줍니다.",
 	-- ["{faction:729} to Exalted"] = "{faction:729}: 확고한 동맹까지",

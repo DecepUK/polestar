@@ -2,7 +2,7 @@
 guide forever/horde/02-the-barrens
 title The Barrens
 faction Horde
-levels 14-23
+levels 15-23
 zone The Barrens
 next forever/horde/05-stonetalon-mountains
 
@@ -96,9 +96,12 @@ next forever/horde/05-stonetalon-mountains
 # Sputtervalve in Ratchet, then Falla Sagewind; named in the run tip), Serpentbloom and Leaders of the Fang
 # (962, 914, with Hamuul's and Nara's errands 1489 and 1490: Thunder Bluff, not on the route before the run).
 #
-# Dropped: Chen's Empty Keg part 2 and 3 (821, 822): part 2's tusks, kidneys and horn are drops
-# spread over three areas of this guide, walked through and come back for. Deepmoss Spider Eggs
-# (1069): few recorded players hand it in.
+# Chen's Empty Keg parts 2 and 3 (821, 822): part 2 is taken from Brewmaster Drohn on the Ratchet stop
+# after part 1, worked on the Dry Hills plains (lions and plainstriders) and near Camp Taurajo (Stormsnouts),
+# and handed in on the next Ratchet stop; part 3 is carried to forever/horde/04-the-barrens and worked alongside
+# Stormhides, Kodos and Thunderhawks south of Camp Taurajo before that guide's Ratchet stop. Deepmoss Spider Eggs
+# (1069) is taken from Mebok in Ratchet, collected along Webwinder Path, and handed in on
+# 04-the-barrens' Ratchet stop (84 completions in recordings).
 #
 # Carried on, finished: Report to Kadrak (6541, the next guide's first stop) and The Ashenvale Hunt
 # (6382, Night Run). Carried on, to hand in: Further Instructions (1094), taken from Ziz with the
@@ -158,10 +161,11 @@ step Uzzek
 
 step Far Watch Post
   zone The Barrens
-  tip Back west to the road and over the Southfury River bridge: Far Watch Post sits just above it on the Barrens side. Kargal Battlescar, Ak'Zeloth and Uzzek stand together.
+  tip Back west to the road and over the Southfury River bridge: Far Watch Post sits just above it on the Barrens side. Kargal Battlescar, Ak'Zeloth and Uzzek stand together. Orcs and Trolls: after taking The Demon Seed from Ak'Zeloth, grab a Flawed Power Stone beside him (30-minute timer) for the Altar of Fire north of the Crossroads.
   turnin 840                          -- Kargal Battlescar
   accept 842
   turnin 809 only Orc,Troll           -- Ak'Zeloth, beside Kargal: from Neeru Fireblade in Orgrimmar
+  accept 924 only Orc,Troll           -- Ak'Zeloth: grab a Flawed Power Stone beside him
   accept 1502 only Orc,Troll,Warrior
 
 step Far Watch Post
@@ -202,6 +206,13 @@ step Thork
   tip These are elite mobs: grouping up is encouraged, look for people to do it with. Thork's supply crates lie in the Razormane camp's north-east, among the Flesheaters and Berserkers (18-19, elite): it needs a group of 3. Skip it if you are alone.
   accept 5041                         -- Thork, on the tower
 
+step The Demon Seed
+  only Orc,Troll
+  when onquest 924
+  zone The Barrens
+  tip Head north from the Crossroads up onto Dreadmist Peak while your Flawed Power Stone is active: fight through the Burning Blade cultists (10-14) to the Altar of Fire at the top and destroy the Demon Seed.
+  interact 3525 quest 924.1 @48.0,19.1 map 1413 -- Altar of Fire, on Dreadmist Peak
+
 # ---------------------------------------------------------------- Razormane camp
 
 step Thun'grim Firegaze
@@ -219,7 +230,7 @@ step Razormane camp
   collect 5026 quest 1525.1 only Shaman
 
 step Razormane camp: Thork's quilboar
-  only Orc,Troll,Warrior,Shaman
+  only Orc,Troll
   zone The Barrens
   tip While you are in the camp: Thork's Water Seekers and Thornweavers in its western half, the Hunters in the middle, and, if you took his supplies with a group, the supply crates at its eastern end.
   tip Careful: Razormane Flesheaters and Berserkers (18-19) are elites; they stand in the camp's north-east, beside the supply crates: pull the quilboar away from them one at a time.
@@ -228,11 +239,18 @@ step Razormane camp: Thork's quilboar
   kill 3265 quest 871.3
 
 step Thork's supply crates
-  only Orc,Troll,Warrior,Shaman
+  only Orc,Troll
   when group 5041
   when onquest 5041
   tip With your group: the supply crates sit at the camp's eastern end. Careful: Razormane Flesheaters and Berserkers (18-19) are elites; they stand beside the crates.
   collect 12708 quest 5041.1 @58.8,25.8
+
+step Far Watch Post: The Demon Seed
+  only Orc,Troll
+  when complete 924
+  zone The Barrens
+  tip Just east of the Razormane camp, hand The Demon Seed back to Ak'Zeloth at Far Watch Post.
+  turnin 924                          -- Ak'Zeloth
 
 step Durotar
   only Orc,Troll,Tauren,Shaman
@@ -394,7 +412,7 @@ step The Barrens: kill these as you meet them
   zone The Barrens
   tip The pools lie just north of Regthar. Walk into the water to explore them; the Laden Mushrooms for Helbrim grow around them. Kill every Kolkar you pass for bracers. Barak Kodobane stands in the Kolkar camp west of the pools.
   tip Careful: the Kolkar stand in packs around their camp west of the pools, and the Stormers cast from range: pull them one at a time from the edge. When anyone starts Regthar's Counterattack!, Kolkar Invaders (16-17) and Warlord Krom'zar (20, elite) charge his watch post: keep away from it until the attack is over.
-  collect 5030 quest 855.1
+  collect 5030 quest 855.1 @43.57,23.40 map 1413
   complete 870 @45.3,22.8
   collect 5012 quest 848.1
   collect 5022 quest 850.1
@@ -436,6 +454,7 @@ step The Disruption Ends
 step Chol'aruk
   when group 97003
   tip These are elite mobs: grouping up is encouraged, look for people to do it with. Chol'aruk (level 20 elite) needs a group of 3 and sits deep in the cave under Thorn Hill, past the Razormane Flesheaters and Berserkers (18-19, elite). Skip it if you are alone.
+  goto 58.16,25.03 map 1413 "Thorn Hill cave"
   collect 276070 quest 97003.1 @57.7,27.4 group 3
 
 step The Crossroads
@@ -508,7 +527,6 @@ step The Crossroads
   accept 905                          -- Sergra Darkthorn: the raptor nests south of the Crossroads
   turnin 875                          -- Darsok Swiftdagger
   accept 876                          -- Darsok Swiftdagger, on the tower: Serena Bloodfeather leads the harpies in the Dry Hills
-  accept 6541                         -- Thork, on the tower, from level 17. Keep it: Kadrak at the Mor'shan Rampart, next guide
 
 # ---------------------------------------------------------------- Druids: Thunder Bluff and Moonglade
 
@@ -536,7 +554,7 @@ step Trial of the Lake
   accept 6127 only Tauren,Skyborne -- The Principal Source: Dreadmist Peak, next guide
   accept 28 only Tauren,Skyborne
   collect 15877 x1                    -- Shrine Bauble, from a Bauble Container in the lake
-  use 15877 @36.0,41.4                -- At the Shrine of Remulos
+  use 15877 @36.2,40.5                -- At the Shrine of Remulos terrace, beside Tajarri
   complete 28 only Tauren,Skyborne
   turnin 28 only Tauren,Skyborne -- Tajarri, at the Shrine of Remulos
   accept 30 only Tauren,Skyborne               -- Trial of the Sea Lion, carried: one half pendant in the Sludge Fen in this guide, the other underwater off Silverpine on the way to Hillsbrad at 21; the pendant is handed in after Hillsbrad
@@ -561,6 +579,7 @@ step Ratchet
 
 step Mebok Mizzyrix
   when dungeon "Wailing Caverns"
+  when level>=16
   when turnedin 865
   tip For your Wailing Caverns run: Mebok's next errand, Smart Drinks.
   accept 1491                         -- Mebok Mizzyrix
@@ -569,6 +588,7 @@ step Ratchet
   zone The Barrens
   when onquest 819
   turnin 819                          -- Brewmaster Drohn
+  accept 821                          -- Brewmaster Drohn: tusks and kidneys below Vrang's camp, horn from Stormsnouts near Camp Taurajo
 
 step Ratchet
   zone The Barrens
@@ -618,6 +638,7 @@ step Ratchet
 
 step Mebok Mizzyrix
   when dungeon "Wailing Caverns"
+  when level>=16
   when turnedin 865
   tip For your Wailing Caverns run: Mebok's next errand, Smart Drinks.
   accept 1491                         -- Mebok Mizzyrix
@@ -654,31 +675,9 @@ step Kolkar camp
   collect 15852 x5 quest 6128.2       -- Kodo Horn
   collect 2449 x5 quest 6128.1        -- Earthroot
 
-step The Barrens: kill these as you meet them
-  zone The Barrens
-  tip North to the Dry Hills: Serena Bloodfeather leads the Witchwing harpies in the hills to the west.
-  tip Careful: The route in passes stealthed Harpy Ambushers and an elite harpy that patrols.
-  collect 5055 quest 865.1 @44.7,14.3 -- Raptor Horns, if still open: Sunscale Scytheclaws prowl among the lions below Vrang's camp
-  collect 5067 quest 876.1
-
-step Walton
-  tip Walton, the hermit, stands on the ridge behind Vrang's camp.
-  turnin 95495                        -- Walton
-  accept 95621
-
-step Trouble in the Valley
-  tip Corporal Adamore and his marines hold the wrecked caravan south of Walton. The marines are linked: pulling one calls the rest. Pull from the edge and run; they leash short, so you can thin the camp one at a time before tackling the Corporal.
-  collect 270151 quest 95621.1 @41.8,15.6
-
-step Walton
-  turnin 95621                        -- Walton
-  accept 95508
-  complete 95508                      -- Assist Walton: stay by him when Terry Longdrink and the Kul Tiras marines come up the ridge
-  turnin 95508
-
 step Wenikee Boltbucket
   zone The Barrens
-  tip East from Walton toward the Sludge Fen: Wenikee stands at the camp on the road north of the Crossroads.
+  tip North along the road from the Crossroads toward the Sludge Fen: Wenikee stands at her camp beside the road.
   turnin 3921
   accept 3922
 
@@ -711,9 +710,38 @@ step Boulder Lode Mine
 
 step Wenikee Boltbucket
   zone The Barrens
-  tip West from the mine to Wenikee's camp, then south down the road to the Crossroads.
+  tip West from the mine to Wenikee's camp, then west toward the Dry Hills for Walton and Serena Bloodfeather.
   turnin 3922
   accept 3923 only Warrior,Hunter,Rogue,Priest,Shaman,Mage,Warlock -- Keep it: Rilli Greasygob is in Orgrimmar's Valley of Honor, on the Orgrimmar trip at 20
+
+step Chen's Empty Keg: lions and plainstriders
+  when onquest 821
+  zone The Barrens
+  tip Savannah Prowlers (14-15) and Ornery Plainstriders (16-17) roam the plains west of Wenikee on the way to the Dry Hills: gather the tusks and kidneys here.
+  collect 4893 npc 3425 quest 821.1 @40.9,21.8 map 1413 -- Savannah Lion Tusk
+  collect 4894 npc 3245 quest 821.2 @44.5,14.5 map 1413 -- Plainstrider Kidney
+
+step Walton
+  tip Walton, the hermit, stands on the ridge behind Vrang's camp.
+  turnin 95495                        -- Walton
+  accept 95621
+
+step Trouble in the Valley
+  tip Corporal Adamore and his marines hold the wrecked caravan south of Walton. The marines are linked: pulling one calls the rest. Pull from the edge and run; they leash short, so you can thin the camp one at a time before tackling the Corporal.
+  collect 270151 quest 95621.1 @41.8,15.6
+
+step Walton
+  turnin 95621                        -- Walton
+  accept 95508
+  complete 95508                      -- Assist Walton: stay by him when Terry Longdrink and the Kul Tiras marines come up the ridge
+  turnin 95508
+
+step The Barrens: kill these as you meet them
+  zone The Barrens
+  tip West along the Dry Hills ridge from Walton: Serena Bloodfeather (level 20) leads the Witchwing harpies in the hills to the west.
+  tip Careful: The route in passes stealthed Harpy Ambushers and an elite harpy that patrols.
+  collect 5055 quest 865.1 @44.7,14.3 -- Raptor Horns, if still open: Sunscale Scytheclaws prowl among the lions below Vrang's camp
+  collect 5067 quest 876.1
 
 step the Crossroads
   zone The Barrens
@@ -760,13 +788,11 @@ step Agama'gor
   collect 5099 optional               -- Hoof of Lakota'mani
   accept 883 optional
 
-step Level 20
-  only Warrior,Rogue,Priest,Shaman,Warlock
-  when level<20
+step Chen's Empty Keg: Stormsnouts
+  when onquest 821
   zone The Barrens
-  tip Orgrimmar's level 20 class quests come right after the Crossroads, and they are offered only from 20. Still short of 20? The Bristleback Geomancers (19-20) hold Agama'gor around you: kill them until level 20. Or, with a group, run the Wailing Caverns dungeon instead.
-  goto 41.6,45.8 map 1413 "Bristleback Geomancers"
-  level 20 grind 3263                 -- grind on Bristleback Geomancer
+  tip Stormsnouts (18-19) roam the plains just west of Agama'gor and north of Camp Taurajo: kill them for the Thunder Lizard Horn on the way back north to the Crossroads.
+  collect 4895 npc 3240 quest 821.3 @44.2,53.4 map 1413 -- Thunder Lizard Horn
 
 step The Crossroads
   zone The Barrens
@@ -783,7 +809,8 @@ step The Crossroads
 step Fly to Orgrimmar
   only Warrior,Hunter,Rogue,Priest,Shaman,Mage,Warlock
   zone The Barrens
-  tip Train your level 20 ranks in Orgrimmar now: fly from Devrak on the Crossroads' tower.
+  tip Train your level 20 ranks in Orgrimmar before Northwatch Hold: fly from the Crossroads flight master, then fly on to Ratchet.
+  goto 51.5,30.4 "Crossroads flight master"
   fly "Orgrimmar"
   zone Orgrimmar
 
@@ -833,6 +860,14 @@ step Ur'kyo
   turnin 5680 direct only Troll -- Ur'kyo: Shadowguard
   accept 5646 only Undead             -- Ur'kyo: Aelthalyste in the Undercity, two guides on
 
+step Fly to Ratchet
+  only Warrior,Hunter,Rogue,Priest,Shaman,Mage,Warlock
+  zone Orgrimmar
+  tip Fly to Ratchet for your hand-ins and Northwatch Hold.
+  goto 45.3,63.7 "Orgrimmar flight master"
+  fly "Ratchet"
+  zone The Barrens
+
 step Crossroads flight master
   only Paladin
   zone The Barrens
@@ -846,6 +881,14 @@ step Thunder Bluff
   getfp "Thunder Bluff" npc 2995      -- Tal
   train class
 
+step Fly to Ratchet
+  only Paladin
+  zone Thunder Bluff
+  tip Fly from Tal on the central rise to Ratchet for your hand-ins and Northwatch Hold.
+  goto 46.7,49.9 "Thunder Bluff flight master"
+  fly "Ratchet"
+  zone The Barrens
+
 step Crossroads flight master
   only Druid
   zone The Barrens
@@ -854,7 +897,7 @@ step Crossroads flight master
 step The Great Cat Spirit
   only Druid
   zone Thunder Bluff
-  tip Fly from the Crossroads to Thunder Bluff and train your level 20 ranks: Turak Runetotem is on Elder Rise. Cat Form and Cure Poison follow in Moonglade on the same trip, then Bunthen Plainswind flies you back here and on to Ratchet.
+  tip Fly from the Crossroads to Thunder Bluff and train your level 20 ranks: Turak Runetotem is on Elder Rise. Cat Form and Cure Poison follow in Moonglade on the same trip, then Bunthen Plainswind flies you back here and you fly on to Ratchet.
   fly "Thunder Bluff"
   train class
   level 20
@@ -922,29 +965,37 @@ step Turak Runetotem
   turnin 98362 only Skyborne,Tauren -- Turak Runetotem: Cat Form
 
 step Fly to Ratchet
-  only Druid,Paladin
+  only Druid
   zone Thunder Bluff
-  tip Fly from Thunder Bluff on to Ratchet.
+  tip Fly from Tal on the central rise to Ratchet for your hand-ins and Northwatch Hold.
   goto 46.7,49.9 "Thunder Bluff flight master"
   fly "Ratchet"
   zone The Barrens
 
-step Fly to Ratchet
-  only Warrior,Hunter,Rogue,Priest,Shaman,Mage,Warlock
-  zone Orgrimmar
-  tip Fly on to Ratchet from Doras on the tower in the Valley of Strength.
-  goto 45.3,63.7 "Orgrimmar flight master"
-  fly "Ratchet"
-  zone The Barrens
+# ---------------------------------------------------------------- Ratchet and Northwatch Hold
 
 step Ratchet
+  zone The Barrens
   turnin 896                          -- Wharfmaster Dizzywig
   turnin 863                          -- Sputtervalve
   turnin 865                          -- Mebok Mizzyrix
+  accept 1069                         -- Mebok Mizzyrix: Deepmoss Eggs along the Webwinder Path at the end of this guide
   accept 891                          -- Captain Thalo'thas Brightsun
   vendor nearest
 
-# ---------------------------------------------------------------- Northwatch Hold at 21
+step Brewmaster Drohn
+  when complete 821
+  zone The Barrens
+  tip Brewmaster Drohn stands beside the inn in Ratchet. Keep his next keg errand for the southern Barrens in the next Barrens guide.
+  turnin 821                          -- Brewmaster Drohn
+  accept 822                          -- Brewmaster Drohn: Lightning Glands, Kodo Liver and Thunderhawk Saliva Gland in southern Barrens, next Barrens guide
+
+step Islen Waterseer
+  only Shaman
+  zone The Barrens
+  tip Islen waits on the hill south of Ratchet, on the way down to Northwatch Hold.
+  turnin 1528
+  accept 1530
 
 step Northwatch Hold: kill these as you meet them
   zone The Barrens
@@ -969,21 +1020,22 @@ step Ratchet
 
 step Ratchet: Wailing Caverns quests
   when dungeon "Wailing Caverns"
+  when level>=18
   tip Your Wailing Caverns quests, if you have not taken them yet: Mebok Mizzyrix beside the WANTED poster, Crane Operator Bigglefuzz on the dock by the flight master. The run is later in this guide, after Hezrul.
   accept 1491                         -- Mebok Mizzyrix
   accept 959                          -- Crane Operator Bigglefuzz
 
-step Islen Waterseer
-  only Shaman
-  tip Islen waits on the hill south of Ratchet, on your way north.
-  turnin 1528
-  accept 1530
-
 step Ishamuhale
-  tip Ishamuhale, a big Sunscale raptor, only comes to a fresh kill: loot a Fresh Zhevra Carcass from a zhevra, then use it at the Dead Tree north-west of Ratchet, north of the road to the Crossroads, and be ready when he arrives.
+  zone The Barrens
+  tip Head west from Ratchet toward the Crossroads. Ishamuhale, a big Sunscale raptor, only comes to a fresh kill: loot a Fresh Zhevra Carcass from a zhevra, lay it at the Dead Tree north-west of Ratchet, north of the road, and be ready when he arrives.
   collect 10338                       -- Fresh Zhevra Carcass, from any zhevra; Zhevra Chargers graze around the tree
   use 10338 quest 882.1 @59.95,30.21  -- At the Dead Tree: summons Ishamuhale
   collect 5101 quest 882.1
+
+step The Crossroads
+  zone The Barrens
+  tip Continue west from the Dead Tree into the Crossroads (or use your hearthstone if it is ready).
+  goto 51.5,30.3 "The Crossroads"
 
 step Gazrog
   only Warlock
@@ -1028,17 +1080,19 @@ step Hezrul Bloodmark
 
 step Nalpak and Ebru
   when dungeon "Wailing Caverns"
+  when level>=20.5
   tip For your Wailing Caverns run: Nalpak and Ebru stand in a hidden cave in the rocks above the entrance, at the north end of the oasis' west shore: climb up from the west side. Follow the arrow up.
   accept 1486                         -- Nalpak
   accept 1487                         -- Ebru
 
 step Wailing Caverns
   when dungeon "Wailing Caverns"
+  when level>=20.5
   when onquest 1486,1487,1491,959
   zone The Barrens
   tip Wailing Caverns is a dungeon for a group of five, about levels 17 to 24, and a full run takes about an hour. Its mouth is just north of Hezrul's shore, at the north end of Lushwater Oasis, under Nalpak's cave.
   tip In the caves before the portal: Mad Magglish, stealthed, with the 99-Year-Old Port (he moves between a few spots and comes back slowly: leave him if he's gone). Inside: the Deviates for Ebru, and their hides for Nalpak (they drop rarely: one run may not be enough, so leave the rest for another run), Wailing Essence from the Ectoplasms. After the four Fanglords, the Disciple of Naralex at the entrance leads you to Naralex: Mutanus the Devourer drops the Glowing Shard: its quest (someone in Ratchet, then Falla Sagewind above the caverns) is not on this route; the Dungeons page's hand-in guide takes it.
-  enter "Wailing Caverns" @46.0,36.5
+  enter "Wailing Caverns" @46.6,35.7 live
   collect 6443 x20 quest 1486.1 optional -- Deviate Hide
   complete 1487                       -- Deviate Eradication
   collect 6464 x6 quest 1491.1        -- Wailing Essence: the Ectoplasms
@@ -1134,9 +1188,10 @@ step Camp Taurajo
 
 step The Crossroads
   zone The Barrens
-  tip North up the Gold Road to the Crossroads: Tonga Runetotem at the south gate, Mankrik by the inn, Korran west of the north gate.
+  tip North up the Gold Road to the Crossroads: Tonga Runetotem at the south gate, Mankrik by the inn, Thork on the tower platform, Korran west of the north gate.
   turnin 880                          -- Tonga Runetotem
   turnin 95774                        -- Mankrik
+  accept 6541                         -- Thork, on the tower: Kadrak at the Mor'shan Rampart, next guide
   accept 868                          -- Korran, west of the north gate: keep Egg Hunt, its eggs lie on the next Barrens guide's walk south from Camp Taurajo, at about 25
 
 step Thun'grim Firegaze
@@ -1189,10 +1244,20 @@ step Malaka'jin
 
 step Webwinder Path: kill these as you meet them
   zone Stonetalon Mountains
-  tip North up the road from Malaka'jin: Grundig Darkcloud and his Grimtotem Brutes hold the bend in the road, and the Deepmoss Creepers and Venomspitters lurk in the webs on both sides of the path all the way up.
+  tip North up the road from Malaka'jin: Grundig Darkcloud and his Grimtotem Brutes hold the bend in the road, and the Deepmoss Creepers lurk in the webs on both sides of the path. Pick up Deepmoss Eggs among the webs for Mebok as you go.
   kill 11858 quest 6629.1
   kill 11912 quest 6629.2
   kill 4005 quest 6461.1
+  collect 5570 quest 1069 @61.4,56.7 map 1442 -- Deepmoss Eggs, along the eastern Webwinder Path clear of Besseleth
+
+step Webwinder Path: Deepmoss Venomspitters
+  zone Stonetalon Mountains
+  loop
+  tip Work the Deepmoss Venomspitters along the eastern Webwinder Path clear of Besseleth (21, elite) in the south-west web.
+  goto 61.18,57.25 map 1442 r 25
+  goto 60.99,66.39 map 1442 r 25
+  goto 53.97,61.45 map 1442 r 25
+  goto 53.24,55.43 map 1442 r 25
   kill 4007 quest 6461.2
 
 step Ziz Fizziks
@@ -1241,7 +1306,6 @@ step Seereth Stonebreak
   zone The Barrens
   tip East along the road to Seereth and Makaba's camp, on the way back out of Stonetalon.
   turnin 1062                         -- Seereth Stonebreak
-  accept 1063                         -- Seereth Stonebreak: The Elder Crone, Magatha in Thunder Bluff, on the next guide's way back from Zoram'gar
   turnin 6629                         -- Makaba Flathoof
   turnin 6523                         -- Makaba Flathoof
   accept 6401                         -- Makaba Flathoof: keep it, Tammra Windfield at Sun Rock Retreat in the Barrens & Stonetalon guide

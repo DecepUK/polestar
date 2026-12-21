@@ -415,6 +415,34 @@ fn sources_a_better_drop_chance_ranks_first_race_class_and_unknown_races() {
 	assert!(truthy(&paladin[0]["available"]));
 }
 
+// #5242 (Karinne Tar, Witherbark Totem Stick): every Witherbark troll drops the sticks alike, and Lookup sent her to
+// the Witherbark Trolls' camp, five of them, over the village's dozens of Axe Throwers, Witch Doctors and Headhunters.
+// A drop from few spawns waits on their respawn: each kill costs at least the respawn shared by its spawns
+// (the Codex's spawnCount), so the camp of three nearer the player ranks after the village of thirty a bit farther.
+#[test]
+fn sources_a_drop_from_few_spawns_ranks_after_many_alike_a_bit_farther_5242() {
+	let ranked = |counts: Option<(u32, u32)>| {
+		let mut c = codex();
+		let troll = |id: u32, name: &str, x: f64, n: Option<u32>| {
+			let mut v = json!({ "id": id, "name": name, "level": 18, "levelMax": 19, "faction": null, "rare": false, "elite": false, "boss": false,
+				"instance": null, "roles": [], "spawns": [{ "map": 9001, "x": x, "y": x, "f": "e" }] });
+			if let Some(n) = n {
+				v["spawnCount"] = json!(n);
+			}
+			v
+		};
+		c["npcs"]["5091"] = troll(5091, "Camp Troll", 52.0, counts.map(|n| n.0));
+		c["npcs"]["5092"] = troll(5092, "Village Troll", 60.0, counts.map(|n| n.1));
+		c["items"]["8091"] = json!({ "id": 8091, "name": "Totem Stick", "quality": 1, "kind": "item", "spell": null, "reqLevel": null,
+			"sources": [{ "type": "drop", "npc": 5091, "chance": 40, "from": ["questie"] }, { "type": "drop", "npc": 5092, "chance": 40, "from": ["questie"] }] });
+		let pack = write_codex_pack(&c, &CodexOpts::default());
+		let out = run_with(r#"emit((rows("item", 8091)))"#, &Opts { with_pack: false, setup: pack.stub_lua.clone(), ..Default::default() }).remove(0);
+		arr(&out).iter().map(|r| r["label"].as_str().unwrap_or_default().to_string()).collect::<Vec<_>>()
+	};
+	assert_eq!(ranked(None), ["Camp Troll", "Village Troll"], "spawn counts unknown: the nearer first, as before");
+	assert_eq!(ranked(Some((3, 30))), ["Village Troll", "Camp Troll"], "three in the camp wait on their respawn; thirty in the village do not");
+}
+
 #[test]
 fn sources_rare_instance_object_world_drop_and_container_rows() {
 	let [rare, crypt, chest, world] = first::<4>(run(r#"
@@ -864,7 +892,7 @@ fn search_folding_quests_and_dungeons_limits_a_missing_codex_pack_lookup_switche
 	assert_eq!(fold, " amber vales path finder");
 	assert_eq!(quest["res"], json!([{ "kind": "quest", "id": 7001, "title": "Trouble in the Vale", "subtitle": "Level 18 \u{b7} Amber Vale" }]));
 	let crypt_rows: Vec<Value> = arr(&crypt["res"]).iter().map(|r| Value::Array(vec![r["kind"].clone(), r["title"].clone(), r["subtitle"].clone()])).collect();
-	assert_eq!(crypt_rows, vec![json!(["item", "Crypt Blade", "Drop \u{b7} Ashen Crypt"]), json!(["instance", "Ashen Crypt", "Dungeon \u{b7} 18-26"])]);
+	assert_eq!(crypt_rows, vec![json!(["item", "Crypt Blade", "Drop \u{b7} Ashen Crypt"]), json!(["instance", "Ashen Crypt", "Dungeon \u{b7} 20-26"])]);
 	assert_eq!(arr(&limited["res"]).len(), 2);
 	assert_eq!(status, json!([true]));
 	let [st0, res, st1] = first::<3>(run_with(
@@ -1686,14 +1714,14 @@ fn options_the_lookup_tab_of_discovery_and_its_defaults() {
 			end
 		end
 		emit(out)
-		emit({ Polestar.Get("lookup.enabled"), Polestar.Get("lookup.tooltip"), Polestar.Get("lookup.altClick"), Polestar.Get("lookup.mounts") })
+		emit({ Polestar.Get("lookup.enabled"), Polestar.Get("lookup.tooltip"), Polestar.Get("lookup.altClick"), Polestar.Get("lookup.ctrlAltClick"), Polestar.Get("lookup.mounts") })
 	"#,
 		&Opts { files: &["Core/Core.xml", "Theme/Theme.xml", "Lookup/Lookup.xml", "../Polestar_Options/Lookup/Options.lua"], ..Default::default() },
 	));
 	let keys: Vec<Value> = arr(&controls).iter().map(|c| c["key"].clone()).collect();
-	assert_eq!(keys, ["lookup.enabled", "lookup.tooltip", "lookup.altClick", "lookup.mounts"]);
+	assert_eq!(keys, ["lookup.enabled", "lookup.tooltip", "lookup.altClick", "lookup.ctrlAltClick", "lookup.mounts"]);
 	assert!(arr(&controls).iter().all(|c| c["kind"] == "toggle" && truthy(&c["label"]) && truthy(&c["help"])));
-	assert_eq!(defaults, json!([true, true, true, true]));
+	assert_eq!(defaults, json!([true, true, true, false, true]));
 }
 
 // Mokii's report (#2943): Tirion Fordring has a spawn on Western Plaguelands' map from the Classic data (Era frame)
@@ -1712,4 +1740,68 @@ fn an_era_spawn_at_the_same_place_as_a_live_spawn_on_another_map_is_the_live_one
 		emit({ twin = twin.map, apart = apart.map, unplaced = unplaced.map })"#)
 	.remove(0);
 	assert_eq!(out, json!({ "twin": 9002, "apart": 9001, "unplaced": 9002 }));
+}
+
+// #5363 (Skyborne Druid 51, Alliance, 0.4.4.2): the Satchel of Potions' Lookup guide sent an Alliance character
+// to Orgrimmar for Changing Tastes, a Horde quest, because no source was available and the guide fell back to the
+// first guideable one. The fallback still takes a source the character can't use yet (a level, a prerequisite), but
+// never one of another faction, race or class.
+#[test]
+fn the_best_source_never_falls_back_to_another_faction_s_race_s_or_class_s_quest_5363() {
+	let out = run(r#"
+		local B = Polestar.Lookup.BestSource
+		local horde = { guideable = true, available = false, why = "faction" }
+		local race = { guideable = true, available = false, why = "race" }
+		local later = { guideable = true, available = false, why = "level" }
+		emit({ none = B({ horde, race }) == nil, later = B({ horde, later }) == later })"#)
+	.remove(0);
+	assert_eq!(out, json!({ "none": true, "later": true }));
+}
+
+// #4204: TradeSkillReagent and CraftReagent buttons gate HandleModifiedItemClick behind IsModifiedClick(),
+// which returns false for Alt+Left-Click; Hooks installs fallback OnClick hooks on those buttons (both if
+// loaded before login or lazily on ADDON_LOADED) without double-firing when HandleModifiedItemClick runs.
+#[test]
+fn alt_click_works_on_tradeskill_and_craft_reagents_4204() {
+	let [late_tab, craft_show, deduped_count] = first::<3>(run(r#"
+		local shows = {}
+		Polestar.On("SHOW_LOOKUP", function(q, kind, id) shows[#shows + 1] = id end)
+		local function link(id) return "|cffffffff|Hitem:" .. id .. "::::::::20:::::|h[x]|h|r" end
+		local function tabs() local t, ids = Polestar.Engine.GetTabs(), {}; for i, x in ipairs(t) do ids[i] = x.guideId end; return ids end
+
+		TradeSkillFrame = { selectedSkill = 1 }
+		function GetTradeSkillReagentItemLink(skill, id) return skill == 1 and id == 2 and link(8004) or nil end
+		local r2 = CreateFrame("Button", "TradeSkillReagent2", UIParent)
+		r2:SetID(2)
+		r2:SetScript("OnClick", function(self)
+			if IsModifiedClick() then HandleModifiedItemClick(GetTradeSkillReagentItemLink(TradeSkillFrame.selectedSkill, self:GetID())) end
+		end)
+		function GetCraftSelectionIndex() return 1 end
+		function GetCraftReagentItemLink(sel, id) return sel == 1 and id == 1 and link(8015) or nil end
+		local c1 = CreateFrame("Button", "CraftReagent1", UIParent)
+		c1:SetID(1)
+		c1:SetScript("OnClick", function(self)
+			-- Simulate a custom button that always calls HandleModifiedItemClick itself.
+			HandleModifiedItemClick(GetCraftReagentItemLink(GetCraftSelectionIndex(), self:GetID()))
+		end)
+
+		stub.fire("ADDON_LOADED", "Blizzard_TradeSkillUI")
+		stub.fire("ADDON_LOADED", "Blizzard_CraftUI")
+
+		stub.keys.alt = true
+		local origIsModified = _G.IsModifiedClick
+		_G.IsModifiedClick = function() return false end
+		stub.mouseClick(r2, {}, "LeftButton")
+		emit(tabs())
+		stub.mouseClick(c1, {}, "LeftButton")
+		emit(shows)
+		-- Second click when HandleModifiedItemClick already handled c1 must only record one additional event, not two.
+		stub.mouseClick(c1, {}, "LeftButton")
+		emit(#shows)
+		_G.IsModifiedClick = origIsModified
+		stub.keys.alt = false
+	"#));
+	assert_eq!(late_tab, json!(["lookup/item/8004"]), "Alt+Click on TradeSkill reagent opens item guide");
+	assert_eq!(craft_show, json!([8015]), "Alt+Click on Craft reagent fires SHOW_LOOKUP once");
+	assert_eq!(deduped_count, json!(2), "second Craft reagent click does not double-fire");
 }

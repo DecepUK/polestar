@@ -19,7 +19,18 @@ const BOSS_LOOT_CAP: usize = 30;
 const ORIGINAL_MAPS: f64 = 1000.0;
 /// The level cap: a range's top never runs past it (the bosses' here, the quests' in journal.rs).
 pub(crate) const MAX_LEVEL: f64 = 60.0;
+/// Season of Discovery / placeholder NPCs in the client tables carry level 9999 (or >= 99) and never belong on boss lists.
+const PLACEHOLDER_LEVEL: f64 = 99.0;
 const ZONE_MAX: f64 = 20000.0;
+/// Forever's custom raids (normalized names), included even when LFGDungeons omits raids.
+const FOREVER_RAIDS: [&str; 2] = ["barrowdeeps", "hyjalsummit"];
+/// (map_id, npc_id) pairs whose upstream `instances` tag names the wrong dungeon:
+/// Gahz'ranka (15114) belongs strictly to Zul'Gurub (309), not Zul'Farrak (209).
+const WRONG_INSTANCE: [(f64, f64); 1] = [(209.0, 15114.0)];
+/// DungeonEncounter ID -> NPC ID where the encounter name differs from the NPC name in Forever's data:
+/// 2914 (BFD "Geilhast") -> 6243 (Gelihast), 3451 (Krol'dok "Overseer Mugg") -> 258968 (Overlord Mugg),
+/// 3453 (Krol'dok "Handler Ashka") -> 259281 (War Handler Ashka).
+const ENCOUNTER_NPC: [(f64, f64); 3] = [(2914.0, 6243.0), (3451.0, 258968.0), (3453.0, 259281.0)];
 
 static JUNK_NPC: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(?i)^(?:\[|zz|Test |Monster - )|\(DND\)|(?-u:\b)DND(?-u:\b)|Trigger|Bunny|Invisible").unwrap());
 static SKIP_MAP: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(?i)^(?:<unused>|Test Dungeon|CashTest)|(?-u:\b)Test(?-u:\b)").unwrap());
@@ -122,7 +133,8 @@ const DOOR_YARDS: f64 = 30.0;
 const TABLE_YARDS: f64 = 60.0;
 
 /// instances.js `chooseEntrance`: a table entry's `A` (the Alliance's own way in) rides along as entrance.A, its
-/// `doors` (other ways in open to both sides: Blackrock Mountain's two, #3348) as entrance.doors ([ { map, x, y } ]);
+/// `doors` (other ways in open to both sides: Blackrock Mountain's two, #3348) as entrance.doors ([ { map, x, y, wing? } ],
+/// a door's `wing` the part of the instance it leads into: Dire Maul's east, west and north portals, #5460);
 /// its `z` (the door's floor where floors stack: the Excavation Site's door over Thelgen Rock) as entrance.z when the
 /// chosen point lies within DOOR_YARDS of the entry's on the same map (a recording's point near it too).
 fn choose_entrance(name: &str, recorded: &V, table: &V, guides: &[GuideGoto], corpse: Option<&super::client::Corpse>, zones: &V, frames: &V, prefer: &[f64]) -> V {
@@ -143,6 +155,9 @@ fn choose_entrance(name: &str, recorded: &V, table: &V, guides: &[GuideGoto], co
 			dobj.set("map", d.get("map").num());
 			dobj.set("x", round1(d.get("x").num()));
 			dobj.set("y", round1(d.get("y").num()));
+			if d.get("wing").truthy() {
+				dobj.set("wing", d.get("wing"));
+			}
 			list.push(V::Obj(dobj));
 		}
 		o.set("doors", list);
@@ -175,8 +190,9 @@ fn recorded_point(frames: &V, map: f64, x: f64, y: f64, expected: &[f64]) -> Opt
 	if !(w > 0.0 && h > 0.0) {
 		return None;
 	}
+	let reproject = continent || (CAPITAL_MAPS.contains(&map) && !expected.is_empty() && !expected.contains(&map));
 	match zone_point(frames, f.get("c").num(), top - y / 100.0 * h, left - x / 100.0 * w, expected) {
-		Some(p) if expected.is_empty() || expected.contains(&p.0) => Some(if continent { p } else { point() }),
+		Some(p) if expected.is_empty() || expected.contains(&p.0) => Some(if reproject { p } else { point() }),
 		None if expected.is_empty() => Some(point()),
 		_ => None,
 	}
@@ -574,10 +590,24 @@ pub fn build_instances(facts: &InstanceFacts, ctx: &Ctx) -> Built {
 		maps.extend(wh_maps(w));
 		maps
 	};
-	let npc_places: FxHashMap<u64, Vec<f64>> = npc_ids.iter().map(|&id| (id.to_bits(), places(&npc_of(id), &wh_npc.get(&key(id))))).collect();
+	let is_placeholder = |id: f64| npc_level(id) >= PLACEHOLDER_LEVEL;
+	let npc_places: FxHashMap<u64, Vec<f64>> = npc_ids
+		.iter()
+		.map(|&id| {
+			let mut m = places(&npc_of(id), &wh_npc.get(&key(id)));
+			m.retain(|&map| !WRONG_INSTANCE.contains(&(map, id)));
+			(id.to_bits(), m)
+		})
+		.collect();
 	let placed_npc = |id: f64, map: f64| npc_places.get(&id.to_bits()).is_some_and(|m| m.contains(&map));
-	let npc_cands: Vec<f64> =
-		npc_ids.iter().copied().filter(|id| npc_places.get(&id.to_bits()).is_some_and(|m| !m.is_empty())).filter(|&id| npc_name(id).is_some_and(|n| !JUNK_NPC.is_match(&n))).collect();
+	let other_instance = |id: f64, map: f64| npc_places.get(&id.to_bits()).is_some_and(|m| !m.is_empty() && !m.contains(&map));
+	let npc_cands: Vec<f64> = npc_ids
+		.iter()
+		.copied()
+		.filter(|&id| !is_placeholder(id))
+		.filter(|id| npc_places.get(&id.to_bits()).is_some_and(|m| !m.is_empty()))
+		.filter(|&id| npc_name(id).is_some_and(|n| !JUNK_NPC.is_match(&n)))
+		.collect();
 	let obj_cands: Vec<(f64, Vec<f64>)> = object_ids
 		.iter()
 		.filter_map(|&id| {
@@ -599,7 +629,10 @@ pub fn build_instances(facts: &InstanceFacts, ctx: &Ctx) -> Built {
 			continue;
 		}
 		let enc = facts.encounters.get(&(m.id as i64)).cloned().unwrap_or_default();
-		if !lfg.contains(&norm_s(&m.name)) && !(m.id < ORIGINAL_MAPS && !enc.is_empty()) {
+		let mn = norm_s(&m.name);
+		let forever = facts.era.as_ref().map(|e| !e.contains(&(m.id as i64))).unwrap_or(false);
+		let forever_raid = m.raid && ((forever && !enc.is_empty()) || FOREVER_RAIDS.contains(&mn.as_str()));
+		if !lfg.contains(&mn) && !(m.id < ORIGINAL_MAPS && !enc.is_empty()) && !forever_raid {
 			continue;
 		}
 		let mut k = slug(&m.name);
@@ -610,10 +643,9 @@ pub fn build_instances(facts: &InstanceFacts, ctx: &Ctx) -> Built {
 		let rec = if rec.truthy() { rec } else { empty_obj.clone() };
 		let rec_enc = rec.get("encounters");
 		let level = facts.rec_min.get(&(m.id as i64)).copied().filter(|l| *l != 0.0);
-		let forever = facts.era.as_ref().map(|e| !e.contains(&(m.id as i64))).unwrap_or(false);
 		let pick = |name: &str| -> Option<f64> {
 			let n = norm_s(name);
-			let ids: Vec<f64> = by_name.get(&n).cloned().unwrap_or_default();
+			let ids: Vec<f64> = by_name.get(&n).cloned().unwrap_or_default().into_iter().filter(|&id| !is_placeholder(id)).collect();
 			let mut inside: Vec<f64> = ids.iter().copied().filter(|&id| placed_npc(id, m.id)).collect();
 			if !inside.is_empty() {
 				inside.sort_by(|a, b| by_num(*a, *b));
@@ -629,14 +661,16 @@ pub fn build_instances(facts: &InstanceFacts, ctx: &Ctx) -> Built {
 			};
 			let era = |id: f64| npc_of(id).get("source").items().iter().any(|s| s.as_str() == Some("pfquest"));
 			let score = |id: f64| -> f64 { (if forever && era(id) { 4.0 } else { 0.0 }) + (if spawnless(&npc_of(id)) { 0.0 } else { 2.0 }) + (if elite(id) { 0.0 } else { 1.0 }) };
-			if !ids.is_empty() {
-				let mut s = ids.clone();
-				s.sort_by(|a, b| {
+			// Never match an unplaced encounter to an NPC with outdoor spawns on another map,
+			// an NPC placed in a different instance, or an Era NPC on a Forever-only instance.
+			let mut fallback: Vec<f64> = ids.into_iter().filter(|&id| spawnless(&npc_of(id)) && !other_instance(id, m.id) && !(forever && era(id))).collect();
+			if !fallback.is_empty() {
+				fallback.sort_by(|a, b| {
 					let x = score(*a) - score(*b);
 					let x = if x != 0.0 { x } else { d(*a) - d(*b) };
 					ord(if x != 0.0 { x } else { a - b })
 				});
-				return Some(s[0]);
+				return Some(fallback[0]);
 			}
 			if n.len() < 6 {
 				return None;
@@ -644,9 +678,9 @@ pub fn build_instances(facts: &InstanceFacts, ctx: &Ctx) -> Built {
 			let nu: Vec<u16> = n.encode_utf16().collect();
 			let mut hits: Vec<f64> = Vec::new();
 			for kname in &spawnless_names {
-				if kname.starts_with(&n) || edit_within(&kname.encode_utf16().collect::<Vec<u16>>(), &nu, 2) {
+				if kname.starts_with(&n) || kname.ends_with(&n) || edit_within(&kname.encode_utf16().collect::<Vec<u16>>(), &nu, 2) {
 					for &id in &by_name[kname] {
-						if spawnless(&npc_of(id)) && !hits.contains(&id) {
+						if !is_placeholder(id) && spawnless(&npc_of(id)) && !other_instance(id, m.id) && !(forever && era(id)) && !hits.contains(&id) {
 							hits.push(id);
 						}
 					}
@@ -669,8 +703,15 @@ pub fn build_instances(facts: &InstanceFacts, ctx: &Ctx) -> Built {
 		let mut bosses: Vec<Boss> = Vec::new();
 		let objects_inside: Vec<f64> = obj_cands.iter().filter(|(_, maps)| maps.contains(&m.id)).map(|(id, _)| *id).collect();
 		for e in &enc {
-			let rec_npcs: Vec<f64> = rec_enc.get(&key(e.id)).get("npcs").items().iter().map(V::num).filter(|&id| npc_of(id).truthy()).collect();
+			let rec_npcs: Vec<f64> = rec_enc.get(&key(e.id)).get("npcs").items().iter().map(V::num).filter(|&id| npc_of(id).truthy() && !is_placeholder(id)).collect();
 			let mut npcs = rec_npcs;
+			if npcs.is_empty() {
+				if let Some(&(_, alias)) = ENCOUNTER_NPC.iter().find(|&&(eid, _)| eid == e.id) {
+					if npc_of(alias).truthy() && !is_placeholder(alias) {
+						npcs = vec![alias];
+					}
+				}
+			}
 			if npcs.is_empty() {
 				if let Some(one) = pick(&e.name) {
 					npcs = vec![one];
@@ -770,13 +811,14 @@ pub fn build_instances(facts: &InstanceFacts, ctx: &Ctx) -> Built {
 			chests.insert(ok);
 			bosses.push(Boss { name: obj_name(id).unwrap_or_default(), npcs: Vec::new(), object: Some(id), items: boss_items(&rows), role: Some("optional"), encounter: None });
 		}
-		let boss_levels: Vec<f64> = bosses.iter().flat_map(|b| b.npcs.iter().map(|&id| npc_level(id))).filter(|l| *l > 0.0).collect();
+		let boss_levels: Vec<f64> = bosses.iter().flat_map(|b| b.npcs.iter().map(|&id| npc_level(id))).filter(|l| *l > 0.0 && *l < PLACEHOLDER_LEVEL).collect();
 		let entry = facts.entry.get(&(m.id as i64)).copied().filter(|e| *e != 0.0);
 		let min = match (level, entry) {
 			(Some(l), Some(e)) => Some(l.max(e)),
 			(l, _) => l,
-		};
-		let mut max = if boss_levels.is_empty() { None } else { Some(MAX_LEVEL.min(boss_levels.iter().copied().fold(f64::NEG_INFINITY, f64::max))) };
+		}
+		.or_else(|| m.raid.then_some(MAX_LEVEL));
+		let mut max = if boss_levels.is_empty() { m.raid.then_some(MAX_LEVEL) } else { Some(MAX_LEVEL.min(boss_levels.iter().copied().fold(f64::NEG_INFINITY, f64::max))) };
 		if let (Some(x), Some(n)) = (max, min) {
 			if x < n {
 				max = Some(n);
@@ -846,6 +888,7 @@ pub fn build_instances(facts: &InstanceFacts, ctx: &Ctx) -> Built {
 		}
 		let mut maps: Vec<f64> = npc_of(id).get("instances").items().iter().map(V::num).collect();
 		maps.extend(wh_maps(&wh_npc.get(&key(id))));
+		maps.retain(|&map| !WRONG_INSTANCE.contains(&(map, id)));
 		if let Some(k) = maps.iter().find_map(|x| key_of_map.get(&x.to_bits())) {
 			has.insert(id.to_bits());
 			npc_instance.push((id, k.clone()));
@@ -1069,5 +1112,19 @@ mod tests {
 		let rec = parse_json(r#"[{ "map": 2548, "x": 36.88, "y": 44.1, "n": 63 }, { "map": 2548, "x": 37.49, "y": 37.99, "n": 29 }]"#).unwrap();
 		let e = choose_entrance("Krol'dok Stronghold", &rec, &table.get("kroldok-stronghold"), &[], None, &V::Null, &frames, &[2548.0]);
 		assert_eq!((e.get("map").num(), e.get("x").num(), e.get("y").num()), (2548.0, 37.5, 38.2));
+	}
+
+	#[test]
+	fn ruins_of_lordaeron_capital_recording_projects_onto_tirisfal_glades() {
+		let frames = parse_json(
+			r#"{ "1420": { "c": 0, "left": 3033.333, "right": -1485.417, "top": 3837.5, "bottom": 825.0 },
+			     "1458": { "c": 0, "left": 873.193, "right": -86.182, "top": 1877.945, "bottom": 1237.841 } }"#,
+		)
+		.unwrap();
+		let table = parse_json(r#"{ "key": "ruins-of-lordaeron", "map": 1420, "x": 63.2, "y": 67.5 }"#).unwrap();
+		let rec = parse_json(r#"[{ "map": 1458, "x": 72.75, "y": 11.49, "n": 129 }]"#).unwrap();
+		let e = choose_entrance("Ruins of Lordaeron", &rec, &table, &[], None, &V::Null, &frames, &[1420.0]);
+		assert_eq!(e.get("map").num(), 1420.0, "reprojects from Undercity (1458) onto Tirisfal Glades (1420)");
+		assert!((e.get("x").num() - 63.2).abs() <= 0.2 && (e.get("y").num() - 67.5).abs() <= 0.2, "lands at the above-ground ruins: {e:?}");
 	}
 }

@@ -642,7 +642,7 @@ fn a_hearth_instruction_shows_the_hearthstone_glyph_on_the_arrow_dial() {
 		target(-520, -690, "Innkeeper quest")
 		stub.advance(0.2)
 		emit({ A.GetMode(), A.distText:GetText(), A.dial:IsShown(), A.legIcon:IsShown(), (A.legIcon:GetTexture() or ""):match("[^\\]+$") })"#);
-	assert_eq!(out, json!(["instruction", "Hearth to Testshire Inn: saves 10 min", true, true, "icon-hearth"]));
+	assert_eq!(out, json!(["instruction", "Hearth to Testshire Inn: saves 10 min", true, true, "travel-hearth"]));
 }
 
 #[test]
@@ -695,7 +695,7 @@ fn the_arrow_follows_the_legs_walk_act_at_the_flight_master_re_plan_on_landing()
 	assert_eq!(out["walk"][2], "Walk to the flight master");
 	assert!(is_match(text(&out["walk"][3]), r"^\d+:\d\d total$"));
 	assert!((out["walk"][4].as_f64().unwrap().abs() - std::f64::consts::PI / 2.0).abs() < 1e-3, "points west at the flight master");
-	assert_eq!(out["at"], json!(["instruction", "Fly to East Hold", "Kobolds", true, "icon-fly"]), "the dial shows the flight glyph");
+	assert_eq!(out["at"], json!(["instruction", "Fly to East Hold", "Kobolds", true, "travel-fly"]), "the dial shows the flight glyph");
 	assert_eq!(out["flying"], false);
 	assert_eq!(out["landed"], json!(["travel", "15 yd", "Kobolds"]));
 	assert_eq!(out["route"], json!(["walk|Kobolds"]));
@@ -1547,11 +1547,11 @@ fn on_the_tram_with_no_player_position_the_arrow_keeps_the_ride_caption_and_resu
 		stub.fire("ZONE_CHANGED_NEW_AREA")
 		stub.advance(1.2); r.arrived = snap()
 		emit(r)"#);
-	let ride = json!([true, "instruction", "Take the tram to Southgate", "Nightbane Shadow Weavers", true, true, "icon-boat", "tram|Take the tram to Southgate, walk|Nightbane Shadow Weavers"]);
+	let ride = json!([true, "instruction", "Take the tram to Southgate", "Nightbane Shadow Weavers", true, true, "travel-tram", "tram|Take the tram to Southgate, walk|Nightbane Shadow Weavers"]);
 	assert_eq!(out["door"], ride);
 	assert_eq!(out["riding"], ride, "the ride keeps its caption with no position");
 	assert_eq!(out["later"], ride);
-	assert_eq!(out["arrived"], json!([true, "travel", "55 yd", "Nightbane Shadow Weavers", true, false, "icon-boat", "walk|Nightbane Shadow Weavers"]));
+	assert_eq!(out["arrived"], json!([true, "travel", "55 yd", "Nightbane Shadow Weavers", true, false, "travel-tram", "walk|Nightbane Shadow Weavers"]));
 }
 
 #[test]
@@ -1654,15 +1654,77 @@ fn a_mounted_character_is_routed_by_its_mount_speed_stormwind_to_gadgetzan() {
 	}
 }
 
-// xaring (#3920, Tauren Druid 58, every flight path known): from Moonglade to Mourning's Rest in Mount Hyjal the
-// arrow walked, 24 minutes, though Faustron's flight to the Tainted Foothills takes 11. The walk was priced by its
-// straight line (2,999 yd x1.25: 9 minutes; the measure of the walks into the goal prices its 16 nearest places,
-// and the player was not among them), and its real length (10,090 yd along the arrow's own path) never reached the
-// planner. Now the arrow's path measuring the walk far longer than priced plans the way again with that length,
-// and later plans keep it (less the ground covered since: the player walking off toward the goal itself is no
-// nearer along the path than that); a teleport forgets it.
+// #5358, #5152, #4996, #5879: at Sanath Lim-yo's camp, 345 yd under Archmage Xylem on his plateau, the plateau is
+// now isolated as `xylems-tower`, so Sanath's teleport keeps winning even after NoteWalk measures the landing path;
+// for an ordinary same-zone portal, WalkUnreachable still stands within 50 yd so the unmeasured straight walk pays
+// NO_WALK times its cost.
 #[test]
-fn a_walk_the_arrows_path_finds_far_longer_plans_again_moonglade_to_mount_hyjal() {
+fn near_a_target_no_walk_reaches_the_arrows_search_stands_sanath_lim_yos_teleport_to_xylem_5358() {
+	let out = run_real(
+		r#"
+		local N, nav = Polestar.Nav, stub.nav
+		nav.faction, nav.level = "Horde", 54
+		Polestar.CharState().flags.taxiSeen = { [0] = true, [1] = true }
+		nav.maps[1447] = { c = 1, top = 5341.667, bottom = 1960.417, left = -3277.083, right = -8347.916 }
+		nav.place(3650.4, -4705, 1)
+		function nav.Compat.GetPlayerMapPosition() return 1447, 28.16, 50.02 end
+		N.SetTarget(1447, 29.27, 40.26, "Archmage Xylem")
+		local function kinds()
+			local out = {}
+			for _, leg in ipairs(N.GetRoute() or {}) do out[#out + 1] = leg.kind end
+			return table.concat(out, ",")
+		end
+		N.travel.Replan()
+		local first = kinds()
+		N.travel.NoteWalk(1, 3778, -4612, 456)
+		N.travel.Replan()
+		local priced = kinds()
+		-- Ordinary same-zone portal: WalkUnreachable within 50 yd still restores the measured portal path.
+		N.RegisterTravelData({
+			portals = {
+				{
+					id = "portal-test-cliff", name = "Cliff Top", seconds = 5,
+					a = { "Cliff Base", 1, 3000, -4000, 1447, 14.26, 69.25, "e", nil, 100 },
+					b = { "Cliff Top", 1, 3300, -4000, 1447, 14.26, 60.38, "e", nil, 200 },
+				},
+			},
+		})
+		nav.place(3000, -4000, 1)
+		function nav.Compat.GetPlayerMapPosition() return 1447, 14.26, 69.25 end
+		N.SetTarget(1447, 14.26, 58.90, "Cliff Ledge")
+		N.travel.Replan()
+		local sameZoneFirst = kinds()
+		N.travel.NoteWalk(1, 3300, -4000, 456)
+		N.travel.Replan()
+		local sameZonePriced = kinds()
+		local tc, tx, ty = N.GetTargetWorld()
+		N.travel.WalkUnreachable(tc, tx, ty)
+		local none = kinds()
+		nav.place(3060, -4000, 1)
+		N.travel.Replan()
+		local away = kinds()
+		N.travel.WalkUnreachable(tc, tx, ty)
+		emit({
+			first = first, priced = priced,
+			sameZoneFirst = sameZoneFirst, sameZonePriced = sameZonePriced,
+			none = none, away = away, again = kinds(),
+		})"#,
+	);
+	assert!(out["first"].as_str().unwrap_or("").contains("portal"), "the teleport at first: {out}");
+	assert!(out["priced"].as_str().unwrap_or("").contains("portal"), "xylems-tower stays on the teleport: {out}");
+	assert!(out["sameZoneFirst"].as_str().unwrap_or("").contains("portal"), "same-zone portal at first: {out}");
+	assert_eq!(out["sameZonePriced"], "walk", "measured landing lets straight walk win before WalkUnreachable: {out}");
+	assert!(out["none"].as_str().unwrap_or("").contains("portal"), "no walk found: keeps the portal: {out}");
+	assert_eq!(out["away"], "walk", "60 yd off, straight walk until the arrow asks from there: {out}");
+	assert!(out["again"].as_str().unwrap_or("").contains("portal"), "none from there either: keeps the portal: {out}");
+}
+
+// xaring (#3920, Tauren Druid 58, every flight path known): from Moonglade to Mourning's Rest in Mount Hyjal the
+// arrow walked, 24 minutes, though Faustron's flight to the Tainted Foothills takes 11. Mount Hyjal had no crossing
+// data, so a walk into it went straight from anywhere (2,999 yd x1.25: 9 minutes). Its one way in on foot is now a
+// crossing from Winterspring (#4694), and the first plan flies.
+#[test]
+fn from_moonglade_to_mount_hyjal_the_first_plan_flies_to_the_tainted_foothills_3920() {
 	let out = run_real(
 		r#"
 		local N, nav = Polestar.Nav, stub.nav
@@ -1678,23 +1740,56 @@ fn a_walk_the_arrows_path_finds_far_longer_plans_again_moonglade_to_mount_hyjal(
 		function nav.Compat.GetPlayerMapPosition() return 1450, 52, 40 end
 		N.SetTarget(2482, 26.8, 57.8, "Forgotten Soldier")
 		N.travel.Replan()
+		local out = {}
+		for _, leg in ipairs(N.GetRoute() or {}) do out[#out + 1] = leg.kind .. (leg.kind == "fly" and ">" .. leg.from.id .. ">" .. leg.to.id or "") end
+		local legs = N.GetRoute()
+		emit({ first = table.concat(out, ","), total = legs and legs[1].seconds + legs[1].rest or false })"#,
+	);
+	let first = out["first"].as_str().unwrap_or("");
+	assert!(first.starts_with("walk,fly>69>") && first.ends_with(",walk"), "Faustron's flight into Mount Hyjal: {out}");
+	assert!(out["total"].as_f64().unwrap() < 900.0, "well under the walk's 24 minutes: {out}");
+}
+
+// #3920 (and Meta's #4546 at the Summit of Eternity): a walk priced by its straight line that the arrow's own path
+// finds far longer (the Summit's spiral down to Kaylaena's workshop: 573 yd straight, 5,204 along the path) plans the
+// way again with that length, and later plans keep it (less the ground covered since: the player walking off toward
+// the goal itself is no nearer along the path than that); a teleport forgets it. The Summit's flight master is not
+// learnt yet here, so the first plan walks.
+#[test]
+fn a_walk_the_arrows_path_finds_far_longer_plans_again_the_summit_of_eternity_to_kaylaenas_workshop() {
+	let out = run_real(
+		r#"
+		local N, nav = Polestar.Nav, stub.nav
+		nav.faction, nav.level = "Horde", 59
+		local flags = Polestar.CharState().flags
+		flags.taxi, flags.taxiSeen = {}, { [0] = true, [1] = true }
+		for _, node in ipairs(N.GetTravelData().taxi) do
+			if not node.class and node.id ~= 559 and (node.faction == 2 or node.faction == 3) then flags.taxi[node.id] = true end
+		end
+		-- Mount Hyjal 60.01, 61.36 (Rubble Rummage, Kaylaena's workshop); the player on the Summit at 70.32, 42.05.
+		nav.maps[2482] = { c = 1, top = 6304.166, bottom = 3989.583, left = -922.916, right = -4395.834 }
+		local sx, sy = 5331, -3365
+		nav.place(sx, sy, 1)
+		function nav.Compat.GetPlayerMapPosition() return 2482, 70.32, 42.05 end
+		N.SetTarget(2482, 60.01, 61.36, "Kaylaena")
+		N.travel.Replan()
 		local function kinds()
 			local out = {}
 			for _, leg in ipairs(N.GetRoute() or {}) do out[#out + 1] = leg.kind .. (leg.kind == "fly" and ">" .. leg.from.id or "") end
 			return table.concat(out, ",")
 		end
 		local first = kinds()
-		-- The arrow's own path into the goal lands: 10,090 yd from where the player stands, no chokepoint on it.
+		-- The arrow's own path into the goal lands: 5,204 yd from where the player stands, no chokepoint on it.
 		local tc, tx, ty = N.GetTargetWorld()
-		N.travel.SplitWalk(tc, tx, ty, {}, 10090)
+		N.travel.SplitWalk(tc, tx, ty, {}, 5204)
 		local measured = N.GetRoute()[1].seconds
 		N.travel:Refresh()
 		local legs = N.GetRoute()
 		local after, total = kinds(), legs[1].seconds + legs[1].rest
-		-- Walking off straight toward the goal for 30 s (10 yd a second), each second's tick, then planned again.
-		for i = 1, 30 do
-			local f = i * 10 / 2999
-			nav.place(7875.8 + (tx - 7875.8) * f, -2581.6 + (ty + 2581.6) * f, 1)
+		-- Walking off straight toward the goal for 10 s (5 yd a second), each second's tick, then planned again.
+		for i = 1, 10 do
+			local f = i * 5 / 573
+			nav.place(sx + (tx - sx) * f, sy + (ty - sy) * f, 1)
 			stub.advance(1)
 			N.travel:Refresh()
 		end
@@ -1709,10 +1804,303 @@ fn a_walk_the_arrows_path_finds_far_longer_plans_again_moonglade_to_mount_hyjal(
 		emit({ first = first, measured = measured, after = after, total = total, onWay = onWay, teleported = kinds() })"#,
 	);
 	assert_eq!(out["first"], "walk", "priced straight, the walk: {out}");
-	assert_eq!(out["measured"], 1441, "10,090 yd at run speed: {out}");
-	let after = out["after"].as_str().unwrap_or("");
-	assert!(after.starts_with("walk,fly>69,"), "walked to Faustron and flown: {out}");
-	assert!(out["total"].as_f64().unwrap() < 900.0, "well under the walk's 24 minutes: {out}");
-	assert_ne!(out["onWay"], "walk", "300 yd on, the walk straight to the goal is still priced by its path: {out}");
+	assert_eq!(out["measured"], 743, "5,204 yd at run speed: {out}");
+	assert_eq!(out["after"], "walk,fly>559,walk", "walked to the Summit's flight master, learnt and flown: {out}");
+	assert!(out["total"].as_f64().unwrap() < 400.0, "well under the walk's 12 minutes: {out}");
+	assert_ne!(out["onWay"], "walk", "50 yd on, the walk straight to the goal is still priced by its path: {out}");
 	assert_eq!(out["teleported"], "walk", "from the Tainted Foothills, the walk: {out}");
+}
+
+// #4694 (Auberdine to the Fox Hole, both Mount Hyjal flight points known: a 53-minute walk), #5201, #5260: Mount
+// Hyjal had no crossing data, so a walk into it went straight from anywhere on Kalimdor, across the sea from
+// Darkshore. Its way in on foot is from Winterspring (players' recordings): known flights to it win, and with none
+// known the walk goes through Winterspring.
+#[test]
+fn into_mount_hyjal_known_flights_win_and_a_walk_goes_in_from_winterspring_4694() {
+	let out = run_real(
+		r#"
+		local N, nav = Polestar.Nav, stub.nav
+		nav.maps[2482] = { c = 1, top = 6304.166, bottom = 3989.583, left = -922.916, right = -4395.834 }
+		local fox = { c = 1, map = 2482, wx = 5464.7, wy = -2438.8, label = "Fox Hole" }
+		local maerion = { c = 1, map = 2482, wx = 5704.7, wy = -3117.8, label = "Maerion" }
+		local function trip(map, wx, wy, target, faction, known, speed)
+			local legs = N.PlanRoute({ c = 1, map = map, wx = wx, wy = wy, target = target, faction = faction, known = known, speed = speed })
+			local out = {}
+			for _, leg in ipairs(legs or {}) do
+				out[#out + 1] = leg.kind .. (leg.kind == "fly" and ">" .. leg.to.id or "") .. (leg.to and leg.to.map and "@" .. leg.to.map or "")
+			end
+			return table.concat(out, ",")
+		end
+		local walkIn
+		for _, leg in ipairs(N.PlanRoute({ c = 1, map = 1439, wx = 6346.1, wy = 557.5, target = fox, faction = 1, known = { [26] = true } }) or {}) do
+			if leg.kind == "walk" and leg.to and math.abs(leg.to.wx - 4604.1) < 1 and math.abs(leg.to.wy + 3879.1) < 1 then walkIn = true end
+		end
+		emit({
+			auberdine = trip(1439, 6346.1, 557.5, fox, 1, { [26] = true, [49] = true, [52] = true, [559] = true, [3242] = true }),
+			valormok = trip(1447, 3645.6, -4460.1, maerion, 2, { [44] = true, [53] = true, [69] = true, [559] = true, [3242] = true }, 11.2),
+			walkIn = walkIn or false })"#,
+	);
+	for k in ["auberdine", "valormok"] {
+		let route = out[k].as_str().unwrap_or("");
+		assert!(route.contains("fly>559@2482") || route.contains("fly>3242@2482"), "{k}: flown into Mount Hyjal: {out}");
+	}
+	assert_eq!(out["walkIn"], true, "with no Hyjal flight known, the walk goes in through Winterspring: {out}");
+}
+
+// #4034, #5189, #4888: Shen'dralas had no crossing data, so the planner walked into it straight from anywhere: from
+// Gelkis Village by Feralas, from Freewind Post over the Thousand Needles' cliffs. Players walk in from Desolace, and
+// out to Mulgore by a drop at its west edge that nobody climbs back up (recordings).
+#[test]
+fn into_shendralas_the_walks_go_in_from_desolace_and_out_to_mulgore_by_the_drop_4888() {
+	let out = run_real(
+		r#"
+		local N, nav = Polestar.Nav, stub.nav
+		nav.maps[2652] = { c = 1, top = -1900, bottom = -3266.666, left = 2025, right = -25 }
+		local ends = { { -1979.9, 1348.9 }, { -2206, 1594.1 } }
+		local drop = { -2212.8, 350 }
+		local function at(p, e) return p and math.abs(p.wx - e[1]) < 1 and math.abs(p.wy - e[2]) < 1 end
+		local function trip(map, wx, wy, target, faction, known)
+			local legs = N.PlanRoute({ c = 1, map = map, wx = wx, wy = wy, faction = faction, known = known, target = target })
+			local maps, inWay, dropped = {}, false, false
+			for _, leg in ipairs(legs or {}) do
+				if leg.to and leg.to.map then maps[#maps + 1] = leg.to.map end
+				for _, e in ipairs(ends) do
+					if at(leg.to, e) then inWay = true end
+				end
+				if at(leg.to, drop) then dropped = true end
+			end
+			return { maps = table.concat(maps, ","), inWay = inWay, dropped = dropped, n = #(legs or {}) }
+		end
+		local function shen(x, y) return { c = 1, map = 2652, wx = x, wy = y, label = "Shen'dralas" } end
+		local mulgore = { c = 1, map = 1412, wx = -1450, wy = 180, label = "Mulgore" }
+		emit({ gelkis = trip(1443, -2139.9, 2330.7, shen(-2535.5, 1307.5), 1, { [37] = true }),
+			freewind = trip(1441, -5407.7, -2414.3, shen(-2365.8, 1134.5), 2, { [30] = true, [22] = true, [38] = true }),
+			out = trip(2652, -2365.8, 1134.5, mulgore, 2, {}),
+			back = trip(1412, -1450, 180, shen(-2365.8, 1134.5), 2, {}) })"#,
+	);
+	for k in ["gelkis", "freewind", "back"] {
+		assert_eq!(out[k]["inWay"], true, "{k}: in through a recorded way in: {out}");
+		assert_eq!(out[k]["dropped"], false, "{k}: never up the drop: {out}");
+		let maps = out[k]["maps"].as_str().unwrap_or("");
+		assert!(!maps.split(',').any(|m| m == "1444"), "{k}: never through Feralas: {out}");
+	}
+	assert_eq!(out["out"]["dropped"], true, "out to Mulgore by the drop: {out}");
+}
+
+// Felwood (Alliance 50-52, Astranaar/Auberdine/Moonglade known, Talonbranch Glade not yet known):
+// (1) Walking within Felwood from the south to Talonbranch Glade must not be priced through Mount Hyjal by the
+// straight chord's zone danger (Danger.Along), which sent the route south to Astranaar, on a flight to Moonglade, and
+// back through Timbermaw Hold.
+// (2) When the player stands on an off-mesh spot (walkCost false -> Travel.NO_WALK x3), a flight route slower than the
+// direct walk must not beat walking directly (including flying away from an unlearned flight master beside the target).
+#[test]
+fn felwood_to_talonbranch_glade_without_its_flight_path_walks_instead_of_flying_via_astranaar_and_moonglade() {
+	let out = run_real(
+		r#"
+		local N = Polestar.Nav
+		local known = { [26] = true, [27] = true, [28] = true, [49] = true } -- Auberdine, Rut'theran, Astranaar, Moonglade (not Talonbranch 65)
+		local target = { c = 1, map = 1448, wx = 6194.5, wy = -1920.5, label = "Golhine the Hooded" }
+		local function desc(legs)
+			local out, tot = {}, 0
+			for _, leg in ipairs(legs or {}) do
+				tot = tot + (leg.seconds or 0)
+				out[#out + 1] = leg.kind .. (leg.kind == "fly" and ">" .. leg.from.id .. ">" .. leg.to.id or "")
+			end
+			return table.concat(out, ","), tot
+		end
+		-- Concave zone danger: straight chords between south Felwood and north Felwood clip Mount Hyjal (~2.3x),
+		-- while Ashenvale and Moonglade legs are safe (1x).
+		local wd = function(_, x1, y1, x2, y2)
+			local mx, my = (x1 + x2) / 2, (y1 + y2) / 2
+			if mx >= 4000 and mx <= 6200 and my >= -2500 and my <= -1200 then return 2.3 end
+			return 1
+		end
+		local southDanger, southDangerS = desc(N.PlanRoute({
+			c = 1, map = 1448, wx = 3606.7, wy = -1520.8, target = target,
+			faction = 1, level = 52, known = known, speed = 7, walkDanger = wd,
+		}))
+		-- Off-mesh start cell (walkCost returns false for player, measured walk from Timbermaw crossing):
+		-- even with no zone danger on the direct walk, NO_WALK x3 must not pick a slower flight loop.
+		local xr = N.GetTaxiNode(25) -- Crossroads, The Barrens (unknown to player; Ratchet 80 known)
+		local xrRoute, xrS = desc(N.PlanRoute({
+			c = 1, map = 1413, wx = xr.wx + 1200, wy = xr.wy,
+			target = { c = 1, map = 1413, wx = xr.wx + 20, wy = xr.wy + 20, label = "Crossroads quest" },
+			faction = 2, level = 12, known = { [80] = true }, speed = 7,
+			walkCost = function(_, x, y, start)
+				if start then return false, nil, true end
+				local d = math.sqrt((x - (xr.wx + 20)) ^ 2 + (y - (xr.wy + 20)) ^ 2)
+				if d <= 2500 then return d * 1.25, d * 1.25, true end
+			end,
+		}))
+		-- Off-mesh south Felwood cell with real Timbermaw crossing measure.
+		local wc = function(_, x, y, start)
+			if start then return false, nil, true end
+			if math.abs(x - 7091.2) < 5 then return 1436.8, 1092.2, true end
+		end
+		local southNoWalk, southNoWalkS = desc(N.PlanRoute({
+			c = 1, map = 1448, wx = 3683.3, wy = -1520.8, target = target,
+			faction = 1, level = 52, known = known, speed = 7, walkDanger = wd, walkCost = wc,
+		}))
+		-- A flight that IS faster than the direct walk still wins when walkCost(start) == false (#3482).
+		local ast = N.GetTaxiNode(28)
+		local aub = N.GetTaxiNode(26)
+		local fastFly, fastFlyS = desc(N.PlanRoute({
+			c = 1, map = 1439, wx = aub.wx, wy = aub.wy,
+			target = { c = 1, map = 1440, wx = ast.wx + 20, wy = ast.wy + 20, label = "Astranaar quest" },
+			faction = 1, level = 22, known = { [26] = true, [28] = true }, speed = 7,
+			walkCost = function(_, x, y, start)
+				if start then return false, nil, true end
+				if math.abs(x - ast.wx) < 5 and math.abs(y - ast.wy) < 5 then return 30, 30, true end
+			end,
+		}))
+		emit({
+			southDanger = southDanger, southDangerS = southDangerS,
+			southNoWalk = southNoWalk, southNoWalkS = southNoWalkS,
+			xrRoute = xrRoute, xrS = xrS,
+			fastFly = fastFly, fastFlyS = fastFlyS,
+		})"#,
+	);
+	assert_eq!(out["southDanger"], "walk", "same-zone Felwood walk must not be priced over Mount Hyjal: {out}");
+	assert_eq!(out["southNoWalk"], "walk", "off-mesh south Felwood cell must not take Astranaar->Moonglade loop: {out}");
+	assert_eq!(out["xrRoute"], "walk", "must not walk to unlearned Crossroads FP, fly to Ratchet, and walk back: {out}");
+	assert!(out["fastFly"].as_str().unwrap_or("").contains("fly>26>28"), "a flight faster than walking still flies: {out}");
+}
+
+// #6156: an Alliance character in Durotar heading to Azshara (or a Horde character outside Stormwind) must never
+// walk through the other faction's capital city as transit, while starting or ending inside that city still plans.
+#[test]
+fn enemy_capital_cities_are_never_used_as_transit_6156() {
+	let out = run_real(
+		r#"
+		local N = Polestar.Nav
+		local function mapsFor(faction, map, wx, wy, target)
+			local legs = N.PlanRoute({ c = map == 1429 and 0 or 1, map = map, wx = wx, wy = wy, target = target, faction = faction, level = 50, speed = 7 })
+			local seen = {}
+			for _, leg in ipairs(legs or {}) do
+				if leg.to and leg.to.map then seen[#seen + 1] = leg.to.map end
+			end
+			return table.concat(seen, ",")
+		end
+		local azshara = { c = 1, map = 1447, wx = 3920, wy = -5440, label = "Ogtinc" }
+		local swGoal = { c = 0, map = 1453, wx = -8830, wy = 620, label = "Stormwind" }
+		emit({
+			allianceDurotar = mapsFor(1, 1411, 1148.8, -4293.2, azshara),
+			hordeDurotar = mapsFor(2, 1411, 1148.8, -4293.2, azshara),
+			allianceOutOfOrg = mapsFor(1, 1454, 1500, -4400, azshara),
+			hordeIntoSw = mapsFor(2, 1429, -9200, 350, swGoal),
+		})"#,
+	);
+	assert!(!out["allianceDurotar"].as_str().unwrap_or("").split(',').any(|m| m == "1454"), "Alliance in Durotar must not transit Orgrimmar: {out}");
+	assert!(out["hordeDurotar"].as_str().unwrap_or("").split(',').any(|m| m == "1454"), "Horde in Durotar still walks through Orgrimmar: {out}");
+	assert!(!out["allianceOutOfOrg"].as_str().unwrap_or("").is_empty(), "Alliance starting inside Orgrimmar still plans a way out: {out}");
+	assert!(out["hordeIntoSw"].as_str().unwrap_or("").split(',').any(|m| m == "1453"), "Horde targeting inside Stormwind still plans a way in: {out}");
+}
+
+// Once a character can fly between Stormwind and Ironforge, never route via the Deeprun Tram (e.g. flying to Ironforge
+// only to take the tram to Stormwind). Keep the tram when either city's flight path is missing so low-level characters
+// still cross safely between Dun Morogh and Elwynn.
+#[test]
+fn deeprun_tram_is_only_used_when_both_city_flight_paths_are_not_available() {
+	let out = run_real(
+		r#"
+		local N = Polestar.Nav
+		local men = N.GetTaxiNode(7)
+		local swGoal = { c = 0, map = 1453, wx = -8830, wy = 620, label = "Stormwind" }
+		local ifGoal = { c = 0, map = 1455, wx = -4840, wy = -1000, label = "Ironforge" }
+		local function desc(legs)
+			local parts = {}
+			for _, l in ipairs(legs or {}) do
+				if l.kind == "fly" then
+					parts[#parts + 1] = "fly:" .. tostring(l.to and l.to.id)
+				else
+					parts[#parts + 1] = l.kind
+				end
+			end
+			return table.concat(parts, ",")
+		end
+		local both = { [2] = true, [6] = true, [7] = true }
+		local swOldTown = { c = 0, map = 1453, wx = -8720, wy = 390, label = "Old Town" }
+		local soonTram = function(t)
+			if t.kind == "tram" then return 10, 74 end
+		end
+		emit({
+			menethilToSw = desc(N.PlanRoute({ c = 0, map = 1437, wx = men.wx, wy = men.wy, target = swOldTown, faction = 1, level = 40, known = both, speed = 11.2, departure = soonTram })),
+			ifToSwBoth = desc(N.PlanRoute({ c = 0, map = 1455, wx = -4840, wy = -1000, target = swOldTown, faction = 1, level = 40, known = both, speed = 11.2, departure = soonTram })),
+			swToIfBoth = desc(N.PlanRoute({ c = 0, map = 1453, wx = -8830, wy = 620, target = ifGoal, faction = 1, level = 40, known = both, speed = 11.2 })),
+			swToIfNoIfFp = desc(N.PlanRoute({ c = 0, map = 1453, wx = -8830, wy = 620, target = ifGoal, faction = 1, level = 14, known = { [2] = true }, speed = 7 })),
+			ifToSwNoSwFp = desc(N.PlanRoute({ c = 0, map = 1455, wx = -4840, wy = -1000, target = swGoal, faction = 1, level = 14, known = { [6] = true }, speed = 7 })),
+		})"#,
+	);
+	let men_sw = out["menethilToSw"].as_str().unwrap_or("");
+	assert!(men_sw.contains("fly:2") && !men_sw.contains("tram"), "Menethil -> SW must fly straight to Stormwind, not IF + tram: {out}");
+	let if_sw = out["ifToSwBoth"].as_str().unwrap_or("");
+	assert!(if_sw.contains("fly:2") && !if_sw.contains("tram"), "IF -> SW with both FPs must fly: {out}");
+	let sw_if = out["swToIfBoth"].as_str().unwrap_or("");
+	assert!(sw_if.contains("fly:6") && !sw_if.contains("tram"), "SW -> IF with both FPs must fly: {out}");
+	let no_if = out["swToIfNoIfFp"].as_str().unwrap_or("");
+	assert!(no_if.contains("tram"), "SW -> IF without Ironforge FP must still use the tram: {out}");
+	let no_sw = out["ifToSwNoSwFp"].as_str().unwrap_or("");
+	assert!(no_sw.contains("tram"), "IF -> SW without Stormwind FP must still use the tram: {out}");
+}
+
+// #6705: a level-36 Alliance character in eastern Ashenvale (Nightsong Woods) heading to Illiyana in
+// western Ashenvale walks across the border bridge to Talrendis Point (96 yd into Azshara) and flies
+// to Astranaar instead of running 3,842 yd across Ashenvale. Before, crossV[b] -> Talrendis Point had
+// road=false so Azshara's off-road far-above multiplier (x20) made the flight slower than running.
+#[test]
+fn eastern_ashenvale_flies_via_talrendis_point_to_astranaar_instead_of_running_across_zone_6705() {
+	let out = run_real(
+		r#"
+		local N = Polestar.Nav
+		local known = { [28] = true, [64] = true } -- Astranaar, Talrendis Point
+		local target = { c = 1, map = 1440, wx = 2622, wy = 447, label = "Illiyana" }
+		local function desc(legs)
+			local out, tot = {}, 0
+			for _, leg in ipairs(legs or {}) do
+				tot = tot + (leg.seconds or 0)
+				out[#out + 1] = leg.kind .. (leg.kind == "fly" and ">" .. leg.from.id .. ">" .. leg.to.id or "")
+			end
+			return table.concat(out, ","), tot
+		end
+		-- Azshara (wy <= -3790 past the Ashenvale bridge) is far above level 36: x20 off-road, x3 on road.
+		local wd = function(_, _, y1, _, y2, road)
+			if y1 <= -3790 or y2 <= -3790 then return road and 3 or 20 end
+			return 1
+		end
+		local route, secs = desc(N.PlanRoute({
+			c = 1, map = 1440, wx = 2797.5, wy = -3390.2, target = target,
+			faction = 1, level = 36, known = known, speed = 7, walkDanger = wd,
+		}))
+		emit({ route = route, secs = secs })"#,
+	);
+	let route = out["route"].as_str().unwrap_or("");
+	assert!(route.contains("fly>64>28"), "must fly Talrendis Point -> Astranaar instead of running across Ashenvale: {out}");
+}
+
+#[test]
+fn travel_mirror_guards_secret_unit_name_and_realm() {
+	let out = emitted(&RunAddon {
+		stubs: vec!["stub_nav.lua"],
+		before: format!(
+			"{GUID}\n{}",
+			r#"
+local SECRET = {}
+local origSecret = issecretvalue
+function issecretvalue(v) return rawequal(v, SECRET) or (origSecret and origSecret(v)) or false end
+function UnitName() return SECRET end
+function GetRealmName() return SECRET end"#
+		),
+		addons: vec![nav()],
+		login: true,
+		script: r#"
+local N = Polestar.Nav
+Polestar.CharState().flags.taxi[1] = true
+local ok = pcall(N.travel.Mirror)
+local m = PolestarFlightsDB and PolestarFlightsDB[stub.guid]
+emit({ ok = ok, mirrored = m ~= nil and m.known[1] == true })"#
+			.into(),
+		..Default::default()
+	})
+	.remove(0);
+	assert_eq!(out, json!({ "ok": true, "mirrored": true }));
 }

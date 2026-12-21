@@ -305,6 +305,111 @@ fn the_quest_timer_walks_the_log_once_until_the_quest_log_changes() {
 	}
 }
 
+// Engine.lua's Own.hereTick (every 0.5 s while hereOnN < HERE_SHOW) and Timed.lua (quest-log updates and its 5 s tick
+// while a timer runs) read Compat.QuestTimers: the quest log is walked once per quest-log change (shared with
+// QuestTimerRunning), without a duplicate GetTimeAllowed call on cache miss, while a timed quest's remaining seconds
+// and failure state are still read live and another unit's UNIT_QUEST_LOG_CHANGED does not invalidate the cache.
+#[test]
+fn quest_timers_walks_the_log_once_until_the_quest_log_changes_and_reads_live_countdowns() {
+	let out = run(r#"
+		GetQuestTimers = nil
+		local allowed, elapsed, failed, walks, timeCalls = {}, 10, false, 0, 0
+		C_QuestLog.GetNumQuestLogEntries = function() walks = walks + 1; return 2, 2 end
+		C_QuestLog.GetInfo = function(i) return ({ { questID = 0, isHeader = true }, { questID = 29 } })[i] end
+		C_QuestLog.GetTimeAllowed = function(q) timeCalls = timeCalls + 1; return allowed[q], elapsed end
+		C_QuestLog.IsOnQuest = function() return true end
+		C_QuestLog.ReadyForTurnIn = function() return false end
+		C_QuestLog.IsComplete = function() return false end
+		C_QuestLog.IsFailed = function() return failed end
+		local buf = {}
+		stub.fire("QUEST_LOG_UPDATE")
+		for _ = 1, 20 do C.QuestTimers(buf) end
+		local r = { emptyWalks = walks, emptyCount = next(buf) ~= nil }
+		-- Cache miss in QuestTimers with a timed quest calls GetTimeAllowed once (not twice) during the scan.
+		allowed[29] = 1800; stub.fire("QUEST_LOG_UPDATE")
+		local beforeMiss = timeCalls
+		C.QuestTimers(buf)
+		r.missTimeCalls = timeCalls - beforeMiss
+		r.t1 = buf[29]
+		r.running = C.QuestTimerRunning()
+		elapsed = 25; C.QuestTimers(buf); r.t2 = buf[29]
+		failed = true; C.QuestTimers(buf); r.failed = buf[29] == nil
+		r.sharedWalks = walks
+		-- Another unit's UNIT_QUEST_LOG_CHANGED does not invalidate the player's cached timed quests.
+		failed = false
+		local beforeParty = walks
+		stub.fire("UNIT_QUEST_LOG_CHANGED", "party1")
+		C.QuestTimers(buf)
+		r.partyDelta = walks - beforeParty
+		for _, e in ipairs({ "QUEST_ACCEPTED", "QUEST_REMOVED", "QUEST_TURNED_IN", "UNIT_QUEST_LOG_CHANGED", "PLAYER_ENTERING_WORLD" }) do
+			allowed[29] = nil; stub.fire("QUEST_LOG_UPDATE"); C.QuestTimers(buf)
+			allowed[29] = 1800; stub.fire(e, "player")
+			C.QuestTimers(buf)
+			r[e] = buf[29]
+		end
+		emit(r)
+	"#);
+	assert_eq!(out["emptyWalks"], 1, "twenty untimed polls, one walk: {out}");
+	assert_eq!(out["emptyCount"], false);
+	assert_eq!(out["missTimeCalls"], 1, "cache miss in QuestTimers calls GetTimeAllowed once per quest: {out}");
+	assert_eq!(out["running"], true);
+	assert_eq!(out["t1"], 1790);
+	assert_eq!(out["t2"], 1775, "remaining seconds are still read live without re-walking");
+	assert_eq!(out["failed"], true, "failed quest drops immediately");
+	assert_eq!(out["sharedWalks"], 2, "QuestTimers and QuestTimerRunning share one walk per quest-log change: {out}");
+	assert_eq!(out["partyDelta"], 0, "party unit's UNIT_QUEST_LOG_CHANGED does not invalidate player cache: {out}");
+	for e in ["QUEST_ACCEPTED", "QUEST_REMOVED", "QUEST_TURNED_IN", "UNIT_QUEST_LOG_CHANGED", "PLAYER_ENTERING_WORLD"] {
+		assert_eq!(out[e], 1775, "{e} invalidates the cached timed quest list");
+	}
+}
+
+// Secret quest-log entries or timer values in combat read as unknown without throwing or freezing an incomplete cache.
+#[test]
+fn quest_timers_handles_secret_values_without_throwing_or_poisoning_the_cache() {
+	let out = run(r#"
+		GetQuestTimers = nil
+		local function boom() error("secret touched") end
+		local SECRET = setmetatable({}, { __add = boom, __sub = boom, __mul = boom, __div = boom, __eq = boom,
+			__lt = boom, __le = boom, __index = boom, __tostring = function() return "secret" end })
+		function issecretvalue(v) return rawequal(v, SECRET) end
+		local numEntries, questId, total, elapsed = SECRET, 29, 1800, 10
+		C_QuestLog.GetNumQuestLogEntries = function() return numEntries, numEntries end
+		C_QuestLog.GetInfo = function(i) return i == 1 and { questID = questId } or nil end
+		C_QuestLog.GetTimeAllowed = function(q) return q == 29 and total or nil, elapsed end
+		C_QuestLog.IsOnQuest = function() return true end
+		C_QuestLog.ReadyForTurnIn = function() return false end
+		C_QuestLog.IsComplete = function() return false end
+		C_QuestLog.IsFailed = function() return false end
+		local buf = {}
+		local r = {}
+		stub.fire("QUEST_LOG_UPDATE")
+		C.QuestTimers(buf)
+		r.secretNum = next(buf) == nil
+		numEntries, questId = 1, SECRET
+		C.QuestTimers(buf)
+		r.secretQuest = next(buf) == nil
+		questId, total = 29, SECRET
+		r.secretRunning = C.QuestTimerRunning()
+		C.QuestTimers(buf)
+		r.secretTotal = next(buf) == nil
+		total, elapsed = 1800, SECRET
+		C.QuestTimers(buf)
+		r.secretElapsed = buf[29]
+		elapsed = 40
+		C.QuestTimers(buf)
+		r.recovered = buf[29]
+		r.recoveredRunning = C.QuestTimerRunning()
+		emit(r)
+	"#);
+	assert_eq!(out["secretNum"], true, "secret entry count does not throw");
+	assert_eq!(out["secretQuest"], true, "secret questID does not throw");
+	assert_eq!(out["secretRunning"], false, "secret total does not throw in QuestTimerRunning");
+	assert_eq!(out["secretTotal"], true, "secret total does not throw in QuestTimers");
+	assert_eq!(out["secretElapsed"], 1800, "secret elapsed falls back to 0 without throwing");
+	assert_eq!(out["recovered"], 1760, "cache was not poisoned by earlier secret values");
+	assert_eq!(out["recoveredRunning"], true, "QuestTimerRunning recovers once values are readable");
+}
+
 #[test]
 fn getnpcid_parses_creature_and_object_guids_and_ignores_players() {
 	let out = run(r#"
@@ -480,12 +585,18 @@ fn faction_standing_area_exploration_and_achievements_read_the_client() {
 		w.achievements[9001].criteria[2].completed = true -- event criterion: 0/0, completed
 		emit({ rep = { C.GetFactionStanding(72) }, unknown = { C.GetFactionStanding(1) },
 			inside = C.IsAreaExploredAt(1429, 42, 64), outside = C.IsAreaExploredAt(1429, 20, 20),
+			matchId = C.IsAreaExploredAt(1429, 42, 64, 87), wrongId = C.IsAreaExploredAt(1429, 42, 64, 99),
+			matchSet = C.IsAreaExploredAt(1429, 42, 64, { [87] = true }), wrongSet = C.IsAreaExploredAt(1429, 42, 64, { [99] = true }),
 			ach = C.GetAchievement(9001), none = C.GetAchievement(1) == nil })
 	"#);
 	assert_eq!(out["rep"], json!([6, 4500, 3000, 9000, "Stormwind"]));
 	assert_eq!(out["unknown"], json!({}));
 	assert_eq!(out["inside"], true);
 	assert_eq!(out["outside"], false);
+	assert_eq!(out["matchId"], true);
+	assert_eq!(out["wrongId"], false);
+	assert_eq!(out["matchSet"], true);
+	assert_eq!(out["wrongSet"], false);
 	assert_eq!(
 		out["ach"],
 		json!({
@@ -796,5 +907,105 @@ fn an_objective_label_without_a_colon_leaves_its_count_to_the_guide_window() {
 	assert_eq!(
 		out,
 		json!(["Explora a conciencia el Poblado Peloescarcha", "Explora a conciencia el Poblado Peloescarcha", "Rebanacabezas Peloescarcha", "", "Read page 2/5 of the journal", "Find model X2/5"])
+	);
+}
+
+#[test]
+fn get_unit_zone_and_world_to_map_treat_secret_map_values_as_unavailable() {
+	let out = run(r#"
+		local function boom() error("secret touched") end
+		local SECRET = setmetatable({}, { __add = boom, __sub = boom, __mul = boom, __div = boom, __eq = boom,
+			__lt = boom, __le = boom, __index = boom, __tostring = function() return "secret" end })
+		function issecretvalue(v) return rawequal(v, SECRET) end
+
+		local bestMap = 9991
+		local infos = {
+			[9991] = { mapType = 5, parentMapID = 9992 },
+			[9992] = { mapType = 3, parentMapID = 9993 },
+		}
+		C_Map.GetBestMapForUnit = function() return bestMap end
+		C_Map.GetMapInfo = function(id) return infos[id] end
+
+		local zoneOk = C.GetUnitZone("party1")
+		bestMap = SECRET
+		local zoneSecretBest = C.GetUnitZone("party1") == nil
+		bestMap = 9991
+		infos[9991] = { mapType = SECRET, parentMapID = 9992 }
+		local zoneSecretType = C.GetUnitZone("party1")
+		infos[9991] = { mapType = 5, parentMapID = SECRET }
+		local zoneSecretParent = C.GetUnitZone("party1")
+		infos[9991] = SECRET
+		local zoneSecretInfo = C.GetUnitZone("party1")
+
+		local retMap, retPos = 99991, { x = 0.5, y = 0.25 }
+		C_Map.GetMapPosFromWorldPos = function() return retMap, retPos end
+		local mx, my = C.WorldToMap(0, 100, 200, 99991)
+		retMap = SECRET
+		local mapSecret = C.WorldToMap(0, 100, 200, 99991) == nil
+		retMap, retPos = 99991, SECRET
+		local posSecret = C.WorldToMap(0, 100, 200, 99991) == nil
+		retPos = { x = SECRET, y = 0.25 }
+		local xSecret = C.WorldToMap(0, 100, 200, 99991) == nil
+		local inputContinentSecret = C.WorldToMap(SECRET, 100, 200, 1429) == nil
+		local inputCoordSecret = C.WorldToMap(0, SECRET, 200, 1429) == nil
+
+		emit({
+			zoneOk = zoneOk,
+			zoneSecretBest = zoneSecretBest,
+			zoneSecretType = zoneSecretType,
+			zoneSecretParent = zoneSecretParent,
+			zoneSecretInfo = zoneSecretInfo,
+			worldOk = { mx, my },
+			mapSecret = mapSecret,
+			posSecret = posSecret,
+			xSecret = xSecret,
+			inputContinentSecret = inputContinentSecret,
+			inputCoordSecret = inputCoordSecret,
+		})
+	"#);
+	assert_eq!(out["zoneOk"], 9992);
+	assert_eq!(out["zoneSecretBest"], true);
+	assert_eq!(out["zoneSecretType"], 9991);
+	assert_eq!(out["zoneSecretParent"], 9991);
+	assert_eq!(out["zoneSecretInfo"], 9991);
+	assert_eq!(out["worldOk"], json!([50, 25]));
+	assert_eq!(out["mapSecret"], true);
+	assert_eq!(out["posSecret"], true);
+	assert_eq!(out["xSecret"], true);
+	assert_eq!(out["inputContinentSecret"], true);
+	assert_eq!(out["inputCoordSecret"], true);
+}
+
+#[test]
+fn get_zone_text_and_bind_location_ignore_secret_values() {
+	let out = run(r#"
+		local SECRET = {}
+		local origSecret = issecretvalue
+		function issecretvalue(v) return rawequal(v, SECRET) or (origSecret and origSecret(v)) or false end
+		local zone, real, sub, bind = SECRET, SECRET, SECRET, SECRET
+		function GetZoneText() return zone end
+		function GetRealZoneText() return real end
+		function GetSubZoneText() return sub end
+		function GetBindLocation() return bind end
+		local z1, s1 = C.GetZoneText()
+		local b1 = C.GetBindLocation()
+		real = "Elwynn Forest"
+		local z2, s2 = C.GetZoneText()
+		zone, sub, bind = "Goldshire Inn", "Lion's Pride Inn", "Goldshire"
+		local z3, s3 = C.GetZoneText()
+		local b3 = C.GetBindLocation()
+		emit({
+			none = { z1 == nil, s1 == nil, b1 == nil },
+			fallback = { z2, s2 == nil },
+			readable = { z3, s3, b3 },
+		})
+	"#);
+	assert_eq!(
+		out,
+		json!({
+			"none": [true, true, true],
+			"fallback": ["Elwynn Forest", true],
+			"readable": ["Goldshire Inn", "Lion's Pride Inn", "Goldshire"],
+		})
 	);
 }

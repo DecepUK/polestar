@@ -10,12 +10,20 @@ return {
 	-- {item:277246} Ruby-Adorned Blade · {area:796} Scarlet Monastery · {quest:78307} The Horn of Xelthos
 	["The {item:277246}, C's payment for a solo job in the {area:796}, after {quest:78307}."] = "{item:277246}: {area:796}에서의 단독 임무에 대한 C의 보수, {quest:78307} 이후.",
 
-	-- Step 1: C's dead drop
+	-- Step 1: Prerequisite: The Horn of Xelthos
+	-- {quest:78307} The Horn of Xelthos
+	["Prerequisite: {quest:78307}"] = "",
+	-- {quest:78307} The Horn of Xelthos · {object:410369} Dead Drop · {area:204} Pyrewood Village
+	["C's second job only unlocks after you finish {quest:78307} and hand in its payment at the {object:410369} near {area:204}. Open the \"{quest:78307}\" class guide first."] = "",
+	-- {quest:78307} The Horn of Xelthos
+	["Finish {quest:78307} first"] = "",
+
+	-- Step 2: C's dead drop
 	["C's dead drop"] = "C의 비밀 보관함",
 	-- {quest:78307} The Horn of Xelthos · {object:410369} Dead Drop · {area:204} Pyrewood Village · {area:236} Shadowfang Keep
 	["C's next job comes by letter: once you are level 30 and have done the horn job ({quest:78307}, its payment from this {object:410369} handed in), visit any capital city and C's letter arrives in the mailbox; only then does the {object:410369} near {area:204}, in southern Silverpine just south of {area:236}, offer it. The quest data lists a minimum of 25, but players get the letter, and the job, at 30."] = "C의 다음 일은 편지로 옵니다: 30레벨이 되고 뿔 일({quest:78307}, 이 {object:410369}에서 받은 보수를 제출)을 마쳤다면 아무 수도에나 가면 C의 편지가 우편함에 도착합니다. 그때서야 {area:204} 근처, 은빛소나무 숲 남쪽 {area:236} 바로 남쪽의 {object:410369}이(가) 그 일을 제안합니다. 퀘스트 데이터에는 최소 25로 나오지만 플레이어들은 30에 편지와 일을 받습니다.",
 
-	-- Step 2: The Scarlet Monastery
+	-- Step 3: The Scarlet Monastery
 	-- {area:796} Scarlet Monastery
 	["The {area:796}"] = "{area:796}",
 	-- {zone:1420} Tirisfal Glades · {item:210955} Scarlet Initiate's Uniform · {object:412147} Supply Locker (no name in this language: may be words) · {spell:921} Pick Pocket · {npc:4293} Scarlet Scryer · {item:210963} Scryer's Key · {object:412759} Personal Letterbox (no name in this language: may be words) · {item:210967} Confidential Message · {item:210968} Reliquary Key
@@ -24,7 +32,7 @@ return {
 	["Solo route: Graveyard key, Library letter, Graveyard benches and coffer, then Library reliquary for the eye. Read the letter before the bench puzzle; check the disguise each time you change wings."] = "솔로 순서: 묘지 열쇠, 도서관 편지, 묘지 벤치와 돌관, 그다음 도서관 성물함에서 눈. 벤치 퍼즐 전에 편지를 읽고 구역을 바꿀 때마다 복장을 확인하세요.",
 	["the locked reliquary in the Library"] = "도서관의 잠긴 성물함",
 
-	-- Step 3: Back to the dead drop
+	-- Step 4: Back to the dead drop
 	["Back to the dead drop"] = "비밀 보관함으로 돌아가기",
 	-- {object:410369} Dead Drop
 	["The {object:410369} near Pyrewood takes the eye. C's payment letter comes by mail, to a capital mailbox on the next planned city visit, before the reward quest here. The payment may not be available immediately; do not repeat the infiltration just because the reward has not appeared."] = "",

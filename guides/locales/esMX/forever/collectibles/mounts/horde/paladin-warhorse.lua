@@ -18,11 +18,14 @@ return {
 
 	-- Step 2: Danitha Morr
 	-- {area:16602} Bandarion Keep · {area:156} Solliden Farmstead · {zone:1458} Undercity · {area:159} Brill · {npc:246378} Danitha Morr
-	["{area:16602} stands on the bluffs in western Tirisfal, north-west of the {area:156}: leave the {zone:1458} and follow the road west past {area:159}. {npc:246378} is inside the keep, upstairs."] = "{area:16602} está sobre los riscos del oeste de Tirisfal, al noroeste de {area:156}: sal de {zone:1458} y sigue el camino hacia el oeste pasando {area:159}. {npc:246378} está dentro del bastión, en el piso de arriba.",
-	-- {area:16602} Bandarion Keep
-	["{area:16602}'s south gate"] = "Puerta sur de {area:16602}",
+	-- was: ["{area:16602} stands on the bluffs in western Tirisfal, north-west of the {area:156}: leave the {zone:1458} and follow the road west past {area:159}. {npc:246378} is inside the keep, upstairs."] = "{area:16602} está sobre los riscos del oeste de Tirisfal, al noroeste de {area:156}: sal de {zone:1458} y sigue el camino hacia el oeste pasando {area:159}. {npc:246378} está dentro del bastión, en el piso de arriba."
+	["{area:16602} stands on the bluffs in western Tirisfal, north-west of the {area:156}: leave the {zone:1458} and follow the road west past {area:159}. Enter through the south gate; {npc:246378} is inside the keep, upstairs."] = "",
 
 	-- Step 3: Summon Warhorse
 	-- {npc:246378} Danitha Morr · {area:16602} Bandarion Keep · {quest:94971} A Paladin's Steed · {spell:1279399} Summon Warhorse
-	["{npc:246378}, upstairs in {area:16602}, offers {quest:94971} at 40: accept it and hand it straight back. It teaches you {spell:1279399} and Apprentice Riding together, so you need no horse and no riding trainer."] = "{npc:246378}, en el piso de arriba de {area:16602}, ofrece {quest:94971} a nivel 40: acéptala y entrégala de inmediato. Te enseña {spell:1279399} y a montar al mismo tiempo, así que no necesitas caballo ni instructor de equitación.",
+	["{npc:246378}, upstairs in {area:16602}, offers {quest:94971} at 40: accept it and hand it straight back. It teaches you {spell:1279399} and Apprentice Riding together, so you need no horse and no riding trainer."] = "{npc:246378}, en el piso de arriba de {area:16602}, ofrece {quest:94971} a nivel 40: acéptala y entrégala de inmediato. Te enseña {spell:1279399} y Aprendiz jinete al mismo tiempo, así que no necesitas caballo ni instructor de equitación.",
+
+	-- No longer in the guide (its English changed or it went away): reuse or delete.
+	-- ["{area:16602} stands on the bluffs in western Tirisfal, north-west of the {area:156}: leave the {zone:1458} and follow the road west past {area:159}. {npc:246378} is inside the keep, upstairs."] = "{area:16602} está sobre los riscos del oeste de Tirisfal, al noroeste de {area:156}: sal de {zone:1458} y sigue el camino hacia el oeste pasando {area:159}. {npc:246378} está dentro del bastión, en el piso de arriba.",
+	-- ["{area:16602}'s south gate"] = "Puerta sur de {area:16602}",
 }

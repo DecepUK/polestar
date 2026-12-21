@@ -19,7 +19,7 @@ step Kibler at Flame Crest
 
 step Lower Blackrock Spire
   tip Lower Blackrock Spire is a group of five, level 55-60, inside Blackrock Mountain. The Spire Spider Eggs lie around Mother Smolderweb's nest in the Skitterweb Tunnels, the spider halls: click them until you have 15 (each gives one to three). Hard-hitting spiderlings can hatch as you loot. By player reports the eggs cannot be looted in a raid group, so keep the party at five or fewer.
-  collect 12530 x15 quest 4862 @33.2,24.9 -- Lower Blackrock Spire
+  collect 12530 x15 quest 4862 @29.4,38.3 -- Lower Blackrock Spire (Burning Steppes entrance)
 
 step Back to Kibler
   when !turnedin 4862

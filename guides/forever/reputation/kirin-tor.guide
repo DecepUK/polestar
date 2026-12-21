@@ -57,11 +57,12 @@ step Archmage Modera's image
 
 step The City of Dalaran
   zone Alterac Mountains
-  tip The City of Dalaran is a dungeon for levels 28 to 33: go in through the sewers with the key Modera gave you. The arcane elementals throughout the city count for Starving Arcane. The Shade of the Archmage, the last boss, waits in the Purple Parlor above the Violet Citadel (a portal by Archmage Modera in the Citadel takes you up) and drops the Arcane Mote. Beta players saw every kill in the dungeon pay Kirin Tor reputation, the bosses the most. Group of five advised below level 35.
+  tip The City of Dalaran is a dungeon for levels 28 to 33: with the Dalaran Sewer Key Modera gave you, enter through the western sewer grate (8.5,59.3). The arcane elementals throughout the city count for Starving Arcane. The Shade of the Archmage, the last boss, waits in the Purple Parlor above the Violet Citadel (a portal by Archmage Modera in the Citadel takes you up) and drops the Arcane Mote. Beta players saw every kill in the dungeon pay Kirin Tor reputation, the bosses the most. Group of five advised below level 35.
+  goto 8.5,59.3 "City of Dalaran sewer entrance" live
   kill 247003 x8 quest 92457.1 @8.5,59.3 live -- Seeking Remnant
   kill 247001 x8 quest 92457.2 @8.5,59.3 live -- Saturated Remnant
   kill 246600 x8 quest 92457.3 @8.5,59.3 live -- Mana Echo
-  collect 251961 quest 92458.1 @8.5,59.3 live -- Arcane Mote, from the Shade of the Archmage
+  collect 251961 quest 92458.1        -- Arcane Mote, from the Shade of the Archmage
 
 step Back to Modera's image
   zone Silverpine Forest

@@ -235,3 +235,43 @@ fn the_generated_overlay_table_registers_every_forever_zone_map_art_durotar_amon
 	assert_eq!(json!([d[0], d[1]]), json!([256, 256]));
 	assert!(f(&d[2]) > 10.0);
 }
+
+#[test]
+fn painted_zone_banners_resolve_for_zones_and_fall_back_for_continents() {
+	let out = run(r#"
+		local mulgore = ZA.Banner(1412)
+		local mulgore2 = ZA.Banner(1412)
+		local tb = ZA.Banner(1456)
+		local zephras = ZA.Banner(2521)
+		local zephrasAlt = ZA.Banner(2665)
+		local azeroth = ZA.Banner(947)
+		local ek = ZA.Banner(1415)
+		art.psDesat = 0
+		local ok = ZA.Picture(art, mulgore)
+		local tc = art.psPic and art.psPic.texCoord
+		emit({
+			file = mulgore and mulgore.file or false,
+			cached = mulgore == mulgore2 and mulgore == tb,
+			zephrasSame = zephras == zephrasAlt and zephras.file or false,
+			continentsNil = azeroth == nil and ek == nil,
+			painted = ok,
+			picShown = art.psPic and art.psPic:IsShown() or false,
+			picFile = art.psPic and art.psPic:GetTexture() or false,
+			tc = tc,
+			tilesShown = #shown(art.Tiles),
+			bandShown = art.Band:IsShown(),
+		})"#);
+	assert_eq!(out["file"], r"Interface\AddOns\Polestar\Media\Zones\mulgore");
+	assert_eq!(out["cached"], true);
+	assert_eq!(out["zephrasSame"], r"Interface\AddOns\Polestar\Media\Zones\zephras-isle");
+	assert_eq!(out["continentsNil"], true);
+	assert_eq!(out["painted"], true);
+	assert_eq!(out["picShown"], true);
+	assert_eq!(out["picFile"], r"Interface\AddOns\Polestar\Media\Zones\mulgore");
+	assert_eq!(out["tilesShown"], 0);
+	assert_eq!(out["bandShown"], false);
+	// 512x256 (2:1) into 372x172 keeps full width [0, 1] and trims top/bottom to preserve 1:1 aspect.
+	let tc = out["tc"].as_array().unwrap();
+	assert!(near(f(&tc[0]), 0.0) && near(f(&tc[1]), 1.0), "full width: {tc:?}");
+	assert!(f(&tc[2]) > 0.0 && f(&tc[3]) < 1.0, "vertical trim: {tc:?}");
+}

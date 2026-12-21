@@ -99,7 +99,7 @@ test("the Legacy challenges guide keeps the city dungeons' bosses, tells each fa
 	assert.doesNotMatch(text, /^\s*when !?dungeon\b/m, 'no `when dungeon` step');
 	const step = text.split(/\n(?=step )/).find((s) => s.startsWith('step Dungeons: level 15-25\n'));
 	assert.ok(step, 'the level 15-25 dungeon step');
-	for (const npc of [11519, 261319, 256035]) assert.match(step, new RegExp(`^\\s+kill ${npc}\\b`, 'm'), `the challenge's boss ${npc} stays`);
+	for (const npc of [11519, 261319, 250657]) assert.match(step, new RegExp(`^\\s+kill ${npc}\\b`, 'm'), `the challenge's boss ${npc} stays`);
 	assert.match(step, /Alliance: the Ruins of Lordaeron's entrance is in the ruins beside the Undercity, among Horde guards: go with a group/, 'the Alliance is warned of the Ruins of Lordaeron');
 	assert.match(step, /Ragefire Chasm is inside Orgrimmar: the Hall of Thanes counts for it/, 'the Alliance is pointed to the Hall of Thanes');
 	assert.match(step, /Horde: the Hall of Thanes is inside Ironforge: Ragefire Chasm counts for it/, 'the Horde is pointed to Ragefire Chasm');

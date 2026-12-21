@@ -82,12 +82,13 @@ return {
 
 	-- Step 14: Mount Hyjal (1/2)
 	["9 areas to discover here. Its creatures are level 54-60."] = "9 zones à découvrir ici. Ses créatures sont de niveau 54-60.",
-	-- {zone:2482} Mount Hyjal · {zone:1452} Winterspring · {area:2256} Darkwhisper Gorge
-	["{zone:2482} is reached from {zone:1452} through {area:2256} in the south. It is Forever's endgame leveling zone."] = "On rejoint {zone:2482} depuis {zone:1452} par {area:2256}, au sud. C'est la zone de progression de fin de jeu de Forever.",
+	-- {zone:2482} Mount Hyjal · {zone:1452} Winterspring · {area:2256} Darkwhisper Gorge · {npc:11188} Evie Whirlbrew · {area:2255} Everlook
+	["{zone:2482} is reached from {zone:1452} through {area:2256} in the south. Elite demons line the gorge: {npc:11188} in {area:2255} offers Shroud of the Winter Wilds (level 55+) for Potions of Winterspring Shrouding to ride past them safely. It is Forever's endgame leveling zone."] = "",
 	-- {area:16849} Summit of Eternity · {npc:41861} Fayran Elthas · {area:16853} Tainted Foothills
 	["Flight paths here: {area:16849} ({npc:41861}), {area:16853} (Bluebell)."] = "Trajets aériens ici : {area:16849} ({npc:41861}), {area:16853} (Bluebell).",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["9 areas to discover here."] = "9 zones à découvrir ici.",
 	-- ["{zone:1451} is west of {zone:1449}. {area:3425} is neutral."] = "{zone:1451} se trouve à l'ouest de {zone:1449}. {area:3425} est neutre.",
+	-- ["{zone:2482} is reached from {zone:1452} through {area:2256} in the south. It is Forever's endgame leveling zone."] = "On rejoint {zone:2482} depuis {zone:1452} par {area:2256}, au sud. C'est la zone de progression de fin de jeu de Forever.",
 }

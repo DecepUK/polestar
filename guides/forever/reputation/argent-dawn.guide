@@ -54,22 +54,21 @@ why Scourgestones, Scholomance and Stratholme: the shoulder resistance enchants 
 step Argent Dawn Commission (Alliance)
   only Alliance
   tip Argent Officer Pureheart stands in Chillwind Camp, in the south of the Western Plaguelands. The Argent Dawn starts at Neutral 200 for everyone. Scourgestones only drop while the Commission trinket is worn. Duke Nicholas Zverenhoff at Light's Hope Chapel gives the same Commission; only one can be taken.
-  accept 5401
-  turnin 5401
+  turnin 5401 direct
   equip 12846
 
 step Argent Dawn Commission (Horde)
   only Horde
   zone Tirisfal Glades
   tip Argent Officer Garush stands at the Bulwark, on the road from Tirisfal Glades into the Western Plaguelands. The Argent Dawn starts at Neutral 200 for everyone. Scourgestones only drop while the Commission trinket is worn. Duke Nicholas Zverenhoff at Light's Hope Chapel gives the same Commission; only one can be taken.
-  accept 5405
-  turnin 5405
+  turnin 5405 direct
   equip 12846
 
 step Neutral to Friendly: Scourge of the Western Plaguelands
   zone Western Plaguelands
   tip Every Scourge kill in the Plaguelands gives 5 reputation (named ones 15), from the level 50 ghouls and skeletons up; at level 60 pick the level 53 and up ones, since in Classic grey mobs give only about a fifth. Neutral to Friendly is 2,800: about 560 kills, fewer with the Plaguelands quests on the way. The densest Scourge stand around the four Scourge Cauldrons: Felstone Field west of Andorhal (skeletons, 50-53), Dalson's Tears north of Andorhal (zombies and ghouls, 52-55), the Writhing Haunt in the south (ghouls, 54-55) and Gahrron's Withering in the east (ghosts, 56-57). Keep every Scourgestone and every quest you can save: turn-ins never stop counting, kills do. Minion's Scourgestones drop from about four in ten of these Scourge, Invader's from about a third of the level 56 and up ones. If you die, take the Commission off and put it back on: it can lose its effect. Paladins (Human and Dwarf): Commander Ashlam Valorfist at Chillwind Camp asks 20 Minion's Scourgestones once for Dispelling Evil, 100 reputation instead of 25. The Legacy perk Diplomat adds up to 10% to every gain.
   level 57
+  equip 12846 optional                -- Scourgestones drop only while you wear it
   collect 12840 x20 nearest optional  -- Minion's Scourgestones: keep them
   kill 1802 optional @60.7,58.3       -- Hungering Wraiths at Gahrron's Withering; any Scourge counts
   kill 1794 optional                  -- Soulless Ghouls at the Writhing Haunt
@@ -77,14 +76,31 @@ step Neutral to Friendly: Scourge of the Western Plaguelands
 
 step Plaguelands quests and the Scourge Cauldrons
   zone Western Plaguelands
-  tip The Plaguelands quests pay in full at 60 from level 55 up and never stop counting, about 1,500 in all; the leveling guides walk them. The cauldron chain from High Priestess MacDonnell at Chillwind Camp (Horde: Shadow Priestess Vandis at the Bulwark): 150 per cauldron with its return, then Mission Accomplished! 200. Alas, Andorhal 150 (Araj the Summoner, elite). At Light's Hope Chapel, Carlin Redpath's Darrowshire quests (Brother Carlin 50 from Chromie in Andorhal, Villains of Darrowshire 100, Marauders of Darrowshire 100) and Pamela Redpath's Hidden Treasures 200 at the end of the Darrowshire story; Zaeldarr the Outcast 75 from Caretaker Alen. After Mission Accomplished!, each cauldron takes a repeatable delivery: 25 reputation every time, until Exalted. Alchemist Arbington at Chillwind Camp (Horde: Apothecary Dithers at the Bulwark) gives you a Vitreous Focuser, without which the reagents never drop, and sells Arcane Quickeners for 50 silver (one per delivery; it crumbles after 30 minutes, so buy it last). Each delivery also takes 4 Runecloth. Farm Gahrron's Withering: its ghosts drop an Ectoplasmic Resonator about one time in four, so about 16 kills fill a delivery; the other cauldrons want 5 or 6 reagents that drop one time in ten or less. Once the Plaguelands Scourge stop counting, this earns about four times what their Scourgestones alone do.
+  tip The Plaguelands quests pay in full at 60 and never stop counting, about 1,500 in all; the leveling guides walk them. The cauldron chain from High Priestess MacDonnell at Chillwind Camp (Horde: Shadow Priestess Vandis at the Bulwark): 150 per cauldron with its return, then Mission Accomplished! 200. Alas, Andorhal 150 (Araj the Summoner, elite). At Light's Hope Chapel, Carlin Redpath's Darrowshire quests (Brother Carlin 50 from Chromie in Andorhal, Villains of Darrowshire 100, Marauders of Darrowshire 100) and Pamela Redpath's Hidden Treasures 200 at the end of the Darrowshire story; Zaeldarr the Outcast 75 from Caretaker Alen. Once you finish the cauldron chain, the next step unlocks repeatable cauldron deliveries.
+  note Complete the Western Plaguelands cauldron chain (Return to Chillwind Camp or Return to the Bulwark) to unlock repeatable cauldron deliveries.
+
+step Gahrron's Withering cauldron deliveries (Alliance)
+  only Alliance
+  when turnedin 5226
+  zone Western Plaguelands
+  tip After Mission Accomplished!, each cauldron takes a repeatable delivery: 25 reputation every time, until Exalted. Alchemist Arbington at Chillwind Camp gives you a Vitreous Focuser, without which the reagents never drop, and sells Arcane Quickeners for 50 silver (one per delivery; it crumbles after 30 minutes, so buy it last). Each delivery also takes 4 Runecloth. Farm Gahrron's Withering: its ghosts drop an Ectoplasmic Resonator about one time in four, so about 16 kills fill a delivery; the other cauldrons want 5 or 6 reagents that drop one time in ten or less. Once the Plaguelands Scourge stop counting, this earns about four times what their Scourgestones alone do.
   level 56
-  talk 11056 optional only Alliance   -- Alchemist Arbington: ask for a Vitreous Focuser
-  talk 11057 optional only Horde map 1420 -- Apothecary Dithers, at the Bulwark: ask for a Vitreous Focuser
+  talk 11056 optional                 -- Alchemist Arbington: ask for a Vitreous Focuser
   collect 13354 x4 optional           -- Ectoplasmic Resonators: the ghosts around the cauldron
   collect 14047 x4 optional           -- Runecloth
-  buy 13320 npc 11056 optional only Alliance -- Arcane Quickener, 50 silver
-  buy 13320 npc 11057 optional only Horde map 1420 -- Arcane Quickener, 50 silver
+  buy 13320 npc 11056 optional        -- Arcane Quickener, 50 silver
+  turnin 5227 direct optional         -- the cauldron at Gahrron's Withering: handed in from its window, never in the log
+
+step Gahrron's Withering cauldron deliveries (Horde)
+  only Horde
+  when turnedin 5236
+  zone Western Plaguelands
+  tip After Mission Accomplished!, each cauldron takes a repeatable delivery: 25 reputation every time, until Exalted. Apothecary Dithers at the Bulwark gives you a Vitreous Focuser, without which the reagents never drop, and sells Arcane Quickeners for 50 silver (one per delivery; it crumbles after 30 minutes, so buy it last). Each delivery also takes 4 Runecloth. Farm Gahrron's Withering: its ghosts drop an Ectoplasmic Resonator about one time in four, so about 16 kills fill a delivery; the other cauldrons want 5 or 6 reagents that drop one time in ten or less. Once the Plaguelands Scourge stop counting, this earns about four times what their Scourgestones alone do.
+  level 56
+  talk 11057 optional map 1420        -- Apothecary Dithers, at the Bulwark: ask for a Vitreous Focuser
+  collect 13354 x4 optional           -- Ectoplasmic Resonators: the ghosts around the cauldron
+  collect 14047 x4 optional           -- Runecloth
+  buy 13320 npc 11057 optional map 1420 -- Arcane Quickener, 50 silver
   turnin 5227 direct optional         -- the cauldron at Gahrron's Withering: handed in from its window, never in the log
 
 step Light's Hope Chapel quests
@@ -124,6 +140,7 @@ step Back at Light's Hope Chapel
 step Friendly to Honored: stones and named Scourge
   tip Normal Scourge outside the dungeons stop giving reputation halfway through Friendly (3,000 of 6,000); Lord Darkscythe, Hed'mush and Gish stop at the end of Friendly. After that only Araj, the Scholomance and Stratholme mobs, the cauldron deliveries and Scourgestones count. Now turn in the stones you saved: Duke Nicholas Zverenhoff at Light's Hope Chapel takes all three kinds, and so do the officers at Chillwind Camp and the Bulwark. Every turn-in pays 25 and an Argent Dawn Valor Token: keep 35 tokens for the mantles at Revered and Exalted. Invader's Scourgestones are worth twice as much per stone: the Dark Adepts, Shadowmages, Dread Weavers and Scourge Champions (level 58-60) at Northdale, just north of Light's Hope Chapel, drop them about a third of the time or more, next to the turn-in. The named Scourge below drop a Corruptor's Scourgestone half the time or more (Putridius two times in three, Araj and Hed'mush half the time) and give 15 a kill, Araj until Exalted; Putridius gives no reputation, only the stone. Friendly opens the Enriched Manna Biscuits (60 silver) at the quartermasters.
   level 58
+  equip 12846 optional                -- Scourgestones drop only while you wear it
   collect 12841 x10 nearest optional  -- Invader's Scourgestones
   collect 12843 x1 optional           -- Corruptor's Scourgestone: the named Scourge below, and dungeon bosses
   kill 8546 optional map 1423 @73.6,34.1 live -- Dark Adepts and Shadowmages at Northdale

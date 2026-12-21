@@ -158,6 +158,12 @@
 			"note": "Voodoo Feathers (Warrior; the Fallen Hero of the Horde, Swamp of Sorrows): six Voodoo Feathers from the troll champions inside the Sunken Temple; one player's recording shows all three ticking inside the temple."
 		},
 		{
+			"quest": 96088,
+			"instance": "sunken-temple",
+			"source": { "kind": "eg", "ref": "EG Link live quest record 96088 (client quest cache, builds 1.60.1.70959 and 1.60.1.71037), as forever-db/corrections/quests.json sets it: the objective text asks for Ysera's Tear from the Shade of Eranikus in the Sunken Temple" },
+			"note": "In Demand - Titan Relics (Pix Xizzix, Booty Bay; one of his weekly In Demand quests): Ysera's Tear drops from the Shade of Eranikus inside the Sunken Temple (5709). A second Shade of Eranikus the data places nowhere (218571) also lists the tear, so the link rule counts it as found outside and tied the quest only to Blackmaw Hold and the Shaper's Terrace, its other two objectives (#6871)."
+		},
+		{
 			"quest": 95262,
 			"instance": "alcaz-prison",
 			"inside": ["finish"],
@@ -301,6 +307,20 @@
 			"note": "Unstable Magic (Alliance, level 60): Archmage Celindra's quest in Dalaran city; one recorded player took it from her there."
 		},
 		{
+			"quest": 96602,
+			"instance": "city-of-dalaran",
+			"exclude": true,
+			"source": { "kind": "client", "ref": "Forever client AreaTable (1.60.1.70888): area 16560 (CityofDalaran) is not the City of Dalaran dungeon's area 16544 (RuinsofDalaran) nor under it; the quest is filed under 16560" },
+			"note": "More Unstable Magic (Alliance, level 58): repeatable follow-up to excluded Dalaran city quest Unstable Magic (96603) at Archmage Celindra; nothing of it is in the dungeon."
+		},
+		{
+			"quest": 3375,
+			"instance": "uldaman",
+			"exclude": true,
+			"source": { "kind": "tdb", "ref": "quest_template_addon quest 3375 has PrevQuestID = -2201 (Find the Gems): repeatable lost-item recovery quest offered only while 2201 is active in the log if the player discards Talvash's Phial of Scrying" },
+			"note": "Replacement Phial (Alliance, level 42): repeatable lost-item recovery quest for Talvash's Phial of Scrying during Find the Gems (2201), not a dungeon quest to pick up."
+		},
+		{
 			"quest": 92066,
 			"instance": "blackmaw-hold",
 			"source": { "kind": "recording", "ref": "5 people ran it: the Totem of Ursoc and the Totem of Ursol were looted (q92066.1, q92066.2) inside Blackmaw Hold, or already carried from it when they took the quest from Lorekeeper Nok in Azshara" },
@@ -338,6 +358,13 @@
 			"instance": "stratholme",
 			"source": { "kind": "recording", "ref": "players' in-game recordings (excluded contributors left out): 4 people (2 established) took Collection of Goods from Ott (3539) in Tarren Mill, its lines Stratholme Holy Water, Arthas' Tears, Runecloth and Arcanite Bar; the quest data has the Stratholme Holy Water from the Supply Crates (176224, 181085), placed only in Stratholme, as for the Alliance's 7642" },
 			"note": "Collection of Goods (Horde paladin; Ott, Tarren Mill): the Stratholme Holy Water comes from the supply crates inside Stratholme, as the Alliance's Collection of Goods (7642)."
+		},
+		{
+			"quest": 7761,
+			"instance": "blackrock-spire",
+			"exclude": true,
+			"source": { "kind": "in-game-check", "ref": "#3695 (Blackwing Lair is not open on Forever yet); #6148: Scarshield Quartermaster (npc 9046) does not spawn to drop Blackhand's Command (18987)" },
+			"note": "Blackhand's Command (Blackwing Lair attunement, level 60): filed under Blackrock Spire (zone_area 1583), so the spire's pick-up guide sent players to kill Scarshield Quartermaster before Blackwing Lair opens."
 		}
 	]
 }

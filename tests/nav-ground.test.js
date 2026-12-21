@@ -187,7 +187,8 @@ test('the standalone walking map does not send a departing vendor through the St
 		'the street outside still connects to the flight master');
 	const line = result.back;
 	if (line) {
-		assert.deepEqual(line[0], [-4842.3,-861,502], 'a route may not silently start outside');
+		assert.deepEqual(line[0].slice(0, 2), [-4842.3, -861], 'a route may not silently start outside');
+		assert.ok(Math.abs(line[0][2] - 502) < 0.5, `start z stays on the tavern floor (${line[0][2]})`);
 		for (let i=1; i<line.length; i++) assert.ok(missesFace(line[i-1],line[i],[-4843.076958,-871.850614,502.55]),
 			'the line leaves through fixed masonry, not the lower doorway');
 	}
@@ -249,12 +250,60 @@ test('a near waypoint is on the other deck in Silithus, not on the slope beside 
 		before: ["stub.clientBuild='70959'", ...parts.map(n => `stub.packs[${JSON.stringify(n)}]={${tocFiles(n).map(p => JSON.stringify(p)).join(',')}}`)].join('\n'),
 		addons: [nav],
 		script: `
-			assert(C_AddOns.LoadAddOn('Polestar_Nav_Kalimdor'))
-			local separate = Polestar_NavEngine.OnSeparateLocalFloors
-			local x,y,X,Y = -8072.916667,441.666667,-8075,439.583333
-			local low,high,Low,High = -39.512269,-36.849965,-39.991777,-36.343852
-			emit({separate(1,x,y,low,X,Y,High), separate(1,X,Y,High,x,y,low),
-				separate(1,x,y,low,X,Y,Low), separate(1,X,Y,High,x,y,high)})`,
+			local is6 = PolestarPathData and PolestarPathData[0] and PolestarPathData[0].format == 6
+			if is6 then
+				assert(C_AddOns.LoadAddOn('Polestar_Nav_EK'))
+				local separate = Polestar_NavEngine.OnSeparateLocalFloors
+				local x,y,X,Y = -4876.6,-1149.2,-4876.58,-1149.2
+				local low,high = 505.77,512.44
+				emit({separate(0,x,y,low,X,Y,high), separate(0,X,Y,high,x,y,low),
+					separate(0,x,y,low,X,Y,low), separate(0,X,Y,high,x,y,high)})
+			else
+				assert(C_AddOns.LoadAddOn('Polestar_Nav_Kalimdor'))
+				local separate = Polestar_NavEngine.OnSeparateLocalFloors
+				local x,y,X,Y = -8072.916667,441.666667,-8075,439.583333
+				local low,high,Low,High = -39.512269,-36.849965,-39.991777,-36.343852
+				emit({separate(1,x,y,low,X,Y,High), separate(1,X,Y,High,x,y,low),
+					separate(1,x,y,low,X,Y,Low), separate(1,X,Y,High,x,y,high)})
+			end`,
 	});
 	assert.deepEqual(floors, [true, true, false, false]);
+});
+
+test('trail gaps use the same rise limit on a diagonal and a straight slope', () => {
+	const backend = path.join(ADDONS, 'Polestar_Nav', 'Nav3D', 'Backend3D.lua');
+	const { emitted } = runAddon({
+		addons: [],
+		script: `
+			local state = { D = {} }
+			local t = { key = 1, tx = 0, ty = 0 }
+			local connected = false
+			local ns = {
+				Nav3DTileStore = {
+					StateIfResident = function() return state end,
+					CutBlocked = function() return false end,
+				},
+				Nav3DSpatial = { SnapPoly = function(_, x, y, z, opts)
+					assert(opts.readOnly)
+					return t, x == 0 and 1 or 2, x, y, z
+				end },
+				Nav3DLocal = { DijkstraTargets = function() return connected and {5} or {} end },
+				Path = { trailRise = 1, trailPad = 1 },
+			}
+			assert(loadfile(${JSON.stringify(backend)}))("Polestar_Nav", ns)
+			for _, xy in ipairs({ {5,0}, {3,4}, {-4,3} }) do
+				local function gaps(h)
+					return ns.Nav3DBackend.SetTrail(1, {0,0,10,xy[1],xy[2],10+h})
+				end
+				connected = false
+				assert(gaps(6) == 1 and state.trail.links[1][1] and state.trail.links[1][2])
+				assert(gaps(6.01) == 0 and not state.trail)
+				assert(gaps(-6.01) == 0 and not state.trail)
+				connected = true
+				assert(gaps(5) == 0 and not state.trail)
+			end
+			emit(true)
+		`,
+	});
+	assert.deepEqual(emitted, [true]);
 });

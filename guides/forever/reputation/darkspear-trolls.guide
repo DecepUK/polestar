@@ -42,7 +42,7 @@ why Runecloth to Exalted, with the old Durotar quests as a fast extra that pays 
 # ASSUMED: another race's raptors need Exalted with the Darkspear Trolls (Classic rule; Forever's client puts no reputation gate on the items, so the vendor decides). In-game check: a non-troll below Exalted at Zjolnir.
 
 step Vehena: how it works
-  tip Darkspear reputation comes from quests and cloth. Vehena, the Darkspear cloth quartermaster, stands in Orgrimmar's Valley of Spirits. She takes four one-time donations of 60 cloth (150 each) and then Additional Runecloth, 20 Runecloth for 50, as often as you like. Every point you earn with the Darkspear Trolls also gives a quarter as much to Orgrimmar, Thunder Bluff and the Undercity. While you level, do the Darkspear quests within 5 levels of them: Durotar at 5 to 12, Zoram Strand in Ashenvale at 19 to 27, Grom'gol in Stranglethorn at 34 to 46. The Legacy perk Diplomat adds up to 10%. Rewards: at Honored the Darkspear merchants sell to you for 10% less (the Classic rule), the raptor vendor included; at Exalted other races can buy the raptors: 20 gold for a level 40 raptor, 200 gold for a swift raptor at level 60, once you have mount training. The Darkspear Trolls have no tabard or other reward.
+  tip Darkspear reputation comes from quests and cloth. Vehena, the Darkspear cloth quartermaster, stands in Orgrimmar's Valley of Spirits. She takes four one-time donations of 60 cloth (150 each) and then Additional Runecloth, 20 Runecloth for 50, as often as you like. Every point you earn with the Darkspear Trolls also gives a quarter as much to Orgrimmar, Thunder Bluff and the Undercity. Forever pays low-level quests in full at any level, so Durotar, Zoram Strand in Ashenvale and Grom'gol in Stranglethorn pay full reputation whenever you do them. The Legacy perk Diplomat adds up to 10%. Rewards: at Honored the Darkspear merchants sell to you for 10% less (the Classic rule), the raptor vendor included; at Exalted other races can buy the raptors: 20 gold for a level 40 raptor, 200 gold for a swift raptor at level 60, once you have mount training. The Darkspear Trolls have no tabard or other reward.
   zone Orgrimmar
   goto 37.7,87.9 "Vehena"             -- her donations are handed in from her window and never enter the log
 
@@ -159,7 +159,7 @@ step Razor Hill: Sen'jin hand-ins
 step Razor Hill (optional hub)
   label razorhill
   zone Durotar
-  tip Forever pays these old quests in full at any level. Razor Hill and north Durotar: about 1,650 Orgrimmar and 1,650 Darkspear reputation in 80 minutes. Orgnil Soulscar and Gar'Thok stand in the middle of the town, Cook Torka by the barracks, Furl Scornbrow and Turroc at the edges.
+  tip Forever pays these old quests in full at any level. Razor Hill and north Durotar: about 1,650 Orgrimmar and 1,650 Darkspear reputation in 80 minutes. Orgnil Soulscar and Gar'Thok stand in the middle of the town, Cook Torka by the barracks, Furl Scornbrow at the edge.
   accept 784                          -- Vanquish the Betrayers, +100
   accept 837                          -- Encroachment, +75
   accept 806 optional                 -- Dark Storms, +100: needs Report to Orgnil from Sen'jin
@@ -270,9 +270,8 @@ step The Crossroads: Sergra Darkthorn
 
 
 step Vehena: A Donation of Wool
-  zone Orgrimmar
-  tip From here it is cloth. Wool, Silk and Mageweave must all be handed in before Vehena offers the Runecloth donation, and Additional Runecloth needs the Runecloth donation. Buy cloth at the Auction House, or farm it: humanoids drop it, Wool from level 15 to 25, Silk 25 to 40, Mageweave 40 to 50, Runecloth 50 and up. At 60 farm mobs of level 52 or more: lower ones are grey.
   zone Ashenvale
+  tip From here it is cloth. Wool, Silk and Mageweave must all be handed in before Vehena offers the Runecloth donation, and Additional Runecloth needs the Runecloth donation. Buy cloth at the Auction House, or farm it: humanoids drop it, Wool from level 15 to 25, Silk 25 to 40, Mageweave 40 to 50, Runecloth 50 and up. At 60 farm mobs of level 52 or more: lower ones are grey.
   collect 2592 x60 @36,37             -- Wool Cloth: the Thistlefur furbolgs drop it about one kill in four
   turnin 7833 direct                  -- Vehena: A Donation of Wool, +150
 
@@ -309,7 +308,9 @@ step Everlook: A Little Luck
 
 step Blackrock Mountain, with a group
   zone Badlands
-  tip For The Horde! (Rend's head, Blackrock Spire) and The Lord of Blackrock (Nefarian's head) pay 200 to every Horde city, the Darkspear Trolls included. Kargath in the Badlands starts the Rend chain: Warlord's Command, Eitrigg's Wisdom, then For The Horde!. Take them when your group goes. The Spider God chain of the Undercity guide (Zul'Farrak and the Hinterlands) pays 225 Darkspear on the way.
+  tip For The Horde! (Rend's head, Blackrock Spire) and The Lord of Blackrock (Nefarian's head) pay 200 to every Horde city, the Darkspear Trolls included. Kargath in the Badlands starts the Rend chain: Warlord Goretooth asks for Blood and Thunder first on Forever, then Warlord's Command, Eitrigg's Wisdom and For The Horde!. Take them when your group goes. The Spider God chain of the Undercity guide (Zul'Farrak and the Hinterlands) pays 225 Darkspear on the way.
+  accept 98325 optional               -- Warlord Goretooth: Blood and Thunder (unlocks Warlord's Command)
+  turnin 98325 optional               -- Warlord Goretooth
   accept 4903 optional                -- Warlord Goretooth: Warlord's Command, a group of five
 
 step Additional Runecloth to Honored

@@ -1,5 +1,5 @@
 'use strict';
-// The class quest heads-up (UI/ClassToast.lua) and the guide window share the
+// The heads-up card (UI/ClassToast.lua) and the guide window share the
 // height cap: the card sits a small gap off the window's edge, counts against
 // ui.maxHeight while it shows, and the goals area under the cap scrolls in
 // whole rows (UI/GuideFrame.lua). Against the real Core + Theme + UI manifests
@@ -13,6 +13,10 @@ uistub.install()
 stub.login()
 local GF = Polestar.UI.GuideFrame
 local CT = Polestar.UI.ClassToast
+-- A heads-up as the dungeon one says it (UI/DungeonToast.lua).
+local CARD = { head = "LEVEL 18 · DUNGEON", title = "Ragefire Chasm is open to you", giver = "4 quests to pick up · Orgrimmar",
+	icon = "Interface\\\\Icons\\\\INV_Misc_QuestionMark", iconColor = "dungeon", titleColor = "text",
+	act = { label = "Pick up the quests", run = function() end }, quiet = true }
 local F = PolestarGuideFrame
 GetSpellTexture = function(id) return "Interface\\\\Icons\\\\spell-" .. id end
 Polestar.Compat.GetMapName = function(id) return ({ [1411] = "Durotar", [1454] = "Orgrimmar" })[id] end
@@ -62,10 +66,10 @@ function run(script) {
 	}).emitted;
 }
 
-test('the class card sits a gap off the window edge and counts against the height cap only while it shows', () => {
+test('the heads-up card sits a gap off the window edge and counts against the height cap only while it shows', () => {
 	const [before, shown, gone] = run(`
 		emit({ h = F:GetHeight(), cap = GF.CapHeight(), over = goals.psOver })
-		CT.Show(1506)
+		CT.ShowCard(CARD)
 		stub.advance(1)
 		local point, rel, relPoint, x, y = CT.frame:GetPoint(1)
 		emit({ shown = CT.frame:IsShown(), side = CT.side, point = point, relPoint = relPoint, y = y, rel = rel == F,
@@ -89,6 +93,69 @@ test('the class card sits a gap off the window edge and counts against the heigh
 	assert.ok(shown.h < before.h - 0.5, 'the goals give up the room the card takes');
 	assert.equal(gone.shown, false);
 	assert.ok(Math.abs(gone.h - before.h) < 0.5, `dismissed, the window takes its room back: ${JSON.stringify(gone)}`);
+});
+
+// Super compact's window (Pill bar on or off) draws the heads-up card as a line of its notices
+// (UI/GuideFrameBanner.lua, kind "headsup"), no frame; on its own spot, or out of super compact, the card keeps its look.
+test('in super compact the heads-up card on the window is a notice line; on its own spot it keeps its look', () => {
+	const [out] = run(`
+		local function look()
+			local c = CT.frame
+			local p = rawget(c, "psPill")
+			return { shown = c:IsShown(), pill = p ~= nil and p.rim.top:IsShown(), bare = c.psBare or false, line = CT.Line() ~= nil }
+		end
+		CT.ShowCard(CARD)
+		stub.advance(1)
+		local res = { plain = look() }
+		Polestar.Set("ui.minimal", true)
+		Polestar.Set("ui.minimalPill", true)
+		stub.advance(1)
+		res.pill = look()
+		Polestar.Set("toasts.headsup.place", "free")
+		CT.Refit()
+		res.free = look()
+		Polestar.Set("toasts.headsup.place", "above")
+		CT.Refit()
+		res.back = look()
+		Polestar.Set("ui.minimalPill", false)
+		stub.advance(1)
+		res.slim = look()
+		Polestar.Set("ui.minimal", false)
+		stub.advance(1)
+		res.full = look()
+		emit(res)`);
+	const plain = { shown: true, pill: false, bare: false, line: false };
+	const line = { shown: false, pill: false, bare: false, line: true };
+	assert.deepEqual(out.plain, plain, 'the full window: the card in its own look');
+	assert.deepEqual(out.pill, line, 'the pill bar: no frame, a notice line');
+	assert.deepEqual(out.free, plain, 'on its own spot: its own look');
+	assert.deepEqual(out.back, line, 'back on the window: a notice line again');
+	assert.deepEqual(out.slim, line, 'the square bar: a notice line too');
+	assert.deepEqual(out.full, plain, 'out of super compact: its own look again, without a new placing');
+});
+
+// The compact card (toasts.headsup.compact): a long action label is cut short at 45% of the card, so the title
+// keeps the rest of the line; a short one keeps its own width.
+test('the compact heads-up card caps a long button and leaves a short one as it is', () => {
+	const [out] = run(`
+		Polestar.Set("toasts.headsup.compact", true)
+		local function show(label)
+			local card = {}
+			for k, v in pairs(CARD) do card[k] = v end
+			card.act = { label = label, run = function() end }
+			CT.ShowCard(card)
+			stub.advance(1)
+			return { w = CT.frame.Act:GetWidth(), card = CT.frame:GetWidth(), label = CT.frame.Act.Label:GetWidth() }
+		end
+		local res = { long = show("Show me the auctioneer and the rest of the long way there") }
+		CT.frame.Later:Click()
+		stub.advance(1)
+		res.short = show("Go")
+		emit(res)`);
+	const cap = Math.floor(out.long.card * 0.45);
+	assert.ok(out.long.w <= cap, `a long label is cut short at 45% of the card (${out.long.w} > ${cap})`);
+	assert.ok(out.long.label > 0 && out.long.label < out.long.w, `its label fits inside the button (${out.long.label} / ${out.long.w})`);
+	assert.ok(out.short.w < cap && out.short.w > 0, `a short label keeps its own width (${out.short.w})`);
 });
 
 test('under the cap the goals scroll in whole rows: every stop and the last one start on a row', () => {
@@ -154,4 +221,35 @@ test('while the goals scroll, they take no click on the scroll bar\'s strip, so 
 	assert.equal(fits.over, false);
 	assert.ok(fits.n > 0, JSON.stringify(fits));
 	for (const s of fits.strips) assert.equal(s, 0, JSON.stringify(fits));
+});
+
+// Placed under the window, the card stands clear of what the layout hangs
+// there (F.psBelow, GF.Below: Atlas's Journey card, its cards with
+// guideWindow.cardsPlace "below", #4269), not over it.
+test('under the window the heads-up card stands clear of the layout\'s room below it', () => {
+	const [plain, room, grown] = run(`
+		Polestar.Set("toasts.headsup.place", "below")
+		-- Room under the window for the card and the layout's parts.
+		F.y = 600
+		CT.ShowCard(CARD)
+		stub.advance(1)
+		local function at()
+			local point, rel, relPoint, _, y = CT.frame:GetPoint(1)
+			return { side = CT.side, point = point, relPoint = relPoint, rel = rel == F, y = y, reserved = CT.Reserved() }
+		end
+		CT.Place()
+		emit(at())
+		F.psBelow = 120
+		CT.Place()
+		emit(at())
+		-- The layout's room grows (more cards): a layout pass moves the card on.
+		F.psBelow = 200
+		GF.Layout()
+		emit(at())`);
+	assert.equal(plain.side, 'below', JSON.stringify(plain));
+	assert.equal(room.side, 'below', JSON.stringify(room));
+	assert.equal(room.rel, true);
+	assert.ok(room.y <= plain.y - 120 + 0.5, `the card under the layout's room: ${JSON.stringify({ plain, room })}`);
+	assert.equal(room.reserved, plain.reserved, 'the cap counts the card\'s own room, not the layout\'s');
+	assert.ok(Math.abs(grown.y - (room.y - 80)) < 0.5, `a layout pass follows the room: ${JSON.stringify({ room, grown })}`);
 });

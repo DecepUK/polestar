@@ -25,7 +25,7 @@ return {
 
 	-- Step 3: Dressing the Part
 	-- {npc:2546} Fleet Master Firallon · {area:1757} Crimson Veil · {area:35} Booty Bay · {item:22746} Buccaneer's Uniform · {item:22742} Bloodsail Shirt
-	["At Neutral the Bloodsail crew stop attacking you. {npc:2546} is aboard the {area:1757}, the pirate ship anchored south of {area:35}, on its middle deck. Swim out; take the quest and hand it in on the spot for the {item:22746}: the {item:22742}, Sash, Pants and Boots."] = "达到中立后，血帆船员就不会再攻击你。{npc:2546} 位于 {area:1757}，这是停泊在 {area:35} 南边的海盗船，他在中层甲板。游过去；现场接取并交还任务，获得 {item:22746}：内含 {item:22742}、腰带、长裤和靴子。",
+	["At Neutral the Bloodsail crew stop attacking you. {npc:2546} is aboard the {area:1757}, the pirate ship anchored south of {area:35}, on its middle deck. Swim out and hand it in on the spot for the {item:22746}: the {item:22742}, Sash, Pants and Boots."] = "血帆海盗声望达到中立后，船员就不会再攻击你。游到{area:35}南边停泊的海盗船{area:1757}上，在中层甲板找{npc:2546}交任务，当场领取{item:22746}，内含{item:22742}、血帆腰带、血帆短裤和血帆长靴。",
 	-- {npc:2546} Fleet Master Firallon · {item:22746} Buccaneer's Uniform
 	["{npc:2546}: the {item:22746}"] = "{npc:2546}：{item:22746}",
 
@@ -55,4 +55,7 @@ return {
 	["Every goblin town is now Hated. Forever's quest data takes the town reputation off the four goblin amends quests outside {area:392}, {area:35}, {area:976} and {area:2255}, so the climb back is the Cartel's own: {npc:14637} in {zone:1444} serves everyone, and his Zapped Giants quests pay 25 to every town at once; Bloodsail pirates give {area:35} 5 each up to the end of Neutral (and cost Bloodsail 25); Southsea pirates and the Venture Co. in Stranglethorn give the towns 5 each. The Steamwheedle Cartel guide has the details. Expect it to take longer than the war did."] = "现在所有地精城镇对你都是仇恨。无限服的任务数据移除了{area:392}、{area:35}、{area:976}和{area:2255}外四个地精赎罪任务的城镇声望奖励，因此恢复声望得走热砂港自己的途径：{zone:1444}的{npc:14637}为所有人提供任务，他的“被缩小的巨人”任务每次同时为所有城镇增加25声望；血帆海盗每个增加5点{area:35}声望，最多到中立末尾（同时扣除25血帆声望）；南海海盗和荆棘谷的风险投资公司成员每个增加5点城镇声望。详见热砂港声望指南。预计恢复声望要比先前开战花更久。",
 	-- {npc:14637} Zorbin Fandazzle
 	["{npc:14637}: Zapped Giants, open to the Hated"] = "{npc:14637}：被缩小的巨人，仇恨状态也能接受。",
+
+	-- No longer in the guide (its English changed or it went away): reuse or delete.
+	-- ["At Neutral the Bloodsail crew stop attacking you. {npc:2546} is aboard the {area:1757}, the pirate ship anchored south of {area:35}, on its middle deck. Swim out; take the quest and hand it in on the spot for the {item:22746}: the {item:22742}, Sash, Pants and Boots."] = "达到中立后，血帆船员就不会再攻击你。{npc:2546} 位于 {area:1757}，这是停泊在 {area:35} 南边的海盗船，他在中层甲板。游过去；现场接取并交还任务，获得 {item:22746}：内含 {item:22742}、腰带、长裤和靴子。",
 }

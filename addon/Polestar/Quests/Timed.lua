@@ -76,6 +76,7 @@ ns.Timed = Timed
 
 ns.RegisterDefaults("qol", {
 	questTimerAlerts = true, -- a chat line and a sound at 5 min, at 1 min and when a timed quest fails (Quests/Timed.lua)
+	questTimerSound = true, -- the alerts' raid-warning sound (the chat line stays)
 })
 
 Timed.ALERTS = { 300, 60 } -- seconds left that get a chat line and a sound, as they pass
@@ -203,7 +204,7 @@ end
 local function alert(text)
 	if not ns.Get("qol.questTimerAlerts") then return end
 	ns.Print(text)
-	if SOUNDKIT and SOUNDKIT.RAID_WARNING then pcall(ns.PlaySound, SOUNDKIT.RAID_WARNING, "Master") end
+	if ns.Get("qol.questTimerSound") and SOUNDKIT and SOUNDKIT.RAID_WARNING then pcall(ns.PlaySound, SOUNDKIT.RAID_WARNING, "Master") end
 end
 
 local function passed(q, mark)
@@ -245,7 +246,7 @@ local function offPlace(q, nav)
 			return
 		end
 		local e = Lk and Lk.QuestEnd and Lk.QuestEnd(rec["end"], ns.PlayerPoint and ns.PlayerPoint() or nil, nil, true)
-		local s = e and e.spawn
+		local s = e and not e.hostile and e.spawn
 		if not (s and s.map and s.x and s.y) then
 			off[q] = false
 			return

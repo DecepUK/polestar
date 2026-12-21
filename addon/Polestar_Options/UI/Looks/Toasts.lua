@@ -8,7 +8,7 @@
 --                                          (Essentials): the one its dropdown picks
 --
 -- Previews draw the toasts' own builders in a sandbox (Rares.Toast.NewCard,
--- Nav.alerts.NewBanner, ClassToast.NewCard,
+-- Nav.alerts.NewBanner, ClassToast.NewCard, WhileHereToast.NewCard,
 -- ClassCard.NewCard) fed made-up content: no event, no waypoint, no sound
 -- unless the player presses Play. Nothing is built before the page shows;
 -- nothing runs while it is hidden (a change then is applied when it shows).
@@ -35,12 +35,12 @@ local function stackOn() return ns.Get("toasts.stack") and true or false end
 
 local function classChime()
 	local CC = UI.ClassCard
-	if ns.Get("ui.classCardSound") and CC and CC.GameSoundOn() and PlaySound then
-		pcall(PlaySound, (SOUNDKIT and SOUNDKIT.IG_QUEST_LIST_COMPLETE) or 878, "SFX")
+	if ns.Get("ui.classCardSound") and CC and CC.GameSoundOn() then
+		pcall(ns.PlaySound, (SOUNDKIT and SOUNDKIT.IG_QUEST_LIST_COMPLETE) or 878, "SFX")
 	end
 end
 
--- Play: each toast's own sound, when it is on.
+-- Play: each toast's own sound, when it is on (and Polestar sounds are).
 local SOUNDS = {
 	rare = function()
 		local R = ns.Rares
@@ -48,10 +48,14 @@ local SOUNDS = {
 	end,
 	transport = function()
 		local A = ns.Nav and ns.Nav.alerts
-		if ns.Get("nav.alertSound") and A and A.SOUND and PlaySoundFile then PlaySoundFile(A.SOUND.boat, "Master") end
+		if ns.Get("nav.alertSound") and A and A.SOUND then ns.PlaySoundFile(A.SOUND.boat, "Master") end
 	end,
 	headsup = classChime,
 	classcard = classChime,
+	whilehere = function()
+		local T = UI.WhileHereToast
+		if ns.Get("behavior.whileHereSound") and T and T.SOUND then ns.PlaySoundFile(T.SOUND, "SFX") end
+	end,
 }
 
 -- The made-up content each preview shows.
@@ -85,6 +89,11 @@ local function demoClassCard()
 		trip = ns.Names.Or("area", 14, "Durotar") .. "  \226\128\186  " .. ns.Names.Or("area", 1637, "Orgrimmar") .. "  \194\183  " .. format(L["%d steps"], 4) }
 end
 
+-- A flight path to learn on the way, 60 yards off.
+local function demoWhileHere()
+	return { t = "getfp", here = "flight", hereText = format(L["Learn the flight path at %s"], L["Menethil Harbor"]), yards = 60 }
+end
+
 -- Nav's alerts as this file loads (UI loads after Nav): a test client that
 -- swaps ns.Nav for a stand-in later still reaches the banner's builder.
 local NAV_ALERTS = ns.Nav and ns.Nav.alerts
@@ -103,7 +112,7 @@ local BUILD = {
 		local A = ns.Nav and ns.Nav.alerts or NAV_ALERTS
 		if not (A and A.NewBanner) then return nil end
 		local c = A.NewBanner(parent)
-		A.FillBanner(c, false, format(L["Boat to %s"], L["Menethil Harbor"]), format(L["Arrives in %s"], "0:24"), 0.8)
+		A.FillBanner(c, false, format(L["Boat to %s"], L["Menethil Harbor"]), format(L["Arrives in %s"], "0:24"), 0.8, "boat")
 		return c
 	end,
 	headsup = function(parent)
@@ -111,6 +120,13 @@ local BUILD = {
 		if not (T and T.NewCard) then return nil end
 		local c = T.NewCard(parent)
 		T.FillCard(c, demoHeadsUp(), 340)
+		return c
+	end,
+	whilehere = function(parent)
+		local T = UI.WhileHereToast
+		if not (T and T.NewCard) then return nil end
+		local c = T.NewCard(parent)
+		T.FillCard(c, demoWhileHere())
 		return c
 	end,
 }
@@ -140,7 +156,12 @@ local OWN_KEYS = {
 	transport = { card = { "nav.alerts", "nav.alertBanner", "toasts.transport.linger", "toasts.stack", "toasts.growth", "toasts.spacing" },
 		play = { "nav.alertSound", "nav.alertFlash" } },
 	headsup = { card = { "dungeons.headsUp", "toasts.headsup.seconds", "toasts.headsup.place", "toasts.headsup.compact", "ui.classCardSound" } },
+	whilehere = { card = { "behavior.whileHerePopups", "behavior.whileHereToast", "toasts.whilehere.seconds", "toasts.stack", "toasts.growth", "toasts.spacing" },
+		play = { "behavior.whileHereSound" } },
 }
+-- The row a click on the toast jumps to; else its Scale (toasts.<kind>.scale).
+-- The While you're here toast wears the shared look: no look rows of its own.
+local CARD_HOT = { whilehere = "behavior.whileHereToast" }
 
 local function lightCard(s, kind, card, play)
 	local t, k = card.psToast, "toasts." .. kind .. "."
@@ -167,7 +188,7 @@ local function toastPart(f, kind, play)
 	card:Show()
 	local t, k = card.psToast, "toasts." .. kind .. "."
 	local part = { card = card, kind = kind }
-	part.hots = { f:Hot(card, k .. "scale"), f:Hot(t.titles[1], k .. "titleSize"), f:Hot(t.bodies[1], k .. "bodySize") }
+	part.hots = { f:Hot(card, CARD_HOT[kind] or k .. "scale"), f:Hot(t.titles[1], k .. "titleSize"), f:Hot(t.bodies[1], k .. "bodySize") }
 	lightCard(f, kind, card, play)
 	local k0 = 1
 	function part.size()
@@ -238,7 +259,7 @@ local function classPart(f, play)
 end
 
 -- The settings a toast's band repaints on.
-local WATCH = { "toasts", "rares.", "nav.alert", "dungeons.headsUp", "ui." }
+local WATCH = { "toasts", "rares.", "nav.alert", "dungeons.headsUp", "ui.", "behavior.whileHere" }
 
 -- A single alert's tab: its toast alone, and Play (the entrance again, and
 -- its sound while that is on; the class card's shine and chime).
@@ -324,7 +345,7 @@ local function essentialsBand(view)
 	return f
 end
 
--- tab: "rare" | "transport" | "headsup" | "classcard" | "all"
+-- tab: "rare" | "transport" | "headsup" | "classcard" | "whilehere" | "all"
 function TS.Preview(view, tab)
 	if tab == "all" then return essentialsBand(view) end
 	return singleBand(view, tab)
@@ -408,12 +429,6 @@ local function cardSection(tab, kind, what, opts)
 end
 
 local function raresOff() return not (ns.Get("rares.enabled") and ns.Get("rares.alerts")) end
--- Each sound with its speaker in the list: heard there without picking it.
-local function rareSounds()
-	local out = {}
-	for i, s in ipairs(ns.Rares and ns.Rares.SOUNDS or {}) do out[i] = { value = s.value, label = s.label, preview = ns.Rares.PlaySoundOf } end
-	return out
-end
 local function rares() return ns.Rares end
 
 -- Rare alert: when it comes, its card, then the line the alerts may share.
@@ -428,7 +443,7 @@ register({ tab = RARE, section = L["Rare alert"], preview = function(view) retur
 		Ref("toggle", "rares.treasureAlerts", { label = L["Treasures"], disabled = raresOff, needs = rares }),
 		Ref("dropdown", "rares.soundKit", { label = L["Sound"], needs = rares,
 			disabled = function() return raresOff() or not ns.Get("rares.sound") end,
-			extras = { Ref("toggle", "rares.sound", { label = L["Play a sound"], disabled = raresOff }) } }),
+			extras = { Ref("toggle", "rares.sound", { label = L["Play a sound"] }) } }),
 		Ref("toggle", "rares.combatAlerts", { label = L["Alert in combat"], disabled = raresOff, needs = rares }),
 	} })
 -- Where it goes: the movers (the line every alert may share is on Essentials).
@@ -481,9 +496,7 @@ register({ tab = TRANSPORT, section = L["Transport alert"], preview = function(v
 		{ kind = "slider", key = "toasts.transport.linger", label = L["Stays after"], min = 0, max = 30, step = 1, format = secs, new = NEW, disabled = bannerOff, child = true,
 			help = L["How long the banner stays once the boat, zeppelin or tram is in. Click it to dismiss it sooner."],
 			search = "duration, how long, seconds, time on screen, linger, stays, banner" },
-		H({ kind = "toggle", key = "nav.alertSound", label = L["Sound"],
-			search = "sound, audio, bell, horn, play the transport's sound",
-			help = L["The ship's bell, the zeppelin's horn or the tram, on the Master channel so you hear it with the game in the background."] }),
+		Ref("toggle", "nav.alertSound", { label = L["Sound"] }),
 		H({ kind = "toggle", key = "nav.alertFlash", label = L["Flash taskbar"],
 			search = "flash, taskbar, background, alt tab, flash the taskbar icon",
 			help = L["The game's icon flashes while the game is in the background."] }),
@@ -513,12 +526,33 @@ for _, c in ipairs({
 	{ kind = "toggle", key = "toasts.classcard.note", label = L["Note"], new = NEW,
 		help = L["The line under the trip: only you see the card, and the guide carries the quest."],
 		search = "note, only you see this, text, line, hint, class quest card" },
-	{ kind = "toggle", key = "ui.classCardSound", label = L["Chime"],
-		disabled = function() return not (UI.ClassCard and UI.ClassCard.GameSoundOn()) end,
-		search = "sound, chime, audio, class quest, heads up",
-		help = L["A short chime the first time a class quest chain's card or heads-up shows. Off while the game's sound effects are off."] },
+	Ref("toggle", "ui.classCardSound", { label = L["Card chime"] }),
 }) do card[#card + 1] = c end
 register({ tab = CARD, section = L["Card"], preview = function(view) return TS.Preview(view, "classcard") end, controls = card })
+
+-- Guide: the popups the guide puts up outside the window. While
+-- you're here's switch for all of them is homed here; its rows, the guide's
+-- reminders and the level-up cards are references to their homes (Guide,
+-- Sounds, Quality of Life). The class quest card has its tab above, the
+-- rare, transport and dungeon alerts theirs and Essentials' Alerts.
+local GUIDE = L["Guide"]
+-- One switch for every popup of While you're here outside the window (the
+-- toast, its chime, the map and minimap pins); the rows under it follow it.
+register({ tab = GUIDE, tabIcon = "bell", section = L["While you're here"], preview = function(view) return TS.Preview(view, "whilehere") end,
+	toggle = { kind = "toggle", key = "behavior.whileHerePopups", label = L["While you're here popups"], new = "0.4.5",
+		help = L["The toast and chime for a new suggestion, and its pins on the map and minimap. The window's While you're here stays."],
+		search = "while you're here, popups, toast, chime, sound, map pins, minimap pins, ping, suggestions, hide popups, notifications, guide window" },
+	controls = {
+		Ref("toggle", "behavior.whileHereToast"),
+		Ref("slider", "toasts.whilehere.seconds"),
+		Ref("toggle", "behavior.whileHereSound", { label = L["Sound"] }),
+	} })
+register({ tab = GUIDE, section = L["Leveling"], controls = {
+	Ref("dropdown", "behavior.trainReminder"),
+	Ref("toggle", "qol.levelUpSpells"),
+	Ref("toggle", "qol.oldRanks"),
+	Ref("toggle", "qol.ridingReminder"),
+} })
 
 ---------------------------------------------------------------------------
 -- Essentials (the page's lead tab): four ways the alerts can be, as picture
@@ -528,10 +562,10 @@ register({ tab = CARD, section = L["Card"], preview = function(view) return TS.P
 -- alerts' own tabs.
 ---------------------------------------------------------------------------
 
-local ESSENTIALS = L["Essentials"]
+local ALL_ALERTS = L["All alerts"]
 -- The line's details behind the cog; they only matter with it on.
 local function allAlerts()
-	register({ tab = ESSENTIALS, section = L["All alerts"], controls = {
+	register({ tab = ALL_ALERTS, section = L["All alerts"], controls = {
 		{ kind = "toggle", key = "toasts.stack", label = L["Line up alerts"], new = NEW, info = true,
 			help = L["The rare alert, the transport banner and While you're here line up one under the other from one place, instead of each at its own place where they can overlap. Which way they grow, the gap and how many: the cog."],
 			search = "stack, stacking, line up, overlap, column, list, grow, anchor, position, rare alert, all alerts",
@@ -627,17 +661,9 @@ if O and O.PresetCards and O.Ref then
 		{ value = "lined", label = L["Lined up"], set = { ["toasts.stack"] = true }, draw = drawAlertCard,
 			help = L["The rare alert, the transport banner and While you're here line up one under the other."] },
 	}
-	register({ tab = ESSENTIALS, lead = true, section = L["Presets"], preview = function(view) return TS.Preview(view, "all") end,
+	register({ tab = ALL_ALERTS, lead = true, section = L["Presets"], preview = function(view) return TS.Preview(view, "all") end,
 		controls = { O.PresetCards({ presets = PRESETS }) } })
 	allAlerts()
-	register({ tab = ESSENTIALS, section = L["Alerts"], jump = { tab = RARE, section = L["Rare alert"] }, controls = {
-		R("toggle", "rares.alerts", { label = L["Rares"] }), R("toggle", "nav.alerts", { label = L["Transport"] }),
-		R("toggle", "dungeons.headsUp", { label = L["Dungeons"] }),
-	} })
-	register({ tab = ESSENTIALS, section = L["Sound"], jump = { tab = RARE, section = L["Rare alert"] }, controls = {
-		R("dropdown", "rares.soundKit"), R("toggle", "nav.alertSound", { label = L["Transport sound"] }),
-		R("toggle", "ui.classCardSound", { label = L["Class quest chime"] }),
-	} })
 else
 	allAlerts()
 end

@@ -13,42 +13,47 @@ return {
 
 	-- Step 1: Refuge Pointe
 	-- {zone:1461} Arathi Basin
-	["{zone:1461} is a 15 against 15 battle over five bases, from level 20: hold bases to gather resources, and the first team to 2000 wins. Queue at any battlemaster in the capitals or from the battleground screen. In Classic every 200 resources your team gathers pay everyone 10 reputation, so a win pays 100 and a close loss nearly as much; a game also pays 3 Arathi Basin Marks of Honor for a win, 1 for a loss. The three quests here pay 500 reputation together (200, 200 and 100), once. Forever's Legacy Diplomat perk adds up to 10% to every number in this guide."] = "{zone:1461} ist eine Schlacht 15 gegen 15 um fünf Basen, ab Stufe 20: Halte Basen, um Ressourcen zu sammeln; das Team, das zuerst 2000 erreicht, gewinnt. Reihe dich bei einem beliebigen Schlachtfeldmeister in den Hauptstädten oder über den Schlachtfeld-Bildschirm ein. In Classic zahlen je 200 gesammelte Ressourcen deines Teams allen 10 Ruf, ein Sieg bringt also 100 und eine knappe Niederlage fast ebenso viel; ein Spiel bringt außerdem 3 Ehrenabzeichen von Arathi Basin für einen Sieg, 1 für eine Niederlage. Die drei Quests hier zahlen zusammen 500 Ruf (200, 200 und 100), einmalig. Der Vermächtnis-Vorteil „Diplomat“ von Forever fügt jeder Zahl in diesem Guide bis zu 10% hinzu.",
+	-- was: ["{zone:1461} is a 15 against 15 battle over five bases, from level 20: hold bases to gather resources, and the first team to 2000 wins. Queue at any battlemaster in the capitals or from the battleground screen. In Classic every 200 resources your team gathers pay everyone 10 reputation, so a win pays 100 and a close loss nearly as much; a game also pays 3 Arathi Basin Marks of Honor for a win, 1 for a loss. The three quests here pay 500 reputation together (200, 200 and 100), once. Forever's Legacy Diplomat perk adds up to 10% to every number in this guide."] = "{zone:1461} ist eine Schlacht 15 gegen 15 um fünf Basen, ab Stufe 20: Halte Basen, um Ressourcen zu sammeln; das Team, das zuerst 2000 erreicht, gewinnt. Reihe dich bei einem beliebigen Schlachtfeldmeister in den Hauptstädten oder über den Schlachtfeld-Bildschirm ein. In Classic zahlen je 200 gesammelte Ressourcen deines Teams allen 10 Ruf, ein Sieg bringt also 100 und eine knappe Niederlage fast ebenso viel; ein Spiel bringt außerdem 3 Ehrenabzeichen von Arathi Basin für einen Sieg, 1 für eine Niederlage. Die drei Quests hier zahlen zusammen 500 Ruf (200, 200 und 100), einmalig. Der Vermächtnis-Vorteil „Diplomat“ von Forever fügt jeder Zahl in diesem Guide bis zu 10% hinzu."
+	["{zone:1461} is a 15 against 15 battle over five bases, from level 20: hold bases to gather resources, and the first team to 2000 wins. Queue at any battlemaster in the capitals or from the battleground screen. In Classic every 200 resources your team gathers pay everyone 10 reputation, so a win pays 100 and a close loss nearly as much; a game also pays 3 Arathi Basin Marks of Honor for a win, 1 for a loss. The two quests here pay 300 reputation together (200 and 100), once. Forever's Legacy Diplomat perk adds up to 10% to every number in this guide."] = "",
 	-- {npc:14983} Field Marshal Oslight
 	["{npc:14983}: assault four bases, 200"] = "{npc:14983}: vier Basen angreifen, 200",
-	-- {npc:14984} Sergeant Maclear
-	["{npc:14984}: one mark, 200"] = "{npc:14984}: ein Abzeichen, 200",
 	-- {npc:15351} Alliance Brigadier General
 	["{npc:15351}: three marks, 100"] = "{npc:15351}: drei Abzeichen, 100",
 
-	-- Step 2: Arathi Basin
-	-- {npc:14984} Sergeant Maclear · {zone:1461} Arathi Basin
-	["Assaulting a base means clicking its banner until it turns: you need not hold it. Four marks in all: one for {npc:14984}, three for the Brigadier General. Forever's PvP gear also costs Marks of Honor along with honor: decide what you want before you hand them in. You can carry at most 30 {zone:1461} marks: hand in or spend them before you reach that."] = "Eine Basis anzugreifen heißt, ihr Banner anzuklicken, bis es umschlägt: Du musst sie nicht halten. Insgesamt vier Abzeichen: eins für {npc:14984}, drei für den Brigadegeneral. Auch Forevers PvP-Ausrüstung kostet neben Ehre Ehrenabzeichen: Entscheide dich, was du willst, bevor du sie abgibst. Du kannst höchstens 30 Abzeichen von {zone:1461} tragen: Gib sie ab oder gib sie aus, bevor du das erreichst.",
+	-- Step 2: Arathi Basin (battleground)
+	-- {zone:1461} Arathi Basin
+	["{zone:1461} (battleground)"] = "",
+	-- {zone:1461} Arathi Basin
+	-- was: ["Assaulting a base means clicking its banner until it turns: you need not hold it. Four marks in all: one for {npc:14984}, three for the Brigadier General. Forever's PvP gear also costs Marks of Honor along with honor: decide what you want before you hand them in. You can carry at most 30 {zone:1461} marks: hand in or spend them before you reach that."] = "Eine Basis anzugreifen heißt, ihr Banner anzuklicken, bis es umschlägt: Du musst sie nicht halten. Insgesamt vier Abzeichen: eins für {npc:14984}, drei für den Brigadegeneral. Auch Forevers PvP-Ausrüstung kostet neben Ehre Ehrenabzeichen: Entscheide dich, was du willst, bevor du sie abgibst. Du kannst höchstens 30 Abzeichen von {zone:1461} tragen: Gib sie ab oder gib sie aus, bevor du das erreichst."
+	["Assaulting a base means clicking its banner until it turns: you need not hold it. The Brigadier General asks for three marks. Forever's PvP gear also costs Marks of Honor along with honor: decide what you want before you hand them in. You can carry at most 30 {zone:1461} marks: hand in or spend them before you reach that."] = "",
+	-- {zone:1461} Arathi Basin
+	["Queue for the {zone:1461} battleground at any battlemaster or from the battleground screen."] = "",
 	["Assault the Mine banner"] = "Greife das Banner der Mine an",
 	-- {area:3422} Lumber Mill
 	["Assault the {area:3422} banner"] = "Greife das Banner von {area:3422} an",
 	["Assault the Blacksmith banner"] = "Greife das Banner der Schmiede an",
 	["Assault the Farm banner"] = "Greife das Banner der Farm an",
-	-- {item:20559} Arathi Basin Mark of Honor
-	["one {item:20559}"] = "ein {item:20559}",
-	["three more marks"] = "drei weitere Abzeichen",
+	["three Arathi Basin Marks of Honor"] = "",
 
 	-- Step 3: Back to Refuge Pointe
 	-- {area:320} Refuge Pointe
 	["Back to {area:320}"] = "Zurück nach {area:320}",
-	["hand in the three marks first"] = "gib zuerst die drei Abzeichen ab",
+	-- {npc:15351} Alliance Brigadier General
+	["{npc:15351}: three marks"] = "",
 
 	-- Step 4: League of Arathor to Friendly
 	["League of Arathor to Friendly"] = "Der Bund von Arathor auf Freundlich",
 	-- {quest:8374} Claiming Arathi Basin · {area:320} Refuge Pointe
-	["Neutral to Friendly is 3000 reputation. In Classic a win paid 100 and its 3 marks bring 50 more at the Brigadier General ({quest:8374}, again and again): about 150 a win, some 20 wins. Forever has not published its battleground rates, so count the games as a rough guide. Below level 50 the quests at {area:320} come in a version for your bracket (from level 20): 200 for assaulting the bases, 200 for one mark, then 100 and 50 per 3 marks at the Brigadier General."] = "Von Neutral bis Freundlich sind es 3000 Ruf. In Classic zahlte ein Sieg 100, und seine 3 Abzeichen bringen beim Brigadegeneral 50 mehr ({quest:8374}, immer wieder): etwa 150 pro Sieg, rund 20 Siege. Forever hat seine Schlachtfeld-Raten nicht veröffentlicht, nimm die Spielanzahl also als grobe Richtschnur. Unter Stufe 50 gibt es die Quests bei {area:320} in einer Version für deine Stufengruppe (ab Stufe 20): 200 für das Angreifen der Basen, 200 für ein Abzeichen, dann 100 und 50 pro 3 Abzeichen beim Brigadegeneral.",
+	-- was: ["Neutral to Friendly is 3000 reputation. In Classic a win paid 100 and its 3 marks bring 50 more at the Brigadier General ({quest:8374}, again and again): about 150 a win, some 20 wins. Forever has not published its battleground rates, so count the games as a rough guide. Below level 50 the quests at {area:320} come in a version for your bracket (from level 20): 200 for assaulting the bases, 200 for one mark, then 100 and 50 per 3 marks at the Brigadier General."] = "Von Neutral bis Freundlich sind es 3000 Ruf. In Classic zahlte ein Sieg 100, und seine 3 Abzeichen bringen beim Brigadegeneral 50 mehr ({quest:8374}, immer wieder): etwa 150 pro Sieg, rund 20 Siege. Forever hat seine Schlachtfeld-Raten nicht veröffentlicht, nimm die Spielanzahl also als grobe Richtschnur. Unter Stufe 50 gibt es die Quests bei {area:320} in einer Version für deine Stufengruppe (ab Stufe 20): 200 für das Angreifen der Basen, 200 für ein Abzeichen, dann 100 und 50 pro 3 Abzeichen beim Brigadegeneral."
+	["Neutral to Friendly is 3000 reputation. In Classic a win paid 100 and its 3 marks bring 50 more at the Brigadier General ({quest:8374}, again and again): about 150 a win, some 20 wins. Forever has not published its battleground rates, so count the games as a rough guide. Below level 50 the quests at {area:320} come in a version for your bracket (from level 20): 200 for assaulting the bases, then 100 and 50 per 3 marks at the Brigadier General."] = "",
 	-- {npc:15351} Alliance Brigadier General · {quest:8374} Claiming Arathi Basin
 	["{npc:15351}: {quest:8374} again, 50 reputation for 3 marks"] = "{npc:15351}: nochmals {quest:8374}, 50 Ruf für 3 Abzeichen",
 
 	-- Step 5: Control Four Bases
 	-- {npc:14983} Field Marshal Oslight · {quest:8115} Control Five Bases
 	["At level 60 and Friendly, {npc:14983} asks your team to hold four bases at the same time: 200 reputation, once. It opens {quest:8115} for Exalted."] = "Auf Stufe 60 und Freundlich bittet {npc:14983} dein Team, vier Basen gleichzeitig zu halten: 200 Ruf, einmalig. Sie schaltet {quest:8115} für Ehrfürchtig frei.",
-	["four bases held at once"] = "vier Basen gleichzeitig gehalten",
+	-- {zone:1461} Arathi Basin
+	["Inside the {zone:1461} battleground (queue at any battlemaster or the battleground screen): four bases held at once"] = "",
 
 	-- Step 6: League of Arathor to Honored
 	["League of Arathor to Honored"] = "Der Bund von Arathor auf Wohlwollend",
@@ -80,30 +85,33 @@ return {
 	-- Step 10: Control Five Bases
 	-- {npc:14983} Field Marshal Oslight · {item:20132} Arathor Battle Tabard
 	["At Exalted, {npc:14983} asks your team to hold all five bases at the same time. It pays 200 reputation and the {item:20132}, the only way to get it."] = "Bei Ehrfürchtig bittet {npc:14983} dein Team, alle fünf Basen gleichzeitig zu halten. Das zahlt 200 Ruf und den {item:20132}, der nur so zu bekommen ist.",
-	["all five bases held at once"] = "alle fünf Basen gleichzeitig gehalten",
+	-- {zone:1461} Arathi Basin
+	["Inside the {zone:1461} battleground (queue at any battlemaster or the battleground screen): all five bases held at once"] = "",
 
 	-- Step 11: Hammerfall
 	-- {npc:15021} Deathmaster Dwire
 	["{npc:15021}: assault four bases, 200"] = "{npc:15021}: vier Basen angreifen, 200",
-	-- {npc:15022} Deathstalker Mortis
-	["{npc:15022}: one mark, 200"] = "{npc:15022}: ein Abzeichen, 200",
 	-- {npc:15350} Horde Warbringer
 	["{npc:15350}: three marks, 100"] = "{npc:15350}: drei Abzeichen, 100",
 
-	-- Step 12: Arathi Basin
-	-- {npc:15022} Deathstalker Mortis · {zone:1461} Arathi Basin
-	["Assaulting a base means clicking its banner until it turns: you need not hold it. Four marks in all: one for {npc:15022}, three for the Warbringer. Forever's PvP gear also costs Marks of Honor along with honor: decide what you want before you hand them in. You can carry at most 30 {zone:1461} marks: hand in or spend them before you reach that."] = "Eine Basis anzugreifen heißt, ihr Banner anzuklicken, bis es umschlägt: Du musst sie nicht halten. Insgesamt vier Abzeichen: eins für {npc:15022}, drei für den Kriegshetzer. Auch Forevers PvP-Ausrüstung kostet neben Ehre Ehrenabzeichen: Entscheide dich, was du willst, bevor du sie abgibst. Du kannst höchstens 30 Abzeichen von {zone:1461} tragen: Gib sie ab oder gib sie aus, bevor du das erreichst.",
+	-- Step 12: Arathi Basin (battleground)
+	-- {zone:1461} Arathi Basin
+	-- was: ["Assaulting a base means clicking its banner until it turns: you need not hold it. Four marks in all: one for {npc:15022}, three for the Warbringer. Forever's PvP gear also costs Marks of Honor along with honor: decide what you want before you hand them in. You can carry at most 30 {zone:1461} marks: hand in or spend them before you reach that."] = "Eine Basis anzugreifen heißt, ihr Banner anzuklicken, bis es umschlägt: Du musst sie nicht halten. Insgesamt vier Abzeichen: eins für {npc:15022}, drei für den Kriegshetzer. Auch Forevers PvP-Ausrüstung kostet neben Ehre Ehrenabzeichen: Entscheide dich, was du willst, bevor du sie abgibst. Du kannst höchstens 30 Abzeichen von {zone:1461} tragen: Gib sie ab oder gib sie aus, bevor du das erreichst."
+	["Assaulting a base means clicking its banner until it turns: you need not hold it. The Warbringer asks for three marks. Forever's PvP gear also costs Marks of Honor along with honor: decide what you want before you hand them in. You can carry at most 30 {zone:1461} marks: hand in or spend them before you reach that."] = "",
 	["Assault the Stables banner"] = "Greife das Banner der Ställe an",
 
 	-- Step 13: Back to Hammerfall
 	-- {area:321} Hammerfall
 	["Back to {area:321}"] = "Zurück nach {area:321}",
+	-- {npc:15350} Horde Warbringer
+	["{npc:15350}: three marks"] = "",
 
 	-- Step 14: The Defilers to Friendly
 	-- {faction:510} The Defilers
 	["{faction:510} to Friendly"] = "{faction:510} auf Freundlich",
 	-- {quest:8370} Conquering Arathi Basin · {area:321} Hammerfall
-	["Neutral to Friendly is 3000 reputation. In Classic a win paid 100 and its 3 marks bring 50 more at the Warbringer ({quest:8370}, again and again): about 150 a win, some 20 wins. Forever has not published its battleground rates, so count the games as a rough guide. Below level 50 the quests at {area:321} come in a version for your bracket (from level 20): 200 for assaulting the bases, 200 for one mark, then 100 and 50 per 3 marks at the Warbringer."] = "Von Neutral bis Freundlich sind es 3000 Ruf. In Classic zahlte ein Sieg 100, und seine 3 Abzeichen bringen beim Kriegshetzer 50 mehr ({quest:8370}, immer wieder): etwa 150 pro Sieg, rund 20 Siege. Forever hat seine Schlachtfeld-Raten nicht veröffentlicht, nimm die Spielanzahl also als grobe Richtschnur. Unter Stufe 50 gibt es die Quests bei {area:321} in einer Version für deine Stufengruppe (ab Stufe 20): 200 für das Angreifen der Basen, 200 für ein Abzeichen, dann 100 und 50 pro 3 Abzeichen beim Kriegshetzer.",
+	-- was: ["Neutral to Friendly is 3000 reputation. In Classic a win paid 100 and its 3 marks bring 50 more at the Warbringer ({quest:8370}, again and again): about 150 a win, some 20 wins. Forever has not published its battleground rates, so count the games as a rough guide. Below level 50 the quests at {area:321} come in a version for your bracket (from level 20): 200 for assaulting the bases, 200 for one mark, then 100 and 50 per 3 marks at the Warbringer."] = "Von Neutral bis Freundlich sind es 3000 Ruf. In Classic zahlte ein Sieg 100, und seine 3 Abzeichen bringen beim Kriegshetzer 50 mehr ({quest:8370}, immer wieder): etwa 150 pro Sieg, rund 20 Siege. Forever hat seine Schlachtfeld-Raten nicht veröffentlicht, nimm die Spielanzahl also als grobe Richtschnur. Unter Stufe 50 gibt es die Quests bei {area:321} in einer Version für deine Stufengruppe (ab Stufe 20): 200 für das Angreifen der Basen, 200 für ein Abzeichen, dann 100 und 50 pro 3 Abzeichen beim Kriegshetzer."
+	["Neutral to Friendly is 3000 reputation. In Classic a win paid 100 and its 3 marks bring 50 more at the Warbringer ({quest:8370}, again and again): about 150 a win, some 20 wins. Forever has not published its battleground rates, so count the games as a rough guide. Below level 50 the quests at {area:321} come in a version for your bracket (from level 20): 200 for assaulting the bases, then 100 and 50 per 3 marks at the Warbringer."] = "",
 	-- {npc:15350} Horde Warbringer · {quest:8370} Conquering Arathi Basin
 	["{npc:15350}: {quest:8370} again, 50 reputation for 3 marks"] = "{npc:15350}: nochmals {quest:8370}, 50 Ruf für 3 Abzeichen",
 
@@ -146,15 +154,27 @@ return {
 	["At Exalted, {npc:15021} asks your team to hold all five bases at the same time. It pays 200 reputation and the {item:20131}, the only way to get it."] = "Bei Ehrfürchtig bittet {npc:15021} dein Team, alle fünf Basen gleichzeitig zu halten. Das zahlt 200 Ruf und den {item:20131}, der nur so zu bekommen ist.",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
+	-- ["Assaulting a base means clicking its banner until it turns: you need not hold it. Four marks in all: one for {npc:14984}, three for the Brigadier General. Forever's PvP gear also costs Marks of Honor along with honor: decide what you want before you hand them in. You can carry at most 30 {zone:1461} marks: hand in or spend them before you reach that."] = "Eine Basis anzugreifen heißt, ihr Banner anzuklicken, bis es umschlägt: Du musst sie nicht halten. Insgesamt vier Abzeichen: eins für {npc:14984}, drei für den Brigadegeneral. Auch Forevers PvP-Ausrüstung kostet neben Ehre Ehrenabzeichen: Entscheide dich, was du willst, bevor du sie abgibst. Du kannst höchstens 30 Abzeichen von {zone:1461} tragen: Gib sie ab oder gib sie aus, bevor du das erreichst.",
+	-- ["Assaulting a base means clicking its banner until it turns: you need not hold it. Four marks in all: one for {npc:15022}, three for the Warbringer. Forever's PvP gear also costs Marks of Honor along with honor: decide what you want before you hand them in. You can carry at most 30 {zone:1461} marks: hand in or spend them before you reach that."] = "Eine Basis anzugreifen heißt, ihr Banner anzuklicken, bis es umschlägt: Du musst sie nicht halten. Insgesamt vier Abzeichen: eins für {npc:15022}, drei für den Kriegshetzer. Auch Forevers PvP-Ausrüstung kostet neben Ehre Ehrenabzeichen: Entscheide dich, was du willst, bevor du sie abgibst. Du kannst höchstens 30 Abzeichen von {zone:1461} tragen: Gib sie ab oder gib sie aus, bevor du das erreichst.",
 	-- ["Exalted with the League of Arathor earns a Legacy Point."] = "Ehrfürchtig beim Bund von Arathor bringt einen Vermächtnispunkt.",
 	-- ["Exalted with {faction:510} earns a Legacy Point."] = "Ehrfürchtig bei {faction:510} bringt einen Vermächtnispunkt.",
 	-- ["Keep playing {zone:1461}. On Call to Arms: {zone:1461} weekends the {npc:15350} in the capitals takes three Arathi Basin Marks of Honor for extra reputation."] = "Spiel weiter {zone:1461}. An Wochenenden mit „Zu den Waffen: {zone:1461}“ nimmt {npc:15350} in den Hauptstädten drei Ehrenabzeichen des Arathibeckens für zusätzlichen Ruf an.",
 	-- ["Keep playing {zone:1461}. On Call to Arms: {zone:1461} weekends the {npc:15351} in the capitals takes three Arathi Basin Marks of Honor for extra reputation."] = "Spiel weiter {zone:1461}. An Wochenenden mit „Zu den Waffen: {zone:1461}“ nimmt {npc:15351} in den Hauptstädten drei Ehrenabzeichen des Arathibeckens für zusätzlichen Ruf an.",
 	-- ["Keep playing {zone:1461}; wins with many bases held pay the most."] = "Spiel weiter {zone:1461}; Siege mit vielen gehaltenen Stützpunkten bringen am meisten.",
+	-- ["Neutral to Friendly is 3000 reputation. In Classic a win paid 100 and its 3 marks bring 50 more at the Brigadier General ({quest:8374}, again and again): about 150 a win, some 20 wins. Forever has not published its battleground rates, so count the games as a rough guide. Below level 50 the quests at {area:320} come in a version for your bracket (from level 20): 200 for assaulting the bases, 200 for one mark, then 100 and 50 per 3 marks at the Brigadier General."] = "Von Neutral bis Freundlich sind es 3000 Ruf. In Classic zahlte ein Sieg 100, und seine 3 Abzeichen bringen beim Brigadegeneral 50 mehr ({quest:8374}, immer wieder): etwa 150 pro Sieg, rund 20 Siege. Forever hat seine Schlachtfeld-Raten nicht veröffentlicht, nimm die Spielanzahl also als grobe Richtschnur. Unter Stufe 50 gibt es die Quests bei {area:320} in einer Version für deine Stufengruppe (ab Stufe 20): 200 für das Angreifen der Basen, 200 für ein Abzeichen, dann 100 und 50 pro 3 Abzeichen beim Brigadegeneral.",
+	-- ["Neutral to Friendly is 3000 reputation. In Classic a win paid 100 and its 3 marks bring 50 more at the Warbringer ({quest:8370}, again and again): about 150 a win, some 20 wins. Forever has not published its battleground rates, so count the games as a rough guide. Below level 50 the quests at {area:321} come in a version for your bracket (from level 20): 200 for assaulting the bases, 200 for one mark, then 100 and 50 per 3 marks at the Warbringer."] = "Von Neutral bis Freundlich sind es 3000 Ruf. In Classic zahlte ein Sieg 100, und seine 3 Abzeichen bringen beim Kriegshetzer 50 mehr ({quest:8370}, immer wieder): etwa 150 pro Sieg, rund 20 Siege. Forever hat seine Schlachtfeld-Raten nicht veröffentlicht, nimm die Spielanzahl also als grobe Richtschnur. Unter Stufe 50 gibt es die Quests bei {area:321} in einer Version für deine Stufengruppe (ab Stufe 20): 200 für das Angreifen der Basen, 200 für ein Abzeichen, dann 100 und 50 pro 3 Abzeichen beim Kriegshetzer.",
+	-- ["all five bases held at once"] = "alle fünf Basen gleichzeitig gehalten",
+	-- ["four bases held at once"] = "vier Basen gleichzeitig gehalten",
+	-- ["hand in the three marks first"] = "gib zuerst die drei Abzeichen ab",
+	-- ["one {item:20559}"] = "ein {item:20559}",
+	-- ["three more marks"] = "drei weitere Abzeichen",
 	-- ["{faction:509} fights for {zone:1461} from {area:320}. Their reputation comes from the battleground: the resources your team gathers pay it to everyone, so holding more bases for longer pays more. Queue at any battlemaster. Forever's Legacy Diplomat perk increases reputation gains."] = "{faction:509} kämpft von {area:320} aus um {zone:1461}. Der Ruf kommt vom Schlachtfeld: Die Ressourcen, die dein Team sammelt, bringen allen Ruf, also bringt es mehr, mehr Stützpunkte länger zu halten. Melde dich bei einem beliebigen Kampfmeister an. Forevers Vermächtnis-Vorteil „Diplomat“ erhöht den Rufgewinn.",
 	-- ["{faction:510} fight for {zone:1461} from {area:321}. Their reputation comes from the battleground: the resources your team gathers pay it to everyone, so holding more bases for longer pays more. Queue at any battlemaster. Forever's Legacy Diplomat perk increases reputation gains."] = "{faction:510} kämpfen von {area:321} aus um {zone:1461}. Der Ruf kommt vom Schlachtfeld: Die Ressourcen, die dein Team sammelt, bringen allen Ruf, also bringt es mehr, mehr Stützpunkte länger zu halten. Melde dich bei einem beliebigen Kampfmeister an. Forevers Vermächtnis-Vorteil „Diplomat“ erhöht den Rufgewinn.",
 	-- ["{npc:14983}'s The Battle for {zone:1461}! (assault every base) and Control Four Bases / Control Five Bases are one-time quests; {npc:14984} beside him takes Arathi Resource Crates."] = "Die Schlacht um das {zone:1461}! von {npc:14983} (greif jeden Stützpunkt an) und Kontrolliert vier Stützpunkte / Kontrolliert fünf Stützpunkte sind einmalige Quests; {npc:14984} neben ihm nimmt Arathivorratskisten an.",
+	-- ["{npc:14984}: one mark, 200"] = "{npc:14984}: ein Abzeichen, 200",
 	-- ["{npc:15021}'s The Battle for {zone:1461}! (assault every base) and Take Four Bases / Take Five Bases are one-time quests; {npc:15022} beside him takes Arathi Resource Crates."] = "Die Schlacht um das {zone:1461}! von {npc:15021} (greif jeden Stützpunkt an) und Erobert vier Stützpunkte / Erobert fünf Stützpunkte sind einmalige Quests; {npc:15022} neben ihm nimmt Arathivorratskisten an.",
+	-- ["{npc:15022}: one mark, 200"] = "{npc:15022}: ein Abzeichen, 200",
 	-- ["{npc:15126} hands out one Defiler's care package by level"] = "{npc:15126} gibt je nach Stufe ein Überlebenspaket der Entweihten aus",
 	-- ["{npc:15127} hands out one Arathor care package by level"] = "{npc:15127} gibt je nach Stufe ein Überlebenspaket von Arathor aus",
+	-- ["{zone:1461} is a 15 against 15 battle over five bases, from level 20: hold bases to gather resources, and the first team to 2000 wins. Queue at any battlemaster in the capitals or from the battleground screen. In Classic every 200 resources your team gathers pay everyone 10 reputation, so a win pays 100 and a close loss nearly as much; a game also pays 3 Arathi Basin Marks of Honor for a win, 1 for a loss. The three quests here pay 500 reputation together (200, 200 and 100), once. Forever's Legacy Diplomat perk adds up to 10% to every number in this guide."] = "{zone:1461} ist eine Schlacht 15 gegen 15 um fünf Basen, ab Stufe 20: Halte Basen, um Ressourcen zu sammeln; das Team, das zuerst 2000 erreicht, gewinnt. Reihe dich bei einem beliebigen Schlachtfeldmeister in den Hauptstädten oder über den Schlachtfeld-Bildschirm ein. In Classic zahlen je 200 gesammelte Ressourcen deines Teams allen 10 Ruf, ein Sieg bringt also 100 und eine knappe Niederlage fast ebenso viel; ein Spiel bringt außerdem 3 Ehrenabzeichen von Arathi Basin für einen Sieg, 1 für eine Niederlage. Die drei Quests hier zahlen zusammen 500 Ruf (200, 200 und 100), einmalig. Der Vermächtnis-Vorteil „Diplomat“ von Forever fügt jeder Zahl in diesem Guide bis zu 10% hinzu.",
 }

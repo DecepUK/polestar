@@ -196,6 +196,8 @@ return {
 	-- Step 33: Scarab Gong
 	-- {object:180717} Scarab Gong (no name in this language: may be words) · {area:3428} Ahn'Qiraj · {npc:15693} Jonathan the Revelator · {quest:8745} Treasure of the Timeless One
 	["{object:180717} hangs before the gates of {area:3428}. {npc:15693} appears beside it once the gong has been rung, with {quest:8745}: a weapon and 200 reputation."] = "{object:180717} fica diante dos portões de {area:3428}. {npc:15693} aparece ao lado dele depois que o gongo é tocado, com {quest:8745}: uma arma e 200 de reputação.",
+	-- {object:180717} Scarab Gong (no name in this language: may be words)
+	["{object:180717}: 200 (and 200 Cenarion Circle)"] = "",
 
 	-- Step 34: Neutral to Friendly in the Temple
 	["Neutral to Friendly in the Temple"] = "De Neutro a Amigável no Templo",

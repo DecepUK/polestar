@@ -29,7 +29,7 @@ fn run_opts(script: &str, install: &str, before: &str, between: &str) -> Value {
 		stubs: vec!["stub_ui.lua"],
 		before: before.into(),
 		addons: vec![Addon::files("Polestar", &FILES)],
-		script: format!("{between}\nuistub.install({install})\nstub.login()\nPolestar.UI.LoadOptions()\nlocal UI, O = Polestar.UI, Polestar.UI.Options\n{HELPERS}\n{script}"),
+		script: format!("{between}\nuistub.install({install})\nstub.login()\nPolestarDB.optionsLayout = \"classic\"\nPolestar.UI.LoadOptions()\nlocal UI, O = Polestar.UI, Polestar.UI.Options\n{HELPERS}\n{script}"),
 		..Default::default()
 	})
 	.remove(0)
@@ -180,7 +180,7 @@ fn pages_by_order_in_the_tree_s_groups_a_page_with_nothing_to_set_left_out_recor
 	// The pages in the player's journey: Quests before Map; About opens its group.
 	assert_eq!(tree[0].1, ["Guide", "Quests", "Map", "Quality of Life"]);
 	assert!(!tree[1].1.is_empty() && !tree[1].1.iter().any(|p| ["Guide", "Map", "Integrations", "About"].contains(&p.as_str())), "Look: {:?}", tree[1].1);
-	assert!(in_order(&tree[2].1, &["Integrations", "Community guides", "Gamepad"]), "Setup: {:?}", tree[2].1);
+	assert!(in_order(&tree[2].1, &["Integrations", "Community guides", "Keybinds & Gamepad"]), "Setup: {:?}", tree[2].1);
 	assert_eq!(tree[3].1, ["About", "Guiding Stars", "Recorder"]);
 	assert_eq!(out["title"], "Guide");
 	// Profession guides are a section of Automation.
@@ -242,6 +242,22 @@ fn integrations_lists_spoken_with_its_wait_off_only_while_spoken_quests_is_there
 	assert_eq!(with, json!({ "headers": ["Spoken"], "toggle": true, "on": true }));
 }
 
+// The voiceover wait names the voiceover addon installed (Automation.VoiceAddon), picked when the settings window
+// loads, so the addons are there before it does.
+#[test]
+fn integrations_names_wayfarer_for_the_wait_while_its_voiceover_is_the_one_installed() {
+	let script = r#"
+		UI.ShowOptions("integrations")
+		local c = O.Controls("integrations")
+		local key = "behavior.spokenDelay"
+		local label = c[key] ~= nil and c[key]:IsShown() and c[key].Label:GetText() or false
+		emit({ headers = cardTitles(), label = label, on = Polestar.Get(key) })"#;
+	let wayfarer = run_opts(script, "", "", "stub.addonsLoaded.WayfarerRU = true");
+	assert_eq!(wayfarer, json!({ "headers": ["Wayfarer"], "label": "Wait for Wayfarer", "on": true }));
+	let both = run_opts(script, "", "", "stub.addonsLoaded.Spoken_Quests = true\nstub.addonsLoaded.WayfarerRU = true");
+	assert_eq!(both, json!({ "headers": ["Spoken"], "label": "Wait for Spoken", "on": true }), "one switch for both, named for Spoken as before");
+}
+
 #[test]
 fn integrations_lists_questie_only_when_it_is_installed_or_loaded_else_says_none_is() {
 	let none = run(SHOW);
@@ -273,6 +289,17 @@ fn integrations_lists_questie_only_when_it_is_installed_or_loaded_else_says_none
 		+ SHOW));
 	assert_eq!(installed["headers"], json!(["Questie"]));
 	assert_eq!(installed["toggle"], true);
+
+	// Turned off in the AddOns list for this character: the client still reads it as loadable, its enable
+	// state is none, and the page has no Questie card.
+	let off = run(&(r#"
+		table.insert(stub.addons, { name = "Questie", enabled = false })
+		function C_AddOns.DoesAddOnExist(name) return name == "Questie" end
+		"#
+	.to_string()
+		+ SHOW));
+	assert_eq!(off["empty"], true);
+	assert_eq!(off["toggle"], false);
 }
 
 // Players and macros still type the old page names (/polestar options navigation); each lands on the page and
@@ -312,7 +339,7 @@ fn old_page_keys_open_the_page_and_tab_that_hold_their_settings_now() {
 	let mods = emitted(&RunAddon {
 		stubs: vec!["stub_ui.lua"],
 		addons: vec![Addon::files("Polestar", &MODS)],
-		script: "uistub.install()\nstub.login()\nPolestar.UI.LoadOptions()\nlocal UI, O = Polestar.UI, Polestar.UI.Options".to_string()
+		script: "uistub.install()\nstub.login()\nPolestarDB.optionsLayout = \"classic\"\nPolestar.UI.LoadOptions()\nlocal UI, O = Polestar.UI, Polestar.UI.Options".to_string()
 			+ r#"
 		local out = {}
 		for _, k in ipairs({ "quests", "gear", "lookup", "dungeons", "rares", "qualityoflife" }) do
@@ -335,7 +362,7 @@ fn old_page_keys_open_the_page_and_tab_that_hold_their_settings_now() {
 			"lookup": "Discovery > Lookup",
 			"dungeons": "Discovery > Lookup",
 			"rares": "Discovery > Rares",
-			"qualityoflife": "Quality of Life > Quests",
+			"qualityoflife": "Quality of Life > Vendors",
 		})
 	);
 }
@@ -362,7 +389,7 @@ fn page_keys_stay_english_on_a_translated_client_polestar_options_quests_gear_lo
 			],
 		),
 		addons: vec![Addon::files("Polestar", &MODS)],
-		script: "uistub.install()\nstub.login()\nPolestar.UI.LoadOptions()\nlocal O = Polestar.UI.Options".to_string()
+		script: "uistub.install()\nstub.login()\nPolestarDB.optionsLayout = \"classic\"\nPolestar.UI.LoadOptions()\nlocal O = Polestar.UI.Options".to_string()
 			+ r#"
 		local function at(cmd)
 			SlashCmdList.POLESTAR(cmd)
@@ -394,7 +421,7 @@ fn page_keys_stay_english_on_a_translated_client_polestar_options_quests_gear_lo
 			"options quests": "questing: Questen > Aufträge",
 			"options gear": "questing: Questen > Belohnungen & Ausrüstung",
 			"options lookup": "discovery: Entdecken > Nachschlagen",
-			"options qualityoflife": "qualityoflife: Komfort > Aufträge",
+			"options qualityoflife": "qualityoflife: Komfort > Vendors",
 			"options about": "about: Über > ",
 			"options targeting": "questing: Questen > Knöpfe",
 			"packs": "guidepacks: Community-Guides > ",
@@ -469,8 +496,9 @@ fn a_registered_page_may_give_its_own_key_which_opens_it_whatever_its_title_a_ke
 fn built_in_controls_write_settings_and_follow_changes_made_elsewhere() {
 	let out = run(r#"
 		UI.ShowOptions("guide")
-		-- The guide window's own settings are on Look > Guide window.
-		ctl("ui.compact"):Click()
+		-- The guide window's own settings are on Look > Guide window; its mode on the Layout tab's Mode cards.
+		O.Select("guidewindow", "Layout")
+		for c, w in pairs(O.view.cache) do if c.kind == "cards" and c.watch and c.watch["ui.compact"] then w.psCardBy.compact:Click() end end
 		local compact = Polestar.Get("ui.compact")
 		Polestar.Set("ui.showNotes", false)
 		local followed = ctl("ui.showNotes"):GetChecked()
@@ -562,7 +590,7 @@ fn search_finds_settings_by_label_and_help_across_pages_registered_ones_included
 	// Show arrow, every word of its label asked for, first; then the arrow's other rows by page (Keep the arrow when
 	// hidden on Look > Guide window).
 	assert!(in_order(&titles[..2], &["Guide  \u{b7}  Arrow & routes", "Guide window  \u{b7}  Window"]), "the best groups first: {titles:?}");
-	assert!(titles.contains(&"Map  \u{b7}  Guide & quests".to_string()) && titles.contains(&"Gamepad  \u{b7}  Key bindings".to_string()), "{titles:?}");
+	assert!(titles.contains(&"Map  \u{b7}  Guide & quests".to_string()) && titles.contains(&"Keybinds & Gamepad  \u{b7}  Key bindings".to_string()), "{titles:?}");
 	assert!(!titles.iter().any(|t| t.starts_with("Appearance")), "{titles:?}");
 	assert_eq!(out["arrow"]["title"], "Search");
 	assert_eq!(out["arrow"]["sub"], format!("{} settings match", out["arrow"]["count"]).as_str());
@@ -712,7 +740,7 @@ fn the_sidebar_page_list_never_reaches_the_version_line_it_scrolls_the_selected_
 			for _, b in ipairs(F.navButtons) do
 				if b:IsShown() then
 					if b:GetParent() ~= sf.Child then clipped = false end
-					if b.Bar:IsShown() then local _, _, _, _, y = b:GetPoint(1); activeTop, activeH = -y, b:GetHeight() end
+					if rawget(b, "Bar") and b.Bar:IsShown() then local _, _, _, _, y = b:GetPoint(1); activeTop, activeH = -y, b:GetHeight() end
 				end
 			end
 			return { floor = floor, foot = math.min(statusTop, chipTop), overflow = content > view, clipped = clipped,
@@ -1062,7 +1090,7 @@ fn discovery_dungeons_an_answer_per_dungeon_the_guides_have_steps_for_per_charac
 	let out = emitted(&RunAddon {
 		stubs: vec!["stub_ui.lua"],
 		addons: vec![Addon::files("Polestar", &["Core/Core.xml", "Theme/Theme.xml", "Dungeons/Dungeons.xml", "UI/UI.xml"])],
-		script: format!("uistub.install()\nPolestar.dungeonRoute = true\nuistub.guideDungeons = {{ [389] = true, [36] = true }}\nstub.login()\nPolestar.UI.LoadOptions()\n{HELPERS}\nlocal UI, O, E = Polestar.UI, Polestar.UI.Options, Polestar.Engine")
+		script: format!("uistub.install()\nPolestar.dungeonRoute = true\nuistub.guideDungeons = {{ [389] = true, [36] = true }}\nstub.login()\nPolestarDB.optionsLayout = \"classic\"\nPolestar.UI.LoadOptions()\n{HELPERS}\nlocal UI, O, E = Polestar.UI, Polestar.UI.Options, Polestar.Engine")
 			+ r#"
 		Polestar.Names.Instance = function(id) if id == 389 then return "Огненная пропасть" end end
 		Polestar.CharState().dungeons[90] = true
@@ -1130,7 +1158,7 @@ fn discovery_dungeons_with_no_guide_steps_for_any_dungeon_has_no_leveling_guides
 	let out = emitted(&RunAddon {
 		stubs: vec!["stub_ui.lua"],
 		addons: vec![Addon::files("Polestar", &["Core/Core.xml", "Theme/Theme.xml", "Dungeons/Dungeons.xml", "UI/UI.xml"])],
-		script: format!("uistub.install()\nstub.login()\nPolestar.UI.LoadOptions()\n{HELPERS}\nlocal UI, O = Polestar.UI, Polestar.UI.Options")
+		script: format!("uistub.install()\nstub.login()\nPolestarDB.optionsLayout = \"classic\"\nPolestar.UI.LoadOptions()\n{HELPERS}\nlocal UI, O = Polestar.UI, Polestar.UI.Options")
 			+ r#"
 		UI.ShowOptions("dungeons")
 		local c = O.Controls("discovery", "Dungeons")
@@ -1202,7 +1230,7 @@ fn held_back_no_dungeons_in_my_route_row_and_no_discovery_rows_whatever_is_saved
 	let out = emitted(&RunAddon {
 		stubs: vec!["stub_ui.lua"],
 		addons: vec![Addon::files("Polestar", &["Core/Core.xml", "Theme/Theme.xml", "Dungeons/Dungeons.xml", "UI/UI.xml"])],
-		script: format!("uistub.install()\nuistub.guideDungeons = {{ [389] = true, [36] = true }}\nstub.login()\nPolestar.UI.LoadOptions()\n{HELPERS}\nlocal UI, O = Polestar.UI, Polestar.UI.Options")
+		script: format!("uistub.install()\nuistub.guideDungeons = {{ [389] = true, [36] = true }}\nstub.login()\nPolestarDB.optionsLayout = \"classic\"\nPolestar.UI.LoadOptions()\n{HELPERS}\nlocal UI, O = Polestar.UI, Polestar.UI.Options")
 			+ r#"
 		Polestar.Set("behavior.dungeons", "run")
 		Polestar.CharState().dungeons[36] = true
@@ -1233,26 +1261,21 @@ fn held_back_no_dungeons_in_my_route_row_and_no_discovery_rows_whatever_is_saved
 	assert_eq!(out, json!({ "on": false, "automation": false, "dm": false, "rfc": false, "inRoute": 0, "asForAll": 0, "route": "run", "saved": { "36": true } }));
 }
 
-// The quest automation toggles show on Questing > Quests and on Quality of Life > Quests:
-// one setting, so a click on either page is what the other shows (Fitz, 2026-11-05).
+// The quest automation toggles live once on Questing > Quests (QoL > Quests duplicate tab retired).
 #[test]
 fn the_quest_automation_toggles_are_on_questing_and_quality_of_life_and_stay_in_step() {
 	let out = emitted(&RunAddon {
 		stubs: vec!["stub_ui.lua"],
 		addons: vec![Addon::files("Polestar", &MODS)],
-		script: "uistub.install()\nstub.login()\nPolestar.UI.LoadOptions()\nlocal UI, O = Polestar.UI, Polestar.UI.Options".to_string()
+		script: "uistub.install()\nstub.login()\nPolestarDB.optionsLayout = \"classic\"\nPolestar.UI.LoadOptions()\nlocal UI, O = Polestar.UI, Polestar.UI.Options".to_string()
 			+ r#"
 		Polestar.Set("behavior.autoAccept", true)
-		UI.ShowOptions("qualityoflife")
-		O.Select("qualityoflife", "Quests")
-		local qol = O.Controls("qualityoflife", "Quests")
-		local r = { qolHas = qol["behavior.autoAccept"] ~= nil and qol["behavior.autoTurnin"] ~= nil }
-		qol["behavior.autoAccept"]:Click()
-		r.after = Polestar.Get("behavior.autoAccept")
 		UI.ShowOptions("questing")
 		O.Select("questing", "Quests")
 		local q = O.Controls("questing", "Quests")
-		r.questingHas = q["behavior.autoAccept"] ~= nil and q["behavior.autoTurnin"] ~= nil
+		local r = { questingHas = q["behavior.autoAccept"] ~= nil and q["behavior.autoTurnin"] ~= nil }
+		q["behavior.autoAccept"]:Click()
+		r.after = Polestar.Get("behavior.autoAccept")
 		r.questingShows = q["behavior.autoAccept"].checked
 		UI.ShowOptions("guide")
 		O.Select("guide", "Automation")
@@ -1261,10 +1284,9 @@ fn the_quest_automation_toggles_are_on_questing_and_quality_of_life_and_stay_in_
 		..Default::default()
 	})
 	.remove(0);
-	assert_eq!(out["qolHas"], true, "Quality of Life > Quests has both toggles");
 	assert_eq!(out["questingHas"], true, "Questing > Quests has both toggles");
-	assert_eq!(out["after"], false, "the click on Quality of Life turned it off");
-	assert_eq!(out["questingShows"], false, "Questing shows the same setting");
+	assert_eq!(out["after"], false, "the click on Questing turned it off");
+	assert_eq!(out["questingShows"], false, "Questing shows the updated state");
 	assert_eq!(out["guideHas"], false, "no longer under Guide > Automation");
 }
 
@@ -1276,7 +1298,9 @@ fn run_mods(before: &str, script: &str) -> Value {
 		addons: vec![Addon::files("Polestar", &ALL)],
 		// The settings window's addon loads before the stub's fake Nav stands in, so its Look pages see the real
 		// modules, as in the game.
-		script: format!("Polestar.UI.LoadOptions()\nuistub.install()\nstub.login()\nlocal UI, O = Polestar.UI, Polestar.UI.Options\n{SEARCH_HELPERS}\n{script}"),
+		script: format!(
+			"Polestar.UI.LoadOptions()\nuistub.install()\nstub.login()\nPolestarDB.optionsLayout = \"classic\"\nlocal UI, O = Polestar.UI, Polestar.UI.Options\n{SEARCH_HELPERS}\n{script}"
+		),
 		..Default::default()
 	})
 	.remove(0)
@@ -1316,8 +1340,6 @@ fn quality_of_life_shows_the_conveniences_from_their_home_pages_as_the_same_sett
 			return out
 		end
 		local r = { missing = {
-			quests = missing("qualityoflife", "Quests", { "behavior.autoAccept", "qol.skipGossip", "qol.rewardAutoPick", "qol.rewardEquip", "qol.itemButton",
-				"qol.stepInteract" }),
 			game = missing("qualityoflife", "Game", { "qol.instantQuestText", "qol.fastLoot", "qol.hideErrors", "qol.hideQuestTracker" }),
 			travel = missing("qualityoflife", "Travel", { "qol.hearthButton", "nav.castPrompt", "nav.nearbyButton", "nav.nearbyMenu" }),
 			leveling = missing("qualityoflife", "Leveling", { "behavior.trainReminder" }),
@@ -1331,12 +1353,12 @@ fn quality_of_life_shows_the_conveniences_from_their_home_pages_as_the_same_sett
 		r.fastLoot = Polestar.Get("qol.fastLoot")
 		O.Select("questing", "Quests")
 		r.questingShows = O.Controls("questing", "Quests")["qol.fastLoot"].checked
-		local before = Polestar.Get("qol.itemButton")
-		O.Select("qualityoflife", "Quests")
-		O.Controls("qualityoflife", "Quests")["qol.itemButton"]:Click()
-		r.itemFlipped = Polestar.Get("qol.itemButton") ~= before
+		local before = Polestar.Get("qol.hearthButton")
+		O.Select("qualityoflife", "Travel")
+		O.Controls("qualityoflife", "Travel")["qol.hearthButton"]:Click()
+		r.itemFlipped = Polestar.Get("qol.hearthButton") ~= before
 		O.Select("questing", "Buttons")
-		r.buttonsShows = O.Controls("questing", "Buttons")["qol.itemButton"].checked == Polestar.Get("qol.itemButton")
+		r.buttonsShows = O.Controls("questing", "Buttons")["qol.hearthButton"].checked == Polestar.Get("qol.hearthButton")
 		emit(r)"#,
 	);
 	for (tab, v) in out["missing"].as_object().unwrap() {
@@ -1453,6 +1475,29 @@ fn search_for_ping_finds_ping_what_they_target_and_the_two_ping_bindings_first_a
 	assert_eq!(keys, ["Step button and ping", "Target and ping"], "\"keybind ping\": the two bindings lead: {:?}", ids("keybind ping"));
 }
 
+// The quest automation switches are "Auto-accept guide quests" and "Auto turn-in guide quests", as in Quick settings (#4858):
+// "accept", "turn in" and "auto" still find them, and so do their old names, "Accept guide quests" and "Turn in
+// guide quests".
+#[test]
+fn search_finds_auto_accept_quests_and_auto_turn_in_quests_by_their_words_and_their_old_names() {
+	let out = run_mods(
+		"",
+		r#"
+		local out = {}
+		for _, q in ipairs({ "accept", "turn in", "auto", "auto-accept", "auto turn-in", "accept guide quests", "turn in guide quests" }) do
+			out[q] = { top = top(q).key, keys = keys(q) }
+		end
+		emit(out)"#,
+	);
+	assert_eq!(out["accept"]["top"], "behavior.autoAccept", "{}", out["accept"]);
+	// "turn" is a filler word and "turn in" also names the arrow's turn and the turn-in markers, so it is found, not first.
+	assert!(includes(&out["turn in"]["keys"], "behavior.autoTurnin"), "{}", out["turn in"]);
+	assert!(includes(&out["auto"]["keys"], "behavior.autoAccept") && includes(&out["auto"]["keys"], "behavior.autoTurnin"), "{}", out["auto"]);
+	for (q, key) in [("auto-accept", "behavior.autoAccept"), ("auto turn-in", "behavior.autoTurnin"), ("accept guide quests", "behavior.autoAccept"), ("turn in guide quests", "behavior.autoTurnin")] {
+		assert_eq!(out[q]["top"], key, "{q}: {}", out[q]);
+	}
+}
+
 // #4274 and #4786: the searches players type find the shopping list's button ("mats", "materials", "shopping") and
 // how long a pause lasts ("pause timer", "how long pause", "auto resume").
 #[test]
@@ -1529,8 +1574,9 @@ const QUESTIONS: &[(&str, &str)] = &[
 	("how do I hide the arrow", "nav.arrow"),
 	("where is the arrow size", "nav.arrowScale"),
 	("why does it close quest windows", "behavior.closeSkipped"),
-	// Polestar has no one switch for every sound: each of its sound switches is an answer.
-	("can I turn off sounds", "nav.arrivalSound|behavior.whileHereSound|nav.alertSound|rares.sound|ui.classCardSound"),
+	// One switch for every sound Polestar plays (Setup > Sounds).
+	("can I turn off sounds", "ui.sounds"),
+	("how do I mute polestar", "ui.sounds"),
 	("how do I stop auto accepting quests?", "behavior.autoAccept"),
 	("how do I make the arrow bigger?", "nav.arrowScale"),
 	("how do I change the colour of the arrow", "nav.arrowColor"),
@@ -1801,7 +1847,7 @@ fn typing_in_the_search_box_opens_a_dropdown_under_it_with_the_best_settings_in_
 	assert_eq!(
 		out["first"],
 		json!({ "kind": "setting", "key": "maps.minimapButtonIcon", "label": "Minimap icon", "lit": false,
-			"text": format!("|c{hex}Minimap|r |c{hex}icon|r"), "where": "Buttons  \u{b7}  Launcher & minimap" }),
+			"text": format!("|c{hex}Minimap|r |c{hex}icon|r"), "where": "Buttons  \u{b7}  Launcher & minimap  \u{b7}  Floating & minimap" }),
 		"the label with the words it matches lit, over its page and tab"
 	);
 	assert_eq!(out["last"]["kind"], "all");
@@ -2038,7 +2084,7 @@ fn typing_a_page_tab_or_section_name_offers_it_over_the_settings_and_picking_it_
 			["page", format!("Go to page: {}", lit("Arrow")), "Look"],
 			["section", format!("Section: {}", lit("Arrow")), "Guide  \u{b7}  Arrow & routes"],
 			["section", format!("Section: {}", lit("Arrow")), "Arrow  \u{b7}  Look"],
-			["setting", format!("Show {}", lit("arrow")), "Guide  \u{b7}  Arrow & routes"]
+			["setting", format!("Show {}", lit("arrow")), "Guide  \u{b7}  Arrow & routes  \u{b7}  Arrow"]
 		]),
 		"the page first (its sidebar group under it), then its sections, then the settings, Show arrow (named whole) the first"
 	);
@@ -2047,7 +2093,7 @@ fn typing_a_page_tab_or_section_name_offers_it_over_the_settings_and_picking_it_
 	let s = &out["section"];
 	assert_eq!(json!([&s["page"], &s["tab"], &s["lit"]]), json!(["trackers", "Travel", true]), "its tab opens, the card's header lit");
 	assert_eq!(s["scroll"], s["want"], "the card scrolled to 40px under the top, as far as it goes");
-	assert_eq!(out["keys"], json!(["tab", format!("Tab: {} {}", lit("Key"), lit("bindings")), "Gamepad"]));
+	assert_eq!(out["keys"], json!(["tab", format!("Tab: {} {}", lit("Key"), lit("bindings")), "Keybinds & Gamepad"]));
 	assert_eq!(out["tab"], json!(["gamepad", "Key bindings"]));
 }
 
@@ -2122,7 +2168,7 @@ fn the_dropdown_on_a_german_client_lists_the_german_labels_with_the_typed_word_l
 		assert_eq!(
 			out[q],
 			json!({ "kind": "setting", "key": "qol.fastLoot", "label": "Schnelleres Automatisch-Plündern", "lit": false,
-				"text": format!("Schnelleres Automatisch-|c{hex}Plündern|r"), "where": "Komfort  \u{b7}  Spiel" }),
+				"text": format!("Schnelleres Automatisch-|c{hex}Plündern|r"), "where": "Komfort  \u{b7}  Spiel  \u{b7}  Spieloptionen" }),
 			"{q}"
 		);
 	}
@@ -2495,7 +2541,7 @@ fn new_settings_put_a_ring_on_their_row_and_one_on_their_page_until_opened_gone_
 		end
 		local function mark()
 			local b = navRow("Fake pins")
-			if not b.Changed:IsShown() then return false end
+			if not (rawget(b, "Changed") and b.Changed:IsShown()) then return false end
 			return tostring(b.Changed:GetTexture()):match("ring$") and "ring" or "dot"
 		end
 		local before = mark()
@@ -2536,7 +2582,7 @@ fn a_page_s_changed_dot_shows_a_setting_off_its_default_under_a_section_that_is_
 		r#"
 		local function dot()
 			for _, b in ipairs(PolestarOptions.navButtons) do
-				if b:IsShown() and b.Label:GetText() == "Fake pins" then return b.Changed:IsShown() end
+				if b:IsShown() and b.Label:GetText() == "Fake pins" then return rawget(b, "Changed") ~= nil and b.Changed:IsShown() end
 			end
 			return "no row"
 		end
@@ -2824,7 +2870,7 @@ fn a_row_s_help_is_its_tooltip_after_a_moment_with_the_reset_hint_and_a_search_r
 	assert_eq!(out["plain"], json!({ "title": "Size", "lines": ["How big the discs are."] }));
 	assert_eq!(out["left"], false, "the cursor left before the moment: no tooltip");
 	assert_eq!(out["changed"], json!(["How big the discs are.", "Right-click to reset."]));
-	assert_eq!(out["found"], json!(["How big the discs are.", "Right-click to reset.", "Fake pins  \u{b7}  Medallions  \u{b7}  Medallions"]));
+	assert_eq!(out["found"], json!(["How big the discs are.", "Right-click to reset.", "Fake pins  \u{b7}  Medallions"]));
 }
 
 // Fixed columns: right of the control zone (as wide as the widest control) a half has, left to right, a swatch, a
@@ -2960,6 +3006,7 @@ fn every_page_keeps_the_layout_rules_at_defaults() {
 		script: r#"Polestar.UI.LoadOptions()
 		uistub.install()
 		stub.login()
+		PolestarDB.optionsLayout = "classic"
 		local UI, O = Polestar.UI, Polestar.UI.Options
 		UI.ShowOptions("guide")
 		-- Sections kept to one row (or a switch-only card) on purpose: one home per setting and the pages ordered by
@@ -2973,7 +3020,16 @@ fn every_page_keeps_the_layout_rules_at_defaults() {
 			-- way went to the get steps.
 			["Profession guides"] = true,
 			-- Setup > General > Language (#3643): the one setting players look for under that name.
-			["Language"] = true }
+			["Language"] = true,
+			-- Guide window > Compact: Both modes' Party line, and Compact's own line (Then:), each a section of its
+			-- own beside Super compact's.
+			["Both modes"] = true,
+			["Compact"] = true,
+			-- Theme > Colour > Accent: the accent and Class colour, above the scheme's cards (the skins went to Skin).
+			["Accent"] = true }
+		-- Tabs whose rows are all off at defaults: Guide window > Compact, each mode's extras (the mode itself is picked
+		-- on the Layout tab's mode cards).
+		local ALL_OFF = { ["Guide window > Compact"] = true }
 		local bad, seen = {}, 0
 		for _, p in ipairs(O.Pages()) do
 			do
@@ -3019,7 +3075,7 @@ fn every_page_keeps_the_layout_rules_at_defaults() {
 						for _ in pairs(s and per[s] or {}) do lines = lines + 1 end
 						if s and lines < 2 and not cardsOnly[s] and p.key ~= "integrations" and not ONE_ROW[s.name] then bad[#bad + 1] = where .. ": section \"" .. tostring(s.name) .. "\" has " .. lines .. " row" end
 					end
-					if rows > 0 and on == 0 then bad[#bad + 1] = where .. ": every row is off at defaults" end
+					if rows > 0 and on == 0 and not ALL_OFF[where] then bad[#bad + 1] = where .. ": every row is off at defaults" end
 				end
 			end
 		end
@@ -3175,7 +3231,7 @@ fn general_s_language_row_lists_every_shipped_language_keeps_the_pick_and_asks_f
 		emit({ page = { c.page.name, c.page.key }, help = c.help, labels = labels, values = values, before = before, asked = asked, again = again,
 			dialog = dialog, shown = shown, reset = { PolestarLanguage == nil, Polestar.Language.Get() }, reloads = reloads })"#);
 	assert_eq!(out["page"], json!(["General", "language"]));
-	assert_eq!(out["values"], json!(["game", "enUS", "deDE", "esES", "esMX", "frFR", "koKR", "ptBR", "ruRU", "zhCN", "zhTW"]));
+	assert_eq!(out["values"], json!(["game", "enUS", "deDE", "esES", "esMX", "frFR", "koKR", "ptBR", "ruRU", "trTR", "zhCN", "zhTW"]));
 	assert_eq!(
 		out["labels"],
 		json!([
@@ -3188,6 +3244,7 @@ fn general_s_language_row_lists_every_shipped_language_keeps_the_pick_and_asks_f
 			"Korean",
 			"Portuguese (Brazil)",
 			"Russian",
+			"Turkish",
 			"Simplified Chinese",
 			"Traditional Chinese"
 		])

@@ -114,19 +114,35 @@ step Syndicate kills to the end of Honored
   kill 2243 optional                  -- Syndicate Sentry, level 36-37
   rep 349 Honored
 
-step A Simple Request, rogues 50+
+step A Simple Request, rogues 50+ (Alliance)
+  only Rogue,Alliance
+  when level>=50
+  zone Stormwind City
+  tip At level 50 your class trainer has another letter for you, starting a short chain at Ravenholdt Manor worth 360 reputation in all.
+  level 50
+  accept 8233 npc 918                 -- Osborne the Night Man, Stormwind
+
+step A Simple Request, rogues 50+ (Horde)
+  only Rogue,Horde
+  when level>=50
+  zone Orgrimmar
+  tip At level 50 your class trainer has another letter for you, starting a short chain at Ravenholdt Manor worth 360 reputation in all.
+  level 50
+  accept 8233 npc 3328                -- Ormok, Orgrimmar
+
+step Sealed Azure Bag: Ravenholdt Manor
   only Rogue
   when level>=50
-  tip At level 50 your class trainer has another letter for you, and Lord Jorach Ravenholdt a short chain: 360 reputation in all. The Sealed Azure Bag drops from Timbermaw Shamans in northern Azshara (about 1 in 27, or pick their pockets); the Encoded Fragments from Forest Oozes in Azshara (4 in 5). The Azure Key comes from Morphaz, an elite drake deep in the Temple of Atal'Hakkar: a five-player dungeon, group up.
-  level 52
-  zone Stormwind City
-  accept 8233 npc 918 only Alliance   -- Osborne the Night Man, Stormwind
-  zone Orgrimmar
-  accept 8233 npc 3328 only Horde     -- Ormok, Orgrimmar
   zone Alterac Mountains
   turnin 8233                         -- Lord Jorach Ravenholdt
   accept 8234
+
+step Azshara: Archmage Xylem
+  only Rogue
+  when level>=50
   zone Azshara
+  tip The Sealed Azure Bag drops from Timbermaw Shamans in northern Azshara (about 1 in 27, or pick their pockets); the Encoded Fragments drop from Forest Oozes in Azshara (4 in 5).
+  level 52
   collect 19775 quest 8234.1          -- Sealed Azure Bag: Timbermaw Shamans
   goto 28.1,50.1 "Sanath Lim-yo"      -- his teleport up to Xylem's tower
   turnin 8234                         -- Archmage Xylem
@@ -135,8 +151,18 @@ step A Simple Request, rogues 50+
   goto 28.1,50.1 "Sanath Lim-yo"
   turnin 8235
   accept 8236
+
+step Temple of Atal'Hakkar: the Azure Key
+  only Rogue
+  when level>=50
   zone Swamp of Sorrows
+  tip The Azure Key comes from Morphaz, an elite drake deep in the Temple of Atal'Hakkar: a five-player dungeon, group up.
+  level 52
   collect 20022 quest 8236.1 optional @70.2,45.2 -- Azure Key: Morphaz, Temple of Atal'Hakkar (group)
+
+step Return to Ravenholdt Manor
+  only Rogue
+  when level>=50
   zone Alterac Mountains
   turnin 8236 optional                -- Lord Jorach Ravenholdt: 150
 

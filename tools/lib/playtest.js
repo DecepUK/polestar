@@ -597,9 +597,15 @@ function playData(dir, diag) {
 // simulator takes the guide's optional `train` of each like any goal and then
 // plays the steps behind `when skill` they open (on its own it takes no
 // optional goal, so it never learns a profession).
+// `skills` ({ name, rank }): the player starts with these professions at that
+// rank, whether the guide teaches them or not — a character resuming a
+// profession, so the steps behind `when skill` play from the first step on.
+// The cap is the first band the rank fits (a miner at 50 is still capped at
+// 75 until the next training), and having the profession means it was chosen:
+// the guide's optional `train` of it is taken, as with `learn`.
 // `levelOffset` (a whole number): the player is that many levels ahead of the
 // guide's level (tools/lib/playtest-level.js).
-async function playtest({ dir, manifest, official = false, filter = null, classes = null, groups = 'skip', dungeons = null, dataDir = DATA, data = null, contextDir = OFFICIAL_DIR, contextDataDir = DATA, onResult = null, workers = null, honest = false, kb = undefined, learn = null, levelOffset = 0, openStartGates = false }) {
+async function playtest({ dir, manifest, official = false, filter = null, classes = null, groups = 'skip', dungeons = null, dataDir = DATA, data = null, contextDir = OFFICIAL_DIR, contextDataDir = DATA, onResult = null, workers = null, honest = false, kb = undefined, learn = null, skills = null, levelOffset = 0, openStartGates = false }) {
 	// Validate before loading data. The pool starts processes only when a play is queued.
 	const pool = honest ? null : new LuaPool({ size: workers ?? (process.env.POLESTAR_PLAY_WORKERS === undefined ? undefined : Number(process.env.POLESTAR_PLAY_WORKERS)) });
 	const dataDiag = new Diagnostics();
@@ -611,6 +617,17 @@ async function playtest({ dir, manifest, official = false, filter = null, classe
 		const prof = data.professionNamed(name);
 		if (!prof) dataDiag.error('--learn', 0, `profession "${name}" is not in the reference data (professions.json)`);
 		else skillLines.push(prof.id);
+	}
+	const started = [];
+	for (const s of skills || []) {
+		const prof = data.professionNamed(s.name);
+		if (!prof) {
+			dataDiag.error('--skill', 0, `profession "${s.name}" is not in the reference data (professions.json)`);
+		} else {
+			const cap = (prof.ranks || []).map((r) => r.max).find((m) => m >= s.rank) || 300;
+			started.push(`w.learnSkill(${prof.id}, ${luaValue(prof.name)}, ${s.rank}, ${cap})`);
+			if (!skillLines.includes(prof.id)) skillLines.push(prof.id);
+		}
 	}
 	if (dataDiag.hasErrors()) return { results: [], diag: dataDiag, played: 0 };
 	const learnt = skillLines.length ? [`PLAYTEST_LEARN = ${luaValue(Object.fromEntries(skillLines.map((id) => [id, true])))}`] : [];
@@ -678,6 +695,7 @@ async function playtest({ dir, manifest, official = false, filter = null, classe
 						...pre.carried.map((q) => `w.onQuest(${q}, {})`),
 						...pre.open.map((q) => `w.onQuest(${q}, ${luaValue(objectivesIn(g, q))})`),
 						...learnt,
+						...started,
 						// Each way of the guide's choice is played on its own (the simulated player picks PLAYTEST_WAY).
 						...(way ? [`PLAYTEST_WAY = ${luaValue(way)}`] : []),
 					].join('\n');
@@ -1262,7 +1280,26 @@ local function act(i, g, r)
 		-- The aura on the player, or gone for a goal with off.
 		w.setAura(r.spell, not r.off)
 	elseif t == "explore" then
-		local id = 900000 + i * 100 + g.index
+		-- The area the goal names in its source text: the engine counts only that area,
+		-- or an area named like that zone, explored there (Engine exploredAt, #6781), and
+		-- no longer the arrival (#6824). {area:N} is that AreaTable ID; {zone:N} is an area
+		-- the client names like map N; a goal naming neither takes any area.
+		local src = Polestar.GuideTexts and Polestar.GuideTexts.ExploreSource and Polestar.GuideTexts.ExploreSource(r)
+		src = type(src) == "string" and src or ""
+		local id = tonumber(src:match("{area:(%d+)}"))
+		if not id then
+			id = 900000 + i * 100 + g.index
+			local zone = tonumber(src:match("{zone:(%d+)}"))
+			local name = zone and Polestar.Compat.GetMapName(zone)
+			if name then
+				if not PLAYTEST_AREA_NAMES then
+					PLAYTEST_AREA_NAMES = {}
+					local base = C_Map.GetAreaInfo
+					C_Map.GetAreaInfo = function(areaID) return PLAYTEST_AREA_NAMES[areaID] or base(areaID) end
+				end
+				PLAYTEST_AREA_NAMES[id] = name
+			end
+		end
 		w.addArea(r.map, r.x - 1, r.y - 1, r.x + 1, r.y + 1, id)
 		w.moveTo(r.map, r.x, r.y, r.z)
 		w.explore(id)

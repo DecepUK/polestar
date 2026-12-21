@@ -71,6 +71,7 @@ step The relics of the Barrow Dens
   accept 98396 @54.5,75.0 only NightElf
   turnin 98341 only Skyborne            -- Avatar of Saeyleenan
   accept 98404 only Skyborne
+  task "Click the entrance statue for stealth before entering" @72.0,62.1 live optional
   collect 280502 quest 98396.1 @72.4,66.0 only NightElf -- Relic of the Fang
   collect 280679 quest 98396.2 @75.2,67.2 only NightElf -- Relic of the Claw
   collect 280680 quest 98396.3 @74.4,65.4 only NightElf -- Relic of the Silent Shadow
@@ -127,6 +128,7 @@ step The Stormrage Barrow Dens
   accept 98342 @54.5,75.0 only Tauren
   turnin 98341 only Skyborne            -- Avatar of Saeyleenan
   accept 98404 only Skyborne
+  task "Click the entrance statue for stealth before entering" @72.0,62.1 live optional
   collect 280502 quest 98342.1 @72.4,66.0 only Tauren -- Relic of the Fang
   collect 280679 quest 98342.2 @75.2,67.2 only Tauren -- Relic of the Claw
   collect 280680 quest 98342.3 @74.4,65.4 only Tauren -- Relic of the Silent Shadow

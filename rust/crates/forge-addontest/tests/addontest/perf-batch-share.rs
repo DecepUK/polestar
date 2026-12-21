@@ -55,7 +55,9 @@ local others, at = {}, {}
 for i, t in ipairs(T) do
 	if not DEAD[i] then others[#others + 1], at[#others + 1] = t, i end
 end
-emit({ cap = Path.manyCap, batch = many(T), others = many(others), at = at })
+local positive = many(T)
+T[2], T[5] = {x=9950,y=2200,z=1330}, {x=9898.6,y=985,z=1354.9}
+emit({ cap = Path.manyCap, positive = positive, batch = many(T), others = many(others), at = at })
 "#;
 
 #[test]
@@ -79,6 +81,7 @@ fn a_batch_whose_crossing_ends_no_walk_joins_still_prices_every_other_place_with
 	.next()
 	.unwrap_or(Value::Null);
 	let (batch, others) = (&out["batch"], &out["others"]);
+	assert!(out["positive"]["costs"].as_array().unwrap().iter().all(Value::is_number), "the crossing ends are now reachable: {out}");
 	let costs = &batch["costs"];
 	assert_eq!(batch["reason"], json!("nil"), "not a refusal: {out}");
 	let full = others["costs"].as_array().cloned().unwrap_or_default();

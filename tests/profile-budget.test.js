@@ -70,7 +70,7 @@ test('the release gate finds every timing test: each file using assert_timing! o
 	const listed = r.stdout.split('\n').filter(Boolean);
 	for (const want of [
 		'settings_perf::a_dragged_slider_repaints_once_a_frame_within_budget_and_lays_out_once_when_it_ends',
-		'settings_session::a_session_in_the_settings_window_stays_within_each_action_s_budget_and_a_round_keeps_nothing_more',
+		'settings_session::settings_session_action_timing',
 		'recorder_perf::',
 		'tests/perf.test.js',
 		'tests/codex-lookup.test.js',

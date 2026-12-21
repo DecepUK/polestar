@@ -1,0 +1,22 @@
+guide forever/collectibles/pets/minfernal
+title Minfernal
+category Collectibles
+folder Companion pets · Drops
+keywords Immolatus, Shatter Scar Vale, Felwood, infernal, rare, rare elite
+collects 284214
+levels 56-60
+zone Felwood
+
+# Minfernal from Immolatus in Felwood (new in Forever).
+# Sources: items.json (item 284214 drops from Immolatus 7137); npcs.json
+# (Immolatus, level 56 rare elite at Shatter Scar Vale 43.1,41.4, flanked by
+# level 52-54 elite Infernal Sentries 7136 and Infernal Bodyguards 7135);
+# Forever client 1.60.1.70888 (ItemXItemEffect / ItemEffect -> spell 1315451
+# Summon Minfernal, BattlePetSpecies 5174).
+# ASSUMED: Immolatus respawns about ten and a half hours after a kill (the
+# world database's Classic 37,800-second timer; Forever's respawn and drop
+# rate are not recorded yet). In-game check: respawn time and item binding.
+
+step Immolatus
+  tip Immolatus is a rare elite level 56 infernal in Shatter Scar Vale in central Felwood, flanked by level 52-54 elite Infernal Sentries and Infernal Bodyguards. Bring a friend or strong level 60 gear to clear the crater safely. In Classic data Immolatus takes hours to come back after a kill, so check Shatter Scar Vale whenever you pass through Felwood rather than camping.
+  collect 284214 "Minfernal" @43.1,41.4 -- Immolatus, Shatter Scar Vale

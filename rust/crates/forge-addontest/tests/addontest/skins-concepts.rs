@@ -78,9 +78,10 @@ local out = {{ id = {id:?}, notes = {{}}, runs = {{}} }}
 for _, l in ipairs(Polestar.DebugLog(800)) do
 	if tostring(l):find("(Polestar)", 1, true) then out.notes[#out.notes + 1] = tostring(l) end
 end
-local listed
-for _, c in ipairs(T.SkinChoices()) do if c.value == {id:?} then listed = c.addon end end
+local listed, group
+for _, c in ipairs(T.SkinChoices()) do if c.value == {id:?} then listed = c.addon; group = c.group end end
 out.listed = listed or false
+out.group = group or false
 Polestar.Set("ui.shown", true)
 eachVariant({id:?}, {{ {v} }}, function(variant)
 	local info = T.SkinInfo({id:?})
@@ -95,7 +96,9 @@ emit(out)
 		"stub.world.race, stub.world.raceName, stub.world.class, stub.world.className, stub.world.faction = \
 		 'Tauren', 'Tauren', 'HUNTER', 'Hunter', 'Horde'\nstub.world.level = 18\n{before}"
 	);
-	emitted(&RunAddon { stubs: vec!["stub_world.lua"], before, addons: vec![Addon::name("Polestar"), Addon::name("Polestar_Skins")], login: true, script, ..Default::default() }).remove(0)
+	// A character who has had Install: it neither opens over the skins' surfaces nor holds a heads-up card back.
+	let saved = vec![("Polestar".into(), "PolestarCharDB = { schema = 1, welcomeSeen = 1 }".into())];
+	emitted(&RunAddon { stubs: vec!["stub_world.lua"], before, addons: vec![Addon::name("Polestar"), Addon::name("Polestar_Skins")], login: true, saved, script }).remove(0)
 }
 
 fn loads_and_paints(out: &Value, skin: &str, variants: &[&str]) {
@@ -110,7 +113,8 @@ fn loads_and_paints(out: &Value, skin: &str, variants: &[&str]) {
 	// An empty Lua table is emitted as {} (no array to tell it by).
 	let notes = &out["notes"];
 	assert!(notes.as_array().is_some_and(Vec::is_empty) || notes.as_object().is_some_and(serde_json::Map::is_empty), "{skin}: refused or corrected: {notes}");
-	assert_eq!(out["listed"], "Polestar", "{skin}: in the skin picker as Polestar's");
+	assert_eq!(out["listed"], "Polestar", "{skin}: listed as Polestar's in the skin picker");
+	assert_eq!(out["group"], "legacy", "{skin}: grouped under Old looks in More looks");
 	let runs = out["runs"].as_array().unwrap();
 	assert_eq!(runs.len(), variants.len().max(1), "{skin}: every variant painted");
 	for r in runs {
@@ -306,8 +310,8 @@ out.back = at(1411, "Durotar")
 -- A heads-up card over the guide window: its card hook's small rose at the foot, none of the window's in the
 -- corner (under the card's badge and close box).
 local CT = Polestar.UI.ClassToast
-local q = CT.Candidates(stub.world.level, "any")
-out.card = q[1] and CT.Show(q[1]) and true or false
+out.card = CT.ShowCard({ head = "LEVEL 18 · DUNGEON", title = "Ragefire Chasm is open to you", giver = "4 quests to pick up",
+	icon = "Interface\\Icons\\INV_Misc_QuestionMark", iconColor = "dungeon", act = { label = "Pick up the quests" }, quiet = true }) and true or false
 stub.advance(1)
 local own = T.SkinKit.store(PolestarClassToast)
 local foot = own.overlay and T.SkinKit.store(own.overlay).rose
@@ -352,8 +356,9 @@ end)
 	assert_eq!(plain[0], plain[1], "Plain has one colour (no lights)");
 	let (forge, plain) = (&out["kept"]["forge"], &out["kept"]["plain"]);
 	assert_eq!((forge["ground"].as_i64(), forge["rim"].as_i64()), (Some(9), Some(8)), "the rounded window: a nine-slice ground and its eight-piece rim: {forge}");
-	assert_eq!((forge["glow:near"].as_i64(), forge["glow:far"].as_i64()), (Some(1), Some(1)), "Forge's two lights");
-	assert_eq!((plain["glow:near"].as_i64(), plain["glow:far"].as_i64()), (Some(0), Some(0)), "Plain has no lights");
+	// Each light is cut in three by the rounded corner: the corner's square, the row beside it and the rest (#5224).
+	assert_eq!((forge["light:near"].as_i64(), forge["light:far"].as_i64()), (Some(3), Some(3)), "Forge's two lights: {forge}");
+	assert_eq!((plain["light:near"].as_i64(), plain["light:far"].as_i64()), (Some(0), Some(0)), "Plain has no lights: {plain}");
 }
 
 // Lanterns paints a window at the window opacity, as the house does, and any other panel (a card, a popup that is
@@ -388,6 +393,36 @@ out.opacity = { window = groundAlpha(win), panel = groundAlpha(panel), own = mat
 	assert_eq!(o["window"], 0.5, "a window at the window opacity: {o}");
 	assert!(o["own"].as_f64().unwrap() > 0.5, "the panel token's own opacity: {o}");
 	assert_eq!(o["panel"], o["own"], "a panel in its own opacity, not the window's: {o}");
+}
+
+// #6430: Lanterns (and other skins built on base = "polestar") must not inherit the house skin's straight
+// 1px white top highlight (`psTopHi`) on primary pill buttons.
+#[test]
+fn lanterns_primary_button_hides_the_house_top_highlight() {
+	let addon = "Lanterns";
+	let out = run(
+		"lanterns",
+		&[],
+		"",
+		r#"
+local b = Polestar.Widgets.Button(UIParent, "Next", function() end, { primary = true })
+local function topHiShown()
+	local hi = rawget(b, "psTopHi")
+	return hi ~= nil and hi:IsShown() or false
+end
+out.onLanterns = topHiShown()
+Polestar.Set("ui.skin", "polestar")
+stub.advance(1)
+out.onPolestar = topHiShown()
+Polestar.Set("ui.skin", "lanterns")
+stub.advance(1)
+out.backOnLanterns = topHiShown()
+"#,
+	);
+	loads_and_paints(&out, addon, &[]);
+	assert_eq!(out["onLanterns"], false, "Lanterns primary button should not show house psTopHi");
+	assert_eq!(out["onPolestar"], true, "Polestar house primary button should show psTopHi");
+	assert_eq!(out["backOnLanterns"], false, "switching back to Lanterns should hide psTopHi");
 }
 
 #[test]

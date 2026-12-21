@@ -13,10 +13,8 @@ const FILES: [&str; 3] = ["Core/Core.xml", "Theme/Theme.xml", "UI/UI.xml"];
 const EPOCH: i64 = 1_791_000_000;
 const DAY: i64 = 86_400;
 
-// The class quest heads-up stays out of these (its own tests cover it). This build is 0.3.6, from its TOC
-// (`before`), so the version first seen at load is 0.3.6 too.
+// This build is 0.3.6, from its TOC (`before`), so the version first seen at load is 0.3.6 too.
 const HEAD: &str = r#"uistub.install()
-Polestar.UI.ClassToast.Check = function() return false end
 local U, UC, CT, GF = Polestar.Update, Polestar.UI.UpdateCard, Polestar.UI.ClassToast, Polestar.UI.GuideFrame
 local function card()
 	local f = CT.frame
@@ -290,7 +288,7 @@ fn whats_new_copies_the_release_notes_link_and_the_lines_update_brings_the_card_
 		emit({ command = card() ~= false })"#,
 		account("", ""),
 	);
-	assert_eq!(out[0], json!({ "title": "Polestar 0.3.7: what's new", "link": "https://github.com/fitzforge/polestar/releases/tag/v0.3.7", "card": true }));
+	assert_eq!(out[0], json!({ "title": "Polestar 0.3.7: what's new", "link": "https://github.com/Polestar-Guides/polestar/releases/tag/v0.3.7", "card": true }));
 	assert_eq!(out[1], json!({ "back": true }));
 	assert_eq!(out[2], json!({ "command": true }));
 }

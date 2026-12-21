@@ -7,6 +7,8 @@ use std::time::Instant;
 
 #[path = "ground_policy.rs"]
 mod ground_policy;
+#[path = "mesh_collision.rs"]
+mod mesh_collision;
 
 pub(super) const USAGE: &str = "usage: forge nav grid --out <dir> [--wow <dir>] [--continents 0,1] [--force] [--threads N] [--allow-incomplete]
                      [--product <name>] [--root <dir>] [--data <dir>] [--defs <dir>]
@@ -49,11 +51,17 @@ string literals (--literals base64 keeps base64). Three rules from Shortest Path
 ends from <root>/data/forever travel.json and spawnz.json, the travel chains' nodes in
 <root>/data/crossings.json, and the ends of the grid joins' ways), --ground cities (the default)
 the same in the capitals only (the ground outside them stays whole), --ground all keeps all of it;
-the other two are off until measured on the walking-map judges: --ledges on takes
-our grid's falls of 2 to 14.57 yd (the height a fall starts to hurt) into the cell beside a ledge
-as one-way arcs where his maps lack the walk down; --spawns on carries the heights of the NPC and
+--ledges on adds short one-way descents between dry, walkable surfaces on exposed terrain.
+The release repack enables this option. --spawns on carries the heights of the NPC and
 quest object spawns (<root>/data/forever spawnz.json, quests.json) that stand within a cell of
 another floor (the spawn field: a goal with no height beside one ends on its floor).
+
+usage: forge nav pack-mesh --mesh <dir> [--wow <dir>] [--maps 0,1,2991] [--layers <dir>] [--grid <dir>] [--out <dir>] [--pmsh-out <dir>] [--telemetry <json>] [--overrides <json>] [--tier v4|v5] [--merge] [--no-drops] [--date YYYY-MM-DD] [--threads N] [--root <dir>]
+
+Compiles verified 3D navigation meshes (.wrng) and Polestar's clean overlays (roads, hubs, zones,
+WMO subzones, lifts, curated overrides, safe drops, Tier-2 Pareto macro portal graph + ALT) into
+format-6 Polestar_Nav* Lua packs and optional .pmsh binary caches. Supply --wow for the
+release collision pass against the installed Forever client. Without it only mesh data is used.
 
 usage: forge nav check [--out <addon dir>] [--root <dir>]
 
@@ -99,11 +107,12 @@ fn main2() -> Result<(), Fail> {
 	match args.first().map(String::as_str) {
 		Some("prepare") => return super::navprep::main2(&args[1..]),
 		Some("pack") => return pack(&args[1..]),
+		Some("pack-mesh") => return pack_mesh(&args[1..]),
 		Some("check") => return check(&args[1..]),
 		Some("layers") => return layers(&args[1..]),
 		Some("grid") => {}
-		Some(x) => return Err(usage(format!("unknown command {x}: grid, prepare, pack, check or layers"))),
-		None => return Err(usage("a command is needed: grid, prepare, pack, check or layers")),
+		Some(x) => return Err(usage(format!("unknown command {x}: grid, prepare, pack, pack-mesh, check or layers"))),
+		None => return Err(usage("a command is needed: grid, prepare, pack, pack-mesh, check or layers")),
 	}
 	let mut o: std::collections::HashMap<String, String> = Default::default();
 	let mut force = false;
@@ -321,13 +330,90 @@ fn pack(args: &[String]) -> Result<(), Fail> {
 	Ok(())
 }
 
+fn pack_mesh(args: &[String]) -> Result<(), Fail> {
+	let mut o = std::collections::HashMap::<String, String>::new();
+	let mut merge = false;
+	let mut synthesize_drops = true;
+	let mut it = args.iter();
+	while let Some(a) = it.next() {
+		match a.as_str() {
+			"--merge" => merge = true,
+			"--no-drops" => synthesize_drops = false,
+			"--wow" | "--mesh" | "--maps" | "--layers" | "--grid" | "--out" | "--pmsh-out" | "--telemetry" | "--overrides" | "--tier" | "--date" | "--threads" | "--root" => {
+				let v = it.next().ok_or_else(|| usage(format!("{a} needs a value")))?;
+				o.insert(a.clone(), v.clone());
+			}
+			_ => return Err(usage(format!("unknown argument {a}"))),
+		}
+	}
+	let mesh_dir = PathBuf::from(o.get("--mesh").ok_or_else(|| usage("--mesh <dir> is required"))?);
+	let root = root_of(&o)?;
+	let maps: Vec<u32> = match o.get("--maps") {
+		None => forge_navmesh::cost::ALL_MAPS.to_vec(),
+		Some(v) => v
+			.split(',')
+			.map(|m| m.trim().parse::<u32>().ok().filter(|id| forge_navmesh::cost::ALL_MAPS.contains(id)))
+			.collect::<Option<_>>()
+			.ok_or_else(|| usage("--maps needs comma-separated continent ids among 0,1,2991"))?,
+	};
+	let tier = forge_navmesh::prune::PruneTier::parse(o.get("--tier").map(String::as_str))?;
+	let date = o.get("--date").cloned().unwrap_or_else(today);
+	let ok_date = date.len() == 10 && date.bytes().enumerate().all(|(n, b)| if n == 4 || n == 7 { b == b'-' } else { b.is_ascii_digit() });
+	if !ok_date {
+		return Err(usage("--date needs YYYY-MM-DD"));
+	}
+	if let Some(t) = o.get("--threads") {
+		let n: usize = t.parse().map_err(|_| usage(format!("--threads {t}: a number")))?;
+		let _ = rayon::ThreadPoolBuilder::new().num_threads(n).build_global();
+	}
+	let layers_dir = o.get("--layers").map(PathBuf::from).or_else(|| {
+		let d = root.join("data/local/nav-layers");
+		d.is_dir().then_some(d)
+	});
+	let grid_dir = o.get("--grid").map(PathBuf::from).or_else(|| {
+		std::env::var_os("POLESTAR_GRID").map(PathBuf::from).or_else(|| {
+			let d = root.join("data/local/nav4");
+			d.is_dir().then_some(d)
+		})
+	});
+	let raw_out = o.get("--out").map(PathBuf::from).unwrap_or_else(|| root.join("addon/Polestar_Nav"));
+	// If --out points at Polestar_Nav itself, emit there; if it's a container folder, keep Polestar_Nav* inside it.
+	let out_dir = if raw_out.file_name().is_some_and(|n| n == "Polestar_Nav") || raw_out.join("Polestar_Nav.toc").is_file() { raw_out } else { raw_out.join("Polestar_Nav") };
+	let pmsh_out = o.get("--pmsh-out").map(PathBuf::from);
+	let telemetry_path = o.get("--telemetry").map(PathBuf::from);
+	let overrides_path = o.get("--overrides").map(PathBuf::from);
+	let log = |m: &str| eprintln!("{m}");
+	let t0 = Instant::now();
+	let filter = |map, links: &[forge_navmesh::offmesh::OffMeshLink], reviewed| mesh_collision::check(&root, Path::new(&o["--wow"]), map, links, reviewed);
+	let summary = forge_navmesh::pack_mesh(&forge_navmesh::PackMeshOpts {
+		root: &root,
+		mesh_dir: &mesh_dir,
+		layers_dir: layers_dir.as_deref(),
+		grid_dir: grid_dir.as_deref(),
+		out_dir: &out_dir,
+		pmsh_out: pmsh_out.as_deref(),
+		telemetry_path: telemetry_path.as_deref(),
+		overrides_path: overrides_path.as_deref(),
+		maps: &maps,
+		tier,
+		merge,
+		synthesize_drops,
+		clearance: if o.contains_key("--wow") { Some(&filter) } else { None },
+		date: &date,
+		log: &log,
+	})?;
+	println!("nav pack-mesh: {} files, {:.2} MiB Lua in {} ({:.1} s)", summary.written_files.len(), summary.total_lua_bytes as f64 / (1024.0 * 1024.0), out_dir.display(), t0.elapsed().as_secs_f64());
+	Ok(())
+}
+
 fn check(args: &[String]) -> Result<(), Fail> {
 	let o = options(args, &["--out", "--root"])?;
-	let out = match o.get("--out") {
+	let raw_out = match o.get("--out") {
 		Some(d) => PathBuf::from(d),
 		None => root_of(&o)?.join("addon/Polestar_Nav"),
 	};
-	let problems = forge_nav::pack::check_pack(&out);
+	let out = if raw_out.join("PACK.json").is_file() || !raw_out.join("Polestar_Nav/PACK.json").is_file() { raw_out } else { raw_out.join("Polestar_Nav") };
+	let problems = if forge_navmesh::check::is_format_6_pack(&out) { forge_navmesh::check::check_pack(&out) } else { forge_nav::pack::check_pack(&out) };
 	for p in &problems {
 		eprintln!("forge nav check: {p}");
 	}
@@ -496,6 +582,7 @@ fn hubs_layer(args: &[String]) -> Result<(), Fail> {
 	let to_json = |v: &forge_guide::js::V| -> Result<serde_json::Value, String> { serde_json::from_str(&forge_guide::js::stringify(v, None)).map_err(|e| e.to_string()) };
 	let mut spawns = to_json(&forge_data::cmangos::load_spawn_heights(&sources, false)?.npc)?;
 	let mut templates = to_json(&forge_data::cmangos::load_creature_templates(&sources)?)?;
+	let moves_doc: serde_json::Value = serde_json::from_str(&forge_data::cmangos::load_moves(&sources)?).map_err(|e| format!("moves.3.json: {e}"))?;
 	let data = root.join("data/forever");
 	let read =
 		|f: &str| -> Result<serde_json::Value, String> { serde_json::from_slice(&std::fs::read(data.join(f)).map_err(|e| format!("{}: {e}", data.join(f).display()))?).map_err(|e| e.to_string()) };
@@ -521,6 +608,7 @@ fn hubs_layer(args: &[String]) -> Result<(), Fail> {
 	let out = forge_nav::hubs::build_hubs(&forge_nav::hubs::HubsIn {
 		spawns: &spawns,
 		templates: &templates,
+		moves: moves_doc.get("npc"),
 		faction_templates: &factions,
 		area_table: &areas,
 		area_at: &area_at,

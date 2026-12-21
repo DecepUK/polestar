@@ -49,11 +49,10 @@ why Cloth, Morrowgrain and the Teldrassil and Darkshore hubs: the quests pay mos
 
 step Raedon Duskstriker, the cloth quartermaster
   zone Darnassus
-  tip Raedon Duskstriker takes cloth for Darnassus; he stands in the Craftsmen's Terrace, in the north-east of Darnassus, by the tailors. Each first donation of 60 Wool, Silk, Mageweave and Runecloth pays 150 reputation once; after the Runecloth one, Additional Runecloth pays 50 for every 20 Runecloth, as often as you like. The Auction House in the Tradesmen's Terrace is the quickest source of cloth. In Classic, quests pay full reputation while they are at most 5 levels below you, so do Teldrassil (levels 1-12), Darkshore (11-20) and Ashenvale (18-30) while you level through them. After the donations come The True Masters in the Burning Steppes and Morrowgrain, a second repeatable turn-in; then the optional hubs, best rate first: Shadowglen (about 35 a minute at full value), Dolanaar (28), Auberdine (23). Every Darnassus gain also gives a quarter as much to Stormwind, Ironforge and the Gnomeregan Exiles, except quests in the level 1-10 start areas. Legacy Diplomat adds up to 10% to every gain.
+  tip Raedon Duskstriker takes cloth for Darnassus; he stands in the Craftsmen's Terrace, in the north-east of Darnassus, by the tailors. Each first donation of 60 Wool, Silk, Mageweave and Runecloth pays 150 reputation once; after the Runecloth one, Additional Runecloth pays 50 for every 20 Runecloth, as often as you like. The Auction House in the Tradesmen's Terrace is the quickest source of cloth. Forever pays low-level quests in full at any level, so Teldrassil, Darkshore and Ashenvale pay full reputation whenever you do them. After Wool come the optional hubs, best rate first: Shadowglen (about 35 a minute), Dolanaar (28) and Auberdine (23), then Silk, Mageweave and Runecloth, The True Masters in the Burning Steppes, Morrowgrain (a second repeatable turn-in), and Additional Runecloth to Exalted. Every Darnassus gain also gives a quarter as much to Stormwind, Ironforge and the Gnomeregan Exiles, except quests in the level 1-10 start areas. Legacy Diplomat adds up to 10% to every gain.
   level 12
   collect 2592 x60 nearest            -- Wool Cloth: furbolgs, satyrs and naga in Darkshore and Ashenvale
-  accept 7792
-  turnin 7792
+  turnin 7792 direct
 
 step Shadowglen
   label dn-shadowglen
@@ -258,28 +257,25 @@ step A Donation of Silk
   tip Silk Cloth drops from humanoids level 23 to 40: the satyrs and furbolgs of Ashenvale, the Thistlefur and Foulweald camps, the Grimtotem of Stonetalon.
   level 26
   collect 4306 x60 nearest
-  accept 7798
-  turnin 7798
+  turnin 7798 direct
 
 step A Donation of Mageweave
   zone Darnassus
   tip Mageweave Cloth drops from humanoids level 35 to 50: the Hatecrest naga and Gordunni ogres of Feralas, the Dunemaul ogres of Tanaris.
   level 40
   collect 4338 x60 nearest
-  accept 7799
-  turnin 7799
+  turnin 7799 direct
 
 step A Donation of Runecloth
   zone Darnassus
   tip Runecloth drops from humanoids level 50 and up: the Deadwood furbolgs of Felwood, the Winterfall furbolgs of Winterspring, the Scourge cultists of the Plaguelands. Keep any Runecloth past the first 60 for Additional Runecloth.
   level 50
   collect 14047 x60 nearest
-  accept 7800
-  turnin 7800
+  turnin 7800 direct
 
 step Morgan's Vigil: Dragonkin Menace
   zone Burning Steppes
-  tip Helendis Riverhorn at Morgan's Vigil, in the south-east of the Burning Steppes, starts The True Masters: 175 Darnassus reputation for two quests (level 54: in Classic 140 at 60), and the chain goes on to Stormwind Keep for 175 Stormwind. The Black Broodlings and the Black Drake live on the slopes north of the Vigil; the Black Dragonspawn and Black Wyrmkin west of it, in the middle of the zone.
+  tip Helendis Riverhorn at Morgan's Vigil, in the south-east of the Burning Steppes, starts The True Masters: 175 Darnassus reputation for two quests (in full at any level in Forever), and the chain goes on to Stormwind Keep for 175 Stormwind. The Black Broodlings and the Black Drake live on the slopes north of the Vigil; the Black Dragonspawn and Black Wyrmkin west of it, in the middle of the zone.
   level 55
   accept 4182                         -- Dragonkin Menace, +100
   kill 7047 x15 quest 4182.1          -- Black Broodling
@@ -336,7 +332,7 @@ step Cenarion Enclave
 step Darnassus: Morrowgrain Research
   when done dn-morrowgrain
   zone Darnassus
-  tip Jenal, beside Fandral in the Cenarion Enclave, takes the soil.
+  tip Arch Druid Fandral Staghelm stands upstairs in the Cenarion Enclave.
   accept 3781                         -- Morrowgrain Research, +10
 
 step Cenarion Enclave
@@ -347,7 +343,7 @@ step Cenarion Enclave
 step Darnassus: Morrowgrain Research
   when done dn-morrowgrain
   zone Darnassus
-  tip Each casing needs a seed packet and 2 Un'Goro Soil, only about one in three holds Morrowgrain (1 to 5), and the pouch works once every 10 minutes.
+  tip Mathrengyl stands upstairs in the druids' building of the Cenarion Enclave. Each casing needs a seed packet and 2 Un'Goro Soil, only about one in three holds Morrowgrain (1 to 5), and the pouch works once every 10 minutes.
   turnin 3781                         -- Mathrengyl Bearwalker
   accept 3785                         -- Morrowgrain Research, +100
   buy 11020 npc 4217                  -- Evergreen Pouch
@@ -365,7 +361,7 @@ step Morrowgrain to Darnassus
 
 step Additional Runecloth to Honored
   zone Darnassus
-  tip Additional Runecloth: 50 reputation for 20 Runecloth, as often as you like. After the four first donations a Human, Dwarf or Gnome stands at Friendly 700 of 6,000, so Honored is 5,300 away: 106 turn-ins, 2,120 Runecloth (Night Elves start 900 higher: 88 turn-ins; Skyborne start at Neutral 500, so 7,900 away: 158, two fewer after Exploring the Alliance). The True Masters and the Morrowgrain chain above take 8 turn-ins off, and every 10 Morrowgrain you hand in counts as one more; each hub you did takes 20 to 28 more off. More quests pay Darnassus, in full while they are no more than 5 levels below you: the rest of Darkshore (about 3,400 more), Astranaar in Ashenvale (about 3,900) and Feathermoon in Feralas (about 1,700). Every city gain also gives a quarter as much to the other three Alliance cities (not counted here). Hand in all your Runecloth at once.
+  tip Additional Runecloth: 50 reputation for 20 Runecloth, as often as you like. After the four first donations a Human, Dwarf or Gnome stands at Friendly 700 of 6,000, so Honored is 5,300 away: 106 turn-ins, 2,120 Runecloth (Night Elves start 900 higher: 88 turn-ins; Skyborne start at Neutral 500, so 7,900 away: 158, two fewer after Exploring the Alliance). The True Masters and the Morrowgrain chain above take 8 turn-ins off, and every 10 Morrowgrain you hand in counts as one more; each hub you did takes 20 to 28 more off. More quests pay Darnassus in full at any level in Forever: the rest of Darkshore (about 3,400 more), Astranaar in Ashenvale (about 3,900) and Feathermoon in Feralas (about 1,700). Every city gain also gives a quarter as much to the other three Alliance cities (not counted here). Hand in all your Runecloth at once.
   collect 14047 x20 optional nearest
   turnin 7801 direct optional
   rep 69 Honored

@@ -59,6 +59,13 @@ return {
 			w.close()
 			return n
 		end },
+		-- Paused outside, into a dungeon and back out alive: resumed by itself, or still paused with the switch off.
+		["pause.resumeOnLeave"] = { cleanup = function() w.inInstance = false; resumed() end, probe = function()
+			w.inInstance = false; resumed(); paused()
+			w.inInstance = true; stub.fire("PLAYER_ENTERING_WORLD", false, false); stub.runTimers()
+			w.inInstance = false; stub.fire("PLAYER_ENTERING_WORLD", false, false); stub.runTimers()
+			return Polestar.Paused() ~= nil
+		end },
 		-- Paused out here (#4786), afresh for each read: the hour, counted an hour at a time, in which Polestar
 		-- resumes; never: still paused after ten.
 		["pause.lasts"] = { cleanup = resumed, probe = function()

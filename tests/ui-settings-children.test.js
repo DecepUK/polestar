@@ -165,7 +165,7 @@ test('Alert for rares, While you\'re here, Show arrow, Plan travel routes and Mi
 	assert.deepEqual(out['behavior.whileHereTurnins'], ['behavior.whileHereTurninSeconds']);
 	assert.deepEqual(out['behavior.whileHereVendors'], ['behavior.whileHereSellSlots', 'behavior.whileHereRepairPercent']);
 	assert.deepEqual(out['nav.arrow'], ['nav.hideArrowWithGuide']);
-	assert.deepEqual(out['nav.travel'], ['nav.teleports', 'nav.detourCaption']);
+	assert.deepEqual(out['nav.travel'], ['nav.hearth', 'nav.teleports', 'nav.liminalScroll', 'nav.detourCaption']);
 	assert.deepEqual(out['nav.routeLines'], ['nav.lineStyle']);
 	assert.deepEqual(out['nav.tomtom'], ['nav.useTomTomArrow']);
 });
@@ -223,7 +223,7 @@ test('Grow upward, Step slide, Tabs, Target bar, Step tips and Progress bar open
 	assert.deepEqual(out['guideWindow.stepAnim'], ['guideWindow.animSpeed']);
 	assert.deepEqual(out['guideWindow.tabs'], ['guideWindow.tabHeight']);
 	assert.deepEqual(out['guideWindow.targetBar'], ['guideWindow.targetBarWidth', 'guideWindow.targetBarColor']);
-	assert.deepEqual(out['ui.showNotes'], ['guideWindow.noteSize', 'ui.notesOpen']);
+	assert.deepEqual(out['ui.showNotes'], ['guideWindow.noteSize', 'ui.notesOpen', 'ui.compactTip']);
 	assert.deepEqual(out['guideWindow.progress'], ['guideWindow.progressHeight', 'guideWindow.progressColor', 'guideWindow.progressPct']);
 });
 

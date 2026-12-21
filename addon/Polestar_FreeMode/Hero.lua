@@ -164,6 +164,7 @@ function H.Kit(frame)
 		local hot = K.Place(K.Tex("emblem-hot", "ARTWORK", 2), x, y, size)
 		hot:SetVertexColor(hr, hg, hb, 1)
 		hot:SetShown(house())
+		if W and W.SeasonalHat then e.Hat = W.SeasonalHat(frame, e, size) end
 		if beam and beam > 0 and house() then
 			local t = K.Tex("white", "BORDER", 3)
 			t:SetSize(1, beam)

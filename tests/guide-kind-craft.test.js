@@ -119,6 +119,62 @@ emit({ regions = { meter = shown("meter"), stretch = shown("stretch"), get = sho
 		'away from an Auction House the button leads the arrow there');
 });
 
+// Super compact: the skill is a plain line a pill gap over the goal, out of the card, as the journey's: its glyph and
+// name, the value and the cap at the right edge, and under them a bar the whole width. The card holds the get step
+// alone: the star a small badge over its top-left corner. The card is one ground (a pill on the pill bar); the
+// skill's line on none.
+test('super compact: the skill is a plain line with its bar right over the get step, which is the pill alone', () => {
+	const out = run('Polestar.Set("ui.minimal", true)', `
+local function size(fs) local _, s = fs:GetFont(); return s end
+local function pillOn(f) local pp = rawget(f, "psPill"); return pp and pp.ground.top:IsShown() and (pp.ground.psRound and "round" or "square") or false end
+local function bar()
+	GF.Layout(); stub.advance(1); GF.Layout()
+	local card, body, star = GF.parts.card, GF.parts.body, GF.mini.Menu
+	local meter, get = GF.RegionFrame("meter"), GF.RegionFrame("get")
+	local p, rel, rp, x = star:GetPoint(1)
+	local row = get.List[1]
+	local _, mrel, _, _, my = meter:GetPoint(1)
+	local _, _, _, _, cy = card:GetPoint(1)
+	local mp, _, mrp, mx = meter.Max:GetPoint(1)
+	local bp, _, _, bx, by = meter.Bar:GetPoint(1)
+	local m = GF.RegionModel("meter")
+	return { star = p .. " " .. (rel == card and "card" or "other") .. " " .. rp .. " " .. x,
+		line = { mrel == body, my - meter:GetHeight() - GF.PILL_GAP == cy, plain(meter.Name:GetText()), meter.Value:GetText(), meter.Max:GetText(), mp .. " " .. mrp .. " " .. mx },
+		bar = { bp, bx, by, meter.Bar:IsShown(), meter.Bar:GetWidth() == card:GetWidth() - 2 * bx, math.abs(meter.Bar.Fill:GetWidth() - meter.Bar:GetWidth() * m.frac) < 0.01 },
+		sizes = { size(meter.Value), size(meter.Max), size(row.psCountCol) },
+		card = pillOn(card), meter = pillOn(meter), get = pillOn(get) }
+end
+local res = {}
+res.slim = bar()
+Polestar.Set("ui.minimalPill", true)
+res.pill = bar()
+Polestar.Set("ui.minimal", false)
+GF.Layout(); stub.advance(1)
+local _, mrel = GF.RegionFrame("meter"):GetPoint(1)
+res.full = mrel == GF.parts.card
+emit(res)`);
+	for (const [name, bar] of [['slim', out.slim], ['pill', out.pill]]) {
+		assert.equal(bar.star, 'CENTER card TOPLEFT 3', `${name}: the star on the card's top-left corner`);
+		assert.deepEqual(bar.line, [true, true, 'Tailoring', '87', '/150', 'RIGHT TOPRIGHT -14'], `${name}: the skill's line out of the card, a pill gap over it, its numbers at the right edge`);
+		assert.deepEqual(bar.bar, ['TOPLEFT', 14, -24, true, true, true], `${name}: under it the bar the whole width, filled to the skill's progress`);
+		assert.equal(new Set(bar.sizes).size, 1, `${name}: the skill's numbers at the count's size (${bar.sizes})`);
+	}
+	assert.deepEqual([out.slim.card, out.slim.meter, out.slim.get], ['square', false, false], 'the slim bar: one square ground, the card\'s; the skill\'s line on none');
+	assert.deepEqual([out.pill.card, out.pill.meter, out.pill.get], ['round', false, false], 'the pill bar: one pill, the card\'s; the skill\'s line on none');
+	assert.equal(out.full, true, 'the full window: the skill line in the card again');
+});
+
+test('the Auction House way names the addon its price came from; a search of the player\'s own reads "at your last search"', () => {
+	const out = run(`TSM_API = { GetCustomPriceValue = function(_, s) if s == "i:2592" then return 10 end end }`, `${GET_ROWS}
+GF.Layout(); stub.advance(1)
+local tsm = getRows()[3].sub
+Polestar.Materials.NoteSearch(2592, { { price = 12, quantity = 500 } })
+E.RequestUpdate(); stub.advance(1); GF.Layout(); stub.advance(1)
+emit({ tsm = tsm, search = getRows()[3].sub, money = Polestar.MoneyText(197 * 10), own = Polestar.MoneyText(197 * 12) })`);
+	assert.equal(out.tsm, `197 more, about ${out.money} from TSM`);
+	assert.equal(out.search, `197 more, about ${out.own} at your last search`);
+});
+
 test('a way row\'s click picks it: the item takes that way, the arrow follows its goal, and the pick is kept', () => {
 	const out = run('', `${GET_ROWS}
 GF.Layout(); stub.advance(1)
@@ -1073,6 +1129,33 @@ emit({ text = plain(r.Text:GetText()), icon = r.Icon:GetTexture(), coord = r.Ico
 	assert.deepEqual(out.tip, { link: 'enchant:7418', spell: false, owner: true, shown: true });
 });
 
+test('an enchant craft row and its tooltip use the client spell name, with the authored name as a fallback', () => {
+	const { emitted: [out] } = runAddon({
+		before: 'GetLocale = function() return "zhCN" end',
+		stubs: ['stub_world.lua'],
+		addons: ['Polestar', { name: 'Polestar_zhCN', files: ['Interface.lua'] }],
+		script: script(`${ICONS}
+${ENCHANTER}
+local name = "附魔护腕 - 劣质耐力"
+C_Spell.GetSpellName = function(id) if id == 7418 then return name end end
+`, `${ROW_OF}
+at(4); GF.Layout(); stub.advance(1)
+local row = GF.RegionFrame("stretch").Row
+local tip = hover(row)
+local lines = {}
+for _, line in ipairs(GameTooltip.lines) do lines[#lines + 1] = plain(line) end
+local text = plain(row.Text:GetText())
+name = nil
+local fallback = E.KindModel("stretch", E.GetStepView(4), "profession").name
+emit({ text = text, lines = lines, link = tip.link, fallback = fallback })
+`, ENCHANTING, 'test/enchant'),
+	});
+	assert.match(out.text, /^制作附魔护腕 - 劣质耐力/);
+	assert.ok(out.lines.some((line) => line.startsWith('制作附魔护腕 - 劣质耐力')), 'the tooltip repeats the localized row');
+	assert.equal(out.link, 'enchant:7418');
+	assert.equal(out.fallback, 'Enchant Bracer - Inferior Stamina');
+});
+
 test('a recipe the client has no enchant: link for hovers as its spell\'s own tooltip', () => {
 	const out = enchant(`
 at(4); GF.Layout(); stub.advance(1)
@@ -1199,7 +1282,8 @@ GF.Layout(); stub.advance(1); GF.Layout()
 local head = GF.TitleRow()
 local window = Polestar.Theme.GuideParts().window
 local node = false
-for _, child in ipairs({ window:GetChildren() }) do
+-- The rail lives in the window's body (its scroll child, #3007).
+for _, child in ipairs({ (Polestar.Theme.GuideParts().body or window):GetChildren() }) do
 	for _, t in ipairs({ child:GetRegions() }) do
 		local _, rel = t:GetPoint(1)
 		if head and rel == head.Text and t:IsShown() then node = true end
@@ -1226,7 +1310,7 @@ at(3); GF.Layout(); stub.advance(1); GF.Layout()
 local row, head = GF.rows[1], GF.TitleRow()
 local window = Polestar.Theme.GuideParts().window
 local node = false
-for _, child in ipairs({ window:GetChildren() }) do
+for _, child in ipairs({ (Polestar.Theme.GuideParts().body or window):GetChildren() }) do
 	for _, t in ipairs({ child:GetRegions() }) do
 		local _, rel = t:GetPoint(1)
 		if rel == row.Text and t:IsShown() then node = true end
@@ -1240,4 +1324,219 @@ emit({ text = plain(row.Text:GetText()), person = GF.parts.person:IsShown(), hea
 		assert.match(text, /^Bolts/, `${name}: the step's one row says the step`);
 		assert.deepEqual(rest, { person: false, head: true, node: true, titleSize: true, meterOut: true, meterTop: -8 }, name);
 	}
+});
+
+test('a gathering-area material held in the bank or mail (#6049): the get step shows the banker or mailbox instead of the areas', () => {
+	const FISHING = `{ id = "test/fishbank", pack = "test", title = "Fishing + Cooking 1-300", minLevel = 1, maxLevel = 60, category = "Professions",
+		steps = {
+			{ title = "Fish 28 Raw Longjaw Mud Snapper", goals = {
+				{ t = "collect", item = 6289, itemName = "Raw Longjaw Mud Snapper", count = 28, gather = { rank = 130, skill = "Fishing", skillLine = 356 }, candidates = {
+					{ map = 1429, x = 44, y = 64, f = "e", lvl = { min = 1, max = 1 }, lap = 300, yield = 10, count = 7, area = "Lordamere Lake", poly = "40,60;48,60;48,68;40,68", stands = "42,62" },
+					{ map = 1429, x = 54, y = 64, f = "e", lvl = { min = 1, max = 1 }, lap = 300, yield = 9, count = 10, area = "Fenris Isle", poly = "50,60;58,60;58,68;50,68", stands = "52,62" },
+				} },
+				{ t = "auction", item = 6289, itemName = "Raw Longjaw Mud Snapper", count = 28 },
+			} },
+		} }`;
+	const out = run(`
+C.GetSkillRank = function(line) if line == 356 then return 130, 150 end end
+C.GetSkillLineName = function(line) return line == 356 and "Fishing" or nil end
+local itemName = C.GetItemName
+C.GetItemName = function(id) if id == 6289 then return "Raw Longjaw Mud Snapper" end return itemName(id) end
+Polestar.Materials.Nearest = function(kind)
+	if kind == "bank" then return { id = 8123, name = "Rickle Goldgrubber", map = 1429, x = 48, y = 42 } end
+	if kind == "mailbox" then return { id = 144118, name = "Mailbox", map = 1429, x = 49, y = 42 } end
+end
+w.bank[6289] = 28
+`, `${GET_ROWS}
+local function shownAreas()
+	local f, n = GF.RegionFrame("get"), 0
+	for _, r in ipairs(f and f.Areas or {}) do if r:IsShown() then n = n + 1 end end
+	return n, f and f.psSpawns and f.psSpawns:IsShown() or false
+end
+GF.Layout(); stub.advance(1)
+local view = E.GetStepView(E.GetStepIndex())
+local bankModel = E.KindModel("get", view, "profession")
+local bankRows = getRows()
+local bankAreas, bankSpawns = shownAreas()
+w.bank[6289] = 0
+stub.fire("BANKFRAME_OPENED"); stub.fire("BANKFRAME_CLOSED")
+function GetInboxNumItems() return 1 end
+function GetInboxHeaderInfo() return nil, nil, nil, 0, 0, 0, 0, 1 end
+function GetInboxItem(i, a) if i == 1 and a == 1 then return "Raw Longjaw Mud Snapper", 6289, nil, 28 end end
+stub.fire("MAIL_INBOX_UPDATE"); stub.advance(1); GF.Layout(); stub.advance(0.5)
+view = E.GetStepView(E.GetStepIndex())
+local mailModel = E.KindModel("get", view, "profession")
+local mailRows = getRows()
+local mailAreas, mailSpawns = shownAreas()
+function GetInboxNumItems() return 0 end
+stub.fire("MAIL_INBOX_UPDATE"); stub.advance(1); GF.Layout(); stub.advance(0.5)
+view = E.GetStepView(E.GetStepIndex())
+local emptyModel = E.KindModel("get", view, "profession")
+local emptyAreas = shownAreas()
+emit({
+	bank = { ways = bankModel.items[1].ways, rows = bankRows, areas = bankAreas, spawns = bankSpawns },
+	mail = { ways = mailModel.items[1].ways, rows = mailRows, areas = mailAreas, spawns = mailSpawns },
+	empty = { ways = #emptyModel.items[1].ways, areas = emptyAreas },
+})`, FISHING, 'test/fishbank');
+	assert.deepEqual(out.bank.ways, [{ way: 'bank', npc: 'Rickle Goldgrubber', map: 1429, goalIndex: 1, current: true }]);
+	assert.equal(out.bank.areas, 0, 'no fishing areas listed when held in bank');
+	assert.equal(out.bank.spawns, false, 'no node spawns row when held in bank');
+	assert.deepEqual(out.bank.rows, [{
+		text: 'Get Raw Longjaw Mud Snapper',
+		sub: 'Take it from your bank  ·  Rickle Goldgrubber  ·  Elwynn Forest',
+		way: 'bank',
+		on: false,
+		button: 'Guide me',
+	}]);
+	assert.deepEqual(out.mail.ways, [{ way: 'mail', map: 1429, goalIndex: 1, current: true }]);
+	assert.equal(out.mail.areas, 0, 'no fishing areas listed when held in mail');
+	assert.equal(out.mail.spawns, false, 'no node spawns row when held in mail');
+	assert.deepEqual(out.mail.rows, [{
+		text: 'Get Raw Longjaw Mud Snapper',
+		sub: 'Take it from your mail  ·  Elwynn Forest',
+		way: 'mail',
+		on: false,
+		button: 'Guide me',
+	}]);
+	assert.equal(out.empty.ways, 2, 'gather and buy choices return once bank and mail are empty');
+	assert.equal(out.empty.areas, 2, 'fishing areas return once bank and mail are empty');
+});
+
+test('a way row\'s separator dot stays with the word before it, so a wrapped line never starts with a dot', () => {
+	const out = run('', `${GET_ROWS}
+GF.Layout(); stub.advance(1)
+local f, text = GF.RegionFrame("get"), nil
+for _, r in ipairs(f.List) do if r:IsShown() and r.psWay and r.psWay.way == "gather" then text = r.Sub:GetText() end end
+emit({ text = text })`);
+	assert.ok(out.text.includes('·'), 'the farm line has its separators');
+	assert.ok(!/ ·/.test(out.text.replaceAll(' ', '#')), 'no ordinary space sits before a dot');
+});
+
+test('a mid-section catch-up material goal keeps its full count until its own craft stretch advances (#6292)', () => {
+	const CATCHUP = `{ id = "test/lw-catchup", pack = "test", title = "Leatherworking 1-300", minLevel = 1, maxLevel = 60, category = "Professions",
+		sections = { { skill = "Leatherworking", skillLine = 165, from = 150, to = 175 } },
+		steps = {
+			{ title = "Get 15 Heavy Hides", section = 1, when = { { k = "has", neg = true, item = 4236, n = 15 } },
+				goals = { { t = "auction", item = 4235, itemName = "Heavy Hide", count = 15 } } },
+			{ title = "Craft 15 Cured Heavy Hides", section = 1, when = { { k = "has", neg = true, item = 4236, n = 15 } },
+				goals = { { t = "craft", spell = 3818, spellName = "Cured Heavy Hide", item = 4236, itemName = "Cured Heavy Hide", count = 15,
+					reagents = { { item = 4235, count = 1 }, { item = 4289, count = 3 } } } } },
+			{ title = "Craft 15 Barbaric Shoulders until 165", section = 1,
+				goals = { { t = "craft", spell = 7151, spellName = "Barbaric Shoulders", skillLine = 165, untilSkill = 165, yellow = 165, grey = 185,
+					reagents = { { item = 4236, count = 1 } } } } },
+			{ title = "Get 10 Heavy Hides", section = 1, when = { { k = "has", neg = true, item = 4236, n = 10 } },
+				goals = { { t = "auction", item = 4235, itemName = "Heavy Hide", count = 10 } } },
+			{ title = "Buy 30 Salt", section = 1, when = { { k = "has", neg = true, item = 4236, n = 10 } },
+				goals = { { t = "buy", item = 4289, itemName = "Salt", count = 30 } } },
+			{ title = "Craft 10 Cured Heavy Hides", section = 1, when = { { k = "has", neg = true, item = 4236, n = 10 } },
+				goals = { { t = "craft", spell = 3818, spellName = "Cured Heavy Hide", item = 4236, itemName = "Cured Heavy Hide", count = 10,
+					reagents = { { item = 4235, count = 1 }, { item = 4289, count = 3 } } } } },
+			{ title = "Craft 10 Guardian Gloves until 175", section = 1,
+				goals = { { t = "craft", spell = 7156, spellName = "Guardian Gloves", skillLine = 165, untilSkill = 175, yellow = 175, grey = 195,
+					reagents = { { item = 4236, count = 1 } } } } },
+		} }`;
+	const out = run(`
+w.items = {}
+local skill = 165
+C.GetSkillRank = function(line) if line == 165 or line == "Leatherworking" then return skill, 225 end return nil end
+C.GetSkillLineName = function(line) return line == 165 and "Leatherworking" or nil end
+local itemName = C.GetItemName
+C.GetItemName = function(id)
+	return ({ [4235] = "Heavy Hide", [4236] = "Cured Heavy Hide", [4289] = "Salt" })[id] or itemName(id)
+end
+`, `
+local view = E.GetStepView(4)
+local getAt165 = E.KindModel("get", view, "profession")
+local shopAt165 = E.KindModel("shopping", view, "profession")
+local rowsAt165 = E.MaterialRows()[1]
+skill = 170
+stub.fire("SKILL_LINES_CHANGED"); stub.advance(0.5)
+view = E.GetStepView(4)
+local getAt170 = E.KindModel("get", view, "profession")
+emit({
+	hides165 = getAt165 and getAt165.items[1] and getAt165.items[1].need or 0,
+	shop165 = shopAt165 and shopAt165.rows or {},
+	rows165 = rowsAt165 and rowsAt165.items or {},
+	hides170 = getAt170 and getAt170.items[1] and getAt170.items[1].need or 0,
+})`, CATCHUP, 'test/lw-catchup');
+	assert.equal(out.hides165, 10, 'at 165, Get 10 Heavy Hides keeps its full 10 instead of subtracting Barbaric Shoulders');
+	assert.deepEqual(
+		out.shop165.map((r) => [r.item, r.need]).sort((a, b) => a[0] - b[0]),
+		[[4235, 10], [4289, 30]],
+		'shopping list asks for 10 Heavy Hides and 30 Salt at 165',
+	);
+	assert.deepEqual(
+		out.rows165.map((r) => [r.item, r.need]).sort((a, b) => a[0] - b[0]),
+		[[4235, 10]],
+		'Engine.MaterialRows asks for 10 Heavy Hides at 165 (MaterialRows tracks auction and gather materials)',
+	);
+	assert.equal(out.hides170, 5, 'at 170, halfway through Guardian Gloves drops need to 5');
+});
+
+test('a profession shopping list omits learned or read books even when their buy step was latched or skipped (#6513)', () => {
+	const FIRST_AID = `{ id = "test/first-aid", pack = "test", title = "First Aid 1-300", minLevel = 1, maxLevel = 60, category = "Professions",
+		sections = { { skill = "First Aid", skillLine = 129, from = 150, to = 225 } },
+		steps = {
+			{ title = "Buy Expert First Aid - Under Wraps", section = 1, when = { { k = "done", label = "read-expert-first-aid", neg = true } },
+				goals = { { t = "buy", item = 16084, itemName = "Expert First Aid - Under Wraps", count = 1, npc = 2805 } } },
+			{ title = "Read Expert First Aid - Under Wraps", section = 1, label = "read-expert-first-aid",
+				goals = { { t = "train", skill = "First Aid", skillLine = 129, rank = 3, rankMax = 225 } } },
+			{ title = "Buy Manual: Heavy Silk Bandage", section = 1, when = { { k = "knows", spell = 7929, neg = true } },
+				goals = { { t = "buy", item = 16112, itemName = "Manual: Heavy Silk Bandage", count = 1, npc = 2805 } } },
+			{ title = "Heavy Silk Bandages", section = 1,
+				goals = { { t = "craft", spell = 7929, spellName = "Heavy Silk Bandage", item = 6451, itemName = "Heavy Silk Bandage", skillLine = 129, untilSkill = 225 } } },
+		} }`;
+	const probe = (savedField) => run(`
+local rank, cap = 125, 150
+C.GetSkillRank = function(line) if line == 129 or line == "First Aid" then return rank, cap end return nil end
+C.GetSkillLineName = function(line) return line == 129 and "First Aid" or nil end
+C.IsSpellKnown = function() return false end
+C.IsPlayerSpell = function() return false end
+w.items = {}
+`, `
+local st = Polestar.CharState()
+st.${savedField}["test/first-aid"] = { [1] = true }
+rank, cap = 164, 225
+stub.fire("SKILL_LINES_CHANGED"); stub.advance(0.5)
+local shop = E.KindModel("shopping", E.GetStepView(4), "profession")
+local items = {}
+for _, r in ipairs(shop and shop.rows or {}) do items[#items + 1] = r.item end
+table.sort(items)
+emit({ items = items })`, FIRST_AID, 'test/first-aid');
+	assert.deepEqual(probe('when').items, [16112], 'latched when step omits item 16084 once read-expert-first-aid is done');
+	assert.deepEqual(probe('skipped').items, [16112], 'skipped step also omits item 16084 once read-expert-first-aid is done');
+});
+
+test('Engine.SkillBar and level-goal dwell treat secret UnitLevel/UnitXP values as unavailable', () => {
+	const LEVEL_GUIDE = `{ id = "test/level", pack = "test", title = "Level Test", minLevel = 1, maxLevel = 60,
+		steps = {
+			{ title = "Grind", goals = { { t = "level", level = 30, spots = { { map = 1429, x = 48, y = 42, r = 20 } } } } },
+		} }`;
+	const skillOut = run(`
+		local function boom() error("secret touched") end
+		local SECRET = setmetatable({}, { __add = boom, __sub = boom, __mul = boom, __div = boom, __eq = boom,
+			__lt = boom, __le = boom, __index = boom, __tostring = function() return "secret" end })
+		local baseIsSecret = issecretvalue
+		function issecretvalue(v) return rawequal(v, SECRET) or (baseIsSecret and baseIsSecret(v)) end
+		function UnitLevel() return SECRET end
+	`, `
+		local a = E.SkillBar()
+		emit({ gateLevel = a and a.gate and a.gate.level or false, errors = #Polestar.Errors() })
+	`);
+	assert.equal(skillOut.gateLevel, 20);
+	assert.equal(skillOut.errors, 0);
+
+	const dwellOut = run(`
+		local function boom() error("secret touched") end
+		local SECRET = setmetatable({}, { __add = boom, __sub = boom, __mul = boom, __div = boom, __eq = boom,
+			__lt = boom, __le = boom, __index = boom, __tostring = function() return "secret" end })
+		local baseIsSecret = issecretvalue
+		function issecretvalue(v) return rawequal(v, SECRET) or (baseIsSecret and baseIsSecret(v)) end
+		function UnitLevel() return SECRET end
+		function UnitXP() return SECRET end
+	`, `
+		stub.advance(1.5)
+		emit({ errors = #Polestar.Errors() })
+	`, LEVEL_GUIDE, 'test/level');
+	assert.equal(dwellOut.errors, 0);
 });

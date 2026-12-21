@@ -8,7 +8,7 @@ use std::collections::HashSet;
 use std::fs;
 use std::path::PathBuf;
 
-use forge_addontest::run::{addons_dir, toc_files};
+use forge_addontest::run::{addon_dir, nav_addons_dir, toc_files};
 use forge_addontest::{emitted, text, Addon, RunAddon};
 use regex::Regex;
 use serde_json::json;
@@ -16,24 +16,33 @@ use serde_json::json;
 const T: f64 = 1600.0 / 3.0;
 
 fn nav() -> PathBuf {
-	addons_dir().join("Polestar_Nav")
+	nav_addons_dir().join("Polestar_Nav")
 }
 
 // Where a map's part files are: its part addon (maps format 5: Polestar_Nav_EK, _Kalimdor) or Polestar_Nav/Nav.
 fn parts_dir(map: i32) -> (PathBuf, Option<&'static str>) {
-	match forge_nav::pack::part_of(map as u32).filter(|p| addons_dir().join(p).is_dir()) {
-		Some(p) => (addons_dir().join(p), Some(p)),
+	match forge_nav::pack::part_of(map as u32).filter(|p| nav_addons_dir().join(p).is_dir()) {
+		Some(p) => (nav_addons_dir().join(p), Some(p)),
 		None => (nav().join("Nav"), None),
 	}
 }
 
-// The cluster of a world point on `map` (its metadata file's frame), and the part file holding its graph.
+// The cluster (format <= 5) or 5x5 chunk (format 6) of a world point on `map`, and the part file holding it.
 fn part_of(map: i32, wx: f64, wy: f64) -> Option<String> {
 	let meta = fs::read_to_string(nav().join("Nav").join(format!("Nav{map}.lua"))).unwrap();
-	let num = |k: &str| -> i64 { Regex::new(&format!(r"\t{k} = (-?\d+),")).unwrap().captures(&meta).unwrap_or_else(|| panic!("no {k} in Nav{map}.lua"))[1].parse().unwrap() };
-	let k = ((wx / T).floor() as i64 - num("cx0")) * num("ny") + ((wy / T).floor() as i64 - num("cy0"));
+	let is_f6 = meta.contains("format = 6");
+	let needle = if is_f6 {
+		let fnum = |k: &str| -> f64 { Regex::new(&format!(r"\t{k} = (-?\d+(?:\.\d+)?),")).unwrap().captures(&meta).unwrap_or_else(|| panic!("no {k} in Nav{map}.lua"))[1].parse().unwrap() };
+		let tx = ((wy - fnum("origWy")) / (160.0 / 3.0)).floor() as i64;
+		let ty = ((wx - fnum("origWx")) / (160.0 / 3.0)).floor() as i64;
+		let ckey = (tx.div_euclid(5) + 32768) * 65536 + (ty.div_euclid(5) + 32768);
+		format!(".chunks[{ckey}] = ")
+	} else {
+		let num = |k: &str| -> i64 { Regex::new(&format!(r"\t{k} = (-?\d+),")).unwrap().captures(&meta).unwrap_or_else(|| panic!("no {k} in Nav{map}.lua"))[1].parse().unwrap() };
+		let k = ((wx / T).floor() as i64 - num("cx0")) * num("ny") + ((wy / T).floor() as i64 - num("cy0"));
+		format!(".graph[{}] = ", k + 1)
+	};
 	let re = Regex::new(&format!(r"^Nav{map}_\d+\.lua$")).unwrap();
-	let needle = format!(".graph[{}] = ", k + 1);
 	let dir = parts_dir(map).0;
 	let mut names: Vec<String> = fs::read_dir(&dir).unwrap().map(|e| e.unwrap().file_name().to_string_lossy().into_owned()).collect();
 	names.sort();
@@ -65,7 +74,7 @@ fn middle_part(map: i32) -> Option<String> {
 
 // An addon's files without `drop`, relative to its folder.
 fn without(addon: &str, drop: &str) -> Vec<String> {
-	let dir = addons_dir().join(addon);
+	let dir = addon_dir(addon);
 	toc_files(addon).unwrap().iter().filter(|f| f.file_name().map(|n| n.to_string_lossy() != drop).unwrap_or(true)).map(|f| f.strip_prefix(&dir).unwrap().to_string_lossy().into_owned()).collect()
 }
 

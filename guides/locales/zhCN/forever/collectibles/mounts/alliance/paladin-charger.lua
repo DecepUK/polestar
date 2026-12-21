@@ -89,8 +89,9 @@ return {
 	["Enriched Manna Biscuits: {npc:10857}, {area:3197}"] = "可口的魔法点心：{npc:10857}，{area:3197}",
 
 	-- Step 13: Merideth Carlson
-	-- {npc:2357} Merideth Carlson · {area:271} Southshore · {quest:7645} Manna-Enriched Horse Feed
-	["{npc:2357} breeds horses in {area:271}'s stable. She makes the {quest:7645} from the 20 biscuits and 50 gold, taken at the hand-in."] = "{npc:2357} 在 {area:271} 的马厩饲养马匹。她会用 20 块饼干和 50 金币制作 {quest:7645}，材料和金币会在交还任务时扣除。",
+	-- {npc:2357} Merideth Carlson · {area:271} Southshore · {quest:7645} Manna-Enriched Horse Feed · {npc:10857} Argent Quartermaster Lightspark · {area:3197} Chillwind Camp
+	-- plural, as words: Enriched Manna Biscuits = {item:13724} Enriched Manna Biscuit
+	["{npc:2357} breeds horses in {area:271}'s stable. She makes the {quest:7645} from the 20 Enriched Manna Biscuits (buy them from {npc:10857} at {area:3197} if you haven't yet) and 50 gold, taken at the hand-in."] = "{npc:2357}在{area:271}的马厩养马。她能用20块可口的魔法点心制作{quest:7645}，交任务时会收走点心和50金币。还没买点心的话，去{area:3197}找{npc:10857}购买。",
 
 	-- Step 14: Dire Maul: Tendris Warpwood
 	-- {area:2577} Dire Maul · {zone:1444} Feralas · {item:18249} Crescent Key · {npc:11489} Tendris Warpwood · {npc:11459} Ironbark Protector · {quest:7643} Ancient Equine Spirit · {item:18753} Arcanite Barding
@@ -103,6 +104,10 @@ return {
 	["Two diamonds"] = "两颗钻石",
 	-- {item:12800} Azerothian Diamond · {item:18335} Pristine Black Diamond · {npc:14695} Lord Blackwood
 	["An {item:12800} comes from Thorium veins and obsidian, about one vein in a hundred; a {item:18335} drops rarely from elites of level 59 and up (Revanchion and {npc:14695} about one kill in nine and one in a hundred). The Auction House is the usual source of both."] = "{item:12800}来自瑟银矿和黑曜石，约一百个矿点出一个；{item:18335}由59级及以上精英低概率掉落（雷瓦克安约九只出一个，{npc:14695}约一百只出一个）。这两种材料通常都从拍卖行购买。",
+	-- {item:12800} Azerothian Diamond
+	["{item:12800}: Trade District Auction House"] = "{item:12800}：贸易区拍卖行",
+	-- {item:18335} Pristine Black Diamond
+	["{item:18335}: Trade District Auction House"] = "{item:18335}：贸易区拍卖行",
 
 	-- Step 17: Lord Grayson Shadowbreaker
 	-- {item:18804} Lord Grayson's Satchel · {item:18746} Divination Scryer · {item:18792} Blessed Arcanite Barding
@@ -132,6 +137,7 @@ return {
 	-- ["{item:14047} drops from humanoids around level 50 and up; {item:8836} is an herb of the Plaguelands and {zone:1448}; Arcanite Bars are an {skill:171} transmute. The Auction House in {zone:1453}'s {object:2096} sells all three, and so do crafters."] = "{item:14047}由约50级及以上的人型生物掉落；{item:8836}是瘟疫之地和{zone:1448}的草药；奥金锭由{skill:171}转化而来。{zone:1453}{object:2096}的拍卖行三样都有售，工匠也会出售。",
 	-- ["{npc:11406} is in {zone:1455}'s {object:32362}. Bring 150 gold: the censer is yours for a donation."] = "{npc:11406}在{zone:1455}的{object:32362}。带上150金：捐献后香炉就归你了。",
 	-- ["{npc:1416} works in {zone:1453}'s {object:28027}."] = "{npc:1416}在{zone:1453}的{object:28027}工作。",
+	-- ["{npc:2357} breeds horses in {area:271}'s stable. She makes the {quest:7645} from the 20 biscuits and 50 gold, taken at the hand-in."] = "{npc:2357} 在 {area:271} 的马厩饲养马匹。她会用 20 块饼干和 50 金币制作 {quest:7645}，材料和金币会在交还任务时扣除。",
 	-- ["{npc:2357} breeds horses in {area:271}. She also wants 50 gold."] = "{npc:2357}在{area:271}养马。她还要50金。",
 	-- ["{object:2160} quartermasters sell the biscuits in fives once the {object:92525} is Friendly with you: {npc:10857} at {area:3197}, {npc:11536} at {area:2268}, {npc:10856} at the {area:813}."] = "与{object:92525}达到友善后，{object:2160}的军需官会以五个一组出售点心：{area:3197}的{npc:10857}、{area:2268}的{npc:11536}、{area:813}的{npc:10856}。",
 }

@@ -20,13 +20,13 @@
 ## Title-zhTW: Polestar 設定
 ## Notes-zhTW: Polestar 的一部分：設定視窗、外觀頁面及其預覽。開啟設定時載入。
 ## Author: Polestar
-## Version: 0.4.4.2
+## Version: 0.5.1
 ## Category: Polestar
 ## Group: Polestar
 ## LoadOnDemand: 1
 ## Dependencies: Polestar
 ## X-License: GPL-3.0-only
-## X-Website: https://github.com/fitzforge/polestar
+## X-Website: https://github.com/Polestar-Guides/polestar
 
 UI\Kit.lua
 UI\Controls.lua
@@ -42,9 +42,11 @@ Rares\Options.lua
 Talents\Options.lua
 Alts\Options.lua
 Quests\Options.lua
+Quests\GroupFinder.lua
 Gear\Options.lua
 Theme\SkinPicker.lua
 UI\Options.lua
+UI\Sounds.lua
 UI\SearchDropdown.lua
 UI\Presets.lua
 UI\Profiles.lua
@@ -53,6 +55,7 @@ UI\Looks\GuideWindow.lua
 Nav\ArrowOptions.lua
 Nav\PinsOptions.lua
 Maps\RouteOptions.lua
+Nav\WorldTrailOptions.lua
 QoL\ButtonsOptions.lua
 UI\Looks\Toasts.lua
 UI\Looks\Trackers.lua

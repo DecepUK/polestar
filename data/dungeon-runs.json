@@ -12,7 +12,8 @@
 						"quest": 155,
 						"goal": "turnin"
 					},
-					"note": "in the dungeon's own Sentinel Hill step, which also hands in 155 (166 and 214 need it)"
+					"note": "in the dungeon's own Sentinel Hill step, which also hands in 155 (166 and 214 need it)",
+					"gate": 20.3
 				},
 				{
 					"quest": 214,
@@ -21,7 +22,8 @@
 						"quest": 155,
 						"goal": "turnin"
 					},
-					"note": "in the dungeon's own Sentinel Hill step, which also hands in 155 (166 and 214 need it)"
+					"note": "in the dungeon's own Sentinel Hill step, which also hands in 155 (166 and 214 need it)",
+					"gate": 20.3
 				}
 			],
 			"run": {
@@ -45,7 +47,8 @@
 						"item": 2874
 					}
 				],
-				"guard": "turnedin 65; onquest 214,166"
+				"guard": "turnedin 65; onquest 214,166",
+				"gate": 20.3
 			},
 			"handins": [
 				{
@@ -68,12 +71,12 @@
 				}
 			],
 			"leftOut": {
+				"167": "Oh Brother...: Wilder Thistlenettle in the Dwarven District, as 2040",
 				"168": "four union cards from the mine's undead, slow drops",
-				"92753": "the end of Alba Fairmoon's chain after Sprite Jumpsprocket (92749-92752), not on the route",
 				"1654": "Paladin class chain",
 				"1806": "Paladin class chain",
 				"2040": "Underground Assault: Gnoarn (Ironforge) and Shoni (Stormwind Dwarven District): with 167 it cost +2.0 km and +5 hub visits in the flow audit, over the requirement A budget",
-				"167": "Oh Brother...: Wilder Thistlenettle in the Dwarven District, as 2040"
+				"92753": "the end of Alba Fairmoon's chain after Sprite Jumpsprocket (92749-92752), not on the route"
 			},
 			"runStop": [
 				166,
@@ -103,7 +106,8 @@
 						"quest": 373,
 						"goal": "turnin"
 					},
-					"note": "needs the Deadmines' Unsent Letter"
+					"note": "needs the Deadmines' Unsent Letter",
+					"gate": 18
 				},
 				{
 					"quest": 377,
@@ -111,7 +115,8 @@
 						"guide": "forever/alliance/04-redridge-mountains",
 						"quest": 175,
 						"goal": "accept"
-					}
+					},
+					"gate": 22
 				},
 				{
 					"quest": 387,
@@ -119,7 +124,8 @@
 						"guide": "forever/alliance/06-wetlands",
 						"quest": 98219,
 						"goal": "accept"
-					}
+					},
+					"gate": 26.1
 				},
 				{
 					"quest": 391,
@@ -128,7 +134,8 @@
 						"quest": 98219,
 						"goal": "accept"
 					},
-					"when": "onquest 389"
+					"when": "onquest 389",
+					"gate": 26.1
 				}
 			],
 			"run": {
@@ -140,7 +147,7 @@
 				"entrance": {
 					"map": 1453,
 					"x": 50.8,
-					"y": 67.0,
+					"y": 67,
 					"frame": "live",
 					"source": "players' recordings: the most-used way in, 88 of the 235 entries on Stormwind's map, about 5 yd from Warden Thelwater; the old 52.4,70.0 was read in the Era frame, some 210 yd away"
 				},
@@ -149,7 +156,8 @@
 					377,
 					391
 				],
-				"guard": "onquest 387,377,391"
+				"guard": "onquest 387,377,391",
+				"gate": 26.1
 			},
 			"handins": [
 				{
@@ -182,8 +190,8 @@
 				}
 			],
 			"leftOut": {
-				"386": "Guard Berton in Lakeshire: the route doesn't pass Lakeshire after the run",
 				"378": "Motley Garmason's chain at Dun Modr",
+				"386": "Guard Berton in Lakeshire: the route doesn't pass Lakeshire after the run",
 				"388": "The Color of Blood: Nikova Raskol in Old Town, a second Old Town visit after the run (avoidable hub revisit +1 in the flow audit)"
 			},
 			"runStop": [
@@ -205,7 +213,8 @@
 						"goal": "turnin"
 					},
 					"when": "turnedin 865",
-					"note": "each Raptor Horns hand-in stop"
+					"note": "each Raptor Horns hand-in stop",
+					"gate": 16
 				},
 				{
 					"quest": 1491,
@@ -214,7 +223,8 @@
 						"quest": 896,
 						"goal": "turnin"
 					},
-					"note": "catch-up, Ratchet after Orgrimmar"
+					"note": "catch-up, Ratchet after Orgrimmar",
+					"gate": 18
 				},
 				{
 					"quest": 959,
@@ -223,7 +233,8 @@
 						"quest": 896,
 						"goal": "turnin"
 					},
-					"note": "Ratchet after Orgrimmar (~20): level 18, 3+ levels over earlier"
+					"note": "Ratchet after Orgrimmar (~20): level 18, 3+ levels over earlier",
+					"gate": 18
 				}
 			],
 			"run": {
@@ -235,8 +246,10 @@
 				},
 				"entrance": {
 					"map": 1413,
-					"x": 46.0,
-					"y": 36.5
+					"x": 46.6,
+					"y": 35.7,
+					"frame": "live",
+					"source": "players' recordings (#3866): 387 recorded entries under Lushwater Oasis, floor z 87"
 				},
 				"objectives": [
 					1486,
@@ -248,7 +261,8 @@
 					1486,
 					959
 				],
-				"guard": "onquest 1486,1487,1491,959"
+				"guard": "onquest 1486,1487,1491,959",
+				"gate": 20.5
 			},
 			"handins": [
 				{
@@ -277,8 +291,8 @@
 				}
 			],
 			"leftOut": {
-				"962": "Serpentbloom starts in Thunder Bluff, not on the route before the run",
 				"914": "Leaders of the Fang: Hamuul and Nara in Thunder Bluff (1489, 1490)",
+				"962": "Serpentbloom starts in Thunder Bluff, not on the route before the run",
 				"6981": "The Glowing Shard: Sputtervalve in Ratchet, then Falla Sagewind; a Crossroads-Ratchet hop cost ~1.4 km, two flights and a hub visit (requirement A); named in the run tip"
 			},
 			"runStop": [
@@ -301,7 +315,8 @@
 						"quest": 6563,
 						"goal": "accept"
 					},
-					"note": "first Zoram'gar stop"
+					"note": "first Zoram'gar stop",
+					"gate": 25.2
 				}
 			],
 			"run": {
@@ -329,7 +344,8 @@
 						"item": 16790
 					}
 				],
-				"guard": "onquest 6921"
+				"guard": "onquest 6921",
+				"gate": 25.2
 			},
 			"handins": [
 				{
@@ -360,9 +376,9 @@
 				}
 			],
 			"leftOut": {
-				"6565": "Allegiance to the Old Gods part 2: a second run",
 				"1740": "Warlock class quest",
-				"6561": "Blackfathom Villainy: Argent Guard Thaelrid gives it inside (no place in our data: an accept there fails the playtest's place check and the honest R2), and Bashana Runetotem takes it on the Elder Rise, off the route's Thunder Bluff stop; named in the run tip"
+				"6561": "Blackfathom Villainy: Argent Guard Thaelrid gives it inside (no place in our data: an accept there fails the playtest's place check and the honest R2), and Bashana Runetotem takes it on the Elder Rise, off the route's Thunder Bluff stop; named in the run tip",
+				"6565": "Allegiance to the Old Gods part 2: a second run"
 			},
 			"runStop": [],
 			"budget": {
@@ -386,12 +402,13 @@
 				"entrance": {
 					"map": 1454,
 					"x": 52.6,
-					"y": 49.0
+					"y": 49
 				},
 				"objectives": [
 					5761
 				],
-				"guard": "onquest 5761"
+				"guard": "onquest 5761",
+				"gate": 14.1
 			},
 			"handins": [
 				{
@@ -401,10 +418,10 @@
 				}
 			],
 			"leftOut": {
-				"5726": "Hidden Enemies (5726-5730): Thrall's Lieutenant's Insignia from Skull Rock's cultists, then three walks between Thrall and Neeru Fireblade",
-				"5725": "The Power to Destroy...: Varimathras in the Royal Quarter, off this guide's Apothecarium stop; the route's next Undercity stop is at ~25",
 				"5722": "Searching for the Lost Satchel (with 5724): Rahauro in Thunder Bluff, first on the route at 27",
-				"5723": "Testing an Enemy's Strength: Rahauro in Thunder Bluff, first on the route at 27"
+				"5723": "Testing an Enemy's Strength: Rahauro in Thunder Bluff, first on the route at 27",
+				"5725": "The Power to Destroy...: Varimathras in the Royal Quarter, off this guide's Apothecarium stop; the route's next Undercity stop is at ~25",
+				"5726": "Hidden Enemies (5726-5730): Thrall's Lieutenant's Insignia from Skull Rock's cultists, then three walks between Thrall and Neeru Fireblade"
 			},
 			"budget": {
 				"flow": "off -> on (flow audit, Warrior every start, dynamic 037, straight lines): 03-silverpine-forest +0.2 km (Orgrimmar: the Cleft of Shadow), +2.8 min, hub visits +0; passed givers hub +0.2 (Neeru at 12 on the first Orgrimmar stop: level 16 is 3+ over there, the level rule wins); other guides only level-lead effects; solo route identical (65/65)"
@@ -443,7 +460,8 @@
 						"item": 275521
 					}
 				],
-				"guard": "onquest 92421"
+				"guard": "onquest 92421",
+				"gate": 18.2
 			},
 			"handins": [
 				{
@@ -505,7 +523,8 @@
 						"quest": 516,
 						"goal": "accept"
 					},
-					"note": "the Sepulcher at ~22.8 (level 25, 2.2 over); the flow audit flagged Hadrec as a passed giver there (5/5 branches) without it"
+					"note": "the Sepulcher at ~22.8 (level 25, 2.2 over); the flow audit flagged Hadrec as a passed giver there (5/5 branches) without it",
+					"gate": 21
 				}
 			],
 			"runStop": [
@@ -534,7 +553,8 @@
 						"npc": 4444
 					}
 				],
-				"guard": "onquest 1098,1014"
+				"guard": "onquest 1098,1014",
+				"gate": 23
 			},
 			"handins": [
 				{
@@ -562,7 +582,8 @@
 						"quest": 986,
 						"goal": "turnin"
 					},
-					"note": "Auberdine after the Grove (~21.8); The Corruption Abroad (3765) is only a breadcrumb: players take 1275 without it (recordings: offered to characters with 3765 still in the log)"
+					"note": "Auberdine after the Grove (~21.8); The Corruption Abroad (3765) is only a breadcrumb: players take 1275 without it (recordings: offered to characters with 3765 still in the log)",
+					"gate": 21
 				}
 			],
 			"run": {
@@ -580,7 +601,8 @@
 				"objectives": [
 					1275
 				],
-				"guard": "onquest 1275"
+				"guard": "onquest 1275",
+				"gate": 25.2
 			},
 			"handins": [
 				{
@@ -616,7 +638,8 @@
 						"goal": "accept"
 					},
 					"when": "turnedin 484",
-					"note": "the first Menethil stop (~27.5)"
+					"note": "the first Menethil stop (~27.5)",
+					"gate": 27
 				},
 				{
 					"quest": 95646,
@@ -625,7 +648,8 @@
 						"quest": 275,
 						"goal": "turnin"
 					},
-					"note": "Rethiel, when Blisters on the Land is handed in (~28.3); level 31, 2.7 over"
+					"note": "Rethiel, when Blisters on the Land is handed in (~28.3); level 31, 2.7 over",
+					"gate": 28.1
 				}
 			],
 			"run": {
@@ -637,10 +661,10 @@
 				},
 				"entrance": {
 					"map": 1437,
-					"x": 48.0,
-					"y": 56.5,
+					"x": 50.7,
+					"y": 61.1,
 					"frame": "live",
-					"source": "players' recordings: 161 of 177 entries"
+					"source": "players' recordings: 119 people entered at a median of 50.72,61.12, door floor z 140 above Thelgen Rock"
 				},
 				"objectives": [
 					98815,
@@ -652,7 +676,8 @@
 						"item": 270865
 					}
 				],
-				"guard": "onquest 98815,95646"
+				"guard": "onquest 98815,95646",
+				"gate": 28.1
 			},
 			"handins": [
 				{
@@ -709,10 +734,10 @@
 			],
 			"leftOut": {
 				"95647": "Lost in the Thicket Things: Caitlin Grassman, level 31, 3+ levels over on the first Menethil stop",
-				"95809": "Heartwoven: from Ardin inside, after 95647",
 				"95737": "Seeking Caitlin: Llana in Astranaar, after the Wetlands",
 				"95772": "Songblade Search: Dorin Songblade in Redridge, level 31, 3+ over on the Redridge stops",
-				"95795": "Fallen in the Fen: for Dorin Songblade in Redridge, off the route after the run"
+				"95795": "Fallen in the Fen: for Dorin Songblade in Redridge, off the route after the run",
+				"95809": "Heartwoven: from Ardin inside, after 95647"
 			},
 			"budget": {
 				"flow": "06-wetlands +0.5 km, +4.5 min, hub visits +0; 30-40/01-hillsbrad-foothills +0.6 km (Rethiel, Whelgar), backtracks +1, avoidable 0; 06-ashenvale passed givers +1 (Halloran's 98815 at 24.85: 3.2 over, the level rule wins). Whelgar on the walk west and Magellas on the Ironforge stops came after this measurement: re-measure"
@@ -761,7 +786,8 @@
 				"insideQuests": [
 					96395
 				],
-				"guard": "onquest 96403,96394,96393"
+				"guard": "onquest 96403,96394,96393",
+				"gate": 14.7
 			},
 			"handins": [
 				{
@@ -804,7 +830,8 @@
 						"quest": 92432,
 						"goal": "turnin"
 					},
-					"note": "the Image of Archmage Modera, where An Alarming Request is handed in (~37)"
+					"note": "the Image of Archmage Modera, where An Alarming Request is handed in (~37)",
+					"gate": 31.7
 				},
 				{
 					"quest": 92458,
@@ -813,7 +840,8 @@
 						"quest": 92432,
 						"goal": "turnin"
 					},
-					"note": "the same; Heart of Disruption brings the Dalaran Sewer Key"
+					"note": "the same; Heart of Disruption brings the Dalaran Sewer Key",
+					"gate": 31.7
 				}
 			],
 			"run": {
@@ -834,7 +862,8 @@
 					92457,
 					92458
 				],
-				"guard": "onquest 92457,92458"
+				"guard": "onquest 92457,92458",
+				"gate": 31.7
 			},
 			"handins": [
 				{
@@ -851,8 +880,8 @@
 			],
 			"leftOut": {
 				"92456": "A Green Sample: Shylamiir in Stormwind, whose next visit (40-43) comes after Dalaran",
-				"92489": "Power Overwhelming: High Sorcerer Andromath in Stormwind, after Dalaran (40-43)",
 				"92459": "Friend of the Kirin Tor: 270 XP for a walk to Archmage Celindra",
+				"92489": "Power Overwhelming: High Sorcerer Andromath in Stormwind, after Dalaran (40-43)",
 				"96603": "Unstable Magic: level 60"
 			},
 			"budget": {
@@ -870,7 +899,8 @@
 						"quest": 2864,
 						"goal": "turnin"
 					},
-					"note": "Tran'rek, Gadgetzan's first stop (~45), where Tran'rek (2864) is handed in"
+					"note": "Tran'rek, Gadgetzan's first stop (~45), where Tran'rek (2864) is handed in",
+					"gate": 45.5
 				},
 				{
 					"quest": 2768,
@@ -879,7 +909,8 @@
 						"quest": 2864,
 						"goal": "turnin"
 					},
-					"note": "Chief Engineer Bilgewhizzle, the same stop; level 47, 2 over"
+					"note": "Chief Engineer Bilgewhizzle, the same stop; level 47, 2 over",
+					"gate": 45.5
 				},
 				{
 					"quest": 3042,
@@ -888,7 +919,8 @@
 						"quest": 2864,
 						"goal": "turnin"
 					},
-					"note": "Trenton Lighthammer, the same stop, about 80 yd from Tran'rek"
+					"note": "Trenton Lighthammer, the same stop, about 80 yd from Tran'rek",
+					"gate": 45.5
 				}
 			],
 			"run": {
@@ -908,7 +940,8 @@
 					2768,
 					3042
 				],
-				"guard": "onquest 2865,2768,3042"
+				"guard": "onquest 2865,2768,3042",
+				"gate": 46.1
 			},
 			"handins": [
 				{
@@ -938,11 +971,11 @@
 				}
 			],
 			"leftOut": {
+				"351": "Find OOX-17/TN!: a rare beacon from the desert, not the dungeon",
 				"2770": "Gahz'rilla: Wizzle Brassbolts at the Mirage Raceway, level 50, 5 over there",
-				"3527": "The Prophecy of Mosh'aru: after Screecher Spirits (3520), which this route does not take",
-				"2991": "Nekrum's Medallion: a Hinterlands chain, after this guide",
 				"2846": "Tiara of the Deep: Tabetha in Dustwallow Marsh, off the route",
-				"351": "Find OOX-17/TN!: a rare beacon from the desert, not the dungeon"
+				"2991": "Nekrum's Medallion: a Hinterlands chain, after this guide",
+				"3527": "The Prophecy of Mosh'aru: after Screecher Spirits (3520), which this route does not take"
 			},
 			"budget": {
 				"flow": "flow audit (dynamic 037, off vs this dungeon): 40-50/04-tanaris +1.1 km (the pool to the gate and back), backtracks +1, hub visits +0; the guide 29 min shorter (its grind to 47 shortened by the run's XP)"
@@ -959,7 +992,8 @@
 						"quest": 2864,
 						"goal": "turnin"
 					},
-					"note": "Tran'rek, the Gadgetzan stop (~44), where Tran'rek (2864) is handed in"
+					"note": "Tran'rek, the Gadgetzan stop (~44), where Tran'rek (2864) is handed in",
+					"gate": 43
 				},
 				{
 					"quest": 3042,
@@ -968,7 +1002,8 @@
 						"quest": 2864,
 						"goal": "turnin"
 					},
-					"note": "Trenton Lighthammer, the same stop, a short walk from the flight master"
+					"note": "Trenton Lighthammer, the same stop, a short walk from the flight master",
+					"gate": 43
 				},
 				{
 					"quest": 2768,
@@ -977,7 +1012,8 @@
 						"quest": 2605,
 						"goal": "accept"
 					},
-					"note": "Chief Engineer Bilgewhizzle, Gadgetzan's first stop of 04-tanaris (~46): level 47, 3 over on 02-feralas's stop"
+					"note": "Chief Engineer Bilgewhizzle, Gadgetzan's first stop of 04-tanaris (~46): level 47, 3 over on 02-feralas's stop",
+					"gate": 46.1
 				}
 			],
 			"runStop": [
@@ -1001,7 +1037,8 @@
 					2768,
 					3042
 				],
-				"guard": "onquest 2865,2768,3042"
+				"guard": "onquest 2865,2768,3042",
+				"gate": 46.1
 			},
 			"handins": [
 				{
@@ -1031,11 +1068,11 @@
 				}
 			],
 			"leftOut": {
+				"351": "Find OOX-17/TN!: a rare beacon from the desert, not the dungeon",
 				"2770": "Gahz'rilla: Wizzle Brassbolts at the Mirage Raceway (40-50/02-feralas), level 50, 6 over there",
-				"3527": "The Prophecy of Mosh'aru: offered once Screecher Spirits (3520) is handed in at Steamwheedle Port, after the run",
-				"2936": "The Spider God: after Master Gadrin's chain (2933-2935), which this route leaves out",
 				"2846": "Tiara of the Deep: Tabetha in Dustwallow Marsh, off the route",
-				"351": "Find OOX-17/TN!: a rare beacon from the desert, not the dungeon"
+				"2936": "The Spider God: after Master Gadrin's chain (2933-2935), which this route leaves out",
+				"3527": "The Prophecy of Mosh'aru: offered once Screecher Spirits (3520) is handed in at Steamwheedle Port, after the run"
 			},
 			"budget": {
 				"flow": "flow audit (dynamic 037, off vs this dungeon): 40-50/02-feralas +0.3 km, +1.0 min, passed givers (hub) +1 (Bilgewhizzle's Divino-matic Rod, 3 over there, taken in 04-tanaris); 40-50/04-tanaris +0.6 km, +8.1 min, hub visits -1, passed enders -3, avoidable backtracks -1; 40-50/05-the-hinterlands 34 min shorter"
@@ -1052,7 +1089,8 @@
 						"quest": 676,
 						"goal": "accept"
 					},
-					"note": "Melisara, the Tarren Mill stop (~30.5), a short walk east of Magus Wordeen Voidglare"
+					"note": "Melisara, the Tarren Mill stop (~30.5), a short walk east of Magus Wordeen Voidglare",
+					"gate": 30.5
 				}
 			],
 			"run": {
@@ -1075,7 +1113,8 @@
 				"insideQuests": [
 					96987
 				],
-				"guard": "onquest 96986"
+				"guard": "onquest 96986",
+				"gate": 31.7
 			},
 			"handins": [
 				{
@@ -1089,8 +1128,8 @@
 				}
 			],
 			"leftOut": {
-				"96988": "Source of Power: Doctor Martin Felben in the Undercity, level 33, 3.5 levels over on the Undercity stop at 29.5",
-				"96984": "Heart of Disruption: after Blood in the Streets (92434), on the 38-39 visit"
+				"96984": "Heart of Disruption: after Blood in the Streets (92434), on the 38-39 visit",
+				"96988": "Source of Power: Doctor Martin Felben in the Undercity, level 33, 3.5 levels over on the Undercity stop at 29.5"
 			},
 			"budget": {
 				"flow": "flow audit (dynamic 037, off vs this dungeon): 30-40/01-hillsbrad-foothills +1.0 km, +4.5 min (the crater to the pipe and back), passed givers near +1, backtracks -1, hub visits +0; the run's XP takes 26 and 21 min off the written grind of 30-40/02-thousand-needles and 30-40/04-dustwallow-marsh"
@@ -1103,23 +1142,26 @@
 				{
 					"quest": 4081,
 					"after": {
-						"guide": "forever/horde/50-60/01-un-goro-crater",
+						"guide": "forever/horde/50-60/04-azshara",
 						"quest": 4061,
 						"goal": "accept"
 					},
-					"note": "the WANTED poster, the first Kargath stop (~51)"
+					"note": "the WANTED poster, the first Kargath stop (~54+)",
+					"gate": 54.7
 				}
 			],
 			"run": {
-				"guide": "forever/horde/50-60/01-un-goro-crater",
+				"guide": "forever/horde/50-60/04-azshara",
 				"after": {
 					"step": "Into the Searing Gorge",
 					"note": "the bridge into Blackrock Mountain the route crosses on the way to the Burning Steppes; the portal is down the walkways from it"
 				},
 				"entrance": {
 					"map": 1427,
-					"x": 34.8,
-					"y": 85.3
+					"x": 26.8,
+					"y": 72.6,
+					"frame": "live",
+					"source": "players' recordings (#5415): 14 people entered at a median of 26.81,72.64 on the Searing Gorge map, portal floor z 167"
 				},
 				"objectives": [
 					4081
@@ -1130,12 +1172,13 @@
 					4295,
 					7604
 				],
-				"guard": "onquest 4081"
+				"guard": "onquest 4081",
+				"gate": 54.7
 			},
 			"handins": [
 				{
 					"quest": 4081,
-					"guide": "forever/horde/50-60/01-un-goro-crater",
+					"guide": "forever/horde/50-60/04-azshara",
 					"after": {
 						"quest": 4061,
 						"goal": "turnin"
@@ -1144,12 +1187,12 @@
 				}
 			],
 			"leftOut": {
-				"4082": "KILL ON SIGHT: High Ranking Dark Iron Officials: its poster offers it once 4081 is handed in, after the run",
 				"3906": "Disharmony of Flame: Overmaster Pyron, outside the dungeon; 3907, 3981 and 7201 come after it",
-				"4134": "Lost Thunderbrew Recipe: after Vivian Lagrave (4133), which the route does not take",
+				"4063": "The Rise of the Machines: after 4062, which the route leaves out",
+				"4082": "KILL ON SIGHT: High Ranking Dark Iron Officials: its poster offers it once 4081 is handed in, after the run",
 				"4123": "The Heart of the Mountain: Maxwort Uberglint at Flame Crest, after the mountain",
-				"4136": "Ribbly Screwspigot: Yuka Screwspigot at Flame Crest, after the mountain",
-				"4063": "The Rise of the Machines: after 4062, which the route leaves out"
+				"4134": "Lost Thunderbrew Recipe: after Vivian Lagrave (4133), which the route does not take",
+				"4136": "Ribbly Screwspigot: Yuka Screwspigot at Flame Crest, after the mountain"
 			},
 			"budget": {
 				"flow": "flow audit (dynamic 037, off vs this dungeon): 50-60/01-un-goro-crater +0.1 km, +2.7 min, backtracks +1, hub visits +0; 50-60/02-felwood 13 min shorter"

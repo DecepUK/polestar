@@ -59,16 +59,17 @@ return {
 	["Cast {spell:18960} to get here: {npc:11802} stands upstairs in the building beside where you land. {quest:28} runs on a 30-minute timer: once you accept it, no teleport or Hearthstone until {npc:11799} has it. Six Bauble Containers (vases) lie in narrow hollows deep on the floor of {area:656} below {area:2361}, often near the bubbling fissures (the {object:177524} in the middle of the lake refills your breath); each comes back three minutes after it is opened, and other druids take them too. Check the {item:15877} is in your bags before you surface: it fades five minutes after you loot it. Swim it straight to the {area:2362} on the north-west shore, use it inside the shrine grounds and speak to {npc:11799} by the tree."] = "施放{spell:18960}到這裡：{npc:11802}在落腳點旁邊那棟樓的樓上。{quest:28}限時30分鐘：一旦接下，在{npc:11799}收到之前不能傳送也不能用爐石。六個珠子容器（花瓶）躺在{area:2361}下方{area:656}底部深處的狹窄凹坑裡，常在冒泡的裂縫附近（湖中央的{object:177524}能補滿呼吸）；每個開啟後三分鐘重新出現，別的德魯伊也會來拿。浮出水面之前確認包裡有{item:15877}：拾取後五分鐘就會消失。直接把它游到西北岸的{area:2362}，在神殿範圍內使用，再找樹旁的{npc:11799}說話。",
 
 	-- Step 11: Half Pendant of Aquatic Agility
-	-- {npc:11798} Bunthen Plainswind · {area:1638} Thunder Bluff · {area:1637} Orgrimmar · {object:177794} Strange Lockbox · {area:382} Sludge Fen
-	["Take {npc:11798}'s flight to {area:1638} and fly on to {area:1637}. The {object:177794} lies underwater in the {area:382} pond, a short walk out of {area:1637}'s west gate, in front of a wooden wall. The Venture Co. there are quick to join a fight: come in from the west to avoid most of them."] = "乘坐{npc:11798}的航班前往{area:1638}，再飛往{area:1637}。從{area:1637}西門步行一小段路即可到達{area:382}，{object:177794}就在池塘水下的一面木牆前。那裡的風險投資公司成員很容易加入戰鬥，從西面接近可避開大部分敵人。",
+	-- {zone:1450} Moonglade · {npc:11798} Bunthen Plainswind · {zone:1456} Thunder Bluff · {zone:1454} Orgrimmar · {zone:1413} Barrens · {area:382} Sludge Fen · {object:177794} Strange Lockbox
+	["From {zone:1450}, you can take {npc:11798}'s flight to {zone:1456} and fly on to {zone:1454}. If you are already in the {zone:1413}, go straight to the {area:382}. The {object:177794} lies underwater in the pond in front of a wooden wall. Approach from the west to avoid most of the Venture Co."] = "",
 	-- {item:15883} Half Pendant of Aquatic Agility · {object:177794} Strange Lockbox
 	["{item:15883}, from the {object:177794}"] = "{item:15883}，來自{object:177794}",
 
 	-- Step 12: Zeppelin to Undercity
 	-- {zone:1458} Undercity
 	["Zeppelin to {zone:1458}"] = "搭飛艇前往{zone:1458}",
-	-- {area:1637} Orgrimmar · {zone:1458} Undercity · {zone:1420} Tirisfal Glades · {zone:1421} Silverpine Forest
-	["Back through {area:1637} to the zeppelin towers outside its main gate: the zeppelin to the {zone:1458} lands in {zone:1420}, and {zone:1421} is south of the {zone:1458}."] = "穿過{area:1637}回到正門外的飛艇塔：飛往{zone:1458}的飛艇在{zone:1420}降落，{zone:1421}在{zone:1458}以南。",
+	-- {zone:1454} Orgrimmar · {zone:1458} Undercity · {zone:1420} Tirisfal Glades · {zone:1421} Silverpine Forest
+	-- was: ["Back through {area:1637} to the zeppelin towers outside its main gate: the zeppelin to the {zone:1458} lands in {zone:1420}, and {zone:1421} is south of the {zone:1458}."] = "穿過{area:1637}回到正門外的飛艇塔：飛往{zone:1458}的飛艇在{zone:1420}降落，{zone:1421}在{zone:1458}以南。"
+	["Back through {zone:1454} to the zeppelin towers outside its main gate: the zeppelin to the {zone:1458} lands in {zone:1420}, and {zone:1421} is south of the {zone:1458}."] = "",
 
 	-- Step 13: Half Pendant of Aquatic Endurance
 	-- {object:177844} Strange Lockbox · {area:228} Sepulcher · {spell:18960} Teleport: Moonglade
@@ -81,6 +82,7 @@ return {
 	["{spell:18960} also works inside {zone:1450} and lands by {npc:11802}, who is upstairs in his building, and the arrow cannot tell the floors apart. {npc:11798} flies druids to {area:1638}."] = "",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
+	-- ["Back through {area:1637} to the zeppelin towers outside its main gate: the zeppelin to the {zone:1458} lands in {zone:1420}, and {zone:1421} is south of the {zone:1458}."] = "穿過{area:1637}回到正門外的飛艇塔：飛往{zone:1458}的飛艇在{zone:1420}降落，{zone:1421}在{zone:1458}以南。",
 	-- ["Cast {spell:18960}. Join the two halves into the {item:15885} near the {area:2362}, on the north-west shore of the lake, then see {npc:11802} in {area:2361}. Fly to {area:702} afterwards."] = "施放{spell:18960}。在湖的西北岸、{area:2362}附近把兩半組合成{item:15885}，然後去{area:2361}找{npc:11802}。之後飛往{area:702}。",
 	-- ["Cast {spell:18960}. Join the two halves into the {item:15885} near the {area:2362}, on the north-west shore of the lake, then see {npc:11802} in {area:2361}. {npc:11798} flies druids to {area:1638}."] = "施放{spell:18960}。在湖的西北岸、{area:2362}附近把兩半組合成{item:15885}，然後去{area:2361}找{npc:11802}。{npc:11798}會載德魯伊飛往{area:1638}。",
 	-- ["Cast {spell:18960}. With both halves in your bags, stand by the {area:2362} on the north-west shore and use the {item:15883} to join them, then cast {spell:18960} again (it works inside {zone:1450}) to land by {npc:11802}. He stands upstairs in his building: go up inside, the arrow cannot tell the floors apart. Afterwards {npc:11800}, in the middle of {area:2361}, flies druids straight to {area:702}."] = "施放{spell:18960}。把兩半都放在揹包裡，站在西北岸的{area:2362}旁，使用{item:15883}把它們拼合，然後再次施放{spell:18960}（在{zone:1450}內有效）降落到{npc:11802}身旁。他在自己那棟樓的樓上：從裡面上樓，箭頭分不清樓層。之後，{area:2361}中央的{npc:11800}會把德魯伊直接送到{area:702}。",
@@ -89,6 +91,7 @@ return {
 	-- ["Cast {spell:18960}. {npc:11802} is in {area:2361}. The Shrine Baubles lie on the bed of {area:656} and fade within minutes: swim one straight to the {area:2362} on the north-west shore, use it there and speak to {npc:11799}."] = "施放{spell:18960}。{npc:11802}在{area:2361}。神殿靈珠躺在{area:656}的湖底，幾分鐘內就會消失：拿到一個後直接游到西北岸的{area:2362}，在那裡使用它，然後與{npc:11799}交談。",
 	-- ["Fly from {area:2361} to {area:442}. The {object:177792} lies under the water off the north coast, west of the {area:443}."] = "從{area:2361}飛往{area:442}。{object:177792}在北岸外的水下，{area:443}西邊。",
 	-- ["Take the boat from {area:442} to {zone:1453} and fly to {area:108}. Ride north-west to the coast: the {object:177790} lies on the sea floor off the shore."] = "從{area:442}搭船前往{zone:1453}，再飛往{area:108}。向西北騎到海岸：{object:177790}在岸外的海底。",
+	-- ["Take {npc:11798}'s flight to {area:1638} and fly on to {area:1637}. The {object:177794} lies underwater in the {area:382} pond, a short walk out of {area:1637}'s west gate, in front of a wooden wall. The Venture Co. there are quick to join a fight: come in from the west to avoid most of them."] = "乘坐{npc:11798}的航班前往{area:1638}，再飛往{area:1637}。從{area:1637}西門步行一小段路即可到達{area:382}，{object:177794}就在池塘水下的一面木牆前。那裡的風險投資公司成員很容易加入戰鬥，從西面接近可避開大部分敵人。",
 	-- ["Take {npc:11798}'s flight to {zone:1456}, fly to {zone:1454} and take the zeppelin to {zone:1420}; {zone:1421} is south of the {zone:1458}. The {object:177790} lies on the coast west of the {area:240}, north of the {area:228}."] = "搭{npc:11798}的飛行路線前往{zone:1456}，飛往{zone:1454}，再搭飛艇前往{zone:1420}；{zone:1421}在{zone:1458}南邊。{object:177790}在{area:228}北邊、{area:240}西邊的海岸上。",
 	-- ["The {object:177792} lies at the north edge of the {area:382}, by the Venture Co. tower, north of the {area:380}."] = "{object:177792}在{area:382}北緣、風險投資公司的塔旁，{area:380}北邊。",
 	-- ["{npc:4217} stands in the {area:1658}."] = "{npc:4217}站在{area:1658}。",

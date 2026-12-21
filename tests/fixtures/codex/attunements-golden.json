@@ -33,15 +33,16 @@
         "quest 4224 The True Masters after=[] any=[4223] start=npc:9560 finish=npc:9560 minLevel=48",
         "quest 4241 Marshal Windsor after=[] any=[4224] start=npc:9560 finish=npc:9023 minLevel=48",
         "quest 4242 Abandoned Hope after=[] any=[4241] start=npc:9023 finish=npc:9560 minLevel=48",
-        "drop 11446 A Crumpled Up Note npc:9437 inside=blackrock-depths",
         "drop 11446 A Crumpled Up Note npc:8891 inside=blackrock-depths",
         "drop 11446 A Crumpled Up Note npc:8892 inside=blackrock-depths",
+        "drop 11446 A Crumpled Up Note npc:8893 inside=blackrock-depths",
         "quest 4264 A Crumpled Up Note after=[] any=[4242] start=- finish=npc:9023 minLevel=50 startItem=11446",
         "quest 4282 A Shred of Hope after=[] any=[4264] start=npc:9023 finish=npc:9023 minLevel=50",
         "quest 4322 Jail Break! after=[] any=[4282] start=npc:9023 finish=npc:9560 minLevel=50",
         "quest 6402 Stormwind Rendezvous after=[] any=[4322] start=npc:9560 finish=npc:12580 minLevel=50",
         "quest 6403 The Great Masquerade after=[] any=[6402] start=npc:12580 finish=npc:1748 minLevel=50",
-        "quest 6501 The Dragon's Eye after=[] any=[6403] start=npc:1748 finish=npc:10929 minLevel=50",
+        "quest 99435 The Great Masquerade after=[] any=[6402] start=npc:17804 finish=npc:1748 minLevel=null",
+        "quest 6501 The Dragon's Eye after=[] any=[6403,99435] start=npc:1748 finish=npc:10929 minLevel=50",
         "quest 6502 Drakefire Amulet *goal after=[] any=[6501] start=npc:10929 finish=npc:10929 minLevel=50"
       ]
     },
@@ -120,9 +121,7 @@
     "scarlet-monastery:scarlet-key": {
       "head": "key one faction=null level=null item=7146",
       "steps": [
-        "object 7146 The Scarlet Key object:103821 inside=scarlet-monastery",
-        "drop 7146 The Scarlet Key npc:4291 inside=scarlet-monastery",
-        "drop 7146 The Scarlet Key npc:4299 inside=scarlet-monastery"
+        "object 7146 The Scarlet Key object:103821 inside=scarlet-monastery"
       ]
     },
     "city-of-dalaran:sewer-key": {
@@ -168,7 +167,8 @@
     "zulfarrak:mallet": {
       "head": "item one faction=null level=null item=9240",
       "steps": [
-        "drop 9241 Sacred Mallet npc:7996"
+        "drop 9241 Sacred Mallet npc:7996",
+        "use 9241 Sacred Mallet > 9240 Mallet of Zul'Farrak at object:142180"
       ]
     }
   }

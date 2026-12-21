@@ -62,20 +62,27 @@ function Launcher.PaintIcon(tex, mode)
 	tex:SetVertexColor(1, 1, 1, 1)
 end
 
+local function noSnap(t)
+	if t.SetSnapToPixelGrid then t:SetSnapToPixelGrid(false) end
+	if t.SetTexelSnappingBias then t:SetTexelSnappingBias(0) end
+end
+
 -- The disc, the mark and the hover on a plain Button: the live one and the
 -- settings preview's.
 function Launcher.Face(b)
 	local W = ns.Widgets
-	local back = W.Tex(b, "BACKGROUND", "circle", "panel")
+	local back = W.Tex(b, "BACKGROUND", nil, "panel")
 	back:SetAllPoints(b)
+	noSnap(back)
 	b.Back = back
 	local logo = b:CreateTexture(nil, "ARTWORK")
 	logo:SetPoint("CENTER", b, "CENTER", 0, 0)
 	b.Icon = logo
 	-- The hover's 25 % in its colour, held through a SetAlpha, as the minimap
 	-- button's (MinimapButton.lua).
-	local hover = W.HoldColorAlpha(W.Color(W.Tex(b, "HIGHLIGHT", "circle"), "accent", 0.25))
+	local hover = W.HoldColorAlpha(W.Color(W.Tex(b, "HIGHLIGHT"), "accent", 0.25))
 	hover:SetAllPoints(b)
+	noSnap(hover)
 	b.Hover = hover
 	Launcher.Paint(b)
 	return b
@@ -88,12 +95,20 @@ function Launcher.Paint(b)
 	local size = tonumber(ns.Get("ui.launcherSize")) or 32
 	size = math.max(16, math.min(96, size))
 	b:SetSize(size, size)
+	local T = ns.Theme
+	local disc = T and T.SharpMedia and T.SharpMedia("disc", b, size)
+	if disc then
+		if b.Back then b.Back:SetTexture(disc) end
+		if b.Hover then b.Hover:SetTexture(disc) end
+	end
 	local mark = floor(size * 22 / 32 + 0.5)
 	b.Icon:SetSize(mark, mark)
 	Launcher.PaintIcon(b.Icon, ns.Get("ui.launcherIcon"))
+	if ns.Widgets and ns.Widgets.SeasonalHat then
+		b.Hat = ns.Widgets.SeasonalHat(b, b.Icon, mark, rawget(b, "Hat"))
+	end
 	b:SetAlpha(math.max(0.1, math.min(1, tonumber(ns.Get("ui.launcherAlpha")) or 1)))
 	b.Back:SetShown(ns.Get("ui.launcherBack") and true or false)
-	local T = ns.Theme
 	if T and T.SkinHooks and T.SkinHooks("actionButton") then
 		local p = b.psSkinParts
 		if not p then
@@ -136,7 +151,7 @@ local function build()
 	button:RegisterForClicks("LeftButtonUp", "RightButtonUp")
 	button:RegisterForDrag("LeftButton")
 	Launcher.Face(button)
-	button:SetScript("OnClick", function(self, which)
+	button:SetScript("OnClick", ns.Hook("click Launcher button", function(self, which)
 		if which == "RightButton" then
 			W.HideTooltip(self)
 			ns.Maps.ShowMenu(self)
@@ -144,7 +159,7 @@ local function build()
 			ns.ToggleHidden()
 			if GameTooltip and GameTooltip:GetOwner() == self then showTip(self) end
 		end
-	end)
+	end))
 	button:SetScript("OnEnter", showTip)
 	button:SetScript("OnLeave", function(self) W.HideTooltip(self) end)
 	-- Dragged from the first pixel (ns.DragWindow); the centre saved on the drop.

@@ -66,7 +66,7 @@ local function createButton(i)
 	b:SetScript("OnHide", leave)
 	-- OnClick belongs to SecureActionButtonTemplate. Keep the ordinary row
 	-- navigation and right-click actions, once, after the secure action.
-	b:HookScript("PostClick", function(self, mouse, down)
+	b:HookScript("PostClick", ns.Hook("click NameTargets b PostClick", function(self, mouse, down)
 		if down or locked() then return end
 		local kind = self.psKind
 		-- "type1" answers only an unmodified left click: with Shift, Ctrl or
@@ -75,7 +75,13 @@ local function createButton(i)
 		local ran = mouse == "LeftButton" and not (IsModifierKeyDown and IsModifierKeyDown())
 		-- The secure macro clears absent or dead targets. Report that result
 		-- before navigation can repaint the row and reuse this button.
-		if ran and UnitExists and not UnitExists("target") then
+		local secret = ns.Compat and ns.Compat.IsSecret
+		local missing = false
+		if ran and UnitExists then
+			local exists = UnitExists("target")
+			missing = not (secret and secret(exists)) and not exists
+		end
+		if missing then
 			local message = string.format(L["%s not found nearby."], self.psName or "")
 			if UIErrorsFrame and UIErrorsFrame.AddMessage then
 				UIErrorsFrame:AddMessage(message, 1, 0.2, 0.2)
@@ -90,7 +96,7 @@ local function createButton(i)
 		-- Navigation can change the step and reuse this overlay. Advance the
 		-- kind whose macro just ran, after the ordinary click has finished.
 		if ran then ns.QoL.Buttons.AdvanceMark(kind) end
-	end)
+	end))
 	-- A click on a living one of the name takes the next one (QoL Buttons.WireCycle).
 	ns.QoL.Buttons.WireCycle(b, "macrotext1")
 	NameTargets.buttons[i] = b
@@ -160,7 +166,7 @@ function NameTargets.Refresh()
 			if changed then
 				b:SetAttribute("macrotext1", macro)
 				b.psMacro = macro
-				buttons.SetPress(b, { name }, kind, macro, false)
+				buttons.SetPress(b, { name }, select(2, buttons.MacroNameCount(macro)) and "kill" or kind, macro, false)
 			end
 			place(b)
 			-- A shared mark cycle changes the macro under a stationary cursor.
@@ -187,13 +193,13 @@ function NameTargets.Bind(frame, getNames)
 	watcher = CreateFrame("Frame", nil, frame)
 	watcher:Hide()
 	local elapsed = 0
-	watcher:SetScript("OnUpdate", function(_, dt)
+	watcher:SetScript("OnUpdate", ns.Hook("update NameTargets watcher", function(_, dt)
 		if locked() then return end
 		elapsed = elapsed + dt
 		if elapsed < 0.05 then return end
 		elapsed = 0
 		for i = 1, active do place(NameTargets.buttons[i]) end
-	end)
+	end))
 	frame:HookScript("OnShow", NameTargets.Refresh)
 	frame:HookScript("OnHide", NameTargets.Hide)
 	NameTargets.Refresh()

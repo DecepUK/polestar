@@ -35,7 +35,7 @@ return {
 	-- {object:177525} Moonkin Stone
 	["The {object:177525}"] = "Der {object:177525}",
 	-- {object:177525} Moonkin Stone · {area:442} Auberdine · {item:15208} Cenarion Moondust
-	["The {object:177525} stands inside the nearest moonkin cave east of {area:442}: the northern of two small rock-pile caves where the {area:442} road meets the main north-south road. Moonkin (level 11-13) stand outside, and the cave is empty. The {item:15208} calls Lunaclaw (level 12-13), who stays three minutes, and the talk with her spirit afterwards, asking for the strength of her body and heart, is the credit. Another druid's Lunaclaw gives you the spirit too."] = "",
+	["The {object:177525} stands inside the nearest moonkin cave east of {area:442}: the northern of two small rock-pile caves where the {area:442} road meets the main north-south road. Moonkin (level 11-13) stand outside, and the cave is empty. The {item:15208} calls Lunaclaw (level 12-13), who stays three minutes, and the talk with her spirit afterwards, asking for the strength of her body and heart, is the credit. Another druid's Lunaclaw gives you the spirit too."] = "Der {object:177525} steht in der nächsten Moonkin-Höhle östlich von {area:442}: dem nördlichen von zwei kleinen Felshaufenhöhlen, wo die Straße von {area:442} die Haupt-Nord-Süd-Straße trifft. Moonkin (Stufe 11-13) stehen draußen, und die Höhle ist leer. Das {item:15208} ruft Lunaclaw (Stufe 12-13) herbei, die drei Minuten bleibt, und das Gespräch mit ihrem Geist danach, um die Stärke ihres Körpers und Herzens zu bitten, zählt für die Quest. Auch der Lunaclaw eines anderen Druiden gibt dir den Geist.",
 
 	-- Step 11: Body and Heart
 	-- {area:702} Rut'theran Village · {npc:4217} Mathrengyl Bearwalker
@@ -59,7 +59,7 @@ return {
 
 	-- Step 18: The Moonkin Stone
 	-- {object:177525} Moonkin Stone · {zone:1413} Barrens · {area:378} Camp Taurajo · {zone:1412} Mulgore · {item:15710} Cenarion Lunardust
-	["The {object:177525} stands in the {zone:1413} just south-west of {area:378}, by the road out of {zone:1412}. Level 20 Thunderheads roam close by. The {item:15710} calls Lunaclaw (level 12-13) for three minutes, and the talk with her spirit afterwards, asking for the strength of her body and heart, is the credit. After a death in the fight, Lunaclaw stays by the stone."] = "",
+	["The {object:177525} stands in the {zone:1413} just south-west of {area:378}, by the road out of {zone:1412}. Level 20 Thunderheads roam close by. The {item:15710} calls Lunaclaw (level 12-13) for three minutes, and the talk with her spirit afterwards, asking for the strength of her body and heart, is the credit. After a death in the fight, Lunaclaw stays by the stone."] = "Der {object:177525} steht in {zone:1413} knapp südwestlich von {area:378}, am Weg aus {zone:1412}. Stufe-20-Thunderheads streifen in der Nähe. Das {item:15710} ruft Lunaclaw (Stufe 12-13) für drei Minuten, und das Gespräch mit ihrem Geist danach, um die Stärke ihres Körpers und Herzens zu bitten, zählt für die Quest. Nach einem Tod im Kampf bleibt Lunaclaw am Stein.",
 
 	-- Step 19: Body and Heart
 	-- {npc:3033} Turak Runetotem · {area:1639} Elder Rise
@@ -67,17 +67,17 @@ return {
 
 	-- Step 20: Skyboat from Dalaran
 	-- {area:279} Dalaran
-	["Skyboat from {area:279}"] = "Himmelsboot ab {area:279}",
+	["Skyboat from {area:279}"] = "Himmelsboot von {area:279}",
 	-- {spell:5487} Bear Form · {zone:2521} Zephras Isle · {area:279} Dalaran
-	["{spell:5487} is taught on {zone:2521}. Skip this if you are still on the isle; otherwise take the skyboat from the north side of {area:279}."] = "{spell:5487} wird auf {zone:2521} gelehrt. Überspring das, wenn du noch auf der Insel bist; sonst nimm das Himmelsboot an der Nordseite von {area:279}.",
+	["{spell:5487} is taught on {zone:2521}. Take the skyboat from the north side of {area:279}."] = "",
 	-- {zone:2521} Zephras Isle
 	["Skyboat to {zone:2521}"] = "Himmelsboot nach {zone:2521}",
 
 	-- Step 21: Skyboat from Thunder Bluff
 	-- {zone:1456} Thunder Bluff
-	["Skyboat from {zone:1456}"] = "Himmelsboot ab {zone:1456}",
+	["Skyboat from {zone:1456}"] = "Himmelsboot von {zone:1456}",
 	-- {spell:5487} Bear Form · {zone:2521} Zephras Isle · {area:17045} Skywatcher Plateau · {zone:1456} Thunder Bluff
-	["{spell:5487} is taught on {zone:2521}. Skip this if you are still on the isle; otherwise take the skyboat from the cliffs south of {area:17045}, north of {zone:1456}."] = "{spell:5487} wird auf {zone:2521} gelehrt. Überspring das, wenn du noch auf der Insel bist; sonst nimm das Himmelsboot an den Klippen südlich des {area:17045}, nördlich von {zone:1456}.",
+	["{spell:5487} is taught on {zone:2521}. Take the skyboat from the cliffs south of {area:17045}, north of {zone:1456}."] = "",
 
 	-- Step 22: Lotheluum Starbreeze
 	-- {npc:252359} Lotheluum Starbreeze · {area:16638} Valanaar
@@ -107,15 +107,21 @@ return {
 	-- {npc:3033} Turak Runetotem · {area:1639} Elder Rise · {spell:18960} Teleport: Moonglade
 	["{npc:3033} trains druids in the druids' hut on {area:1639}, over the rope bridges east of the lifts. He teaches you {spell:18960} with the next quest (it stays in your spellbook, Balance tab)."] = "{npc:3033} bildet Druiden in der Druidenhütte auf {area:1639} aus, über die Hängebrücken östlich der Aufzüge. Er bringt dir mit der nächsten Quest {spell:18960} bei (es bleibt in deinem Zauberbuch, Reiter Gleichgewicht).",
 
-	-- Step 28: Child of Nature
+	-- Step 28: Skycutter to Dalaran
+	-- {area:279} Dalaran
+	["Skycutter to {area:279}"] = "Himmelssegler nach {area:279}",
+	-- {npc:270459} Alfina Nightgaze · {area:279} Dalaran · {zone:2521} Zephras Isle · {area:16638} Valanaar
+	["{npc:270459} waits by the Skyborne Portal west of {area:279}, where the skycutter from {zone:2521} lands. Board it at the dock tower south-east of {area:16638}: follow the paths through {area:16638} rather than dropping off the cliffs."] = "",
+
+	-- Step 29: Child of Nature
 	-- {npc:270459} Alfina Nightgaze · {npc:259084} Denaaris Stargale · {area:279} Dalaran · {zone:2521} Zephras Isle · {npc:2543} Archmage Ansirem Runeweaver
 	["{npc:270459} stands beside {npc:259084} and the Skyborne Portal, west of {area:279}, where the skycutter from {zone:2521} lands. {npc:2543} offers the same quest."] = "{npc:270459} steht neben {npc:259084} und dem Portal der Himmelsgeborenen, westlich von {area:279}, wo der Himmelssegler von {zone:2521} landet. {npc:2543} bietet dieselbe Quest an.",
 
-	-- Step 29: Sheldras Moontree
+	-- Step 30: Sheldras Moontree
 	-- {zone:1453} Stormwind · {npc:5504} Sheldras Moontree · {spell:18960} Teleport: Moonglade
 	["The Skyborne Portal takes you to {zone:1453}. {npc:5504} is the city's druid trainer (the arrow points at him); he teaches you {spell:18960} with the next quest (it stays in your spellbook, Balance tab)."] = "Das Portal der Himmelsgeborenen bringt dich nach {zone:1453}. {npc:5504} ist der Druidenlehrer der Stadt (der Pfeil zeigt auf ihn); er bringt dir mit der nächsten Quest {spell:18960} bei (es bleibt in deinem Zauberbuch, Reiter Gleichgewicht).",
 
-	-- Step 30: Dendrite Starblaze
+	-- Step 31: Dendrite Starblaze
 	-- {spell:18960} Teleport: Moonglade · {npc:11802} Dendrite Starblaze · {area:2361} Nighthaven · {area:493} Moonglade · {npc:12740} Faustron · {npc:10897} Sindrayl
 	["Cast {spell:18960}: it lands you beside the building where {npc:11802} stands upstairs, in {area:2361}. Learn the {area:493} flight path while you are here ({npc:12740} for the Horde, south-west of the lake; {npc:10897} for the Alliance, south of it)."] = "Wirke {spell:18960}: Es setzt dich neben dem Gebäude ab, in dem {npc:11802} oben steht, in {area:2361}. Lerne hier gleich die Flugroute {area:493} ({npc:12740} für die Horde, südwestlich des Sees; {npc:10897} für die Allianz, südlich davon).",
 
@@ -142,4 +148,6 @@ return {
 	-- ["{npc:4217} stands in the {area:1658}."] = "{npc:4217} steht im Gebiet {area:1658}.",
 	-- ["{npc:4217} stands upstairs in the druids' building of the {area:1658}. He teaches you Teleport: {area:493} with the quest (it stays in your spellbook, Balance tab)."] = "{npc:4217} steht im Obergeschoss des Druidengebäudes in der {area:1658}. Er bringt dir mit der Quest Teleportieren: {area:493} bei (der Zauber bleibt in deinem Zauberbuch, Reiter Gleichgewicht).",
 	-- ["{npc:4217} stands upstairs in the druids' building of the {area:1658}. He teaches you Teleport: {quest:5921} with the quest (it stays in your spellbook, Balance tab)."] = "{npc:4217} steht im Obergeschoss des Druidengebäudes in der {area:1658}. Er bringt dir mit der Quest Teleportieren: {quest:5921} bei (der Zauber bleibt in deinem Zauberbuch, Reiter Gleichgewicht).",
+	-- ["{spell:5487} is taught on {zone:2521}. Skip this if you are still on the isle; otherwise take the skyboat from the cliffs south of {area:17045}, north of {zone:1456}."] = "{spell:5487} wird auf {zone:2521} gelehrt. Überspring das, wenn du noch auf der Insel bist; sonst nimm das Himmelsboot an den Klippen südlich des {area:17045}, nördlich von {zone:1456}.",
+	-- ["{spell:5487} is taught on {zone:2521}. Skip this if you are still on the isle; otherwise take the skyboat from the north side of {area:279}."] = "{spell:5487} wird auf {zone:2521} gelehrt. Überspring das, wenn du noch auf der Insel bist; sonst nimm das Himmelsboot an der Nordseite von {area:279}.",
 }

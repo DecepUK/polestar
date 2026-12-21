@@ -310,3 +310,164 @@ test('a bag update that changes nothing the lists say announces nothing; a count
 	});
 	assert.deepEqual(emitted, [{ first: 1, need: 10, canBuy: true, idle: 0, idleNeed: 10, bought: 1, boughtNeed: 7 }]);
 });
+
+// Each step change judged the lists again and refilled the guide window 0.2 s later, though a step change mostly
+// leaves them as they were (#4082: about 6 ms a step on the Barrens playthrough, for nothing). When every list
+// handed out still reads the same, AUCTION_BUYS_CHANGED is not fired and the guide window keeps its card; it still
+// fires when a list changed in the burst or when a previously read list was not re-read.
+test('a step change that leaves the lists as they were announces nothing, and the guide window keeps its card', () => {
+	const { emitted } = runAddon({
+		stubs: ['stub_world.lua', 'stub_quests.lua'],
+		addons: ['Polestar'],
+		login: true,
+		script: `
+			local ns, w = Polestar, stub.world
+			local E, Q, U = ns.Engine, ns.QuestDB, ns.UI
+			local AB, GF = ns.AuctionBuys, U.GuideFrame
+			Q.AddChunk("quests", 9011, 9011, "\\n9011\\t'Materials for supper;30;1;;;;;;;;;{2,3712,10\\n")
+			Q.AddChunk("items", 3712, 3712, "\\n3712\\t'Turtle Meat;1;2408;40;0\\n")
+			Q.SetMeta({})
+			w.itemInfo[3712] = { name = "Turtle Meat", classID = 7 }
+			w.onQuest(9011, { { type = "item", required = 10, text = "Turtle Meat" } })
+			ns.RegisterPack({ addon = "Polestar_Test", id = "test", format = 1, title = "Test", author = "Test", version = "1", license = "MIT" })
+			ns.RegisterGuide({
+				id = "test/auction-steps", pack = "test", title = "Auction Steps", minLevel = 1, maxLevel = 60,
+				steps = {
+					{ title = "Look around", goals = { { t = "goto", map = 1411, x = 50, y = 50, text = "Look around" } } },
+					{ title = "Look again", goals = { { t = "goto", map = 1411, x = 51, y = 51, text = "Look again" } } },
+					{ title = "Look once more", goals = { { t = "goto", map = 1411, x = 52, y = 52, text = "Look once more" } } },
+					{ title = "Look a last time", goals = { { t = "goto", map = 1411, x = 53, y = 53, text = "Look a last time" } } },
+					{ title = "Cook supper", goals = { { t = "complete", quest = 9011, title = "Materials for supper" } } },
+				},
+			})
+			E.SetGuide("test/auction-steps")
+			stub.advance(4)
+			local fired, refills = {}, 0
+			ns.On("AUCTION_BUYS_CHANGED", function(arrived, same) fired[#fired + 1] = { arrived = arrived, same = same or false } end)
+			local refill = GF.Refill
+			GF.Refill = function(...) refills = refills + 1; return refill(...) end
+			local function need() local l = AB.List("guide"); return l[1] and l[1].need or 0 end
+			local out = { need = need(), step = E.GetStepIndex() }
+			-- A reader asks for the list after the step change (as a row that can be bought does).
+			E.Skip()
+			need()
+			stub.advance(0.5)
+			out.moved = { step = E.GetStepIndex(), need = need(), fired = fired, refills = refills }
+			fired, refills = {}, 0
+			E.Skip()
+			need()
+			w.addItem(3712, 4) -- in the same burst: the list reads otherwise
+			stub.fire("BAG_UPDATE_DELAYED")
+			stub.advance(0.5)
+			out.bought = { step = E.GetStepIndex(), need = need(), fired = fired, refills = refills }
+			-- No reader since the change: the lists are not judged again only to compare, the window refills.
+			fired, refills = {}, 0
+			E.Skip()
+			stub.advance(0.5)
+			out.unread = { step = E.GetStepIndex(), fired = fired, refills = refills }
+			emit(out)
+		`,
+	});
+	assert.deepEqual(emitted, [{
+		need: 10, step: 1,
+		moved: { step: 2, need: 10, fired: {}, refills: 0 },
+		bought: { step: 3, need: 6, fired: [{ arrived: false, same: false }], refills: 1 },
+		unread: { step: 4, fired: [{ arrived: false, same: false }], refills: 1 },
+	}]);
+});
+
+test('the shopping list combines remaining amounts across sections and prices the whole stack (#5601)', () => {
+	const { emitted } = runAddon({
+		stubs: ['stub_world.lua'],
+		addons: ['Polestar'],
+		login: true,
+		script: `
+			local M, E = Polestar.Materials, Polestar.Engine
+			E.GetGuide = function() return { id = "test/bars", title = "Engineering" } end
+			local function bars(n, held)
+				return { item = 2841, name = "Bronze Bar", way = "buy", need = n, held = held, toGet = n - held }
+			end
+			local first = bars(20, 0)
+			E.MaterialRows = function() return {
+				{ title = "First", items = { first } },
+				{ title = "Second", items = { bars(30, 0) } },
+			} end
+			M.Price = function(item, count) return count * 2, { short = count > 40 } end
+			local rows = M.BuyRows()
+			local r = rows[1]
+			emit({ #rows, r.toBuy, r.need, r.have, r.section, r.price, r.info and r.info.short })
+			first = bars(20, 5)
+			r = M.BuyRows()[1]
+			emit({ r.toBuy, r.have })
+			first = bars(20, 20)
+			emit(M.BuyRows()[1].toBuy)
+		`,
+	});
+	assert.deepEqual(emitted, [[1, 50, 50, 0, 'First, Second', 100, true], [45, 5], 30]);
+});
+
+test('a queued search for the same commodity fills its own quantity on its own results (#5601)', () => {
+	const { emitted } = runAddon({
+		stubs: ['stub_world.lua'],
+		addons: ['Polestar'],
+		login: true,
+		script: `
+			AuctionHouseFrame = CreateFrame("Frame", "AuctionHouseFrame", UIParent)
+			function AuctionHouseFrame:SelectBrowseResult(result) end
+			AuctionHouseFrameMixin = { Event = { CommoditiesQuantitySelectionChanged = "quantity" } }
+			function AuctionHouseFrame:TriggerEvent(event, count) emit(count) end
+			C_AuctionHouse = {
+				MakeItemKey = function(id) return { itemID = id } end,
+				GetItemKeyInfo = function() return { isCommodity = true } end,
+				GetNumCommoditySearchResults = function() return 1 end,
+				GetCommoditySearchResultInfo = function() return { unitPrice = 200, quantity = 50 } end,
+			}
+			local M = Polestar.Materials
+			assert(M.Search(2841, 20))
+			assert(M.Search(2841, 30))
+			stub.fire("COMMODITY_SEARCH_RESULTS_UPDATED", 2841)
+			stub.advance(0.1)
+			emit("second result")
+			stub.fire("COMMODITY_SEARCH_RESULTS_UPDATED", 2841)
+			stub.advance(0.1)
+		`,
+	});
+	assert.deepEqual(emitted, ['second result', 30]);
+});
+
+test('a later bag count change after an idle BAG_UPDATE_DELAYED still fires AUCTION_BUYS_CHANGED (#6905)', () => {
+	const { emitted } = runAddon({
+		stubs: ['stub_world.lua', 'stub_quests.lua'],
+		addons: ['Polestar'],
+		login: true,
+		script: `
+			local ns, w = Polestar, stub.world
+			local AB, E, Q = ns.AuctionBuys, ns.Engine, ns.QuestDB
+			w.itemInfo[3712] = { name = "Turtle Meat", classID = 7, subclassID = 8 }
+			w.itemInfo[2589] = { name = "Linen Cloth", classID = 7 }
+			local goal = { t = "collect", quest = 555, item = 3712, count = 10, status = "active" }
+			Q.IsLoaded = function() return true end
+			Q.ItemRecord = function(id) return id == 3712 and { "Turtle Meat", 1, 2408, 40, 0 } or nil end
+			Q.HandsOver = function() return false end
+			Q.GetQuestTitle = function() return "Soothing Turtle Bisque" end
+			E.GetGuide = function() return { id = "test/burst-6905", steps = { { goals = { goal } } } } end
+			E.GetLiveStep = function() return 1 end
+			E.Applies = function() return true end
+			local fired = 0
+			ns.On("AUCTION_BUYS_CHANGED", function() fired = fired + 1 end)
+			AB.Changed()
+			stub.advance(0.5)
+			-- UI reads the list once, then an unrelated bag update fires (e.g. moving/looting another item)
+			assert(AB.List("guide")[1].need == 10)
+			fired = 0
+			w.addItem(2589, 1)
+			stub.advance(0.5)
+			local afterIdle = fired
+			-- Without the UI re-reading AB.List, the player now gains a needed item (e.g. disenchanting)
+			w.addItem(3712, 3)
+			stub.advance(0.5)
+			emit({ afterIdle = afterIdle, afterGain = fired, need = AB.List("guide")[1].need })
+		`,
+	});
+	assert.deepEqual(emitted, [{ afterIdle: 0, afterGain: 1, need: 7 }]);
+});

@@ -13,42 +13,47 @@ return {
 
 	-- Step 1: Refuge Pointe
 	-- {zone:1461} Arathi Basin
-	["{zone:1461} is a 15 against 15 battle over five bases, from level 20: hold bases to gather resources, and the first team to 2000 wins. Queue at any battlemaster in the capitals or from the battleground screen. In Classic every 200 resources your team gathers pay everyone 10 reputation, so a win pays 100 and a close loss nearly as much; a game also pays 3 Arathi Basin Marks of Honor for a win, 1 for a loss. The three quests here pay 500 reputation together (200, 200 and 100), once. Forever's Legacy Diplomat perk adds up to 10% to every number in this guide."] = "{zone:1461} es una batalla de 15 contra 15 por cinco bases, desde el nivel 20: mantén bases para juntar recursos, y el primer equipo en llegar a 2000 gana. Entra a la cola con cualquier maestro de batalla de las capitales o desde la pantalla de campos de batalla. En Classic cada 200 recursos que junta tu equipo pagan 10 de reputación a todos, así que una victoria paga 100 y una derrota ajustada casi lo mismo; una partida también paga 3 Marcas de Honor de la Cuenca de Arathi si ganas, 1 si pierdes. Las tres misiones de aquí pagan 500 de reputación entre todas (200, 200 y 100), una vez. La ventaja Diplomático del Legado de Forever suma hasta un 10% a cada número de esta guía.",
+	-- was: ["{zone:1461} is a 15 against 15 battle over five bases, from level 20: hold bases to gather resources, and the first team to 2000 wins. Queue at any battlemaster in the capitals or from the battleground screen. In Classic every 200 resources your team gathers pay everyone 10 reputation, so a win pays 100 and a close loss nearly as much; a game also pays 3 Arathi Basin Marks of Honor for a win, 1 for a loss. The three quests here pay 500 reputation together (200, 200 and 100), once. Forever's Legacy Diplomat perk adds up to 10% to every number in this guide."] = "{zone:1461} es una batalla de 15 contra 15 por cinco bases, desde el nivel 20: mantén bases para juntar recursos, y el primer equipo en llegar a 2000 gana. Entra a la cola con cualquier maestro de batalla de las capitales o desde la pantalla de campos de batalla. En Classic cada 200 recursos que junta tu equipo pagan 10 de reputación a todos, así que una victoria paga 100 y una derrota ajustada casi lo mismo; una partida también paga 3 Marcas de Honor de la Cuenca de Arathi si ganas, 1 si pierdes. Las tres misiones de aquí pagan 500 de reputación entre todas (200, 200 y 100), una vez. La ventaja Diplomático del Legado de Forever suma hasta un 10% a cada número de esta guía."
+	["{zone:1461} is a 15 against 15 battle over five bases, from level 20: hold bases to gather resources, and the first team to 2000 wins. Queue at any battlemaster in the capitals or from the battleground screen. In Classic every 200 resources your team gathers pay everyone 10 reputation, so a win pays 100 and a close loss nearly as much; a game also pays 3 Arathi Basin Marks of Honor for a win, 1 for a loss. The two quests here pay 300 reputation together (200 and 100), once. Forever's Legacy Diplomat perk adds up to 10% to every number in this guide."] = "",
 	-- {npc:14983} Field Marshal Oslight
 	["{npc:14983}: assault four bases, 200"] = "{npc:14983}: asalta cuatro bases, 200",
-	-- {npc:14984} Sergeant Maclear
-	["{npc:14984}: one mark, 200"] = "{npc:14984}: una marca, 200",
 	-- {npc:15351} Alliance Brigadier General
 	["{npc:15351}: three marks, 100"] = "{npc:15351}: tres marcas, 100",
 
-	-- Step 2: Arathi Basin
-	-- {npc:14984} Sergeant Maclear · {zone:1461} Arathi Basin
-	["Assaulting a base means clicking its banner until it turns: you need not hold it. Four marks in all: one for {npc:14984}, three for the Brigadier General. Forever's PvP gear also costs Marks of Honor along with honor: decide what you want before you hand them in. You can carry at most 30 {zone:1461} marks: hand in or spend them before you reach that."] = "Asaltar una base significa hacer clic en su estandarte hasta que cambie: no hace falta mantenerla. Cuatro marcas en total: una para {npc:14984}, tres para el general de brigada. El equipo JcJ de Forever también cuesta Marcas de Honor además de honor: decide qué quieres antes de entregarlas. Puedes llevar como máximo 30 marcas de {zone:1461}: entrégalas o gástalas antes de llegar a eso.",
+	-- Step 2: Arathi Basin (battleground)
+	-- {zone:1461} Arathi Basin
+	["{zone:1461} (battleground)"] = "",
+	-- {zone:1461} Arathi Basin
+	-- was: ["Assaulting a base means clicking its banner until it turns: you need not hold it. Four marks in all: one for {npc:14984}, three for the Brigadier General. Forever's PvP gear also costs Marks of Honor along with honor: decide what you want before you hand them in. You can carry at most 30 {zone:1461} marks: hand in or spend them before you reach that."] = "Asaltar una base significa hacer clic en su estandarte hasta que cambie: no hace falta mantenerla. Cuatro marcas en total: una para {npc:14984}, tres para el general de brigada. El equipo JcJ de Forever también cuesta Marcas de Honor además de honor: decide qué quieres antes de entregarlas. Puedes llevar como máximo 30 marcas de {zone:1461}: entrégalas o gástalas antes de llegar a eso."
+	["Assaulting a base means clicking its banner until it turns: you need not hold it. The Brigadier General asks for three marks. Forever's PvP gear also costs Marks of Honor along with honor: decide what you want before you hand them in. You can carry at most 30 {zone:1461} marks: hand in or spend them before you reach that."] = "",
+	-- {zone:1461} Arathi Basin
+	["Queue for the {zone:1461} battleground at any battlemaster or from the battleground screen."] = "",
 	["Assault the Mine banner"] = "Asalta el estandarte de la Mina",
 	-- {area:3422} Lumber Mill
 	["Assault the {area:3422} banner"] = "Asalta el estandarte de {area:3422}",
 	["Assault the Blacksmith banner"] = "Asalta el estandarte de la Herrería",
 	["Assault the Farm banner"] = "Asalta el estandarte de la Granja",
-	-- {item:20559} Arathi Basin Mark of Honor
-	["one {item:20559}"] = "una {item:20559}",
-	["three more marks"] = "tres marcas más",
+	["three Arathi Basin Marks of Honor"] = "",
 
 	-- Step 3: Back to Refuge Pointe
 	-- {area:320} Refuge Pointe
 	["Back to {area:320}"] = "Vuelve a {area:320}",
-	["hand in the three marks first"] = "entrega primero las tres marcas",
+	-- {npc:15351} Alliance Brigadier General
+	["{npc:15351}: three marks"] = "",
 
 	-- Step 4: League of Arathor to Friendly
 	["League of Arathor to Friendly"] = "Liga de Arathor a Amistoso",
 	-- {quest:8374} Claiming Arathi Basin · {area:320} Refuge Pointe
-	["Neutral to Friendly is 3000 reputation. In Classic a win paid 100 and its 3 marks bring 50 more at the Brigadier General ({quest:8374}, again and again): about 150 a win, some 20 wins. Forever has not published its battleground rates, so count the games as a rough guide. Below level 50 the quests at {area:320} come in a version for your bracket (from level 20): 200 for assaulting the bases, 200 for one mark, then 100 and 50 per 3 marks at the Brigadier General."] = "De Neutral a Amistoso son 3000 de reputación. En Classic una victoria pagaba 100 y sus 3 marcas dan 50 más con el general de brigada ({quest:8374}, una y otra vez): unos 150 por victoria, unas 20 victorias. Forever no ha publicado sus valores de campo de batalla, así que toma el número de partidas como una guía aproximada. Por debajo del nivel 50, las misiones de {area:320} vienen en una versión para tu rango (desde el nivel 20): 200 por asaltar las bases, 200 por una marca, y luego 100 y 50 por cada 3 marcas con el general de brigada.",
+	-- was: ["Neutral to Friendly is 3000 reputation. In Classic a win paid 100 and its 3 marks bring 50 more at the Brigadier General ({quest:8374}, again and again): about 150 a win, some 20 wins. Forever has not published its battleground rates, so count the games as a rough guide. Below level 50 the quests at {area:320} come in a version for your bracket (from level 20): 200 for assaulting the bases, 200 for one mark, then 100 and 50 per 3 marks at the Brigadier General."] = "De Neutral a Amistoso son 3000 de reputación. En Classic una victoria pagaba 100 y sus 3 marcas dan 50 más con el general de brigada ({quest:8374}, una y otra vez): unos 150 por victoria, unas 20 victorias. Forever no ha publicado sus valores de campo de batalla, así que toma el número de partidas como una guía aproximada. Por debajo del nivel 50, las misiones de {area:320} vienen en una versión para tu rango (desde el nivel 20): 200 por asaltar las bases, 200 por una marca, y luego 100 y 50 por cada 3 marcas con el general de brigada."
+	["Neutral to Friendly is 3000 reputation. In Classic a win paid 100 and its 3 marks bring 50 more at the Brigadier General ({quest:8374}, again and again): about 150 a win, some 20 wins. Forever has not published its battleground rates, so count the games as a rough guide. Below level 50 the quests at {area:320} come in a version for your bracket (from level 20): 200 for assaulting the bases, then 100 and 50 per 3 marks at the Brigadier General."] = "",
 	-- {npc:15351} Alliance Brigadier General · {quest:8374} Claiming Arathi Basin
 	["{npc:15351}: {quest:8374} again, 50 reputation for 3 marks"] = "{npc:15351}: {quest:8374} otra vez, 50 de reputación por 3 marcas",
 
 	-- Step 5: Control Four Bases
 	-- {npc:14983} Field Marshal Oslight · {quest:8115} Control Five Bases
 	["At level 60 and Friendly, {npc:14983} asks your team to hold four bases at the same time: 200 reputation, once. It opens {quest:8115} for Exalted."] = "A nivel 60 y en Amistoso, {npc:14983} le pide a tu equipo mantener cuatro bases al mismo tiempo: 200 de reputación, una vez. Abre {quest:8115} para Exaltado.",
-	["four bases held at once"] = "cuatro bases mantenidas a la vez",
+	-- {zone:1461} Arathi Basin
+	["Inside the {zone:1461} battleground (queue at any battlemaster or the battleground screen): four bases held at once"] = "",
 
 	-- Step 6: League of Arathor to Honored
 	["League of Arathor to Honored"] = "Liga de Arathor a Honorable",
@@ -80,30 +85,33 @@ return {
 	-- Step 10: Control Five Bases
 	-- {npc:14983} Field Marshal Oslight · {item:20132} Arathor Battle Tabard
 	["At Exalted, {npc:14983} asks your team to hold all five bases at the same time. It pays 200 reputation and the {item:20132}, the only way to get it."] = "En Exaltado, {npc:14983} le pide a tu equipo mantener las cinco bases al mismo tiempo. Paga 200 de reputación y el {item:20132}, la única forma de conseguirlo.",
-	["all five bases held at once"] = "las cinco bases mantenidas a la vez",
+	-- {zone:1461} Arathi Basin
+	["Inside the {zone:1461} battleground (queue at any battlemaster or the battleground screen): all five bases held at once"] = "",
 
 	-- Step 11: Hammerfall
 	-- {npc:15021} Deathmaster Dwire
 	["{npc:15021}: assault four bases, 200"] = "{npc:15021}: asalta cuatro bases, 200",
-	-- {npc:15022} Deathstalker Mortis
-	["{npc:15022}: one mark, 200"] = "{npc:15022}: una marca, 200",
 	-- {npc:15350} Horde Warbringer
 	["{npc:15350}: three marks, 100"] = "{npc:15350}: tres marcas, 100",
 
-	-- Step 12: Arathi Basin
-	-- {npc:15022} Deathstalker Mortis · {zone:1461} Arathi Basin
-	["Assaulting a base means clicking its banner until it turns: you need not hold it. Four marks in all: one for {npc:15022}, three for the Warbringer. Forever's PvP gear also costs Marks of Honor along with honor: decide what you want before you hand them in. You can carry at most 30 {zone:1461} marks: hand in or spend them before you reach that."] = "Asaltar una base significa hacer clic en su estandarte hasta que cambie: no hace falta mantenerla. Cuatro marcas en total: una para {npc:15022}, tres para el Belisario. El equipo JcJ de Forever también cuesta Marcas de Honor además de honor: decide qué quieres antes de entregarlas. Puedes llevar como máximo 30 marcas de {zone:1461}: entrégalas o gástalas antes de llegar a eso.",
+	-- Step 12: Arathi Basin (battleground)
+	-- {zone:1461} Arathi Basin
+	-- was: ["Assaulting a base means clicking its banner until it turns: you need not hold it. Four marks in all: one for {npc:15022}, three for the Warbringer. Forever's PvP gear also costs Marks of Honor along with honor: decide what you want before you hand them in. You can carry at most 30 {zone:1461} marks: hand in or spend them before you reach that."] = "Asaltar una base significa hacer clic en su estandarte hasta que cambie: no hace falta mantenerla. Cuatro marcas en total: una para {npc:15022}, tres para el Belisario. El equipo JcJ de Forever también cuesta Marcas de Honor además de honor: decide qué quieres antes de entregarlas. Puedes llevar como máximo 30 marcas de {zone:1461}: entrégalas o gástalas antes de llegar a eso."
+	["Assaulting a base means clicking its banner until it turns: you need not hold it. The Warbringer asks for three marks. Forever's PvP gear also costs Marks of Honor along with honor: decide what you want before you hand them in. You can carry at most 30 {zone:1461} marks: hand in or spend them before you reach that."] = "",
 	["Assault the Stables banner"] = "Asalta el estandarte de los Establos",
 
 	-- Step 13: Back to Hammerfall
 	-- {area:321} Hammerfall
 	["Back to {area:321}"] = "Vuelve a {area:321}",
+	-- {npc:15350} Horde Warbringer
+	["{npc:15350}: three marks"] = "",
 
 	-- Step 14: The Defilers to Friendly
 	-- {faction:510} The Defilers
 	["{faction:510} to Friendly"] = "{faction:510} a Amistoso",
 	-- {quest:8370} Conquering Arathi Basin · {area:321} Hammerfall
-	["Neutral to Friendly is 3000 reputation. In Classic a win paid 100 and its 3 marks bring 50 more at the Warbringer ({quest:8370}, again and again): about 150 a win, some 20 wins. Forever has not published its battleground rates, so count the games as a rough guide. Below level 50 the quests at {area:321} come in a version for your bracket (from level 20): 200 for assaulting the bases, 200 for one mark, then 100 and 50 per 3 marks at the Warbringer."] = "De Neutral a Amistoso son 3000 de reputación. En Classic una victoria pagaba 100 y sus 3 marcas dan 50 más con el Belisario ({quest:8370}, una y otra vez): unos 150 por victoria, unas 20 victorias. Forever no ha publicado sus valores de campo de batalla, así que toma el número de partidas como una guía aproximada. Por debajo del nivel 50, las misiones de {area:321} vienen en una versión para tu rango (desde el nivel 20): 200 por asaltar las bases, 200 por una marca, y luego 100 y 50 por cada 3 marcas con el Belisario.",
+	-- was: ["Neutral to Friendly is 3000 reputation. In Classic a win paid 100 and its 3 marks bring 50 more at the Warbringer ({quest:8370}, again and again): about 150 a win, some 20 wins. Forever has not published its battleground rates, so count the games as a rough guide. Below level 50 the quests at {area:321} come in a version for your bracket (from level 20): 200 for assaulting the bases, 200 for one mark, then 100 and 50 per 3 marks at the Warbringer."] = "De Neutral a Amistoso son 3000 de reputación. En Classic una victoria pagaba 100 y sus 3 marcas dan 50 más con el Belisario ({quest:8370}, una y otra vez): unos 150 por victoria, unas 20 victorias. Forever no ha publicado sus valores de campo de batalla, así que toma el número de partidas como una guía aproximada. Por debajo del nivel 50, las misiones de {area:321} vienen en una versión para tu rango (desde el nivel 20): 200 por asaltar las bases, 200 por una marca, y luego 100 y 50 por cada 3 marcas con el Belisario."
+	["Neutral to Friendly is 3000 reputation. In Classic a win paid 100 and its 3 marks bring 50 more at the Warbringer ({quest:8370}, again and again): about 150 a win, some 20 wins. Forever has not published its battleground rates, so count the games as a rough guide. Below level 50 the quests at {area:321} come in a version for your bracket (from level 20): 200 for assaulting the bases, then 100 and 50 per 3 marks at the Warbringer."] = "",
 	-- {npc:15350} Horde Warbringer · {quest:8370} Conquering Arathi Basin
 	["{npc:15350}: {quest:8370} again, 50 reputation for 3 marks"] = "{npc:15350}: {quest:8370} otra vez, 50 de reputación por 3 marcas",
 
@@ -146,15 +154,27 @@ return {
 	["At Exalted, {npc:15021} asks your team to hold all five bases at the same time. It pays 200 reputation and the {item:20131}, the only way to get it."] = "En Exaltado, {npc:15021} le pide a tu equipo mantener las cinco bases al mismo tiempo. Paga 200 de reputación y el {item:20131}, la única forma de conseguirlo.",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
+	-- ["Assaulting a base means clicking its banner until it turns: you need not hold it. Four marks in all: one for {npc:14984}, three for the Brigadier General. Forever's PvP gear also costs Marks of Honor along with honor: decide what you want before you hand them in. You can carry at most 30 {zone:1461} marks: hand in or spend them before you reach that."] = "Asaltar una base significa hacer clic en su estandarte hasta que cambie: no hace falta mantenerla. Cuatro marcas en total: una para {npc:14984}, tres para el general de brigada. El equipo JcJ de Forever también cuesta Marcas de Honor además de honor: decide qué quieres antes de entregarlas. Puedes llevar como máximo 30 marcas de {zone:1461}: entrégalas o gástalas antes de llegar a eso.",
+	-- ["Assaulting a base means clicking its banner until it turns: you need not hold it. Four marks in all: one for {npc:15022}, three for the Warbringer. Forever's PvP gear also costs Marks of Honor along with honor: decide what you want before you hand them in. You can carry at most 30 {zone:1461} marks: hand in or spend them before you reach that."] = "Asaltar una base significa hacer clic en su estandarte hasta que cambie: no hace falta mantenerla. Cuatro marcas en total: una para {npc:15022}, tres para el Belisario. El equipo JcJ de Forever también cuesta Marcas de Honor además de honor: decide qué quieres antes de entregarlas. Puedes llevar como máximo 30 marcas de {zone:1461}: entrégalas o gástalas antes de llegar a eso.",
 	-- ["Exalted with the League of Arathor earns a Legacy Point."] = "Exaltado con la Liga de Arathor da un punto de Legado.",
 	-- ["Exalted with {faction:510} earns a Legacy Point."] = "Exaltado con {faction:510} da un punto de Legado.",
 	-- ["Keep playing {zone:1461}. On Call to Arms: {zone:1461} weekends the {npc:15350} in the capitals takes three Arathi Basin Marks of Honor for extra reputation."] = "Sigue jugando en {zone:1461}. Los fines de semana de Llamada a las armas: {zone:1461}, el {npc:15350} de las capitales acepta tres Marcas de honor de la Cuenca de Arathi a cambio de reputación extra.",
 	-- ["Keep playing {zone:1461}. On Call to Arms: {zone:1461} weekends the {npc:15351} in the capitals takes three Arathi Basin Marks of Honor for extra reputation."] = "Sigue jugando en {zone:1461}. Los fines de semana de Llamada a las armas: {zone:1461}, el {npc:15351} de las capitales acepta tres Marcas de honor de la Cuenca de Arathi a cambio de reputación extra.",
 	-- ["Keep playing {zone:1461}; wins with many bases held pay the most."] = "Sigue jugando {zone:1461}; las victorias con muchas bases en tu poder son las que más dan.",
+	-- ["Neutral to Friendly is 3000 reputation. In Classic a win paid 100 and its 3 marks bring 50 more at the Brigadier General ({quest:8374}, again and again): about 150 a win, some 20 wins. Forever has not published its battleground rates, so count the games as a rough guide. Below level 50 the quests at {area:320} come in a version for your bracket (from level 20): 200 for assaulting the bases, 200 for one mark, then 100 and 50 per 3 marks at the Brigadier General."] = "De Neutral a Amistoso son 3000 de reputación. En Classic una victoria pagaba 100 y sus 3 marcas dan 50 más con el general de brigada ({quest:8374}, una y otra vez): unos 150 por victoria, unas 20 victorias. Forever no ha publicado sus valores de campo de batalla, así que toma el número de partidas como una guía aproximada. Por debajo del nivel 50, las misiones de {area:320} vienen en una versión para tu rango (desde el nivel 20): 200 por asaltar las bases, 200 por una marca, y luego 100 y 50 por cada 3 marcas con el general de brigada.",
+	-- ["Neutral to Friendly is 3000 reputation. In Classic a win paid 100 and its 3 marks bring 50 more at the Warbringer ({quest:8370}, again and again): about 150 a win, some 20 wins. Forever has not published its battleground rates, so count the games as a rough guide. Below level 50 the quests at {area:321} come in a version for your bracket (from level 20): 200 for assaulting the bases, 200 for one mark, then 100 and 50 per 3 marks at the Warbringer."] = "De Neutral a Amistoso son 3000 de reputación. En Classic una victoria pagaba 100 y sus 3 marcas dan 50 más con el Belisario ({quest:8370}, una y otra vez): unos 150 por victoria, unas 20 victorias. Forever no ha publicado sus valores de campo de batalla, así que toma el número de partidas como una guía aproximada. Por debajo del nivel 50, las misiones de {area:321} vienen en una versión para tu rango (desde el nivel 20): 200 por asaltar las bases, 200 por una marca, y luego 100 y 50 por cada 3 marcas con el Belisario.",
+	-- ["all five bases held at once"] = "las cinco bases mantenidas a la vez",
+	-- ["four bases held at once"] = "cuatro bases mantenidas a la vez",
+	-- ["hand in the three marks first"] = "entrega primero las tres marcas",
+	-- ["one {item:20559}"] = "una {item:20559}",
+	-- ["three more marks"] = "tres marcas más",
 	-- ["{faction:509} fights for {zone:1461} from {area:320}. Their reputation comes from the battleground: the resources your team gathers pay it to everyone, so holding more bases for longer pays more. Queue at any battlemaster. Forever's Legacy Diplomat perk increases reputation gains."] = "{faction:509} lucha por {zone:1461} desde {area:320}. Su reputación viene del campo de batalla: los recursos que reúne tu equipo la dan a todos, así que mantener más bases durante más tiempo da más. Ponte en cola con cualquier maestro de batalla. La ventaja de Legado Diplomático de Forever aumenta la reputación obtenida.",
 	-- ["{faction:510} fight for {zone:1461} from {area:321}. Their reputation comes from the battleground: the resources your team gathers pay it to everyone, so holding more bases for longer pays more. Queue at any battlemaster. Forever's Legacy Diplomat perk increases reputation gains."] = "{faction:510} luchan por {zone:1461} desde {area:321}. Su reputación viene del campo de batalla: los recursos que reúne tu equipo la dan a todos, así que mantener más bases durante más tiempo da más. Ponte en cola con cualquier maestro de batalla. La ventaja de Legado Diplomático de Forever aumenta la reputación obtenida.",
 	-- ["{npc:14983}'s The Battle for {zone:1461}! (assault every base) and Control Four Bases / Control Five Bases are one-time quests; {npc:14984} beside him takes Arathi Resource Crates."] = "La batalla por {zone:1461} de {npc:14983} (asalta todas las bases) y Toma el control de cuatro bases / Toma el control de cinco bases son misiones únicas; {npc:14984}, a su lado, acepta Cajones de recursos de Arathi.",
+	-- ["{npc:14984}: one mark, 200"] = "{npc:14984}: una marca, 200",
 	-- ["{npc:15021}'s The Battle for {zone:1461}! (assault every base) and Take Four Bases / Take Five Bases are one-time quests; {npc:15022} beside him takes Arathi Resource Crates."] = "La batalla por {zone:1461} de {npc:15021} (asalta todas las bases) y Toma el contol de cuatro bases / Toma el contol de cinco bases son misiones únicas; {npc:15022}, a su lado, acepta Cajones de recursos de Arathi.",
+	-- ["{npc:15022}: one mark, 200"] = "{npc:15022}: una marca, 200",
 	-- ["{npc:15126} hands out one Defiler's care package by level"] = "{npc:15126} entrega un paquete de cuidados de Rapiñador según tu nivel",
 	-- ["{npc:15127} hands out one Arathor care package by level"] = "{npc:15127} entrega un paquete de curación de Arathor según tu nivel",
+	-- ["{zone:1461} is a 15 against 15 battle over five bases, from level 20: hold bases to gather resources, and the first team to 2000 wins. Queue at any battlemaster in the capitals or from the battleground screen. In Classic every 200 resources your team gathers pay everyone 10 reputation, so a win pays 100 and a close loss nearly as much; a game also pays 3 Arathi Basin Marks of Honor for a win, 1 for a loss. The three quests here pay 500 reputation together (200, 200 and 100), once. Forever's Legacy Diplomat perk adds up to 10% to every number in this guide."] = "{zone:1461} es una batalla de 15 contra 15 por cinco bases, desde el nivel 20: mantén bases para juntar recursos, y el primer equipo en llegar a 2000 gana. Entra a la cola con cualquier maestro de batalla de las capitales o desde la pantalla de campos de batalla. En Classic cada 200 recursos que junta tu equipo pagan 10 de reputación a todos, así que una victoria paga 100 y una derrota ajustada casi lo mismo; una partida también paga 3 Marcas de Honor de la Cuenca de Arathi si ganas, 1 si pierdes. Las tres misiones de aquí pagan 500 de reputación entre todas (200, 200 y 100), una vez. La ventaja Diplomático del Legado de Forever suma hasta un 10% a cada número de esta guía.",
 }

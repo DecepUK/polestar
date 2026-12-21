@@ -89,3 +89,56 @@ test('a row with no place takes the step, goal and place of the duplicate it hid
 	}`);
 	assert.deepEqual(rows, [{ step: 2, goal: 4, place: true }]);
 });
+
+test('held along-until step past its stop label drops untilStep and shows "Along the way"', () => {
+	const [beforeUntil, beforeLabel, afterCount, afterUntil, afterLabel] = runAddon({
+		stubs: ['stub_world.lua'],
+		addons: ['Polestar'],
+		login: true,
+		script: `
+			local w = stub.world
+			w.addMap(1429, { name = "Elwynn Forest", c = 0, left = 1500, right = -1500, top = 500, bottom = -1500 })
+			w.moveTo(1429, 48.5, 42.5)
+			w.accept(33, { { text = "Tough Wolf Meat: 1/8", type = "item", required = 8, have = 1 } }, "Wolves Across the Border")
+			w.accept(7, { { text = "Kobold Vermin slain: 0/10", required = 10 } }, "Kobold Camp Cleanup")
+			w.accept(15, { { text = "Kobold Workers slain: 0/10", required = 10 } }, "Investigate Echo Ridge")
+			w.accept(21, { { text = "Kobold Laborers slain: 0/12", required = 12 } }, "Skirmish at Echo Ridge")
+			Polestar.RegisterPack({ addon = "Polestar_Test", id = "test", format = 1, title = "Test", author = "Test", version = "1", license = "MIT" })
+			assert(Polestar.RegisterGuide({ id = "test/along-held", pack = "test", title = "Along Held", minLevel = 1, maxLevel = 10, steps = {
+				{ title = "Wolves", along = "camp", goals = {
+					{ t = "collect", quest = 33, oi = 1, item = 750, itemName = "Tough Wolf Meat", count = 8, map = 1429, x = 46, y = 38 },
+				} },
+				{ title = "Vermin", goals = {
+					{ t = "kill", quest = 7, oi = 1, target = "Kobold Vermin", count = 10, map = 1429, x = 47, y = 35 },
+				} },
+				{ title = "Echo Ridge", label = "camp", goals = {
+					{ t = "kill", quest = 15, oi = 1, target = "Kobold Worker", count = 10, map = 1429, x = 47, y = 32 },
+				} },
+				{ title = "Deep Mine", goals = {
+					{ t = "kill", quest = 21, oi = 1, target = "Kobold Laborer", count = 12, map = 1429, x = 49, y = 28 },
+				} },
+			} }))
+			local E, GF = Polestar.Engine, Polestar.UI.GuideFrame
+			assert(E.SetGuide("test/along-held"))
+			stub.advance(1)
+			GF.Update()
+			local before = E.GetAlong()
+			emit(before[1] and before[1].untilStep or false)
+			emit(GF.parts.along.Label:GetText())
+			-- Advance past the "camp" stop label (step 3) to step 4 while quest 33 is still unfinished in the log.
+			w.progress(7, 1, 10)
+			w.progress(15, 1, 10)
+			stub.advance(1)
+			GF.Update()
+			local after = E.GetAlong()
+			emit(#after)
+			emit(after[1] and after[1].untilStep or false)
+			emit(GF.parts.along.Label:GetText())
+		`,
+	}).emitted;
+	assert.equal(beforeUntil, 3);
+	assert.equal(beforeLabel, 'Along the way, until step 2');
+	assert.equal(afterCount, 1);
+	assert.equal(afterUntil, false, 'held along step past stop label must not report stale untilStep');
+	assert.equal(afterLabel, 'Along the way');
+});

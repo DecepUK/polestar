@@ -221,3 +221,110 @@ fn a_night_elf_druid_in_their_own_start_keeps_every_step_of_the_chain() {
 	assert_eq!(out["moonkin"], json!(["goto:pending", "use:pending", "complete:pending"]));
 	assert_eq!(out["turnin"], json!(["goto:pending", "turnin:pending"]));
 }
+
+// #6587 (Diskmaster, an Undead Priest in Mulgore): the well chain is the Taurens' by the quest database (Poison
+// Water 748 and Wildmane Cleansing 760: race mask 32), and Thunderhorn's Report (98435) is open to every Horde race
+// by its own mask but offered only after Wildmane Cleansing. 99001 needs one of Wildmane Cleansing and Dangers of
+// the Windfury (743, every Horde race). Layout of a record: title, level, minLevel, races, classes, faction, then
+// pre (one of) as field 10 and raceHigh as field 18.
+const MULGORE: &str = r#"
+AddRecords("quests", {
+	[743] = { "Dangers of the Windfury", 8, 5, 178, nil, 2, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, 2 },
+	[748] = { "Poison Water", 5, 4, 32, nil, 2, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, nil, 0 },
+	[760] = { "Wildmane Cleansing", 10, 4, 32, nil, 2, nil, nil, nil, 748, nil, nil, nil, nil, nil, nil, nil, 0 },
+	[98435] = { "Thunderhorn's Report", 10, 4, 178, nil, 2, nil, nil, nil, 760, nil, nil, nil, nil, nil, nil, nil, 2 },
+	[99001] = { "Either Way", 10, 4, 178, nil, 2, nil, nil, nil, { 760, 743 }, nil, nil, nil, nil, nil, nil, nil, 2 },
+})
+Polestar.QuestDB.SetMeta({})
+Polestar.RegisterGuide({ id = "test/mulgore", pack = "test", title = "Mulgore", faction = "Horde", races = { "Tauren" },
+	minLevel = 1, maxLevel = 13, category = "Leveling", zone = 1412, zoneName = "Mulgore", steps = {
+	{ title = "Bloodhoof Village", goals = {
+		{ t = "accept", quest = 743, title = "Dangers of the Windfury", npc = 2985, npcName = "Ruul Eagletalon", map = 1412, x = 47, y = 62 },
+		{ t = "accept", quest = 748, title = "Poison Water", npc = 2948, npcName = "Mull Thunderhorn", map = 1412, x = 47.4, y = 63.6 } } },
+	{ title = "Bloodhoof Village", goals = {
+		{ t = "turnin", quest = 760, title = "Wildmane Cleansing", npc = 2948, npcName = "Mull Thunderhorn", map = 1412, x = 47.4, y = 63.6 },
+		{ t = "accept", quest = 98435, title = "Thunderhorn's Report", npc = 2948, npcName = "Mull Thunderhorn", pre = { 760 }, preTitles = { [760] = "Wildmane Cleansing" }, map = 1412, x = 47.4, y = 63.6 },
+		{ t = "accept", quest = 99001, title = "Either Way", npc = 2948, npcName = "Mull Thunderhorn", map = 1412, x = 47.4, y = 63.6 } } },
+	{ title = "Elder Rise", goals = {
+		{ t = "goto", text = "Elder Rise", map = 1412, x = 40, y = 20 },
+		{ t = "turnin", quest = 98435, title = "Thunderhorn's Report", npc = 5769, npcName = "Arch Druid Hamuul Runetotem", map = 1412, x = 40, y = 20 } } },
+} })
+"#;
+
+fn run_mulgore(race: &str, script: &str) -> Value {
+	let before = format!(
+		r#"w.addMap(1412, {{ name = "Mulgore", c = 1, left = 2000, right = -2000, top = 500, bottom = -3000 }})
+w.race, w.raceName, w.faction, w.class, w.className, w.level = "{race}", "{race}", "Horde", "WARRIOR", "Warrior", 10
+w.moveTo(1412, 47, 62); w.zone, w.subzone = "Mulgore", "Bloodhoof Village""#
+	);
+	emitted(&RunAddon {
+		stubs: vec!["stub_world.lua"],
+		before: format!("{WORLD}{before}"),
+		addons: vec!["Polestar".into()],
+		script: [TEST_PACK, TEST_SOURCE, ADD_RECORDS_LUA, MULGORE, HELPERS, script].join("\n"),
+		..Default::default()
+	})
+	.remove(0)
+}
+
+const MULGORE_PLAY: &str = r#"
+	E.SetGuide("test/mulgore"); stub.advance(0.6)
+	local status = function(s)
+		local out = {}
+		for gi, g in ipairs(E.GetStepView(s).goals) do out[gi] = g.t .. ":" .. g.status end
+		return out
+	end
+	emit({ first = status(1), mull = status(2), elder = status(3) })"#;
+
+#[test]
+fn t_6587_a_quest_behind_a_chain_the_race_cannot_take_is_not_theirs_either() {
+	let out = run_mulgore("Scourge", MULGORE_PLAY);
+	assert_eq!(out["first"], json!(["accept:active", "accept:na"]));
+	// Thunderhorn's Report follows Wildmane Cleansing alone: its accept, its hand-in and the walk that only serves
+	// it are none of an Undead's. A quest with another way in (Dangers of the Windfury) stays.
+	assert_eq!(out["mull"], json!(["turnin:na", "accept:na", "accept:pending"]));
+	assert_eq!(out["elder"], json!(["goto:na", "turnin:na"]));
+}
+
+#[test]
+fn t_6587_once_the_prerequisite_is_done_the_quest_behind_it_stays() {
+	// The data can be wrong about who takes a quest: a hand-in the game recorded opens the next one.
+	let out = run_mulgore("Scourge", &format!("w.complete({{ 760 }}); stub.advance(0.6)\n{MULGORE_PLAY}"));
+	assert_eq!(out["mull"][1], "accept:pending");
+	assert_eq!(out["elder"], json!(["goto:pending", "turnin:pending"]));
+	// So does the quest itself in the log: its hand-in is theirs.
+	let held = run_mulgore("Scourge", &format!("w.onQuest(98435, {{}}); stub.advance(0.6)\n{MULGORE_PLAY}"));
+	assert_ne!(held["elder"][1], "turnin:na", "{held}");
+}
+
+#[test]
+fn t_6587_a_tauren_keeps_the_whole_chain() {
+	let out = run_mulgore("Tauren", MULGORE_PLAY);
+	assert_eq!(out["first"], json!(["accept:active", "accept:active"]));
+	// Wildmane Cleansing is not in the log yet, so the report waits for it: struck, with its reason, not gone.
+	assert_eq!(out["mull"], json!(["turnin:na", "accept:skipped", "accept:pending"]));
+	assert_eq!(out["elder"], json!(["goto:pending", "turnin:skipped"]));
+}
+
+#[test]
+fn a_shared_stormwind_quest_does_not_send_a_gnome_to_zephras_isle_5340() {
+	for progress in ["w.onQuest(399)", "w.complete({399})"] {
+		let out = run(
+			&format!(
+				r#"w.race, w.raceName, w.raceID = "Gnome", "Gnome", 7
+			w.class, w.className, w.level = "MAGE", "Mage", 13
+			{progress}"#
+			),
+			r#"
+			Polestar.RegisterGuide({ id = "test/zephras", pack = "test", title = "Zephras Isle", faction = "Alliance", races = { "Skyborne" },
+				minLevel = 1, maxLevel = 15, category = "Leveling", zone = 2521, zoneName = "Zephras Isle", steps = {
+				{ title = "Thendal Grove", goals = { { t = "accept", quest = 92460, title = "Coming of Age", npc = 251362, map = 2521, x = 42.76, y = 23.46 } } },
+				{ title = "Baros Alexston", goals = { { t = "accept", quest = 399, title = "Humble Beginnings", npc = 1646, map = 1453, x = 57.73, y = 47.71 } } },
+			} })
+			E.SetGuide("test/zephras"); stub.advance(0.6)
+			emit(shown())"#,
+		);
+		assert_eq!(out["notice"], "Another race's starting zone", "{progress}: {out}");
+		assert_eq!(out["wp"], false);
+	}
+}

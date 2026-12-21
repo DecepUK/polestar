@@ -263,3 +263,62 @@ fn a_skin_keeps_the_class_card_to_the_chain_s_first_step() {
 	assert_eq!(out[0]["fold"], false, "no card, nothing folded into it: {}", out[0]);
 	assert_eq!(out[1]["card"], 1530, "Polestar's own look: the card on every step of the chain: {}", out[1]);
 }
+
+#[test]
+fn skipping_a_way_choice_offers_undo_instead_of_guide_complete_and_names_the_way_6706() {
+	let out = emitted(&RunAddon {
+		stubs: vec!["stub_world.lua"],
+		before: WORLD.into(),
+		addons: vec![Addon::name("Polestar")],
+		script: [
+			TEST_PACK,
+			TEST_SOURCE,
+			r#"
+			local ok, err = Polestar.RegisterGuide({
+				id = "test/cooking", pack = "test", title = "Cooking 1-300", category = "Professions",
+				minLevel = 5, maxLevel = 60,
+				steps = {
+					{ title = "Choose how you get your ingredients", goals = {
+						{ t = "way", way = "meat", text = "Cook what you kill while leveling", item = 769, either = true },
+						{ t = "way", way = "fish", text = "Fish / Auction House", either = true },
+					} },
+					{ title = "Hand in Clamlette Surprise", goals = { { t = "turnin", quest = 6610, title = "Clamlette Surprise", npc = 8125, map = 1413, x = 52.6, y = 28.1 } } },
+					{ title = "Buy Soothing Spices", when = { { k = "way", way = "meat" } }, goals = { { t = "buy", item = 3713, itemName = "Soothing Spices", count = 1 } } },
+				},
+			})
+			assert(ok, err)
+			"#,
+			HELPERS,
+			"stub.login()",
+			r#"stub.fire("QUEST_LOG_UPDATE"); stub.advance(0.6)"#,
+			r#"E.SetGuide("test/cooking"); stub.advance(1)"#,
+			r#"
+			local completed = 0
+			Polestar.On("GUIDE_COMPLETED", function() completed = completed + 1 end)
+			GF.SkipStep(); flush()
+			w.turnIn(6610); flush()
+			local ended = snap()
+			ended.completed = completed
+			ended.state = E.GetGuideState("test/cooking")
+			ended.why = E.GetStepView(3) and E.GetStepView(3).why or false
+			emit(ended)
+			GF.parts.empty.Primary.psAction(); flush()
+			local unskipped = snap()
+			E.ToggleGoal(1, 1); flush()
+			emit({ unskipped = unskipped, meat = E.GetLiveStep() })
+			"#,
+		]
+		.join("\n"),
+		..Default::default()
+	});
+	assert_eq!(out[0]["live"], false, "{}", out[0]);
+	assert_eq!(out[0]["empty"], "The rest of this guide follows from a skipped step", "{}", out[0]);
+	assert_eq!(out[0]["text"], "You skipped Choose how you get your ingredients, and the steps after it wait on that choice. Undo the skip to pick a way.", "{}", out[0]);
+	assert_eq!(out[0]["primary"], "Undo the skip", "{}", out[0]);
+	assert_eq!(out[0]["completed"], 0, "{}", out[0]);
+	assert_eq!(out[0]["state"], "started", "{}", out[0]);
+	assert_eq!(out[0]["why"], "Only if you pick “Cook what you kill while leveling”", "{}", out[0]);
+	assert_eq!(out[1]["unskipped"]["live"], 1, "{}", out[1]);
+	assert_eq!(out[1]["unskipped"]["empty"], false, "{}", out[1]);
+	assert_eq!(out[1]["meat"], 3, "{}", out[1]);
+}

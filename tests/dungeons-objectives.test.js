@@ -66,3 +66,29 @@ for (const [locale, lines] of Object.entries(expected)) {
 		assert.deepEqual(actual, lines);
 	});
 }
+
+test('Dungeons.ObjectiveText guards secret player identity and sex tokens cleanly', () => {
+	const [out] = runAddon({
+		addons: [{ name: 'Polestar', files: ['Core/Core.xml', 'Core/LuaChunks.lua', 'Core/Names.lua'] }],
+		script: `
+assert(loadfile(${source}))("Polestar", Polestar)
+local SECRET = {}
+issecretvalue = function(v) return v == SECRET end
+UnitName = function() return SECRET end
+UnitClass = function() return SECRET end
+UnitRace = function() return SECRET end
+UnitSex = function() return SECRET end
+local origGet = Polestar.Names.Get
+Polestar.Names.Get = function(k, id)
+	if k == "objective" and id == -10 then return "Meet $N the $R $C ($Ghe:she;)" end
+	return origGet and origGet(k, id)
+end
+local ok, line = pcall(Polestar.Dungeons.ObjectiveText, {
+	id = -10,
+	objectives = { { k = "event", name = "Fallback event" } },
+})
+Polestar.Names.Get = origGet
+emit({ ok = ok, line = line })`,
+	}).emitted;
+	assert.deepEqual(out, { ok: true, line: 'Meet  the   (he)' });
+});

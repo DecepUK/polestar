@@ -3,18 +3,22 @@ title The Darkreaver Menace
 category Class
 class Shaman
 folder Shaman
-faction Horde
 levels 58-60
 zone Orgrimmar
-keywords Material Assistance, The Darkreaver Menace, Sagorne Creststrider, Azerothian Diamond, Pristine Black Diamond, Divination Scryer, Death Knight Darkreaver, Great Ossuary, Scholomance, Skyfury Helm, Shaman, class quest
-reward text 200 Horde reputation
-why A Scholomance fight at 60 for Horde reputation; the Skyfury Helm may be gone in Forever.
+keywords Material Assistance, The Darkreaver Menace, Sagorne Creststrider, Eldrun Stormbreaker, Forlorn Caverns, Ironforge, Azerothian Diamond, Pristine Black Diamond, Divination Scryer, Death Knight Darkreaver, Great Ossuary, Scholomance, Skyfury Helm, Shaman, class quest
+reward text 200 faction reputation
+why A Scholomance fight at 60 for faction reputation and experience; the Skyfury Helm may be gone in Forever.
 
-# The level 60 Shaman chain: Material Assistance (7667: an Azerothian Diamond
-# and a Pristine Black Diamond for Sagorne Creststrider in Orgrimmar) -> The
-# Darkreaver Menace (8258: use the Divination Scryer in the Great Ossuary of
-# Scholomance, beat the spirits it calls and then Death Knight Darkreaver, and
-# bring his head to Sagorne).
+# The level 60 Shaman chain for both factions:
+# - Horde: Material Assistance (7667: an Azerothian Diamond and a Pristine Black
+#   Diamond for Sagorne Creststrider in Orgrimmar) -> The Darkreaver Menace
+#   (8258: use the Divination Scryer in the Great Ossuary of Scholomance, beat
+#   the spirits it calls and then Death Knight Darkreaver, and bring his head to
+#   Sagorne).
+# - Alliance (Dwarf): Forever's Alliance version with Eldrun Stormbreaker in
+#   Ironforge's Forlorn Caverns: Material Assistance (97168, minLevel 58) ->
+#   The Darkreaver Menace (97169, same diamonds and Scholomance Great Ossuary
+#   fight for Darkreaver's Head 18880).
 # Sources: quests.json, npcs.json and items.json (giver, objectives,
 # droppers); Forever's quest data (quest 8258: the
 # "Series" box 7667 -> 8258, 200 Horde reputation) and its Shaman class page
@@ -33,7 +37,9 @@ why A Scholomance fight at 60 for Horde reputation; the Skyfury Helm may be gone
 # Dungeon work: Darkreaver and his spirits are elites inside Scholomance, a
 # dungeon for 58-60; bring a group. The diamonds are rare drops: the auction
 # house is the usual source.
-# Horde only: the data and Forever's quest data list no Alliance version.
+# Both factions: Horde via Sagorne Creststrider (7667 -> 8258) and Alliance
+# Dwarf Shamans via Eldrun Stormbreaker (97168 -> 97169, observed in live
+# Forever recordings).
 # Left out: the level 60 armor quests open to Shamans (Vision of Voodress
 # 8116-8119 and the Augur's set 8056, 8074, 8075 from Zul'Gurub; Vodouisant's
 # Vigilant Embrace 8188; Armaments of War 8380; the Stormcaller's and
@@ -64,32 +70,59 @@ why A Scholomance fight at 60 for Horde reputation; the Skyfury Helm may be gone
 # INGAME: can a Skyborne shaman take Material Assistance (7667)? Forever's quest page says Orc, Tauren and Troll only.
 
 step Sagorne Creststrider
+  only Horde
   zone Orgrimmar
   tip At 58 Sagorne Creststrider, the shaman trainer in the Valley of Wisdom, asks for two rare diamonds; every Horde shaman goes to him. Skyborne: Forever's quest page lists this quest for Orcs, Tauren and Trolls only: ask before you buy the diamonds.
   level 59
   accept 7667                                 -- Sagorne Creststrider
 
+step Eldrun Stormbreaker
+  only Alliance
+  zone Ironforge
+  tip At 58 Eldrun Stormbreaker, the shaman trainer in the Forlorn Caverns of Ironforge, asks for two rare diamonds: an Azerothian Diamond and a Pristine Black Diamond.
+  level 59
+  accept 97168                                -- Eldrun Stormbreaker
+
 step Two diamonds
   zone Western Plaguelands
   tip Both diamonds are rare: the auction house is the quick way. Miners find the Azerothian Diamond in about one Thorium vein in a hundred (the Small Thorium Veins north of Morgan's Vigil in the Burning Steppes respawn every five minutes). The Pristine Black Diamond drops from high-level elites at about one in a hundred, best from the rare elite Revanchion (about one in nine).
   level 60
-  collect 12800 quest 7667.1                  -- Azerothian Diamond
-  collect 18335 quest 7667.2                  -- Pristine Black Diamond
+  collect 12800 quest 7667.1 only Horde       -- Azerothian Diamond
+  collect 18335 quest 7667.2 only Horde       -- Pristine Black Diamond
+  collect 12800 quest 97168.1 only Alliance   -- Azerothian Diamond
+  collect 18335 quest 97168.2 only Alliance   -- Pristine Black Diamond
 
 step Sagorne Creststrider
+  only Horde
   zone Orgrimmar
   tip The Darkreaver Menace needs level 60.
   turnin 7667                                 -- Sagorne Creststrider
   level 60
   accept 8258                                 -- he hands you the Divination Scryer
 
+step Eldrun Stormbreaker
+  only Alliance
+  zone Ironforge
+  tip Hand in the diamonds to Eldrun Stormbreaker in the Forlorn Caverns; he hands you the Divination Scryer for Scholomance.
+  turnin 97168                                -- Eldrun Stormbreaker
+  level 60
+  accept 97169                                -- he hands you the Divination Scryer
+
 step The Great Ossuary
   zone Western Plaguelands
   tip A five-player dungeon event: Scholomance lies under Caer Darrow, the island town in the south-east of the Western Plaguelands. The Divination Scryer goes in the centre of the Great Ossuary's basement once every mob in the room is dead, and four waves of spirits follow, each closing with an Aspect mini-boss (the first wave weak and slow, the rest elite). A corner keeps other mobs out, and it is long. Then Death Knight Darkreaver (level 62 elite) appears: he Cleaves, casts Shadow Bolt and Blood Leech, and Dominates a player's mind against the group. His head always drops.
   level 60
-  use 18746 quest 8258.1 @68.9,75.2
-  collect 18880 quest 8258.1 @68.9,75.2 group 5 -- Darkreaver's Head
+  use 18746 quest 8258.1 optional @68.9,75.2 only Horde
+  collect 18880 x1 quest 8258.1 @68.9,75.2 group 5 only Horde -- Darkreaver's Head
+  use 18746 quest 97169.1 optional @68.9,75.2 only Alliance
+  collect 18880 x1 quest 97169.1 @68.9,75.2 group 5 only Alliance -- Darkreaver's Head
 
 step Sagorne Creststrider
+  only Horde
   zone Orgrimmar
   turnin 8258                                 -- Sagorne Creststrider: 200 Horde reputation; the Skyfury Helm may be gone
+
+step Eldrun Stormbreaker
+  only Alliance
+  zone Ironforge
+  turnin 97169                                -- Eldrun Stormbreaker: experience and reputation; the Skyfury Helm may be gone

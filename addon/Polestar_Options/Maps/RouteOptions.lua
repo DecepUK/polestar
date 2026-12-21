@@ -308,11 +308,12 @@ end
 local function buildPreview(view)
 	local P = ns.UI.Preview
 	local f = P.Band(view)
-	-- The legend: a stroke in each ride's colour and its name.
+	-- The legend: a stroke in each ride's colour and its name. Reflowed for
+	-- the band's width on each layout (one row when wide, wrapped cleanly
+	-- under the world map in the narrower side preview).
 	local legend = CreateFrame("Frame", nil, f)
 	legend:SetHeight(P.LINE_H)
 	f.Legend = {}
-	local lx = 0
 	for i, ride in ipairs(RIDES) do
 		local item = CreateFrame("Frame", nil, legend)
 		item.Stroke = item:CreateTexture(nil, "ARTWORK")
@@ -322,14 +323,40 @@ local function buildPreview(view)
 		item.Label = W.Text(item, "label", "textMuted")
 		item.Label:SetText(ride[2])
 		item.Label:SetPoint("LEFT", item.Stroke, "RIGHT", 6, 0)
-		local iw = 20 + math.ceil(W.TextWidth(item.Label))
-		item:SetSize(iw, P.LINE_H)
-		item:SetPoint("LEFT", legend, "LEFT", lx, 0)
-		lx = lx + iw + 16
 		item.psKind = ride[1]
 		f.Legend[i] = item
 	end
-	legend:SetWidth(max(1, lx - 16))
+	local LEGEND_GAP, LEGEND_ROW_GAP = 16, 4
+	local function layoutLegend(maxW)
+		local rows, row, rw = {}, {}, 0
+		for _, item in ipairs(f.Legend) do
+			local iw = 20 + math.ceil(W.TextWidth(item.Label))
+			item:SetSize(iw, P.LINE_H)
+			local need = #row > 0 and (rw + LEGEND_GAP + iw) or iw
+			if #row > 0 and need > maxW then
+				rows[#rows + 1] = { items = row, w = rw }
+				row, rw = { item }, iw
+			else
+				row[#row + 1] = item
+				rw = need
+			end
+		end
+		if #row > 0 then rows[#rows + 1] = { items = row, w = rw } end
+		local lw = 1
+		for _, r in ipairs(rows) do if r.w > lw then lw = r.w end end
+		local lh = max(P.LINE_H, #rows * P.LINE_H + max(0, #rows - 1) * LEGEND_ROW_GAP)
+		legend:SetSize(lw, lh)
+		for ri, r in ipairs(rows) do
+			local rx = floor((lw - r.w) / 2 + 0.5)
+			local ry = (ri - 1) * (P.LINE_H + LEGEND_ROW_GAP)
+			for _, item in ipairs(r.items) do
+				item:ClearAllPoints()
+				item:SetPoint("TOPLEFT", legend, "TOPLEFT", rx, -ry)
+				rx = rx + item:GetWidth() + LEGEND_GAP
+			end
+		end
+	end
+	layoutLegend(BARRENS.crop[3])
 	local h = P.MapHero(f, BARRENS, legend)
 	f.Hero, f.world, f.mm = h, h.World, h.MmCanvas
 	local cx0, cy0, cw, ch = unpack(BARRENS.crop)
@@ -399,7 +426,7 @@ local function buildPreview(view)
 		["nav.drawIn"] = { walkLeg, flightLeg, boatLeg }, ["nav.laterAlpha"] = { boatLeg }, ["nav.lineOutline"] = { walkLeg, flightLeg },
 		["nav.walkColor"] = { walkLeg, mm }, ["nav.dotColor"] = { walkLeg, flightLeg, boatLeg }, ["nav.lineWidth"] = { walkLeg, flightLeg },
 		["nav.walkedFade"] = { walkLeg }, ["nav.routeChevrons"] = { walkLeg, flightLeg }, ["nav.flightDash"] = { flightLeg },
-		["nav.dotSize"] = { walkLeg }, ["nav.dotSpacing"] = { walkLeg },
+		["nav.dangerLine"] = { walkLeg }, ["nav.dotSize"] = { walkLeg }, ["nav.dotSpacing"] = { walkLeg },
 		["nav.sparkleColor"] = both, ["nav.sparkleSize"] = both, ["nav.sparkleIntensity"] = both, ["nav.sparkleSubtlety"] = both,
 		["nav.sparkleDensity"] = both, ["nav.sparkleMax"] = both, ["nav.sparkleFlow"] = both, ["nav.sparkleLater"] = { boatLeg },
 		["nav.flightColor"] = { flightLeg, legendItems[1] }, ["nav.boatColor"] = { boatLeg, legendItems[2] },
@@ -408,8 +435,11 @@ local function buildPreview(view)
 		f:Light(key, unpack(parts))
 	end
 
-	function f:Content()
+	function f:Content(width, tall)
 		local w, hh, labels = h.Size()
+		local kw = width and min(1, (width - 2 * P.BAND_SIDE) / max(1, w)) or 1
+		if tall then kw = min(kw, max(0.05, (tall - P.LINE_GAP - P.LINE_H) / max(1, hh))) end
+		layoutLegend(max(1, floor(cw * max(0.05, kw))))
 		for i, s in ipairs(STOPS) do
 			self.marks[i]:ClearAllPoints()
 			self.marks[i]:SetPoint("CENTER", h.Layer, "TOPLEFT", s[1] - cx0, -(s[2] - cy0))
@@ -511,6 +541,9 @@ register(L["Route lines"], {
 	{ kind = "slider", key = "nav.lineOutline", label = L["Outline"], min = 0, max = 2, step = 0.05, format = percent, new = NEW, disabled = off,
 		help = L["The dark edge under the line and dots (the line's soft shadow), so they stand out on bright ground. 0% takes it away."],
 		search = "shadow, outline, border, contrast, edge, stroke, readability, dark edge, halo" },
+	{ kind = "toggle", key = "nav.dangerLine", label = L["Danger lines"], disabled = off,
+		help = L["On the world map and the minimap, draw the straight way through the other faction's town that a walk goes round as a red dotted line with a cross at its middle, and on the world map name it: \"Danger: Southshore\". It only shows it: the route and the arrow stay as they are. Needs route lines."],
+		search = "danger, red line, dotted, cross, enemy town, hostile town, avoid, detour, map" },
 }, { toggle = Ref("toggle", "nav.routeLines", { label = L["Route lines"] }) })
 
 -- The walks' own colour and the route colour presets (nav.dotColor): the
@@ -646,20 +679,4 @@ register(L["Flights & rides"], {
 	colour("tram", "tramColor", L["Trams & lifts"], L["The Deeprun Tram's and lifts' colour. Right-click for the theme's."],
 		"tram colour, color, deeprun, lift, elevator, underground"),
 })
-
--- Essentials (the page's lead tab): the styles, then the settings players
--- change most, each a reference to its row on Route; the size row is the
--- drawn style's own (line thickness, dot size or sparkle size).
-local O = ns.UI and ns.UI.Options
-if O and O.Ref then
-	local Ref = O.Ref
-	local ESSENTIALS = L["Essentials"]
-	register(L["Style"], { Ref("cards", "nav.lineStyle", { label = L["Style"], wide = true, disabled = off, choices = STYLE_CARDS }) }, { tab = ESSENTIALS, lead = true })
-	register(L["Route lines"], {
-		Ref("slider", "nav.laterAlpha"), Ref("color", "nav.walkColor"),
-		Ref("slider", "nav.worldRouteAlpha"), Ref("slider", "nav.minimapRouteAlpha"),
-		Ref("slider", "nav.lineWidth", { needs = drawn("line") }), Ref("slider", "nav.dotSize", { needs = drawn("dots") }),
-		Ref("slider", "nav.sparkleSize", { needs = drawn("sparkle") }), Ref("color", "nav.flightColor"),
-	}, { tab = ESSENTIALS, jump = { tab = ROUTE, section = L["Route lines"] }, toggle = Ref("toggle", "nav.routeLines") })
-end
 

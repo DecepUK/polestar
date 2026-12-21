@@ -122,7 +122,7 @@ function artisanSteps(ctx, { level = false } = {}) {
 		// `gather Fishing <rank>`: a catch of Fishing's in the bags (the engine picks its waters by the Fishing skill);
 		// the quest takes it from the bags at the hand-in.
 		const rank = Math.max(1, Math.min(...records.map((r) => r.skill)));
-		step(`Fish a ${name} · ${zone}`, 'It bites only here, about one catch in five.', [`collect ${f.item} x1 gather Fishing ${rank}`, ...lines, ...(lure ? [`use ${lure} optional lure`] : [])]);
+		step(`Fish a ${name} · ${zone}`, 'It bites only here, about one catch in five.', [`zone ${zone}`, `collect ${f.item} x1 gather Fishing ${rank}`, ...lines, ...(lure ? [`use ${lure} optional lure`] : [])]);
 	}
 	step(`Hand in ${pagle.title} · ${PAGLE_ISLAND}`, null, ['zone Dustwallow Marsh', `turnin ${PAGLE}`]);
 	step('Train Artisan Fishing', 'Nat Pagle teaches it after his quest.', [...(artisan.minLevel > 1 ? [`level ${artisan.minLevel}`] : []), 'train Fishing Artisan']);

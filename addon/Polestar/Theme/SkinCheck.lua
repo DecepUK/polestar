@@ -22,8 +22,9 @@ local pairs, shifted, type, report = I.pairs, I.shifted, I.type, I.report
 local PAINT_KINDS, HOOKS = I.PAINT_KINDS, I.HOOKS
 -- The hooks a layout may set, and the layouts registered.
 local LAYOUT_HOOKS, LAYOUTS = I.LAYOUT_HOOKS, I.LAYOUTS
-local SKIN_MEDIA = { band = true, bandStars = true, medallion = true, dart = true, dartEdge = true, pinFill = true, pinRim = true }
+local SKIN_MEDIA = { band = true, bandStars = true, medallion = true, dart = true, dartEdge = true, pinFill = true, pinRim = true, arrow3d = true, arrow3dSpec = true, arrowParticle = true }
 local ARROW_STYLES = { ["3d"] = true, flat = true, halo = true, hearth = true }
+local ARROW_FX = { fall = true, rise = true, twinkle = true, fall_add = true, rise_add = true, twinkle_add = true }
 local MAP_ICONS = { polestar = true, halo = true, hearth = true }
 local FONT_KEYS = { game = true, inter = true, fira = true, opensans = true }
 -- The scheme tokens a scheme must give (the grounds and the text ladder),
@@ -49,8 +50,11 @@ local function specColor(v)
 	if type(v) ~= "table" then return nil end
 	local r, g, b, a = v[1] or v.r, v[2] or v.g, v[3] or v.b, v[4] or v.a
 	if a == nil then a = 1 end
-	for _, x in ipairs({ r, g, b, a }) do
-		if type(x) ~= "number" or x ~= x or x < 0 or x > 1 then return nil end
+	if type(r) ~= "number" or r ~= r or r < 0 or r > 1
+		or type(g) ~= "number" or g ~= g or g < 0 or g > 1
+		or type(b) ~= "number" or b ~= b or b < 0 or b > 1
+		or type(a) ~= "number" or a ~= a or a < 0 or a > 1 then
+		return nil
 	end
 	return { r, g, b, a }
 end
@@ -108,6 +112,7 @@ end
 -- Theme.Legibility holds the schemes to: the text ladder on every ground,
 -- the subject colours on every ground but the band). -> ratio of its floor,
 -- role, ground, contrast, floor
+local TEXT_ROLES = { "text", "textDim", "textMuted" }
 local SUBJECT_ORDER = {}
 for k in pairs(SHARED) do SUBJECT_ORDER[#SUBJECT_ORDER + 1] = k end
 table.sort(SUBJECT_ORDER)
@@ -118,7 +123,10 @@ local function weakest(pal)
 		if c / floorRatio < worst then worst, role, ground, ratio, need = c / floorRatio, r, g, c, floorRatio end
 	end
 	for _, g in ipairs(Theme.GROUNDS) do
-		for _, r in ipairs({ "text", "textDim", "textMuted" }) do try(r, g, Theme.LEGIBLE[r]) end
+		for i = 1, 3 do
+			local r = TEXT_ROLES[i]
+			try(r, g, Theme.LEGIBLE[r])
+		end
 		if g ~= "sky" then
 			for _, r in ipairs(SUBJECT_ORDER) do try(r, g, 4.5) end
 		end
@@ -196,13 +204,13 @@ local SKIN_FIELDS = { api = true, name = true, addon = true, author = true, vers
 	scheme = true, tokens = true, font = true, fontSizes = true, textShadow = true, icons = true, media = true, arrow = true,
 	mapIcons = true, paint = true, hooks = true, onApply = true, onLeave = true, strict = true, preset = true,
 	-- Skin API 2
-	variants = true, defaultVariant = true, resolve = true, shadow = true, artTint = true }
+	variants = true, defaultVariant = true, resolve = true, shadow = true, artTint = true, arrowFx = true }
 -- A layout's (Theme.RegisterLayout): the window's structure, no look.
 local LAYOUT_FIELDS = { api = true, name = true, addon = true, author = true, version = true, desc = true, hooks = true,
 	onApply = true, onLeave = true, defaults = true, preset = true }
 -- A variant's own (spec.variants, Skin API 2): what it changes of the skin.
 local VARIANT_FIELDS = { id = true, name = true, desc = true, base = true, scheme = true, tokens = true, media = true,
-	arrow = true, preset = true, artTint = true, shadow = true }
+	arrow = true, arrowFx = true, preset = true, artTint = true, shadow = true }
 
 -- A preset may hold the look's settings, never what Polestar does: these
 -- sections are behaviour (automation, gear, talents...), and ui.skin is the
@@ -338,8 +346,14 @@ local function registerScheme(id, spec)
 	for _, k in ipairs(Theme.SCHEME_ORDER) do if k == id then listed = true end end
 	if not listed then Theme.SCHEME_ORDER[#Theme.SCHEME_ORDER + 1] = id end
 	if note then report("scheme", id, spec, note) end
-	-- A saved choice waiting for this scheme shows now.
-	if get("ui.scheme") == id or (SKINS[Theme.SkinId()] or {}).scheme == id then Theme.Refresh() end
+	-- A saved choice waiting for this scheme shows now (coalesced if inside a batch).
+	if get("ui.scheme") == id or (SKINS[Theme.SkinId()] or {}).scheme == id then
+		if Theme.IsBatching and Theme.IsBatching() then
+			if I.markRefresh then I.markRefresh() end
+		else
+			Theme.Refresh()
+		end
+	end
 	return true, note
 end
 
@@ -538,6 +552,7 @@ local function registerSkin(id, spec)
 		end
 	end
 	if spec.arrow ~= nil and not ARROW_STYLES[spec.arrow] then return false, "arrow must be \"3d\", \"flat\", \"halo\" or \"hearth\"" end
+	if spec.arrowFx ~= nil and not ARROW_FX[spec.arrowFx] then return false, "arrowFx must be fall, rise, twinkle, fall_add, rise_add or twinkle_add" end
 	if spec.mapIcons ~= nil and not MAP_ICONS[spec.mapIcons] then return false, "mapIcons must be \"polestar\", \"halo\" or \"hearth\"" end
 	local preset
 	ok, preset = readPreset(spec.preset)
@@ -589,7 +604,7 @@ local function registerSkin(id, spec)
 	s.name, s.addon, s.author, s.version, s.desc = spec.name, spec.addon, spec.author, spec.version, spec.desc
 	-- The version it was written for (none said: the first).
 	s.api = spec.api or 1
-	s.scheme, s.tokens, s.arrow, s.mapIcons = spec.scheme, tokens, spec.arrow, spec.mapIcons
+	s.scheme, s.tokens, s.arrow, s.arrowFx, s.mapIcons = spec.scheme, tokens, spec.arrow, spec.arrowFx, spec.mapIcons
 	s.paint, s.hooks, s.onApply, s.onLeave, s.preset = spec.paint, spec.hooks, spec.onApply, spec.onLeave, preset
 	s.resolve, s.shadow, s.artTint = spec.resolve, shadow, artTint
 	s.variants, s.variantBy, s.defaultVariant = variantIds, variantBy, defaultVariant
@@ -617,8 +632,14 @@ local function registerSkin(id, spec)
 	for _, k in ipairs(Theme.SKIN_ORDER) do if k == id then listed = true end end
 	if not listed then Theme.SKIN_ORDER[#Theme.SKIN_ORDER + 1] = id end
 	if note then report("skin", id, spec, note) end
-	-- A saved choice waiting for this skin (its addon loaded late) shows now.
-	if get("ui.skin") == id then Theme.Refresh() end
+	-- A saved choice waiting for this skin (its addon loaded late) shows now (coalesced if inside a batch).
+	if get("ui.skin") == id then
+		if Theme.IsBatching and Theme.IsBatching() then
+			if I.markRefresh then I.markRefresh() end
+		else
+			Theme.Refresh()
+		end
+	end
 	return true, note
 end
 

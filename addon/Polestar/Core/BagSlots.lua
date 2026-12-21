@@ -14,6 +14,10 @@
 --       Registered once per addon, present now or on its ADDON_LOADED.
 --   BagSlots.Redraw(owner) -- repaint that owner's shown slots and active widgets
 --       (EllesmereUI Bags' shown slots with every painter)
+--   BagSlots.Paint(button, bag, slot, link) -- another addon's bag button, as
+--       it says it filled it (Polestar.API.PaintBagButton, docs/API.md): every
+--       painter, view "client"; kept, weakly, with the link painted, and
+--       repainted by Redraw while it is on screen
 --
 -- Client mechanisms:
 --   * ContainerFrameMixin's functions are copied onto each frame as it is
@@ -75,6 +79,7 @@ local function clientItem(button)
 end
 
 local function paintSlot(button, view, id, link, owner)
+	if ns.LiteMode and ns.LiteMode() then id, link = nil, nil end
 	for _, entry in ipairs(painters) do
 		if owner == nil or entry.owner == owner then ns.SafeCall(entry.fn, button, view, id, link) end
 	end
@@ -106,7 +111,7 @@ local function hook()
 	if not hooksecurefunc then return end
 	for _, frame in ipairs(containerFrames()) do
 		if not hooked[frame] and type(frame.UpdateItems) == "function" then
-			hooksecurefunc(frame, "UpdateItems", onUpdateItems)
+			hooksecurefunc(frame, "UpdateItems", ns.Hook("hook UpdateItems BagSlots", onUpdateItems))
 			hooked[frame] = true
 		end
 	end
@@ -120,6 +125,17 @@ local function paintEllesmere(button, details)
 	end
 	painted[button] = link or false
 	paintSlot(button, "ellesmere", idOfLink(link), link)
+end
+
+-- A bag window Polestar knows no hook or extension point for: its addon hands each item button over as it fills
+-- it (Polestar.API.PaintBagButton). The marks anchor on the button, as on the client's own (view "client"); an
+-- empty slot takes them off. link: the slot's, when the addon has it; else read from the bag slot.
+local handed = setmetatable({}, { __mode = "k" })
+function Slots.Paint(button, bag, slot, link)
+	link = readable(type(link) == "string" and link or nil)
+	if not link and type(bag) == "number" and type(slot) == "number" and slot > 0 then link = bagLink(bag, slot) end
+	handed[button] = link or false
+	paintSlot(button, "client", idOfLink(link), link)
 end
 
 local ellesmere = false
@@ -147,6 +163,7 @@ end
 
 local function registerSpec(API, name, spec)
 	API.RegisterCornerWidget(spec.label, spec.id, function(_, details)
+		if ns.LiteMode and ns.LiteMode() then return false end
 		return spec.show(details)
 	end, spec.make, { corner = spec.corner, priority = 1 }, nil, name == "BagSmith" and { listRows = true } or nil)
 	registered[name][spec.id] = true
@@ -166,9 +183,13 @@ function Slots.Widget(owner, id, label, show, make, corner)
 	registerWith("BagSmith")
 end
 
+local hookAuctionator
 local function onAddonLoaded(_, name)
-	if name ~= "Baganator" and name ~= "BagSmith" then return end
-	registerWith(name)
+	if name == "Baganator" or name == "BagSmith" then
+		registerWith(name)
+	elseif name == "Auctionator" then
+		hookAuctionator()
+	end
 end
 
 local function activeWidgets(API, name, owner)
@@ -198,13 +219,56 @@ function Slots.Redraw(owner)
 	for button, link in pairs(painted) do
 		if button:IsVisible() then paintSlot(button, "ellesmere", idOfLink(link), link or nil) end
 	end
+	-- The buttons another addon handed over (Slots.Paint), with the link last painted.
+	for button, link in pairs(handed) do
+		if type(button.IsVisible) == "function" and button:IsVisible() then
+			paintSlot(button, "client", idOfLink(link), link or nil, owner)
+		end
+	end
 	refreshWidgets("Baganator", owner)
 	refreshWidgets("BagSmith", owner)
 end
 
+-- Auctionator's Selling tab bag icons: hook its item mixins (modern groups view and classic bag view)
+-- so quest marks, keep locks and upgrade arrows paint through Slots.Paint and repaint on Slots.Redraw.
+local auctionatorHooked = {}
+local function onAuctionatorSetItem(button, info)
+	if type(info) ~= "table" then
+		Slots.Paint(button, nil, nil, nil)
+		return
+	end
+	local link = info.itemLink
+	if type(link) ~= "string" and type(info.itemID) == "number" then link = "item:" .. info.itemID end
+	local loc = type(info.location) == "table" and info.location or nil
+	Slots.Paint(button, loc and loc.bagID or nil, loc and loc.slotIndex or nil, link)
+end
+local function onAuctionatorEmpty(button)
+	Slots.Paint(button, nil, nil, nil)
+end
+hookAuctionator = function()
+	if not hooksecurefunc then return end
+	for _, name in ipairs({ "AuctionatorGroupsViewItemMixin", "AuctionatorBagItemMixin" }) do
+		local mixin = _G[name]
+		if type(mixin) == "table" and not auctionatorHooked[name] then
+			if type(mixin.SetItemInfo) == "function" then
+				hooksecurefunc(mixin, "SetItemInfo", ns.Hook("hook SetItemInfo BagSlots", onAuctionatorSetItem))
+				auctionatorHooked[name] = true
+			end
+			if type(mixin.EmptyButton) == "function" then
+				hooksecurefunc(mixin, "EmptyButton", ns.Hook("hook EmptyButton BagSlots", onAuctionatorEmpty))
+			end
+		end
+	end
+end
+
 hook()
-ns.OnLogin(hook)
+hookAuctionator()
+ns.OnLogin(function()
+	hook()
+	hookAuctionator()
+end)
 registerWith("Baganator")
 registerWith("BagSmith")
+ns.On("MODE_CHANGED", function() Slots.Redraw() end)
 ns.RegisterEvent("ADDON_LOADED", onAddonLoaded)
 if not registerEllesmere() then ns.RegisterEvent("ADDON_LOADED", onEllesmereLoaded) end

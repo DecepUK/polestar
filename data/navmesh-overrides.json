@@ -1,0 +1,333 @@
+{
+	"version": 1,
+	"about": "Reviewed 3D navigation mesh off-mesh overrides for Polestar (format 6). Portals belong strictly in TravelData and are never listed here.",
+	"overrides": [
+		{
+			"id": "blackfathom-sunken-ruins-dive",
+			"map": 1,
+			"kind": "dive",
+			"bidir": true,
+			"from": [4138, 901, -6.571],
+			"to": [4144, 896, -18.453],
+			"note": "Dive from the edge of the sunken ruins into the pool below."
+		},
+		{
+			"id": "blackfathom-tunnel-dive",
+			"map": 1,
+			"kind": "dive",
+			"bidir": true,
+			"from": [4141, 897, -20],
+			"to": [4146, 907, -20],
+			"note": "Swim below the stone sill between the two pools. The surface on either side is too high to swim across."
+		},
+		{
+			"id": "stormwind-north-coast-swim",
+			"map": 0,
+			"kind": "swim",
+			"bidir": true,
+			"from": [-7190, 1619, -1],
+			"via": [[-7195.465, 1604.0, -0.977], [-7359.999, 1573.067, -0.855], [-7521.88, 1494.79, 0.0], [-7563.54, 1459.38, 0.0], [-7582.29, 1448.96, 0.0], [-7617.71, 1448.96, 0.0], [-7690.62, 1501.04, 0.0], [-7763.839, 1629.867, -0.971]],
+			"to": [-7920, 1619, -0.9],
+			"note": "The water west of the cliffs north of Stormwind. The game grid covers the whole swim between the two shores (#314)."
+		},
+		{
+			"id": "azshara-plateau-descent-1",
+			"map": 1,
+			"kind": "drop",
+			"bidir": false,
+			"from": [
+				3819.79,
+				-4701.04,
+				270.37
+			],
+			"to": [
+				3815.63,
+				-4705.21,
+				262.57
+			],
+			"note": "One-way descent on the game grid from Xylem's plateau toward Sanath Lim-yo (#4366)."
+		},
+		{
+			"id": "azshara-plateau-descent-2",
+			"map": 1,
+			"kind": "drop",
+			"bidir": false,
+			"from": [
+				3815.63,
+				-4715.62,
+				255.25
+			],
+			"to": [
+				3811.46,
+				-4719.79,
+				250.01
+			],
+			"note": "One-way descent on the game grid from Xylem's plateau toward Sanath Lim-yo (#4366)."
+		},
+		{
+			"id": "azshara-plateau-descent-3",
+			"map": 1,
+			"kind": "drop_crowd",
+			"bidir": false,
+			"from": [
+				3823.96,
+				-4728.12,
+				239.82
+			],
+			"to": [
+				3823.96,
+				-4746.88,
+				215.25
+			],
+			"note": "One-way descent on the game grid from Xylem's plateau toward Sanath Lim-yo (#4366)."
+		},
+		{
+			"id": "azshara-plateau-descent-4",
+			"map": 1,
+			"kind": "drop",
+			"bidir": false,
+			"from": [
+				3848.96,
+				-4782.29,
+				218.02
+			],
+			"to": [
+				3848.96,
+				-4792.71,
+				204.07
+			],
+			"note": "One-way descent on the game grid from Xylem's plateau toward Sanath Lim-yo (#4366)."
+		},
+		{
+			"id": "azshara-plateau-descent-5",
+			"map": 1,
+			"kind": "drop",
+			"bidir": false,
+			"from": [
+				3828.13,
+				-4796.88,
+				183.59
+			],
+			"to": [
+				3811.46,
+				-4780.21,
+				169.94
+			],
+			"note": "One-way descent on the game grid from Xylem's plateau toward Sanath Lim-yo (#4366)."
+		},
+		{
+			"id": "duskwood-vulgol-descent-1",
+			"map": 0,
+			"kind": "drop",
+			"bidir": false,
+			"from": [
+				-11119.79,
+				-126.04,
+				48.15
+			],
+			"to": [
+				-11115.63,
+				-130.21,
+				42.02
+			],
+			"note": "The game grid descends from the hill to the Ogre Mound entrance (#1945)."
+		},
+		{
+			"id": "duskwood-vulgol-descent-2",
+			"map": 0,
+			"kind": "drop",
+			"bidir": false,
+			"from": [
+				-11092.71,
+				-117.71,
+				32.96
+			],
+			"to": [
+				-11088.54,
+				-113.54,
+				29.34
+			],
+			"note": "The game grid descends from the hill to the Ogre Mound entrance (#1945)."
+		},
+		{
+			"id": "duskwood-vulgol-descent-3",
+			"map": 0,
+			"kind": "drop",
+			"bidir": false,
+			"from": [
+				-11090.63,
+				-107.29,
+				24.81
+			],
+			"to": [
+				-11090.63,
+				-98.96,
+				18.76
+			],
+			"note": "The game grid descends from the hill to the Ogre Mound entrance (#1945)."
+		},
+		{
+			"id": "timbermaw-felwood-gate",
+			"map": 1,
+			"kind": "stitch",
+			"bidir": true,
+			"from": [6840.53, -2104.27, 627.09],
+			"to": [6843.73, -2106.76, 626.82],
+			"note": "Bridges the 4.1 yd archway seam between the Felwood approach and Timbermaw Hold interior."
+		},
+		{
+			"id": "timbermaw-nafien-approach",
+			"map": 1,
+			"kind": "stitch",
+			"bidir": true,
+			"from": [6831.20, -2042.47, 594.45],
+			"to": [6829.95, -2045.33, 594.02],
+			"note": "Bridges the 3.1 yd seam between the Felwood slope and Nafien's camp outside Timbermaw Hold."
+		},
+		{
+			"id": "banethil-upper-chamber",
+			"map": 1,
+			"kind": "stitch",
+			"bidir": true,
+			"from": [9773.69, 1568.62, 1290.26],
+			"to": [9776.35, 1570.04, 1292.04],
+			"note": "Bridges the 3.5 yd ledge seam between Ban'ethil Barrow Den's upper chamber and lower cavern."
+		},
+		{
+			"id": "barrens-bruuz-dive",
+			"map": 1,
+			"kind": "dive",
+			"bidir": true,
+			"from": [-1045.6, -3995.9, -0.9],
+			"to": [-1045.6, -3995.9, -75.4],
+			"note": "Vertical underwater swim shaft between surface water and seabed off the Barrens coast."
+		},
+		{
+			"id": "durotar-cactus-apple-step",
+			"map": 1,
+			"kind": "climb",
+			"bidir": true,
+			"from": [-366.8, -4328.9, 53.6],
+			"to": [-366.0, -4333.0, 55.2],
+			"note": "Walkable terrain step up the Valley of Trials cactus ridge in Durotar."
+		},
+		{
+			"id": "barrens-wailing-caverns-eye-drop",
+			"map": 1,
+			"kind": "drop_crowd",
+			"bidir": false,
+			"from": [-814.0, -2022.0, 118.3],
+			"to": [-819.8, -2018.1, 99.4],
+			"note": "Controlled one-way drop onto the upper ledge above the Wailing Caverns entrance."
+		},
+		{
+			"id": "barrens-wailing-caverns-eye-step",
+			"map": 1,
+			"kind": "climb",
+			"bidir": true,
+			"from": [-816.6, -2023.5, 98.3],
+			"to": [-815.8, -2020.3, 99.8],
+			"note": "Short ledge step into the Wailing Caverns upper cave mouth."
+		},
+		{
+			"id": "shendralas-mulgore-cliff-drop",
+			"map": 1,
+			"kind": "drop_crowd",
+			"bidir": false,
+			"from": [-2208.3, 370.9, 185.2],
+			"to": [-2212.0, 360.0, 154.0],
+			"extra_cost": 125.0,
+			"note": "One-way cliff drop from Shen'dralas west rim down to Mulgore (no climb back up)."
+		},
+		{
+			"id": "mulgore-west-slope-drop",
+			"map": 1,
+			"kind": "drop",
+			"bidir": false,
+			"from": [-2216.6, 337.8, 139.5],
+			"to": [-2223.4, 336.2, 132.5],
+			"note": "One-way 7 yd step down from the Mulgore west cliff shelf below Shen'dralas onto the Mulgore valley slope."
+		},
+		{
+			"id": "ironforge-deeprun-tram-entrance",
+			"map": 0,
+			"kind": "stitch",
+			"bidir": true,
+			"from": [-4838.72, -1321.81, 502.07],
+			"to": [-4841.13, -1332.07, 502.07],
+			"note": "Bridges the 0.8 yd flat floor seam between Ironforge Tinker Town and the Deeprun Tram entrance hallway."
+		},
+		{
+			"id": "stormwind-keep-bridge-porch",
+			"map": 0,
+			"kind": "stitch",
+			"bidir": true,
+			"from": [-8703.60, 378.89, 103.88],
+			"to": [-8705.33, 388.44, 103.79],
+			"note": "Bridges the 2.5 yd flat floor seam between the Stormwind Keep entrance porch and the main bridge."
+		},
+		{
+			"id": "stormwind-keep-throne-dais",
+			"map": 0,
+			"kind": "stitch",
+			"bidir": true,
+			"from": [-8620.31, 367.29, 98.72],
+			"to": [-8614.20, 368.20, 99.99],
+			"note": "Bridges the 1.4 yd step seam inside Stormwind Keep between the main hall and the throne dais."
+		},
+		{
+			"id": "badlands-twilights-shroud-north",
+			"map": 0,
+			"kind": "stitch",
+			"bidir": true,
+			"from": [-6416.73, -2701.67, 389.85],
+			"to": [-6421.60, -2698.04, 393.13],
+			"note": "Bridges the 0.8 yd terrain seam at the north approach to Twilight's Shroud above the Badlands border."
+		},
+		{
+			"id": "badlands-twilights-shroud-south",
+			"map": 0,
+			"kind": "stitch",
+			"bidir": true,
+			"from": [-6434.47, -2902.20, 360.25],
+			"to": [-6434.13, -2906.22, 364.57],
+			"note": "Bridges the 0.7 yd terrain seam along the south trail out of Twilight's Shroud toward the Badlands pass."
+		},
+		{
+			"id": "barrens-dustwallow-ridge-seam",
+			"map": 1,
+			"kind": "stitch",
+			"bidir": true,
+			"from": [-2570.47, -2743.73, 184.53],
+			"to": [-2562.35, -2738.83, 190.64],
+			"note": "Bridges the 2.7 yd slope seam along the pass between the Barrens and Dustwallow Marsh."
+		},
+		{
+			"id": "darnassus-temple-terrace-north",
+			"map": 1,
+			"kind": "stitch",
+			"bidir": true,
+			"from": [9933.38, 2534.93, 1320.09],
+			"to": [9940.00, 2525.47, 1323.07],
+			"note": "Bridges the 2.5 yd walkway seam on the north side of the Darnassus terrace."
+		},
+		{
+			"id": "darnassus-temple-terrace-south",
+			"map": 1,
+			"kind": "stitch",
+			"bidir": true,
+			"from": [9946.13, 2512.60, 1320.20],
+			"to": [9945.20, 2514.40, 1323.73],
+			"note": "Bridges the 2.4 yd walkway step on the south side of the Darnassus terrace."
+		},
+		{
+			"id": "felwood-irontree-island-swim",
+			"map": 1,
+			"kind": "dive",
+			"bidir": true,
+			"from": [6212.07, -1102.73, 368.76],
+			"to": [6217.33, -1084.20, 368.69],
+			"note": "Shallow water crossing between the Irontree Woods island and the Felwood lake shore."
+		}
+	]
+}

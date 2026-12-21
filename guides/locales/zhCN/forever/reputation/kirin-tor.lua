@@ -31,12 +31,13 @@ return {
 	-- Step 4: The City of Dalaran
 	["The City of Dalaran"] = "达拉然城",
 	-- {quest:92457} Starving Arcane · {npc:246020} Shade of the Archmage · {npc:246748} Archmage Modera · {item:251961} Arcane Mote · {faction:2740} Kirin Tor
-	["The City of Dalaran is a dungeon for levels 28 to 33: go in through the sewers with the key Modera gave you. The arcane elementals throughout the city count for {quest:92457}. The {npc:246020}, the last boss, waits in the Purple Parlor above the Violet Citadel (a portal by {npc:246748} in the Citadel takes you up) and drops the {item:251961}. Beta players saw every kill in the dungeon pay {faction:2740} reputation, the bosses the most. Group of five advised below level 35."] = "达拉然城是 28 至 33 级地下城：用茉德拉给你的钥匙，从下水道进入。城内各处的奥术元素都计入 {quest:92457}。最终首领 {npc:246020} 在紫罗兰城堡上方的紫色天台等待（城堡内 {npc:246748} 旁的传送门可将你送上去），会掉落 {item:251961}。测试版玩家发现，地下城内每次击杀都能获得 {faction:2740} 声望，首领给得最多。35 级以下建议五人组队。",
+	["The City of Dalaran is a dungeon for levels 28 to 33: with the Dalaran Sewer Key Modera gave you, enter through the western sewer grate (8.5,59.3). The arcane elementals throughout the city count for {quest:92457}. The {npc:246020}, the last boss, waits in the Purple Parlor above the Violet Citadel (a portal by {npc:246748} in the Citadel takes you up) and drops the {item:251961}. Beta players saw every kill in the dungeon pay {faction:2740} reputation, the bosses the most. Group of five advised below level 35."] = "达拉然城是28-33级地下城。带上茉德拉给的达拉然下水道钥匙，从西侧下水道的铁栅门（8.5,59.3）进入。击杀城内各处的奥术元素都计入“{quest:92457}”的进度。最终首领{npc:246020}在紫罗兰城堡上方的紫色天台，会掉落{item:251961}。从城堡内{npc:246748}旁的传送门就能上去。据测试服玩家反馈，在副本里每次击杀都能获得{faction:2740}声望，首领给得最多。35级以下建议组满5人。",
+	["City of Dalaran sewer entrance"] = "达拉然城下水道入口",
 	-- {item:251961} Arcane Mote · {npc:246020} Shade of the Archmage
 	["{item:251961}, from the {npc:246020}"] = "{item:251961}，来自{npc:246020}",
 
 	-- Step 5: Back to Modera's image
-	["Back to Modera's image"] = "返回大法师茉德拉的影像的影像处",
+	["Back to Modera's image"] = "回到大法师茉德拉的影像处",
 
 	-- Step 6: Archmage Celindra
 	-- {npc:252085} Archmage Celindra · {area:279} Dalaran
@@ -77,5 +78,6 @@ return {
 	["{npc:32287} and {npc:28776}, the tabard vendor in {area:279}, sell the {item:285327} at Exalted for 25g."] = "{npc:32287}及{area:279}的战袍商人{npc:28776}会在崇拜后出售{item:285327}，售价25金币。",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
+	-- ["The City of Dalaran is a dungeon for levels 28 to 33: go in through the sewers with the key Modera gave you. The arcane elementals throughout the city count for {quest:92457}. The {npc:246020}, the last boss, waits in the Purple Parlor above the Violet Citadel (a portal by {npc:246748} in the Citadel takes you up) and drops the {item:251961}. Beta players saw every kill in the dungeon pay {faction:2740} reputation, the bosses the most. Group of five advised below level 35."] = "达拉然城是 28 至 33 级地下城：用茉德拉给你的钥匙，从下水道进入。城内各处的奥术元素都计入 {quest:92457}。最终首领 {npc:246020} 在紫罗兰城堡上方的紫色天台等待（城堡内 {npc:246748} 旁的传送门可将你送上去），会掉落 {item:251961}。测试版玩家发现，地下城内每次击杀都能获得 {faction:2740} 声望，首领给得最多。35 级以下建议五人组队。",
 	-- ["{npc:247264} of the {faction:2740} waits in {area:271}. He sends you to {npc:246748}'s image by the shore of {area:1338}, outside {area:279}'s walls. The {faction:2740} quests start at level 24 to 30 and pay full reputation while they are at most 5 levels below you; in Classic a quest 6+ levels below you pays less (a fifth at 60)."] = "{faction:2740} 的 {npc:247264} 在 {area:271} 等候。他会让你去 {area:279} 城墙外、{area:1338} 岸边找 {npc:246748} 的影像。{faction:2740} 的任务起始等级为 24 至 30 级，最多比你低 5 级时仍给予完整声望；经典怀旧服中，比你低 6 级及以上的任务会减少奖励（60 级时只有五分之一）。",
 }

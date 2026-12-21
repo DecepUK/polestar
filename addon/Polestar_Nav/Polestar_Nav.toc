@@ -20,7 +20,7 @@
 ## Title-zhTW: Polestar 導航
 ## Notes-zhTW: Polestar 的一部分：為箭頭提供步行路線，採用 Polestar 自己的尋路，源自 Shortest Path Forever 的尋路（Cillian Berragan，github.com/cjber/shortest-path-forever，經其許可使用）。按需載入。
 ## Author: Polestar; router started from Cillian Berragan's Shortest Path Forever
-## Version: 0.4.4.2
+## Version: 0.5.1
 ## Category: Polestar
 ## Group: Polestar
 ## LoadOnDemand: 1
@@ -31,7 +31,19 @@
 Nav\Nav.xml
 Trails\Trails.lua
 Routing\Costs.lua
+Routing\Doorways.lua
 Routing\PathGrid.lua
+Routing\LiftWalk.lua
+Routing\Passages.lua
 Routing\Path.lua
+Nav3D\Scratch.lua
+Nav3D\TileStore.lua
+Nav3D\Spatial.lua
+Nav3D\Raycast.lua
+Nav3D\Funnel.lua
+Nav3D\LocalAStar.lua
+Nav3D\MacroGraph.lua
+Nav3D\Backend3D.lua
+Routing\Backend.lua
 Routing\PathJobs.lua
 API.lua

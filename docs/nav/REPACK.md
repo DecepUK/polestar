@@ -13,10 +13,10 @@ Both take a few minutes and as much memory as `forge nav pack --leffe` (run them
 
 ## The steps
 
-1. **`forge nav pack --leffe`** ([docs/forge/nav.md](../forge/nav.md), "The walking maps"): the checkout's forge
+1. **`forge nav pack --leffe --ledges on --spawns on`** ([docs/forge/nav.md](../forge/nav.md), "The walking maps"): the checkout's forge
    with its grid joins and cuts (`rust/crates/forge-nav/src/pack/joins.json`, compiled in), on the grid, the ground
    layers, Leffe's navigation maps and the data build below, at the cells and date of the checkout's `PACK.json`
-   (`--date` for a repack with new inputs).
+   (`--date` for a repack with new inputs). Include NPC and quest object heights where the map has overlapping floors.
 2. **The graft** (`tools/lib/nav/repack.js graft`): 0.4.2's shipped maps carry layers a plain pack does not make:
    the detail lanes (`detailLanes`, walking corridors) at the end of `Nav0.lua` and `Nav1.lua`, the rope bridges in
    `Chokepoints.lua`, and the ground pages of local walks at the end of each map's first part. Each layer goes
@@ -29,7 +29,14 @@ Both take a few minutes and as much memory as `forge nav pack --leffe` (run them
    step 2's `PACK.json`.
 4. **The regional import** (`tools/lib/nav/import-regions.js`; `addon/Polestar_Nav/CREDITS.md`, "Reproducing the
    regional 70532 import"): the pages as regions in each continent's part. Its `inputManifest` pins the sha256 of
-   step 3's `PACK.json`, and its `terminal` the sidecars'.
+   step 3's `PACK.json`, and its `terminal` the sidecars'. The importer also reads the matching grid to trace
+   the last turns onto each lift and the first turns off it. `tools/lib/nav/lift-walks.js` checks the floor
+   and the walking links in both directions. Each landing has a small page in its continent's first part.
+   `tools/lib/nav/passage-field.js` checks the crossing tables against the authored data, then reads
+   the nearby fine cells and wall faces. Each populated chunk has a page in the region that already
+   holds its ground detail. A recorded wall or two-way jump can trigger a search for a clearer turn.
+   The replacement must walk in both directions and keep the joins to the rest of the route on their floor.
+   A missing tile, a different grid build or a landing without its pair stops the import.
 5. **The record** (`tools/lib/nav/repack.js record`): `PACK.json`'s `repack` holds the sha256 of each step's
    manifest (`packManifestSha256`, `derivedManifestSha256` = step 3's pin, `rebuiltManifestSha256` = step 4's), of
    0.4.2's maps and the plain pack under them (`graft`), and of the inputs (`inputs`, by role: Leffe's `PACK.json`,
@@ -52,7 +59,7 @@ line) say where each one is kept.
 | `NAV_GRID` | The navigation grid (format 4, client build 70532: the tiles of the legs bake's grid) with the walk graphs `forge nav prepare` builds, which the grid joins are routed on |
 | `NAV_LEFFE` | Leffe's navigation maps (his format-4 `Nav` folder or the folder holding it): the maps of the legs bake |
 | `NAV_LAYERS` | The ground layers (`forge nav layers`: `roads/` and `hubs.json`) |
-| `NAV_DATA` | The data build the maps are packed with: `forever/` (zones, map frames, travel, spawns) and `sources/wago/<build>/AreaTable.csv` |
+| `NAV_DATA` | The data build with `forever/` (zones, map frames, travel, spawns, quests) and `sources/wago/<build>/AreaTable.csv` |
 | `NAV_GRAFT_BASE` | 0.4.2's shipped maps with their layers and ground sidecars (`Polestar_Nav`, `Polestar_Nav_EK`, `Polestar_Nav_Kalimdor`) |
 | `NAV_GRAFT_PLAIN` | The plain `forge nav pack` those were made from (the same three folders) |
 
@@ -74,6 +81,22 @@ lines in the pack log, `forge nav check`, the walks they were added for), then r
 it moves `SOURCE` in `occupied_floor.rs` and `inputManifest` in `import-regions.js`, rebuilds the example, and
 writes the maps into `addon/`. The rebuild still asserts the Ironforge cluster and cells it changes, so a pack that
 moved them stops it. Commit the maps, `PACK.json` and the two pins together.
+
+## Checking for detours
+
+With the data build available, screen nearby guide goals in both directions. Run this from the checkout
+with the old maps and give the candidate's navigation folder. A plain pack or a complete repack works.
+
+```sh
+node tools/lib/nav/eval/detours.js --candidate <folder>/Polestar_Nav --out detours.json
+```
+
+By default the scan samples two pairs per eligible map, prioritizing elevation changes and zone borders.
+Use `--per-map 10` for more coverage, `--map 2652` for a single zone or `--full` for every eligible pair.
+Omit `--candidate` to check the current maps alone. Inspect lost routes, missed floors, new sharp turns,
+consecutive steep drops and trips whose cost rose before accepting a shorter line. A one-way descent can
+make the return trip much longer. Verify the return independently. The scan measures walking lines and
+cannot establish collision clearance or actual landing damage in game.
 
 ## The check
 

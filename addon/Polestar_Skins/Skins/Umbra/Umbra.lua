@@ -78,7 +78,7 @@ local SIDES = {
 
 -- Four strips along the frame's edges, `size` deep, each running from `a`
 -- at the edge to nothing inward, in colour r, g, b; kept under `key`.
-local function edges(frame, kit, key, size, r, g, b, a, layer, sub)
+local function edges(frame, kit, key, size, r, g, b, a, layer, sub, surface)
 	local own = kit.store(frame)
 	own[key] = own[key] or {}
 	local set = own[key]
@@ -90,8 +90,8 @@ local function edges(frame, kit, key, size, r, g, b, a, layer, sub)
 			set[side] = t
 		end
 		t:ClearAllPoints()
-		t:SetPoint(d[1], frame, d[1], 0, 0)
-		t:SetPoint(d[2], frame, d[2], 0, 0)
+		t:SetPoint(d[1], surface or frame, d[1], 0, 0)
+		t:SetPoint(d[2], surface or frame, d[2], 0, 0)
 		if d[3] == "h" then t:SetHeight(size) else t:SetWidth(size) end
 		local on, off = CreateColor(r, g, b, a), CreateColor(r, g, b, 0)
 		if d[5] then t:SetGradient(d[4], on, off) else t:SetGradient(d[4], off, on) end
@@ -110,7 +110,12 @@ local function deep(vignette)
 		if not CreateColor then return end
 		local w, h = frame:GetWidth() or 300, frame:GetHeight() or 200
 		-- The vignette: a quarter of the shorter side, black at the edge.
-		edges(frame, kit, "vignette", math.max(20, math.min(72, math.min(w, h) * 0.25)), 0, 0, 0, vignette, "BACKGROUND", -2)
+		local surface
+		if frame.psGuide and Theme.SkinKey() == "blizzard" and Polestar.Get("ui.growUp") and Polestar.Get("ui.barsBottom") then
+			local parts = frame.psSkin and frame.psSkin.kit
+			surface = parts and parts.edge
+		end
+		edges(frame, kit, "vignette", math.max(20, math.min(72, math.min(w, h) * 0.25)), 0, 0, 0, vignette, "BACKGROUND", -2, surface)
 		local own = kit.store(frame)
 		if flat() then
 			-- The glow: a steel line on the edge, its light ten units in, and a

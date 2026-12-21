@@ -169,7 +169,7 @@ function fishingSide(ctx) {
 		if (i === 0) {
 			step('Learn Cooking', ['tip No character level needed.', 'train Cooking Apprentice']);
 		} else if (i === 3) {
-			for (const s of secondary.clamletteSteps(ctx)) step(s.title, s.raw);
+			for (const s of secondary.clamletteSteps(ctx)) step(s.title, ['@hold', ...s.raw]);
 		} else for (const [t, lines] of FR.rankSteps(ctx, 'Cooking', rank, true)) step(t, lines);
 	};
 	// The cooking fires a cook step goes to (route.js stationPlaces over Cooking's trainers), each `either`

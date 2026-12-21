@@ -17,12 +17,12 @@ const { fakeDiscord, fakeGitHub, fakeMedia, quietLog, FORUM, SUGGESTIONS, GUILD,
 const GENERAL = '1001';
 const HOUR = 60 * 60 * 1000;
 
-function setup(faq = loadFaq(FAQ_DIR)) {
+function setup(faq = loadFaq(FAQ_DIR), opts = {}) {
 	const discord = fakeDiscord();
-	for (let i = 0; i < 10; i++) discord.channels.set(String(1001 + i), { id: String(1001 + i), type: 0, name: `chat-${i}`, guild_id: GUILD });
+	for (let i = 0; i < 40; i++) discord.channels.set(String(1001 + i), { id: String(1001 + i), type: 0, name: `chat-${i}`, guild_id: GUILD });
 	let t = 1_000_000;
 	const clock = { now: () => t, advance: (ms) => (t += ms) };
-	const chat = createChat({ discord, forumId: FORUM, faq, log: quietLog, now: clock.now });
+	const chat = createChat({ discord, forumId: FORUM, faq, log: quietLog, now: clock.now, ...opts });
 	const say = (channel, content, extra = {}) => chat.dispatch('MESSAGE_CREATE', { channel_id: channel, content, author: { id: 'u1' }, ...extra });
 	return { discord, chat, clock, say };
 }
@@ -46,7 +46,7 @@ test('the command is matched whole and in any case', async () => {
 	assert.equal(discord.sent.length, 1);
 });
 
-test('a channel gets it at most once every 10 minutes', async () => {
+test('a channel gets it at most once every 30 seconds', async () => {
 	const { discord, say, clock } = setup();
 	await say(GENERAL, '!bug', { author: { id: 'a' } });
 	assert.equal(await say(GENERAL, '!bug', { author: { id: 'b' } }), false, 'someone else, same channel');
@@ -57,24 +57,27 @@ test('a channel gets it at most once every 10 minutes', async () => {
 	assert.equal(discord.sent.length, 2);
 });
 
-test('a person can call it once an hour, in any channel', async () => {
+test('a person can call it once every 2 minutes, in any channel', async () => {
 	const { discord, say, clock } = setup();
 	await say('1001', '!bug');
 	assert.equal(await say('1002', '!bug'), false, 'another channel');
-	clock.advance(HOUR - 1);
+	clock.advance(LIMITS.userMs - 1);
 	assert.equal(await say('1003', '!bug'), false);
 	clock.advance(1);
 	assert.equal(await say('1003', '!bug'), true);
 	assert.equal(discord.sent.length, 2);
 });
 
-test('the whole server gets at most 6 answers an hour', async () => {
-	const { discord, say, clock } = setup();
-	for (let i = 0; i < 6; i++) assert.equal(await say(String(1001 + i), '!bug', { author: { id: `p${i}` } }), true);
-	assert.equal(await say('1008', '!bug', { author: { id: 'p8' } }), false, 'the 7th in an hour');
+test('the whole server gets at most 30 answers an hour; maintainers bypass help caps', async () => {
+	const { discord, say, clock } = setup(loadFaq(FAQ_DIR), { maintainerIds: ['fitz'] });
+	assert.equal(await say(GENERAL, '!gear', { author: { id: 'fitz' } }), true);
+	assert.equal(await say(GENERAL, '!dungeons', { author: { id: 'fitz' } }), true, 'maintainer back-to-back in same channel');
+	for (let i = 0; i < LIMITS.perHour; i++) assert.equal(await say(String(1001 + i), '!bug', { author: { id: `p${i}` } }), true);
+	assert.equal(await say('1035', '!bug', { author: { id: 'p35' } }), false, 'past server hourly cap');
+	assert.equal(await say(GENERAL, '!gear', { author: { id: 'fitz' } }), true, 'maintainer still bypasses hourly cap');
 	clock.advance(HOUR);
-	assert.equal(await say('1009', '!bug', { author: { id: 'p9' } }), true, 'the next hour');
-	assert.equal(discord.sent.length, 7);
+	assert.equal(await say('1036', '!bug', { author: { id: 'p36' } }), true, 'the next hour');
+	assert.equal(discord.sent.length, LIMITS.perHour + 4);
 });
 
 test('never in the #bugs forum or its threads, never to a bot or a webhook', async () => {
@@ -398,14 +401,14 @@ test('a FAQ file may name an image, which must exist under faq/', () => {
 test('the FAQ answers hold the !bug caps, shared with it', async () => {
 	const { discord, say, clock } = setup();
 	await say(GENERAL, '!dungeons', { author: { id: 'a' } });
-	assert.equal(await say(GENERAL, '!dung', { author: { id: 'b' } }), false, 'channel, 10 minutes');
-	assert.equal(await say('1002', '!dung', { author: { id: 'a' } }), false, 'person, an hour');
+	assert.equal(await say(GENERAL, '!dung', { author: { id: 'b' } }), false, 'channel cap');
+	assert.equal(await say('1002', '!dung', { author: { id: 'a' } }), false, 'person cap');
 	assert.equal(await say(GENERAL, '!bug', { author: { id: 'c' } }), false, 'the channel cap is shared with !bug');
 	clock.advance(LIMITS.channelMs);
 	assert.equal(await say(GENERAL, '!dung', { author: { id: 'b' } }), true);
-	for (let i = 0; i < 4; i++) assert.equal(await say(String(1003 + i), '!dung', { author: { id: `p${i}` } }), true);
-	assert.equal(await say('1008', '!dung', { author: { id: 'z' } }), false, 'the 7th in an hour');
-	assert.equal(discord.sent.length, 6);
+	for (let i = 0; i < LIMITS.perHour - 2; i++) assert.equal(await say(String(1003 + i), '!dung', { author: { id: `p${i}` } }), true);
+	assert.equal(await say('1035', '!dung', { author: { id: 'z' } }), false, 'past server hourly cap');
+	assert.equal(discord.sent.length, LIMITS.perHour);
 });
 
 test('nothing from the FAQ in the #bugs forum or its threads, or to a bot', async () => {
@@ -441,5 +444,7 @@ test('a FAQ file with a bad shape is refused with a line naming the file and the
 test('the shipped FAQ loads', () => {
 	const faq = loadFaq(FAQ_DIR);
 	assert.deepEqual(faq.find((e) => e.file === 'dungeons.md').commands, ['!dungeons', '!dung']);
+	assert.deepEqual(faq.find((e) => e.file === 'games.md').commands, ['!games', '!arcade', '!minigames']);
+	assert.deepEqual(faq.find((e) => e.file === 'gear.md').commands, ['!gear', '!upgrades']);
 	assert.deepEqual(faq.find((e) => e.file === 'pray.md').commands, ['!pray', '!faith']);
 });

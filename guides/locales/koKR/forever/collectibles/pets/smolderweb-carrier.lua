@@ -18,6 +18,8 @@ return {
 	-- {area:1583} Blackrock Spire · {area:254} Blackrock Mountain · {npc:10596} Mother Smolderweb
 	-- plural, as words: Spire Spider Eggs = {item:12530} Spire Spider Egg
 	["Lower {area:1583} is a group of five, level 55-60, inside {area:254}. The Spire Spider Eggs lie around {npc:10596}'s nest in the Skitterweb Tunnels, the spider halls: click them until you have 15 (each gives one to three). Hard-hitting spiderlings can hatch as you loot. By player reports the eggs cannot be looted in a raid group, so keep the party at five or fewer."] = "{area:1583} 하층은 {area:254} 안의 55-60레벨 5인 던전입니다. 첨탑 거미 알은 거미굴인 스키터웹 터널의 {npc:10596} 둥지 주변에 있습니다. 15개가 될 때까지 클릭하세요(하나에 1~3개). 줍는 동안 강력한 새끼 거미가 부화할 수 있습니다. 플레이어 보고에 따르면 공격대 편성으로는 줍지 못하니 파티를 5명 이하로 유지하세요.",
+	-- {area:1583} Blackrock Spire · {zone:1428} Burning Steppes
+	["Lower {area:1583} ({zone:1428} entrance)"] = "",
 
 	-- Step 3: Back to Kibler
 	-- {npc:10260} Kibler

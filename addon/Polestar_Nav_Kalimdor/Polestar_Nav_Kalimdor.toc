@@ -1,32 +1,32 @@
 ## Interface: 16001
 ## Title: Polestar Nav (Kalimdor)
-## Notes: Walking maps of Kalimdor for Polestar's arrow, from Leffe's navigation maps. Loaded on demand on that continent.
+## Notes: 3D walking maps of Kalimdor for Polestar's arrow, compiled from 3D navigation meshes and game client data. Loaded on demand on that continent.
 ## Title-deDE: Polestar Navigation (Kalimdor)
-## Notes-deDE: Laufkarten von Kalimdor für Polestars Pfeil, aus Leffes Navigationskarten. Wird auf diesem Kontinent bei Bedarf geladen.
+## Notes-deDE: Laufkarten von Kalimdor für Polestars Pfeil, aus Sefus 3D-Navigationsnetzen und Spieldaten. Wird auf diesem Kontinent bei Bedarf geladen.
 ## Title-esES: Polestar: navegación (Kalimdor)
-## Notes-esES: Mapas a pie de Kalimdor para la flecha de Polestar, a partir de los mapas de navegación de Leffe. Se carga bajo demanda en ese continente.
+## Notes-esES: Mapas a pie de Kalimdor para la flecha de Polestar, a partir de las mallas de navegación 3D de Sefu y los datos del juego. Se carga bajo demanda en ese continente.
 ## Title-esMX: Polestar: navegación (Kalimdor)
-## Notes-esMX: Mapas a pie de Kalimdor para la flecha de Polestar, a partir de los mapas de navegación de Leffe. Se carga bajo demanda en ese continente.
+## Notes-esMX: Mapas a pie de Kalimdor para la flecha de Polestar, a partir de las mallas de navegación 3D de Sefu y los datos del juego. Se carga bajo demanda en ese continente.
 ## Title-frFR: Polestar : navigation (Kalimdor)
-## Notes-frFR: Cartes de marche de Kalimdor pour la flèche de Polestar, tirées des cartes de navigation de Leffe. Chargé à la demande sur ce continent.
+## Notes-frFR: Cartes de marche de Kalimdor pour la flèche de Polestar, tirées des maillages de navigation 3D de Sefu et des données du jeu. Chargé à la demande sur ce continent.
 ## Title-koKR: Polestar 길찾기 (칼림도어)
-## Notes-koKR: Polestar 화살표용 칼림도어 도보 지도. Leffe의 길찾기 지도에서 만들었습니다. 그 대륙에서 필요할 때 불러옵니다.
+## Notes-koKR: Polestar 화살표용 칼림도어 도보 지도. Sefu의 3D 내비게이션 메시와 게임 데이터로 만들었습니다. 그 대륙에서 필요할 때 불러옵니다.
 ## Title-ptBR: Polestar: navegação (Kalimdor)
-## Notes-ptBR: Mapas a pé de Kalimdor para a seta do Polestar, a partir dos mapas de navegação do Leffe. Carregado sob demanda nesse continente.
+## Notes-ptBR: Mapas a pé de Kalimdor para a seta do Polestar, a partir das malhas de navegação 3D de Sefu e dos dados do jogo. Carregado sob demanda nesse continente.
 ## Title-ruRU: Polestar: навигация (Калимдор)
-## Notes-ruRU: Пешие карты Калимдора для стрелки Polestar, из навигационных карт Leffe. Загружается по требованию на этом континенте.
+## Notes-ruRU: Пешие карты Калимдора для стрелки Polestar, на основе трёхмерных навигационных сеток Sefu и игровых данных. Загружается по требованию на этом континенте.
 ## Title-zhCN: Polestar 导航（卡利姆多）
-## Notes-zhCN: Polestar 箭头使用的卡利姆多步行地图，来自 Leffe 的导航地图。在该大陆上按需加载。
+## Notes-zhCN: Polestar 箭头使用的卡利姆多步行地图，根据 Sefu 的三维导航网格和游戏数据制作。在该大陆上按需加载。
 ## Title-zhTW: Polestar 導航（卡林多）
-## Notes-zhTW: Polestar 箭頭使用的卡林多步行地圖，來自 Leffe 的導航地圖。在該大陸上按需載入。
-## Author: Polestar; walking maps: Leffe's navigation maps
-## Version: 0.4.4.2
+## Notes-zhTW: Polestar 箭頭使用的卡林多步行地圖，根據 Sefu 的三維導航網格和遊戲資料製作。在該大陸上按需載入。
+## Author: Polestar; 3D navigation meshes: Sefu (Swiftpath, GPL-3.0)
+## Version: 0.5.1
 ## Category: Polestar
 ## Group: Polestar
 ## LoadOnDemand: 1
 ## Dependencies: Polestar_Nav
 ## X-License: GPL-3.0-or-later
-# Written by forge nav pack: the map parts Polestar_Nav's router loads when it first searches Kalimdor.
+# Written by forge nav pack-mesh: the 3D navmesh parts Polestar_Nav loads on Kalimdor.
 
 Nav1_1.lua
 Nav1_2.lua
@@ -57,88 +57,3 @@ Nav1_26.lua
 Nav1_27.lua
 Nav1_28.lua
 Nav1_29.lua
-Nav1_30.lua
-Nav1_31.lua
-Nav1_32.lua
-Nav1_33.lua
-Nav1_34.lua
-Nav1_35.lua
-Nav1_36.lua
-Nav1_37.lua
-Nav1_38.lua
-Nav1_39.lua
-Nav1_40.lua
-Nav1_41.lua
-Nav1_42.lua
-Nav1_43.lua
-Nav1_44.lua
-Nav1_45.lua
-Nav1_46.lua
-Nav1_47.lua
-Nav1_48.lua
-Nav1_49.lua
-Nav1_50.lua
-Region1_0_0.lua
-Region1_10_10.lua
-Region1_10_6.lua
-Region1_10_7.lua
-Region1_10_8.lua
-Region1_10_9.lua
-Region1_11_10.lua
-Region1_11_6.lua
-Region1_11_7.lua
-Region1_11_8.lua
-Region1_11_9.lua
-Region1_12_10.lua
-Region1_12_6.lua
-Region1_12_7.lua
-Region1_12_8.lua
-Region1_12_9.lua
-Region1_13_10.lua
-Region1_13_6.lua
-Region1_13_7.lua
-Region1_13_8.lua
-Region1_13_9.lua
-Region1_1_0.lua
-Region1_2_10.lua
-Region1_2_6.lua
-Region1_2_7.lua
-Region1_2_8.lua
-Region1_2_9.lua
-Region1_3_10.lua
-Region1_3_6.lua
-Region1_3_7.lua
-Region1_3_8.lua
-Region1_3_9.lua
-Region1_4_10.lua
-Region1_4_11.lua
-Region1_4_7.lua
-Region1_4_8.lua
-Region1_4_9.lua
-Region1_5_10.lua
-Region1_5_11.lua
-Region1_5_7.lua
-Region1_5_8.lua
-Region1_5_9.lua
-Region1_6_10.lua
-Region1_6_11.lua
-Region1_6_6.lua
-Region1_6_7.lua
-Region1_6_8.lua
-Region1_6_9.lua
-Region1_7_10.lua
-Region1_7_11.lua
-Region1_7_6.lua
-Region1_7_7.lua
-Region1_7_8.lua
-Region1_7_9.lua
-Region1_8_10.lua
-Region1_8_6.lua
-Region1_8_7.lua
-Region1_8_8.lua
-Region1_8_9.lua
-Region1_9_10.lua
-Region1_9_6.lua
-Region1_9_7.lua
-Region1_9_8.lua
-Region1_9_9.lua

@@ -144,7 +144,7 @@ function keysInSource(src, file) {
 // Each list names where its values come from; a value added there is added here.
 const DATA_KEYS = {
 	// The guide format's categories (docs/GUIDE_FORMAT.md, `category`; UI/Picker.lua CATEGORIES, UI.Category).
-	'UI/Picker.lua': ['Leveling', 'Class', 'Professions', 'Reputation', 'Exploration', 'Legacy', 'Collectibles', 'Miscellaneous'],
+	'UI/Picker.lua': ['Leveling', 'Class', 'Professions', 'Reputation', 'Exploration', 'Legacy', 'Collectibles', 'Events', 'Miscellaneous'],
 	// UI.RaceName: Forever's race files (tools/lib/game/races.js) as RACE_NAMES words them,
 	// where the client has no name for the race (Skyborne) or no C_CreatureInfo.GetRaceInfo;
 	// UI.ClassName when the client has no LOCALIZED_CLASS_NAMES_MALE.
@@ -159,9 +159,10 @@ const DATA_KEYS = {
 	'Core/Init.lua': ['Beta'],
 };
 
-// The spec labels of Gear/Weights.lua (`label = "..."` in a spec row), shown through L[spec.label].
+// The spec labels of Gear/Gear.lua (or legacy Gear/Weights.lua) (`label = "..."` in a spec row), shown through L[spec.label].
 function specLabels(addonDir) {
-	const file = path.join(addonDir, 'Gear', 'Weights.lua');
+	let file = path.join(addonDir, 'Gear', 'Gear.lua');
+	if (!fs.existsSync(file)) file = path.join(addonDir, 'Gear', 'Weights.lua');
 	if (!fs.existsSync(file)) return [];
 	const out = [];
 	const re = /\{\s*key\s*=\s*"[^"]+",\s*label\s*=\s*"((?:[^"\\]|\\.)*)"/g;
@@ -234,7 +235,7 @@ function extractKeys(addonDir) {
 		if (!fs.existsSync(path.join(addonDir, file))) continue;
 		for (const key of list) add(key, { file, line: 0, data: true });
 	}
-	for (const key of specLabels(addonDir)) add(key, { file: 'Gear/Weights.lua', line: 0, data: true });
+	for (const key of specLabels(addonDir)) add(key, { file: 'Gear/Gear.lua', line: 0, data: true });
 	for (const key of talentSpecs(addonDir)) add(key, { file: 'Talents/Builds.lua', line: 0, data: true });
 	for (const key of attunementNotes(addonDir)) add(key, { file: 'Dungeons/Attune.lua', line: 0, data: true });
 	return keys;

@@ -33,8 +33,8 @@ return {
 	["At {area:118}, the dig in the middle of the {zone:1437}."] = "En {area:118}, la excavación en medio de {zone:1437}.",
 
 	-- Step 7: Silverpine Forest
-	-- {area:233} Ambermill
-	["At {area:233}, the mage village in south-eastern Silverpine."] = "En {area:233}, el pueblo de magos del sureste de Argénteos.",
+	-- {quest:78127} The Dalaran Digest · {area:233} Ambermill · {item:210177} Ataeric: On Arcane Curiosities · {area:228} Sepulcher
+	["{quest:78127} lies at {area:233}, the mage village in south-eastern Silverpine. Horde: {item:210177} lies inside the {area:228}'s main building."] = "",
 
 	-- Step 8: Tirisfal Glades
 	-- {area:159} Brill
@@ -115,8 +115,9 @@ return {
 	["Hand in this part's books. {npc:211022} keeps the library in the {object:36082}. He offers each book's quest while the book is in your bags: take it and hand it in, one at a time, so your quest log stays free. Skip the books you did not find."] = "Entrega los libros de esta parte. {npc:211022} lleva la biblioteca en {object:36082}. Ofrece la misión de cada libro mientras el libro está en tus bolsas: tómala y entrégala, de una en una, para que tu registro de misiones quede libre. Sáltate los libros que no encontraste.",
 
 	-- Step 27: Greater Friend of the Library
-	-- {npc:211033} Garion Wendell · {quest:79536} Greater Friend of the Library · {item:281634} Field Researcher's Loop · {item:281635} Philanthropist's Ring
-	["From level 20, with 20 different books handed in, {npc:211033} offers {quest:79536}: {item:281634} or {item:281635}."] = "Desde el nivel 20, con 20 libros distintos entregados, {npc:211033} ofrece {quest:79536}: {item:281634} o {item:281635}.",
+	-- {quest:79536} Greater Friend of the Library · {item:281634} Field Researcher's Loop · {item:281635} Philanthropist's Ring
+	-- was: ["From level 20, with 20 different books handed in, {npc:211033} offers {quest:79536}: {item:281634} or {item:281635}."] = "Desde el nivel 20, con 20 libros distintos entregados, {npc:211033} ofrece {quest:79536}: {item:281634} o {item:281635}."
+	["From level 20, with 20 different books handed in, the librarian offers {quest:79536}: {item:281634} or {item:281635}."] = "",
 
 	-- Step 28: The Hinterlands
 	-- {area:353} Shadra'Alor · {zone:1425} The Hinterlands
@@ -145,8 +146,9 @@ return {
 	-- Step 36: The second Greater Friend of the Library
 	-- {quest:79536} Greater Friend of the Library
 	["The second {quest:79536}"] = "La segunda {quest:79536}",
-	-- {npc:211033} Garion Wendell · {quest:79536} Greater Friend of the Library · {item:277254} Truthseeker's Bow · {item:277258} Crest of Elucidation · {item:277260} Researcher's Night Light
-	["From level 35, with 25 different books handed in, {npc:211033} offers the second {quest:79536}: {item:277254}, {item:277258} or {item:277260} (level 40 to equip)."] = "Desde el nivel 35, con 25 libros distintos entregados, {npc:211033} ofrece la segunda {quest:79536}: {item:277254}, {item:277258} o {item:277260} (nivel 40 para equipar).",
+	-- {quest:79536} Greater Friend of the Library · {item:277254} Truthseeker's Bow · {item:277258} Crest of Elucidation · {item:277260} Researcher's Night Light
+	-- was: ["From level 35, with 25 different books handed in, {npc:211033} offers the second {quest:79536}: {item:277254}, {item:277258} or {item:277260} (level 40 to equip)."] = "Desde el nivel 35, con 25 libros distintos entregados, {npc:211033} ofrece la segunda {quest:79536}: {item:277254}, {item:277258} o {item:277260} (nivel 40 para equipar)."
+	["From level 35, with 25 different books handed in, the librarian offers the second {quest:79536}: {item:277254}, {item:277258} or {item:277260} (level 40 to equip)."] = "",
 
 	-- Step 37: Level 60 books: Western Plaguelands
 	-- {zone:1422} Western Plaguelands
@@ -181,15 +183,20 @@ return {
 	-- Step 42: The level 60 books: Jennea Cannon
 	-- {npc:5497} Jennea Cannon
 	["The level 60 books: {npc:5497}"] = "Los libros de nivel 60: {npc:5497}",
-	-- {npc:5497} Jennea Cannon · {npc:211033} Garion Wendell · {item:228132} Undead Potatoes · {item:228138} The Knight and the Lady · {item:228140} Scourge: Undead Menace or Misunderstood?
-	["{npc:5497}, the mage trainer beside {npc:211033} in the Wizard's Sanctum, takes the level 60 books: she offers each book's quest while the book is in your bags. Hand in {item:228132}, {item:228138} and {item:228140} the same way (their quests are not in Polestar's data yet)."] = "{npc:5497}, la instructora de magos junto a {npc:211033} en el Santuario del Mago, acepta los libros de nivel 60: ofrece la misión de cada libro mientras el libro está en tus bolsas. Entrega {item:228132}, {item:228138} y {item:228140} de la misma forma (sus misiones todavía no están en los datos de Polestar).",
+	-- {npc:5497} Jennea Cannon · {npc:211033} Garion Wendell
+	["{npc:5497}, the mage trainer beside {npc:211033} in the Wizard's Sanctum, takes the level 60 books: she offers each book's quest while the book is in your bags. Take and hand them in one at a time, and skip any book you did not find."] = "",
 
 	-- Step 43: The level 60 books: Oran Snakewrithe
 	-- {npc:7825} Oran Snakewrithe
 	["The level 60 books: {npc:7825}"] = "Los libros de nivel 60: {npc:7825}",
 	-- {npc:7825} Oran Snakewrithe · {npc:211022} Owen Thadd · {object:36082} Magic Quarter
-	["{npc:7825}, beside {npc:211022} in the {object:36082}, takes the level 60 books: each book's quest is offered while the book is in your bags. Take and hand them in one at a time (Polestar cannot track these quests for the Horde yet)."] = "{npc:7825}, junto a {npc:211022} en {object:36082}, acepta los libros de nivel 60: ofrece la misión de cada libro mientras el libro está en tus bolsas. Tómalas y entrégalas de una en una (Polestar todavía no puede seguir estas misiones para la Horda).",
+	["{npc:7825}, beside {npc:211022} in the {object:36082}, takes the level 60 books: he offers each book's quest while the book is in your bags. Take and hand them in one at a time, and skip any book you did not find."] = "",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
+	-- ["At {area:233}, the mage village in south-eastern Silverpine."] = "En {area:233}, el pueblo de magos del sureste de Argénteos.",
+	-- ["From level 20, with 20 different books handed in, {npc:211033} offers {quest:79536}: {item:281634} or {item:281635}."] = "Desde el nivel 20, con 20 libros distintos entregados, {npc:211033} ofrece {quest:79536}: {item:281634} o {item:281635}.",
+	-- ["From level 35, with 25 different books handed in, {npc:211033} offers the second {quest:79536}: {item:277254}, {item:277258} or {item:277260} (level 40 to equip)."] = "Desde el nivel 35, con 25 libros distintos entregados, {npc:211033} ofrece la segunda {quest:79536}: {item:277254}, {item:277258} o {item:277260} (nivel 40 para equipar).",
 	-- ["The {object:405149} is the stone tablet leaning against the wall in the {object:172961}, on the way to the mage trainers. Use it to take the book."] = "{object:405149} es la tablilla apoyada contra la pared en {object:172961}, de camino a los instructores de magos. Úsala para tomar el libro.",
+	-- ["{npc:5497}, the mage trainer beside {npc:211033} in the Wizard's Sanctum, takes the level 60 books: she offers each book's quest while the book is in your bags. Hand in {item:228132}, {item:228138} and {item:228140} the same way (their quests are not in Polestar's data yet)."] = "{npc:5497}, la instructora de magos junto a {npc:211033} en el Santuario del Mago, acepta los libros de nivel 60: ofrece la misión de cada libro mientras el libro está en tus bolsas. Entrega {item:228132}, {item:228138} y {item:228140} de la misma forma (sus misiones todavía no están en los datos de Polestar).",
+	-- ["{npc:7825}, beside {npc:211022} in the {object:36082}, takes the level 60 books: each book's quest is offered while the book is in your bags. Take and hand them in one at a time (Polestar cannot track these quests for the Horde yet)."] = "{npc:7825}, junto a {npc:211022} en {object:36082}, acepta los libros de nivel 60: ofrece la misión de cada libro mientras el libro está en tus bolsas. Tómalas y entrégalas de una en una (Polestar todavía no puede seguir estas misiones para la Horda).",
 }

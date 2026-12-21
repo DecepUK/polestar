@@ -103,3 +103,120 @@ test('Atlas guidePlace re-shows a Journey frame hidden by foot when switching ba
 	assert.equal(out.inJoined, true, 'joined shows the frame even without caller pre-showing');
 	assert.equal(out.inFolded, true, 'folded shows the frame even without caller pre-showing');
 });
+
+test('Atlas keeps progress at the visible foot through Journey and XP changes', () => {
+	const [out] = runAddon({
+		stubs: ['stub_world.lua', 'stub_ui.lua'],
+		addons: ['Polestar', 'Polestar_Skins'],
+		script: `uistub.install()
+			stub.login()
+			Polestar.Set("ui.skin", "atlas")
+			Polestar.Theme.SetLayout("atlas")
+			uistub.setGuide("forever/alliance/human/01-elwynn-forest", 2)
+			local p, GF = Polestar.Theme.GuideParts(), Polestar.UI.GuideFrame
+			local function position()
+				GF.Layout()
+				stub.advance(0.2)
+				for _, r in ipairs({ p.nav:GetRegions() }) do
+					if r:GetObjectType() == "Texture" and r:IsShown() and r:GetHeight() == 2 then
+						local point, relative, relativePoint = r:GetPoint(1)
+						local stripPoint, stripRelative, stripRelativePoint = relative:GetPoint(1)
+						if point == "BOTTOMLEFT" then
+							return { anchor = relative == p.window and "window" or relative == p.nav and "nav" or "strip",
+								below = p.window.psBelow or 0, stripHeight = relative ~= p.window and relative ~= p.nav and relative:GetHeight() or 0,
+								stripParent = relative:GetParent() == p.window, stripAttached = stripPoint == "TOPLEFT" and stripRelative == p.window and stripRelativePoint == "BOTTOMLEFT", relativePoint = relativePoint }
+						end
+					end
+				end
+				return { anchor = "missing" }
+			end
+			Polestar.Set("guideWindow.journeyStyle", "foot")
+			local noRoute = position()
+			${LEGS}
+			Polestar.Fire("ROUTE_CHANGED", LEGS)
+			Polestar.UI.GuideFrame.Render()
+			local strip = position()
+			GF.xp.psHas = true
+			local xp = position()
+			Polestar.Set("guideWindow.journeyStyle", "folded")
+			local folded = position()
+			Polestar.Set("guideWindow.journeyStyle", "foot")
+			GF.xp.psHas = false
+			local again = position()
+			emit({ noRoute = noRoute, strip = strip, xp = xp, folded = folded, again = again })`,
+	}).emitted;
+	assert.equal(out.noRoute.anchor, 'window', 'without a route the edge stays on the window');
+	assert.equal(out.noRoute.below, 0);
+	assert.equal(out.strip.below, 28, 'the chips add a strip below the window');
+	assert.equal(out.strip.anchor, 'strip', 'the edge follows the chips strip');
+	assert.equal(out.strip.relativePoint, 'BOTTOMLEFT');
+	assert.equal(out.strip.stripHeight, 28, 'the anchored strip is 28 pixels high');
+	assert.equal(out.strip.stripParent, true, 'the strip belongs to the window');
+	assert.equal(out.strip.stripAttached, true, 'the strip hangs from the window bottom');
+	assert.equal(out.xp.below, 0, 'the XP row holds the chips without a strip');
+	assert.equal(out.xp.anchor, 'window', 'the edge returns to the window with an XP row');
+	assert.equal(out.folded.anchor, 'nav', 'folded shows progress on the title bar');
+	assert.equal(out.again.anchor, 'strip', 'switching back restores the strip edge');
+});
+
+// The folded Journey line's bar and glyph are handed to the skin (hooks.guideBar): Celestial, Obsidian and Folio
+// give it their progress bar (fill art, metal groove, metal glyph), in the window and in super compact; a skin
+// without the hook keeps Atlas's accent bar, and a switch back to one repaints it so.
+// The looks on window frame art: their progress bar's fill art and the glyph's metal (Theme.SkinKit.progressBar).
+const BAR_LOOK = {celestial: ['bar-gold','0.96 0.78 0.36'], obsidian: ['bar-fill','0.94 0.80 0.44'], folio: ['bar-fill','0.94 0.74 0.32'], ember: ['bar-fill','0.86 0.58 0.30'], forest: ['bar-fill','0.48 0.82 0.48'], halo_craft: ['bar-fill','0.96 0.80 0.42'], class_hunter: ['bar-fill','0.78 0.68 0.38'], class_mage: ['bar-fill','0.48 0.72 0.96'], mocha: ['bar-fill','0.72 0.75 0.98'], nord: ['bar-fill','0.54 0.76 0.82'], class_paladin: ['bar-fill','0.90 0.78 0.48'], class_priest: ['bar-fill','0.88 0.83 0.66'], class_rogue: ['bar-fill','0.86 0.70 0.36'], rose_pine: ['bar-fill','0.90 0.66 0.64'], class_shaman: ['bar-fill','0.38 0.74 0.78'], tactical: ['bar-fill','0.96 0.77 0.28'], class_warlock: ['bar-fill','0.72 0.54 0.88'], class_warrior: ['bar-fill','0.84 0.56 0.36']};
+
+test('Atlas hands the folded Journey bar to the skin: the looks on window frame art dress it as their progress', () => {
+	const [out] = runAddon({
+		stubs: ['stub_world.lua', 'stub_ui.lua'],
+		addons: ['Polestar', 'Polestar_Skins'],
+		script: `uistub.install()
+			stub.login()
+			Polestar.Theme._testShowHidden = true
+			Polestar.Theme.LoadInstalledSkins()
+			Polestar.Theme.SetLayout("atlas")
+			Polestar.Set("nav.journeySteps", true)
+			Polestar.Set("nav.journeyOpen", false)
+			Polestar.Set("guideWindow.journeyStyle", "folded")
+			uistub.setGuide("forever/alliance/human/01-elwynn-forest", 2)
+			${LEGS}
+			Polestar.Fire("ROUTE_CHANGED", LEGS)
+			local GF, JP = Polestar.UI.GuideFrame, Polestar.UI.JourneyPanel
+			local function rgb(t) local r, g, b = t:GetVertexColor(); return string.format("%.2f %.2f %.2f", r, g, b) end
+			-- Atlas's own pieces on the head: the 13 px glyph and the bar's fill (OVERLAY, hung on the 2 px track; the
+			-- stub lays out no width, so the fill is hidden there).
+			local function look()
+				GF.Render(); GF.Layout(); stub.advance(0.2)
+				local icon, fill
+				for _, r in ipairs({ JP.head:GetRegions() }) do
+					if r ~= JP.head.Icon and r:GetObjectType() == "Texture" then
+						if r:IsShown() and r:GetWidth() == 13 and r:GetHeight() == 13 then icon = r end
+						local _, on = r:GetPoint(1)
+						if r:GetDrawLayer() == "OVERLAY" and on and on.GetHeight and on:GetHeight() == 2 then fill = r end
+					end
+				end
+				return { label = JP.head.Label:GetText(), fill = fill and tostring(fill:GetTexture() or "") or false,
+					icon = icon and rgb(icon) or false }
+			end
+			local res = {}
+			for _, id in ipairs({ ${Object.keys(BAR_LOOK).map(i => `"${i}"`).join(', ')}, "polestar" }) do
+				Polestar.Set("ui.minimal", false)
+				Polestar.Set("ui.skin", id)
+				stub.advance(0.3)
+				local win = look()
+				Polestar.Set("ui.minimal", true)
+				res[id] = { win = win, mini = look(), accent = string.format("%.2f %.2f %.2f", Polestar.Theme.Accent()) }
+			end
+			emit(res)`,
+	}).emitted;
+	for (const [id, [art, glyph]] of Object.entries(BAR_LOOK)) {
+		for (const where of ['win', 'mini']) {
+			const o = out[id][where];
+			assert.equal(o.label, 'Walk to pier', `${id} ${where}: the folded line`);
+			assert.ok(o.fill.endsWith(`Chrome\\${art}`), `${id} ${where}: the skin's fill art (${o.fill})`);
+			assert.equal(o.icon, glyph, `${id} ${where}: the glyph in the skin's metal`);
+		}
+	}
+	const own = out.polestar.mini;
+	assert.ok(!own.fill.includes('Chrome'), `Polestar's own: Atlas's plain bar again (${own.fill})`);
+	assert.equal(own.icon, out.polestar.accent, "Polestar's own: the glyph in the accent");
+});

@@ -18,11 +18,14 @@ return {
 
 	-- Step 2: Danitha Morr
 	-- {area:16602} Bandarion Keep · {area:156} Solliden Farmstead · {zone:1458} Undercity · {area:159} Brill · {npc:246378} Danitha Morr
-	["{area:16602} stands on the bluffs in western Tirisfal, north-west of the {area:156}: leave the {zone:1458} and follow the road west past {area:159}. {npc:246378} is inside the keep, upstairs."] = "{area:16602} стоит на утесах на западе Тирисфальских лесов, к северо-западу от {area:156}: выйдите из {zone:1458} и идите по дороге на запад мимо {area:159}. {npc:246378} находится в крепости, наверху.",
-	-- {area:16602} Bandarion Keep
-	["{area:16602}'s south gate"] = "Южные ворота: {area:16602}",
+	-- was: ["{area:16602} stands on the bluffs in western Tirisfal, north-west of the {area:156}: leave the {zone:1458} and follow the road west past {area:159}. {npc:246378} is inside the keep, upstairs."] = "{area:16602} стоит на утесах на западе Тирисфальских лесов, к северо-западу от {area:156}: выйдите из {zone:1458} и идите по дороге на запад мимо {area:159}. {npc:246378} находится в крепости, наверху."
+	["{area:16602} stands on the bluffs in western Tirisfal, north-west of the {area:156}: leave the {zone:1458} and follow the road west past {area:159}. Enter through the south gate; {npc:246378} is inside the keep, upstairs."] = "",
 
 	-- Step 3: Summon Warhorse
 	-- {npc:246378} Danitha Morr · {area:16602} Bandarion Keep · {quest:94971} A Paladin's Steed · {spell:1279399} Summon Warhorse
 	["{npc:246378}, upstairs in {area:16602}, offers {quest:94971} at 40: accept it and hand it straight back. It teaches you {spell:1279399} and Apprentice Riding together, so you need no horse and no riding trainer."] = "{npc:246378}, наверху в {area:16602}, предлагает {quest:94971} на 40-м уровне: примите задание и сразу сдайте его. Оно обучает {spell:1279399} и верховой езде одновременно, так что ни конь, ни учитель верховой езды не нужны.",
+
+	-- No longer in the guide (its English changed or it went away): reuse or delete.
+	-- ["{area:16602} stands on the bluffs in western Tirisfal, north-west of the {area:156}: leave the {zone:1458} and follow the road west past {area:159}. {npc:246378} is inside the keep, upstairs."] = "{area:16602} стоит на утесах на западе Тирисфальских лесов, к северо-западу от {area:156}: выйдите из {zone:1458} и идите по дороге на запад мимо {area:159}. {npc:246378} находится в крепости, наверху.",
+	-- ["{area:16602}'s south gate"] = "Южные ворота: {area:16602}",
 }

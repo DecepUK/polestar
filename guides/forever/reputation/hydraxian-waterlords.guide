@@ -47,7 +47,7 @@ step Elementals to Honored
 
 step Pyroguard Emberseer
   zone Burning Steppes
-  tip Pyroguard Emberseer is a boss in Upper Blackrock Spire, inside Blackrock Mountain: a group of up to ten, and someone needs the Seal of Ascension to open the door. He pays 50 reputation per kill up to 11,999 of 12,000 Honored.
+  tip Pyroguard Emberseer is a boss in Upper Blackrock Spire, inside Blackrock Mountain: a group of up to ten. He pays 50 reputation per kill up to 11,999 of 12,000 Honored.
   kill 9816 optional @26.4,24.5       -- Pyroguard Emberseer: raid of ten
 
 step Molten Core to Revered

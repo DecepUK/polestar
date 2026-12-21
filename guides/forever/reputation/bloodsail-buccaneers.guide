@@ -40,9 +40,8 @@ step Booty Bay Bruisers to Neutral
   rep 87 Neutral
 
 step Dressing the Part
-  tip At Neutral the Bloodsail crew stop attacking you. Fleet Master Firallon is aboard the Crimson Veil, the pirate ship anchored south of Booty Bay, on its middle deck. Swim out; take the quest and hand it in on the spot for the Buccaneer's Uniform: the Bloodsail Shirt, Sash, Pants and Boots.
-  accept 9272
-  turnin 9272 reward 22746            -- Fleet Master Firallon: the Buccaneer's Uniform
+  tip At Neutral the Bloodsail crew stop attacking you. Fleet Master Firallon is aboard the Crimson Veil, the pirate ship anchored south of Booty Bay, on its middle deck. Swim out and hand it in on the spot for the Buccaneer's Uniform: the Bloodsail Shirt, Sash, Pants and Boots.
+  turnin 9272 direct reward 22746     -- Fleet Master Firallon: the Buccaneer's Uniform
 
 step Bruisers to Friendly
   tip Neutral to Friendly is 3,000 more: 120 Bruisers. Friendly is the last standing that unlocks anything.

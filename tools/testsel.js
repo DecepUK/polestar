@@ -526,6 +526,11 @@ function select(changed, { allUnmapped = false } = {}) {
 		if (!hits && !done) unmapped.push(f);
 	}
 	if (allUnmapped && unmapped.length) for (const t of testFiles()) if (!selected.has(t)) selected.set(t, ['unmapped change: the whole suite']);
+	// Keep the pre-split dependency closure, including indirect fixture and stub reads.
+	for (const family of [/^playtest(-cli-[a-z]+)?\.test\.js$/, /^skin-audit(-pool|-(atlas|default|tabs)-[1-3])?\.test\.js$/]) {
+		if (![...selected.keys()].some((t) => family.test(path.basename(t)))) continue;
+		for (const t of testFiles()) if (family.test(path.basename(t)) && !selected.has(t)) selected.set(t, ['same suite before the split']);
+	}
 	const sorted = new Map([...selected].sort(([a], [b]) => (a < b ? -1 : 1)));
 	return { selected: sorted, unmapped, total: testFiles().length };
 }

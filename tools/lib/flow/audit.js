@@ -8,17 +8,36 @@ const { WALK_YPS, loadData, timedQuests, pyRound } = require('./data');
 const { Walk, Router, okeyOf, Counter, truthy, list } = require('./walk');
 const { analyse } = require('./analyse');
 
+const AUDIT_VERSION = 2;
 const IRRITATIONS = ['passed_givers_near', 'passed_enders', 'deferred', 'missed_merges', 'backtracks_avoidable', 'reversals', 'thin_hub_visits'];
 
-// Walking minutes a player feels as wasted: avoidable stops' detours, ground walked twice, hub zigzag.
-function wastedMin(m) {
-	return m.flow_cost_min + m.retrace_min + m.hub_zigzag_yd / WALK_YPS / 60;
+// Sum transport minutes across thin visits without double-counting a shared transport leg
+// between adjacent one-quest visits.
+function thinTransportMin(visits) {
+	const seen = new Set();
+	let totalS = 0;
+	for (const x of visits || []) {
+		if (x._entry_idx != null && x._exit_idx != null) {
+			if (!seen.has(x._entry_idx)) { seen.add(x._entry_idx); totalS += x._entry_s || 0; }
+			if (!seen.has(x._exit_idx)) { seen.add(x._exit_idx); totalS += x._exit_s || 0; }
+		} else {
+			totalS += (x.cost_min || 0) * 60;
+		}
+	}
+	return pyRound(totalS / 60, 1);
 }
 
-// Moments a player notices: ran past a giver or ender, came back for work, turned around, thin visits. `along` lists
-// are counted but not scored: their goals are scored where the work is done, like any step's.
+// Walking and thin-transport minutes a player feels as wasted: avoidable stops' detours, ground walked twice,
+// hub zigzag, and thin 1-quest transport segments.
+function wastedMin(m) {
+	return m.flow_cost_min + m.retrace_min + m.hub_zigzag_yd / WALK_YPS / 60 + (m.thin_transport_min || 0);
+}
+
+// Moments a player notices: ran past a giver or ender, came back for work, turned around, thin visits (with
+// 2x weight on thin 1-quest transport round-trips). `along` lists are counted but not scored: their goals are
+// scored where the work is done, like any step's.
 function irritations(m) {
-	return IRRITATIONS.reduce((s, k) => s + m[k], 0);
+	return IRRITATIONS.reduce((s, k) => s + m[k], 0) + (m.thin_transport_visits || 0) + (m.thin_round_trips || 0);
 }
 
 // The flow score: per 10 quests handed in, so long and short guides compare.
@@ -87,6 +106,15 @@ function guideRow(w, r, gid, G) {
 	row.hub_interactions = hv.reduce((s, h) => s + h.accepts + h.turnins, 0);
 	row.door_moves = r.hubv.filter((h) => h.gid === gid).reduce((s, h) => s + h.doors, 0);
 	row.building_reentries = r.hubv.filter((h) => h.gid === gid).reduce((s, h) => s + h.reentries, 0);
+	// Transport: flights, non-walk transit time, thin 1-quest transport visits/round-trips, and zone bounces.
+	row.flight_count = w.flightCount ? w.flightCount.get(gid) : 0;
+	row.transit_min = pyRound(ge.filter((e) => e.mode === 'fly' || e.mode === 'tele').reduce((s, e) => s + (e.move_s || 0), 0) / 60, 1);
+	const tv = (r.thin_transport || []).filter((x) => x.gid === gid);
+	row.thin_transport_visits = tv.length;
+	row.thin_round_trips = tv.filter((x) => x.round_trip).length;
+	row.thin_transport_min = thinTransportMin(tv);
+	row.zone_hops = r.zone_hops ? r.zone_hops.get(gid) : 0;
+	row.zone_bounces = (r.zone_bounces || []).filter((x) => x.gid === gid).length;
 	// Dynamic Questing: goals of this guide taken on a While-here line (0 on the strict walk)
 	row.wh_work = ge.filter((e) => e.dyn_from != null && e.goal.t !== 'turnin').length;
 	row.wh_turnins = ge.filter((e) => e.dyn_from != null && e.goal.t === 'turnin').length;
@@ -96,6 +124,9 @@ function guideRow(w, r, gid, G) {
 	row.carried_out = car.length;
 	row.carried_far = car.filter((c) => c.far).length;
 	row.carried_min = pyRound(car.reduce((s, c) => s + c.min, 0), 1);
+	row.unnecessary_carries = (r.org.unnecessary || []).filter((c) => c.gid === gid).length;
+	row.extreme_carries = car.filter((c) => c.extreme).length;
+	row.max_carry_span = car.reduce((m, c) => Math.max(m, c.span), 0);
 	row.early_pickups = r.org.early.filter((c) => c.gid === gid).length;
 	row.never_handed = r.org.never.filter((c) => c.gid === gid).length;
 	row.log_mean = r.org.log_mean_g[gid] ?? 0.0;
@@ -129,7 +160,7 @@ function grouped(items, keyf, nb, nums) {
 	const out = [];
 	for (const cl of groups.values()) {
 		const row = {};
-		for (const [k, v] of Object.entries(cl[0])) if (k !== 'branch') row[k] = v;
+		for (const [k, v] of Object.entries(cl[0])) if (k !== 'branch' && !k.startsWith('_')) row[k] = v;
 		for (const f of nums) {
 			const vals = cl.map((c) => c[f]).filter((v) => v != null);
 			row[f] = vals.length ? pyRound(vals.reduce((s, v) => s + v, 0) / vals.length, 1) : null;
@@ -166,7 +197,7 @@ function runAudit(compiled, dataDir, opts = {}, log = () => {}) {
 	const timed = dynamic ? timedQuests(dataDir, data.quests) : new Map();
 	const perGuide = new Map();
 	const pg = (gid) => {
-		if (!perGuide.has(gid)) perGuide.set(gid, { rows: [], branches: [], strict_rows: [], strict_findings: [], findings: [], backs: [], revs: [], zig: [], revisits: [], carried: [], early: [], never: [], dng_exc: [], dng_carry: [] });
+		if (!perGuide.has(gid)) perGuide.set(gid, { rows: [], branches: [], strict_rows: [], strict_findings: [], findings: [], backs: [], revs: [], zig: [], revisits: [], thin_transport: [], zone_bounces: [], carried: [], unnecessary: [], early: [], never: [], dng_exc: [], dng_carry: [] });
 		return perGuide.get(gid);
 	};
 	const branchRows = [];
@@ -212,7 +243,7 @@ function runAudit(compiled, dataDir, opts = {}, log = () => {}) {
 			for (const x of r.reversals) if (x.gid === gid) p.revs.push({ ...x, branch: bkey });
 			for (const x of r.zig_ex) if (x.gid === gid) p.zig.push({ ...x, branch: bkey });
 			for (const x of r.revisits) if (x.gid === gid) p.revisits.push({ ...x, branch: bkey });
-			for (const [key, lst] of [['carried', r.org.carried], ['early', r.org.early], ['never', r.org.never], ['dng_exc', r.dng.excursions], ['dng_carry', r.dng.carry]]) {
+			for (const [key, lst] of [['thin_transport', r.thin_transport || []], ['zone_bounces', r.zone_bounces || []], ['carried', r.org.carried], ['unnecessary', r.org.unnecessary || []], ['early', r.org.early], ['never', r.org.never], ['dng_exc', r.dng.excursions], ['dng_carry', r.dng.carry]]) {
 				for (const c of lst) if (c.gid === gid) p[key].push({ ...c, branch: bkey });
 			}
 		}
@@ -221,6 +252,7 @@ function runAudit(compiled, dataDir, opts = {}, log = () => {}) {
 			const fs = r.findings.filter((f) => f.zone === z);
 			const n = (pred) => fs.filter(pred).length;
 			const hz = r.hubv.filter((h) => h.zone === z);
+			const tvz = (r.thin_transport || []).filter((x) => x.zone === z);
 			zrows[z] = {
 				quests: w.entries.filter((e) => e.zone === z && e.goal.t === 'turnin').length,
 				walk_km: pyRound(w.walkYdZone.get(z) / 1000, 2),
@@ -245,18 +277,34 @@ function runAudit(compiled, dataDir, opts = {}, log = () => {}) {
 				sweep_quests: hz.reduce((s, h) => s + (h.sweep_q || 0), 0),
 				sweeps: hz.filter((h) => h.sweep_q).length,
 				flow_cost_min: pyRound(r.cost_zone.get(z), 1),
+				transit_min: pyRound(w.entries.filter((e) => e.zone === z && (e.mode === 'fly' || e.mode === 'tele')).reduce((s, e) => s + (e.move_s || 0), 0) / 60, 1),
+				thin_transport_visits: tvz.length,
+				thin_round_trips: tvz.filter((x) => x.round_trip).length,
+				thin_transport_min: thinTransportMin(tvz),
+				zone_bounces: (r.zone_bounces || []).filter((x) => x.zone === z).length,
 			};
 		}
-		const org = r.org, dn = r.dng;
+		const org = r.org, dn = r.dng, tvAll = r.thin_transport || [];
 		const brow = {
 			branch: bkey, zones: zrows, end_level: pyRound(w.endLevel, 2), hours: pyRound(w.endT / 3600, 1), log_max: r.log_max,
 			flow_cost_min: pyRound([...r.cost.values()].reduce((s, v) => s + v, 0), 1), findings: r.findings.length, chain: w.chain,
 			backtracks: r.backtracks.length, backtracks_avoidable: r.backtracks.filter((x) => x.avoidable).length, reversals: r.reversals.length,
 			passed_givers_near: r.findings.filter((f) => f.type === 'passed-giver' && f.tier === 'near').length,
 			passed_enders: r.findings.filter((f) => f.type === 'passed-ender').length,
+			flight_count: w.flightCount ? [...w.flightCount.values()].reduce((s, v) => s + v, 0) : 0,
+			transit_min: pyRound(w.entries.filter((e) => e.mode === 'fly' || e.mode === 'tele').reduce((s, e) => s + (e.move_s || 0), 0) / 60, 1),
+			thin_transport_visits: tvAll.length,
+			thin_round_trips: tvAll.filter((x) => x.round_trip).length,
+			thin_transport_min: thinTransportMin(tvAll),
+			zone_bounces: (r.zone_bounces || []).length,
 			carried: org.carried.length, carried_far: org.carried.filter((c) => c.far).length,
 			carried_hours: pyRound(org.carried.reduce((s, c) => s + c.min, 0) / 60, 2), carried_crumbs: org.carried.filter((c) => c.crumb).length,
-			early_pickups: org.early.length, never_handed: org.never.length, log_mean: org.log_mean,
+			unnecessary_carries: (org.unnecessary || []).length,
+			extreme_carries: org.carried.filter((c) => c.extreme).length,
+			max_carry_span: org.max_carry_span || 0,
+			early_pickups: org.early.length, never_handed: org.never.length,
+			never_quests: org.never.map((c) => c.quest).sort((a, b) => a - b),
+			log_mean: org.log_mean,
 			dng_trips: dn.excursions.filter((x) => x.type !== 'dungeon-run').length,
 			dng_trip_min: pyRound(dn.excursions.filter((x) => x.type !== 'dungeon-run').reduce((s, x) => s + x.min, 0), 1),
 			dng_door_min: pyRound(dn.excursions.filter((x) => x.type === 'dungeon-run').reduce((s, x) => s + x.min, 0), 1),
@@ -326,7 +374,10 @@ function runAudit(compiled, dataDir, opts = {}, log = () => {}) {
 			revs.push({ ...x, share: `${rc.get(x.step)}/${nb}` });
 		}
 		const s = { branches: nb, mean, max, findings: ex, backtracks: backs, zigzags: zig.slice(0, 10), reversals: revs.slice(0, 15), revisits: p.revisits.slice(0, 50) };
+		s.thin_transport = grouped(p.thin_transport, (c) => `${c.type}|${c.quest}|${c.step}`, nb, ['cost_min']);
+		s.zone_bounces = grouped(p.zone_bounces, (c) => `${c.zone}|${c.bounce_zone}|${c.step}`, nb, ['yd']);
 		s.carried = grouped(p.carried, (c) => `${c.quest}|${c.step}|${c.to_gid}|${c.to_step}`, nb, ['min', 'span']);
+		s.unnecessary = grouped(p.unnecessary, (c) => `${c.quest}|${c.step}|${c.revisit_gid}|${c.revisit_step}`, nb, ['min', 'span']);
 		s.early = grouped(p.early, (c) => `${c.quest}|${c.step}|${c.work_gid}|${c.work_step}`, nb, ['min', 'span']);
 		s.never = grouped(p.never, (c) => `${c.quest}|${c.step}`, nb, []);
 		s.dng_exc = grouped(p.dng_exc, (c) => `${c.type}|${c.step}|${c.door_step}`, nb, ['min']);
@@ -358,7 +409,7 @@ function runAudit(compiled, dataDir, opts = {}, log = () => {}) {
 		}
 		guides[gid] = s;
 	}
-	return { branches: branchRows, guides, dynamic, route, dungeons, dungeon_quests: dungeons ? dungeonQuests : null, level_offset: levelOffset };
+	return { audit_version: AUDIT_VERSION, branches: branchRows, guides, dynamic, route, dungeons, dungeon_quests: dungeons ? dungeonQuests : null, level_offset: levelOffset };
 }
 
 // The experimental route choices a faction's leveling guides offer (`next` options in Polestar Experimental) and the
@@ -386,13 +437,15 @@ const fmt1 = (v) => (Number.isInteger(v) ? `${v}.0` : String(v));
 function renderMd(res, nex = 6) {
 	const ranked = Object.entries(res.guides).sort((a, b) => score(b[1].mean) - score(a[1].mean));
 	const out = ['# Flow audit', '', 'Means over every start x class branch that plays the guide (max in brackets).', '',
-		'| # | guide | score /10 quests | quests | wasted walk min | retrace % | reversals | passed givers ≤40 yd (hub) | passed enders | deferred / missed merge | backtracks (avoidable) | thin hub visits | hub zigzag yd | along | log max | yd/quest |',
-		'|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|'];
+		'| # | guide | score /10 quests | quests | wasted min | retrace % | reversals | passed givers ≤40 yd (hub) | passed enders | deferred / missed merge | backtracks (avoidable) | thin hub visits | hub zigzag yd | flights (transit min) | thin transport (round-trips) | zone hops (bounces) | along | log max | yd/quest |',
+		'|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|'];
 	ranked.forEach(([gid, s], i) => {
 		const m = s.mean, x = s.max;
 		out.push(`| ${i + 1} | ${short(gid)} | ${score(m).toFixed(1)} | ${fmt1(m.quests)} | ${wastedMin(m).toFixed(1)} | ${fmt1(m.retrace_pct)} | ${fmt1(m.reversals)} | ` +
 			`${fmt1(m.passed_givers_near)} (${fmt1(m.passed_givers_hub)}) | ${fmt1(m.passed_enders)} | ${fmt1(m.deferred)} / ${fmt1(m.missed_merges)} | ` +
-			`${fmt1(m.backtracks)} (${fmt1(m.backtracks_avoidable)}) | ${fmt1(m.thin_hub_visits)} | ${fmt1(m.hub_zigzag_yd)} | ${fmt1(m.along_steps)} | ${x.log_max} | ${fmt1(m.yd_per_quest)} |`);
+			`${fmt1(m.backtracks)} (${fmt1(m.backtracks_avoidable)}) | ${fmt1(m.thin_hub_visits)} | ${fmt1(m.hub_zigzag_yd)} | ` +
+			`${fmt1(m.flight_count || 0)} (${fmt1(m.transit_min || 0)}) | ${fmt1(m.thin_transport_visits || 0)} (${fmt1(m.thin_round_trips || 0)}) | ${fmt1(m.zone_hops || 0)} (${fmt1(m.zone_bounces || 0)}) | ` +
+			`${fmt1(m.along_steps)} | ${x.log_max} | ${fmt1(m.yd_per_quest)} |`);
 	});
 	const dyn = ranked.filter(([, s]) => s.strict_mean);
 	if (dyn.length) {
@@ -407,11 +460,11 @@ function renderMd(res, nex = 6) {
 				`${fmt1(a.minutes)} → ${fmt1(m.minutes)} | ${fmt1(m.wh_work)} / ${fmt1(m.wh_turnins)} | ${cv['passed-ender'] || 0} / ${cv.deferred || 0} |`);
 		}
 	}
-	out.push('', '## Organisation per guide', '', 'Means per branch: quests this guide picks up and a later guide hands in (carried far: through a whole guide, or 2+ hours), pick-ups an hour or more before their work, pick-ups never handed in, and the quest log\'s mean.', '',
-		'| guide | carried out (far) | carried minutes | early pick-ups | never handed in | log mean | dungeon trips (min) | door detours min |', '|---|---|---|---|---|---|---|---|');
+	out.push('', '## Organisation per guide', '', 'Means per branch: quests this guide picks up and a later guide hands in (carried far: through a whole guide, or 2+ hours; extreme: 5+ guide transitions), unnecessary carries (giver revisited before work/turn-in), pick-ups an hour or more before their work, pick-ups never handed in, and the quest log\'s mean.', '',
+		'| guide | carried out (far) | carried minutes | unnecessary carries | extreme carries (max span) | early pick-ups | never handed in | log mean | dungeon trips (min) | door detours min |', '|---|---|---|---|---|---|---|---|---|---|');
 	for (const [gid, s] of ranked) {
-		const m = s.mean;
-		out.push(`| ${short(gid)} | ${fmt1(m.carried_out)} (${fmt1(m.carried_far)}) | ${fmt1(m.carried_min)} | ${fmt1(m.early_pickups)} | ${fmt1(m.never_handed)} | ${fmt1(m.log_mean)} | ${fmt1(m.dng_trips)} (${fmt1(m.dng_trip_min)}) | ${fmt1(m.dng_door_min)} |`);
+		const m = s.mean, x = s.max;
+		out.push(`| ${short(gid)} | ${fmt1(m.carried_out)} (${fmt1(m.carried_far)}) | ${fmt1(m.carried_min)} | ${fmt1(m.unnecessary_carries || 0)} | ${fmt1(m.extreme_carries || 0)} (${x.max_carry_span || 0}) | ${fmt1(m.early_pickups)} | ${fmt1(m.never_handed)} | ${fmt1(m.log_mean)} | ${fmt1(m.dng_trips)} (${fmt1(m.dng_trip_min)}) | ${fmt1(m.dng_door_min)} |`);
 	}
 	out.push('', '## Examples per guide', '');
 	for (const [gid, s] of ranked) {
@@ -427,6 +480,15 @@ function renderMd(res, nex = 6) {
 		for (const b of s.backtracks.slice(0, 3)) {
 			out.push(`- backtrack${b.avoidable ? ' (avoidable)' : ''}: step ${b.from_step} → out ${b.yd_out} yd → step ${b.step} ${b.min_since} min later: ${b.goals.join('; ')} [${b.share}]`);
 		}
+		for (const x of (s.thin_transport || []).slice(0, 4)) {
+			out.push(`- ${x.round_trip ? 'thin round-trip' : 'thin transport visit'}: ${x.title} (${x.quest}) step ${x.step} (${x.origin_zone || '?'} → ${x.zone || '?'} → ${x.dest_zone || '?'}), ${x.cost_min} min [${x.share}]`);
+		}
+		for (const x of (s.zone_bounces || []).slice(0, 4)) {
+			out.push(`- zone bounce: ${x.zone} → ${x.bounce_zone} → ${x.zone} at steps ${x.step}-${x.return_step} (${x.via_transport ? 'transport' : `${x.yd} yd, ${x.quests}q`}) [${x.share}]`);
+		}
+		for (const c of (s.unnecessary || []).slice(0, 5)) {
+			out.push(`- unnecessary carry: ${c.title} (${c.quest}) accepted s${c.step} of ${short(c.gid)}, giver revisited in ${short(c.revisit_gid)} s${c.revisit_step}, +${c.span - 1}g / ${c.min} min [${c.share}]`);
+		}
 		for (const c of (s.carried || []).filter((x) => !x.crumb || x.span > 2).slice(0, 3)) {
 			out.push(`- carried: ${c.title} (${c.quest}) step ${c.step} → ${short(c.to_gid)} step ${c.to_step}, ${c.min} min, ${c.span} guides [${c.share}]`);
 		}
@@ -437,4 +499,4 @@ function renderMd(res, nex = 6) {
 	return out.join('\n');
 }
 
-module.exports = { runAudit, branchesOf, guideRow, grouped, score, wastedMin, irritations, routeChoices, renderMd, IRRITATIONS };
+module.exports = { runAudit, branchesOf, guideRow, grouped, score, wastedMin, irritations, thinTransportMin, routeChoices, renderMd, AUDIT_VERSION, IRRITATIONS };

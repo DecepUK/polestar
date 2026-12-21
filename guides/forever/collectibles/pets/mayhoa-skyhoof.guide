@@ -18,6 +18,6 @@ zone Orgrimmar
 # while. In-game check: how long until she has a pup again after a purchase.
 
 step Mayhoa Skyhoof
+  when !knows 1302196
   tip Mayhoa Skyhoof, the girl with puppies, walks a long loop through Orgrimmar: from the Valley of Wisdom through the Drag to the Valley of Honor and back. The waypoint is where she is seen most, on the road between the Drag and the Valley of Honor; if she is not there, walk the loop. The carrier costs 60s. She carries one pup at a time: if she has none, another player just bought it, so come back later. Each pet item teaches its companion when you use it; the goals stay ticked afterwards.
-  vendor 268745 "Mayhoa Skyhoof" @65.0,38.4 live
   buy 277508 "Prairie Wolf Pup Carrier" npc 268745 @65.0,38.4 live -- 60s

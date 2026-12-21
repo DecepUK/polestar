@@ -90,8 +90,9 @@ return {
 	["Enriched Manna Biscuits: {npc:10857}, {area:3197}"] = "맛 좋은 만나빵: {npc:10857}, {area:3197}",
 
 	-- Step 13: Merideth Carlson
-	-- {npc:2357} Merideth Carlson · {area:271} Southshore · {quest:7645} Manna-Enriched Horse Feed
-	["{npc:2357} breeds horses in {area:271}'s stable. She makes the {quest:7645} from the 20 biscuits and 50 gold, taken at the hand-in."] = "{npc:2357}은(는) {area:271}의 마구간에서 말을 기릅니다. 그녀가 만나빵 20개와 50골드로 {quest:7645}을(를) 만들며, 골드는 제출할 때 가져갑니다.",
+	-- {npc:2357} Merideth Carlson · {area:271} Southshore · {quest:7645} Manna-Enriched Horse Feed · {npc:10857} Argent Quartermaster Lightspark · {area:3197} Chillwind Camp
+	-- plural, as words: Enriched Manna Biscuits = {item:13724} Enriched Manna Biscuit
+	["{npc:2357} breeds horses in {area:271}'s stable. She makes the {quest:7645} from the 20 Enriched Manna Biscuits (buy them from {npc:10857} at {area:3197} if you haven't yet) and 50 gold, taken at the hand-in."] = "",
 
 	-- Step 14: Dire Maul: Tendris Warpwood
 	-- {area:2577} Dire Maul · {zone:1444} Feralas · {item:18249} Crescent Key · {npc:11489} Tendris Warpwood · {npc:11459} Ironbark Protector · {quest:7643} Ancient Equine Spirit · {item:18753} Arcanite Barding
@@ -104,6 +105,10 @@ return {
 	["Two diamonds"] = "다이아몬드 두 개",
 	-- {item:12800} Azerothian Diamond · {item:18335} Pristine Black Diamond · {npc:14695} Lord Blackwood
 	["An {item:12800} comes from Thorium veins and obsidian, about one vein in a hundred; a {item:18335} drops rarely from elites of level 59 and up (Revanchion and {npc:14695} about one kill in nine and one in a hundred). The Auction House is the usual source of both."] = "",
+	-- {item:12800} Azerothian Diamond
+	["{item:12800}: Trade District Auction House"] = "",
+	-- {item:18335} Pristine Black Diamond
+	["{item:18335}: Trade District Auction House"] = "",
 
 	-- Step 17: Lord Grayson Shadowbreaker
 	-- {item:18804} Lord Grayson's Satchel · {item:18746} Divination Scryer · {item:18792} Blessed Arcanite Barding
@@ -130,4 +135,5 @@ return {
 	-- ["{area:2627} lies in the far north-west of the {zone:1423}, by the {zone:1422} border. Use the {item:18752} there to drive out the spirits, then defeat them."] = "{area:2627}은(는) {zone:1423} 북서쪽 끝, {zone:1422} 경계 옆에 있습니다. 그곳에서 {item:18752}을(를) 사용해 영혼을 몰아낸 뒤 물리치세요.",
 	-- ["{item:14047} drops from humanoids around level 50 and up; {item:8836} is an herb of the Plaguelands and {zone:1448}; Arcanite Bars are an {skill:171} transmute. The Auction House in {zone:1453}'s {object:2096} sells all three, and so do crafters."] = "{item:14047}은(는) 약 50레벨 이상의 인간형 몹이 떨어뜨립니다. {item:8836}은(는) 역병지대와 {zone:1448}의 약초이고, 아케이나이트 주괴는 {skill:171} 변환으로 만듭니다. 셋 다 {zone:1453} {object:2096}의 경매장이나 제작자에게서 살 수 있습니다.",
 	-- ["{npc:11406} is in {zone:1455}'s {object:32362}. Bring 150 gold: the censer is yours for a donation."] = "{npc:11406}은(는) {zone:1455}의 {object:32362}에 있습니다. 150골드를 가져가세요. 기부를 하면 향로를 받습니다.",
+	-- ["{npc:2357} breeds horses in {area:271}'s stable. She makes the {quest:7645} from the 20 biscuits and 50 gold, taken at the hand-in."] = "{npc:2357}은(는) {area:271}의 마구간에서 말을 기릅니다. 그녀가 만나빵 20개와 50골드로 {quest:7645}을(를) 만들며, 골드는 제출할 때 가져갑니다.",
 }

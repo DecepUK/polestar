@@ -12,7 +12,7 @@
 -- also shows, under that guide, what the character holds of what each range
 -- still ahead needs (Engine.MaterialRows: "12 / 40 for Tailoring 75-100").
 --
---   QoL.Kept(itemID) -> the step that needs it | nil   -- the active guide only
+--   QoL.Kept(itemID) -> the step that needs it | nil   -- any open tab, the active one first
 --   QoL.KeptLines(itemID) -> { header = { text, r, g, b }, lines = { { text, r, g, b }, ... } } | nil
 --   QoL.MaterialCounts(itemID) -> { { held, need, title }, ... } | nil   -- the running guide's ranges that need it
 --   QoL.KeptToSell() -> { { item, link }, ... }   -- kept items in the bags a merchant buys, once each, in bag order
@@ -166,7 +166,11 @@ if H and H.ItemLines then
 		if not block then return end
 		local h = block.header
 		H.AddLine(tooltip, h[1], nil, h[2], h[3], h[4])
-		for _, l in ipairs(block.lines) do H.AddLine(tooltip, "  " .. l[1], nil, l[2], l[3], l[4]) end
+		local tipText = ns.Theme and ns.Theme.TipText
+		for _, l in ipairs(block.lines) do
+			local text = "  " .. l[1]
+			tooltip:AddLine(tipText and tipText(text) or text, l[2], l[3], l[4], true)
+		end
 	end)
 end
 

@@ -428,13 +428,62 @@ fn city_of_dalaran_leaves_out_the_city_quests_its_map_shares() {
 		.unwrap()
 		.push(json!({ "id": 2959, "name": "City of Dalaran", "raid": false, "players": 5, "area": 16544, "areas": [16544, 16560], "inner": [16544, 16560], "zones": [], "corpse": null }));
 	c["npcs"]["29049"] = npc(29049, "Arille Azuregaze", json!("A"), Value::Null, Some((1416, 30.0, 40.0)));
-	for (id, title, area) in [(96609, "A Taste of Home", 16560), (96812, "Thicker Than Water", 16560), (96603, "Unstable Magic", 16560), (92456, "A Green Sample", 16544)] {
+	for (id, title, area) in
+		[(96602, "More Unstable Magic", 16560), (96609, "A Taste of Home", 16560), (96812, "Thicker Than Water", 16560), (96603, "Unstable Magic", 16560), (92456, "A Green Sample", 16544)]
+	{
 		c["quests"][id.to_string()] = quest(id, title, json!(ALLIANCE), json!({ "npc": [29049] }), json!({ "npc": [29049] }), json!([]), json!([]), false);
 		i["forever"]["quests"][id.to_string()] = json!({ "area": area, "source": ["questie-forever"] });
 	}
 	let (before, _) = journal(&c, &i, &[]);
-	assert_eq!(ids(&page(&before, "city-of-dalaran")), vec![92456, 96603, 96609, 96812], "the area rule alone");
+	assert_eq!(ids(&page(&before, "city-of-dalaran")), vec![92456, 96602, 96603, 96609, 96812], "the area rule alone");
 	let (j, warnings) = journal(&c, &i, &journal_rows());
 	assert!(warnings.iter().all(|w| !is_match(w, "city-of-dalaran")), "{warnings:?}");
 	assert_eq!(ids(&page(&j, "city-of-dalaran")), vec![92456]);
+}
+
+// #6871 (imp: "In Demand quests should be a part of dungeon quest pick up"): In Demand - Titan Relics (96088) asks for
+// Ysera's Tear from the Shade of Eranikus in the Sunken Temple, the Mark of Xavius in Blackmaw Hold and Freya's Sigil
+// in the Shaper's Terrace. The tear's second dropper, a Shade of Eranikus the data places nowhere (218571), counts as
+// a source outside, so the link rule tied the quest only to the other two pages and the Sunken Temple's pick-up guide
+// never offered it. The committed row puts it on the Sunken Temple's page; the other two keep it.
+#[test]
+fn in_demand_titan_relics_is_on_the_sunken_temples_page_beside_its_other_two_6871() {
+	let f = fixture("dungeons.json");
+	let (mut c, mut i) = (f["codex"].clone(), f["inputs"].clone());
+	for (key, name, map) in [("sunken-temple", "Sunken Temple", 109), ("blackmaw-hold", "Blackmaw Hold", 2974), ("the-shapers-terrace", "The Shaper's Terrace", 2985)] {
+		c["instances"][key] = json!({ "key": key, "name": name, "kind": "dungeon", "forever": false, "areaId": null, "map": map, "entrance": null, "levels": [45, 55, 60], "bosses": [] });
+		i["client"]["instanceMaps"].as_array_mut().unwrap().push(json!({ "id": map, "name": name, "raid": false, "players": 5, "area": null, "areas": [], "inner": [], "zones": [], "corpse": null }));
+	}
+	for (id, name, inside) in [
+		(5709, "Shade of Eranikus", json!("sunken-temple")),
+		(218571, "Shade of Eranikus", Value::Null),
+		(247234, "Varrox Bleakhoof", json!("blackmaw-hold")),
+		(261809, "Nanaya", json!("the-shapers-terrace")),
+	] {
+		c["npcs"][id.to_string()] = npc(id, name, Value::Null, inside, None);
+	}
+	c["npcs"]["227853"] = npc(227853, "Pix Xizzix", Value::Null, Value::Null, Some((1434, 26.9, 77.1)));
+	let drop = |npc: i64, inst: Value| json!({ "type": "drop", "npc": npc, "instance": inst });
+	let item = |id: i64, name: &str, sources: Value| json!({ "id": id, "name": name, "quality": 1, "kind": "item", "spell": null, "reqLevel": null, "sources": sources });
+	c["items"]["272026"] = item(272026, "Ysera's Tear", json!([drop(5709, json!("sunken-temple")), drop(218571, Value::Null)]));
+	c["items"]["272027"] = item(272027, "Mark of Xavius", json!([drop(247234, json!("blackmaw-hold"))]));
+	c["items"]["272028"] = item(272028, "Freya's Sigil", json!([drop(261809, json!("the-shapers-terrace"))]));
+	let objectives = json!([
+		{ "type": "item", "id": 272026, "count": 1 },
+		{ "type": "item", "id": 272027, "count": 1 },
+		{ "type": "item", "id": 272028, "count": 1 },
+	]);
+	let mut q = quest(96088, "In Demand - Titan Relics", Value::Null, json!({ "npc": [227853] }), json!({ "npc": [227853] }), json!([]), objectives, false);
+	q["level"] = json!(60);
+	q["minLevel"] = json!(60);
+	c["quests"]["96088"] = q;
+	let (before, _) = journal(&c, &i, &[]);
+	assert_eq!(ids(&page(&before, "blackmaw-hold")), vec![96088], "the link rule alone");
+	assert_eq!(ids(&page(&before, "the-shapers-terrace")), vec![96088], "the link rule alone");
+	assert_eq!(ids(&page(&before, "sunken-temple")), Vec::<i64>::new(), "the link rule alone misses the Sunken Temple");
+	let (j, warnings) = journal(&c, &i, &journal_rows());
+	assert!(warnings.iter().all(|w| !is_match(w, "96088")), "{warnings:?}");
+	for key in ["sunken-temple", "blackmaw-hold", "the-shapers-terrace"] {
+		assert_eq!(ids(&page(&j, key)), vec![96088], "{key}");
+	}
 }

@@ -107,12 +107,17 @@ function sameAudience(a, b) {
 }
 
 // A guide that carries on another's chain as a job of its own (C's second job, The Eye of Bhossca, after The Horn of
-// Xelthos: 78676 needs 78307 since QuestieDB 1.1.1) is no split when every step of it that works the chain waits on a
-// quest the other guide hands in (`when turnedin`): it opens only once the first guide is done.
-function sequel(later, earlier, chain) {
+// Xelthos, and The Talisman of Kazdor after The Eye of Bhossca) is no split when every step of it that works the chain
+// waits on a quest the other guide (or an intermediate sequel) hands in (`when turnedin`): it opens only once the
+// earlier guide is done.
+function sequel(later, earlier, chain, seen = new Set()) {
 	const handedIn = new Set(earlier.ast.steps.flatMap((s) => s.goals.filter((g) => g.verb === 'turnin' && g.quest).map((g) => g.quest)));
 	const works = later.ast.steps.filter((s) => s.goals.some((g) => g.quest && quests[g.quest] && quests[g.quest].classes && root(g.quest) === chain));
-	return works.length > 0 && works.every((s) => (s.when || []).some((w) => w.k === 'turnedin' && !w.neg && handedIn.has(w.q)));
+	if (works.length === 0) return false;
+	if (works.every((s) => (s.when || []).some((w) => w.k === 'turnedin' && !w.neg && handedIn.has(w.q)))) return true;
+	if (seen.has(later.rel)) return false;
+	seen.add(later.rel);
+	return GUIDES.some((mid) => mid !== later && mid !== earlier && sameAudience(later, mid) && sequel(later, mid, chain, new Set([later.rel])) && sequel(mid, earlier, chain, seen));
 }
 
 test('no goal is split: two Class guides one character sees never share a quest chain', { skip }, () => {
@@ -194,51 +199,12 @@ test('reward spells are the client\'s: each id is in the Forever spell tables un
 	assert.ok(spells >= 30, `${spells} reward spells checked`);
 });
 
-// The level-up heads-up (UI/ClassToast.lua) offers "Open in a new tab" when a
-// Class guide for the character takes a quest of the chain it offers. Every
-// chain it can offer (the starts of classrewards build, level 2 and up) has
-// one for each race and class it is offered to, with a goal of the chain
-// that race and class can see.
-const { SOURCES } = require('../tools/lib/paths');
-const classrewards = require('../tools/commands/classrewards');
-const RACE_NAME = { Scourge: 'Scourge', Undead: 'Scourge' };
-const listOk = (list, v) => !list || !list.length || list.some((x) => (RACE_NAME[x] || x).toUpperCase() === (RACE_NAME[v] || v).toUpperCase());
-test('every chain the level-up heads-up can offer opens a Class guide for each race and class it offers it to', { skip: needs('quests.json', 'npcs.json', 'objects.json', 'races.json') || (spellBuild ? false : 'no cached Forever client tables') }, () => {
-	load();
-	const read = (f) => JSON.parse(fs.readFileSync(path.join(DATA, f), 'utf8'));
-	const tdbFile = path.join(SOURCES, 'forever-tdb', 'extract.json');
-	const tdb = fs.existsSync(tdbFile) ? JSON.parse(fs.readFileSync(tdbFile, 'utf8')) : null;
-	const races = read('races.json');
-	const built = classrewards.buildClassRewards({ quests, tdb, table: classrewards.tableFinder(SOURCES), guides: classrewards.classGuides(OFFICIAL_DIR), npcs: read('npcs.json'), objects: read('objects.json'), races });
-	const chainOf = new Map(built.quests.map((e) => [e.q, e.chain]));
-	const maskOf = new Map(built.quests.map((e) => [e.q, e.mask]));
-	const missing = [];
-	for (const s of built.starts) {
-		if (s.minLevel <= 1) continue;
-		const chain = chainOf.get(s.q);
-		for (const key of Object.keys(s.races)) {
-			const [race, side] = key.split(':');
-			const faction = side === 'A' ? 'Alliance' : 'Horde';
-			const playable = (races[race] && races[race][faction] && races[race][faction].classes) || [];
-			for (const cls of playable.filter((c) => maskOf.get(s.q) & CLASS_BIT[c[0] + c.slice(1).toLowerCase()])) {
-				const ok = GUIDES.some(({ ast }) => {
-					const h = ast.header;
-					if (h.category !== 'Class' || !listOk(h.classes, cls) || (h.faction && h.faction !== faction) || !listOk(h.races, race)) return false;
-					const sees = (only) => !only || (listOk(only.races, race) && listOk(only.classes, cls) && (!only.factions || only.factions.includes(faction)));
-					return ast.steps.some((st) => sees(st.only) && st.goals.some((g) => g.quest && chainOf.get(g.quest) === chain && sees(g.only)));
-				});
-				if (!ok) missing.push(`${s.q} ${quests[s.q] && quests[s.q].title} (${race} ${faction} ${cls})`);
-			}
-		}
-	}
-	assert.deepEqual(missing, []);
-});
-
 // QuestieDB 1.0.14 brought Terror of the Desert Skies (78830) as a Hunter quest (its Season of Discovery import) with
-// no prerequisite, so the heads-up offered it to Hunters at 26 with no guide for it. On Forever every class takes it,
-// after the drawing quest of the same name (78823): players' recordings have a Rogue and a Shaman taking it once they
-// handed the drawing to Hemet Nesingwary, and the server files it under the Badlands, not a class (corrections, 78830).
-test('Terror of the Desert Skies is no class quest and waits for the Primitive Drawing, so the heads-up offers no chain without a guide', { skip: needs('quests.json') }, () => {
+// no prerequisite, so the class quest heads-up of that time offered it to Hunters at 26 with no guide for it. On
+// Forever every class takes it, after the drawing quest of the same name (78823): players' recordings have a Rogue
+// and a Shaman taking it once they handed the drawing to Hemet Nesingwary, and the server files it under the
+// Badlands, not a class (corrections, 78830).
+test('Terror of the Desert Skies is no class quest and waits for the Primitive Drawing', { skip: needs('quests.json') }, () => {
 	load();
 	const q = quests[78830];
 	assert.ok(q, 'quest 78830 is in the data');
@@ -300,5 +266,30 @@ test('the Dungeon Set 2 rewards are the class\'s set: Deliana\'s and Mokvar\'s p
 		const slots = rewardLines(g).map((line) => new Set(line.map((r) => slot(r.item))));
 		assert.ok(slots.every((s) => s.size === 1), `${g.rel}: each line is one slot`);
 		assert.deepEqual(slots.map((s) => [...s][0]), [1, 3, 5, 9, 10, 6, 7, 8], `${g.rel}: helm, shoulders, chest, bracers, gloves, belt, legs, boots`);
+	}
+});
+
+test('Druid Cat Form reminds players to click the entrance statue for stealth before entering the Barrow Dens (#6223)', () => {
+	const cat = byRel('forever/class/druid/cat-form.guide');
+	assert.ok(cat);
+	const statueSteps = cat.ast.steps.filter((s) => s.goals.some((g) => g.verb === 'task' && /statue/i.test(g.text || '') && g.optional));
+	assert.equal(statueSteps.length, 2, 'Alliance and Horde Barrow Dens steps both carry the optional entrance statue task');
+});
+
+test('every Dungeon Set 2 guide puts Enchanted Leather through the Auction House alongside Darkmoon Faire Lhara (#6243)', () => {
+	assert.equal(SET2.length, 9);
+	for (const g of SET2) {
+		const steps = g.ast.steps.filter((s) => s.title === 'Enchanted Leather');
+		assert.equal(steps.length, 2, `${g.rel}: Alliance and Horde Enchanted Leather steps`);
+		for (const s of steps) {
+			assert.equal(s.zone, undefined, `${g.rel}: does not force Elwynn/Mulgore zone travel`);
+			assert.equal(s.goals[0].verb, 'auction', `${g.rel}: auction first`);
+			assert.equal(s.goals[0].item, 12810);
+			assert.equal(s.goals[0].either, true);
+			assert.equal(s.goals[1].verb, 'buy', `${g.rel}: Lhara as alternative`);
+			assert.equal(s.goals[1].item, 12810);
+			assert.equal(s.goals[1].npc, 14846);
+			assert.equal(s.goals[1].either, true);
+		}
 	}
 });

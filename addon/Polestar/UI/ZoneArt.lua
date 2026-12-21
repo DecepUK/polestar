@@ -110,6 +110,25 @@ function ZA.Create(parent, width, height, ground, fadeShare)
 	return a
 end
 
+-- Dissolves the painting itself to transparent at its bottom edge using the
+-- band alpha mask instead of painting an opaque ground gradient over it, so
+-- hero banners merge seamlessly into graded/textured skin window surfaces.
+function ZA.SoftFade(a)
+	if not (a and a.CreateMaskTexture) then return false end
+	if not a.psMask then
+		local m = a:CreateMaskTexture()
+		m:SetTexture(Theme.Media("band"), "CLAMPTOBLACKADDITIVE", "CLAMPTOBLACKADDITIVE")
+		m:SetAllPoints(a)
+		a.psMask = m
+	end
+	if a.Fade then a.Fade:Hide() end
+	if a.Rule then a.Rule:Hide() end
+	for _, t in ipairs(a.Tiles) do if t.AddMaskTexture then t:AddMaskTexture(a.psMask) end end
+	for _, t in ipairs(a.Shapes) do if t.AddMaskTexture then t:AddMaskTexture(a.psMask) end end
+	if a.psPic and a.psPic.AddMaskTexture then a.psPic:AddMaskTexture(a.psMask) end
+	return true
+end
+
 -- The client's first art layer for a map and its tile textures, or nil.
 local function artLayer(uiMapID)
 	local M = C_Map
@@ -155,6 +174,7 @@ local function acquire(a, pool, n, sub)
 	local t = pool[n]
 	if not t then
 		t = a.Canvas:CreateTexture(nil, "BACKGROUND", nil, sub)
+		if a.psMask and t.AddMaskTexture then t:AddMaskTexture(a.psMask) end
 		pool[n] = t
 	end
 	return t
@@ -329,6 +349,7 @@ function ZA.Picture(a, pic)
 	if not t then
 		t = a.Canvas:CreateTexture(nil, "BACKGROUND")
 		t:SetAllPoints(a)
+		if a.psMask and t.AddMaskTexture then t:AddMaskTexture(a.psMask) end
 		a.psPic = t
 	end
 	-- One texture-coordinate unit across is sw on screen, one down sh.
@@ -347,4 +368,80 @@ function ZA.Picture(a, pic)
 	shadeTile(a, t)
 	t:Show()
 	return true
+end
+
+local BANNER_DIR = "Interface\\AddOns\\Polestar\\Media\\Zones\\"
+-- Painted 512x256 (2:1) zone headers for the guide menu's details pane, by
+-- uiMapID. Capitals whose starter zone painting frames their gates share it;
+-- continents and unmapped zones return nil so callers fall back to Paint.
+local BANNER_SLUG = {
+	[1411] = "durotar",
+	[1412] = "mulgore",
+	[1413] = "the-barrens",
+	[1416] = "alterac-mountains",
+	[1417] = "arathi-highlands",
+	[1418] = "badlands",
+	[1419] = "blasted-lands",
+	[1420] = "tirisfal-glades",
+	[1421] = "silverpine-forest",
+	[1422] = "western-plaguelands",
+	[1423] = "eastern-plaguelands",
+	[1424] = "hillsbrad-foothills",
+	[1425] = "the-hinterlands",
+	[1426] = "dun-morogh",
+	[1427] = "searing-gorge",
+	[1428] = "burning-steppes",
+	[1429] = "elwynn-forest",
+	[1430] = "deadwind-pass",
+	[1431] = "duskwood",
+	[1432] = "loch-modan",
+	[1433] = "redridge-mountains",
+	[1434] = "stranglethorn-vale",
+	[1435] = "swamp-of-sorrows",
+	[1436] = "westfall",
+	[1437] = "wetlands",
+	[1438] = "teldrassil",
+	[1439] = "darkshore",
+	[1440] = "ashenvale",
+	[1441] = "thousand-needles",
+	[1442] = "stonetalon-mountains",
+	[1443] = "desolace",
+	[1444] = "feralas",
+	[1445] = "dustwallow-marsh",
+	[1446] = "tanaris",
+	[1447] = "azshara",
+	[1448] = "felwood",
+	[1449] = "ungoro-crater",
+	[1450] = "moonglade",
+	[1451] = "silithus",
+	[1452] = "winterspring",
+	[1453] = "stormwind-city",
+	[1454] = "durotar",
+	[1455] = "dun-morogh",
+	[1456] = "mulgore",
+	[1457] = "teldrassil",
+	[1458] = "tirisfal-glades",
+	[1459] = "alterac-mountains",
+	[1460] = "alterac-mountains",
+	[1461] = "arathi-highlands",
+	[2482] = "mount-hyjal",
+	[2521] = "zephras-isle",
+	[2524] = "darkspear-islands",
+	[2548] = "riverglades",
+	[2652] = "shendralas",
+	[2665] = "zephras-isle",
+}
+local bannerPics = {}
+
+-- The painted zone header pic for uiMapID (for ZoneArt.Picture), or nil.
+-- Cached per slug so switching guides allocates nothing.
+function ZA.Banner(uiMapID)
+	local slug = uiMapID and BANNER_SLUG[uiMapID]
+	if not slug then return nil end
+	local pic = bannerPics[slug]
+	if not pic then
+		pic = { file = BANNER_DIR .. slug, l = 0.25, r = 0.75, t = 0, b = 1 }
+		bannerPics[slug] = pic
+	end
+	return pic
 end

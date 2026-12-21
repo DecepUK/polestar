@@ -1,6 +1,6 @@
-//! Every leveling guide of ours, its last step done ahead of the live one, says how many steps are left and ends
-//! once they are skipped (behavior.guideEnd "ask"; Engine, Own.noteEnd / Own.endDoneAhead / Own.stepsLeft,
-//! #3517): the guides compiled from guides/ with
+//! Every leveling guide of ours, its last step done ahead of the live one, ends, its steps left open in the step
+//! list (behavior.guideEnd "ask"; Engine, Own.noteEnd / Own.endDoneAhead / Own.endReached): the guides compiled
+//! from guides/ with
 //! the reference data (data/forever; skipped with a note without it), loaded by the full addon on the stub
 //! world. Per guide one character it serves (its first race and class, at its first level and first located
 //! goal; at a higher level when its last step takes a quest that needs it, see below), and one more of a class
@@ -10,8 +10,8 @@
 //! applicable step's goals are done the way the game does them (quest state, the level, bags, flight paths
 //! from the flight map, position for goto and explore, the zone text for a flight's landing, the named NPC's
 //! window for train, vendor and talk; a vendor beside other work is left alone, Own.sideVendor); then
-//! GUIDE_STEPS_LEFT must fire, no GUIDE_END yet, and the guide stay; the steps left skipped one by one
-//! (the player leaving them for good), GUIDE_END must fire with the last skip. Where the player stands, which NPC's
+//! GUIDE_END must fire, the guide stay in its tab with no live step, and the step the live one was still open.
+//! Where the player stands, which NPC's
 //! window they opened or a flight path known (goto, explore, fly, hearth, enter, getfp; train, vendor, a talk with no quest: Own.byPresence)
 //! is no end ahead (0.3.5: the Undercity at the start of Hillsbrad ended it): a last step with such a goal not
 //! followed by other work must not end the guide; those are listed (`place`), not failed. The character plays
@@ -35,9 +35,8 @@ Polestar.Set("behavior.autoAccept", false)
 Polestar.Set("behavior.autoTurnin", false)
 Polestar.Set("behavior.groupQuests", "skip")
 local E, G, w = Polestar.Engine, Polestar.Guides, stub.world
-local ENDS, LEFTS = {}, {}
-Polestar.On("GUIDE_END", function(id, i) ENDS[#ENDS + 1] = { id = id, undone = i.undone } end)
-Polestar.On("GUIDE_STEPS_LEFT", function(id, i) LEFTS[#LEFTS + 1] = { id = id, left = i.left } end)
+local ENDS = {}
+Polestar.On("GUIDE_END", function(id) ENDS[#ENDS + 1] = { id = id } end)
 E.SetGuide(@ID@)
 stub.advance(3)
 local g = G.Get(@ID@)
@@ -57,13 +56,14 @@ local function forSome(s, v)
 	end
 	return any
 end
--- forAll: the last step for everyone.
+-- As in Own.lastWork at guide end, a via step and work carried
+-- to the next guide do not finish this guide. forAll excludes class-only work.
 local function lastWork(below, forAll)
 	for s = (below or #g.steps + 1) - 1, 1, -1 do
 		local v = E.GetStepView(s)
-		if v and v.status ~= "na" and not g.steps[s].along and not (forAll and forSome(s, v)) then
+		if v and v.status ~= "na" and not g.steps[s].along and not g.steps[s].via and not (forAll and forSome(s, v)) then
 			for gi, goal in ipairs(g.steps[s].goals) do
-				if goal.t ~= "note" and not goal.optional and v.goals[gi] and v.goals[gi].status ~= "na" then return s end
+				if goal.t ~= "note" and not goal.optional and not goal.carriedTo and v.goals[gi] and v.goals[gi].status ~= "na" then return s end
 			end
 		end
 	end
@@ -104,6 +104,17 @@ local function satisfy(s, again)
 			elseif t == "level" then w.setLevel(math.floor(goal.level or 1) + ((goal.frac or (goal.level or 1) % 1 > 0) and 1 or 0))
 			elseif t == "goto" or t == "explore" then
 				if goal.map and goal.x then w.moveTo(goal.map, goal.x, goal.y); stub.advance(1.5) end
+				-- Arrival tracking runs on the live step. Check off the visited
+				-- departure point before flying to a hand-in ahead of it.
+				if t == "goto" and goal.map and goal.x and not E.GoalDone(s, gi) then
+					for j = gi + 1, #g.steps[s].goals do
+						local later = g.steps[s].goals[j]
+						if later.t == "turnin" and not later.optional and view.goals[j].status ~= "na" then
+							E.ToggleGoal(s, gi)
+							break
+						end
+					end
+				end
 				if t == "explore" and goal.area then w.explore(goal.area) end
 			elseif t == "fly" or t == "hearth" or t == "enter" then
 				if goal.location then w.setZone(goal.location, goal.location) end
@@ -131,7 +142,7 @@ if r.own then
 		if v and v.status ~= "na" then satisfy(i, true) end
 	end
 	stub.advance(2)
-	r.ownEnded = ENDS[1] ~= nil or LEFTS[1] ~= nil
+	r.ownEnded = ENDS[1] ~= nil
 end
 -- A last step whose `when` stops holding once done (`level<N`) leaves the
 -- step before it as the last: that one next, a few times. One whose work
@@ -139,8 +150,11 @@ end
 -- beads are in the bags, at the end of Horde 50-60/07) hands the end to that
 -- step: the player does it too.
 local s = lastWork(nil, true)
-for _ = 1, 3 do
-	if not s or s <= live or ENDS[1] or LEFTS[1] then break end
+-- Conditional hand-ins can expose a sequence of earlier steps.
+-- Stop at the first unchanged or repeated step.
+local tried = {}
+while s and s > live and not ENDS[1] and not tried[s] do
+	tried[s] = true
 	satisfy(s)
 	stub.advance(2)
 	local now = lastWork(nil, true)
@@ -166,18 +180,13 @@ do
 	r.place = not covered
 end
 r.ended = ENDS[1] and ENDS[1].id == @ID@ or false
-r.told = LEFTS[1] and LEFTS[1].id == @ID@ and LEFTS[1].left or false
 r.stays = E.GetGuide() and E.GetGuide().id == @ID@ or false
 r.now = E.GetLiveStep() or false
 r.after = statuses(r.last)
--- The steps left skipped, one at a time: the end comes with the last skip.
-if r.told and not r.ended and not r.place then
-	for _ = 1, #g.steps do
-		if ENDS[1] or not E.GetLiveStep() then break end
-		E.Skip()
-		stub.advance(0.5)
-	end
-	r.skipEnded = ENDS[1] and ENDS[1].id == @ID@ or false
+-- The step that was live stays open in the step list.
+r.leftOpen = false
+for _, gv in ipairs(E.GetStepView(live).goals) do
+	if gv.status ~= "done" and gv.status ~= "skipped" and gv.status ~= "na" then r.leftOpen = true end
 end
 emit(r)
 "#;
@@ -255,14 +264,26 @@ fn every_leveling_guide_ends_when_its_last_step_is_done_ahead_of_the_live_step()
 		// 12-15, ends on Zor Lonetree's The Spirits of Stonetalon, from 13) is the engine's last step all the same,
 		// while at the guide's first level its accept reads unavailable and the check would take the step before it
 		// as the last: the character starts at the level those accepts need.
-		let need = steps.last().filter(|last| last.get("only").is_nullish()).map_or(0.0, |last| {
-			last.get("goals")
-				.items()
-				.iter()
-				.filter(|x| s(x, "t") == "accept" && s(x, "optional") != "true" && x.get("only").is_nullish())
-				.filter_map(|x| data.quests.get(&s(x, "quest")).get("minLevel").as_num())
-				.fold(0.0, f64::max)
-		});
+		// Conditional hand-ins and training after the last common step may
+		// be unavailable. Include the accepts at the last unconditional stop.
+		let need = steps
+			.iter()
+			.rev()
+			.find(|st| {
+				st.get("only").is_nullish()
+					&& st.get("when").items().is_empty()
+					&& s(st, "along") != "true"
+					&& s(st, "via") != "true"
+					&& st.get("goals").items().iter().any(|g| s(g, "t") != "note" && s(g, "optional") != "true" && g.get("only").is_nullish() && g.get("carriedTo").is_nullish())
+			})
+			.map_or(0.0, |last| {
+				last.get("goals")
+					.items()
+					.iter()
+					.filter(|x| s(x, "t") == "accept" && s(x, "optional") != "true" && x.get("only").is_nullish())
+					.filter_map(|x| data.quests.get(&s(x, "quest")).get("minLevel").as_num())
+					.fold(0.0, f64::max)
+			});
 		let first = steps.iter().flat_map(|st| st.get("goals").items()).find(|x| !x.get("map").is_nullish() && !x.get("x").is_nullish());
 		let faction = if faction == "undefined" {
 			if race == "Orc" || race == "Troll" || race == "Tauren" || race == "Scourge" {
@@ -299,15 +320,15 @@ fn every_leveling_guide_ends_when_its_last_step_is_done_ahead_of_the_live_step()
 			} else if r["before"].is_null() {
 				format!("skip  {who}: live {} last {}", r["live"], r["last"])
 			} else if r["place"] == true {
-				if r["ended"] == true || r["told"] != false {
+				if r["ended"] == true {
 					let v = format!("FAIL  {who}: [{}] where the player stands or an NPC's window ended the guide ahead of the live step {r}", kinds.join(", "));
 					fails.push(v.clone());
 					v
 				} else {
 					format!("place {who}: [{}] (where the player stands is no end ahead: it ends on screen)", kinds.join(", "))
 				}
-			} else if r["told"].as_f64().unwrap_or(0.0) > 0.0 && r["ended"] == false && r["stays"] == true && r["skipEnded"] == true {
-				format!("pass  {who}: [{}]{own} ({} steps left, ended once skipped)", kinds.join(", "), r["told"])
+			} else if r["ended"] == true && r["stays"] == true && r["now"] == false && r["leftOpen"] == true {
+				format!("pass  {who}: [{}]{own} (ended, step {} left open)", kinds.join(", "), r["live"])
 			} else if r["required"].as_str().is_some_and(|b| b.split(',').all(|x| x == "done" || x == "skipped")) {
 				format!("ready {who}: [{}] (reads done from the start, {}: ends when the rest is done)", kinds.join(", "), r["before"])
 			} else if kinds.iter().any(|k| k == "train class") {

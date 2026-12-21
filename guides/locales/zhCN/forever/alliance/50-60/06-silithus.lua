@@ -7,35 +7,54 @@
 -- The comments are rewritten by sync.
 return {
 	-- Guide
-	-- {zone:1451} Silithus · {area:3425} Cenarion Hold
-	["{zone:1451}: {area:3425}'s quests, to 60."] = "{zone:1451}：{area:3425}的任务，直到60级。",
+	-- {area:2255} Everlook · {zone:1451} Silithus · {area:493} Moonglade · {zone:1457} Darnassus
+	["{area:2255} follow-ups and {zone:1451} to 60, finishing in {area:493} and {zone:1457}."] = "做完{area:2255}的后续任务，前往{zone:1451}升到60级，最后到{area:493}和{zone:1457}收尾。",
 
 	-- Step 1: Innkeeper Vizzie
 	-- {zone:2482} Mount Hyjal · {area:2255} Everlook · {npc:11118} Innkeeper Vizzie
 	["Back from {zone:2482} in {area:2255}: {npc:11118}'s mail went astray in the hills east of town, where the Ice Thistle yetis carry it off."] = "从{zone:2482}回到{area:2255}：{npc:11118}的信件在镇东的山丘上丢失，被冰蓟雪人捡走了。",
 
-	-- Step 2: Missing Mail
-	-- {area:2255} Everlook · {item:258323} Missing Mail
-	["The Ice Thistle yetis (53-57) in the hills east of {area:2255} carry the {item:258323}: take it from the ones at the edge of the hills."] = "{area:2255}东边山丘上的冰蓟雪人（53–57级）带着{item:258323}，打山丘边缘的雪人就能拿到。",
+	-- Step 2: Everlook
+	-- {quest:969} Luck Be With You · {npc:10307} Witch Doctor Mau'ari
+	["Take {quest:969} from {npc:10307} before heading east and south."] = "先向{npc:10307}接取“{quest:969}”，再往东、往南走。",
 
-	-- Step 4: Fly to Marshal's Refuge
+	-- Step 3: Missing Mail
+	-- {item:258323} Missing Mail
+	["East of Everlook: loot {item:258323} from the Ice Thistle yetis along the hills."] = "在永望镇东边的山丘一带击杀冰蓟雪人，拾取{item:258323}。",
+
+	-- Step 4: Frostwhisper Gorge: Frostmaul Shards
+	-- {area:2255} Everlook · {area:2249} Frostwhisper Gorge · {item:12334} Frostmaul Shards
+	-- plural, as words: Frostmaul Giants = {npc:7428} Frostmaul Giant
+	["Ride south from {area:2255} along the northern lip of {area:2249} for four {item:12334}, keeping clear of the Frostmaul Giants and Preservers (59-60, elite) deeper in the gorge."] = "从{area:2255}向南出发，沿{area:2249}北缘收集4块{item:12334}，远离峡谷深处的霜槌巨人和霜槌保卫者（59-60级精英）。",
+	-- {item:12334} Frostmaul Shards
+	["{item:12334}, northern lip of the gorge"] = "{item:12334}，在峡谷北缘",
+
+	-- Step 5: Everlook hand-ins
+	-- {area:2255} Everlook
+	["{area:2255} hand-ins"] = "在{area:2255}交任务",
+
+	-- Step 6: Fly to Marshal's Refuge
 	-- {area:541} Marshal's Refuge
 	["Fly to {area:541}"] = "飞往{area:541}",
-	-- {area:541} Marshal's Refuge · {zone:1449} Un'Goro Crater · {zone:1451} Silithus
-	["Fly to {area:541} in {zone:1449}, the way into {zone:1451}."] = "搭乘飞行路线前往{zone:1449}的{area:541}，从那里去{zone:1451}。",
+	-- {area:2255} Everlook · {area:541} Marshal's Refuge · {zone:1449} Un'Goro Crater · {zone:1451} Silithus
+	["Fly straight from {area:2255} to {area:541} in {zone:1449}, the way into {zone:1451}."] = "从{area:2255}直飞{zone:1449}的{area:541}，从这里进入{zone:1451}。",
 	["Maethrya, the Alliance flight master"] = "麦瑟蕾亚，联盟飞行管理员",
 
-	-- Step 5: Into Silithus
+	-- Step 7: Fly to Marshal's Refuge
+	-- {area:541} Marshal's Refuge · {zone:1449} Un'Goro Crater · {zone:1451} Silithus
+	["Fly to {area:541} in {zone:1449}, the way into {zone:1451}."] = "搭乘飞行路线前往{zone:1449}的{area:541}，从那里去{zone:1451}。",
+
+	-- Step 8: Into Silithus
 	-- {zone:1451} Silithus
 	["Into {zone:1451}"] = "进入{zone:1451}",
 	-- {area:541} Marshal's Refuge · {zone:1451} Silithus
 	["Ride west from {area:541} to the crater's north-western pass into {zone:1451}."] = "从{area:541}向西，经环形山西北的山口进入{zone:1451}。",
 
-	-- Step 6: Layo Starstrike
+	-- Step 9: Layo Starstrike
 	-- {npc:13220} Layo Starstrike · {area:3077} Valor's Rest
 	["{npc:13220} stands at {area:3077}, where the pass comes out."] = "{npc:13220}就在山口另一侧的{area:3077}。",
 
-	-- Step 9: Cenarion Hold
+	-- Step 12: Cenarion Hold
 	-- {area:3425} Cenarion Hold · {npc:15189} Beetix Ficklespragg
 	["Ride on west to {area:3425}. {npc:15189} stands upstairs in his building: go up inside, the arrow cannot tell the floors apart."] = "继续向西骑到{area:3425}。{npc:15189}在建筑的楼上：从屋内上楼，箭头无法区分楼层。",
 	-- {npc:15183} Geologist Larksbane
@@ -43,26 +62,26 @@ return {
 	-- {npc:15306} Bor Wildmane
 	["{npc:15306}: his Twilight texts come from the dig"] = "{npc:15306}：到挖掘场收集他要的暮光密文",
 
-	-- Step 10: Silithus: kill these as you meet them
+	-- Step 13: Silithus: kill these as you meet them
 	-- {zone:1451} Silithus
 	["{zone:1451}: kill these as you meet them"] = "{zone:1451}：沿途击杀以下目标",
 	-- {npc:15185} Brood of Nozdormu
 	-- plural, as words: Dredge Strikers = {npc:11740} Dredge Striker · Stonelash Scorpids = {npc:11735} Stonelash Scorpid · Sand Skitterers = {npc:11738} Sand Skitterer
 	["Dredge Strikers dig in the dunes north-west of the hold; Stonelash Scorpids and Sand Skitterers roam all around.\nCareful: {npc:15185} (62, elite) guard the Caverns of Time's mouth in the south-west, around 21,82: stay out of there."] = "掘泥打击者在要塞西北的沙丘挖掘，石鞭蝎和掠沙蜘蛛在四周游荡。\n注意：西南方约21,82处的时光之穴入口有{npc:15185}（62级精英）把守，别靠近。",
 
-	-- Step 11: Cenarion Hold
+	-- Step 14: Cenarion Hold
 	-- {area:3425} Cenarion Hold · {npc:15189} Beetix Ficklespragg
 	["Back to {area:3425}. {npc:15189} stands upstairs in his building: go up inside, the arrow cannot tell the floors apart."] = "回到{area:3425}。{npc:15189}在屋里楼上，进门上楼，箭头区分不了楼层。",
 	-- {npc:15189} Beetix Ficklespragg
 	["{npc:15189}, upstairs"] = "{npc:15189}：在楼上",
 
-	-- Step 12: Silithus: kill these as you meet them
+	-- Step 15: Silithus: kill these as you meet them
 	-- plural, as words: Dredge Crushers = {npc:11741} Dredge Crusher · Stonelash Pincers = {npc:11736} Stonelash Pincer · Rock Stalkers = {npc:11739} Rock Stalker
 	["From the hold, west into the sands: Dredge Crushers dig there; Stonelash Pincers, Flayers and Rock Stalkers hunt the same sands."] = "从要塞向西进入沙地：掘泥摧毁者在那里挖掘；石鞭巨钳蝎、剥皮者和石行蜘蛛也在同一片沙地上游荡。",
 	-- {npc:11741} Dredge Crusher
 	["{npc:11741} walks around here: look inside the circle on the map"] = "{npc:11741}在附近巡逻，请在地图标示的圆圈内寻找",
 
-	-- Step 13: Cenarion Hold
+	-- Step 16: Cenarion Hold
 	-- {npc:15189} Beetix Ficklespragg
 	["{npc:15189} stands upstairs in his building: go up inside, the arrow cannot tell the floors apart."] = "{npc:15189}站在他所在建筑的楼上：从室内上楼，箭头无法区分楼层。",
 	-- {npc:15190} Noggle Ficklespragg · {npc:15189} Beetix Ficklespragg
@@ -70,7 +89,7 @@ return {
 	-- {npc:15181} Commander Mar'alith
 	["{npc:15181} (from level 58): Bronzebeard's Encampment comes later, on the way south"] = "{npc:15181}（58级起）：往南走时再去铜须营地",
 
-	-- Step 14: Hive'Ashi: kill these as you meet them
+	-- Step 17: Hive'Ashi: kill these as you meet them
 	-- {area:2742} Hive'Ashi
 	["{area:2742}: kill these as you meet them"] = "{area:2742}：沿途击杀以下目标",
 	-- {item:20404} Encrypted Twilight Text · {npc:15306} Bor Wildmane · {npc:15194} Hermit Ortell · {area:2742} Hive'Ashi · {quest:8308} Brann Bronzebeard's Lost Letter
@@ -82,59 +101,81 @@ return {
 	-- {quest:8323} True Believers
 	["Ten more for {quest:8323}"] = "再交十个用于{quest:8323}",
 
-	-- Step 16: Southwind Village
+	-- Step 19: Southwind Village
 	["The tortured druids and sentinels haunt the ruined village east of the hold."] = "被折磨的德鲁伊和被折磨的哨兵在要塞东边的村庄废墟里游荡。",
 
-	-- Step 17: Layo Starstrike
+	-- Step 20: Layo Starstrike
 	-- {npc:13220} Layo Starstrike · {area:3077} Valor's Rest
 	["Ride north-east to {npc:13220} at {area:3077}."] = "往东北去{area:3077}找{npc:13220}。",
 
-	-- Step 18: The Hive'Ashi tower
+	-- Step 21: The Hive'Ashi tower
 	-- {area:2742} Hive'Ashi
 	["The {area:2742} tower"] = "{area:2742}高塔",
 	-- {area:2742} Hive'Ashi · {area:2738} Southwind Village
 	["Ride back south-west to the {area:2742} tower in {area:2738}; climb it and kill the ambushers that rise for the encrusted object."] = "向西南骑行返回{area:2738}的{area:2742}高塔；爬上去，杀死为硬壳物品涌出的伏击者。",
 
-	-- Step 19: Layo Starstrike
-	-- {npc:13220} Layo Starstrike · {zone:1450} Moonglade
-	["{npc:13220}'s next task goes to {zone:1450}: skip it."] = "{npc:13220}的下一个任务要去{zone:1450}，跳过。",
+	-- Step 22: Layo Starstrike
+	-- {quest:6844} Umber, Archivist · {area:2361} Nighthaven · {area:493} Moonglade
+	["{quest:6844}: for {area:2361}, {area:493} at the end of this guide"] = "{quest:6844}：本篇末尾到{area:493}的{area:2361}交任务",
 
-	-- Step 20: Hermit Ortell
+	-- Step 23: Hermit Ortell
 	-- {area:2738} Southwind Village
 	["The hermit hides among the rocks south-east of {area:2738}."] = "隐士躲在{area:2738}东南方的岩石间。",
 	["Below ground"] = "在地下",
 
-	-- Step 21: Bronzebeard's Encampment
+	-- Step 24: Bronzebeard's Encampment
 	["Bronzebeard's Encampment"] = "铜须营地",
 	-- {npc:15171} Frankal Stonebridge · {npc:15170} Rutgar Glyphshaper · {npc:15190} Noggle Ficklespragg
 	["Ride south-west to the dwarves' camp near the southern mountains and question {npc:15171} and {npc:15170}. {npc:15190}'s satchel lies in the sand south-east of the camp, where Deathclasp, an elite scorpid, patrols: grab it while he is away."] = "向西南骑行到南部山脉附近的矮人营地，询问{npc:15171}和{npc:15170}。{npc:15190}的背包在营地东南方的沙子里，精英蝎子死亡弯钩在那里巡逻：趁它走开时拿走背包。",
 
-	-- Step 22: Brann Bronzebeard's Lost Letter
+	-- Step 25: Brann Bronzebeard's Lost Letter
 	-- {area:2742} Hive'Ashi · {npc:15170} Rutgar Glyphshaper
 	["From a {area:2742} silithid: for {npc:15170} at Bronzebeard's Encampment"] = "从{area:2742}的异种虫身上获得，交给铜须营地的{npc:15170}",
 
-	-- Step 24: The Twilight Post
+	-- Step 27: The Twilight Post
 	-- {area:3098} Twilight Post
 	["The {area:3098}"] = "{area:3098}",
 	-- {npc:11803} Twilight Keeper Exeter
 	["Careful: the Twilight Keepers are level 60: clear the cultists around each one first and fight the keeper at full health.\n{npc:11803} holds the cultists' camp in the far south-west."] = "注意：暮光守护者是60级。先清掉每名守护者周围的信徒，再满血开打。\n{npc:11803}驻守在最西南边的信徒营地。",
 
-	-- Step 25: Twilight Keeper Mayna
+	-- Step 28: Twilight Keeper Mayna
 	["Ride north along the west side to Mayna's small camp.\nCareful: Mayna is level 60: clear her camp first and fight her at full health."] = "沿西侧向北骑行到玛伊娜的小营地。\n注意：玛伊娜是60级：先清理她的营地，满血再打她。",
 
-	-- Step 26: Twilight Keeper Havunth
+	-- Step 29: Twilight Keeper Havunth
 	-- {area:3425} Cenarion Hold
 	["Havunth's camp sits just west of {area:3425}.\nCareful: Havunth is level 60: clear his camp first and fight him at full health."] = "哈维斯的营地就在{area:3425}西边。\n注意：哈维斯是60级：先清理他的营地，满血再打他。",
 
-	-- Step 27: Hermit Ortell
+	-- Step 30: Hermit Ortell
 	["Ride back south-east to the hermit."] = "向东南骑回隐士处。",
 	["Hand him the ten texts you kept"] = "把你留下的十份文本交给他",
 
-	-- Step 28: Cenarion Hold
+	-- Step 31: Cenarion Hold
 	-- {npc:15190} Noggle Ficklespragg
 	["{npc:15190} stands upstairs in his building: go up inside, the arrow cannot tell the floors apart."] = "{npc:15190}站在他所在建筑的楼上：从室内上楼，箭头无法区分楼层。",
 
-	-- Step 29: Level 60
+	-- Step 32: Fly to Moonglade
+	-- {area:493} Moonglade
+	["Fly to {area:493}"] = "飞往{area:493}",
+	-- {area:493} Moonglade · {zone:1457} Darnassus
+	["Fly north to {area:493}, then hop to {zone:1457} for your final deliveries past 60."] = "向北飞往{area:493}，再飞到{zone:1457}，交清60级后剩下的任务。",
+
+	-- Step 33: Nighthaven
+	-- {npc:11939} Umber · {area:2361} Nighthaven · {npc:11801} Rabine Saturna
+	["{npc:11939} stands near the south side of {area:2361} and {npc:11801} stands in the village to the east."] = "{npc:11939}在{area:2361}南侧附近，{npc:11801}在村子东部。",
+
+	-- Step 34: Fly to Rut'theran Village
+	-- {area:702} Rut'theran Village
+	["Fly to {area:702}"] = "飞往{area:702}",
+
+	-- Step 36: Erelas Ambersky
+	-- {quest:4902} Wildkin of Elune · {npc:3516} Arch Druid Fandral Staghelm · {zone:1457} Darnassus
+	["{quest:4902}: for {npc:3516} in {zone:1457}"] = "{quest:4902}：到{zone:1457}交给{npc:3516}",
+
+	-- Step 40: Arch Druid Fandral Staghelm
+	-- {npc:3516} Arch Druid Fandral Staghelm
+	["{npc:3516}, upstairs"] = "{npc:3516}，在楼上",
+
+	-- Step 41: Level 60
 	["Level 60"] = "60级",
 	-- {area:3425} Cenarion Hold · {area:2057} Scholomance · {area:2279} Stratholme · {area:3197} Chillwind Camp · {area:2268} Light's Hope Chapel · {zone:1451} Silithus
 	-- plural, as words: Twilight Avengers = {npc:11880} Twilight Avenger · Stonelash Flayers = {npc:11737} Stonelash Flayer · Rock Stalkers = {npc:11739} Rock Stalker
@@ -156,22 +197,28 @@ return {
 	-- ["Cross the river east of {npc:1855} into {area:2627}. The Terrordale Spirits haunt the woods there. Or, with a group, run the {area:2057} dungeon or the {area:2279} dungeon instead."] = "过 {npc:1855} 东侧的河，进入 {area:2627}。恐惧谷的灵魂在那里的树林里游荡。也可组队前往 {area:2057} 副本或 {area:2279} 副本。",
 	-- ["Cross the river east of {npc:1855}'s hut into {area:2627}: {npc:11140} stands by Augustus' ruined hut."] = "过 {npc:1855} 小屋东侧的河，进入 {area:2627}：{npc:11140} 就站在奥古斯图斯的破屋旁。",
 	-- ["Dredge Crushers roam the dunes between {area:2743} and {area:3425}, on your way back. {npc:15181} only offers {quest:8304} from level 58."] = "掘泥摧毁者在{area:2743}和{area:3425}之间的沙丘游荡，就在你返回的路上。{npc:15181}在58级起才提供{quest:8304}。",
+	-- ["Dredge Strikers dig in the dunes north-west of the hold; Stonelash Scorpids and Sand Skitterers roam all around.\nCareful: {npc:15185} (62, elite) guard the Caverns of Time's mouth in the south-west, around 21,82: stay out of there."] = "掘泥打击者在要塞西北的沙丘挖掘，石鞭蝎和掠沙蜘蛛在四周游荡。\n注意：西南方约21,82处的时光之穴入口有{npc:15185}（62级精英）把守，别靠近。",
+	-- ["Dredge Strikers dig in the dunes north-west of the hold; Stonelash Scorpids and Sand Skitterers roam all around.\nCareful: {npc:15185} (62, elite) guard the {area:2300}'s mouth in the south-west, around 21,82: stay out of there."] = "掘泥打击者在要塞西北方的沙丘里掘沙，石鞭蝎和掠沙蜘蛛在四周游荡。\n小心，{npc:15185}（62级精英）守在西南方的{area:2300}入口（约21,82），别靠近。",
 	-- ["Flint's next task goes to {zone:1453}: you are level 60 now, skip it."] = "弗林特·沙多摩尔的下一个任务要去{zone:1453}；现在已经60级了，跳过即可。",
 	-- ["Fly from {area:541} to {area:392}."] = "从{area:541}飞往{area:392}。",
+	-- ["Fly south from {area:2255} to {area:976} in {zone:1446}."] = "从{area:2255}向南飞往{zone:1446}的{area:976}。",
 	-- ["Fly to {area:150}"] = "飞往{area:150}",
 	-- ["Fly to {area:1537}"] = "飞往{area:1537}",
 	-- ["Fly to {area:2255}"] = "飞往{area:2255}",
+	-- ["Fly to {area:2255}: {npc:10305}"] = "飞往{area:2255}：{npc:10305}",
 	-- ["Fly to {area:271}"] = "飞往{area:271}",
 	-- ["Fly to {area:3137}"] = "飞往{area:3137}",
 	-- ["Fly to {area:3137} in {area:16} and ride west along the road to {area:2358}, just over the {zone:1440} border."] = "飞往{area:16}的{area:3137}，沿道路向西骑行到刚过{zone:1440}边界的{area:2358}。",
 	-- ["Fly to {area:3137} in {zone:1447} and ride west along the road to {area:2358}, just over the {zone:1440} border."] = "飞往{zone:1447}的{area:3137}，沿道路向西骑行到刚过{zone:1440}边界的{area:2358}。",
 	-- ["Fly to {area:3425}"] = "飞往{area:3425}",
 	-- ["Fly to {area:442}"] = "飞往{area:442}",
+	-- ["Fly to {area:541} from {zone:1446}"] = "从{zone:1446}飞往{area:541}",
 	-- ["Fly to {area:702}"] = "飞往{area:702}",
 	-- ["Fly to {area:976}"] = "飞往{area:976}",
 	-- ["Fly to {area:976}."] = "飞往{area:976}。",
 	-- ["Fly to {area:976}. Buy two Thorium Bars at the Auction House here for {quest:5801}."] = "飞往{area:976}。在这里的拍卖行为{quest:5801}买两块瑟银锭。",
 	-- ["Fly to {zone:1453}"] = "飞往{zone:1453}",
+	-- ["Fly west from {area:976} to {area:541} in {zone:1449}, the way into {zone:1451}."] = "从{area:976}向西飞往{zone:1449}的{area:541}，从那里进入{zone:1451}。",
 	-- ["Follow the road north to {area:1767}. The Irontree Stompers carry the heart; finish the claws on the Angerclaw Grizzlies and Felpaw Ravagers of the north.\nCareful: Ancient Irontree Walkers, level 59 elites, stand among the treants in the middle of {area:1767}: take the Stompers on the north side (about 48,21)."] = "沿道路向北到{area:1767}。铁木践踏者携带心脏；在北部的怒爪灰熊和魔爪掠夺者身上收集完爪子。\n小心：59级精英远古铁木行者站在{area:1767}中部的树人之间：去北侧（约48,21）打铁木践踏者。",
 	-- ["Follow the road south-west out of the pass to {area:3425}."] = "沿道路向西南出山口前往{area:3425}。",
 	-- ["Follow {npc:9298}'s directions to the mouth of {area:2256}, past the Frostmaul giants: pass them one at a time."] = "按照{npc:9298}的指引，经过霜槌巨人前往{area:2256}入口：逐个绕过巨人。",
@@ -185,6 +232,7 @@ return {
 	-- ["Havunth's camp sits just west of {area:3425}."] = "哈弗斯的营地就在{area:3425}西边。",
 	-- ["Hearth to {area:1519} and train your level 60 spells. This is the end of the leveling route: look at the reputation and dungeon guides next."] = "用炉石返回{area:1519}，学习60级法术。升级路线到此结束：接下来看看声望和地下城指南。",
 	-- ["Hearth to {area:392} and fly to {area:976}. Buy two Thorium Bars at the Auction House here for {quest:5801}."] = "用炉石返回{area:392}，飞往{area:976}。在这里的拍卖行为{quest:5801}买两块瑟银锭。",
+	-- ["Hop north to {area:2255} on your way to {area:493} to return {item:12928}."] = "前往{area:493}途中，先向北飞到{area:2255}归还{item:12928}。",
 	-- ["Inside"] = "在里面",
 	-- ["Irontree Stompers"] = "铁木践踏者",
 	-- ["Its jars are filled on the Un'Goro visit"] = "采样瓶在去安戈洛时装满",
@@ -238,6 +286,7 @@ return {
 	-- ["Take the {area:2257} to {zone:1455}. {npc:14724} and {npc:14723} each want sixty Wool, sixty Silk and sixty Mageweave, then sixty {item:14047}: 120 of each in all, from your bags or the Auction House."] = "乘{area:2257}前往{zone:1455}。{npc:14724}和{npc:14723}各要六十块毛料、六十块丝绸和六十块魔纹布，然后是六十块{item:14047}：每种共120块，来自背包或拍卖行。",
 	-- ["Takes you all the way to 60"] = "一路带你升到60级",
 	-- ["The Deadwood totem from {area:1762}, if {npc:11558} didn't take it then."] = "从{area:1762}带来的死木图腾，如果当时没交给{npc:11558}。",
+	-- ["The Ice Thistle yetis (53-57) in the hills east of {area:2255} carry the {item:258323}: take it from the ones at the edge of the hills."] = "{area:2255}东边山丘上的冰蓟雪人（53–57级）带着{item:258323}，打山丘边缘的雪人就能拿到。",
 	-- ["The Terrordale Spirits haunt the woods around {npc:11140}. Top up here to level 59.85 while you stand in {area:2627}: the hand-ins still to come (the {area:2261}, {area:2298}, {npc:10667} and {area:3197}) take you to level 60. Or, with a group, run the {area:2057} dungeon or the {area:2279} dungeon instead."] = "恐惧谷的灵魂在{npc:11140}周围的树林中游荡。趁还在{area:2627}，先在此刷到59.85级：之后还要交的任务（{area:2261}、{area:2298}、{npc:10667}和{area:3197}）交完即可到60级。也可组队挑战{area:2057}副本或{area:2279}副本。",
 	-- ["The Twilight's Hammer dig fills the north-west corner: tablet fragments lie on the ground and the Dust Stormers and Desert Rumblers carry them too. Every cultist can drop an {item:20404}: keep twenty, ten for {npc:15306} and ten for {npc:15194} later."] = "暮光之锤的挖掘场占据西北角：石板碎片散落在地上，灰尘风暴和沙漠奔行者也携带碎片。每个信徒都可能掉落{item:20404}：留二十个，十个给{npc:15306}，十个稍后给{npc:15194}。",
 	-- ["The Twilight's Hammer dig fills the north-west corner: tablet fragments lie on the ground and the Dust Stormers and Desert Rumblers carry them too. Every cultist can drop an {item:20404}: keep twenty, ten for {npc:15306} and ten for {npc:15194} later.\nCareful: take the texts from the Twilight Avengers and Geolords; leave the Twilight Flamereavers (60) and stay out of the hive's mouth, where the {area:2742} elites (59-60) wait."] = "暮光之锤的挖掘场占据西北角：石板碎片散落在地上，灰尘风暴和沙漠奔行者也携带碎片。每个信徒都可能掉落{item:20404}：留二十个，十个给{npc:15306}，十个稍后给{npc:15194}。\n注意：从暮光复仇者和地卜师身上获取密文；别碰暮光烈焰掠夺者（60级），也别靠近虫巢入口，{area:2742}的精英（59-60级）守在那里。",
@@ -296,6 +345,8 @@ return {
 	-- ["{npc:10778}'s ghost wanders by the farmhouse of {area:199}, west of Andorhal. The Jabbering Ghouls in the field carry the other half of the charm: combine the two halves."] = "{npc:10778}的鬼魂在安多哈尔西边{area:199}的农舍旁游荡。田里的喋喋不休的食尸鬼携带护符的另一半：把两半合在一起。",
 	-- ["{npc:10897}, {area:493}'s flight master, stands south of the lake, outside {area:2361}: learn the flight path from him. The flight master in {area:2361} itself flies only Druids, from her gossip, and has no flight path to learn."] = "{npc:10897}是{area:493}的飞行管理员，站在湖南边、{area:2361}外面：找他学习飞行路线。{area:2361}里的飞行管理员只通过对话为德鲁伊提供飞行，没有可学的飞行路线。",
 	-- ["{npc:10924}: ends in {zone:1452}, keep it"] = "{npc:10924}：在{zone:1452}结束，留着",
+	-- ["{npc:10977} stands near the tents of {area:541} on your way west to {zone:1451}."] = "向西前往{zone:1451}途中，在{area:541}的帐篷附近就能找到{npc:10977}。",
+	-- ["{npc:10977}, in {area:541}"] = "{npc:10977}，在{area:541}",
 	-- ["{npc:11016}, in her cell; below ground"] = "{npc:11016}，在地下的牢房内",
 	-- ["{npc:11020}, below ground"] = "{npc:11020}：在地下",
 	-- ["{npc:11038}, by the graves south of the chapel: {npc:11140} is in {area:2627}, keep it"] = "{npc:11038}，在教堂南面的墓地旁：{npc:11140}在{area:2627}，先留着",
@@ -316,6 +367,7 @@ return {
 	-- ["{npc:11801}'s house stands in {area:2361}, east of {npc:11939}."] = "{npc:11801}的房子在{area:2361}，{npc:11939}东边。",
 	-- ["{npc:11803} holds the cultists' camp in the far south-west."] = "{npc:11803}占据最西南端的信徒营地。",
 	-- ["{npc:11939} walks around {area:2361}: look inside the circle on the map"] = "{npc:11939}在{area:2361}巡逻，请在地图标示的圆圈内寻找",
+	-- ["{npc:13220}'s next task goes to {zone:1450}: skip it."] = "{npc:13220}的下一个任务要去{zone:1450}，跳过。",
 	-- ["{npc:14722} takes sixty Silk, sixty Mageweave and sixty {item:14047}: hand in what you carry (or buy at the Auction House), skip the rest."] = "{npc:14722} 分别需要六十块丝绸、六十块魔纹布和六十块 {item:14047}：交还随身带的布料（也可以在拍卖行购买），其余的跳过。",
 	-- ["{npc:14722}, in the {object:2096}"] = "{npc:14722}，在{object:2096}",
 	-- ["{npc:15174}, the innkeeper"] = "{npc:15174}，旅店老板",
@@ -334,6 +386,8 @@ return {
 	-- ["{npc:4155}, in the bank"] = "{npc:4155}，在银行",
 	-- ["{npc:5594}, inside"] = "{npc:5594}：在屋内",
 	-- ["{npc:6791}: the last guide hearths you here, so this usually ticks at once"] = "{npc:6791}：上一份指南用炉石把你送到这里，所以这一步通常会立即完成",
+	-- ["{npc:7583} stands in the northern half of {area:976}."] = "{npc:7583}在{area:976}北半部。",
+	-- ["{npc:7583}, in {area:976}"] = "{npc:7583}，在{area:976}",
 	-- ["{npc:7740} in {zone:1457}: keep it"] = "{zone:1457}的{npc:7740}：留着",
 	-- ["{npc:7740}, in the Temple of the Moon"] = "{npc:7740}，在月神殿",
 	-- ["{npc:8496}, inside"] = "{npc:8496}：在屋内",
@@ -362,6 +416,7 @@ return {
 	-- ["{zone:1451}, {area:361}, {area:618} & the Plaguelands"] = "{zone:1451}、{area:361}、{area:618}和瘟疫之地",
 	-- ["{zone:1451}, {zone:1448}, {zone:1452} & the Plaguelands"] = "{zone:1451}、{zone:1448}、{zone:1452}与瘟疫之地",
 	-- ["{zone:1451}, {zone:1448}, {zone:1452} and the Plaguelands."] = "{zone:1451}、{zone:1448}、{zone:1452}和瘟疫之地。",
+	-- ["{zone:1451}: {area:3425}'s quests, to 60."] = "{zone:1451}：{area:3425}的任务，直到60级。",
 	-- ["{zone:1452}: kill these as you meet them"] = "{zone:1452}：沿途击杀以下目标",
 	-- ["{zone:1453} has no shaman trainer"] = "{zone:1453}没有萨满祭司训练师",
 	-- ["{zone:1453} has no shaman trainer: take the {area:2257} from the {object:28027} to {zone:1455} and train your level 60 spells with {npc:258098}."] = "{zone:1453}没有萨满祭司训练师：从{object:28027}乘{area:2257}前往{zone:1455}，找{npc:258098}学习60级法术。",

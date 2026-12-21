@@ -176,13 +176,14 @@ test('suggestions say why they are listed: the level they fit, or the open tab t
 		open()
 		local l = labels()
 		emit({ rows = shownRows(), labels = l })`);
-	// The top suggestion is the Play next card (its reason is the card's); the rest stay rows.
+	// Westfall (12-17) is active and still fits level 15, so no Play next card pulls Exploration out of the list.
 	const sugg = out.rows.filter((r) => !r.index);
 	assert.deepEqual(sugg.map((r) => [r.title, r.note]), [
+		['Exploration: Eastern Kingdoms 1-30', 'Fits level 15'],
 		['Westfall', 'Tab 1'],
 		['Darkshore', 'After Westfall'],
 	]);
-	assert.equal(out.labels.at(-1).text, 'Also for level 15');
+	assert.equal(out.labels.at(-1).text, 'Suggested for you');
 });
 
 // 900: no room for a note beside the chip, so it is left out; 1000: room for a cut one.

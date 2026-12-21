@@ -75,10 +75,8 @@ return {
 	["{item:18687}, from {npc:14522}"] = "{item:18687}, {npc:14522}에게서",
 
 	-- Step 13: Imp Delivery
-	-- {npc:14437} Gorzeeki Wildeyes · {quest:7630} Arcanite · {item:18688} Imp in a Jar · {area:2057} Scholomance
-	["Back to {npc:14437} with the stardust; with the {quest:7630} also done he gives you the {item:18688} for the {area:2057}. Put a group of five together now: a party, not a raid group."] = "별가루를 들고 {npc:14437}에게 돌아가세요. {quest:7630}도 완료했다면 그가 {area:2057}에서 쓸 {item:18688}을(를) 줍니다. 지금 5인 파티를 꾸리세요. 공격대가 아닌 파티여야 합니다.",
-	-- {quest:7625} Xorothian Stardust · {npc:14522} Ur'dan
-	["{quest:7625}, from {npc:14522}"] = "",
+	-- {npc:14437} Gorzeeki Wildeyes · {quest:7625} Xorothian Stardust · {npc:14522} Ur'dan · {quest:7623} Lord Banehollow · {zone:1448} Felwood · {quest:7630} Arcanite · {item:18688} Imp in a Jar · {area:2057} Scholomance
+	["Back to {npc:14437} with the {quest:7625} (buy it from {npc:14522} beside {quest:7623} in {zone:1448} if you haven't yet); with the {quest:7630} also done he gives you the {item:18688} for the {area:2057}. Put a group of five together now: a party, not a raid group."] = "",
 
 	-- Step 14: The Scholomance
 	-- {area:2057} Scholomance
@@ -108,9 +106,9 @@ return {
 
 	-- Step 17: The ritual
 	["The ritual"] = "",
-	-- {item:18663} J'eevee's Jar · {npc:14500} J'eevee · {item:6265} Soul Shard · {item:18670} Xorothian Glyphs · {npc:14502} Xorothian Dreadsteed · {npc:14506} Lord Hel'nurath · {npc:14504} Dreadsteed Spirit
+	-- {npc:11496} Immol'thar · {npc:14500} J'eevee · {item:6265} Soul Shard · {npc:14502} Xorothian Dreadsteed · {npc:14506} Lord Hel'nurath · {npc:14504} Dreadsteed Spirit
 	-- plural, as words: Dread Guards = {npc:14483} Dread Guard
-	["Stand on the dais and use {item:18663}: {npc:14500} sets out the Bell, the Wheel and the Candle. The Bell heals warlocks, the Wheel shields the party, the Candle burns the imps: ignore the imps and kill the Dread Guards (elite felguards, about ten, sometimes two at once); Banish or Enslave helps. Give one player each node to watch: when one sags, tilts and sounds, a warlock with a Lodestone recharges it, a 3-second cast that any hit breaks (a {item:6265} each), so keep attackers off them. If all three fail, the ritual ends and you start again; while one stands it survives even a wipe. After about six minutes nine symbols glow and a red vortex closes the circle: walk out and the remaining demons vanish at its edge. Rest, then use the {item:18670}. Kill the {npc:14502} (level 62, elite); at half health {npc:14506} joins, a hard hitter who knocks you back. Speak to the {npc:14504}: every warlock in the party who is on this quest can bind it."] = "",
+	["On {npc:11496}'s dais, {npc:14500} sets out the Bell, the Wheel and the Candle. The Bell heals warlocks, the Wheel shields the party, the Candle burns the imps: ignore the imps and kill the Dread Guards (elite felguards, about ten, sometimes two at once); Banish or Enslave helps. Give one player each node to watch: when one sags, tilts and sounds, a warlock with a Lodestone recharges it, a 3-second cast that any hit breaks (a {item:6265} each), so keep attackers off them. If all three fail, the ritual ends and you start again; while one stands it survives even a wipe. After about six minutes nine symbols glow and a red vortex closes the circle: walk out and the remaining demons vanish at its edge. Rest, then call the {npc:14502} (level 62, elite) with the glyphs; at half health {npc:14506} joins, a hard hitter who knocks you back. Speak to the {npc:14504}: every warlock in the party who is on this quest can bind it."] = "",
 	-- {item:18663} J'eevee's Jar · {npc:11496} Immol'thar
 	["{item:18663}, on {npc:11496}'s dais"] = "",
 	-- {item:18670} Xorothian Glyphs
@@ -118,6 +116,7 @@ return {
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Back to {npc:14436}, then hand his {item:18591} to {npc:14437} beside him. {npc:14436} then asks for three ritual pieces and {npc:14437} sends you to {zone:1448}: buy two Shadowy Potions from {npc:14437} for that trip."] = "{npc:14436}에게 돌아간 뒤, 그의 {item:18591}을(를) 옆의 {npc:14437}에게 건네세요. 그 후 {npc:14436}은(는) 의식 재료 세 가지를 요구하고 {npc:14437}는 당신을 {zone:1448}(으)로 보냅니다. 그 여정을 위해 {npc:14437}에게서 어둠의 물약 두 개를 사세요.",
+	-- ["Back to {npc:14437} with the stardust; with the {quest:7630} also done he gives you the {item:18688} for the {area:2057}. Put a group of five together now: a party, not a raid group."] = "별가루를 들고 {npc:14437}에게 돌아가세요. {quest:7630}도 완료했다면 그가 {area:2057}에서 쓸 {item:18688}을(를) 줍니다. 지금 5인 파티를 꾸리세요. 공격대가 아닌 파티여야 합니다.",
 	-- ["Back to {npc:14437}, then {npc:14436} hands you his instructions for the ritual. Buy {item:18663}, the {item:18629} and the {item:18670} from {npc:14437}, and carry ten or more Soul Shards."] = "{npc:14437}에게 돌아간 뒤, {npc:14436}이(가) 의식 지침을 줍니다. {npc:14437}에게서 {item:18663}, {item:18629}, {item:18670}을(를) 사고, 영혼의 조각을 10개 이상 챙기세요.",
 	-- ["Gorzeeki wants 10 Elixirs of {spell:5896} ({skill:171}), 6 Large Brilliant Shards ({skill:333}), 25 {item:11370} ({skill:186}, in {area:1584} and the {zone:1427}) and 35 Black Dragonscales ({skill:393}, black dragonkin of the {zone:1428}). Make or gather what your professions allow; buy the rest at the Auction House."] = "고르지키는 {spell:5896}의 비약 10개({skill:171}), {item:14344} 6개({skill:333}), {item:11370} 25개({skill:186}, {area:1584}와(과) {zone:1427}), {item:15416} 35개({skill:393}, {zone:1428}의 검은용족)를 원합니다. 전문 기술로 만들거나 모을 수 있는 것은 직접 하고, 나머지는 경매장에서 사세요.",
 	-- ["The owlbeasts of {zone:1452} drop the blood, about one in three: the Ragged and Raging Owlbeasts west of and around {area:2255}, the Crazed, Moontouched and {spell:417141} ones in the east. While you hunt, start on the materials of the next step: the Auction House has them all."] = "{zone:1452}의 올빼미야수는 세 마리 중 한 마리꼴로 피를 떨어뜨립니다: {area:2255} 서쪽과 주변의 털복숭이 올빼미야수와 {npc:7451}, 동쪽의 광기어린 올빼미야수, 달빛 깃든 올빼미야수, {spell:417141} 올빼미야수. 사냥하는 동안 다음 단계의 재료도 준비하세요. 경매장에 모두 있습니다.",

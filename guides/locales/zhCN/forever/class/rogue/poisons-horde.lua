@@ -20,7 +20,7 @@ return {
 
 	-- Step 2: The Shattered Salute
 	-- {npc:3401} Shenthul · {object:172960} Cleft of Shadow · {object:172982} Valley of Strength
-	["{npc:3401} stands in the {object:172960}, the canyon under the {object:172982}. Take the quest and wait: he speaks three lines and salutes you. After his third line, target him and type /salute. If it does not count, abandon the quest and take it again. The tower job ahead is built around Ambush, which needs a dagger: if you have none, Kareth, the blade merchant in the {object:172960}, sells a Jambiya."] = "{npc:3401} 在 {object:172960}，也就是 {object:172982} 下方的峡谷里。接任务后等待：他会说三句话，然后向你敬礼。等第三句话说完，选中他并输入 /salute。如果没有完成目标，就放弃任务重新接取。接下来的高塔任务主要靠伏击，需要匕首：如果没有，{object:172960} 的刀剑商人卡雷斯出售曲刃短剑。",
+	["{npc:3401} stands in the {object:172960}, the canyon under the {object:172982}. Take the quest and wait: he speaks three lines and salutes you. After his third line, target him and type /salute. If it does not count, abandon the quest and take it again. The tower job ahead is built around Ambush, which needs a dagger: if you have none, Kareth, the blade merchant in the {object:172960}, sells a Jambiya."] = "{npc:3401} 在 {object:172960}，也就是 {object:172982} 下方的峡谷里。接任务后等待：他会说三句话，然后向你敬礼。等第三句话说完，选中他并输入 /salute。如果没有完成目标，就放弃任务重新接取。接下来的高塔任务主要靠伏击，需要匕首：如果没有，{object:172960} 的刀剑商人卡雷斯出售双刃弯刀。",
 	-- {npc:3401} Shenthul
 	["/salute {npc:3401}"] = "对{npc:3401}使用/salute",
 	-- {quest:2458} Deep Cover · {item:8051} Flare Gun

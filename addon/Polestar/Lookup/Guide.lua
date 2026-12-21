@@ -10,6 +10,9 @@
 --       guides list their quests); one that fits the character first
 --   Lookup.BuildGuide(kind, id, ranked) -> def | nil, reason
 --       ranked: a row of Lookup.Sources(kind, id), its index, or nil (best)
+--       A quest reward's collect carries `rewardOf`, the awarding quest.
+--       It follows that quest's availability and counts the reward in the
+--       bags.
 --   Lookup.Guide(kind, id, index) -> guideId | nil, reason
 --       curated when one collects it (index nil), else built from source
 --       `index` (default: the best available guideable one), registered
@@ -52,7 +55,9 @@
 --       preTitles), so the Engine tells "Requires X first" when the route no
 --       longer brings X, and a giver's window that does not list the quest
 --       for that reason passes it (#1406: Gryan Stoutmantle's The Defias
---       Brotherhood after The Defias Traitor's step was skipped)
+--       Brotherhood after The Defias Traitor's step was skipped); a quest
+--       offered only once a letter has come (byLetter, #5228) gets a note
+--       on the goal saying how the letter comes
 --   Lookup.SpawnZ(kind, id, point) -> z | nil
 --       the height of NPC or object `id`'s Codex spawn at point { map, x, y, f }
 --       (kind "npc" | "object"): its spawn on that map and frame nearest the
@@ -81,6 +86,11 @@ local planners = {} -- kind -> build(id): guide kinds other modules build
 local ITEM_KINDS = Lookup.ITEM_KINDS
 local PREFIX = "lookup/"
 local INSIDE_CHANCE = 10 -- percent: an inside source rarer than this is no place to send the player (itemSpot)
+local DEFAULT_DROP_CHANCE = 10 -- percent when a drop source omits chance (Sources.lua DEFAULT_DROP_CHANCE)
+local DEFAULT_OBJECT_CHANCE = 50
+local NPC_RESPAWN = 300 -- seconds before a depleted single spawn respawns
+local OBJECT_SEARCH = 120
+local OBJECT_SEC = 15
 
 local function Codex() return ns.Codex end
 
@@ -165,10 +175,15 @@ function Lookup.CuratedGuide(kind, id)
 		return nil
 	end
 	local player = ns.Compat.GetPlayerInfo()
-	-- The suggestion source's guides first, then ours: one this character can
-	-- follow, never another faction's, class's or race's (#2462).
-	local source = ns.Guides.SuggestSource()
-	local from = source == "guides" and { "guides" } or { source, "guides" }
+	-- The selected suggestion sources' guides in order, then ours as fallback:
+	-- one this character can follow, never another faction's, class's or race's (#2462).
+	local selected = ns.Guides.SuggestSelected and ns.Guides.SuggestSelected() or { ns.Guides.SuggestSource() }
+	local from, hasGuides = {}, false
+	for i = 1, #selected do
+		from[i] = selected[i]
+		if selected[i] == "guides" then hasGuides = true end
+	end
+	if not hasGuides then from[#from + 1] = "guides" end
 	local list = ns.Guides.List()
 	for _, pack in ipairs(from) do
 		for _, h in ipairs(list) do
@@ -270,19 +285,68 @@ local function soloSource(kind, rec, chance)
 	return chance == nil or chance >= REAL_CHANCE
 end
 
--- Where to collect a quest item: the nearest spawn of its best drop or object
--- source (of those that need no group, when there are any: soloSource); else,
--- with `inside` (see questStep), where its best source without
--- a known spawn is, unless that source rarely gives it (under INSIDE_CHANCE
--- percent: Razorgore's 1.5% Nexus Crystal is no errand) -> point, its name
--- (an inside source only), the best source's spawns (a placed source only),
--- the best placed source's NPC record (a drop only).
-local function itemSpot(itemId, from, inside, direct)
+-- A rare that gives an item at the best chance of its sources with a known
+-- spawn gives way to the common ones when one of them gives it COMMON_CHANCE
+-- percent of the time or more (the 5% of compiled guides' rare_leads in
+-- resolve.rs, #3578; its widespread and hostility tests are not made here):
+-- the common mobs are where it is farmed, the rare is up at one spot now and
+-- then (#5568: Old Grizzlegut before the Ironfur bears for Rhapsody's Ironfur
+-- Livers). -> whether itemSpot and itemFrom leave the rares out
+local COMMON_CHANCE = 5
+
+local function rareGivesWay(item)
+	local C = Codex()
+	local top, topRare, common = -1, false, false
+	for _, src in ipairs(item.sources or {}) do
+		local rec, kind
+		if src.type == "drop" and src.npc then
+			rec, kind = C.Npc(src.npc), "npc"
+		elseif src.type == "object" and src.object then
+			rec, kind = C.Object(src.object), "object"
+		end
+		if rec and rec.spawns and #rec.spawns > 0 then
+			local chance = src.chance or 0
+			local rare = kind == "npc" and rec.rare and true or false
+			if chance > top then top, topRare = chance, rare end
+			if not rare and chance >= COMMON_CHANCE and soloSource(kind, rec, src.chance) then common = true end
+		end
+	end
+	return topRare and common
+end
+
+-- Expected travel + farm seconds for a placed item source when a travel estimate
+-- `travel` exists, keeping single-spawn bottlenecks costly when `need` exceeds
+-- the source's spawn count (#5229, #6446).
+local function sourceCost(kind, rec, srcChance, need, pLevel, travel)
+	if not travel then return nil end
+	local chance = srcChance and srcChance > 0 and srcChance or (kind == "object" and DEFAULT_OBJECT_CHANCE or DEFAULT_DROP_CHANCE)
+	local per = kind == "npc" and (Lookup.KillSeconds and Lookup.KillSeconds(rec.level, pLevel, rec.elite) or 40) or OBJECT_SEC
+	local spawns = #rec.spawns
+	if need > spawns then
+		local respawn = (kind == "object" and OBJECT_SEARCH or NPC_RESPAWN) / spawns
+		if respawn > per then per = respawn end
+	end
+	return travel + (100 * need / chance) * per
+end
+
+-- Where to collect a quest item: the nearest spawn of its fastest placed drop
+-- or object source (travel plus expected farm time when `from` can be priced,
+-- falling back to yield = chance * min(#spawns, need) without travel; #5229,
+-- #6446), preferring sources that need no group (soloSource); else, with
+-- `inside` (see questStep), where its best source without a known spawn is,
+-- unless that source rarely gives it (under INSIDE_CHANCE percent: Razorgore's
+-- 1.5% Nexus Crystal is no errand) -> point, its name (an inside source only),
+-- the best source's spawns (a placed source only), the best placed source's NPC
+-- record (a drop only), and the best placed source's id and kind.
+local function itemSpot(itemId, from, inside, direct, need)
 	local C = Codex()
 	local item = C.Item(itemId)
 	if not item then return nil end
+	need = math.max(1, tonumber(need) or 1)
+	local pLevel = Lookup.PlayerInfo and Lookup.PlayerInfo().level or 1
 	-- best[1]: the best placed source that needs no group; best[2]: the best of all.
-	local best, placed, placedChance, placedName = {}, nil, nil, nil
+	local best, placed, placedChance, placedName, placedId, placedKind = {}, nil, nil, nil, nil, nil
+	local noRare = rareGivesWay(item)
 	for _, src in ipairs(item.sources or {}) do
 		local rec, kind, id
 		if src.type == "drop" and src.npc then
@@ -290,19 +354,60 @@ local function itemSpot(itemId, from, inside, direct)
 		elseif src.type == "object" and src.object then
 			rec, kind, id = C.Object(src.object), "object", src.object
 		end
+		-- A rare the common droppers stand in for (rareGivesWay) is no source here.
+		if noRare and kind == "npc" and rec and rec.rare then rec, kind = nil, nil end
 		local chance = src.chance or 0
 		if rec and rec.spawns and #rec.spawns > 0 then
+			local s, travel = Lookup.Nearest(rec.spawns, from, true)
+			local cost = sourceCost(kind, rec, src.chance, need, pLevel, travel)
+			local yield = chance * math.min(#rec.spawns, need)
 			for i = soloSource(kind, rec, src.chance) and 1 or 2, 2 do
-				if not best[i] or chance > best[i].chance then best[i] = { rec = rec, kind = kind, chance = chance } end
+				local cur = best[i]
+				if not cur
+					or (cost and not cur.cost)
+					or (cost and cur.cost and cost < cur.cost)
+					or (not cost and not cur.cost and yield > cur.yield) then
+					best[i] = { rec = rec, kind = kind, id = id, spawn = s, cost = cost, yield = yield }
+				end
 			end
 		elseif kind and inside and not best[2] and (src.chance == nil or chance >= INSIDE_CHANCE) and (not placed or chance > placedChance) then
 			local p = inside(kind, id)
-			if p then placed, placedChance, placedName = p, chance, (rec and rec.name) or (C.Name(kind, id)) end
+			if p then placed, placedChance, placedName, placedId, placedKind = p, chance, (rec and rec.name) or (C.Name(kind, id)), id, kind end
 		end
 	end
 	local b = best[1] or best[2]
-	if b then return Lookup.Nearest(b.rec.spawns, from, direct), nil, b.rec.spawns, b.kind == "npc" and b.rec or nil end
-	return placed, placedName
+	if b then
+		local s = direct and b.spawn or Lookup.Nearest(b.rec.spawns, from, direct)
+		return s, nil, b.rec.spawns, b.kind == "npc" and b.rec or nil, b.id, b.kind
+	end
+	if placed then return placed, placedName, nil, nil, placedId, placedKind end
+	return nil
+end
+
+-- The nearest seller of an item, of those this character may deal with
+-- (Lookup.SideOK) and whose shop is open (not waiting on a quest: the Codex's
+-- vendorAfter, #3138) -> { id, name, spawn } | nil.
+local function vendorFor(itemId, from, direct)
+	local C, K = Codex(), ns.Compat
+	local item = C.Item(itemId)
+	local p = Lookup.PlayerInfo()
+	local best, fallback
+	for _, src in ipairs(item and item.sources or {}) do
+		local npc = src.type == "vendor" and src.npc and C.Npc(src.npc)
+		if npc and Lookup.SideOK(npc.faction, p) and not (npc.vendorAfter and not K.IsQuestCompleted(npc.vendorAfter)) then
+			local s, t = Lookup.Nearest(npc.spawns, from, direct)
+			if s then
+				local cand = { id = src.npc, name = npc.name or npcName(src.npc), spawn = s, t = t }
+				-- Desolace's Gizelton Caravan vendors (12245, 12246) despawn on the road (#5213): only fall back to them.
+				if src.npc == 12245 or src.npc == 12246 then
+					if not fallback or (t and (not fallback.t or t < fallback.t)) then fallback = cand end
+				elseif not best or (t and (not best.t or t < best.t)) then
+					best = cand
+				end
+			end
+		end
+	end
+	return best or fallback
 end
 
 -- Who gives a quest item, on its collect goal (`from`, `fromId`, `fromKind`,
@@ -317,11 +422,12 @@ end
 -- more, with a second of the same kind that does too. -> goal
 local NAMED_CHANCE = 50
 
-local function itemFrom(goal, itemId)
+local function itemFrom(goal, itemId, chosenId, chosenKind)
 	local C = Codex()
 	local item = C.Item(itemId)
 	if not item then return goal end
 	local located, solo = {}, {}
+	local noRare = rareGivesWay(item)
 	for _, src in ipairs(item.sources or {}) do
 		local kind, rec
 		if src.type == "drop" and src.npc then
@@ -329,13 +435,23 @@ local function itemFrom(goal, itemId)
 		elseif src.type == "object" and src.object then
 			kind, rec = "object", C.Object(src.object)
 		end
-		if rec and rec.name and rec.spawns and #rec.spawns > 0 then
+		if rec and rec.name and rec.spawns and #rec.spawns > 0 and not (noRare and kind == "npc" and rec.rare) then
 			local s = { kind = kind, id = src.npc or src.object, rec = rec, chance = src.chance or 0 }
 			located[#located + 1] = s
 			if soloSource(kind, rec, src.chance) then solo[#solo + 1] = s end
 		end
 	end
 	if #solo > 0 then located = solo end
+	-- An item dropped only inside an instance has no outdoor spawns, so keep the
+	-- instance dropper or object chosen by itemSpot (#5764).
+	if #located == 0 and chosenId and chosenKind then
+		local r = chosenKind == "npc" and C.Npc(chosenId) or chosenKind == "object" and C.Object(chosenId)
+		local name = (r and r.name) or (C.Name and C.Name(chosenKind, chosenId))
+		if name then
+			local rec = r and r.name and r or { name = name, rare = r and r.rare, elite = r and r.elite, boss = r and r.boss, faction = r and r.faction }
+			located[1] = { kind = chosenKind, id = chosenId, rec = rec, chance = 0 }
+		end
+	end
 	if #located == 0 then return goal end
 	table.sort(located, function(a, b)
 		if a.chance ~= b.chance then return a.chance > b.chance end
@@ -344,6 +460,14 @@ local function itemFrom(goal, itemId)
 	local few = #located <= 2
 	local top, second = located[1], located[2]
 	if not (few or top.chance >= NAMED_CHANCE) then return goal end
+	if chosenId and not (top.id == chosenId and top.kind == chosenKind) then
+		for i = 2, #located do
+			if located[i].id == chosenId and located[i].kind == chosenKind and top.chance > located[i].chance then
+				top, second = located[i], few and located[1] or nil
+				break
+			end
+		end
+	end
 	-- An object with the item's own name is the item lying there (#4929, the
 	-- Bundle of Hay): the line names no source. Engine's goalText leaves it
 	-- out when `from` is the item's name, as in a compiled guide; the names
@@ -393,6 +517,14 @@ local function eliteGroup(npc)
 	if not (npc and (npc.elite or npc.boss)) or npc.instance or npc.faction then return nil end
 	if npc.level and npc.level > MAX_LEVEL then return nil end
 	return { kind = "elite", rank = npc.boss and 3 or (npc.rare and 2) or 1, lvl = npc.level }
+end
+
+-- A kill goal's `npcFaction`, as the guide compiler writes it: the NPC's
+-- side when it is friendly to Alliance, Horde or both, else nil (the target
+-- button searches a friendly kill target by its plain name, #4433).
+function Lookup.NpcSide(npc)
+	local f = npc and npc.faction
+	return (f == "A" or f == "H" or f == "AH") and f or nil
 end
 
 -- An objective's hostile elites for the character's side, as the Codex build
@@ -541,6 +673,11 @@ local function questChain(questId, player, avoid)
 end
 
 function Lookup.AcceptPre(goal, q)
+	-- What to know about taking it (the Codex's howAccept, our public words: Rabine Saturna offers A Reliquary
+	-- of Purity only after a visit inside Dire Maul, #4898): on the accept, not the step's note, which goes
+	-- with the objectives and may be a later step.
+	local how = q and type(q.howAccept) == "string" and q.howAccept ~= "" and L[q.howAccept] or nil
+	if how then goal.note = goal.note and (how .. " " .. goal.note) or how end
 	local all, any = q and q.pre or nil, q and q.preAny or nil
 	local titles
 	local function title(id)
@@ -575,13 +712,22 @@ function Lookup.AcceptPre(goal, q)
 		goal.closedBy = closed
 		for _, id in ipairs(closed) do title(id) end
 	end
-	-- A child quest: its giver offers it only while the parent is in the log.
-	local parent = q and tonumber(q.parent)
+	-- A child quest or active-in-log prerequisite (PrevQuestID < 0, #6157): offered only while held.
+	local parent = q and (tonumber(q.parent) or (type(q.activePre) == "table" and tonumber(q.activePre[1])))
 	if parent then
 		goal.parent = parent
 		title(parent)
 	end
 	goal.preTitles = titles
+	-- A quest its giver offers only once a letter has come (the Codex's
+	-- byLetter: Fahrad's Fool Me Twice, #5228): the letter reaches the
+	-- mailbox on a visit to a capital city after the level and the earlier
+	-- quests, which no game call shows, so the goal itself says so (compact
+	-- mode folds the step's tip away). The quest stays to do.
+	if q and q.byLetter then
+		local text = L["Offered only after a letter: once you have the level and the earlier quests, visit a capital city and the letter arrives in its mailbox."]
+		goal.note = goal.note and (text .. " " .. goal.note) or text
+	end
 	return goal
 end
 
@@ -618,6 +764,57 @@ local function endGoal(t, q, e, needed)
 	return Lookup.GhostOnly(at(g, e.spawn), needed)
 end
 
+-- Spectral Dungeon Set 2 quest NPCs only visible while the player uses
+-- Extra-Dimensional Ghost Revealer (22115): Anthion Harmon (16016) at
+-- Stratholme's main gate and Bodley (16033) at Blackrock Spire's portal (#6240).
+local REVEAL_ITEMS = {
+	[16016] = 22115,
+	[16033] = 22115,
+}
+
+-- Insert one optional `use` goal before the first accept, turnin or talk at a
+-- revealed NPC in `goals`, so Lookup quest guides and Dungeons pick-up and
+-- hand-in steps list the item and offer it on the quest item button.
+function Lookup.InsertRevealGoals(goals)
+	if type(goals) ~= "table" then return goals end
+	local C, i, added = Codex(), 1, {}
+	while i <= #goals do
+		local g = goals[i]
+		local npcId = (g.t == "accept" or g.t == "turnin" or g.t == "talk") and g.npc or nil
+		local item = npcId and REVEAL_ITEMS[npcId] or nil
+		if item and not added[npcId .. ":" .. item] then
+			added[npcId .. ":" .. item] = true
+			local exists = false
+			for j = 1, i - 1 do
+				if goals[j].t == "use" and goals[j].item == item then
+					exists = true
+					break
+				end
+			end
+			if not exists then
+				local name = (C and C.Name and C.Name("item", item)) or itemName(item)
+				local who = g.npcName or (C and C.Name and C.Name("npc", npcId)) or npcName(npcId)
+				local use = {
+					t = "use",
+					item = item,
+					itemName = name,
+					optional = true,
+					map = g.map,
+					x = g.x,
+					y = g.y,
+					f = g.f,
+					z = g.z,
+					note = format(L["%s: use %s to call it up."], who, name),
+				}
+				table.insert(goals, i, use)
+				i = i + 1
+			end
+		end
+		i = i + 1
+	end
+	return goals
+end
+
 -- Every NPC of `ends` the character may talk to (Lookup.SideOK), each at its
 -- spawn nearest `from` -> { { npc, npcName, map, x, y, f, z }, ... } | nil:
 -- an accept's `candidates` (the Engine picks the nearest again on step start,
@@ -647,16 +844,22 @@ end
 -- questStep) -> { npc|object, name, spawn } | nil.
 local function insideEnd(ends, inside)
 	if not (inside and type(ends) == "table") then return nil end
-	local C = Codex()
+	local C, player = Codex(), Lookup.PlayerInfo()
+	local other
 	for _, id in ipairs(ends.npc or {}) do
 		local p = inside("npc", id)
-		if p then return { npc = id, name = (C.Name("npc", id)) or npcName(id), spawn = p } end
+		if p then
+			local npc = C.Npc(id)
+			local c = { npc = id, name = (C.Name("npc", id)) or npcName(id), spawn = p }
+			if not npc or Lookup.SideOK(npc.faction, player) then return c end
+			if not other then other = c end
+		end
 	end
 	for _, id in ipairs(ends.object or {}) do
 		local p = inside("object", id)
 		if p then return { object = id, name = (C.Name("object", id)) or (L["Object"] .. " " .. id), spawn = p } end
 	end
-	return nil
+	return other
 end
 
 -- The first NPC or object of `ends`, with no place -> { npc|object, name } | nil.
@@ -684,33 +887,46 @@ local function questStep(q, from, isTarget, opts)
 	local within, order = {}, {}
 	local function mark(p, name)
 		if not (p and p.name and name) then return end
-		local list = within[p.name]
+		-- The wing its door leads into, where the instance has one per wing (#6628: Dire Maul's three).
+		local where = p.wingName and format(L["%s (%s)"], p.name, p.wingName) or p.name
+		local list = within[where]
 		if not list then
 			list = {}
-			within[p.name] = list
-			order[#order + 1] = p.name
+			within[where] = list
+			order[#order + 1] = where
 		end
 		for _, n in ipairs(list) do
 			if n == name then return end
 		end
 		list[#list + 1] = name
 	end
+	local function insideGroup(p)
+		if not (p and p.name) then return nil end
+		local g = { kind = p.kind or "dungeon", name = p.name, finder = true, wing = p.wing }
+		if type(p.instanceMap) == "number" then g.map = p.instanceMap end
+		return g
+	end
 	local giver = Lookup.QuestEnd(q.start, from, nil, direct)
+	local giverInside
 	if not giver then
 		giver = insideEnd(q.start, inside)
-		if giver then mark(giver.spawn, giver.name) end
+		if giver then giverInside = true; mark(giver.spawn, giver.name) end
 	end
 	local startItem = q.start and q.start.item and q.start.item[1]
-	local finish = Lookup.QuestEnd(q["end"], giver and giver.spawn or from, nil, direct)
+	local finish = Lookup.QuestEnd(q["end"], giver and not giver.hostile and giver.spawn or from, nil, direct)
+	local finishInside
 	if not finish then
 		finish = insideEnd(q["end"], inside)
-		if finish then mark(finish.spawn, finish.name) end
+		if finish then finishInside = true; mark(finish.spawn, finish.name) end
 	end
 	if inside and not (opts and opts.entrances) then
 		giver = giver or (not startItem and bareEnd(q.start)) or nil
 		finish = finish or bareEnd(q["end"])
 	end
-	if not finish or not (giver or startItem) then
+	-- A hostile fallback describes the quest in Lookup, but is no stop.
+	-- Keep it out of the entrance and unplaced NPC fallbacks above too.
+	if giver and giver.hostile then giver = nil end
+	if not finish or finish.hostile or not (giver or startItem or (opts and opts.inLog)) then
 		if isTarget then return nil, "nolocation" end
 		return { title = q.title, goals = { { t = "note", text = L["First do the quest"] .. " " .. ns.Quoted(q.title) } } }
 	end
@@ -718,9 +934,10 @@ local function questStep(q, from, isTarget, opts)
 	local accept
 	if giver then
 		accept = endGoal("accept", q, giver, opts and opts.needed)
+		if giverInside then accept.group = accept.group or insideGroup(giver.spawn) end
 		if giver.npc then accept.candidates = Lookup.GiverCandidates(q.start, from, direct) end
 	else
-		accept = { t = "accept", quest = q.id, title = q.title, item = startItem, itemName = itemName(startItem) }
+		accept = { t = "accept", quest = q.id, title = q.title, item = startItem, itemName = startItem and itemName(startItem) }
 	end
 	accept.minLevel = q.minLevel
 	Lookup.AcceptPre(accept, q)
@@ -730,7 +947,15 @@ local function questStep(q, from, isTarget, opts)
 	-- prerequisites (#4581: Ealaane offers Eluvi'ana only once the Ancient
 	-- Skyborne Blade is in the bags, and takes it at once).
 	local handIn = q.direct and giver and giver.npc and true or false
-	if not handIn then goals[1] = accept end
+	if not handIn and not (opts and opts.inLog) then goals[1] = accept end
+	-- What the quest needs in the bags that it does not give (the Codex's `bring`, from our public mechanics:
+	-- Fire Plume Forged's 2 Thorium Bars, #5218): a goal each before its work, counted in the bags, so the
+	-- arrow does not lead to the lava lake without them.
+	for _, b in ipairs(type(q.bring) == "table" and q.bring or {}) do
+		if type(b.item) == "number" then
+			goals[#goals + 1] = { t = "collect", item = b.item, itemName = itemName(b.item), count = b.count or 1, title = q.title, bringFor = q.id }
+		end
+	end
 	local here = giver and giver.spawn or from
 	local event, eventAt = nil, nil
 	-- Objectives with no target the data names (events) share one `complete`
@@ -761,9 +986,10 @@ local function questStep(q, from, isTarget, opts)
 			-- No placed NPC (a kill credit, Riverglades' "[DNT] Kill Credit"): the
 			-- objective's own place, where players' recordings show it ticking.
 			local s = (npc and Lookup.Nearest(npc.spawns, here, direct)) or ((o.map and o.x and o.y) and o or nil)
+			local sInside = false
 			if not s and inside then
 				s = inside("npc", o.id)
-				mark(s, target)
+				if s then sInside = true; mark(s, target) end
 			end
 			-- `summonItem`: the item that calls the target up (Codex, from a
 			-- summon-by-item mechanic, #2326): its use first, then the target,
@@ -790,13 +1016,15 @@ local function questStep(q, from, isTarget, opts)
 			local friendly = summon and npc and type(npc.faction) == "string" and npc.faction ~= ""
 				and Lookup.SideOK(npc.faction, Lookup.PlayerInfo())
 			if friendly then
-				goals[#goals + 1] = at({ t = "talk", npc = o.id, npcName = target, quest = q.id, oi = oi, title = q.title }, s)
+				goals[#goals + 1] = at({ t = "talk", npc = o.id, npcName = target, quest = q.id, oi = oi, title = q.title, group = sInside and insideGroup(s) or nil }, s)
 				talks[#talks + 1] = target
 			else
 				-- `useItem`: the item this kill is really a use of (Codex, from a
 				-- use-item-on-mob mechanic). The engine then says Use. A tame
 				-- (Taming the Beast) stays a kill the engine words as Tame.
-				local goal = { target = target, npc = not credit and o.id or nil, logLine = credit or nil, quest = q.id, oi = oi, count = count, title = q.title, group = eliteGroup(npc) }
+				local goal = { target = target, npc = not credit and o.id or nil, logLine = credit or nil, quest = q.id, oi = oi, count = count, title = q.title,
+					group = eliteGroup(npc) or (sInside and insideGroup(s)) or nil }
+				if not credit then goal.npcFaction = Lookup.NpcSide(npc) end
 				if not summon and type(o.useItem) == "number" and o.useItem > 0 and not o.tame then
 					goal.t = "use"
 					goal.item = o.useItem
@@ -810,7 +1038,7 @@ local function questStep(q, from, isTarget, opts)
 			end
 		elseif o.type == "item" and o.id then
 			local name = (C.Name("item", o.id)) or o.text or itemName(o.id)
-			local s, source, spawns, dropper = itemSpot(o.id, here, inside, direct)
+			local s, source, spawns, dropper, spotId, spotKind = itemSpot(o.id, here, inside, direct, count)
 			if source then mark(s, name) end
 			-- Made from an item the quest needs (the Codex's madeFrom), with no
 			-- place of its own: where that one comes from, so the arrow leaves
@@ -818,19 +1046,33 @@ local function questStep(q, from, isTarget, opts)
 			-- of Hakkar from inside the Sunken Temple).
 			for _, from in ipairs(not s and not (o.map and o.x and o.y) and o.madeFrom or {}) do
 				local fromName = (C.Name("item", from)) or itemName(from)
-				s, source, spawns, dropper = itemSpot(from, here, inside, direct)
+				s, source, spawns, dropper, spotId, spotKind = itemSpot(from, here, inside, direct, count)
+				if s then spotId, spotKind = nil, nil end
 				if source then mark(s, fromName) end
 				if s then break end
 			end
-			if not s then
-				-- Nothing places a source: the objective's own place, where
-				-- players' recordings show it collected (A Dynamite Plan's
-				-- Rough Dynamite at Stormwind's auctioneers), and how it is had.
-				if o.map and o.x and o.y then s = o end
-				made[#made + 1] = madeLine(o.id, name)
+			-- Sold, with nothing that drops or holds it placed: bought from the
+			-- nearest seller this character may deal with, as a hand guide's
+			-- `buy` (#5348: A Shifty Merchant's Fel Elemental Rod, sold by Vi'el
+			-- in Darkwhisper Gorge, left the arrow 12,000 yards away).
+			local seller = not s and vendorFor(o.id, here, direct)
+			if seller then
+				goals[#goals + 1] = at({ t = "buy", item = o.id, itemName = name, npc = seller.id, npcName = seller.name,
+					quest = not handIn and q.id or nil, oi = not handIn and oi or nil, count = count, title = q.title }, seller.spawn)
+			else
+				if not s then
+					-- Nothing places a source: the objective's own place, where
+					-- players' recordings show it collected (A Dynamite Plan's
+					-- Rough Dynamite at Stormwind's auctioneers), and how it is had.
+					if o.map and o.x and o.y then s = o end
+					made[#made + 1] = madeLine(o.id, name)
+				end
+				local goal = spawnSpots(at(itemFrom({ t = "collect", item = o.id, itemName = name,
+					quest = not handIn and q.id or nil, oi = not handIn and oi or nil, count = count, title = q.title,
+					group = eliteGroup(dropper) or eliteMark(o) or (source and insideGroup(s)) or nil }, o.id, spotId, spotKind), s), spawns)
+				if source then goal.inside = true end
+				goals[#goals + 1] = goal
 			end
-			goals[#goals + 1] = spawnSpots(at(itemFrom({ t = "collect", item = o.id, itemName = name,
-				quest = not handIn and q.id or nil, oi = not handIn and oi or nil, count = count, title = q.title, group = eliteGroup(dropper) or eliteMark(o) }, o.id), s), spawns)
 		elseif o.type == "talk" and o.id then
 			-- Speak to an NPC (Hidden Enemies: Neeru Fireblade): the engine counts it by the
 			-- quest's objective line, so it holds the step until done.
@@ -838,22 +1080,24 @@ local function questStep(q, from, isTarget, opts)
 			local credit = placeholderTarget(npc, o)
 			local who = credit and objectiveWords(o, q) or (npc and npc.name) or o.text or npcName(o.id)
 			local s = (npc and Lookup.Nearest(npc.spawns, here, direct)) or ((o.map and o.x and o.y) and o or nil)
+			local sInside = false
 			if not s and inside then
 				s = inside("npc", o.id)
-				mark(s, who)
+				if s then sInside = true; mark(s, who) end
 			end
-			goals[#goals + 1] = at({ t = "talk", npc = not credit and o.id or nil, npcName = who, logLine = credit or nil, quest = q.id, oi = oi, title = q.title }, s)
+			goals[#goals + 1] = at({ t = "talk", npc = not credit and o.id or nil, npcName = who, logLine = credit or nil, quest = q.id, oi = oi, title = q.title, group = sInside and insideGroup(s) or nil }, s)
 			if not credit then talks[#talks + 1] = who end
 		elseif o.type == "object" and o.id then
 			local obj = C.Object(o.id)
 			local objName = (obj and obj.name) or o.text or (L["Object"] .. " " .. o.id)
 			local s = (obj and Lookup.Nearest(obj.spawns, here, direct)) or ((o.map and o.x and o.y) and o or nil)
+			local sInside = false
 			if not s and inside then
 				s = inside("object", o.id)
-				mark(s, objName)
+				if s then sInside = true; mark(s, objName) end
 			end
 			goals[#goals + 1] = spawnSpots(at({ t = "interact", object = o.id, objName = objName,
-				quest = q.id, oi = oi, count = count, title = q.title, group = eliteMark(o) }, s), obj and obj.spawns)
+				quest = q.id, oi = oi, count = count, title = q.title, group = eliteMark(o) or (sInside and insideGroup(s)) or nil }, s), obj and obj.spawns)
 		elseif placedEvents >= 2 and o.map and o.x and o.y then
 			-- `useItem`: the item the event is done with (Codex, from our public
 			-- mechanics), and `reagent`, what that use spends, gathered first
@@ -883,16 +1127,29 @@ local function questStep(q, from, isTarget, opts)
 	if event then
 		table.insert(goals, eventAt, at({ t = "complete", quest = q.id, title = q.title, text = event.text }, event))
 	end
+	-- NPCs the player must speak to before handing the quest in (the Codex's `talkBefore`, from our public
+	-- mechanics: Stormwind Rendezvous's Squire Rowe, #5836): a talk goal each before the turn-in so the arrow
+	-- and target button go to them first.
+	for _, id in ipairs(type(q.talkBefore) == "table" and q.talkBefore or {}) do
+		if type(id) == "number" then
+			local npc = C.Npc(id)
+			local who = (npc and npc.name) or npcName(id)
+			local s = (npc and Lookup.Nearest(npc.spawns, here, direct)) or (inside and inside("npc", id)) or nil
+			goals[#goals + 1] = at({ t = "talk", npc = id, npcName = who, title = q.title, talkFor = q.id }, s)
+		end
+	end
 	local turnin = endGoal("turnin", q, finish, opts and opts.needed)
+	if finishInside then turnin.group = turnin.group or insideGroup(finish.spawn) end
 	if handIn then
 		turnin.direct, turnin.minLevel = true, accept.minLevel
 		turnin.pre, turnin.preAll = accept.pre, accept.preAll
 	end
 	goals[#goals + 1] = turnin
+	Lookup.InsertRevealGoals(goals)
 	local step = { title = q.title, goals = goals }
 	-- How the quest is done beyond its objectives (the Codex's `how`, our
 	-- public words: Powering the Pylons' mana from the rifts, #2714), first.
-	local how = type(q.how) == "string" and q.how ~= "" and q.how or nil
+	local how = type(q.how) == "string" and q.how ~= "" and L[q.how] or nil
 	if how or #order > 0 or #talks > 0 or #made > 0 or #summons > 0 then
 		local lines = {}
 		if how then lines[1] = how end
@@ -920,9 +1177,9 @@ local function startItemGoal(q, from)
 	local K = ns.Compat
 	local item = q.start and q.start.item and q.start.item[1]
 	if not item or K.IsOnQuest(q.id) or (K.GetItemCount(item, true) or 0) > 0 then return nil end
-	local s, _, spawns, dropper = itemSpot(item, from)
+	local s, _, spawns, dropper, spotId, spotKind = itemSpot(item, from)
 	if not s then return nil end
-	return spawnSpots(at(itemFrom({ t = "collect", item = item, itemName = itemName(item), count = 1, group = eliteGroup(dropper) }, item), s), spawns)
+	return spawnSpots(at(itemFrom({ t = "collect", item = item, itemName = itemName(item), count = 1, group = eliteGroup(dropper) }, item, spotId, spotKind), s), spawns)
 end
 
 -- The quest whose reward is item `itemId`, for an item objective of quest
@@ -951,6 +1208,26 @@ local function rewardQuestFor(itemId, count, player, self)
 	return nil
 end
 
+local function reputationStep(faction, standing, points)
+	local f = Codex().Faction(faction)
+	local name = f and f.name or (L["Faction"] .. " " .. faction)
+	return { title = name, goals = {
+		{ t = "rep", faction = faction, factionName = name, standing = standing, points = points },
+	} }
+end
+
+local function pickupReputationStep(q)
+	local gate = q.acceptRep
+	local K = ns.Compat
+	if not gate or K.IsOnQuest(q.id) or K.IsQuestCompleted(q.id) then return nil end
+	local standing, value, barMin = K.GetFactionStanding(gate.faction)
+	if standing and (standing > gate.standing or
+		(standing == gate.standing and (not gate.points or (value - barMin) >= gate.points))) then
+		return nil
+	end
+	return reputationStep(gate.faction, gate.standing, gate.points)
+end
+
 -- Steps for a quest and its unfinished prerequisites; a quest started from an
 -- item gets that item first (startItemGoal), and an item objective only
 -- another quest's reward gives gets that quest's steps first
@@ -960,14 +1237,27 @@ end
 -- What Comes Around...'s Head of Targorr left the arrow beside Guard Berton,
 -- who takes it, #3613); a giver or turn-in with no place at all keeps the
 -- "First do the quest" note (opts.entrances). -> steps | nil, reason
+local function codexInsideEntrance(kind, id)
+	local D = ns.Dungeons
+	if D and D.InsideEntrance then
+		local p = D.InsideEntrance(kind, id)
+		if p then return p end
+	end
+	local C = Codex()
+	local rec = C and (kind == "npc" and C.Npc and C.Npc(id) or kind == "object" and C.Object and C.Object(id)) or nil
+	local inst = rec and rec.instance and C.Instance and C.Instance(rec.instance)
+	local e = inst and inst.entrance
+	if not (e and e.map and e.x and e.y) then return nil end
+	return { map = e.map, x = e.x, y = e.y, f = e.f, z = e.z, name = inst.name }
+end
+
 local function questSteps(questId, player, from, visiting)
 	local C = Codex()
 	if not C.Quest(questId) then return nil, "unknown" end
 	visiting = visiting or {}
 	visiting[questId] = true
 	local chain = questChain(questId, player)
-	local D = ns.Dungeons
-	local opts = D and D.InsideEntrance and { inside = D.InsideEntrance, entrances = true } or nil
+	local opts = { inside = codexInsideEntrance, entrances = true }
 	local steps = {}
 	for i, q in ipairs(chain) do
 		for _, o in ipairs(q.objectives or {}) do
@@ -980,6 +1270,10 @@ local function questSteps(questId, player, from, visiting)
 		local step, err = questStep(q, from, q.id == questId, opts)
 		if not step then return nil, err end
 		local first = step.goals[1]
+		if first and first.t ~= "note" then
+			local rep = pickupReputationStep(q)
+			if rep then steps[#steps + 1] = rep end
+		end
 		local get = first and first.t == "accept" and first.item and startItemGoal(q, from)
 		if get then table.insert(step.goals, 1, get) end
 		steps[#steps + 1] = step
@@ -1012,13 +1306,14 @@ end
 -- one questChain would pick) and forward through its follow-ups while there is
 -- one for this character. Unlike questChain, done quests stay in it.
 --   -> { quests = { { id, title, state, why, skipped } }, step, total, done,
---        branches = { { id, title } } | nil } | nil when the quest stands alone.
+--        branches = { { id, title, state, why } } | nil } | nil when the quest stands alone.
 -- state: "done", "log" (in the quest log), "open" (can be taken now) or
 -- "later" (why: what it waits for). skipped: not done or in the log, though a
 -- later quest in the line that needs it (its `pre`, or the `preAny` pick in
 -- the line) is done, in the log or skipped itself.
 -- step: the first quest neither done nor skipped; done: there is none left
--- (step is then total); skippedCount: how many quests are skipped.
+-- (step is then total); skippedCount: how many quests are skipped. Follow-ups
+-- carry the same live states but are outside this part's progress count.
 -- The walk is the costly part (it decodes and judges every quest in the line
 -- and each one's follow-ups), so its answer is kept per quest until a quest
 -- is turned in or taken, a level is gained, or the Codex loads: what decides
@@ -1080,7 +1375,7 @@ local function chainLine(questId, player)
 		if #next ~= 1 then
 			if #next > 1 then
 				branches = {}
-				for i, f in ipairs(next) do branches[i] = { id = f.id, title = f.title } end
+				for i, f in ipairs(next) do branches[i] = f end
 			end
 			break
 		end
@@ -1097,8 +1392,31 @@ local function chainLine(questId, player)
 	return order, branches, needs
 end
 
+-- The same live state for a quest in the current line or a follow-up.
+-- Follow-ups stay separate: their existence alone does not say whether
+-- they are alternatives or independent quests the character can all do.
+local function chainQuestState(q, player)
+	local K = ns.Compat
+	local e = { id = q.id, title = q.title }
+	if K.IsQuestCompleted(q.id) then
+		e.state = "done"
+	elseif K.IsOnQuest and K.IsOnQuest(q.id) then
+		e.state = "log"
+	else
+		local why, text = Lookup.QuestBlock(q, player)
+		if why then
+			e.state, e.why = "later", text
+		elseif not prereqsDone(q) then
+			e.state, e.why = "later", L["After an earlier quest"]
+		else
+			e.state = "open"
+		end
+	end
+	return e
+end
+
 function Lookup.ChainProgress(questId, player)
-	local C, K = Codex(), ns.Compat
+	local C = Codex()
 	if not (C and C.Quest and C.Quest(questId)) then return nil end
 	player = player or Lookup.PlayerInfo()
 	local line = chainLines[questId]
@@ -1111,22 +1429,8 @@ function Lookup.ChainProgress(questId, player)
 	if #order < 2 and not branches then return nil end
 	local quests, at = {}, {}
 	for i, q in ipairs(order) do
-		local e = { id = q.id, title = q.title }
+		local e = chainQuestState(q, player)
 		at[q.id] = e
-		if K.IsQuestCompleted(q.id) then
-			e.state = "done"
-		elseif K.IsOnQuest and K.IsOnQuest(q.id) then
-			e.state = "log"
-		else
-			local why, text = Lookup.QuestBlock(q, player)
-			if why then
-				e.state, e.why = "later", text
-			elseif not prereqsDone(q) then
-				e.state, e.why = "later", L["After an earlier quest"]
-			else
-				e.state = "open"
-			end
-		end
 		quests[i] = e
 	end
 	-- A quest needs only quests before it in the line, so one pass from the
@@ -1148,9 +1452,14 @@ function Lookup.ChainProgress(questId, player)
 			step = i
 		end
 	end
+	local followUps
+	if branches then
+		followUps = {}
+		for i, q in ipairs(branches) do followUps[i] = chainQuestState(q, player) end
+	end
 	return {
 		quests = quests, step = step or #quests, total = #quests, done = step == nil,
-		skippedCount = skippedCount, branches = branches,
+		skippedCount = skippedCount, branches = followUps,
 	}
 end
 
@@ -1164,6 +1473,10 @@ function Lookup.ChainTooltipText(questId)
 	if not (C and C.IsLoaded and C.IsLoaded()) then return nil end
 	local ch = Lookup.ChainProgress(questId)
 	if not ch then return nil end
+	if ch.done and ch.branches and #ch.branches > 0 then
+		if ch.skippedCount > 0 then return format(L["Chain: this part finished, %d skipped"], ch.skippedCount) end
+		return L["Chain: this part finished"]
+	end
 	if ch.done and ch.skippedCount > 0 then
 		return format(L["Chain: finished, %d skipped"], ch.skippedCount)
 	end
@@ -1237,10 +1550,10 @@ function Lookup.DropQuestSteps(src, player, from, direct)
 			if (not giver or giver.hostile) and not K.IsOnQuest(id) then return nil, "nolocation", q end
 			-- Keep an already-satisfied accept in the guide: if the quest is
 			-- abandoned later, the Engine can offer its usual return to giver.
-			local goal = giver and endGoal("accept", q, giver) or { t = "accept", quest = id, title = q.title }
+			local goal = giver and not giver.hostile and endGoal("accept", q, giver) or { t = "accept", quest = id, title = q.title }
 			goal.minLevel = q.minLevel
 			Lookup.AcceptPre(goal, q)
-			step = { title = q.title, goals = { goal } }
+			step = { title = q.title, goals = Lookup.InsertRevealGoals({ goal }) }
 			accepted[id] = true
 		else
 			local item = q.start and q.start.item and q.start.item[1]
@@ -1285,13 +1598,7 @@ local function purchaseSteps(item, npcId, purchase)
 	local steps = {}
 	if type(item) ~= "table" then return steps end
 	local faction, standing = Lookup.PurchaseRep(item, npcId, purchase)
-	if faction then
-		local f = Codex().Faction(faction)
-		local name = f and f.name or (L["Faction"] .. " " .. faction)
-		steps[#steps + 1] = { title = name, goals = {
-			{ t = "rep", faction = faction, factionName = name, standing = standing },
-		} }
-	end
+	if faction then steps[#steps + 1] = reputationStep(faction, standing) end
 	if not purchase then return steps end
 	if item.reqSkill and item.reqSkillRank then
 		local name = Lookup.ProfessionName(item.reqSkill) or L["Profession"]
@@ -1333,13 +1640,13 @@ builders.drop = function(ctx, row)
 	local steps, err = dropSteps(ctx, row)
 	if not steps then return nil, err end
 	local inst = row.instance and C.Instance(row.instance)
-	local kill = { t = "kill", target = npc.name, npc = npc.id, optional = true }
+	local kill = { t = "kill", target = npc.name, npc = npc.id, npcFaction = Lookup.NpcSide(npc), optional = true }
 	local collect = { t = "collect", item = ctx.id, itemName = ctx.name, count = 1 }
 	local step = { title = npc.name, goals = {} }
 	if row.chance then step.note = L["Drop chance"] .. " " .. percent(row.chance) end
 	if inst then
 		if located(row) then
-			steps[#steps + 1] = { title = inst.name, goals = { at({ t = "goto", text = inst.name, entrance = true }, row) } }
+			steps[#steps + 1] = { title = inst.name, goals = { at({ t = "goto", text = inst.name, entrance = true, instance = row.instance, wing = npc.wing }, row) } }
 		end
 		step.goals[1], step.goals[2] = kill, collect
 	else
@@ -1357,11 +1664,13 @@ builders.object = function(ctx, row)
 	if not (obj and located(row)) then return nil, "nolocation" end
 	local steps, err = dropSteps(ctx, row)
 	if not steps then return nil, err end
-	local step = { title = obj.name, goals = {
-		at({ t = "goto" }, row),
-		at({ t = "interact", object = obj.id, objName = obj.name, optional = true }, row),
-		at({ t = "collect", item = ctx.id, itemName = ctx.name, count = 1 }, row),
-	} }
+	local interact = spawnSpots(at({ t = "interact", object = obj.id, objName = obj.name, optional = true }, row), obj.spawns)
+	local collect = spawnSpots(at({ t = "collect", item = ctx.id, itemName = ctx.name, count = 1 }, row), obj.spawns)
+	local goals = {}
+	if not interact.spots then goals[#goals + 1] = at({ t = "goto" }, row) end
+	goals[#goals + 1] = interact
+	goals[#goals + 1] = collect
+	local step = { title = obj.name, goals = goals }
 	if row.chance then step.note = L["Drop chance"] .. " " .. percent(row.chance) end
 	steps[#steps + 1] = step
 	return steps
@@ -1460,10 +1769,16 @@ end
 -- Rows of the non-item kinds.
 builders.spawn = function(ctx, row)
 	if not located(row) then return nil, "nolocation" end
+	if row.instance then
+		return { { title = ctx.name, goals = { at({ t = "goto", text = ctx.name, entrance = true, instance = row.instance, wing = ctx.entity.wing }, row) } } }
+	end
 	local goals = { at({ t = "goto", text = ctx.name }, row) }
 	local e = ctx.entity
 	if ctx.kind == "rare" or (e and e.rare) then
-		goals[2] = at({ t = "kill", target = e.name, npc = e.id, optional = true }, row)
+		goals[2] = at({ t = "kill", target = e.name, npc = e.id, npcFaction = Lookup.NpcSide(e), optional = true }, row)
+	elseif ctx.kind == "npc" and e and Lookup.HostileNpc(e, ctx.player) then
+		-- A manual kill keeps the farm open after reaching the spawn.
+		goals[2] = at({ t = "kill", target = e.name, npc = e.id, npcFaction = Lookup.NpcSide(e) }, row)
 	elseif ctx.kind == "object" or ctx.kind == "treasure" then
 		goals[2] = at({ t = "interact", object = e.id, objName = e.name, optional = true }, row)
 	end
@@ -1477,7 +1792,7 @@ builders["end"] = builders.start
 
 builders.entrance = function(ctx, row)
 	if not located(row) then return nil, "nolocation" end
-	return { { title = ctx.name, goals = { at({ t = "goto", text = ctx.name, entrance = true }, row) } } }
+	return { { title = ctx.name, goals = { at({ t = "goto", text = ctx.name, entrance = true, instance = ctx.id }, row) } } }
 end
 
 -- A zone's flight master, inn or middle (Sources' zone rows, #1743): one
@@ -1581,7 +1896,7 @@ end
 -- Opens guideId in a tab. A generated guide already open is reloaded in its
 -- own tab (the tab holds the guide table it was opened with). Six tabs open:
 -- nil, "tabs" (its callers say "Six tabs is the limit"), as the guide menu
--- and the class heads-up do; the active tab, often the leveling guide, is
+-- and the class guide banner do; the active tab, often the leveling guide, is
 -- never replaced (#1328).
 local function openTab(guideId, rebuilt)
 	local E = ns.Engine
@@ -1627,11 +1942,31 @@ function Lookup.Guide(kind, id, index)
 	if not def then return nil, err end
 	local ok, regErr = register(def)
 	if not ok then return nil, regErr end
+	if not planned and kind ~= "quest" then
+		local st = ns.CharState and ns.CharState()
+		if st then
+			if st.manual then st.manual[def.id] = nil end
+			if st.skipped then st.skipped[def.id] = nil end
+		end
+	end
 	return openTab(def.id, true)
 end
 
 -- Saved tabs of generated guides come back after /reload: rebuild them
 -- before the Engine reopens the saved tabs at login.
+local function replanPickupsAtWorldEntry(pickups)
+	local E = ns.Engine
+	if not (E and ns.PlayerPoint()) then return end
+	for _, tab in ipairs(E.GetTabs()) do
+		local gid = tab.guideId
+		if pickups[gid] and ns.Guides.Get(gid) == pickups[gid] then
+			local kind, id = Lookup.ParseGuideId(gid)
+			local def = Lookup.BuildGuide(kind, id)
+			if def and register(def) then E.ReloadTab(gid) end
+		end
+	end
+end
+
 ns.OnInit(function()
 	local s = ns.CharState()
 	local ids = {}
@@ -1640,12 +1975,23 @@ ns.OnInit(function()
 	end
 	ids[#ids + 1] = s.guide
 	local C = Codex()
+	local pickups = {}
 	for _, gid in ipairs(ids) do
 		local kind, id = Lookup.ParseGuideId(gid)
 		if kind and (planners[kind] or enabled()) and C and not ns.Guides.Get(gid) and C.Load() then
+			local missingPosition = (kind == "pickup" or kind == "pickups") and not ns.PlayerPoint()
 			local def = Lookup.BuildGuide(kind, id)
-			if def and def.id == gid then register(def) end
+			if def and def.id == gid and register(def) and missingPosition then pickups[gid] = def end
 		end
+	end
+	if next(pickups) then
+		-- At a cold login the pickup planner can only use the saved stop order.
+		-- Replan once after the world opens, where the client can give a position.
+		local function onWorldEntry()
+			ns.UnregisterEvent("PLAYER_ENTERING_WORLD", onWorldEntry)
+			ns.After(0, function() replanPickupsAtWorldEntry(pickups) end)
+		end
+		ns.RegisterEvent("PLAYER_ENTERING_WORLD", onWorldEntry)
 	end
 end)
 
@@ -1653,10 +1999,11 @@ end)
 -- Alt-click
 ---------------------------------------------------------------------------
 
-local function altOnly()
+local function lookupClick()
 	if not (IsAltKeyDown and IsAltKeyDown()) then return false end
 	if IsShiftKeyDown and IsShiftKeyDown() then return false end
-	if IsControlKeyDown and IsControlKeyDown() then return false end
+	local ctrl = IsControlKeyDown and IsControlKeyDown() or false
+	if ctrl ~= (ns.Get("lookup.ctrlAltClick") and true or false) then return false end
 	if GetMouseButtonClicked then
 		local button = GetMouseButtonClicked()
 		if button and button ~= "" and button ~= "LeftButton" then return false end
@@ -1665,7 +2012,7 @@ local function altOnly()
 end
 
 function Lookup.OnItemClick(link, itemID)
-	if not (enabled() and ns.Get("lookup.altClick") and altOnly()) then return end
+	if not (enabled() and ns.Get("lookup.altClick") and lookupClick()) then return end
 	local C = Codex()
 	if C and not C.IsLoaded() then C.Load() end
 	local item = C and C.IsLoaded() and C.Item(itemID)

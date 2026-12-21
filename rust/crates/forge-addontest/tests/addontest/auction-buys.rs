@@ -31,6 +31,7 @@ fn db() -> QuestDb {
 			(9009, "Spider Silk", 4000, 10),
 			(9010, "A Tailor's Request", 4306, 5),
 			(9011, "A Blade for Jarl", 4000, 10),
+			(9012, "Winter Fishery", 13755, 10),
 		] {
 			quests.insert(id.to_string(), quest(id, title, item, count));
 		}
@@ -62,6 +63,10 @@ fn db() -> QuestDb {
 			(1179, item(1179, "Ice Cold Milk", json!({ "113": 2 }), json!({}), json!([3]))),
 			(2450, item(2450, "Briarthorn", json!({}), json!({ "3000": 100 }), json!([]))),
 			(4000, item(4000, "Spider Silk", Value::Object(spiders), json!({}), json!([]))),
+			// Fished: no creature, object or vendor has it (#6426).
+			(13755, item(13755, "Raw Winter Squid", json!({}), json!({}), json!([]))),
+			(9997, item(9997, "Bound Catch", json!({}), json!({}), json!([]))),
+			(9996, item(9996, "Parcel Fish", json!({}), json!({}), json!([]))),
 		] {
 			items.insert(id.to_string(), v);
 		}
@@ -90,6 +95,9 @@ for id, it in pairs({
 	[1179] = { name = "Ice Cold Milk", classID = 0, subclassID = 5 },
 	[2450] = { name = "Briarthorn", classID = 7, subclassID = 9 },
 	[4000] = { name = "Spider Silk", classID = 7, subclassID = 5 },
+	[13755] = { name = "Raw Winter Squid", classID = 7, subclassID = 8 },
+	[9997] = { name = "Bound Catch", classID = 7, subclassID = 8, bind = 1 },
+	[9996] = { name = "Parcel Fish", classID = 7, subclassID = 8 },
 }) do w.itemInfo[id] = it end
 "#;
 
@@ -128,7 +136,8 @@ Polestar.RegisterGuide({
 "#;
 
 // After the login: the Codex stand-in (the auctioneers by role, a vendor so Nearby services trusts it, the Iron Bar
-// a profession makes; not loaded until something loads it), and helpers.
+// a profession makes, the fished items it knows no source for and one a quest gives; not loaded until something loads
+// it), and helpers.
 const PRELUDE: &str = r#"
 local w = stub.world
 local X = Polestar.Codex
@@ -138,7 +147,12 @@ local NPCS = {
 	[8719] = { id = 8719, name = "Auctioneer Fitch", faction = "A", roles = { "auctioneer" }, spawns = { { map = 1453, x = 61.2, y = 71.3 } } },
 	[3] = { id = 3, name = "Test Vendor", faction = "AH", roles = { "vendor" }, spawns = { { map = 1411, x = 10, y = 10 } } },
 }
-local ITEMS = { [3575] = { id = 3575, name = "Iron Bar", sources = { { type = "craft", spell = 3307, skillLine = 186, skill = 125 } } } }
+local ITEMS = {
+	[3575] = { id = 3575, name = "Iron Bar", sources = { { type = "craft", spell = 3307, skillLine = 186, skill = 125 } } },
+	[13755] = { id = 13755, name = "Raw Winter Squid", status = "nosource", sources = {} },
+	[9997] = { id = 9997, name = "Bound Catch", status = "nosource", sources = {} },
+	[9996] = { id = 9996, name = "Parcel Fish", sources = { { type = "quest", quest = 9013 } } },
+}
 X.IsLoaded = function() return codexLoaded end
 X.Load = function() codexLoaded = true; return true end
 X.WithRole = function(role)
@@ -190,7 +204,8 @@ fn run_with(db: &QuestDb, before: &str, saved: &str, script: &str) -> Vec<Value>
 		before: format!("stub.quests.dbFiles = {}\n{WORLD}\n{before}", db.lua_files()),
 		addons: vec![Addon::name("Polestar")],
 		saved: vec![("Polestar".into(), saved.into())],
-		script: format!("{TEST_PACK}\n{GUIDE}\nstub.login()\nstub.advance(0.5)\n{PRELUDE}\n{script}"),
+		// A character who has had Install: it never holds the cards back (UI/ClassToast.lua).
+		script: format!("{TEST_PACK}\n{GUIDE}\nPolestar.CharState().welcomeSeen = 1\nstub.login()\nstub.advance(0.5)\n{PRELUDE}\n{script}"),
 		..Default::default()
 	})
 }
@@ -318,6 +333,37 @@ emit(names("guide"))
 	);
 	assert_eq!(out[0], json!({ "ten": "farm", "tenKills": 25, "six": false, "unknown": false, "herb": "gather", "herbSkill": 182, "herbalist": false, "atAH": "ah" }));
 	assert_eq!(out[1], json!(["Silk Cloth=5:farm"]), "4 in the bags and 6 in the bank; the Iron Bars all in the bags");
+}
+
+// A fished item (#6426): the quest database and the Codex know no source for it, so it is listed once a price source
+// has seen it at the auction house, with the count the quest still needs. Without a price it stays out, as do one
+// that binds when picked up and one the Codex knows a source for, whatever their price.
+#[test]
+fn an_item_with_no_known_source_is_listed_once_the_auction_house_has_a_price_for_it() {
+	let db = db();
+	let out = run(
+		&db,
+		r#"
+local quotes = {}
+Auctionator = { API = { v1 = { GetAuctionPriceByItemID = function(_, id) return quotes[id] end } } }
+local unpriced = AB.Judge(13755, 10, nil)
+w.accept(9012, { { type = "item", required = 10 } })
+w.addItem(13755, 4)
+stub.advance(1)
+emit({ unpriced = unpriced, listed = #names("all") })
+quotes[13755], quotes[9997], quotes[9996] = 234, 500, 500
+Polestar.Fire("MATERIALS_PRICES")
+stub.advance(1)
+emit({ squid = AB.Judge(13755, 10, nil), bound = AB.Judge(9997, 1, nil), given = AB.Judge(9996, 1, nil),
+	list = names("all"), why = AU.Why({ why = "listed" }) })
+"#,
+	);
+	assert_eq!(out[0], json!({ "unpriced": false, "listed": 0 }));
+	assert_eq!(
+		out[1],
+		json!({ "squid": "listed", "bound": false, "given": false, "list": ["Raw Winter Squid=6:listed"],
+			"why": "No known source. Auction price available." })
+	);
 }
 
 // An item the client has not loaded yet is asked for and listed once it arrives.
@@ -600,7 +646,7 @@ fn the_card_waits_for_the_focus_binding_and_the_list_takes_the_gamepad() {
 		before: format!("stub.quests.dbFiles = {}\n{WORLD}", db.lua_files()),
 		addons: vec![Addon::name("Polestar")],
 		script: format!(
-			"{TEST_PACK}\n{GUIDE}\nstub.login()\nstub.advance(0.5)\n{PRELUDE}\n{}",
+			"{TEST_PACK}\n{GUIDE}\nPolestar.CharState().welcomeSeen = 1\nstub.login()\nstub.advance(0.5)\n{PRELUDE}\n{}",
 			r#"
 local G = Polestar.Gamepad
 Polestar.Set("gamepad.withMouse", true)

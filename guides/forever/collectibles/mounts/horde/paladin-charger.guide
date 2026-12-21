@@ -1,0 +1,187 @@
+guide forever/collectibles/mounts/horde/paladin-charger
+title Paladin Charger (Forsaken)
+category Class
+folder Paladin
+keywords Summon Forsaken Charger, Danitha Morr, A Worthy Endeavor, Due Sacrifice, High Priest Zayus, Zayus, Exorcism Censer, Acts of Mercy, Exorcising Terrordale, Ott, Ott of Tarren Mill, Collection of Goods, Ott's Finest Work, Arcanite Barding, Arcanite Bar, Runecloth, Arthas' Tears, Stratholme Holy Water, An Offering of Vengeance, Ancient Equine Spirit, Manna-Enriched Horse Feed, Enriched Manna Biscuit, Nathanos Blightcaller, Tendris Warpwood, Blessed Arcanite Barding, The Divination Scryer, Azerothian Diamond, Pristine Black Diamond, Justice and Retribution, Spirit of Retribution, Danitha's Satchel, Death Knight Darkreaver, Great Ossuary, Stratholme, Dire Maul, Scholomance, Bandarion Keep, Forsaken Paladin, Paladin, class mount
+reward spell 1296534 "Summon Forsaken Charger"
+why Your epic mount at 60, summoned at will: the faster step up from the Warhorse.
+faction Horde
+race Undead
+class Paladin
+levels 60-60
+zone Undercity
+
+# Summon Forsaken Charger for Undead Paladins: the full twelve-quest chain,
+# from the paladin trainer's hand-off to Darkreaver's Fallen Charger in
+# Scholomance (new in Forever).
+# Sources: Forever client 1.60.1.70888 tables (Mount 3001: Summon Forsaken
+# Charger, spell 1296534, MountType 472, PlayerCondition 157535; ItemSparse:
+# Zayus's Exorcism Censer 276614, Spirit of Retribution 276783, Charger's Lost
+# Soul 276784, Danitha's Satchel 276785; Enriched Manna Biscuit 13724, five
+# for 60 silver at Argent Dawn Friendly); Forever's quest data (quests.json,
+# npcs.json, items.json) for all twelve quests, givers, turn-ins, objectives
+# and donations (150 gold to Zayus, 150 gold to Ott, 50 gold to Nathanos
+# Blightcaller).
+# The chain: A Worthy Endeavor (97174 from Garen Largo 260093 in Undercity,
+# Alodan the Hopeful 246344 in Thunder Bluff, or Breton Samuels 246349 at
+# Bandarion Keep -> Danitha Morr 246378) -> Due Sacrifice (97175: High Priest
+# Zayus 5994 in Orgrimmar, 150 gold) -> Acts of Mercy (97177: Zayus's Exorcism
+# Censer 276614 back to Danitha Morr) -> Exorcising Terrordale (97176: 25
+# Terrordale Spirits 14564 with the Exorcism Censer 18752) -> Ott of Tarren
+# Mill (97178 -> Ott 3539 in Tarren Mill) -> Collection of Goods (97179: 5
+# Stratholme Holy Water 13180, 10 Arthas' Tears 8836, 40 Runecloth 14047, 6
+# Arcanite Bars 12360 and 150 gold) -> Ott's Finest Work (97180: Arcanite
+# Barding 18753 to Danitha Morr) -> An Offering of Vengeance (97182, with
+# Manna-Enriched Horse Feed 97186: 20 Enriched Manna Biscuits 13724 and 50
+# gold for Nathanos Blightcaller 11878 in Eastern Plaguelands; Tendris
+# Warpwood 11489 in Dire Maul West frees the Ancient Equine Spirit 14566) ->
+# Blessed Arcanite Barding (97183 -> Danitha Morr) -> The Divination Scryer
+# (97184: Azerothian Diamond 12800 and Pristine Black Diamond 18335) ->
+# Justice and Retribution (97185: Danitha's Satchel 276785 holds the
+# Divination Scryer and Blessed Arcanite Barding 18792; Death Knight
+# Darkreaver 14516 in Scholomance's Great Ossuary drops Charger's Lost Soul
+# 276784 -> Spirit of Retribution 276783 -> Darkreaver's Fallen Charger
+# 14568) -> Summon Forsaken Charger.
+# Places: npcs.json for trainers, Danitha Morr (Tirisfal Glades 22.0,44.7
+# live), Zayus (Orgrimmar 35.7,86.9), Ott (Hillsbrad Foothills 60.3,26.1),
+# Argent Quartermaster Hasana (Tirisfal Glades 83.2,68.2 live, The Bulwark),
+# Nathanos Blightcaller (Eastern Plaguelands 22.2,63.5 live) and the
+# Terrordale spirits; data/codex/entrances.json for Stratholme's main gate
+# (Eastern Plaguelands 26.6,10.6 live), Dire Maul West's portal (Feralas
+# 60.3,30.1) and Scholomance (Western Plaguelands 69.7,73.2).
+# Tendris Warpwood, the Ancient Equine Spirit, Darkreaver and his Fallen
+# Charger live inside their dungeons and have no outdoor spawns in data: their
+# goals point at the dungeon entrances.
+# Riding: Summon Forsaken Charger shares MountType 472 with Alliance Summon
+# Charger (Riding 0, 100% speed, no Journeyman Riding purchase required).
+# ASSUMED: The dungeon encounters (Stratholme crates, Tendris Warpwood and the
+# Ancient Equine Spirit in Dire Maul West, the Great Ossuary spirit waves and
+# Death Knight Darkreaver in Scholomance) work the same way as the Alliance
+# Paladin Charger chain. In-game check: first Forsaken runs at 60.
+
+# ---------------------------------------------------------------- Danitha Morr
+
+step A Worthy Endeavor
+  zone Undercity
+  tip At 60 Garen Largo in the Undercity sends you to Danitha Morr at Bandarion Keep (Alodan the Hopeful in Thunder Bluff and Breton Samuels at Bandarion Keep offer this hand-off too). The Summon Forsaken Charger chain is long: Stratholme, Dire Maul West and Scholomance with a group of five, 350 gold in donations, and materials worth several hundred more (6 Arcanite Bars, 40 Runecloth, 10 Arthas' Tears, two diamonds). Start saving early.
+  level 60
+  accept 97174 npc 260093             -- Garen Largo, Undercity
+
+step Danitha Morr
+  zone Tirisfal Glades
+  tip Bandarion Keep stands on the bluffs in western Tirisfal Glades, north-west of the Solliden Farmstead. Danitha Morr stands upstairs inside the keep.
+  turnin 97174                        -- Danitha Morr
+  accept 97175                        -- Due Sacrifice
+
+# ---------------------------------------------------------------- The Exorcism Censer
+
+step High Priest Zayus
+  zone Orgrimmar
+  tip High Priest Zayus stands in the Valley of Spirits in Orgrimmar. He hands over his censer for a donation of 150 gold, taken at the hand-in. Keep the censer.
+  money 150g
+  turnin 97175                        -- Zayus: 150 gold
+  accept 97177                        -- Acts of Mercy
+
+step Back to Danitha Morr
+  zone Tirisfal Glades
+  tip Danitha Morr blesses the censer into the Exorcism Censer for Terrordale.
+  turnin 97177                        -- Danitha Morr
+  accept 97176                        -- Exorcising Terrordale
+
+step Exorcising Terrordale
+  zone Eastern Plaguelands
+  tip Terrordale lies in the far north-west of the Eastern Plaguelands, west of the Stratholme gates. Stand inside a green glowing patch on the ground (a Terrordale Haunting Spirit; some are inside the ruined houses) when activating the Exorcism Censer: up to three Terrordale Spirits (level 59-60) rise and attack. Their Wailing Dead lowers all your stats by 30%: fight them one at a time and cast Turn Undead. The patches come back quickly; several paladins can work side by side.
+  use 18752 @14.5,25.5                -- Exorcism Censer, inside a green patch
+  kill 14564 quest 97176.1            -- Terrordale Spirits x25
+
+step Danitha Morr: Ott of Tarren Mill
+  zone Tirisfal Glades
+  tip Danitha Morr takes the censer back and sends you to Ott in Tarren Mill.
+  turnin 97176                        -- Danitha Morr
+  accept 97178                        -- Ott of Tarren Mill
+
+# ---------------------------------------------------------------- The Arcanite Barding
+
+step Ott
+  zone Hillsbrad Foothills
+  tip Ott works in Tarren Mill in northern Hillsbrad Foothills. He forges the Arcanite Barding from your materials and 150 gold.
+  turnin 97178                        -- Ott
+  accept 97179                        -- Collection of Goods
+
+step Ott's materials
+  zone Orgrimmar
+  tip Runecloth drops from humanoids of level 50 and up (Everlook's Bruisers, the Scarlet Crusade in the Plaguelands, the Dire Maul ogres). Arthas' Tears is a Plaguelands herb (Herbalism 220). An Arcanite Bar is an alchemist's transmute from a Thorium Bar and an Arcane Crystal, once every two days per alchemist: ask a guild alchemist early, or buy the bars. The Auction House sells all three.
+  collect 14047 quest 97179.3 @55.9,62.7 -- Runecloth x40: Orgrimmar Auction House
+  collect 8836 quest 97179.2          -- Arthas' Tears x10
+  collect 12360 quest 97179.4 @55.9,62.7 -- Arcanite Bars x6: an alchemist, or the Auction House
+
+step Stratholme Holy Water
+  zone Eastern Plaguelands
+  tip Stratholme is a dungeon for a group of five at 58-60, at the north end of the Eastern Plaguelands. Stratholme Supply Crates along the streets of both halves hold the Holy Water, one to three each; they come back after three minutes. Some crates let out a swarm of plagued rats or maggots: be ready. The main gate (the Scarlet half) needs no key.
+  goto 26.6,10.6 live "Stratholme"
+  collect 13180 quest 97179.1 @26.6,10.6 live -- Stratholme Supply Crates, inside
+
+step Ott: Arcanite Barding
+  zone Hillsbrad Foothills
+  tip Bring the materials and 150 gold, taken at the hand-in. Ott forges the Arcanite Barding for Danitha Morr.
+  money 150g
+  turnin 97179                        -- Ott: 150 gold
+  accept 97180                        -- Ott's Finest Work
+
+step Danitha Morr: An Offering of Vengeance
+  zone Tirisfal Glades
+  tip Danitha Morr inspects the Arcanite Barding and sends you to Nathanos Blightcaller and Dire Maul West to have it blessed.
+  turnin 97180                        -- Danitha Morr: Arcanite Barding
+  accept 97182                        -- An Offering of Vengeance
+
+# ---------------------------------------------------------------- The Ancient Equine Spirit
+
+step Enriched Manna Biscuits
+  zone Tirisfal Glades
+  tip The Argent Dawn quartermasters sell Enriched Manna Biscuits, five for 60 silver, once the Argent Dawn is Friendly with you: Argent Quartermaster Hasana at The Bulwark on the eastern edge of Tirisfal Glades, or Quartermaster Miranda Breechlock at Light's Hope Chapel. Scourgestones and the Plaguelands quests raise your standing.
+  buy 13724 x20 npc 10856             -- Enriched Manna Biscuits: Argent Quartermaster Hasana, The Bulwark
+
+step Nathanos Blightcaller
+  zone Eastern Plaguelands
+  tip Nathanos Blightcaller stands at the Marris Stead in western Eastern Plaguelands. He makes the Manna-Enriched Horse Feed from the 20 Enriched Manna Biscuits (buy them from Argent Quartermaster Hasana at The Bulwark if you haven't yet) and 50 gold, taken at the hand-in.
+  money 50g
+  accept 97186                        -- Nathanos Blightcaller
+  turnin 97186 reward 18775           -- Manna-Enriched Horse Feed
+
+step Dire Maul: Tendris Warpwood
+  zone Feralas
+  tip Dire Maul lies in central Feralas. From the gate at the foot of the ruins, walk up through the outer courtyards to the West wing's door at their north-west end; it needs a Crescent Key (from Pusillin in Dire Maul East) or a rogue's lockpicking. Tendris Warpwood (level 60 elite) stands at the far end of the West wing's first courtyard. Once attacked he calls every Ironbark Protector still alive in the courtyard: kill them first. His death frees the Ancient Equine Spirit: speak to it with the horse feed and the Arcanite Barding so it blesses the barding. A group of five at 60.
+  goto 60.3,30.1 "Dire Maul West's door"
+  kill 11489 @60.3,30.1               -- Tendris Warpwood, inside the West wing
+  turnin 97182 @60.3,30.1             -- Ancient Equine Spirit
+  accept 97183 @60.3,30.1             -- Blessed Arcanite Barding
+
+step Danitha Morr: The Divination Scryer
+  zone Tirisfal Glades
+  turnin 97183                        -- Danitha Morr
+  accept 97184                        -- The Divination Scryer
+
+# ---------------------------------------------------------------- Darkreaver
+
+step Two diamonds
+  zone Orgrimmar
+  tip An Azerothian Diamond comes from Thorium veins and obsidian, about one vein in a hundred; a Pristine Black Diamond drops rarely from elites of level 59 and up. The Auction House is the usual source of both.
+  collect 12800 quest 97184.1 @55.9,62.7 -- Azerothian Diamond: Orgrimmar Auction House
+  collect 18335 quest 97184.2 @55.9,62.7 -- Pristine Black Diamond: Orgrimmar Auction House
+
+step Danitha Morr: Justice and Retribution
+  zone Tirisfal Glades
+  tip Danitha Morr hands you Danitha's Satchel, which holds the Divination Scryer and the Blessed Arcanite Barding. Keep both.
+  turnin 97184                        -- Danitha Morr
+  accept 97185                        -- Justice and Retribution
+  use 276785 quest 97185.2 @22.0,44.7 live -- Danitha's Satchel
+  collect 18792 quest 97185.2 @22.0,44.7 live -- Blessed Arcanite Barding, from the satchel
+
+step The Great Ossuary
+  zone Western Plaguelands
+  tip Scholomance lies under Caer Darrow, the island town in the south-east of the Western Plaguelands; the door needs the Skeleton Key (The Key to Scholomance). Clear the Great Ossuary, Rattlegore's room in the basement, before triggering the Divination Scryer at its centre. Four waves of spirits come, each ending with an Aspect: paladins judge them with Seal of Wisdom, Justice, Righteousness and then Light, which stuns them. Death Knight Darkreaver (level 62 elite) comes after the last; he mind-controls players. Loot Charger's Lost Soul from him, redeem it inside the Ossuary into the Spirit of Retribution, and hand it with the Blessed Arcanite Barding to Darkreaver's Fallen Charger. If the group wipes, the gates lock and the scryer is gone: abandon the quest and take it again from Danitha Morr for a new satchel. A group of five at 60.
+  goto 69.7,73.2 "Scholomance"
+  collect 276784 @69.7,73.2           -- Charger's Lost Soul: Death Knight Darkreaver
+  use 276784 quest 97185.1 @69.7,73.2 -- Charger's Lost Soul, inside the Great Ossuary
+  collect 276783 quest 97185.1 @69.7,73.2 -- Spirit of Retribution
+  turnin 97185 @69.7,73.2             -- Darkreaver's Fallen Charger: Summon Forsaken Charger

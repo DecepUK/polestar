@@ -48,7 +48,7 @@
 //            m marks a mailbox; faction is A/H/AH, or empty when unknown/hostile.
 //            i: the instance key it lies in (Upper Blackrock Spire's Rookery Eggs), last.
 //   quest    level;minLevel;faction;races;classes;zone;startNpc;startObject;startItem;
-//            endNpc;endObject;pre;rewards;choices;preAny;<objective>...[;<rep>][;<xp>][;<skill>][;<parent>]
+//            endNpc;endObject;pre;rewards;choices;preAny;<objective>...[;<rep>][;<xp>][;<skill>][;<parent>][;<upper>...]
 //            objective = <k|i|o|e><id>,<count>,<text>[;p<map>,<x>,<y>,<f>]
 //              p: where the objective before it is done, for an event (its
 //                 area trigger); an older reader skips it (no objective kind is p)
@@ -62,12 +62,20 @@
 //                 reader skips it (no objective kind is w)
 //            rep = r<faction>,<standing>: the standing its rewards need (an older
 //                  reader skips it: no objective kind is r)
+//            G<faction>,<standing>[,<points>]: the threshold to take the quest.
 //            xp = x<xp>: its full XP reward (an older reader skips it too)
 //            skill = l<line>,<rank>: the profession it needs, the rank empty when
 //                  the data names none (#1913; not s, the talk objective: an older
 //                  reader skips l)
 //            parent = u<quest>: a child quest's parent, which must be in the log
 //                  for its giver to offer it (an older reader skips u too)
+//            upper = the upper-case fields (an older reader skips them: no objective
+//                  kind is upper case): K<c|p|d|r|g|v|e|y> the quest's kind (class,
+//                  profession, dungeon, raid, group-elite, pvp, event, repeatable;
+//                  none: solo); Z<AreaTable id>,<uiMap> where the quest log files it;
+//                  S established players were offered it on Forever; M<copper> the
+//                  money it pays; R<faction>,<value>,... the reputation it gives (R
+//                  alone: none; M and R absent: not known)
 //   instance kind;forever(1|empty);areaId;map;entrance(map,x,y,f[,a][,Amap,Ax,Ay]);levels;<boss>...
 //            a: approximate (the client's corpse point, not the way in)
 //            boss = name,ref,item,item...   ref = <npc> | o<object> (a chest boss), then
@@ -292,11 +300,32 @@ function encodeQuest(rec) {
 		return [field, `p${num(o.map)},${coord(o.x)},${coord(o.y)},${o.f || ''}`, ...tame, ...use, ...elites];
 	});
 	const rep = rec.repFaction && rec.repStanding ? [`r${num(rec.repFaction)},${num(rec.repStanding)}`] : [];
+	const gate = rec.acceptRep;
+	const acceptRep = gate ? [`G${num(gate.faction)},${num(gate.standing)}${gate.points ? `,${num(gate.points)}` : ''}`] : [];
 	const xp = rec.xp > 0 ? [`x${num(rec.xp)}`] : [];
 	const skill = rec.skill > 0 ? [`l${num(rec.skill)},${num(rec.skillLevel)}`] : [];
 	const parent = rec.parent > 0 ? [`u${num(rec.parent)}`] : [];
-	return [...head, ...objectives, ...rep, ...xp, ...skill, ...parent].join(';');
+	// Active-in-log prerequisites (PrevQuestID < 0, #6157): `A<id>,<id>...`.
+	const activePre = Array.isArray(rec.activePre) && rec.activePre.length ? [`A${list(rec.activePre)}`] : [];
+	// No recording has shown it on Forever yet: `n`, as the data build's encoder (forge-data codex/pack.rs) writes it.
+	const unseen = rec.unseen ? ['n'] : [];
+	// The upper-case fields, as the Rust packer (forge-data codex/pack.rs) writes them: K<kind code> (none for solo),
+	// Z<log area>,<log uiMap>, S (seen on Forever), M<copper>, R<faction>,<value>,... (absent: unknown).
+	const kind = QUEST_KIND[rec.kind] ? [`K${QUEST_KIND[rec.kind]}`] : [];
+	const log = rec.logArea > 0 ? [`Z${num(rec.logArea)},${num(rec.logZone)}`] : [];
+	const seen = rec.seen ? ['S'] : [];
+	const money = rec.money === null || rec.money === undefined ? [] : [`M${num(rec.money)}`];
+	const gives = Array.isArray(rec.rep) ? [`R${rec.rep.map((p) => `${num(p[0])},${num(p[1])}`).join(',')}`] : [];
+	// The item that calls its ender up wherever it is used: `E`, as the data build's encoder (forge-data codex/pack.rs) writes it.
+	const endItem = rec.endItem > 0 ? [`E${num(rec.endItem)}`] : [];
+	// Spell required to take it (`Q<spell>`) and spells that bar taking it (`X<spell>,<spell>...`, #5921).
+	const reqSpell = rec.reqSpell > 0 ? [`Q${num(rec.reqSpell)}`] : [];
+	const exclSpells = Array.isArray(rec.exclSpells) && rec.exclSpells.length ? [`X${list(rec.exclSpells)}`] : [];
+	return [...head, ...objectives, ...rep, ...acceptRep, ...xp, ...skill, ...parent, ...activePre, ...unseen, ...kind, ...log, ...seen, ...money, ...gives, ...endItem, ...reqSpell, ...exclSpells].join(';');
 }
+
+// A quest kind's pack code (Codex.lua QUEST_KIND); solo has none.
+const QUEST_KIND = { class: 'c', profession: 'p', dungeon: 'd', raid: 'r', 'group-elite': 'g', pvp: 'v', event: 'e', repeatable: 'y' };
 
 function encodeInstance(rec) {
 	const e = rec.entrance;

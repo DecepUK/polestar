@@ -15,6 +15,7 @@ return {
 	["Companion pets · Legacy"] = "Haustiere · Vermächtnis",
 	["Companion pets · Quests"] = "Haustiere · Quests",
 	["Companion pets · Vendors"] = "Haustiere · Händler",
+	["Feast of Winter Veil"] = "Winterhauchfest",
 	["Mounts · Drops"] = "Reittiere · Beute",
 	["Mounts · Legacy"] = "Reittiere · Vermächtnis",
 	["Mounts · Level 40"] = "Reittiere · Stufe 40",

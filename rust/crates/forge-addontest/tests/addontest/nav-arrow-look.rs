@@ -288,18 +288,24 @@ fn the_preview_paints_its_own_dials_with_the_arrows_code_never_the_live_arrow_an
 	assert_eq!(out["shownAgain"], json!([true, false, 0.9]));
 	assert_eq!(out["noPulse"], Value::Null, "nothing animates without the pulse");
 	assert_eq!(out["page"], json!({ "key": "arrow", "order": 22, "group": "look" }));
-	assert!(out["controls"].as_i64().unwrap() >= 33, "a full page: {}", out["controls"]);
+	assert!(out["controls"].as_i64().unwrap() >= 35, "a full page: {}", out["controls"]);
 	assert_eq!(out.get("missing"), None, "every control has search words and help (its tooltip)");
 	assert_eq!(out.get("unformatted"), None, "every slider says its value in its unit (percent, yards, px)");
 	assert_eq!(out.get("long"), None, "labels are 1-3 words");
 	assert!(out["infos"].as_i64().unwrap() <= 2, "at most two (i) marks");
 	assert_eq!(out.get("crowded"), None, "at most one switch and one swatch beside a control");
 	assert_eq!(out.get("thin"), None, "no one-row sections");
-	assert_eq!(out["sections"], json!(["Look/Arrow [nav.arrow]", "Look/Arrival", "Look/Visibility", "Text/Text"]), "the arrow, its arrival and when it shows, then its text in one card");
+	assert_eq!(
+		out["sections"],
+		json!(["Look/Arrow [nav.arrow]", "Look/Arrival", "Look/Visibility", "Text/Text", "Dedicated theme/Theme"]),
+		"the arrow, its arrival and when it shows, its text in one card, then its own theme"
+	);
 	let keys = out["keys"].as_str().unwrap();
 	for k in [
 		"nav.arrow",
 		"nav.arrowStyle",
+		"nav.arrowTheme",
+		"nav.arrowScheme",
 		"nav.arrowScale",
 		"nav.arrowAlpha",
 		"nav.arrowColor",
@@ -335,42 +341,6 @@ fn the_preview_paints_its_own_dials_with_the_arrows_code_never_the_live_arrow_an
 	}
 }
 
-// Essentials, a band: Nav's own dial three times at its real size, the states its settings change, a label under
-// each: on its way, closing in (in the near colour) and in combat (at the combat opacity); 20 + the dial + its
-// labels' 25 + 20 tall, centred, nothing running.
-#[test]
-fn the_essentials_band_shows_the_dial_on_its_way_closing_in_and_in_combat() {
-	let out = run(r#"
-		local P = N.ArrowEssentialsPreview(UIParent)
-		P:Show()
-		local h = P:Layout(900)
-		local D = P.Dials
-		local t = Polestar.UI.Preview.TrueScale(P)
-		local function label(c) return c.label:GetText() end
-		local out = { height = h, dial = A.HEIGHT, labels = { label(D[1]), label(D[2]), label(D[3]) },
-			scale = math.abs(D[1].holder:GetScale() - t) < 1e-6, alpha = { D[1].holder:GetAlpha(), D[3].holder:GetAlpha() },
-			near = rgba(D[2].dial.sheet) ~= nil, updates = P:GetScript("OnUpdate") == nil }
-		Polestar.Set("nav.arrowCombatAlpha", 0.4)
-		out.fight = math.floor(D[3].holder:GetAlpha() * 100 + 0.5)
-		-- Centred across the band: the three dials and their two gaps.
-		local _, _, _, x = D[1].holder:GetPoint(1)
-		local g = D[1].holder:GetScale()
-		out.centred = math.abs(x * g * 2 + 3 * A.WIDTH * g + 2 * Polestar.UI.Preview.STATE_GAP - 900) <= 2
-		-- Bigger: on a band wide enough for the three, at the arrow's own scale.
-		Polestar.Set("nav.arrowScale", 1.5)
-		P:Layout(1600)
-		out.bigger = math.abs(D[1].holder:GetScale() - 1.5 * t) < 1e-6
-		emit(out)"#);
-	assert_eq!(out["height"].as_f64().unwrap(), 20.0 + out["dial"].as_f64().unwrap() + 25.0 + 20.0, "{out}");
-	assert_eq!(out["labels"], json!(["On its way", "Closing in", "In combat"]));
-	assert_eq!(out["scale"], true, "at its real size");
-	assert_eq!(out["alpha"], json!([1, 1]));
-	assert_eq!(out["fight"], 40, "In combat at the combat opacity");
-	assert_eq!(out["bigger"], true);
-	assert_eq!(out["centred"], true, "{out}");
-	assert_eq!(out["updates"], true);
-}
-
 // #2588 (Logan, 0.4.0): with Backing on, a long label ran past the dark plate: the plate was as wide as the frame
 // (200), the label wraps at nav.arrowLabelWidth (300 by default). The plate now reaches past the frame's sides as far
 // as the widest line it backs, with a margin, and back to the frame's width for a short one.
@@ -404,4 +374,167 @@ fn the_backing_plate_is_as_wide_as_the_widest_line_it_backs_2588() {
 	assert_eq!(out["long"]["right"].as_f64().unwrap(), left, "both sides alike");
 	assert_eq!(out["short"], json!({ "left": 0, "right": 0 }), "a short label: the frame's width");
 	assert_eq!(-out["above"]["left"].as_f64().unwrap(), left, "the same over the dial");
+}
+
+// #5223: the 3D arrow drawn larger on screen than its sheet's cells (1440p, a big arrow scale) takes the sheets at
+// twice the size, and the small ones again when it is drawn small; it keeps its heading, frame and tint through the
+// swap, and the other styles never load the big sheets.
+#[test]
+fn the_3d_arrow_takes_the_sharp_sheets_when_drawn_large_on_screen_5223() {
+	let out = run(r#"
+		local screenH = 768
+		function GetPhysicalScreenSize() return screenH * 16 / 9, screenH end
+		Polestar.Set("nav.arrowStyle", "3d")
+		target(0, 300)
+		stub.advance(1)
+		local function state()
+			return { body = tostring(A.sheet:GetTexture()):match("[^\\]+$"), spec = tostring(A.sheetSpec:GetTexture()):match("[^\\]+$"),
+				frame = A.GetFrame() or false, coords = { A.sheet:GetTexCoord() }, tint = rgba(A.sheet), angle = A.GetAngle() }
+		end
+		local out = { small = state() }
+		screenH = 1440
+		stub.fire("DISPLAY_SIZE_CHANGED")
+		out.qhd = state()
+		screenH = 768
+		stub.fire("UI_SCALE_CHANGED")
+		out.back = state()
+		Polestar.Set("nav.arrowScale", 2)
+		out.scaled = state()
+		Polestar.Set("nav.arrowStyle", "halo")
+		out.halo = state()
+		emit(out)"#);
+	assert_eq!((&out["small"]["body"], &out["small"]["spec"]), (&json!("arrow3d"), &json!("arrow3d-spec")), "{out}");
+	assert_eq!((&out["qhd"]["body"], &out["qhd"]["spec"]), (&json!("arrow3d-hd"), &json!("arrow3d-hd-spec")), "1440p: {out}");
+	assert_eq!((&out["qhd"]["frame"], &out["qhd"]["coords"]), (&out["small"]["frame"], &out["small"]["coords"]), "the same frame on the big sheet: {out}");
+	assert_eq!(out["qhd"]["tint"], out["small"]["tint"], "{out}");
+	assert_eq!(out["qhd"]["angle"], out["small"]["angle"], "{out}");
+	assert_eq!(out["back"]["body"], "arrow3d", "drawn small again: {out}");
+	assert_eq!(out["scaled"]["body"], "arrow3d-hd", "arrow scale 2: {out}");
+	assert_eq!(out["halo"]["body"], "arrow3d", "another style: {out}");
+}
+
+// #5248: with its combat opacity at 0 the arrow is gone in a fight, and so is its mouse: a panicked click goes through
+// it (no next spot, drag or tooltip), the tooltip and the move wash it showed go with it, and it takes the mouse
+// again after the fight. Any other combat opacity leaves the mouse on.
+#[test]
+fn an_arrow_faded_out_in_combat_lets_the_mouse_through_and_takes_it_back_after() {
+	let out = run(r#"
+		local out = {}
+		target(0, 300)
+		stub.advance(0.5)
+		local function hover() A.frame:GetScript("OnEnter")(A.frame) end
+		local function state()
+			return { alpha = A.frame:GetAlpha(), mouse = A.frame:IsMouseEnabled(), mover = A.mover:IsShown(),
+				tip = GameTooltip:IsShown() and GameTooltip:GetOwner() == A.frame }
+		end
+		local function fight(alpha)
+			Polestar.Set("nav.arrowCombatAlpha", alpha)
+			hover()
+			stub.inCombat = true
+			stub.fire("PLAYER_REGEN_DISABLED")
+			local during = state()
+			stub.inCombat = false
+			stub.fire("PLAYER_REGEN_ENABLED")
+			A.frame:GetScript("OnLeave")(A.frame)
+			return { during = during, after = state() }
+		end
+		out.hidden = fight(0)
+		out.faint = fight(0.5)
+		-- Already in a fight when the opacity is turned down to 0, and up again.
+		stub.inCombat = true
+		stub.fire("PLAYER_REGEN_DISABLED")
+		Polestar.Set("nav.arrowCombatAlpha", 0)
+		out.setInFight = A.frame:IsMouseEnabled()
+		Polestar.Set("nav.arrowCombatAlpha", 1)
+		out.backInFight = A.frame:IsMouseEnabled()
+		stub.inCombat = false
+		stub.fire("PLAYER_REGEN_ENABLED")
+		emit(out)"#);
+	assert_eq!(out["hidden"]["during"], json!({ "alpha": 0, "mouse": false, "mover": false, "tip": false }), "faded out: no mouse, no tooltip, no wash");
+	assert_eq!(out["hidden"]["after"]["mouse"], json!(true), "after the fight the arrow takes the mouse again");
+	assert_eq!(out["hidden"]["after"]["alpha"], json!(1));
+	assert_eq!(out["faint"]["during"]["mouse"], json!(true), "a faint arrow in combat still takes the mouse");
+	assert_eq!(out["faint"]["during"]["tip"], json!(true), "and keeps its tooltip");
+	assert_eq!((out["setInFight"].clone(), out["backInFight"].clone()), (json!(false), json!(true)), "the setting changed mid-fight applies at once");
+}
+
+// #5248: a move of the arrow under way when the fight fades it out ends there, its spot saved (it does not follow the
+// pointer unseen); a move of another window goes on. The arrow takes the mouse again after the fight.
+#[test]
+fn a_drag_of_the_arrow_ends_with_its_spot_saved_when_combat_fades_it_out() {
+	let out = run(r#"
+		local out = {}
+		target(0, 300)
+		stub.advance(0.5)
+		Polestar.Set("nav.arrowCombatAlpha", 0)
+		A.frame:ClearAllPoints()
+		A.frame:SetPoint("CENTER", UIParent, "CENTER", 120, -40)
+		-- Another window, dragged the same way, its move under way at the same time is not the arrow's.
+		local other = CreateFrame("Frame", nil, UIParent)
+		other:SetSize(100, 100)
+		other:SetMovable(true)
+		other:SetPoint("CENTER")
+		stub.cursor = { 900, 500 }
+		out.start = { x = A.frame:GetLeft(), y = A.frame:GetTop() }
+		stub.RunScript(A.frame, "OnMouseDown", "LeftButton")
+		stub.cursor = { 930, 480 }
+		stub.advance(0.05)
+		-- Where the move has taken it (the stub draws no anchors: its point, as the drag set it).
+		local function spot(f) local p, _, rp, x, y = f:GetPoint(1); return { point = p, relPoint = rp, x = x, y = y } end
+		local moved = spot(A.frame)
+		stub.inCombat = true
+		stub.fire("PLAYER_REGEN_DISABLED")
+		out.saved = Polestar.Get("nav.arrowPos")
+		out.want = moved
+		stub.cursor = { 1000, 400 }
+		stub.advance(0.05)
+		out.stays = spot(A.frame).x == moved.x and spot(A.frame).y == moved.y
+		out.travel = { moved.x - out.start.x, moved.y - out.start.y }
+		-- In the fight, a move of another window is not cut short by the arrow.
+		Polestar.DragWindow(other, other)
+		stub.cursor = { 500, 500 }
+		stub.RunScript(other, "OnMouseDown", "LeftButton")
+		local oLeft = other:GetLeft()
+		Polestar.Set("nav.arrowCombatAlpha", 0.5)
+		Polestar.Set("nav.arrowCombatAlpha", 0)
+		stub.cursor = { 540, 500 }
+		stub.advance(0.05)
+		out.otherMoves = spot(other).x - oLeft
+		stub.RunScript(other, "OnMouseUp", "LeftButton")
+		stub.inCombat = false
+		stub.fire("PLAYER_REGEN_ENABLED")
+		out.mouseAfter = A.frame:IsMouseEnabled()
+		emit(out)"#);
+	assert_eq!(out["saved"], out["want"], "the move ends where the arrow stood, and that spot is saved");
+	assert_eq!(out["travel"], json!([30, -20]), "the move had followed the pointer up to the fight");
+	assert_eq!(out["stays"], json!(true), "the faded arrow no longer follows the pointer");
+	assert_eq!(out["otherMoves"], json!(40), "another window's move goes on");
+	assert_eq!(out["mouseAfter"], json!(true));
+}
+
+// A reload in a fight with the combat opacity at 0: the arrow comes up faded out and letting the mouse through, and
+// takes it when the fight ends.
+#[test]
+fn an_arrow_loaded_in_combat_with_its_combat_opacity_at_0_lets_the_mouse_through() {
+	let page = forge_addontest::run::addons_dir().join("Polestar_Options/Nav/ArrowOptions.lua").to_string_lossy().into_owned();
+	let out = emitted(&RunAddon {
+		stubs: vec!["stub_nav.lua"],
+		before: "stub.inCombat = true".into(),
+		addons: vec![Addon::files("Polestar", &["Core/Init.lua", "Theme/Theme.xml", "Nav/Nav.xml", "../Polestar_Options/UI/Preview.lua", &page])],
+		saved: vec![("Polestar".into(), "PolestarDB = { schema = 1, settings = { nav = { arrowCombatAlpha = 0, navRouting = false } } }".into())],
+		login: true,
+		script: format!(
+			"{PRELUDE}{}",
+			r#"
+		target(0, 300)
+		stub.advance(0.5)
+		local during = { A.frame:IsShown(), A.frame:GetAlpha(), A.frame:IsMouseEnabled() }
+		stub.inCombat = false
+		stub.fire("PLAYER_REGEN_ENABLED")
+		emit({ during = during, after = { A.frame:GetAlpha(), A.frame:IsMouseEnabled() } })"#
+		),
+	})
+	.remove(0);
+	assert_eq!(out["during"], json!([true, 0, false]), "shown but faded out, the mouse let through");
+	assert_eq!(out["after"], json!([1, true]));
 }

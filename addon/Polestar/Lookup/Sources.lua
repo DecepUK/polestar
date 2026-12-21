@@ -63,6 +63,9 @@ local SEP = " \194\183 " -- " · "
 local DEFAULT_DROP_CHANCE = 10 -- percent, when the source gives none
 local DEFAULT_OBJECT_CHANCE = 50
 local RARE_RESPAWN = 1800
+-- A creature's respawn, about: a drop from few spawns waits on it (#5242: the five Witherbark Trolls of a camp
+-- against the village's dozens), each kill at least NPC_RESPAWN / spawns.
+local NPC_RESPAWN = 300
 local DUNGEON_RUN, RAID_RUN = 2400, 7200
 local OBJECT_SEARCH = 120
 local LIMITED_RESTOCK = 600
@@ -121,8 +124,9 @@ end
 Lookup.PlayerInfo = playerInfo
 
 local function sideOK(code, p)
-	if not code or code == "AH" or not p.code then return true end
-	return code:find(p.code, 1, true) ~= nil
+	if not code or code == "AH" then return true end
+	local side = p and (p.code or (p.faction == "Alliance" and "A" or p.faction == "Horde" and "H" or nil))
+	return side ~= nil and code:find(side, 1, true) ~= nil
 end
 
 local function sideText(code)
@@ -253,22 +257,121 @@ local function liveTwin(spawns, s)
 	return s
 end
 
+-- A route estimate (ns.TravelCost) is a whole route plan, a few milliseconds
+-- each. nearest() plans only the NEAREST_PLANS spawns closest in a straight
+-- line, and no more than FRAME_PLANS in one frame over all its calls; past
+-- that, the straight line's time (ns.DirectTravelCost, as the item tooltip
+-- ranks). It planned every spawn of every dropper: a few droppers with dozens
+-- of spawns each were seconds in one frame, "script ran too long" (#5770).
+local NEAREST_PLANS, OTHER_PLANS, FRAME_PLANS = 3, 3, 30
+local planFrame, framePlans = nil, 0
+
+local function measure(from, to, direct)
+	if direct then return travel(from, to, true) end
+	local now = GetTime and GetTime() or 0
+	if planFrame ~= now then planFrame, framePlans = now, 0 end
+	if framePlans >= FRAME_PLANS then return travel(from, to, true) end
+	framePlans = framePlans + 1
+	return travel(from, to)
+end
+
+-- The NEAREST_PLANS placed spawns closest to `from` in a straight line on
+-- `from`'s continent (closest first), plus up to OTHER_PLANS spawns from
+-- distinct maps on other continents so fast boats/portals/hearthstones across
+-- continents are still priced, into `closest` -> how many. When `from` can't
+-- be placed, the first NEAREST_PLANS placed spawns. Only nearest() fills it,
+-- and nothing it calls looks a spawn up.
+local closest, closestD = {}, {}
+local other, otherMaps, otherMapList = {}, {}, {}
+local function closestSpawns(spawns, from)
+	local toWorld = ns.Compat.MapToWorld
+	local fc, fx, fy = toWorld(from.map, from.x, from.y, from.f)
+	local n, on, om = 0, 0, 0
+	for i = 1, #spawns do
+		local s = spawns[i]
+		if s.map and s.x and s.y then
+			if not fc then
+				if n < NEAREST_PLANS then
+					n = n + 1
+					closest[n] = s
+				end
+			else
+				local c, x, y = toWorld(s.map, s.x, s.y, s.f)
+				if c == fc then
+					local d = (x - fx) ^ 2 + (y - fy) ^ 2
+					if n < NEAREST_PLANS or d < closestD[n] then
+						if n < NEAREST_PLANS then n = n + 1 end
+						local j = n
+						while j > 1 and closestD[j - 1] > d do
+							closest[j], closestD[j] = closest[j - 1], closestD[j - 1]
+							j = j - 1
+						end
+						closest[j], closestD[j] = s, d
+					end
+				elseif c and on < OTHER_PLANS and not otherMaps[s.map] then
+					on = on + 1
+					other[on] = s
+					otherMaps[s.map] = true
+					om = om + 1
+					otherMapList[om] = s.map
+				end
+			end
+		end
+	end
+	for i = 1, om do
+		otherMaps[otherMapList[i]] = nil
+		otherMapList[i] = nil
+	end
+	for i = 1, on do
+		n = n + 1
+		closest[n] = other[i]
+		other[i] = nil
+	end
+	return n
+end
+
 -- The spawn the player reaches soonest -> spawn, travel | nil. Without a
--- player position (instances, loading) the first spawn, travel nil.
+-- player position (instances, loading) the first spawn, travel nil. With
+-- `direct` every spawn by the straight line (computing `from` once); else the
+-- few closest on this continent plus cross-continent map representatives, by
+-- route (above).
 local function nearest(spawns, from, direct)
 	if type(spawns) ~= "table" or #spawns == 0 then return nil end
 	if not from then return liveTwin(spawns, spawns[1]), nil end
 	local best, bestT
-	for i = 1, #spawns do
-		local s = spawns[i]
-		if s.map and s.x and s.y then
-			local t = travel(from, s, direct)
+	if direct then
+		if ns.DirectTravelCost then
+			local toWorld = ns.Compat.MapToWorld
+			local fc, fx, fy = toWorld(from.map, from.x, from.y, from.f)
+			if fc then
+				local bestD, otherS
+				for i = 1, #spawns do
+					local s = spawns[i]
+					if s.map and s.x and s.y then
+						local c, x, y = toWorld(s.map, s.x, s.y, s.f)
+						if c == fc then
+							local d = (x - fx) ^ 2 + (y - fy) ^ 2
+							if not bestD or d < bestD then best, bestD = s, d end
+						elseif c and not otherS then
+							otherS = s
+						end
+					end
+				end
+				best = best or otherS
+				if best then bestT = travel(from, best, true) end
+			end
+		end
+	else
+		for i = 1, closestSpawns(spawns, from) do
+			local s = closest[i]
+			closest[i] = nil
+			local t = measure(from, s)
 			if t and (not bestT or t < bestT) then best, bestT = s, t end
 		end
 	end
 	if not best then return liveTwin(spawns, spawns[1]), nil end
 	local twin = liveTwin(spawns, best)
-	if twin ~= best then return twin, travel(from, twin, direct) or bestT end
+	if twin ~= best then return twin, measure(from, twin, direct) or bestT end
 	return best, bestT
 end
 Lookup.Nearest = nearest
@@ -320,6 +423,49 @@ local function questEnd(ends, from, p, direct)
 end
 Lookup.QuestEnd = questEnd
 Lookup.SideOK = sideOK
+
+-- Entrance point for an NPC or object inside an instance when it has no outdoor
+-- spawns (#6402), using its wing's door where the instance has one per wing (#5460).
+local function instanceEntrance(rec, from, direct, key)
+	local C = Codex()
+	local instKey = key or (rec and rec.instance)
+	local inst = instKey and C.Instance(instKey)
+	if not inst then return nil end
+	local D = ns.Dungeons
+	local e = (rec and rec.wing and D and D.EntranceFor and D.EntranceFor(inst.key, rec.wing)) or inst.entrance
+	if not e then return nil end
+	return inst, e, measure(from, e, direct)
+end
+
+-- Like questEnd, but falls back to the instance entrance when a quest giver or
+-- ender stands inside a dungeon or raid with no outdoor spawns (Lookup rows and
+-- subtitles only; Lookup.QuestEnd stays outdoor-only for Dungeons/Pickup and
+-- Dungeons/Handin).
+local function questEndOrInstance(ends, from, p, direct)
+	local hit = questEnd(ends, from, p, direct)
+	if hit or type(ends) ~= "table" then return hit end
+	local C = Codex()
+	p = p or playerInfo()
+	local best, other
+	for _, id in ipairs(ends.npc or {}) do
+		local npc = C.Npc(id)
+		local inst, e, t = instanceEntrance(npc, from, direct)
+		if npc and e then
+			local c = { npc = npc.id, name = npc.name, spawn = e, travel = t, instance = inst.key, instanceName = inst.name }
+			if sideOK(npc.faction, p) then best = closer(best, c) else c.faction = npc.faction; other = closer(other, c) end
+		end
+	end
+	for _, id in ipairs(ends.object or {}) do
+		local obj = C.Object(id)
+		local inst, e, t = instanceEntrance(obj, from, direct)
+		if obj and e then
+			best = closer(best, { object = obj.id, name = obj.name, spawn = e, travel = t, instance = inst.key, instanceName = inst.name })
+		end
+	end
+	if best then return best end
+	if other then other.hostile = true end
+	return other
+end
 
 -- Walkers: an NPC who walks about (docs/GUIDE_FORMAT.md, "Spawn areas", walkers),
 -- read from the Codex's spawns, as the game has no movement data: two or
@@ -401,9 +547,13 @@ local function newRow(src, kind)
 	return { type = kind, src = src, available = true, guideable = false, effort = 0 }
 end
 
+-- The row stands where the spawn (or door, inn, flight master) is, height
+-- included when the data has one: without it a guide built from the row can't
+-- tell a vendor in Undercity from the Ruins of Lordaeron over him, and the walk
+-- takes the surface.
 local function place(r, spawn, travel)
 	if not spawn then return end
-	r.map, r.x, r.y, r.f = spawn.map, spawn.x, spawn.y, spawn.f
+	r.map, r.x, r.y, r.f, r.z = spawn.map, spawn.x, spawn.y, spawn.f, spawn.z
 	r.zone = zoneName(spawn.map)
 	r.travel = travel
 end
@@ -472,10 +622,35 @@ local function missingProfession(q)
 	return line, need
 end
 
+local function hasSpell(id)
+	local C = ns.Compat
+	return C.IsSpellKnown(id) or (C.IsPlayerSpell and C.IsPlayerSpell(id) == true)
+end
+
+local function spellName(id)
+	local N = ns.Names
+	if N and N.Spell then
+		local name = N.Spell(id)
+		if name then return name end
+	end
+	local Codex = ns.Codex
+	if Codex and Codex.IsLoaded() then
+		local name = Codex.Name("spell", id)
+		if name then return name end
+	end
+	local C = ns.Compat
+	if C and C.SpellName then
+		local name = C.SpellName(id)
+		if name then return name end
+	end
+	return nil
+end
+
 -- Quest availability for this character: why, text | nil. A race or class
 -- lock says who it is for ("Warlock only", Lookup.QuestForText, #1730); a
 -- profession it has not learned or not to the rank, which one and the rank
--- when the data names it ("Requires Alchemy", "Requires Blacksmithing 250").
+-- when the data names it ("Requires Alchemy", "Requires Blacksmithing 250");
+-- a required or competing specialization spell blocks it too (#5921).
 local function questBlock(q, p)
 	local side = questSide(q)
 	if side and not sideOK(side, p) then return "faction", sideText(side) end
@@ -490,8 +665,33 @@ local function questBlock(q, p)
 		if need and need > 1 then text = text .. " " .. need end
 		return "profession", text
 	end
+	local C = ns.Compat
+	local spellOK = q.id and C.Supports and C.Supports("spell")
+	local profQuest = type(q.skill) == "number" and q.skill > 0
+	local spellReason = profQuest and "profession" or "spell"
+	if spellOK and type(q.reqSpell) == "number" and q.reqSpell > 0 and not hasSpell(q.reqSpell) then
+		local name = spellName(q.reqSpell)
+		return spellReason, L["Requires"] .. " " .. (name or (L["Spell"] .. " " .. q.reqSpell))
+	end
+	if spellOK and type(q.exclSpells) == "table" then
+		for _, id in ipairs(q.exclSpells) do
+			if hasSpell(id) then return spellReason, L["Not offered"] end
+		end
+	end
 	if q.minLevel and q.minLevel > p.level then return "level", levelText(q.minLevel) end
-	if ns.Compat.IsQuestCompleted(q.id) then return "done", L["Already done"] end
+	if C.IsQuestCompleted(q.id) then return "done", L["Already done"] end
+	-- Active-in-log prerequisites (PrevQuestID < 0, #6157): once completed the dependent quest is
+	-- no longer offered; while not yet held, inherit its minLevel.
+	if type(q.activePre) == "table" and not C.IsOnQuest(q.id) then
+		local X = Codex()
+		for _, aid in ipairs(q.activePre) do
+			if C.IsQuestCompleted(aid) then return "closed", L["No longer offered"] end
+			if not C.IsOnQuest(aid) and X and X.Quest then
+				local ar = X.Quest(aid)
+				if ar and ar.minLevel and ar.minLevel > p.level then return "level", levelText(ar.minLevel) end
+			end
+		end
+	end
 	return nil
 end
 Lookup.QuestBlock = questBlock
@@ -538,9 +738,15 @@ local builders = {}
 builders.vendor = function(src, p, from, direct)
 	local r = newRow(src, "vendor")
 	local npc, s, t = npcSpawn(src.npc, from, direct)
+	local inst
+	if npc and not s and npc.instance then
+		inst, s, t = instanceEntrance(npc, from, direct)
+		if inst then r.instance = inst.key end
+	end
 	r.label = npc and npc.name or L["Vendor"]
 	place(r, s, t)
-	r.detail = detail(L["Vendor"], r.zone)
+	if inst and s then r.z = s.z end
+	r.detail = detail(L["Vendor"], (inst and inst.name) or r.zone)
 	r.price = src.cost
 	if src.limited then r.effort = LIMITED_RESTOCK end
 	if npc and not sideOK(npc.faction, p) then block(r, "faction", sideText(npc.faction)) end
@@ -552,9 +758,15 @@ end
 builders.gift = function(src, p, from, direct)
 	local r = newRow(src, "gift")
 	local npc, s, t = npcSpawn(src.npc, from, direct)
+	local inst
+	if npc and not s and npc.instance then
+		inst, s, t = instanceEntrance(npc, from, direct)
+		if inst then r.instance = inst.key end
+	end
 	r.label = npc and npc.name or L["Given by an NPC"]
 	place(r, s, t)
-	r.detail = detail(L["Given by an NPC"], r.zone)
+	if inst and s then r.z = s.z end
+	r.detail = detail(L["Given by an NPC"], (inst and inst.name) or r.zone)
 	if npc and not sideOK(npc.faction, p) then block(r, "faction", sideText(npc.faction)) end
 	r.guideable = npc ~= nil and located(r)
 	return r
@@ -573,10 +785,13 @@ builders.drop = function(src, p, from, direct)
 	if chance > 100 then chance = 100 end
 	local kills = 100 / chance
 	if inst then
-		if inst.entrance then
-			local t = travel(from, inst.entrance, direct)
-			place(r, inst.entrance, t)
-			r.z = inst.entrance.z
+		-- The door of the dropper's wing where the instance has one per wing (Dire Maul's, #5460).
+		local D = ns.Dungeons
+		local e = npc and npc.wing and D and D.EntranceFor and D.EntranceFor(inst.key, npc.wing, true) or inst.entrance
+		if e then
+			local t = measure(from, e, direct)
+			place(r, e, t)
+			r.z = e.z
 		end
 		r.instance = inst.key
 		r.detail = detail(L["Drop"], inst.name)
@@ -591,6 +806,7 @@ builders.drop = function(src, p, from, direct)
 		r.detail = detail(L["Drop"], r.zone)
 		local per = killSeconds(npc and npc.level, p.level, npc and npc.elite)
 		if npc and npc.rare then per = per + RARE_RESPAWN end
+		if npc and npc.spawnCount and npc.spawnCount > 0 and NPC_RESPAWN / npc.spawnCount > per then per = NPC_RESPAWN / npc.spawnCount end
 		r.effort = kills * per
 		r.guideable = npc ~= nil and located(r)
 	end
@@ -603,9 +819,15 @@ end
 builders.object = function(src, p, from, direct)
 	local r = newRow(src, "object")
 	local obj, s, t = objectSpawn(src.object, from, direct)
+	local inst
+	if obj and not s and (src.instance or obj.instance) then
+		inst, s, t = instanceEntrance(obj, from, direct, src.instance)
+		if inst then r.instance = inst.key end
+	end
 	r.label = obj and obj.name or L["Object"]
 	place(r, s, t)
-	r.detail = detail(obj and obj.treasure and L["Treasure"] or L["Object"], r.zone)
+	if inst and s then r.z = s.z end
+	r.detail = detail(obj and obj.treasure and L["Treasure"] or L["Object"], (inst and inst.name) or r.zone)
 	r.chance = src.chance
 	local chance = src.chance
 	if not chance or chance <= 0 then chance = DEFAULT_OBJECT_CHANCE end
@@ -624,17 +846,22 @@ builders.quest = function(src, p, from, direct)
 		r.detail = L["Quest"]
 		return r
 	end
-	local giver = questEnd(q.start, from, p, direct)
-	local finish = questEnd(q["end"], nil, p, direct)
-	if giver then place(r, giver.spawn, giver.travel) end
-	r.detail = detail(src.choice and L["Quest reward choice"] or L["Quest reward"], r.zone)
+	local giver = questEndOrInstance(q.start, from, p, direct)
+	local finish = questEndOrInstance(q["end"], nil, p, direct)
+	if giver then
+		place(r, giver.spawn, giver.travel)
+		if giver.spawn and giver.instance then r.z = giver.spawn.z end
+		if giver.instance then r.instance = giver.instance end
+	end
+	r.detail = detail(src.choice and L["Quest reward choice"] or L["Quest reward"], (giver and giver.instanceName) or r.zone)
 	r.effort = questEffort(q, p)
 	local why, text = questBlock(q, p)
 	if why then block(r, why, text) end
 	if giver and giver.hostile then block(r, "faction", sideText(giver.faction)) end
+	if finish and finish.hostile then block(r, "faction", sideText(finish.faction)) end
 	if q.repFaction and q.repStanding then repGate(r, q.repFaction, q.repStanding) end
 	local startsFromItem = q.start and q.start.item and #q.start.item > 0
-	r.guideable = (giver ~= nil or startsFromItem) and finish ~= nil
+	r.guideable = (giver ~= nil or startsFromItem) and finish ~= nil and not finish.hostile and not (giver and giver.hostile)
 	return r
 end
 
@@ -733,7 +960,7 @@ builders.craft = function(src, p, from, direct)
 		end
 		r.recipe, r.recipeRow = bestId, bestRow
 		if bestRow then
-			r.map, r.x, r.y, r.f, r.zone, r.travel = bestRow.map, bestRow.x, bestRow.y, bestRow.f, bestRow.zone, bestRow.travel
+			r.map, r.x, r.y, r.f, r.z, r.zone, r.travel = bestRow.map, bestRow.x, bestRow.y, bestRow.f, bestRow.z, bestRow.zone, bestRow.travel
 			r.effort = r.effort + (bestRow.effort or 0)
 			r.detail = detail(L["Crafted"], r.zone)
 		end
@@ -925,7 +1152,7 @@ local function itemSources(id, p, from, direct)
 					if #step.goals > 1 or not ns.Compat.IsOnQuest(goal.quest) then
 						required = step.title
 						r.effort = r.effort + QUEST_BASE
-						if located(goal) then r.effort = r.effort + (travel(here, goal, direct) or 0) end
+						if located(goal) then r.effort = r.effort + (measure(here, goal, direct) or 0) end
 						here = step.goals[#step.goals] or here
 					end
 				end
@@ -947,62 +1174,127 @@ local function itemSources(id, p, from, direct)
 	return list, item
 end
 
+-- Codex side and service roles are the same approximation used for spawn
+-- level gates; an unknown player side must not label a faction NPC hostile.
+function Lookup.HostileNpc(entity, p)
+	if entity.faction then return p.code ~= nil and not sideOK(entity.faction, p) end
+	for _, role in ipairs(entity.roles or {}) do
+		if role ~= "rare" then return false end
+	end
+	return true
+end
+
+-- An NPC, rare, object or treasure with many spawns: route only the
+-- ROUTED_VENDORS nearest on this continent plus up to OTHER_PLANS distinct
+-- other-continent maps (as routedVendors does for sellers), leaving distant
+-- spawns at straight-line time and respecting FRAME_PLANS via measure().
+local function routedSpawns(spawns, from, direct)
+	if direct or not from or #spawns <= ROUTED_VENDORS then return nil end
+	local toWorld = ns.Compat.MapToWorld
+	local fc, fx, fy = toWorld(from.map, from.x, from.y, from.f)
+	if not fc then return nil end
+	local near, nearD, n = {}, {}, 0
+	local keep, otherM, on = {}, {}, 0
+	for i = 1, #spawns do
+		local s = spawns[i]
+		if s.map and s.x and s.y then
+			local c, x, y = toWorld(s.map, s.x, s.y, s.f)
+			if c == fc then
+				local d = (x - fx) ^ 2 + (y - fy) ^ 2
+				if n < ROUTED_VENDORS or d < nearD[n] then
+					if n < ROUTED_VENDORS then n = n + 1 end
+					local j = n
+					while j > 1 and nearD[j - 1] > d do
+						near[j], nearD[j] = near[j - 1], nearD[j - 1]
+						j = j - 1
+					end
+					near[j], nearD[j] = s, d
+				end
+			elseif c and on < OTHER_PLANS and not otherM[s.map] then
+				on = on + 1
+				otherM[s.map] = true
+				keep[s] = true
+			end
+		end
+	end
+	for i = 1, n do keep[near[i]] = true end
+	return keep
+end
+
 local function spawnRows(entity, kind, p, from, levelGate, direct)
 	local list = {}
-	for _, s in ipairs(entity.spawns or {}) do
+	local spawns = entity.spawns or {}
+	local routed = routedSpawns(spawns, from, direct)
+	local hostile = levelGate and Lookup.HostileNpc(entity, p)
+	local levelBlocked = hostile and entity.level and entity.level - p.level > MOB_LEVEL_GAP
+	local levelWhy = levelBlocked and (L["Level"] .. " " .. entity.level) or nil
+	local factionHostile = entity.faction and not sideOK(entity.faction, p) or false
+	for _, s in ipairs(spawns) do
 		local r = newRow(nil, kind)
 		r.label = entity.name
-		place(r, s, travel(from, s, direct))
+		place(r, s, measure(from, s, direct or (routed ~= nil and not routed[s])))
 		r.detail = r.zone
 		if entity.level then r.detail = detail(r.zone or "", L["Level"] .. " " .. entity.level) end
 		-- Only creatures you fight are out of reach by level: an NPC friendly to the
 		-- character's side (innkeeper, vendor, trainer, quest giver) is open at any level,
 		-- and so is a factionless one with a service role (the goblin towns' bankers and
 		-- trainers have no faction in Forever's data).
-		local friendly
-		if entity.faction then
-			friendly = sideOK(entity.faction, p)
-		else
-			for _, role in ipairs(entity.roles or {}) do
-				if role ~= "rare" then friendly = true break end
-			end
-		end
-		if levelGate and not friendly and entity.level and entity.level - p.level > MOB_LEVEL_GAP then
-			block(r, "level", L["Level"] .. " " .. entity.level)
-		end
-		if entity.faction and not sideOK(entity.faction, p) then r.hostile = true end
+		if levelBlocked then block(r, "level", levelWhy) end
+		if factionHostile then r.hostile = true end
 		r.guideable = located(r)
 		list[#list + 1] = r
+	end
+	if #list == 0 and entity.instance then
+		local inst, e, t = instanceEntrance(entity, from, direct)
+		if inst and e then
+			local r = newRow(nil, kind)
+			r.label = entity.name
+			place(r, e, t)
+			r.z = e.z
+			r.instance = inst.key
+			r.detail = entity.level and detail(inst.name, L["Level"] .. " " .. entity.level) or inst.name
+			if levelBlocked then block(r, "level", levelWhy) end
+			if factionHostile then r.hostile = true end
+			r.guideable = located(r)
+			list[1] = r
+		end
 	end
 	return list
 end
 
+
 local function questRows(q, p, from, direct)
 	local list = {}
 	local why, text = questBlock(q, p)
-	local giver = questEnd(q.start, from, p, direct)
-	local finish = questEnd(q["end"], from, p, direct)
+	local giver = questEndOrInstance(q.start, from, p, direct)
+	local finish = questEndOrInstance(q["end"], from, p, direct)
 	if giver then
 		local r = newRow(nil, "start")
 		r.label = giver.name
 		place(r, giver.spawn, giver.travel)
-		r.detail = detail(L["Starts the quest"], r.zone)
+		if giver.spawn and giver.instance then r.z = giver.spawn.z end
+		if giver.instance then r.instance = giver.instance end
+		r.detail = detail(L["Starts the quest"], giver.instanceName or r.zone)
 		r.effort = questEffort(q, p)
 		if why then block(r, why, text) end
 		if giver.hostile then block(r, "faction", sideText(giver.faction)) end
-		r.guideable = finish ~= nil
+		if finish and finish.hostile then block(r, "faction", sideText(finish.faction)) end
+		r.guideable = not giver.hostile and finish ~= nil and not finish.hostile
 		list[#list + 1] = r
 	end
 	if finish then
 		local r = newRow(nil, "end")
 		r.label = finish.name
 		place(r, finish.spawn, finish.travel)
-		r.detail = detail(L["Ends the quest"], r.zone)
+		if finish.spawn and finish.instance then r.z = finish.spawn.z end
+		if finish.instance then r.instance = finish.instance end
+		r.detail = detail(L["Ends the quest"], finish.instanceName or r.zone)
 		r.effort = questEffort(q, p)
 		if why then block(r, why, text) end
+		if finish.hostile then block(r, "faction", sideText(finish.faction)) end
 		-- Ranked after the giver: the turn-in only helps once the quest is taken.
 		r.effort = r.effort + QUEST_BASE
-		r.guideable = giver ~= nil or (q.start and q.start.item and #q.start.item > 0) or false
+		r.guideable = not finish.hostile and ((giver and not giver.hostile) or (q.start and q.start.item and #q.start.item > 0) or false)
 		list[#list + 1] = r
 	end
 	return list
@@ -1024,7 +1316,7 @@ local function zoneRows(zone, p, from, direct)
 	local function add(kind, label, what, pt, side)
 		local r = newRow(nil, kind)
 		r.label = label
-		place(r, pt, travel(from, pt, direct))
+		place(r, pt, measure(from, pt, direct))
 		r.detail = detail(what, r.zone)
 		if side and not sideOK(side, p) then block(r, "faction", sideText(side)) end
 		r.guideable = located(r)
@@ -1089,7 +1381,7 @@ function Lookup.Sources(kind, id, direct)
 		if entity and entity.entrance then
 			local r = newRow(nil, "entrance")
 			r.label = entity.name
-			place(r, entity.entrance, travel(from, entity.entrance, direct))
+			place(r, entity.entrance, measure(from, entity.entrance, direct))
 			r.z = entity.entrance.z
 			r.detail = detail(L["Entrance"], r.zone)
 			local need = entity.levels and entity.levels[1]
@@ -1132,7 +1424,12 @@ local function sourceLine(src)
 		return detail(obj and obj.treasure and L["Treasure"] or L["Object"], obj and firstZone(obj.spawns))
 	elseif t == "quest" then
 		local q = src.quest and C.Quest(src.quest)
-		return detail(L["Quest reward"], q and q.zone and zoneName(q.zone))
+		local where = q and q.zone and zoneName(q.zone)
+		if not where and q then
+			local e = questEndOrInstance(q.start, nil, playerInfo(), true)
+			where = e and (e.instanceName or (e.spawn and zoneName(e.spawn.map)))
+		end
+		return detail(L["Quest reward"], where)
 	elseif t == "gift" then
 		local npc = src.npc and C.Npc(src.npc)
 		return detail(L["Given by an NPC"], npc and firstZone(npc.spawns))
@@ -1168,6 +1465,10 @@ function Lookup.Subtitle(kind, id)
 		local q = C.Quest(id)
 		if not q then return nil end
 		local zone = q.zone and zoneName(q.zone)
+		if not zone then
+			local e = questEndOrInstance(q.start, nil, playerInfo(), true)
+			zone = e and (e.instanceName or (e.spawn and zoneName(e.spawn.map)))
+		end
 		local level = q.level and (L["Level"] .. " " .. q.level)
 		if q.minLevel and q.minLevel > playerInfo().level then
 			local from = format(L["From level %d"], q.minLevel)
@@ -1188,8 +1489,12 @@ function Lookup.Subtitle(kind, id)
 		local inst = C.Instance(id)
 		if not inst then return nil end
 		local label = inst.kind == "raid" and L["Raid"] or L["Dungeon"]
+		local D = ns.Dungeons
+		local page = D and D.Get and D.Get(id)
 		local lv = inst.levels
-		if lv and lv[1] and lv[#lv] then return detail(label, lv[1] .. "-" .. lv[#lv]) end
+		local lo = (page and page.minLevel) or (lv and (lv[2] or lv[1]))
+		local hi = (page and page.maxLevel) or (lv and (lv[3] or lv[2] or lv[1]))
+		if lo and hi then return detail(label, lo == hi and tostring(lo) or (lo .. "-" .. hi)) end
 		return label
 	end
 	return nil
@@ -1211,19 +1516,23 @@ end
 -- Rows carry NPC, object, quest and zone names as read: drop them when the
 -- names pack lands late or a learned name changes.
 if ns.On then
+	ns.On("PLAYER_FACTION_CHANGED", Lookup.ResetSources)
 	ns.On("NAMES_LOADED", Lookup.ResetSources)
 	ns.On("NAME_LEARNED", Lookup.ResetSources)
 end
 
 -- The best row for a guide: index given, else the first available guideable
--- row, else the first guideable one.
+-- row, else the first guideable one this character can ever use: never one
+-- of another faction, race or class (#5363: an Alliance druid's Satchel of
+-- Potions sent to Orgrimmar for the Horde's Changing Tastes).
+local NEVER = { faction = true, race = true, class = true }
 function Lookup.BestSource(list, index)
 	if index then return list[index] end
 	for _, r in ipairs(list) do
 		if r.available and r.guideable then return r end
 	end
 	for _, r in ipairs(list) do
-		if r.guideable then return r end
+		if r.guideable and not NEVER[r.why] then return r end
 	end
 	return nil
 end

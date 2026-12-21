@@ -109,7 +109,7 @@ step Back to the Ancients
 
 step Rhok'delar and Lok'delar
   tip Not confirmed in Forever. In Classic, using the Ancient Rune Etched Stave with the Enchanted Black Dragon Sinew in your bags made Rhok'delar, and talking to Vartrus once more then gave Lok'delar, Stave of the Ancient Keepers, at no extra cost.
-  use 18707 @47.8,24.1                -- Ancient Rune Etched Stave, by Vartrus
+  use 18707 optional @47.8,24.1       -- Ancient Rune Etched Stave, by Vartrus
   talk 14524 optional                 -- Vartrus the Ancient: Lok'delar in Classic
 
 step Azuregos

@@ -17,5 +17,9 @@ zone Darkshore
 # between two of her spawns.
 
 step Strider Clutchmother
-  tip The Strider Clutchmother is a rare level 20 tallstrider in southern Darkshore, near the Master's Glaive. Kill counts so far give her about 0.6% per kill, roughly one in 170, and in Classic she comes back only every few hours: check her spot whenever you pass, rather than camping. The hatchling binds when you loot it, so it never reaches the Auction House.
-  collect 284176 "Tallstrider Hatchling" @34.8,87.3 -- Strider Clutchmother
+  tip The Strider Clutchmother is a rare level 20 tallstrider in southern Darkshore, near the Master's Glaive. She appears at one of three spots, hours after she last died; the arrow takes you round them. Kill counts so far give her about 0.6% per kill, roughly one in 170: check her spots whenever you pass, rather than camping. The hatchling binds when you loot it, so it never reaches the Auction House.
+  loop
+  goto 34.8,87.3
+  goto 36.6,91.6
+  goto 39.3,91.6
+  collect 284176 "Tallstrider Hatchling" -- Strider Clutchmother

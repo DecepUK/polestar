@@ -15,6 +15,7 @@ return {
 	["Companion pets · Legacy"] = "애완동물 · 유산",
 	["Companion pets · Quests"] = "애완동물 · 퀘스트",
 	["Companion pets · Vendors"] = "애완동물 · 상인",
+	["Feast of Winter Veil"] = "겨울맞이 축제",
 	["Mounts · Drops"] = "탈것 · 획득",
 	["Mounts · Legacy"] = "탈것 · 유산",
 	["Mounts · Level 40"] = "탈것 · 레벨 40",

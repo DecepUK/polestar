@@ -139,6 +139,13 @@ step Cook 55 Charred Wolf Meats until 50
   tip Tirisfal's darkhounds drop the meat.
   craft 2538 until 50
 
+step Buy 55 Mild Spices
+  when way meat
+  when !has 2678 x55
+  only NightElf
+  tip For 55 Herb Baked Eggs.
+  buy 2678 x55 nearest
+
 step Get 55 Small Eggs
   when way meat
   only NightElf
@@ -292,6 +299,13 @@ step Cook 55 Coyote Steaks until 100
 
 section Cooking 100-130
 
+step Buy 37 Mild Spices
+  when way meat
+  when !has 2678 x37
+  only Alliance
+  tip For 37 Crab Cakes.
+  buy 2678 x37 nearest
+
 step Get 37 Crawler Meat
   when way meat
   only Alliance
@@ -333,6 +347,13 @@ step Cook 37 Crab Cakes until 130
 
 section Cooking 130-150
 
+step Buy 20 Hot Spices
+  when way meat
+  when !has 2692 x20
+  only Alliance
+  tip For 20 Big Bear Steaks.
+  buy 2692 x20 nearest
+
 step Get 20 Big Bear Meat
   when way meat
   only Alliance
@@ -340,11 +361,11 @@ step Get 20 Big Bear Meat
   collect 3730 x20 nearest gather levels 20-27
   auction 3730 x20
 
-step Buy Recipe: Big Bear Steak · Ulthaan or Super-Seller 680
+step Buy Recipe: Big Bear Steak · Ulthaan
   when way meat
   when !knows 3397
   only Alliance
-  buy 3734 x1 nearest
+  buy 3734 x1 npc 3960
 
 step Use Recipe: Big Bear Steak
   when way meat
@@ -381,6 +402,13 @@ step Cook 20 Big Bear Steaks until 150
   craft 3397 until 150
 
 section Cooking 50-100
+
+step Buy 55 Shiny Red Apples
+  when way meat
+  when !has 4536 x55
+  only Horde
+  tip For 55 Strider Stews.
+  buy 4536 x55 nearest
 
 step Get 55 Strider Meat
   when way meat
@@ -430,6 +458,13 @@ step Cook 55 Strider Stews until 100
   craft 6416 until 100
 
 section Cooking 100-150
+
+step Buy 55 Hot Spices
+  when way meat
+  when !has 2692 x55
+  only Horde
+  tip For 55 Crispy Lizard Tails.
+  buy 2692 x55 nearest
 
 step Get 55 Thunder Lizard Tails
   when way meat
@@ -579,15 +614,18 @@ step Cook 53 Bristle Whisker Catfish until 150
 section Cooking 150-175
 
 step Buy Expert Cookbook · Shandrina
+  when !done read-expert-cooking
   only Alliance
   buy 16072 x1 npc 3955
 
 step Buy Expert Cookbook · Wulan
+  when !done read-expert-cooking
   only Horde
   buy 16072 x1 npc 12033
 
 step Read Expert Cookbook
   tip It teaches Expert Cooking from your bags.
+  label read-expert-cooking
   train Cooking Expert
 
 step Buy 83 Hot Spices
@@ -649,6 +687,13 @@ step Cook 28 Curiously Tasty Omelets until 175
   tip The Wetlands raptors drop the eggs.
   craft 3376 until 175
 
+step Buy 28 Hot Spices
+  when way meat
+  when !has 2692 x28
+  only Horde
+  tip For 28 Hot Lion Chops.
+  buy 2692 x28 nearest
+
 step Get 28 Lion Meat
   when way meat
   only Horde
@@ -656,11 +701,11 @@ step Get 28 Lion Meat
   collect 3731 x28 nearest gather levels 16-60
   auction 3731 x28
 
-step Buy Recipe: Hot Lion Chops · Zargh or Vendor-Tron 1000
+step Buy Recipe: Hot Lion Chops · Zargh
   when way meat
   when !knows 3398
   only Horde
-  buy 3735 x1 nearest
+  buy 3735 x1 npc 3489
 
 step Use Recipe: Hot Lion Chops
   when way meat
@@ -698,19 +743,25 @@ step Cook 28 Hot Lion Chops until 175
 
 section Cooking 175-225
 
+step Buy 55 Hot Spices
+  when way meat
+  when !has 2692 x55
+  tip For 55 Roast Raptors.
+  buy 2692 x55 nearest
+
 step Get 55 Raptor Fleshes
   when way meat
   tip For 55 Roast Raptors.
   collect 12184 x55 nearest gather levels 30-50
   auction 12184 x55
 
-step Buy Recipe: Roast Raptor · Hammon Karwn, Helenia Olden, Corporal Bluth or Vendor-Tron 1000
+step Buy Recipe: Roast Raptor · Hammon Karwn, Helenia Olden or Corporal Bluth
   when way meat
   when !knows 15855
   only Alliance
   buy 12228 x1 nearest
 
-step Buy Recipe: Roast Raptor · Keena, Ogg'marr, Nerrist or Vendor-Tron 1000
+step Buy Recipe: Roast Raptor · Keena, Ogg'marr or Nerrist
   when way meat
   when !knows 15855
   only Horde
@@ -790,19 +841,25 @@ step Cook 28 Goblin Deviled Clams until 175
 
 section Cooking 175-225
 
+step Buy 55 Hot Spices
+  when way fish
+  when !has 2692 x55
+  tip For 55 Roast Raptors.
+  buy 2692 x55 nearest
+
 step Get 55 Raptor Fleshes
   when way fish
   tip For 55 Roast Raptors.
   collect 12184 x55 nearest gather levels 30-50
   auction 12184 x55
 
-step Buy Recipe: Roast Raptor · Hammon Karwn, Helenia Olden, Corporal Bluth or Vendor-Tron 1000
+step Buy Recipe: Roast Raptor · Hammon Karwn, Helenia Olden or Corporal Bluth
   when way fish
   when !knows 15855
   only Alliance
   buy 12228 x1 nearest
 
-step Buy Recipe: Roast Raptor · Keena, Ogg'marr, Nerrist or Vendor-Tron 1000
+step Buy Recipe: Roast Raptor · Keena, Ogg'marr or Nerrist
   when way fish
   when !knows 15855
   only Horde
@@ -920,6 +977,12 @@ step Cook 55 Tender Wolf Steaks until 275
 
 section Cooking 275-300
 
+step Buy 172 Soothing Spices
+  when way meat
+  when !has 3713 x172
+  tip For 86 Monster Omelets.
+  buy 3713 x172 nearest
+
 step Get 86 Giant Eggs
   when way meat
   tip For 86 Monster Omelets.
@@ -1017,6 +1080,12 @@ step Cook 72 Spotted Yellowtail until 285
   craft 18238 until 285
 
 section Cooking 285-300
+
+step Buy 18 Refreshing Spring Water
+  when way fish
+  when !has 159 x18
+  tip For 18 Nightfin Soups.
+  buy 159 x18 nearest
 
 step Get 18 Raw Nightfin Snapper
   when way fish

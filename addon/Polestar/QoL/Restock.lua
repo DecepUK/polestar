@@ -136,7 +136,10 @@ function Restock.Plan()
 	for _, kind in ipairs(KINDS) do targets[kind] = Restock.Get(kind) end
 	local items = amounts().items
 	local best = {} -- kind -> { i, id, level, price }
-	local level = (UnitLevel and UnitLevel("player")) or 1
+	local level = UnitLevel and UnitLevel("player")
+	local readable = ns.Compat and ns.Compat.Readable
+	if readable then level = readable(level) end
+	if type(level) ~= "number" or level <= 0 then level = 1 end
 	local wantItem = {}
 	for i = 1, (GetMerchantNumItems and GetMerchantNumItems() or 0) do
 		local id = GetMerchantItemID(i)
@@ -226,7 +229,7 @@ local function makeButton()
 	else
 		button = CreateFrame("Button", nil, parent)
 		button:SetSize(120, 26)
-		button:SetScript("OnClick", function() Restock.Run() end)
+		button:SetScript("OnClick", ns.Hook("click Restock button", function() Restock.Run() end))
 	end
 	button:SetFrameStrata("HIGH")
 	button:ClearAllPoints()

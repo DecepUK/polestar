@@ -21,8 +21,9 @@ return {
 	["{npc:9017}, {area:1584}: 15, group up"] = "",
 
 	-- Step 2: Pyroguard Emberseer
-	-- {npc:9816} Pyroguard Emberseer · {area:254} Blackrock Mountain · {item:12344} Seal of Ascension
-	["{npc:9816} is a boss in Upper Blackrock Spire, inside {area:254}: a group of up to ten, and someone needs the {item:12344} to open the door. He pays 50 reputation per kill up to 11,999 of 12,000 Honored."] = "{npc:9816}은(는) {area:254} 안 검은바위 첨탑 상층의 우두머리입니다: 최대 열 명의 파티이며, 문을 열려면 누군가 {item:12344}이(가) 있어야 합니다. 처치마다 평판 50을 우호 11,999/12,000까지 줍니다.",
+	-- {npc:9816} Pyroguard Emberseer · {area:254} Blackrock Mountain
+	-- was: ["{npc:9816} is a boss in Upper Blackrock Spire, inside {area:254}: a group of up to ten, and someone needs the {item:12344} to open the door. He pays 50 reputation per kill up to 11,999 of 12,000 Honored."] = "{npc:9816}은(는) {area:254} 안 검은바위 첨탑 상층의 우두머리입니다: 최대 열 명의 파티이며, 문을 열려면 누군가 {item:12344}이(가) 있어야 합니다. 처치마다 평판 50을 우호 11,999/12,000까지 줍니다."
+	["{npc:9816} is a boss in Upper Blackrock Spire, inside {area:254}: a group of up to ten. He pays 50 reputation per kill up to 11,999 of 12,000 Honored."] = "",
 	-- {npc:9816} Pyroguard Emberseer
 	["{npc:9816}: raid of ten"] = "{npc:9816}: 10인 공격대",
 
@@ -63,5 +64,6 @@ return {
 	-- ["{npc:12118}, {npc:12259}, {npc:12264} and {npc:12098} are {area:2717} bosses: each drops his hand for the quest."] = "{npc:12118}, {npc:12259}, {npc:12264}, {npc:12098}은(는) {area:2717}의 우두머리이며, 각각 퀘스트에 필요한 자신의 손을 떨어뜨립니다.",
 	-- ["{npc:13278} stands on a small island off the eastern coast of {zone:1447}; swim or walk the shallows out to him. The {faction:749} start out Neutral. Forever's Legacy Diplomat perk increases reputation gains."] = "{npc:13278}은(는) {zone:1447} 동쪽 해안 앞 작은 섬에 서 있습니다. 헤엄치거나 얕은 물을 걸어 가세요. {faction:749}은(는) 중립에서 시작합니다. Forever의 외교관 유산 특전은 평판 획득량을 늘려 줍니다.",
 	-- ["{npc:9816} in Upper Blackrock Spire drops the {quest:6821}. This needs a raid group."] = "검은바위 첨탑 상층의 {npc:9816}이(가) {quest:6821}을(를) 떨어뜨립니다. 공격대가 필요합니다.",
+	-- ["{npc:9816} is a boss in Upper Blackrock Spire, inside {area:254}: a group of up to ten, and someone needs the {item:12344} to open the door. He pays 50 reputation per kill up to 11,999 of 12,000 Honored."] = "{npc:9816}은(는) {area:254} 안 검은바위 첨탑 상층의 우두머리입니다: 최대 열 명의 파티이며, 문을 열려면 누군가 {item:12344}이(가) 있어야 합니다. 처치마다 평판 50을 우호 11,999/12,000까지 줍니다.",
 	-- ["{quest:6823} needs Honored. At Honored, {npc:13278} hands out {item:17333}, used to douse the runes in the {area:2717} that summon {npc:12018}; at Revered, the reusable {item:22754}."] = "{quest:6823}에는 우호적이 필요합니다. 우호적이 되면 {npc:13278}이(가) {area:2717}에서 {npc:12018}을(를) 소환하는 룬을 끄는 데 쓰는 {item:17333}을(를) 주고, 매우 우호적이 되면 재사용 가능한 {item:22754}을(를) 줍니다.",
 }

@@ -2,10 +2,11 @@
 // Chat commands in the Polestar Discord.
 //
 // `!bug` (or `!bugs`), for anyone: how to report a bug from the game. Capped
-// so it can't be spammed: a channel gets it at most once every 10 minutes, a
-// person can call it once an hour, and the whole server gets at most 6
-// answers an hour; past a cap the command is ignored silently. Never in the
-// #bugs forum or its threads: everything written there is copied to the issue.
+// so it can't be spammed: a channel gets it at most once every 30 seconds, a
+// person can call it once every 2 minutes, and the whole server gets at most 30
+// answers an hour (maintainers bypass the cap); past a cap the command is
+// ignored silently. Never in the #bugs forum or its threads: everything written
+// there is copied to the issue.
 //
 // The FAQ answers (lib/faq.js, faq/*.md), e.g. `!dungeons`: for anyone, the
 // same caps as `!bug` (shared with it), never in #bugs, mentions off.
@@ -30,7 +31,7 @@
 //   chat.dispatch(type, d);   // every gateway event, beside the sync
 
 const HOUR_MS = 60 * 60 * 1000;
-const LIMITS = { channelMs: 10 * 60 * 1000, userMs: HOUR_MS, perHour: 6 };
+const LIMITS = { channelMs: 30 * 1000, userMs: 2 * 60 * 1000, perHour: 30 };
 const COMMANDS = new Set(['!bug', '!bugs']);
 const FILE_COMMAND = /^!(report|suggest)(?:\s+([\s\S]*))?$/i;
 // `!bug` or `!bugs` with text after it.
@@ -109,7 +110,7 @@ function createChat({ discord, forumId, suggestionsForumId = null, maintainerIds
 	async function help(d, name, text, image = null) {
 		if (d.channel_id === forumId || (await parentOf(d.channel_id)) === forumId) return false;
 		const user = d.author && d.author.id;
-		if (!takeHelp(d.channel_id, user)) {
+		if (!maintainers.has(user) && !takeHelp(d.channel_id, user)) {
 			log.info(`${name} ignored (cap) in ${d.channel_id} from ${user || '?'}`);
 			return false;
 		}

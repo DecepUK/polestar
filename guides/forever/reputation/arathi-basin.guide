@@ -4,7 +4,7 @@ category Reputation
 folder Reputation · Battlegrounds
 levels 20-60
 zone Arathi Highlands
-keywords The League of Arathor, The Defilers, Arathi Basin, Refuge Pointe, Hammerfall, Field Marshal Oslight, Sergeant Maclear, Samuel Hawke, Deathmaster Dwire, Deathstalker Mortis, Rutherford Twing, Arathi Basin Mark of Honor, Control Five Bases, Take Five Bases, Arathor Battle Tabard, Battle Tabard of the Defilers, Ironbark Staff, Master of Arathi Basin, Legacy Point
+keywords The League of Arathor, The Defilers, Arathi Basin, Refuge Pointe, Hammerfall, Field Marshal Oslight, Samuel Hawke, Deathmaster Dwire, Rutherford Twing, Arathi Basin Mark of Honor, Control Five Bases, Take Five Bases, Arathor Battle Tabard, Battle Tabard of the Defilers, Ironbark Staff, Master of Arathi Basin, Legacy Point
 reward text Master of Arathi Basin: a Legacy Point at Exalted
 reward item 20069
 reward item 20132
@@ -20,15 +20,18 @@ why Every 200 resources your team gathers pays it; Exalted gives a Legacy Point,
 # from Forever's object data. Exalted with either faction is the Legacy
 # Challenge "Master of Arathi Basin" (one account-wide Legacy Point).
 #
-# The Battle for Arathi Basin! (8168/8167/8166/8105, 8171/8170/8169/8120) and
-# the one-mark quests (Arathi Basin Resources! 8155/8156/8154/8080/8297, Cut
-# Arathor Supply Lines 8162/8161/8160/8123/8299) are each one exclusive group:
-# one per character, 200 reputation in any bracket. The guide takes the level
-# 55 versions (from level 50, full reputation up to 60) and the Brigadier
-# General's and Warbringer's level 59 pair (Claiming Arathi Basin 8395 then
-# 8397, Conquering Arathi Basin 8438 then 8442). Below level 50 the tips name
-# the bracket versions. The Arathi Resource Crate turn-ins of early Classic
+# The Battle for Arathi Basin! (8168/8167/8166/8105, 8171/8170/8169/8120) is one
+# exclusive group: one per character, 200 reputation in any bracket. The guide
+# takes the level 55 version (from level 50, full reputation up to 60) and the
+# Brigadier General's and Warbringer's level 59 pair (Claiming Arathi Basin 8395
+# then 8397, Conquering Arathi Basin 8438 then 8442). Below level 50 the tips
+# name the bracket versions. The Arathi Resource Crate turn-ins of early Classic
 # are gone from Forever's data.
+# Left out: the one-mark quests (Arathi Basin Resources! 8155/8156/8154/8080/8297
+# from Sergeant Maclear, Cut Arathor Supply Lines 8162/8161/8160/8123/8299 from
+# Deathstalker Mortis). Players' recordings show none of the ten ever offered,
+# while Field Marshal Oslight and Deathmaster Dwire beside them offer theirs
+# (#6652).
 # Low-level quests pay their full reputation in Forever at any level: in players' recordings every
 # quest turn-in 10 to 29 levels above the quest paid all of it (72 turn-ins, over 40 people, 2026-11-09),
 # as one beta report said (quest 456 at level 30). Classic cut it to a fifth.
@@ -44,36 +47,34 @@ why Every 200 resources your team gathers pays it; Exalted gives a Legacy Point,
 step Refuge Pointe
   only Alliance
   when level>=50
-  tip Arathi Basin is a 15 against 15 battle over five bases, from level 20: hold bases to gather resources, and the first team to 2000 wins. Queue at any battlemaster in the capitals or from the battleground screen. In Classic every 200 resources your team gathers pay everyone 10 reputation, so a win pays 100 and a close loss nearly as much; a game also pays 3 Arathi Basin Marks of Honor for a win, 1 for a loss. The three quests here pay 500 reputation together (200, 200 and 100), once. Forever's Legacy Diplomat perk adds up to 10% to every number in this guide.
+  tip Arathi Basin is a 15 against 15 battle over five bases, from level 20: hold bases to gather resources, and the first team to 2000 wins. Queue at any battlemaster in the capitals or from the battleground screen. In Classic every 200 resources your team gathers pay everyone 10 reputation, so a win pays 100 and a close loss nearly as much; a game also pays 3 Arathi Basin Marks of Honor for a win, 1 for a loss. The two quests here pay 300 reputation together (200 and 100), once. Forever's Legacy Diplomat perk adds up to 10% to every number in this guide.
   level 50
   accept 8105                          -- Field Marshal Oslight: assault four bases, 200
-  accept 8080                          -- Sergeant Maclear: one mark, 200
   accept 8395                          -- Alliance Brigadier General: three marks, 100
 
-step Arathi Basin
+step Arathi Basin (battleground)
   only Alliance
   zone Arathi Basin
   when level>=50
-  tip Assaulting a base means clicking its banner until it turns: you need not hold it. Four marks in all: one for Sergeant Maclear, three for the Brigadier General. Forever's PvP gear also costs Marks of Honor along with honor: decide what you want before you hand them in. You can carry at most 30 Arathi Basin marks: hand in or spend them before you reach that.
+  tip Assaulting a base means clicking its banner until it turns: you need not hold it. The Brigadier General asks for three marks. Forever's PvP gear also costs Marks of Honor along with honor: decide what you want before you hand them in. You can carry at most 30 Arathi Basin marks: hand in or spend them before you reach that.
+  note "Queue for the Arathi Basin battleground at any battlemaster or from the battleground screen."
   interact 180091 quest 8105.1 "Assault the Mine banner"
   interact 180090 quest 8105.2 "Assault the Lumber Mill banner"
   interact 180088 quest 8105.3 "Assault the Blacksmith banner"
   interact 180089 quest 8105.4 "Assault the Farm banner"
-  collect 20559 quest 8080.1 @46.2,45.4   -- one Arathi Basin Mark of Honor
-  collect 20559 x3 quest 8395.1 @46.2,45.4  -- three more marks
+  collect 20559 x3 quest 8395.1 @46.2,45.4  -- three Arathi Basin Marks of Honor
 
 step Back to Refuge Pointe
   only Alliance
   zone Arathi Highlands
   when level>=50
-  turnin 8395                          -- hand in the three marks first
-  turnin 8080
+  turnin 8395                          -- Alliance Brigadier General: three marks
   turnin 8105
 
 step League of Arathor to Friendly
   only Alliance
   zone Arathi Highlands
-  tip Neutral to Friendly is 3000 reputation. In Classic a win paid 100 and its 3 marks bring 50 more at the Brigadier General (Claiming Arathi Basin, again and again): about 150 a win, some 20 wins. Forever has not published its battleground rates, so count the games as a rough guide. Below level 50 the quests at Refuge Pointe come in a version for your bracket (from level 20): 200 for assaulting the bases, 200 for one mark, then 100 and 50 per 3 marks at the Brigadier General.
+  tip Neutral to Friendly is 3000 reputation. In Classic a win paid 100 and its 3 marks bring 50 more at the Brigadier General (Claiming Arathi Basin, again and again): about 150 a win, some 20 wins. Forever has not published its battleground rates, so count the games as a rough guide. Below level 50 the quests at Refuge Pointe come in a version for your bracket (from level 20): 200 for assaulting the bases, then 100 and 50 per 3 marks at the Brigadier General.
   talk 15351 optional                  -- Alliance Brigadier General: Claiming Arathi Basin again, 50 reputation for 3 marks
   rep 509 Friendly
 
@@ -84,7 +85,7 @@ step Control Four Bases
   tip At level 60 and Friendly, Field Marshal Oslight asks your team to hold four bases at the same time: 200 reputation, once. It opens Control Five Bases for Exalted.
   level 60
   accept 8114
-  complete 8114 @46.2,45.4 map 1461    -- four bases held at once
+  complete 8114 @46.2,45.4 map 1461    -- Inside the Arathi Basin battleground (queue at any battlemaster or the battleground screen): four bases held at once
   turnin 8114
 
 step League of Arathor to Honored
@@ -124,42 +125,40 @@ step Control Five Bases
   tip At Exalted, Field Marshal Oslight asks your team to hold all five bases at the same time. It pays 200 reputation and the Arathor Battle Tabard, the only way to get it.
   level 60
   accept 8115
-  complete 8115 @46.2,45.4 map 1461    -- all five bases held at once
+  complete 8115 @46.2,45.4 map 1461    -- Inside the Arathi Basin battleground (queue at any battlemaster or the battleground screen): all five bases held at once
   turnin 8115
 
 step Hammerfall
   only Horde
   when level>=50
-  tip Arathi Basin is a 15 against 15 battle over five bases, from level 20: hold bases to gather resources, and the first team to 2000 wins. Queue at any battlemaster in the capitals or from the battleground screen. In Classic every 200 resources your team gathers pay everyone 10 reputation, so a win pays 100 and a close loss nearly as much; a game also pays 3 Arathi Basin Marks of Honor for a win, 1 for a loss. The three quests here pay 500 reputation together (200, 200 and 100), once. Forever's Legacy Diplomat perk adds up to 10% to every number in this guide.
+  tip Arathi Basin is a 15 against 15 battle over five bases, from level 20: hold bases to gather resources, and the first team to 2000 wins. Queue at any battlemaster in the capitals or from the battleground screen. In Classic every 200 resources your team gathers pay everyone 10 reputation, so a win pays 100 and a close loss nearly as much; a game also pays 3 Arathi Basin Marks of Honor for a win, 1 for a loss. The two quests here pay 300 reputation together (200 and 100), once. Forever's Legacy Diplomat perk adds up to 10% to every number in this guide.
   level 50
   accept 8120                          -- Deathmaster Dwire: assault four bases, 200
-  accept 8123                          -- Deathstalker Mortis: one mark, 200
   accept 8438                          -- Horde Warbringer: three marks, 100
 
-step Arathi Basin
+step Arathi Basin (battleground)
   only Horde
   zone Arathi Basin
   when level>=50
-  tip Assaulting a base means clicking its banner until it turns: you need not hold it. Four marks in all: one for Deathstalker Mortis, three for the Warbringer. Forever's PvP gear also costs Marks of Honor along with honor: decide what you want before you hand them in. You can carry at most 30 Arathi Basin marks: hand in or spend them before you reach that.
+  tip Assaulting a base means clicking its banner until it turns: you need not hold it. The Warbringer asks for three marks. Forever's PvP gear also costs Marks of Honor along with honor: decide what you want before you hand them in. You can carry at most 30 Arathi Basin marks: hand in or spend them before you reach that.
+  note "Queue for the Arathi Basin battleground at any battlemaster or from the battleground screen."
   interact 180091 quest 8120.1 "Assault the Mine banner"
   interact 180090 quest 8120.2 "Assault the Lumber Mill banner"
   interact 180088 quest 8120.3 "Assault the Blacksmith banner"
   interact 180087 quest 8120.4 "Assault the Stables banner"
-  collect 20559 quest 8123.1 @46.2,45.4   -- one Arathi Basin Mark of Honor
-  collect 20559 x3 quest 8438.1 @46.2,45.4  -- three more marks
+  collect 20559 x3 quest 8438.1 @46.2,45.4  -- three Arathi Basin Marks of Honor
 
 step Back to Hammerfall
   only Horde
   zone Arathi Highlands
   when level>=50
-  turnin 8438                          -- hand in the three marks first
-  turnin 8123
+  turnin 8438                          -- Horde Warbringer: three marks
   turnin 8120
 
 step The Defilers to Friendly
   only Horde
   zone Arathi Highlands
-  tip Neutral to Friendly is 3000 reputation. In Classic a win paid 100 and its 3 marks bring 50 more at the Warbringer (Conquering Arathi Basin, again and again): about 150 a win, some 20 wins. Forever has not published its battleground rates, so count the games as a rough guide. Below level 50 the quests at Hammerfall come in a version for your bracket (from level 20): 200 for assaulting the bases, 200 for one mark, then 100 and 50 per 3 marks at the Warbringer.
+  tip Neutral to Friendly is 3000 reputation. In Classic a win paid 100 and its 3 marks bring 50 more at the Warbringer (Conquering Arathi Basin, again and again): about 150 a win, some 20 wins. Forever has not published its battleground rates, so count the games as a rough guide. Below level 50 the quests at Hammerfall come in a version for your bracket (from level 20): 200 for assaulting the bases, then 100 and 50 per 3 marks at the Warbringer.
   talk 15350 optional                  -- Horde Warbringer: Conquering Arathi Basin again, 50 reputation for 3 marks
   rep 510 Friendly
 
@@ -170,7 +169,7 @@ step Take Four Bases
   tip At level 60 and Friendly, Deathmaster Dwire asks your team to hold four bases at the same time: 200 reputation, once. It opens Take Five Bases for Exalted.
   level 60
   accept 8121
-  complete 8121 @46.2,45.4 map 1461    -- four bases held at once
+  complete 8121 @46.2,45.4 map 1461    -- Inside the Arathi Basin battleground (queue at any battlemaster or the battleground screen): four bases held at once
   turnin 8121
 
 step The Defilers to Honored
@@ -210,5 +209,5 @@ step Take Five Bases
   tip At Exalted, Deathmaster Dwire asks your team to hold all five bases at the same time. It pays 200 reputation and the Battle Tabard of the Defilers, the only way to get it.
   level 60
   accept 8122
-  complete 8122 @46.2,45.4 map 1461    -- all five bases held at once
+  complete 8122 @46.2,45.4 map 1461    -- Inside the Arathi Basin battleground (queue at any battlemaster or the battleground screen): all five bases held at once
   turnin 8122

@@ -1,0 +1,14 @@
+{
+	"1412": {
+		"184": { "x": 37, "y": 64.6, "source": "#4755, Palemane Rock discovery recording" },
+		"192": { "x": 57, "y": 55.4, "source": "#4755, The Venture Co. Mine discovery recording" },
+		"200": { "x": 36.3, "y": 52.2, "source": "#4755, Bael'dun Digsite discovery recording" }
+	},
+	"1440": {
+		"5330": { "x": 71.62, "y": 49.81, "outsideHitRect": true, "source": "#6570, client named Night Run at the reported position" },
+		"5333": { "x": 52.75, "y": 37.59, "source": "#6566, The Howling Vale discovered at the reported position" }
+	},
+	"1447": {
+		"5343": { "x": 66.12, "y": 9.07, "source": "#5758, Jagged Reef discovered at the reported position" }
+	}
+}

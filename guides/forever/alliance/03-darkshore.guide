@@ -2,7 +2,7 @@
 guide forever/alliance/03-darkshore
 title Darkshore
 faction Alliance
-levels 16-20
+levels 15-19
 zone Darkshore
 next forever/alliance/03-loch-modan
 
@@ -115,7 +115,7 @@ step Boat to Auberdine
 #   (02-westfall); the moonkin caves for the Lunar Fungus are from
 #   Forever's quest data (quest 6123), the Lunar Fungal Blooms objects.json's.
 # - Skyborne Druids hand Sheldras's Moonglade welcome (94914, from their start
-#   guide) to Dendrite on the Cat Form trip.
+#   guide) to Dendrite on the Trial of the Lake trip.
 
 # ---------------------------------------------------------------- Auberdine
 
@@ -164,7 +164,9 @@ step Auberdine
   sethome "Auberdine"
 
 step The skeletal turtle
+  tip Swim west of the docks for the Sea Turtle Remains, and kill Darkshore Threshers in the shallows off the docks for Thresher Eyes before handing in to Gwennyth.
   collect 12289 quest 4681                    -- Sea Turtle Remains, on the beach west of the docks; underwater
+  collect 5412 quest 1001 @33.8,38.4          -- Thresher Eyes; underwater
   turnin 4681                                 -- Gwennyth Bly'Leggonde
 
 step Plagued bears
@@ -216,6 +218,8 @@ step Bashal'Aran
   turnin 956 only Dwarf,Gnome,Human,Skyborne
   accept 957 only Dwarf,Gnome,Human,Skyborne
   accept 4723 only Dwarf,Gnome,Human,Skyborne -- Beached Sea Creature
+  turnin 1001                                 -- Buzzbox 411
+  accept 1002
 
 step Auberdine
   turnin 984 only Dwarf,Gnome,Human,Skyborne -- Terenthis
@@ -224,17 +228,17 @@ step Auberdine
   accept 965 only NightElf                    -- Sentinel Elissa Starbreeze, beside Terenthis and Tharnariun
   turnin 2138                                 -- Tharnariun Treetender
   accept 2139                                 -- Tharnariun Treetender
-  turnin 4811 only Dwarf,Gnome,Human,Skyborne -- Sentinel Glynda Nal'Shea
-  accept 4812 only Dwarf,Gnome,Human,Skyborne
-  turnin 98025 only Dwarf,Gnome,Human,Skyborne
   turnin 4761                                 -- Thundris Windweaver
   accept 4762
   turnin 958 only Dwarf,Gnome,Human,Skyborne
+  turnin 4811 only Dwarf,Gnome,Human,Skyborne -- Sentinel Glynda Nal'Shea
+  accept 4812 only Dwarf,Gnome,Human,Skyborne
+  turnin 98025 only Dwarf,Gnome,Human,Skyborne
+  use 14338 quest 4812.1 @37.8,44.0 map 1439
+  collect 14339 quest 4812 only Dwarf,Gnome,Human,Skyborne -- Fill the tube at the moonwell in the village
   turnin 963                                  -- Cerellean Whiteclaw
   turnin 4722 only Dwarf,Gnome,Human,Skyborne -- Gwennyth Bly'Leggonde
   turnin 4723 only Dwarf,Gnome,Human,Skyborne
-  use 14338 quest 4812.1 @37.8,44.0 map 1439
-  collect 14339 quest 4812 only Dwarf,Gnome,Human,Skyborne -- Fill the tube at the moonwell in the village
   vendor nearest optional
 
 step A Lesson to Learn
@@ -263,6 +267,13 @@ step Moonglade
   zone Moonglade
   goto 56.3,32.5 "Cast Teleport: Moonglade"
 
+step Dendrite Starblaze
+  only Skyborne,Druid
+  zone Moonglade
+  when onquest 94914
+  tip Dendrite Starblaze stands upstairs in his building in Nighthaven: go up inside, the arrow cannot tell the floors apart.
+  turnin 94914 only Skyborne                  -- Dendrite Starblaze: the welcome from Sheldras
+
 step Trial of the Lake
   only NightElf,Skyborne,Druid
   zone Moonglade
@@ -272,13 +283,24 @@ step Trial of the Lake
   accept 6122 only NightElf,Skyborne -- The Principal Source: fill the sampler at Cliffspring Falls
   accept 29 only NightElf,Skyborne
   collect 15877 x1                            -- Shrine Bauble, from a Bauble Container in the lake
-  use 15877 @36.0,41.4                        -- At the Shrine of Remulos
+  goto 36.0,41.4 "Shrine of Remulos"
+  use 15877                                   -- At the Shrine of Remulos
   complete 29 only NightElf,Skyborne
   turnin 29 only NightElf,Skyborne -- Tajarri
   accept 272 only NightElf,Skyborne -- The half pendants lie in Darkshore and Westfall: later on the route
   fly "Auberdine"
 
 # ---------------------------------------------------------------- Second loop
+
+step Moonstalkers on the way
+  zone Darkshore
+  along until q1002
+  loop
+  tip Moonstalkers (14-15) roam the hills of the loop ahead and around the Cliffspring River at its end: collect their fangs on the way to Buzzbox 323.
+  goto 38.0,59.7
+  goto 39.4,63.8
+  goto 40.6,70.0
+  collect 5413 quest 1002                     -- Moonstalker Fangs
 
 step Blackwood furbolgs
   zone Darkshore
@@ -306,6 +328,17 @@ step Cliffspring Falls
   accept 4725                                 -- Beached Sea Turtle
   collect 12237 quest 1138 only Dwarf,Gnome,Human,Skyborne -- Fine Crab Chunks from Encrusted Tide Crawler and Reef Crawler, by this stop
 
+step Buzzbox 323
+  label q1002
+  when onquest 1002
+  loop
+  tip Buzzbox 323 stands on the hill above the falls. Finish any remaining Moonstalker Fangs around the river and take Buzzbox 525 for the southern loop later.
+  goto 49.5,27.0
+  goto 47.0,29.5
+  collect 5413 quest 1002                     -- Moonstalker Fangs
+  turnin 1002                                 -- Buzzbox 323
+  accept 1003
+
 step Bashal'Aran
   turnin 957 only Dwarf,Gnome,Human,Skyborne -- Asterion
 
@@ -322,9 +355,6 @@ step Auberdine
   turnin 1138 only Dwarf,Gnome,Human,Skyborne -- Gubber Blump, on the pier
   vendor nearest optional
 
-step Mist's Edge
-  collect 5412 quest 1001 @33.8,38.4          -- Thresher Eyes; underwater
-
 # ---------------------------------------------------------------- Third loop: the north
 
 step The bay wrecks
@@ -334,29 +364,24 @@ step The bay wrecks
   collect 12192 quest 982                     -- Mist Veil's Lockbox; underwater
   collect 12237 quest 1138                    -- Fine Crab Chunks from the Reef Crawlers and Encrusted Tide Crawlers on this shore, if you still need them
 
-step Bashal'Aran
-  turnin 1001                                 -- Buzzbox 411
-  accept 1002
-
-step Darkshore: kill these as you meet them
-  zone Darkshore
-  tip Moonstalkers prowl the hills between Bashal'Aran and the tower. Buzzbox 323 stands on the hill west of the tower.
-  collect 5413 quest 1002                     -- Moonstalker Fangs
-
 step Cliffspring River
-  turnin 1002                                 -- Buzzbox 323
-  accept 1003
+  when turnedin 1002
+  when !onquest 1003
+  accept 1003                                 -- Buzzbox 323
 
 step Beached Sea Turtle
   tip North from the falls to the shore: the Beached Sea Turtle lies on the beach there, for Gwennyth in Auberdine.
   accept 4727                                 -- Beached Sea Turtle
 
 step The Tower of Althalaxx
+  loop
   tip East of Buzzbox 323, Balthule Shadowstrike hides at the foot of the tower among the Dark Strand Fanatics. Keep his letter for Delgren in Ashenvale.
-  tip Careful: Dark Strand Voidcallers (28-29) with their voidwalkers and Athrikus Narassin (31) stand in the tower itself: take the parchments from the Fanatics south of it and keep away from the tower.
+  tip Careful: Dark Strand Voidcallers (28-29) with their voidwalkers and Athrikus Narassin (31) stand in the tower itself: stay on the south-western slope below the tower for the Fanatics and keep well away from the upper tower.
   turnin 965                                  -- Balthule Shadowstrike
   accept 966
-  collect 5348 quest 966 @55.8,25.9 map 1439 -- Worn Parchment: Dark Strand Fanatics
+  goto 54.98,27.72
+  goto 55.4,27.0
+  collect 5348 quest 966                      -- Worn Parchment: Dark Strand Fanatics on the south-western base slope
   turnin 966
   accept 967
 

@@ -4,7 +4,8 @@
 --   Lookup.UnitMount(unit) -> { spell, item|nil, name, icon|nil, class|nil } | nil
 --   /polestar mount            -- the target's mount (else the mouseover's) in Lookup
 --   /polestar lookup [text]    -- open Lookup, searching text
---   MOUNT_SPOTTED(unit, info)  -- on target change and mouseover of a mounted player
+--   MOUNT_SPOTTED(unit, info)  -- on target change and mouseover of a mounted player (the mouseover scan runs
+--                                 only while something listens to it)
 --
 -- Reading another player's auras on Forever (Blizzard_APIDocumentationGenerated):
 --   * C_UnitAuras.GetAuraDataByIndex(unit, index, filter) -> AuraData
@@ -46,7 +47,7 @@ local MAX_AURAS = 40
 local secret = ns.Compat.IsSecret
 
 local function on(key)
-	return ns.Get("lookup.enabled") and ns.Get(key) and true or false
+	return not (ns.LiteMode and ns.LiteMode()) and ns.Get("lookup.enabled") and ns.Get(key) and true or false
 end
 
 local function codex()
@@ -202,7 +203,8 @@ function Lookup.ItemTooltip(tooltip, link, itemID)
 	-- A mount is guided to only by a curated guide (Lookup.Guide); Alt-click
 	-- opens its Lookup page otherwise, so the line promises nothing.
 	if ns.Get("lookup.altClick") and ((guideable(list) and not Lookup.IsMount(item)) or Lookup.CuratedGuide(kind, itemID)) then
-		H.AddLine(tooltip, L["Alt-click: guide me"], nil, color("textMuted", 0.5, 0.54, 0.63))
+		local hint = ns.Get("lookup.ctrlAltClick") and L["Ctrl+Alt-click: guide me"] or L["Alt-click: guide me"]
+		H.AddLine(tooltip, hint, nil, color("textMuted", 0.5, 0.54, 0.63))
 	end
 end
 
@@ -237,7 +239,12 @@ local function spot(unit)
 end
 
 ns.RegisterEvent("PLAYER_TARGET_CHANGED", function() spot("target") end)
-ns.RegisterEvent("UPDATE_MOUSEOVER_UNIT", function() spot("mouseover") end)
+-- Mouseover comes many times a second and the scan reads the unit's auras: only while something listens, asked at
+-- each event (a community addon can subscribe with Polestar.On at any time). The unit tooltip and /polestar mount
+-- read the mount on their own.
+ns.RegisterEvent("UPDATE_MOUSEOVER_UNIT", function()
+	if ns.HasListener("MOUNT_SPOTTED") then spot("mouseover") end
+end)
 
 local function isPlayer(unit)
 	if not (UnitExists and UnitIsPlayer) then return false end

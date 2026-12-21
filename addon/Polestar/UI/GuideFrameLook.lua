@@ -155,11 +155,11 @@ ns.UI.GuideFrame.Part(function(GF)
 	function GF.QueueShades()
 		if GF.shadesQueued or not (GF.shadesOn or GF.SoftShade()) then return end
 		GF.shadesQueued = true
-		GF.shadeFrame:SetScript("OnUpdate", function(self)
+		GF.shadeFrame:SetScript("OnUpdate", ns.Hook("update GuideFrameLook GF.shadeFrame", function(self)
 			self:SetScript("OnUpdate", nil)
 			GF.shadesQueued = nil
 			GF.PaintShades()
-		end)
+		end))
 	end
 
 	function GF.ShadeAlpha(fs, a)
@@ -176,9 +176,9 @@ ns.UI.GuideFrame.Part(function(GF)
 			if on and not GF.shadeHooked[fs] then
 				GF.shadeHooked[fs] = true
 				for _, m in ipairs({ "SetText", "SetFormattedText", "SetWidth", "Show", "Hide", "SetShown" }) do
-					if fs[m] then hooksecurefunc(fs, m, GF.QueueShades) end
+					if fs[m] then hooksecurefunc(fs, m, ns.Hook("hook " .. m .. " GuideFrameLook", GF.QueueShades)) end
 				end
-				hooksecurefunc(fs, "SetAlpha", GF.ShadeAlpha)
+				hooksecurefunc(fs, "SetAlpha", ns.Hook("hook SetAlpha GuideFrameLook", GF.ShadeAlpha))
 			end
 			GF.ShadeText(fs, on)
 		end
@@ -200,12 +200,29 @@ ns.UI.GuideFrame.Part(function(GF)
 	function GF.ApplyStyle()
 		if not F then return end
 		local clear = transparent()
-		F.psBare = clear
+		-- Bare: the transparent style, and the pill bar while it stands on the world (GF.PillBare).
+		F.psBare = clear or GF.PillBare()
+		-- Super compact and the transparent style: its buttons are their glyph alone, every look's art off (W.PlainIcons).
+		local mini = GF.Minimal()
+		W.PlainIcons(F, clear or mini)
+		local bv, goals = GF.bodyView, GF.parts and GF.parts.goals
+		if bv then
+			bv.psNoBar = mini or nil
+			if mini then bv.Bar:Hide() end
+		end
+		if goals then
+			goals.psNoBar = mini or nil
+			if mini then
+				Anim.Stop(goals.Bar, "alpha")
+				goals.Bar:SetAlpha(0)
+				goals.Bar:Hide()
+			end
+		end
 		-- This window's own ground and border (guideWindow.border).
 		F.psNoBorder = not GF.On("border") or nil
 		GF.ApplyGround()
 		local skin = Theme.SkinKey()
-		band:SetShown(not clear and skin == "polestar")
+		band:SetShown(not clear and skin == "polestar" and not GF.Minimal())
 		local backing = GF.Backing() and true or false
 		GF.veil:SetShown(backing)
 		band.Veil:SetShown(backing)
@@ -217,14 +234,17 @@ ns.UI.GuideFrame.Part(function(GF)
 		-- house state above: it may show the title bar (`bar`) and the close
 		-- square (`close`), hide the band and set `menuRight`, the menu's inset
 		-- from the right edge (room for the close square). The rule then takes
-		-- the bar's line (GF.PaintRule).
+		-- the bar's line (GF.PaintRule). Not on a bare window (psBare: the
+		-- transparent style, super compact on a step): it has no title, and a
+		-- skin's art for it (Aurora's curtain over the band) would stand on the world.
 		local title = GF.TitleParts(nav.TitleBar, nav.Close, nav.Rule, band)
-		if not clear then GF.Hook("guideTitle", nav, title) end
+		if not F.psBare then GF.Hook("guideTitle", nav, title) end
 		nav.Menu:ClearAllPoints()
 		nav.Menu:SetPoint("RIGHT", nav, "RIGHT", -(tonumber(title.menuRight) or 8), 0)
 		GF.PaintRule(nav.Rule)
-		-- Blizzard's damage meter header bar under the tabs.
-		Theme.KitStrip(strip, not clear)
+		-- Blizzard's damage meter header bar under the tabs; super compact has no
+		-- tabs or navigator for it to cover (it would sit behind the notice).
+		Theme.KitStrip(strip, not clear and not GF.Minimal())
 		-- The quest tracker's header behind the focus (Forever, Blizzard),
 		-- unless the layout leaves it out (GF.Shows "kitHeader").
 		Theme.KitHeader(person, not clear and GF.Shows("kitHeader", true))
@@ -243,7 +263,8 @@ ns.UI.GuideFrame.Part(function(GF)
 		W.Painter(foot.Line.Track, paintTrack)
 		if GF.here then W.Painter(GF.here.Panel, GF.PaintHerePanel) end
 		if GF.PlayNext then GF.PlayNext.Style() end
-		local outline = clear and GF.Outline()
+		-- Outlined on the world: the transparent style, and super compact's plain lines (F.psBare).
+		local outline = F.psBare and GF.Outline()
 		for i = 1, #texts do Theme.SetOutline(texts[i], outline) end
 		-- Tick boxes on the world: a scrim inside and an ink edge. The house
 		-- look's lit goal goes with the ground (GF.PaintMark).
@@ -323,7 +344,8 @@ ns.UI.GuideFrame.Part(function(GF)
 		-- middle of their tab's art.
 		b.Close:ClearAllPoints()
 		b.Close:SetPoint("RIGHT", b, "RIGHT", -3 - Theme.Metric("guideTabInset", 0), 0)
-		local kit, mid = Theme.KitTab(b, b.psActive, nil, true, b.Close)
+		b.psBare = F.psBare or nil
+		local kit, mid = Theme.KitTab(b, b.psActive, nil, true, b.Close, GF.BarsBottom())
 		-- The close at the skin's rest strength (a skin change while it rests).
 		if not b:IsMouseOver() then b.Close:SetAlpha(GF.TabCloseRest()) end
 		b.Icon:SetPoint("LEFT", b, "LEFT", 9, kit and mid or 0)

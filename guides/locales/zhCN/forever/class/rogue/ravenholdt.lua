@@ -15,8 +15,8 @@ return {
 	-- Step 1: The Elegant Letter
 	-- {item:17126} Elegant Letter
 	["The {item:17126}"] = "{item:17126}",
-	-- {npc:332} Master Mathias Shaw · {npc:918} Osborne the Night Man · {zone:1453} Stormwind · {zone:1454} Orgrimmar · {item:17126} Elegant Letter · {npc:13936} Ravenholdt · {item:17125} Seal of Ravenholdt · {npc:6707} Fahrad · {spell:1846} Detect Traps
-	["At 24 any capital's rogue trainer ({npc:332} or {npc:918} in {zone:1453}, Gest or Ormok in {zone:1454}, and the others) has an {item:17126} from {npc:13936} for you: ask for it in their talk window. Open it: the quest gives you the {item:17125} for {npc:6707}. Learn {spell:1846} from your trainer first if you have not; the way in is a test of it."] = "24级时，任意主城的潜行者训练师（{zone:1453}的{npc:332}或{npc:918}、{zone:1454}的盖斯特或奥莫克，以及其他主城的训练师）都有{npc:13936}送你的{item:17126}：在交谈窗口中索取。打开后，任务会给你送给{npc:6707}的{item:17125}。若还没学会{spell:1846}，先向训练师学习；进去的路线会考验这个技能。",
+	-- {npc:332} Master Mathias Shaw · {npc:918} Osborne the Night Man · {zone:1453} Stormwind · {npc:3327} Gest · {zone:1454} Orgrimmar · {item:17126} Elegant Letter · {npc:13936} Ravenholdt · {item:17125} Seal of Ravenholdt · {npc:6707} Fahrad · {spell:1846} Detect Traps
+	["At 24 any capital's rogue trainer ({npc:332} or {npc:918} in {zone:1453}, {npc:3327} or Ormok in {zone:1454}, and the others) has an {item:17126} from {npc:13936} for you: ask for it in their talk window. Open it: the quest gives you the {item:17125} for {npc:6707}. Learn {spell:1846} from your trainer first if you have not; the way in is a test of it."] = "达到24级后，找任意主城的潜行者训练师，在对话选项里索取{npc:13936}寄来的{item:17126}。例如，{zone:1453}可以找{npc:332}或{npc:918}，{zone:1454}可以找{npc:3327}或奥莫克。打开信件接任务，拿到要交给{npc:6707}的{item:17125}。如果还没学会{spell:1846}，出发前先找训练师学习，进去的路上会考验这项技能。",
 
 	-- Step 2: Ravenholdt Manor
 	-- {area:272} Tarren Mill · {area:271} Southshore · {area:275} Durnholde Keep · {spell:1846} Detect Traps · {area:3486} Ravenholdt Manor · {npc:6707} Fahrad · {npc:13936} Ravenholdt
@@ -76,6 +76,7 @@ return {
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["At 24 an {item:17126} from {npc:13936} starts this; the data gives it to you through {npc:332} or {npc:918} in {zone:1453}, or Gest or Ormok in {zone:1454}. The quest hands you the {item:17125} for {npc:6707}."] = "24级时，一封来自{npc:13936}的{item:17126}开启此任务；数据显示它通过{zone:1453}的{npc:332}或{npc:918}，或{zone:1454}的盖斯特或奥莫克交给你。任务会给你{item:17125}，交给{npc:6707}。",
+	-- ["At 24 any capital's rogue trainer ({npc:332} or {npc:918} in {zone:1453}, Gest or Ormok in {zone:1454}, and the others) has an {item:17126} from {npc:13936} for you: ask for it in their talk window. Open it: the quest gives you the {item:17125} for {npc:6707}. Learn {spell:1846} from your trainer first if you have not; the way in is a test of it."] = "24级时，任意主城的潜行者训练师（{zone:1453}的{npc:332}或{npc:918}、{zone:1454}的盖斯特或奥莫克，以及其他主城的训练师）都有{npc:13936}送你的{item:17126}：在交谈窗口中索取。打开后，任务会给你送给{npc:6707}的{item:17125}。若还没学会{spell:1846}，先向训练师学习；进去的路线会考验这个技能。",
 	-- ["At 36, {npc:13085} sends you after Barton's scouting report. Barton leads a Syndicate party at {area:280}, in the east of the {zone:1416}: pick his pocket, do not kill him."] = "36级时，{npc:13085}派你去取巴顿的侦察报告。巴顿在{zone:1416}东部的{area:280}带领一支辛迪加队伍：偷他的口袋，不要杀他。",
 	-- ["Horde fly to {area:272}, Alliance to {area:271}. The manor hides in the hills east of {area:272}, up a path into the {zone:1416}; the Rite of Cunning is passing its way in."] = "部落飞往{area:272}，联盟飞往{area:271}。庄园隐藏在{area:272}东边的山丘中，沿小路进入{zone:1416}；前往庄园的途中会接受狡诈仪式的考验。",
 	-- ["Opens {area:3486}, the hidden rogue house in the Alterac hills, and its first jobs."] = "开启{area:3486}——奥特兰克山区隐秘的潜行者宅邸，以及它的首批任务。",

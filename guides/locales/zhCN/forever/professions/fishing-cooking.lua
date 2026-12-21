@@ -122,113 +122,108 @@ return {
 	-- {skill:356} Fishing
 	["{skill:356} 130 first: the next waters need it."] = "先把{skill:356}练到 130，下一片水域需要这个技能等级。",
 
-	-- Step 28: Read Expert Fishing - The Bass and You
+	-- Step 28: Buy Expert Fishing - The Bass and You · Old Man Heming, Stranglethorn Vale
+	-- {item:16083} Expert Fishing - The Bass and You · {npc:2626} Old Man Heming · {zone:1434} Stranglethorn Vale
+	["Buy {item:16083} · {npc:2626}, {zone:1434}"] = "购买{item:16083} · {zone:1434}的{npc:2626}",
+	["Sold there only, or at the Auction House."] = "只有这里的商人出售这本书，也可在拍卖行购买。",
+
+	-- Step 29: Read Expert Fishing - The Bass and You
 	-- {item:16083} Expert Fishing - The Bass and You
 	["Read {item:16083}"] = "阅读{item:16083}",
 	-- {npc:2626} Old Man Heming
 	["{npc:2626} sells it; it needs level 20."] = "可向{npc:2626}购买，阅读需要角色 20 级。",
 	-- {item:16083} Expert Fishing - The Bass and You · {skill:356} Fishing
-	["Buy and read {item:16083} (Expert {skill:356})"] = "购买并阅读{item:16083}（高级{skill:356}）",
+	["Read {item:16083} (Expert {skill:356})"] = "阅读{item:16083}，学习高级{skill:356}",
 
-	-- Step 29: Buy 2 Shiny Baubles
+	-- Step 30: Buy 2 Shiny Baubles
 	-- plural, as words: Shiny Baubles = {item:6529} Shiny Bauble
 	["Buy 2 Shiny Baubles"] = "购买 2 个闪光的小珠",
 	-- {skill:356} Fishing
 	["Some waters here lose fish below {skill:356} 150."] = "{skill:356}低于 150 时，这里有些水域会有鱼脱钩。",
 
-	-- Step 30: Fish 28 Raw Longjaw Mud Snapper · Fishing: Professions tab (K by default)
+	-- Step 31: Fish 28 Raw Longjaw Mud Snapper · Fishing: Professions tab (K by default)
 	-- {item:6289} Raw Longjaw Mud Snapper · {skill:356} Fishing
 	["Fish 28 {item:6289} · {skill:356}: Professions tab (K by default)"] = "钓 28 条{item:6289} · {skill:356}：专业技能页（默认 K 键）",
 	-- {item:4592} Longjaw Mud Snapper
 	["For 28 {item:4592}."] = "用于制作 28 份{item:4592}。",
 
-	-- Step 33: Cook 27 Longjaw Mud Snapper until Cooking 100
+	-- Step 34: Cook 27 Longjaw Mud Snapper until Cooking 100
 	-- {item:4592} Longjaw Mud Snapper · {skill:185} Cooking
 	["Cook 27 {item:4592} until {skill:185} 100"] = "制作 27 份{item:4592} 至 {skill:185} 100",
 
-	-- Step 34: Fish 53 Raw Bristle Whisker Catfish · Fishing: Professions tab (K by default)
+	-- Step 35: Fish 53 Raw Bristle Whisker Catfish · Fishing: Professions tab (K by default)
 	-- {item:6308} Raw Bristle Whisker Catfish · {skill:356} Fishing
 	["Fish 53 {item:6308} · {skill:356}: Professions tab (K by default)"] = "钓 53 条{item:6308} · {skill:356}：专业技能页（默认 K 键）",
 	-- {item:4593} Bristle Whisker Catfish
 	["For 53 {item:4593}."] = "用于制作 53 份{item:4593}。",
 
-	-- Step 35: Buy Recipe: Bristle Whisker Catfish
+	-- Step 36: Buy Recipe: Bristle Whisker Catfish
 	-- {item:6330} Recipe: Bristle Whisker Catfish
 	["Buy {item:6330}"] = "购买{item:6330}",
 
-	-- Step 36: Use Recipe: Bristle Whisker Catfish
+	-- Step 37: Use Recipe: Bristle Whisker Catfish
 	-- {item:6330} Recipe: Bristle Whisker Catfish
 	["Use {item:6330}"] = "使用{item:6330}",
 
-	-- Step 38: Cook 52 Bristle Whisker Catfish until Cooking 150
+	-- Step 39: Cook 52 Bristle Whisker Catfish until Cooking 150
 	-- {item:4593} Bristle Whisker Catfish · {skill:185} Cooking
 	["Cook 52 {item:4593} until {skill:185} 150"] = "制作 52 份{item:4593} 至 {skill:185} 150",
 
-	-- Step 39: Read Expert Cookbook
+	-- Step 40: Buy Expert Cookbook · Shandrina
+	-- {item:16072} Expert Cookbook · {npc:3955} Shandrina
+	["Buy {item:16072} · {npc:3955}"] = "购买{item:16072} · {npc:3955}",
+
+	-- Step 41: Buy Expert Cookbook · Wulan
+	-- {item:16072} Expert Cookbook · {npc:12033} Wulan
+	["Buy {item:16072} · {npc:12033}"] = "购买{item:16072} · {npc:12033}",
+
+	-- Step 42: Read Expert Cookbook
 	-- {item:16072} Expert Cookbook
 	["Read {item:16072}"] = "阅读{item:16072}",
 	-- {npc:3955} Shandrina · {npc:12033} Wulan
 	["{npc:3955} and {npc:12033} sell it."] = "{npc:3955}和{npc:12033}都出售这本书。",
 	-- {item:16072} Expert Cookbook · {skill:185} Cooking
-	["Buy and read {item:16072} (Expert {skill:185})"] = "购买并阅读{item:16072}（高级{skill:185}）",
+	["Read {item:16072} (Expert {skill:185})"] = "阅读{item:16072}，学习高级{skill:185}",
 
-	-- Step 40: Fish until Fishing 205 · Fishing: Professions tab (K by default)
+	-- Step 43: Fish until Fishing 205 · Fishing: Professions tab (K by default)
 	-- {skill:356} Fishing
 	["Fish until {skill:356} 205 · {skill:356}: Professions tab (K by default)"] = "钓鱼 至 {skill:356} 205 · {skill:356}：专业技能页（默认 K 键）",
 	-- {skill:356} Fishing
 	["{skill:356} 205 first: the next waters need it."] = "先把{skill:356}练到 205，下一片水域需要这个技能等级。",
 
-	-- Step 41: Fish 86 Raw Bristle Whisker Catfish · Fishing: Professions tab (K by default)
+	-- Step 44: Fish 86 Raw Bristle Whisker Catfish · Fishing: Professions tab (K by default)
 	-- {item:6308} Raw Bristle Whisker Catfish · {skill:356} Fishing
 	["Fish 86 {item:6308} · {skill:356}: Professions tab (K by default)"] = "钓 86 条{item:6308} · {skill:356}：专业技能页（默认 K 键）",
 	-- {item:4593} Bristle Whisker Catfish
 	["For 86 {item:4593}."] = "用于制作 86 份{item:4593}。",
 
-	-- Step 44: Cook 69 Bristle Whisker Catfish until Cooking 175
+	-- Step 47: Cook 69 Bristle Whisker Catfish until Cooking 175
 	-- {item:4593} Bristle Whisker Catfish · {skill:185} Cooking
 	["Cook 69 {item:4593} until {skill:185} 175"] = "制作 69 份{item:4593} 至 {skill:185} 175",
 
-	-- Step 45: Buy 4 Shiny Baubles
+	-- Step 48: Buy 4 Shiny Baubles
 	-- plural, as words: Shiny Baubles = {item:6529} Shiny Bauble
 	["Buy 4 Shiny Baubles"] = "购买 4 个闪光的小珠",
 	-- {skill:356} Fishing
 	["Some waters here lose fish below {skill:356} 225."] = "{skill:356}低于 225 时，这里有些水域会有鱼脱钩。",
 
-	-- Step 46: Fish 53 Raw Mithril Head Trout · Fishing: Professions tab (K by default)
+	-- Step 49: Fish 53 Raw Mithril Head Trout · Fishing: Professions tab (K by default)
 	-- {item:8365} Raw Mithril Head Trout · {skill:356} Fishing
 	["Fish 53 {item:8365} · {skill:356}: Professions tab (K by default)"] = "钓 53 条{item:8365} · {skill:356}：专业技能页（默认 K 键）",
 	-- {spell:20916} Mithril Headed Trout
 	["For 53 {spell:20916}."] = "用来做 53 份{spell:20916}。",
 
-	-- Step 47: Buy Recipe: Mithril Head Trout
+	-- Step 50: Buy Recipe: Mithril Head Trout
 	-- {item:17062} Recipe: Mithril Head Trout
 	["Buy {item:17062}"] = "购买{item:17062}",
 
-	-- Step 48: Use Recipe: Mithril Head Trout
+	-- Step 51: Use Recipe: Mithril Head Trout
 	-- {item:17062} Recipe: Mithril Head Trout
 	["Use {item:17062}"] = "使用{item:17062}",
 
-	-- Step 50: Cook 52 Mithril Headed Trout until Cooking 225
+	-- Step 53: Cook 52 Mithril Headed Trout until Cooking 225
 	-- {spell:20916} Mithril Headed Trout · {skill:185} Cooking
 	["Cook 52 {spell:20916} until {skill:185} 225"] = "制作 52 份{spell:20916} 至 {skill:185} 225",
-
-	-- Step 51: Get 12 Giant Eggs
-	-- plural, as words: Giant Eggs = {item:12207} Giant Egg
-	["Get 12 Giant Eggs"] = "获取 12 枚巨蛋",
-	-- {npc:2929} Savage Owlbeast · {zone:1425} The Hinterlands
-	["{npc:2929} (54%) in {zone:1425} drop them."] = "{npc:2929}有 54% 的概率掉落巨蛋，这种枭兽出没于{zone:1425}。",
-
-	-- Step 52: Buy 20 Alterac Swiss
-	-- {item:8932} Alterac Swiss
-	["Buy 20 {item:8932}"] = "购买 20 份{item:8932}",
-	-- {quest:6610} Clamlette Surprise · {skill:185} Cooking
-	["For {quest:6610}, which teaches Artisan {skill:185}."] = "用于任务{quest:6610}，完成后可学会专家级{skill:185}。",
-
-	-- Step 53: Get 10 Zesty Clam Meat
-	-- {item:7974} Zesty Clam Meat
-	["Get 10 {item:7974}"] = "获取 10 份{item:7974}",
-	-- plural, as words: Big-mouth Clams = {item:7973} Big-mouth Clam
-	["Big-mouth Clams from Muckshell crabs by Theramore."] = "击杀塞拉摩岛附近的污壳龙虾人，拾取并打开掉落的巨型蚌壳。",
 
 	-- Step 54: Fish until Fishing 225 · Fishing: Professions tab (K by default)
 	-- {skill:356} Fishing
@@ -291,13 +286,30 @@ return {
 	-- {spell:20916} Mithril Headed Trout
 	["For 86 {spell:20916}."] = "用来做 86 份{spell:20916}。",
 
-	-- Step 66: Accept Clamlette Surprise
+	-- Step 66: Get 12 Giant Eggs
+	-- plural, as words: Giant Eggs = {item:12207} Giant Egg
+	["Get 12 Giant Eggs"] = "获取 12 枚巨蛋",
+	-- {npc:2929} Savage Owlbeast · {zone:1425} The Hinterlands
+	["{npc:2929} (54%) in {zone:1425}, or AH."] = "在{zone:1425}击杀{npc:2929}（掉率54%），或去拍卖行购买。",
+
+	-- Step 67: Buy 20 Alterac Swiss
+	-- {item:8932} Alterac Swiss
+	["Buy 20 {item:8932}"] = "购买 20 份{item:8932}",
+	-- {quest:6610} Clamlette Surprise · {skill:185} Cooking
+	["For {quest:6610}, which teaches Artisan {skill:185}."] = "用于任务{quest:6610}，完成后可学会专家级{skill:185}。",
+
+	-- Step 68: Get 10 Zesty Clam Meat
+	-- {item:7974} Zesty Clam Meat
+	["Get 10 {item:7974}"] = "获取 10 份{item:7974}",
+	["Muckshell crabs by Theramore, or the Auction House."] = "在塞拉摩附近击杀污壳龙虾人，或去拍卖行购买。",
+
+	-- Step 69: Accept Clamlette Surprise
 	-- {quest:6610} Clamlette Surprise
 	["Accept {quest:6610}"] = "接取任务{quest:6610}",
 	-- {skill:185} Cooking
 	["Needs {skill:185} skill 225 and level 35."] = "需要{skill:185}技能达到 225，角色达到 35 级。",
 
-	-- Step 67: Hand in Clamlette Surprise
+	-- Step 70: Hand in Clamlette Surprise
 	-- {quest:6610} Clamlette Surprise
 	["Hand in {quest:6610}"] = "交还任务{quest:6610}",
 	-- {skill:185} Cooking
@@ -305,61 +317,61 @@ return {
 	-- {skill:185} Cooking
 	["Artisan {skill:185}"] = "专家级{skill:185}",
 
-	-- Step 70: Cook 69 Mithril Headed Trout until Cooking 250
+	-- Step 73: Cook 69 Mithril Headed Trout until Cooking 250
 	-- {spell:20916} Mithril Headed Trout · {skill:185} Cooking
 	["Cook 69 {spell:20916} until {skill:185} 250"] = "制作 69 份{spell:20916} 至 {skill:185} 250",
 
-	-- Step 71: Buy 11 Nightcrawlers
+	-- Step 74: Buy 11 Nightcrawlers
 	-- {item:6530} Nightcrawlers
 	["Buy 11 {item:6530}"] = "购买 11 份{item:6530}",
 	-- {skill:356} Fishing
 	["Some waters here lose fish below {skill:356} 300."] = "{skill:356}低于 300 时，这里有些水域会有鱼脱钩。",
 
-	-- Step 72: Fish 47 Raw Redgill · Fishing: Professions tab (K by default)
+	-- Step 75: Fish 47 Raw Redgill · Fishing: Professions tab (K by default)
 	-- {item:13758} Raw Redgill · {skill:356} Fishing
 	["Fish 47 {item:13758} · {skill:356}: Professions tab (K by default)"] = "钓 47 条{item:13758} · {skill:356}：专业技能页（默认 K 键）",
 	["For 47 Filets of Redgill."] = "用来做 47 份油炸红腮鱼。",
 
-	-- Step 73: Buy Recipe: Filet of Redgill
+	-- Step 76: Buy Recipe: Filet of Redgill
 	-- {item:13941} Recipe: Filet of Redgill
 	["Buy {item:13941}"] = "购买{item:13941}",
 
-	-- Step 74: Use Recipe: Filet of Redgill
+	-- Step 77: Use Recipe: Filet of Redgill
 	-- {item:13941} Recipe: Filet of Redgill
 	["Use {item:13941}"] = "使用{item:13941}",
 
-	-- Step 76: Cook 43 Filets of Redgill until Cooking 285
+	-- Step 79: Cook 43 Filets of Redgill until Cooking 285
 	-- {skill:185} Cooking
 	["Cook 43 Filets of Redgill until {skill:185} 285"] = "制作 43 份油炸红腮鱼 至 {skill:185} 285",
 
-	-- Step 77: Fish 18 Raw Nightfin Snapper · Fishing: Professions tab (K by default)
+	-- Step 80: Fish 18 Raw Nightfin Snapper · Fishing: Professions tab (K by default)
 	-- {item:13759} Raw Nightfin Snapper · {skill:356} Fishing
 	["Fish 18 {item:13759} · {skill:356}: Professions tab (K by default)"] = "钓 18 条{item:13759} · {skill:356}：专业技能页（默认 K 键）",
 	-- {skill:356} Fishing
 	-- plural, as words: Nightfin Soups = {item:13931} Nightfin Soup
 	["For 18 Nightfin Soups. {skill:356} 264 to 272 on the way."] = "用来做 18 份夜鳞鱼汤。途中{skill:356}从 264 升到 272。",
 
-	-- Step 78: Fish until Fishing 300 · Fishing: Professions tab (K by default)
+	-- Step 81: Fish until Fishing 300 · Fishing: Professions tab (K by default)
 	-- {skill:356} Fishing
 	["Fish until {skill:356} 300 · {skill:356}: Professions tab (K by default)"] = "钓鱼 至 {skill:356} 300 · {skill:356}：专业技能页（默认 K 键）",
 	-- {skill:356} Fishing · {skill:185} Cooking
 	["{skill:356} 300 first: the guide ends with {skill:185}."] = "先把{skill:356}练到 300，最后再练{skill:185}。",
 
-	-- Step 79: Buy Recipe: Nightfin Soup
+	-- Step 82: Buy Recipe: Nightfin Soup
 	-- {item:13945} Recipe: Nightfin Soup
 	["Buy {item:13945}"] = "购买{item:13945}",
 
-	-- Step 80: Use Recipe: Nightfin Soup
+	-- Step 83: Use Recipe: Nightfin Soup
 	-- {item:13945} Recipe: Nightfin Soup
 	["Use {item:13945}"] = "使用{item:13945}",
 
-	-- Step 81: Buy 17 Refreshing Spring Water
+	-- Step 84: Buy 17 Refreshing Spring Water
 	-- {item:159} Refreshing Spring Water
 	["Buy 17 {item:159}"] = "购买 17 份{item:159}",
 	-- plural, as words: Nightfin Soups = {item:13931} Nightfin Soup
 	["For 17 Nightfin Soups."] = "用来做 17 份夜鳞鱼汤。",
 
-	-- Step 83: Cook 17 Nightfin Soups until Cooking 300
+	-- Step 86: Cook 17 Nightfin Soups until Cooking 300
 	-- {skill:185} Cooking
 	-- plural, as words: Nightfin Soups = {item:13931} Nightfin Soup
 	["Cook 17 Nightfin Soups until {skill:185} 300"] = "制作 17 份夜鳞鱼汤 至 {skill:185} 300",
@@ -370,6 +382,9 @@ return {
 	-- ["Artisan {skill:356}"] = "专家级{skill:356}",
 	-- ["Artisan {skill:356} (cap 300) comes from {npc:12919} in {zone:1445}. The fishing trainer in {zone:1454} sends you to him; the quest needs skill 225 and level 35."] = "专家级{skill:356}（上限300）由{zone:1445}的{npc:12919}传授。{zone:1454}的钓鱼训练师会让你去找他；任务需要技能225和35级。",
 	-- ["Artisan {skill:356} (cap 300) comes from {npc:12919} in {zone:1445}. The fishing trainer in {zone:1455} sends you to him; the quest needs skill 225 and level 35."] = "专家级{skill:356}（上限300）由{zone:1445}的{npc:12919}传授。{zone:1455}的钓鱼训练师会让你去找他；任务需要技能225和35级。",
+	-- ["Big-mouth Clams from Muckshell crabs by Theramore."] = "击杀塞拉摩岛附近的污壳龙虾人，拾取并打开掉落的巨型蚌壳。",
+	-- ["Buy and read {item:16072} (Expert {skill:185})"] = "购买并阅读{item:16072}（高级{skill:185}）",
+	-- ["Buy and read {item:16083} (Expert {skill:356})"] = "购买并阅读{item:16083}（高级{skill:356}）",
 	-- ["Expert {skill:185}"] = "高级{skill:185}",
 	-- ["Expert {skill:356}"] = "高级{skill:356}",
 	-- ["Fish along the coast of {zone:1443} ({area:598} in the north-west, or the shore west of {area:2408}) until you catch a {item:16968}: about one catch in five there brings it up, and it bites nowhere else. At skill 225 nothing gets away here."] = "沿 {zone:1443} 海岸钓鱼（西北面的 {area:598}，或 {area:2408} 西面的海岸），直到钓到 {item:16968}：那里每次上钩约有五分之一概率是它，其他地方钓不到。技能225时，这里不会有鱼逃脱。",
@@ -382,4 +397,5 @@ return {
 	-- ["Journeyman {skill:356}"] = "中级{skill:356}",
 	-- ["{item:7974} comes from Big-mouth Clams: open each one, every clam holds one. The Muckshell crabs on the {zone:1445} coast south-west of Theramore drop a clam about seven kills in ten, so ten clams take about fifteen kills, on your way to {zone:1446}. The Steeljaw Snappers on {zone:1446}'s east coast drop them about one kill in three."] = "{item:7974} 来自巨型蚌壳：逐个打开，每个里面都有一个。{zone:1445} 海岸、塞拉摩西南的泥壳蟹约每十次击杀有七次掉落蚌壳，所以在前往 {zone:1446} 的途中，杀约十五只就能获得十个蚌壳。{zone:1446} 东海岸的钢腭钳嘴龟掉率约为三分之一。",
 	-- ["{npc:12919} fishes from the shore of a small island off the east coast, south of Theramore; swim over from the coast."] = "{npc:12919}在东海岸外、塞拉摩南面的一座小岛岸边钓鱼；从海岸游过去。",
+	-- ["{npc:2929} (54%) in {zone:1425} drop them."] = "{npc:2929}有 54% 的概率掉落巨蛋，这种枭兽出没于{zone:1425}。",
 }

@@ -27,10 +27,15 @@
 -- runs Polestar (Party.AllRunPolestar). The first line sent says once per
 -- account where to turn it off.
 --
--- A chat filter on the party and instance channels draws Polestar's star
--- (the addon's logo) in place of the marker's token for Polestar users, drops
--- your own lines unless party.chatEcho is on, and drops other players' lines
--- with party.chatHideOthers on.
+-- A chat filter on the party and instance channels drops your own lines
+-- unless party.chatEcho is on, and other players' lines with
+-- party.chatHideOthers on. A line it keeps is shown as the client sent it,
+-- never rewritten (#4684): a filter that returns arguments hands the client
+-- all of them back from addon code, the line's id among them, and that
+-- tainted id stays in the chat history, where reporting any player
+-- (FCF_RemoveAllMessagesFromChanSender) compares it and fails. Polestar's
+-- star (the addon's logo) goes beside the sender's name instead, through a
+-- sender-name filter that hands back only the name.
 
 local ADDON, ns = ...
 local L, LC = ns.L, ns.LC
@@ -62,12 +67,19 @@ local settleUntil = 0
 local readPending, pumpPending = false, false
 local lastSentAt
 
+local function readable(v)
+	local R = ns.Compat and ns.Compat.Readable
+	if R then return R(v) end
+	if issecretvalue and issecretvalue(v) then return nil end
+	return v
+end
+
 local function grouped()
-	return IsInGroup and IsInGroup() and not (IsInRaid and IsInRaid()) or false
+	return readable(IsInGroup and IsInGroup()) and not readable(IsInRaid and IsInRaid()) or false
 end
 
 local function chatType()
-	if LE_PARTY_CATEGORY_INSTANCE and IsInGroup(LE_PARTY_CATEGORY_INSTANCE) then return "INSTANCE_CHAT" end
+	if LE_PARTY_CATEGORY_INSTANCE and readable(IsInGroup and IsInGroup(LE_PARTY_CATEGORY_INSTANCE)) then return "INSTANCE_CHAT" end
 	return "PARTY"
 end
 
@@ -320,7 +332,8 @@ end
 -- Listens while a setting is on and you are in a party; solo, only the
 -- roster events (with a setting on).
 local function apply()
-	local chat, loot = ns.Get("party.chat") and true or false, ns.Get("party.chatLoot") and true or false
+	local lite = ns.LiteMode and ns.LiteMode()
+	local chat, loot = not lite and ns.Get("party.chat") and true or false, not lite and ns.Get("party.chatLoot") and true or false
 	local enabled = chat or loot
 	if enabled then
 		ns.RegisterEvent("GROUP_ROSTER_UPDATE", apply)
@@ -356,7 +369,7 @@ local function apply()
 end
 
 ---------------------------------------------------------------------------
--- The chat filter: Polestar's star for Polestar users
+-- The chat filters: your own lines, others' on request, the star by the name
 ---------------------------------------------------------------------------
 
 -- The tokens the marker starts with in every language (the locales'
@@ -375,25 +388,39 @@ function PartyChat.MarkerToken(msg)
 end
 
 -- ChatFrameUtil.AddMessageEventFilter's callback: true drops the line;
--- false and the arguments shows it with them.
-local function filter(_, _, msg, author, ...)
-	local n = PartyChat.MarkerToken(msg)
-	if not n then return false end
+-- nothing shows it as the client sent it. It never returns the line's
+-- arguments: any it returned would replace all of them (ChatFrameFilters.lua),
+-- the line id too, tainted (#4684).
+local function filter(_, _, msg, author)
+	if not PartyChat.MarkerToken(msg) then return end
 	if ns.Compat.SenderIsMe(author) then
 		if not ns.Get("party.chatEcho") then return true end
 	elseif ns.Get("party.chatHideOthers") then
 		return true
 	end
-	return false, PartyChat.ICON .. msg:sub(n + 1), author, ...
 end
 
 local FILTERED = { "CHAT_MSG_PARTY", "CHAT_MSG_PARTY_LEADER", "CHAT_MSG_INSTANCE_CHAT", "CHAT_MSG_INSTANCE_CHAT_LEADER" }
+local NAMED = {}
+for _, ev in ipairs(FILTERED) do NAMED[ev] = true end
+
+-- ChatFrameUtil.AddSenderNameFilter's callback, (event, the name as the chat
+-- frame decorated it, then the line's arguments from the message filters:
+-- text first; Blizzard_ChatFrameBase ChatFrameUtil.GetDecoratedSenderName):
+-- Polestar's star before the name of a Polestar party or instance line, and
+-- nothing, the name kept, for every other line. It runs for every channel.
+local function senderName(event, name, msg)
+	if not NAMED[event] or type(name) ~= "string" or ns.Compat.IsSecret(name) or not PartyChat.MarkerToken(msg) then return nil end
+	return PartyChat.ICON .. name
+end
+
 local filtering = false
 local function addFilter()
 	local add = (ChatFrameUtil and ChatFrameUtil.AddMessageEventFilter) or ChatFrame_AddMessageEventFilter
 	if filtering or not add then return end
 	filtering = true
 	for _, ev in ipairs(FILTERED) do add(ev, filter) end
+	if ChatFrameUtil and ChatFrameUtil.AddSenderNameFilter then ChatFrameUtil.AddSenderNameFilter(senderName) end
 end
 
 ns.OnLogin(function()

@@ -89,8 +89,9 @@ return {
 	["Enriched Manna Biscuits: {npc:10857}, {area:3197}"] = "Biscoitos de Maná Enriquecidos: {npc:10857}, {area:3197}",
 
 	-- Step 13: Merideth Carlson
-	-- {npc:2357} Merideth Carlson · {area:271} Southshore · {quest:7645} Manna-Enriched Horse Feed
-	["{npc:2357} breeds horses in {area:271}'s stable. She makes the {quest:7645} from the 20 biscuits and 50 gold, taken at the hand-in."] = "{npc:2357} cria cavalos no estábulo de {area:271}. Ela faz {quest:7645} com os 20 biscoitos e 50 de ouro, cobrados na entrega.",
+	-- {npc:2357} Merideth Carlson · {area:271} Southshore · {quest:7645} Manna-Enriched Horse Feed · {npc:10857} Argent Quartermaster Lightspark · {area:3197} Chillwind Camp
+	-- plural, as words: Enriched Manna Biscuits = {item:13724} Enriched Manna Biscuit
+	["{npc:2357} breeds horses in {area:271}'s stable. She makes the {quest:7645} from the 20 Enriched Manna Biscuits (buy them from {npc:10857} at {area:3197} if you haven't yet) and 50 gold, taken at the hand-in."] = "",
 
 	-- Step 14: Dire Maul: Tendris Warpwood
 	-- {area:2577} Dire Maul · {zone:1444} Feralas · {item:18249} Crescent Key · {npc:11489} Tendris Warpwood · {npc:11459} Ironbark Protector · {quest:7643} Ancient Equine Spirit · {item:18753} Arcanite Barding
@@ -103,6 +104,10 @@ return {
 	["Two diamonds"] = "Dois diamantes",
 	-- {item:12800} Azerothian Diamond · {item:18335} Pristine Black Diamond · {npc:14695} Lord Blackwood
 	["An {item:12800} comes from Thorium veins and obsidian, about one vein in a hundred; a {item:18335} drops rarely from elites of level 59 and up (Revanchion and {npc:14695} about one kill in nine and one in a hundred). The Auction House is the usual source of both."] = "{item:12800} vem de veios de Tório e obsidiana, cerca de um veio em cem; {item:18335} cai raramente de elites de nível 59 ou mais (Revanchion e {npc:14695}, cerca de uma morte em nove e uma em cem). A Casa de Leilões é a fonte de costume dos dois.",
+	-- {item:12800} Azerothian Diamond
+	["{item:12800}: Trade District Auction House"] = "",
+	-- {item:18335} Pristine Black Diamond
+	["{item:18335}: Trade District Auction House"] = "",
 
 	-- Step 17: Lord Grayson Shadowbreaker
 	-- {item:18804} Lord Grayson's Satchel · {item:18746} Divination Scryer · {item:18792} Blessed Arcanite Barding
@@ -132,6 +137,7 @@ return {
 	-- ["{item:14047} drops from humanoids around level 50 and up; {item:8836} is an herb of the Plaguelands and {zone:1448}; Arcanite Bars are an {skill:171} transmute. The Auction House in {zone:1453}'s {object:2096} sells all three, and so do crafters."] = "{item:14047} cai de humanoides a partir do nível 50; {item:8836} é uma erva das Terras Pestilentas e de {zone:1448}; Barras de Arcanita são uma transmutação de {skill:171}. A Casa de Leilões no {object:2096} de {zone:1453} vende os três, assim como os artesãos.",
 	-- ["{npc:11406} is in {zone:1455}'s {object:32362}. Bring 150 gold: the censer is yours for a donation."] = "{npc:11406} está na {object:32362} de {zone:1455}. Leve 150 de ouro: o incensário é seu por uma doação.",
 	-- ["{npc:1416} works in {zone:1453}'s {object:28027}."] = "{npc:1416} trabalha no {object:28027} de {zone:1453}.",
+	-- ["{npc:2357} breeds horses in {area:271}'s stable. She makes the {quest:7645} from the 20 biscuits and 50 gold, taken at the hand-in."] = "{npc:2357} cria cavalos no estábulo de {area:271}. Ela faz {quest:7645} com os 20 biscoitos e 50 de ouro, cobrados na entrega.",
 	-- ["{npc:2357} breeds horses in {area:271}. She also wants 50 gold."] = "{npc:2357} cria cavalos em {area:271}. Ela também quer 50 de ouro.",
 	-- ["{object:2160} quartermasters sell the biscuits in fives once the {object:92525} is Friendly with you: {npc:10857} at {area:3197}, {npc:11536} at {area:2268}, {npc:10856} at the {area:813}."] = "Os intendentes da {object:2160} vendem os biscoitos de cinco em cinco quando a {object:92525} for Amistosa com você: {npc:10857} no {area:3197}, {npc:11536} na {area:2268}, {npc:10856} no {area:813}.",
 }

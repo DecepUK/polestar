@@ -165,7 +165,6 @@ step Sessaria Skystride
 step Olariaan Swiftburn
   only Skyborne
   tip The Shrine of Flames hides on the island's outer rim south-west of Valanaar, just south-east of Windfield Orchard: Olariaan Swiftburn keeps it.
-  level 13
   turnin 97243                                -- Olariaan Swiftburn
   accept 97244
 
@@ -177,7 +176,6 @@ step Skypriest Faladiel
 step Olariaan Swiftburn
   only Skyborne
   tip Back to Olariaan at the Shrine of Flames.
-  level 13
   turnin 97244                                -- Olariaan Swiftburn
   accept 97245
 

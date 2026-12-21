@@ -17,14 +17,15 @@ return {
 	["Lower {area:1583}: Halycon's pups"] = "",
 	-- {npc:10584} Urok Doomhowl
 	["Halycon's pups are deep in Lower Blackrock Spire (not Upper), beyond {npc:10584}'s ogres: a group dungeon for five, level 55-60. The cage works only on a living pup, and taking damage interrupts it."] = "",
-	-- {area:1583} Blackrock Spire
-	["Lower {area:1583}"] = "{area:1583}: нижняя часть",
+	-- {area:1583} Blackrock Spire · {zone:1428} Burning Steppes
+	["Lower {area:1583} ({zone:1428} entrance)"] = "",
 
 	-- Step 3: Back to Kibler
 	-- {npc:10260} Kibler
 	["Back to {npc:10260}"] = "Вернитесь: {npc:10260}",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
+	-- ["Lower {area:1583}"] = "{area:1583}: нижняя часть",
 	-- ["Upper {area:1583}"] = "{area:1583}: верхняя часть",
 	-- ["Upper {area:1583} is a raid group of up to ten, level 58-60. Use {npc:10260}'s cage on a {npc:10221} (Halycon's den) to get the {item:12263}."] = "Верхняя часть подземелья {area:1583} — рейд до десяти игроков, уровни 58-60. Используйте клетку NPC {npc:10260} на цели {npc:10221} (логово Халикона), чтобы получить {item:12263}.",
 	-- ["{npc:10260} stands at {area:251} in northern {zone:1428}, near the {area:254} path."] = "{npc:10260} стоит здесь: {area:251}, на севере зоны {zone:1428}, у тропы к месту {area:254}.",

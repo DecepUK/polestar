@@ -1,0 +1,23 @@
+guide forever/collectibles/pets/tiny-azure-whelpling
+title Tiny Azure Whelpling
+category Collectibles
+folder Companion pets · Drops
+keywords Azure Whelpling, Cobalt Whelp, Cobalt Broodling, Mazthoril, Winterspring, dragon, whelp
+collects 268503
+levels 54-60
+zone Winterspring
+
+# Tiny Azure Whelpling from the blue whelps of Mazthoril in Winterspring
+# (new in Forever).
+# Sources: items.json (item 268503 drops from Cobalt Whelp 10659 and Cobalt
+# Broodling 10660); npcs.json (Cobalt Whelp lvl 54-55, 13 spawns; Cobalt
+# Broodling lvl 55-56, 17 spawns; surrounding level 55-58 elite Cobalt
+# dragonkin and rare elite General Colbatann 10196 around Mazthoril); the
+# world database (18 Cobalt Whelp and 22 Cobalt Broodling spawns, 333-second
+# respawn, Classic data); Forever client 1.60.1.70888 (ItemSparse 268503:
+# Bonding 0, does not bind, so it can be traded; BattlePetSpecies 57, spell
+# 10696 Summon Azure Whelpling).
+
+step Mazthoril whelps
+  tip The Cobalt Whelps (levels 54-55) and Cobalt Broodlings (55-56) live in and around Mazthoril in central Winterspring, back about every five and a half minutes in Classic's data. Watch out for the level 55-58 elite Cobalt Wyrmkin, Scalebanes and Mageweavers (and the rare elite General Colbatann) patrolling among them: pull the non-elite whelps carefully around the approach outside the cave. Forever's exact drop chance is not recorded yet, so expect a long farm like the other rare whelplings. The item does not bind, so the Auction House may be quicker.
+  collect 268503 "Tiny Azure Whelpling" @57.8,50.4 -- Cobalt Whelps and Broodlings, Mazthoril

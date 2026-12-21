@@ -5,7 +5,7 @@
 // Heuristic (what a player levelling there actually fights):
 //   1. Samples are spawn points of NPCs that are friendly to neither faction
 //      (npcs.json `faction` null: hostile or neutral creatures) and of normal
-//      rank (`rank` absent: elites, rares, rare elites and bosses are not what
+//      rank (`rank` absent or 0: elites, rares, rare elites and bosses are not what
 //      a zone is levelled on). Each spawn point weighs 1, spread evenly over
 //      the NPC's level..levelMax.
 //   2. Critters and stragglers go: samples more than CRITTER_GAP levels below
@@ -44,7 +44,10 @@ const DEFAULTS = {
 // its P10 under the ground walks cross; the range itself keeps the P10. A zone gets `danger` only when
 // its floor is above its min. Same table as rust/crates/forge-world/src/zonelevels.rs DANGER_FLOORS
 // (the evidence is there).
-const DANGER_FLOORS = { 1416: 30 }; // Alterac Mountains
+const DANGER_FLOORS = {
+	1416: 30, // Alterac Mountains
+	2548: 41, // Riverglades (level 41-44 Twilight camp and 45-46 elites on the Badlands passes)
+};
 
 // Spawn-weighted percentile of [[value, weight], ...] sorted by value.
 function percentile(sorted, p) {
@@ -79,7 +82,7 @@ function zoneLevels(npcs, zones, opts = {}) {
 	const ids = Object.keys(npcs).map(Number).sort((a, b) => a - b);
 	for (const id of ids) {
 		const npc = npcs[id];
-		const eligible = npc.faction == null && npc.rank == null && Number(npc.level) > 0;
+		const eligible = npc.faction == null && (npc.rank == null || npc.rank === 0) && Number(npc.level) > 0;
 		const lo = Number(npc.level);
 		const hi = Math.max(lo, Number(npc.levelMax) || lo);
 		for (const [mapKey, spawn] of Object.entries(npc.spawns || {})) {

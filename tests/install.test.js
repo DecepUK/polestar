@@ -95,10 +95,10 @@ test('--dest copies only the Polestar folders, replacing old copies and leaving 
 test('install removes the folders 0.4.3 folded into others and leaves another skin addon alone', async () => {
 	const src = compiledAddons();
 	const dest = liveAddOns();
-	fakeAddons(dest, ['Polestar_Looks', 'Polestar_Skin_Vellum', 'Polestar_Guides_Orc', 'Polestar_Experimental', 'Polestar_Skin_Example', 'Polestar_Skin_Joes']);
+	fakeAddons(dest, ['Polestar_Looks', 'Polestar_Skin_Vellum', 'Polestar_Guides_Orc', 'Polestar_Experimental', 'Polestar_GroupFinder', 'Polestar_Skin_Example', 'Polestar_Skin_Joes']);
 	const dry = await quiet(() => install.run(['--dest', dest, '--addons', src, '--dry-run'], {}));
 	assert.equal(dry.result, 0, dry.out);
-	assert.match(dry.out, /would remove Polestar_Looks \(inside Polestar, Polestar_Guides_Alliance, Polestar_Guides_Horde and Polestar_Skins since 0\.4\.3\)/);
+	assert.match(dry.out, /would remove Polestar_Looks \(now inside Polestar, Polestar_Guides_Alliance, Polestar_Guides_Horde and Polestar_Skins\)/);
 	assert.ok(fs.existsSync(path.join(dest, 'Polestar_Looks')), 'a dry run removes nothing');
 	const { result, out } = await quiet(() => install.run(['--dest', dest, '--addons', src], {}));
 	assert.equal(result, 0, out);
@@ -117,6 +117,29 @@ test('--link symlinks the folders, and a later copy replaces the links without t
 	assert.ok(fs.lstatSync(path.join(dest, 'Polestar')).isDirectory());
 	assert.ok(fs.existsSync(path.join(src, 'Polestar', 'Polestar.toc')), 'source survives replacing its link');
 	assert.ok(fs.lstatSync(path.join(dest, 'Polestar_Recorder')).isSymbolicLink(), 'not reinstalled without --recorder');
+});
+
+test('--arcade installs Polestar_Arcade only on request, and tells how to init the submodule when missing', async () => {
+	const src = compiledAddons();
+	const dest = liveAddOns();
+	// Missing / uninitialized submodule: clear error with git submodule update --init.
+	const missing = await quiet(() => install.run(['--dest', dest, '--addons', src, '--arcade'], {}));
+	assert.equal(missing.result, 1, missing.out);
+	assert.match(missing.out, /Polestar_Arcade\.toc/);
+	assert.match(missing.out, /git submodule update --init/);
+	// Present in addon/: skipped by default, installed with --arcade.
+	fakeAddons(src, ['Polestar_Arcade']);
+	fs.writeFileSync(path.join(src, 'Polestar_Arcade', '.git'), 'gitdir: ../../.git/modules/addon/Polestar_Arcade\n');
+	const without = await quiet(() => install.run(['--dest', dest, '--addons', src], {}));
+	assert.equal(without.result, 0, without.out);
+	assert.equal(fs.existsSync(path.join(dest, 'Polestar_Arcade')), false, 'arcade only on request');
+	const dry = await quiet(() => install.run(['--dest', dest, '--addons', src, '--dry-run', '--arcade'], {}));
+	assert.equal(dry.result, 0, dry.out);
+	assert.match(dry.out, /would add Polestar_Arcade/);
+	const withArcade = await quiet(() => install.run(['--dest', dest, '--addons', src, '--arcade'], {}));
+	assert.equal(withArcade.result, 0, withArcade.out);
+	assert.ok(fs.existsSync(path.join(dest, 'Polestar_Arcade', 'Polestar_Arcade.toc')));
+	assert.equal(fs.existsSync(path.join(dest, 'Polestar_Arcade', '.git')), false, 'submodule .git file is not copied');
 });
 
 test('$WOW_FOREVER_ADDONS is used when --dest is absent; --dest wins over it', async () => {

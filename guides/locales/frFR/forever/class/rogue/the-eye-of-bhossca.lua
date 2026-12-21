@@ -10,12 +10,20 @@ return {
 	-- {item:277246} Ruby-Adorned Blade · {area:796} Scarlet Monastery · {quest:78307} The Horn of Xelthos
 	["The {item:277246}, C's payment for a solo job in the {area:796}, after {quest:78307}."] = "{item:277246}, le paiement de C pour un travail en solo à {area:796}, après {quest:78307}.",
 
-	-- Step 1: C's dead drop
+	-- Step 1: Prerequisite: The Horn of Xelthos
+	-- {quest:78307} The Horn of Xelthos
+	["Prerequisite: {quest:78307}"] = "",
+	-- {quest:78307} The Horn of Xelthos · {object:410369} Dead Drop · {area:204} Pyrewood Village
+	["C's second job only unlocks after you finish {quest:78307} and hand in its payment at the {object:410369} near {area:204}. Open the \"{quest:78307}\" class guide first."] = "",
+	-- {quest:78307} The Horn of Xelthos
+	["Finish {quest:78307} first"] = "",
+
+	-- Step 2: C's dead drop
 	["C's dead drop"] = "La boîte aux lettres de C",
 	-- {quest:78307} The Horn of Xelthos · {object:410369} Dead Drop · {area:204} Pyrewood Village · {area:236} Shadowfang Keep
 	["C's next job comes by letter: once you are level 30 and have done the horn job ({quest:78307}, its payment from this {object:410369} handed in), visit any capital city and C's letter arrives in the mailbox; only then does the {object:410369} near {area:204}, in southern Silverpine just south of {area:236}, offer it. The quest data lists a minimum of 25, but players get the letter, and the job, at 30."] = "Le prochain travail de C arrive par lettre : une fois niveau 30 et le travail du cor fait ({quest:78307}, son paiement de ce {object:410369} rendu), visitez n'importe quelle capitale et la lettre de C arrive dans la boîte aux lettres ; c'est seulement alors que le {object:410369} près de {area:204}, au sud des Pins-Argentés juste au sud de {area:236}, le propose. Les données de quête indiquent un minimum de 25, mais les joueurs reçoivent la lettre, et le travail, au niveau 30.",
 
-	-- Step 2: The Scarlet Monastery
+	-- Step 3: The Scarlet Monastery
 	-- {area:796} Scarlet Monastery
 	["The {area:796}"] = "Le {area:796}",
 	-- {zone:1420} Tirisfal Glades · {item:210955} Scarlet Initiate's Uniform · {object:412147} Supply Locker (no name in this language: may be words) · {spell:921} Pick Pocket · {npc:4293} Scarlet Scryer · {item:210963} Scryer's Key · {object:412759} Personal Letterbox (no name in this language: may be words) · {item:210967} Confidential Message · {item:210968} Reliquary Key
@@ -24,7 +32,7 @@ return {
 	["Solo route: Graveyard key, Library letter, Graveyard benches and coffer, then Library reliquary for the eye. Read the letter before the bench puzzle; check the disguise each time you change wings."] = "Itinéraire en solo : clé au Cimetière, lettre à la Bibliothèque, bancs et coffre au Cimetière, puis reliquaire de la Bibliothèque pour l'œil. Lisez la lettre avant l'énigme des bancs ; vérifiez le déguisement à chaque changement d'aile.",
 	["the locked reliquary in the Library"] = "le reliquaire verrouillé de la Bibliothèque",
 
-	-- Step 3: Back to the dead drop
+	-- Step 4: Back to the dead drop
 	["Back to the dead drop"] = "Retour à la boîte aux lettres",
 	-- {object:410369} Dead Drop
 	["The {object:410369} near Pyrewood takes the eye. C's payment letter comes by mail, to a capital mailbox on the next planned city visit, before the reward quest here. The payment may not be available immediately; do not repeat the infiltration just because the reward has not appeared."] = "",

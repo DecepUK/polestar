@@ -115,7 +115,7 @@ test('each inn gets the AreaTable area of its bind location in its own zone, nev
 	assert.deepEqual(travel.inns.map((i) => [i.location, i.area]), [['Goldshire', 87], ['Sentinel Hill', 108]]);
 	assert.equal(travel.areaBuild, '1.60.0.1');
 	assert.match(lua, /-- bind location names \(as GetBindLocation reports them\), AreaTable area \(WoW Forever client build 1\.60\.0\.1\), innkeeper NPC, position/);
-	assert.match(lua, /\{area=87,c=0,f="e",map=1429,names=\{"Goldshire"\},npc=295,/);
+	assert.match(lua, /\{area=87,c=0,f="e",faction=1,map=1429,names=\{"Goldshire"\},npc=295,/);
 	assert.ok(!warnings.some((w) => /AreaTable/.test(w)), warnings.join('\n'));
 	// Without the cached AreaTable: no inn gets an area, and the build says why.
 	const sources = tmp();
@@ -123,7 +123,7 @@ test('each inn gets the AreaTable area of its bind location in its own zone, nev
 		fs.cpSync(path.join(FIX, 'sources', 'wago', '1.15.0.1'), path.join(sources, 'wago', '1.15.0.1'), { recursive: true });
 		const none = await buildTravel(opts({ sourcesDir: sources }));
 		assert.ok(none.travel.inns.every((i) => i.area === undefined));
-		assert.match(none.lua, /\{c=0,f="e",map=1429,names=\{"Goldshire"\},npc=295,/);
+		assert.match(none.lua, /\{c=0,f="e",faction=1,map=1429,names=\{"Goldshire"\},npc=295,/);
 		assert.ok(none.warnings.some((w) => /^no cached WoW Forever AreaTable under .*: the inns get no area/.test(w)), none.warnings.join('\n'));
 	} finally {
 		fs.rmSync(sources, { recursive: true, force: true });
@@ -269,7 +269,7 @@ function committedInns() {
 		addons: [{ name: 'Polestar', files: ['Core/Init.lua', 'Nav/Nav.xml'] }],
 		script: `
 			local out = {}
-			for _, inn in ipairs(Polestar.Nav.GetTravelData().inns) do out[#out + 1] = { npc = inn.npc, area = inn.area or false, names = inn.names } end
+			for _, inn in ipairs(Polestar.Nav.GetTravelData().inns) do out[#out + 1] = { npc = inn.npc, faction = inn.faction, area = inn.area or false, names = inn.names } end
 			emit(out)`,
 	}).emitted[0];
 }
@@ -433,4 +433,33 @@ test('every boat end of the committed TravelData.lua is boarded on dry ground wi
 	const { onDryGround } = require('../tools/lib/travel/transports');
 	const wet = ends.filter((e) => !onDryGround(nav, e.board || e)).map((e) => e.id);
 	assert.deepEqual(wet, [], 'walked to on dry ground');
+});
+
+test('inn pins keep shared inns and the player’s side, even when bound across factions', () => {
+	const rows = runAddon({
+		stubs: ['stub_world.lua'],
+		addons: ['Polestar'],
+		script: `
+local M = Polestar.Maps
+local data = { inns = {
+	{ faction = 1, names = { "Goldshire" }, map = 1429 },
+	{ faction = 2, names = { "Razor Hill" }, map = 1411 },
+	{ faction = 3, names = { "Ratchet" }, map = 1413 },
+} }
+for side = 0, 2 do
+	local _, _, pins = M.BuildTravelPins({ data = data, faction = side, bind = "Goldshire" })
+	local maps = {}
+	for _, pin in ipairs(pins) do maps[#maps + 1] = pin.map end
+	emit(maps)
+end`,
+	}).emitted;
+	assert.deepEqual(rows, [[1413], [1429, 1413], [1411, 1413]]);
+});
+
+test('both the travel builder and shipped inns carry faction masks', async () => {
+	const { travel } = await buildTravel(opts());
+	assert.deepEqual(travel.inns.map((i) => i.faction), [1, 1]);
+	const inns = committedInns();
+	assert.ok(inns.every((i) => [1, 2, 3].includes(i.faction)));
+	assert.deepEqual([295, 6928, 6791].map((npc) => inns.find((i) => i.npc === npc).faction), [1, 2, 3]);
 });

@@ -34,5 +34,29 @@
   "polestar-experimental/hyjal-1",
   "polestar-experimental/riverglades-alliance-1",
   "polestar-experimental/riverglades-horde-1",
-  "polestar-experimental/shendralas"
+  "polestar-experimental/shendralas",
+  {
+    "id": "forever/miscellaneous/winter-veil/alliance-capital",
+    "to": "forever/events/winter-veil"
+  },
+  {
+    "id": "forever/miscellaneous/winter-veil/alliance-greench",
+    "to": "forever/events/winter-veil"
+  },
+  {
+    "id": "forever/miscellaneous/winter-veil/alliance-metzen",
+    "to": "forever/events/winter-veil"
+  },
+  {
+    "id": "forever/miscellaneous/winter-veil/horde-capital",
+    "to": "forever/events/winter-veil"
+  },
+  {
+    "id": "forever/miscellaneous/winter-veil/horde-greench",
+    "to": "forever/events/winter-veil"
+  },
+  {
+    "id": "forever/miscellaneous/winter-veil/horde-metzen",
+    "to": "forever/events/winter-veil"
+  }
 ]

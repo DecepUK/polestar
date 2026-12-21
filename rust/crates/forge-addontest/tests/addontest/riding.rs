@@ -676,3 +676,31 @@ fn hasriding_1_true_via_isspellknown_33388() {
 	let out = run_qol("_spells[33388] = true; emit(R.HasRiding(1))");
 	assert_eq!(out[0], true);
 }
+
+#[test]
+fn warlock_who_knows_summon_felsteed_5784_skips_strahad_6589() {
+	let out = run_qol(
+		r#"
+		_spells[5784] = true
+		C.GetPlayerInfo = function() return { name="T", level=q.level, race="Human", class="WARLOCK", faction="Alliance" } end
+		levelUp(40); emit(ridings[1])
+	"#,
+	);
+	let n = &out[0];
+	assert!(!truthy(&n["classKind"]), "no classKind when Summon Felsteed is already known");
+	assert_eq!(n["trainer"]["npcName"], "Randal Hunter");
+}
+
+#[test]
+fn paladin_who_knows_summon_warhorse_13819_skips_grayson_6589() {
+	let out = run_qol(
+		r#"
+		_spells[13819] = true
+		C.GetPlayerInfo = function() return { name="T", level=q.level, race="Human", class="PALADIN", faction="Alliance" } end
+		levelUp(40); emit(ridings[1])
+	"#,
+	);
+	let n = &out[0];
+	assert!(!truthy(&n["classKind"]), "no classKind when Summon Warhorse is already known");
+	assert_eq!(n["trainer"]["npcName"], "Randal Hunter");
+}

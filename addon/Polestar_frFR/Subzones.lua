@@ -8,12 +8,15 @@
 local N = Polestar and Polestar.Names
 if not (N and N.AddChunk) then return end
 local function R(kind, lo, hi, text) N.AddChunk("frFR", kind, lo, hi, text) end
-R("subzone", 11811, 20249, [[
+R("subzone", 11810, 20241, [[
 
+11810	Les Mortemines
 11811	Les Mortemines
 11812	Les Mortemines
 11813	Les Mortemines
+11814	Les Mortemines
 11815	Les Mortemines
+11816	Les Mortemines
 11817	Les Mortemines
 11818	Les Mortemines
 12803	Dépôt des trains
@@ -96,13 +99,18 @@ R("subzone", 11811, 20249, [[
 18155	Taverne des Pendus
 18157	Tombeau des ombres
 18158	Tombeau des ombres
+18161	Tombeau des ombres
 18162	Tombeau des ombres
+18163	Tombeau des ombres
 18197	Crypte de la famille Agamand
 18198	Crypte de la famille Agamand
 18199	Crypte de la famille Agamand
 18200	Crypte de la famille Agamand
 18201	Crypte de la famille Agamand
 18202	Crypte de la famille Agamand
+18203	Crypte de la famille Agamand
+18204	Crypte de la famille Agamand
+18205	Crypte de la famille Agamand
 18207	Crypte de la famille Agamand
 18209	Grottes des Tisse-nuit
 18210	Grottes des Tisse-nuit
@@ -502,6 +510,9 @@ R("subzone", 11811, 20249, [[
 20239	Donjon de Menethil
 20240	Donjon de Menethil
 20241	Donjon de Menethil
+]])
+R("subzone", 20242, 31814, [[
+
 20242	Donjon de Menethil
 20243	Donjon de Menethil
 20244	Donjon de Menethil
@@ -510,9 +521,6 @@ R("subzone", 11811, 20249, [[
 20247	Donjon de Menethil
 20248	Donjon de Menethil
 20249	Donjon de Menethil
-]])
-R("subzone", 20250, 31825, [[
-
 20250	Donjon de Menethil
 20251	Donjon de Menethil
 20252	Donjon de Menethil
@@ -524,7 +532,9 @@ R("subzone", 20250, 31825, [[
 20272	Tombe d'Ironbeard
 20273	Tombe d'Ironbeard
 20274	Tombe d'Ironbeard
+20275	Tombe d'Ironbeard
 20276	Tombe d'Ironbeard
+20277	Tombe d'Ironbeard
 20278	Tombe d'Ironbeard
 20291	Les communs du nord
 20292	Les communs du sud
@@ -536,6 +546,7 @@ R("subzone", 20250, 31825, [[
 20301	Les communs du nord
 20302	Les communs du sud
 20303	Hall des Gardiens
+20304	Hall des Gardiens
 20306	Grotte de Crache-poussière
 20307	Grotte de Crache-poussière
 20308	Grotte de Crache-poussière
@@ -1002,6 +1013,9 @@ R("subzone", 20250, 31825, [[
 31812	Bastion Rochenoire
 31813	Bastion Rochenoire
 31814	Bastion Rochenoire
+]])
+R("subzone", 31815, 33489, [[
+
 31815	Bastion Rochenoire
 31816	Bastion Rochenoire
 31817	Bastion Rochenoire
@@ -1013,9 +1027,6 @@ R("subzone", 20250, 31825, [[
 31823	Bastion Rochenoire
 31824	Bastion Rochenoire
 31825	Bastion Rochenoire
-]])
-R("subzone", 31826, 33510, [[
-
 31826	Bastion Rochenoire
 31827	Bastion Rochenoire
 31828	Bastion Rochenoire
@@ -1111,6 +1122,7 @@ R("subzone", 31826, 33510, [[
 32663	Comté-du-Lac
 32664	Comté-du-Lac
 32665	Comté-du-Lac
+32666	Comté-du-Lac
 32667	Comté-du-Lac
 32669	Rocher des Etripeurs
 32672	Rocher des Etripeurs
@@ -1160,6 +1172,7 @@ R("subzone", 31826, 33510, [[
 32745	Le Chaudron
 32747	Terres ingrates (Badlands)
 32748	Terres ingrates (Badlands)
+32754	Caverne d'Echomok
 32757	Vallée des Brisepierre
 32760	Vallée des Brisepierre
 32763	Vallée des Brisepierre
@@ -1252,6 +1265,7 @@ R("subzone", 31826, 33510, [[
 32945	Crique de Faldir
 32951	Donjon de Stromgarde
 32952	Donjon de Stromgarde
+32955	Donjon de Stromgarde
 32956	Donjon de Stromgarde
 32957	Donjon de Stromgarde
 32963	Manoir de Ravenholdt
@@ -1266,6 +1280,7 @@ R("subzone", 31826, 33510, [[
 32973	Caverne stérile
 33009	Le Sépulcre
 33010	Le Sépulcre
+33013	Le Sépulcre
 33014	Le Sépulcre
 33015	Le Sépulcre
 33017	Nid-de-l'Aigle
@@ -1501,6 +1516,9 @@ R("subzone", 31826, 33510, [[
 33487	Collines des Chardons de glace
 33488	Collines des Chardons de glace
 33489	Collines des Chardons de glace
+]])
+R("subzone", 33490, 141106, [[
+
 33490	Collines des Chardons de glace
 33491	Collines des Chardons de glace
 33492	Collines des Chardons de glace
@@ -1515,12 +1533,12 @@ R("subzone", 31826, 33510, [[
 33505	Colline des chagrins
 33506	Colline des chagrins
 33507	Colline des chagrins
+33508	Colline des chagrins
+33509	Colline des chagrins
 33510	Colline des chagrins
-]])
-R("subzone", 33511, 141131, [[
-
 33511	Colline des chagrins
 33512	Colline des chagrins
+33513	Colline des chagrins
 33514	Colline des chagrins
 33516	Tombeau d'Uther
 33555	Gorge du Sombre murmure
@@ -1529,6 +1547,7 @@ R("subzone", 33511, 141131, [[
 33558	Gorge du Sombre murmure
 33575	Le caveau de Zaeldarr
 33576	Le caveau de Zaeldarr
+33579	Le caveau de Zaeldarr
 33580	Le caveau de Zaeldarr
 33581	Le caveau de Zaeldarr
 33584	La Basilique écarlate
@@ -1628,6 +1647,7 @@ R("subzone", 33511, 141131, [[
 34272	Temple de la Lune
 34277	Les Jardins du temple
 34278	Les Jardins du temple
+34286	Terrasse des Artisans
 34292	Terrasse des Artisans
 34293	Terrasse des Artisans
 34294	Terrasse des Artisans
@@ -1650,6 +1670,7 @@ R("subzone", 33511, 141131, [[
 34359	Terrasse des Artisans
 34361	Terrasse des Artisans
 34362	Terrasse des Artisans
+34364	Terrasse des Artisans
 34365	Terrasse des Artisans
 34367	Terrasse des Artisans
 34368	Terrasse des Artisans
@@ -1661,6 +1682,8 @@ R("subzone", 33511, 141131, [[
 34380	Terrasse des Marchands
 34385	Terrasse des Marchands
 34387	Terrasse des Marchands
+34388	Terrasse des Marchands
+34389	Terrasse des Marchands
 34394	Terrasse des Marchands
 34395	Terrasse des Marchands
 34399	Enclave cénarienne
@@ -1671,6 +1694,7 @@ R("subzone", 33511, 141131, [[
 34405	Enclave cénarienne
 34406	Enclave cénarienne
 34408	Enclave cénarienne
+34409	Enclave cénarienne
 34591	Tanière des Griffebois
 34592	Tanière des Griffebois
 34609	Ravin des Eboulis
@@ -1821,6 +1845,7 @@ R("subzone", 33511, 141131, [[
 44787	Hall de la quiétude
 45535	Le tribunal des Âges
 46734	Repaire des Grumegueules
+46736	Antre de Shalzaru
 47247	Antre de Nefarian
 47248	Antre de Nefarian
 52850	Flèches Rohashi
@@ -1994,6 +2019,9 @@ R("subzone", 33511, 141131, [[
 141104	Ruines de Lordaeron
 141105	Ruines de Lordaeron
 141106	Ruines de Lordaeron
+]])
+R("subzone", 141107, 144064, [[
+
 141107	Ruines de Lordaeron
 141108	Ruines de Lordaeron
 141109	Ruines de Lordaeron
@@ -2019,9 +2047,6 @@ R("subzone", 33511, 141131, [[
 141129	Fossoyeuse
 141130	Fossoyeuse
 141131	Fossoyeuse
-]])
-R("subzone", 141132, 144121, [[
-
 141132	Fossoyeuse
 141133	Fossoyeuse
 141134	Fossoyeuse
@@ -2067,6 +2092,7 @@ R("subzone", 141132, 144121, [[
 141174	Quartier royal
 141175	Fossoyeuse
 141176	L’Apothicarium
+141177	L’Apothicarium
 141178	L’Apothicarium
 141179	L’Apothicarium
 141180	Quartier de la Magie
@@ -2090,6 +2116,8 @@ R("subzone", 141132, 144121, [[
 141198	Quartier de la Magie
 141199	Fossoyeuse
 141200	Fossoyeuse
+141201	Fossoyeuse
+141202	Fossoyeuse
 141203	Fossoyeuse
 141204	Fossoyeuse
 141205	L’Apothicarium
@@ -2210,15 +2238,21 @@ R("subzone", 141132, 144121, [[
 142211	Forgefer
 142212	Forgefer
 142213	Forgefer
+142214	Hall des explorateurs
 142215	Forgefer
 142216	La Garde mystique
+142217	La Garde mystique
 142218	La Grande Forge
 142219	Forgefer
 142220	Hall des explorateurs
 142221	La Grande Forge
 142222	La caverne Lugubre
 142223	La Grande Forge
+142224	La Garde militaire
 142225	La Garde militaire
+142226	Forgefer
+142227	Forgefer
+142228	Forgefer
 142229	La caverne Lugubre
 142230	La caverne Lugubre
 142231	La caverne Lugubre
@@ -2228,13 +2262,17 @@ R("subzone", 141132, 144121, [[
 142235	La Bibliothèque
 142236	La Bibliothèque
 142237	La Grande Forge
+142238	La Garde mystique
 142239	Forgefer
 142240	Forgefer
 142241	Forgefer
 142242	La Garde militaire
 142243	La Garde militaire
 142244	Forgefer
+142245	La Garde militaire
+142246	Hall des explorateurs
 142247	La Garde mystique
+142248	La Garde mystique
 142249	La Garde mystique
 142250	La caverne Lugubre
 142251	Forgefer
@@ -2273,6 +2311,8 @@ R("subzone", 141132, 144121, [[
 142284	La Garde mystique
 142285	La Garde mystique
 142286	La Garde mystique
+142287	Forgefer
+142288	Forgefer
 142289	La Grande Forge
 142290	Brikabrok
 142291	Forgefer
@@ -2301,6 +2341,8 @@ R("subzone", 141132, 144121, [[
 143168	L’ancienne capitainerie
 143169	L’ancienne capitainerie
 143170	L’ancienne capitainerie
+143175	La taverne du Loup de mer
+143176	La taverne du Loup de mer
 143177	La taverne du Loup de mer
 143178	La taverne du Loup de mer
 143179	La taverne du Loup de mer
@@ -2386,6 +2428,7 @@ R("subzone", 141132, 144121, [[
 143962	Quartier des Nains
 143963	Quartier des Nains
 143964	Quartier des Nains
+143965	Vieille ville
 143966	Ruelle du Coupe-gorge
 143967	Quartier commerçant
 143968	Quartier commerçant
@@ -2434,6 +2477,7 @@ R("subzone", 141132, 144121, [[
 144016	Vieille ville
 144017	Les canaux
 144018	Les canaux
+144019	Vieille ville
 144020	Place de la Cathédrale
 144021	Les canaux
 144022	Quartier des Mages
@@ -2455,6 +2499,8 @@ R("subzone", 141132, 144121, [[
 144039	Quartier des Mages
 144040	Quartier des Mages
 144041	Quartier des Mages
+144042	Quartier des Mages
+144043	Quartier des Mages
 144044	Quartier des Mages
 144045	Quartier des Mages
 144046	Quartier des Mages
@@ -2476,6 +2522,9 @@ R("subzone", 141132, 144121, [[
 144062	Cathédrale de la Lumière
 144063	Cathédrale de la Lumière
 144064	Cathédrale de la Lumière
+]])
+R("subzone", 144066, 149286, [[
+
 144066	Cathédrale de la Lumière
 144067	Cathédrale de la Lumière
 144068	Cathédrale de la Lumière
@@ -2490,6 +2539,7 @@ R("subzone", 141132, 144121, [[
 144077	Vieille ville
 144078	Vieille ville
 144079	Vieille ville
+144080	Vieille ville
 144081	L’Agneau assassiné
 144082	L’Agneau assassiné
 144083	L’Agneau assassiné
@@ -2497,11 +2547,20 @@ R("subzone", 141132, 144121, [[
 144085	L’Agneau assassiné
 144086	L’Agneau assassiné
 144087	L’Agneau assassiné
+144088	Cathédrale de la Lumière
 144089	Cathédrale de la Lumière
 144090	Cathédrale de la Lumière
 144091	Cathédrale de la Lumière
 144092	Cathédrale de la Lumière
+144093	Cathédrale de la Lumière
+144094	Cathédrale de la Lumière
+144095	Cathédrale de la Lumière
 144096	Cathédrale de la Lumière
+144097	Cathédrale de la Lumière
+144098	Cathédrale de la Lumière
+144099	L’Agneau assassiné
+144100	L’Agneau assassiné
+144101	L’Agneau assassiné
 144102	L’Agneau assassiné
 144103	Donjon de Hurlevent
 144104	Bibliothèque royale
@@ -2522,9 +2581,6 @@ R("subzone", 141132, 144121, [[
 144119	Donjon de Hurlevent
 144120	Donjon de Hurlevent
 144121	Donjon de Hurlevent
-]])
-R("subzone", 144122, 149286, [[
-
 144122	Donjon de Hurlevent
 144123	Salle de guerre
 144124	Donjon de Hurlevent
@@ -2534,8 +2590,10 @@ R("subzone", 144122, 149286, [[
 144128	Hurlevent
 144129	Hurlevent
 144130	Hurlevent
+144131	Hurlevent
 144133	Quartier commerçant
 144134	Vieille ville
+144135	Vieille ville
 144136	Place de la Cathédrale
 144137	Vieille ville
 144138	Quartier commerçant
@@ -2556,6 +2614,7 @@ R("subzone", 144122, 149286, [[
 144153	Quartier des Nains
 144154	Quartier des Nains
 144155	Quartier des Nains
+144156	Quartier des Nains
 144157	Quartier des Nains
 144158	Quartier des Nains
 144159	Quartier des Nains
@@ -2574,6 +2633,7 @@ R("subzone", 144122, 149286, [[
 144172	Le Parc
 144173	Le Parc
 144174	Le Parc
+144175	Le Parc
 144176	Le Parc
 144177	Quartier des Nains
 144178	Quartier des Mages
@@ -2583,7 +2643,9 @@ R("subzone", 144122, 149286, [[
 144183	Centre de commandement
 144184	Centre de commandement
 144185	Quartier commerçant
+144186	Quartier commerçant
 144187	Quartier commerçant
+144188	Quartier commerçant
 144189	Quartier commerçant
 144190	Quartier commerçant
 144191	Quartier commerçant
@@ -2604,7 +2666,10 @@ R("subzone", 144122, 149286, [[
 144206	Hall des champions
 144216	Place de la Cathédrale
 144217	Quartier commerçant
+144218	Quartier commerçant
 144219	Quartier commerçant
+144220	Quartier commerçant
+144221	Hurlevent
 144226	Port de Hurlevent
 144237	Chambre du Sang
 144238	Le Hall brisé
@@ -2621,9 +2686,20 @@ R("subzone", 144122, 149286, [[
 144275	Donjon de Fort-Lointain
 144276	Donjon de Fort-Lointain
 144279	Vallée de la Force
+144293	La Herse
+144294	La Herse
 144295	La Herse
 144296	La Herse
+144297	La Herse
+144298	La Herse
 144299	La Herse
+144300	La Herse
+144301	La Herse
+144302	La Herse
+144303	La Herse
+144304	La Herse
+144305	La Herse
+144306	La Herse
 144307	La Herse
 144308	La Herse
 144309	La Herse
@@ -2633,26 +2709,38 @@ R("subzone", 144122, 149286, [[
 144314	La Herse
 144315	La Herse
 144316	La Herse
+144317	La Herse
 144318	La Herse
 144319	La Herse
+144320	La Herse
 144321	La Herse
+144322	La Herse
 144323	Vallée de la Sagesse
 144324	Vallée de la Sagesse
 144325	Vallée de la Sagesse
 144326	Vallée de la Sagesse
+144327	Vallée de la Sagesse
 144331	Vallée de l’Honneur
+144332	Vallée de l’Honneur
+144333	Vallée de l’Honneur
+144334	Vallée de l’Honneur
 144335	Vallée de l’Honneur
 144336	Vallée de l’Honneur
+144337	Vallée de l’Honneur
 144338	Vallée de l’Honneur
 144339	Vallée de l’Honneur
 144340	Vallée de l’Honneur
 144341	Vallée de l’Honneur
 144342	Vallée de l’Honneur
 144343	Vallée de l’Honneur
+144344	Vallée de l’Honneur
+144345	Vallée de l’Honneur
 144346	Vallée de l’Honneur
+144347	Vallée de l’Honneur
 144348	Vallée de l’Honneur
 144349	Vallée de l’Honneur
 144350	Vallée de l’Honneur
+144351	Vallée de l’Honneur
 144352	Vallée de l’Honneur
 144354	Vallée de l’Honneur
 144356	Faille de l’Ombre
@@ -2661,20 +2749,27 @@ R("subzone", 144122, 149286, [[
 144359	Vallée de la Force
 144360	Vallée de la Force
 144361	Vallée de la Force
+144362	Vallée de la Force
 144363	Vallée de la Force
 144364	Vallée de la Force
+144365	Vallée de la Force
 144366	Vallée de la Force
 144367	Vallée de la Force
+144368	Vallée de la Force
 144369	Vallée de la Force
+144370	Vallée de la Force
 144371	Vallée de la Force
 144372	Vallée de la Force
+144373	Vallée de la Force
 144374	Vallée de la Force
 144375	Vallée de la Force
 144376	Vallée de la Force
+144377	Vallée de la Force
 144378	Vallée de la Force
 144379	Vallée de la Force
 144380	Vallée de la Force
 144381	Vallée de la Force
+144382	Vallée de la Force
 144383	Hall des Braves
 144384	Hall des Braves
 144385	Hall des Braves
@@ -2728,6 +2823,7 @@ R("subzone", 144122, 149286, [[
 147970	Fosse Lugubre
 147971	Fosse Lugubre
 147972	Fosse Lugubre
+148886	Donjon de Hurlevent
 149044	Grand Vestibule
 149045	Grand Vestibule
 149049	Grand Vestibule

@@ -21,8 +21,9 @@ return {
 	["{npc:9017}, {area:1584}: 15, group up"] = "{npc:9017}，{area:1584}：15點，組隊前往",
 
 	-- Step 2: Pyroguard Emberseer
-	-- {npc:9816} Pyroguard Emberseer · {area:254} Blackrock Mountain · {item:12344} Seal of Ascension
-	["{npc:9816} is a boss in Upper Blackrock Spire, inside {area:254}: a group of up to ten, and someone needs the {item:12344} to open the door. He pays 50 reputation per kill up to 11,999 of 12,000 Honored."] = "{npc:9816}是黑石塔上層的首領，在{area:254}裡面：最多十人的小隊，需要有人帶著{item:12344}才能開門。每次擊殺他給50聲望，直到尊敬11,999/12,000。",
+	-- {npc:9816} Pyroguard Emberseer · {area:254} Blackrock Mountain
+	-- was: ["{npc:9816} is a boss in Upper Blackrock Spire, inside {area:254}: a group of up to ten, and someone needs the {item:12344} to open the door. He pays 50 reputation per kill up to 11,999 of 12,000 Honored."] = "{npc:9816}是黑石塔上層的首領，在{area:254}裡面：最多十人的小隊，需要有人帶著{item:12344}才能開門。每次擊殺他給50聲望，直到尊敬11,999/12,000。"
+	["{npc:9816} is a boss in Upper Blackrock Spire, inside {area:254}: a group of up to ten. He pays 50 reputation per kill up to 11,999 of 12,000 Honored."] = "",
 	-- {npc:9816} Pyroguard Emberseer
 	["{npc:9816}: raid of ten"] = "{npc:9816}：十人團隊",
 
@@ -79,6 +80,7 @@ return {
 	-- ["{npc:14387} in {area:254} attunes you to the {area:2717}: bring him a {item:18412} from beside the {area:2717}'s portal at the bottom of {area:1584}. Once attuned, he can send you straight into the {area:2717}."] = "{area:254}的{npc:14387}能讓你與{area:2717}同調：給他帶一個{item:18412}，它就在{area:1584}底部{area:2717}傳送門旁。同調之後，他可以直接把你送進{area:2717}。",
 	-- ["{npc:9816} in Upper Blackrock Spire drops the {quest:6821}. This needs a raid group."] = "黑石塔上層的{npc:9816}會掉落{quest:6821}。這需要團隊。",
 	-- ["{npc:9816} is a boss in Upper Blackrock Spire, inside {area:254}: a group of up to ten, and someone needs the {item:12344} to open the door. He drops the Eye and pays 50 reputation per kill up to 11,999 of 12,000 Honored. {npc:9017} in {area:1584} pays 15 the same way."] = "{npc:9816}是{area:254}內黑石塔上層的首領：最多十人，需要有人帶著{item:12344}才能開門。他掉落“眼睛”，並且每次擊殺給50聲望，直到尊敬11,999/12,000。{area:1584}的{npc:9017}以同樣方式給15點。",
+	-- ["{npc:9816} is a boss in Upper Blackrock Spire, inside {area:254}: a group of up to ten, and someone needs the {item:12344} to open the door. He pays 50 reputation per kill up to 11,999 of 12,000 Honored."] = "{npc:9816}是黑石塔上層的首領，在{area:254}裡面：最多十人的小隊，需要有人帶著{item:12344}才能開門。每次擊殺他給50聲望，直到尊敬11,999/12,000。",
 	-- ["{quest:6821}: raid of ten"] = "{quest:6821}：十人團隊副本",
 	-- ["{quest:6822} is a raid of 40. Kill one {npc:11658}, {npc:11668}, {npc:11673} and {npc:12101} for {npc:13278}. Every elemental there pays: Firewalkers, Flameguards, Lava Elementals, Lava Reavers and Molten Destroyers 40, Firelords, Lava Surgers, Molten Giants and Ancient Core Hounds 20, up to 11,999 of 12,000 Honored; about 3,360 for a full clear of the trash. The bosses pay 100 each ({npc:11988} 150, {npc:11502} 200)."] = "{quest:6822}是40人團隊副本。為{npc:13278}各殺一隻{npc:11658}、{npc:11668}、{npc:11673}和{npc:12101}。那裡每個元素生物都給聲望：火焰行者、烈焰守衛、熔岩元素、熔岩掠奪者和熔火摧毀者40點，火焰領主、熔岩奔騰者、熔火巨人和上古熔火犬20點，直到尊敬11,999/12,000；全清小怪約3,360點。首領各給100（{npc:11988}150，{npc:11502}200）。",
 	-- ["{quest:6823} needs Honored. At Honored, {npc:13278} hands out {item:17333}, used to douse the runes in the {area:2717} that summon {npc:12018}; at Revered, the reusable {item:22754}."] = "{quest:6823}需要尊敬。達到尊敬時，{npc:13278}會發放{item:17333}，用來熄滅{area:2717}中召喚{npc:12018}的符文；達到崇敬時則給可重複使用的{item:22754}。",

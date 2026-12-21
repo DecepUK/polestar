@@ -75,12 +75,21 @@
 					"at": [
 						{
 							"object": 179487,
+							"map": 1433,
+							"boxes": "Waterlogged Footlockers",
+							"place": "Lake Everstill, Redridge",
+							"only": "Alliance",
+							"tip": "Underwater in the lake; deeper ones work from 110."
+						},
+						{
+							"object": 179487,
 							"map": 1440,
 							"boxes": "Waterlogged Footlockers",
-							"place": "Zoram Strand shore, Ashenvale"
+							"place": "Zoram Strand shore, Ashenvale",
+							"only": "Horde",
+							"tip": "From 110 the ones in the water work too."
 						}
-					],
-					"tip": "From 110 the ones in the water work too."
+					]
 				}
 			]
 		},

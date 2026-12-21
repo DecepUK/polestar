@@ -73,10 +73,8 @@ step Zankaja
   accept 1509
 
 step Magar
-  tip Magar keeps Magar's Cloth Goods on the main street east of the Cleft of Shadow. He asks you to look for his mate Krilge in Ashenvale.
-  level 26
+  tip Magar keeps Magar's Cloth Goods on the main street east of the Cleft of Shadow. Hand in Cazul's message now; you can return to him at 26 for the incubus scarf once your succubus is bound.
   turnin 65601                        -- Magar
-  accept 65610
 
 step Gazrog
   zone The Barrens
@@ -106,6 +104,12 @@ step The Binding: succubus (Orgrimmar)
   use 6626 @49.4,50.0                 -- Dogran's Pendant, on the circle in Neeru's tent
   kill 5677 quest 1513.1              -- Summoned Succubus
   turnin 1513                         -- Gan'rul Bloodeye: Summon Succubus
+
+step Magar: Krilge in Ashenvale
+  zone Orgrimmar
+  tip Magar keeps Magar's Cloth Goods on the main street east of the Cleft of Shadow. Once you are 26, speak with him to take the incubus quest for Ashenvale.
+  level 26
+  accept 65610                        -- Magar
 
 step Fallen Sky Lake
   zone Ashenvale

@@ -192,6 +192,8 @@ pub fn place_name(goal: &V) -> Option<String> {
 }
 
 /// A goal's area ID, or Undef.
+/// For `enter`, when an instance map holds two areas with the same name (City of Dalaran: 16544
+/// RuinsofDalaran, which owns the dungeon's subareas, vs 16560 CityofDalaran), take the parent area.
 pub fn goal_area(data: &Data, goal: &V) -> V {
 	let Some(name) = place_name(goal) else { return V::Undef };
 	if name.is_empty() || !data.areas.truthy() {
@@ -201,10 +203,29 @@ pub fn goal_area(data: &Data, goal: &V) -> V {
 	let zone_area = if zone.truthy() { zone.get("areaId") } else { zone };
 	let area = area_named(&data.areas, &V::str(&name), &zone_area);
 	if area.truthy() {
-		area.get("id")
-	} else {
-		V::Undef
+		return area.get("id");
 	}
+	if goal.get("t").as_str() == Some("enter") {
+		let list = data.areas.get("byName").get(&name.trim().to_lowercase()).items();
+		if list.len() > 1 {
+			if let Some(c) = list[0].get("c").as_num().filter(|&c| c != 0.0 && c != 1.0) {
+				if list.iter().all(|a| a.get("c").as_num() == Some(c)) {
+					let by_id = data.areas.get("byId");
+					let primary: Vec<V> = list
+						.into_iter()
+						.filter(|a| {
+							let id = a.get("id");
+							by_id.values().iter().any(|b| b.get("parent").strict_eq(&id))
+						})
+						.collect();
+					if primary.len() == 1 {
+						return primary[0].get("id");
+					}
+				}
+			}
+		}
+	}
+	V::Undef
 }
 
 /// A getfp's or fly's taxi node ID, or Undef: never a class's own flight master (`learnable`), which teaches no
@@ -231,18 +252,24 @@ pub fn goal_node(data: &Data, goal: &V, sides: &V) -> V {
 }
 
 /// The one learnable taxi node whose name or town is `location` and that serves every faction in `sides`, or Null.
+/// With none, the one whose town starts with it as whole words: imported guides write "Chillwind" for "Chillwind
+/// Camp, Western Plaguelands".
 fn named_node(nodes: &[V], location: &str, sides: &V) -> V {
 	let want = location.trim().to_lowercase();
 	let mask = sides.items().iter().fold(0, |m, s| m | side_mask(s));
-	let named: Vec<&V> = nodes
+	let usable: Vec<&V> = nodes.iter().filter(|n| learnable(n) && (to_int32(&n.get("faction")) & mask) == mask).collect();
+	let named: Vec<&V> = usable
 		.iter()
+		.copied()
 		.filter(|n| {
 			let full = n.get("name").to_js_string().to_lowercase();
-			learnable(n) && (full == want || town(&V::str(&full)) == want) && (to_int32(&n.get("faction")) & mask) == mask
+			full == want || town(&V::str(&full)) == want
 		})
 		.collect();
-	if named.len() == 1 {
-		named[0].clone()
+	let words = format!("{want} ");
+	let pick = if named.is_empty() { usable.iter().copied().filter(|n| town(&V::str(&n.get("name").to_js_string().to_lowercase())).starts_with(&words)).collect() } else { named };
+	if pick.len() == 1 {
+		pick[0].clone()
 	} else {
 		V::Null
 	}

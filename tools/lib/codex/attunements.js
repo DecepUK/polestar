@@ -68,10 +68,11 @@ function loadAttunementTable(file = TABLE) {
 	return { attunements: raw.attunements || [], inside: raw.inside || [], removed: raw.removed || [] };
 }
 
-function placeOf(kind, id, codex) {
+function placeOf(kind, id, codex, preferMap = null) {
 	if (!id) return null;
 	const rec = kind === 'object' ? codex.objects && codex.objects[id] : codex.npcs && codex.npcs[id];
-	const s = rec && (rec.spawns || [])[0];
+	const spawns = (rec && rec.spawns) || [];
+	const s = (preferMap != null && spawns.find((x) => x.map === preferMap)) || spawns.find((x) => x.f !== 'e') || spawns[0];
 	return { kind, id, name: (rec && rec.name) || null, map: s ? s.map : null, x: s ? s.x : null, y: s ? s.y : null, f: s && s.f === 'e' ? 'e' : null };
 }
 
@@ -89,8 +90,12 @@ function sourceSteps(itemId, codex, { drops = true, grants = false } = {}) {
 	const item = itemRef(itemId, codex);
 	const src = it.sources || [];
 	if (drops) {
-		const found = src.filter((s) => (s.type === 'drop' && s.npc) || (s.type === 'object' && s.object));
-		found.sort((a, b) => (b.chance ?? -1) - (a.chance ?? -1) || (a.npc || a.object) - (b.npc || b.object));
+		let found = src.filter((s) => (s.type === 'drop' && s.npc) || (s.type === 'object' && s.object));
+		// When a guaranteed (100%) source exists (Doan's Strongbox for The Scarlet Key), drop unrated
+		// legacy entries whose rate is null.
+		if (found.some((s) => typeof s.chance === 'number' && s.chance >= 100)) found = found.filter((s) => typeof s.chance === 'number');
+		const webOnly = (s) => (Array.isArray(s.from) && s.from.length > 0 && s.from.every((f) => f === 'web') ? 1 : 0);
+		found.sort((a, b) => webOnly(a) - webOnly(b) || (b.chance ?? -1) - (a.chance ?? -1) || (a.npc || a.object) - (b.npc || b.object));
 		for (const s of found.slice(0, MAX_SOURCES)) {
 			if (s.type === 'drop') out.push({ kind: 'drop', item, npc: placeOf('npc', s.npc, codex), chance: s.chance ?? null, instance: s.instance || (codex.npcs && codex.npcs[s.npc] && codex.npcs[s.npc].instance) || null });
 			// A chest's instance too (the Black Tome in Shadowfang Keep, Doan's Strongbox), so the guide sends the player to its entrance.
@@ -188,12 +193,13 @@ function buildOne(entry, codex, warn, inside = []) {
 			return;
 		}
 		const link = links[id] || links[String(id)];
-		const pre = [...new Set([...(q.pre || []), ...((link && link.pre) || [])])].filter((p) => p !== id && quests[p]);
-		let any = (q.preAny || []).filter((p) => p !== id && quests[p]);
+		let any = [...new Set([...(q.preAny || []), ...((link && link.preAny) || [])])].filter((p) => p !== id && quests[p]);
 		if (any.length > 1) {
 			const mine = any.filter(fits);
 			if (mine.length) any = mine;
 		}
+		const linkAny = !!(link && Array.isArray(link.preAny) && link.preAny.length);
+		const pre = [...new Set([...(q.pre || []), ...((link && link.pre) || [])])].filter((p) => p !== id && quests[p] && !(linkAny && any.includes(p)));
 		for (const p of pre) visit(p);
 		for (const p of any) visit(p);
 		const step = questStep(q, codex, pre, any);
@@ -228,7 +234,14 @@ function buildOne(entry, codex, warn, inside = []) {
 		if (typeof entry.viaWhere === 'string' && entry.viaWhere !== '') for (const s of sources) s.where = entry.viaWhere;
 		steps.push(...sources);
 		if (entry.useAt) {
-			const at = placeOf(entry.useAt.kind === 'object' ? 'object' : 'npc', entry.useAt.id, codex);
+			const kind = entry.useAt.kind === 'object' ? 'object' : 'npc';
+			const preferMap = typeof entry.useAt.map === 'number' ? entry.useAt.map : null;
+			let at = placeOf(kind, entry.useAt.id, codex, preferMap);
+			if ((!at || at.map == null) && typeof entry.useAt.map === 'number' && typeof entry.useAt.x === 'number' && typeof entry.useAt.y === 'number') {
+				at = { kind, id: entry.useAt.id ?? null, name: entry.useAt.name || (at && at.name) || null, map: entry.useAt.map, x: entry.useAt.x, y: entry.useAt.y, f: null };
+			} else if (at && entry.useAt.name) {
+				at = { ...at, name: entry.useAt.name };
+			}
 			if (at && at.map != null) steps.push({ kind: 'use', from: itemRef(entry.via, codex), item: itemRef(entry.item, codex), at });
 			else warn(`${entry.id}: useAt ${entry.useAt.kind} ${entry.useAt.id} has no spawn in the Codex`);
 		}
@@ -265,6 +278,7 @@ function buildOne(entry, codex, warn, inside = []) {
 		level,
 		any: !!entry.any,
 		...(entry.open === false ? { open: false } : {}),
+		...(entry.optional === true ? { optional: true } : {}),
 		goal,
 		steps,
 		inside: placedInside(steps, codex, inside),

@@ -9,6 +9,14 @@ local ADDON, ns = ...
 local Compat = {}
 ns.Compat = Compat
 
+-- Which kinds of fact something has asked for so far: money, faction
+-- (reputation), explored, achievement, and xp (the Engine's own reads). The
+-- Engine weighs the guide again after a frequent event (PLAYER_MONEY,
+-- UPDATE_FACTION, ...) only once a fact of its kind has been read: before
+-- that nothing stands on it, and the first read finds it as it is.
+local reads = {}
+Compat.reads = reads
+
 -- Era map frames, filled by Polestar.RegisterMapFrames (Core/Guides.lua).
 ns.MapFrames = ns.MapFrames or { era = {} }
 
@@ -44,8 +52,9 @@ local function isSecret(v)
 end
 Compat.IsSecret = isSecret
 
+-- (The check of isSecret written out: a call per value is the cost.)
 local function readable(v)
-	if isSecret(v) then return nil end
+	if v ~= nil and issecretvalue ~= nil and issecretvalue(v) then return nil end
 	return v
 end
 Compat.Readable = readable
@@ -186,21 +195,23 @@ function Compat.GetPlayerFacing()
 end
 
 function Compat.GetZoneText()
-	local zone = GetZoneText and GetZoneText() or (GetRealZoneText and GetRealZoneText())
-	local sub = GetSubZoneText and GetSubZoneText() or nil
+	local zone = GetZoneText and readable(GetZoneText())
+	if zone == nil or zone == "" then zone = GetRealZoneText and readable(GetRealZoneText()) or nil end
+	local sub = GetSubZoneText and readable(GetSubZoneText()) or nil
 	if zone == "" then zone = nil end
 	if sub == "" then sub = nil end
 	return zone, sub
 end
 
 function Compat.GetBindLocation()
-	local loc = GetBindLocation and GetBindLocation() or nil
+	local loc = GetBindLocation and readable(GetBindLocation()) or nil
 	if loc == "" then return nil end
 	return loc
 end
 
 -- The character's money in copper (0 when the client cannot say).
 function Compat.GetMoney()
+	reads.money = true
 	return readable(GetMoney and GetMoney()) or 0
 end
 
@@ -301,6 +312,17 @@ function Compat.GetRunSpeed()
 	if not ok then return nil end
 	run = readable(run)
 	return type(run) == "number" and run or nil
+end
+
+-- The player's current movement speed in yd/s (GetUnitSpeed's first value: 0
+-- while standing still, including on a moving ship or lift), or nil when the
+-- client keeps it secret or does not say.
+function Compat.GetPlayerSpeed()
+	if not GetUnitSpeed then return nil end
+	local ok, speed = pcall(GetUnitSpeed, "player")
+	if not ok then return nil end
+	speed = readable(speed)
+	return type(speed) == "number" and speed or nil
 end
 
 -- A spell's cooldown as GetTime start and duration; 0, 0 when it is ready
@@ -419,14 +441,21 @@ function Compat.GetCurrentTaxiNode()
 end
 
 -- Another addon installed and enabled: loaded, or loadable when it loads
--- after Polestar. C_AddOns.IsAddOnLoaded / DoesAddOnExist / GetAddOnInfo
--- (AddOnsDocumentation.lua).
+-- after Polestar. C_AddOns.IsAddOnLoaded / DoesAddOnExist / GetAddOnInfo /
+-- GetAddOnEnableState (AddOnsDocumentation.lua). GetAddOnInfo's loadable stays
+-- true for an addon the AddOns list turned off for this character only, so
+-- the enable state for the player decides too, as UI/Packs.lua reads it.
 function Compat.AddOnPresent(name)
 	local A = C_AddOns
 	if not A then return false end
 	if A.IsAddOnLoaded and A.IsAddOnLoaded(name) then return true end
 	if not (A.DoesAddOnExist and A.GetAddOnInfo) or not A.DoesAddOnExist(name) then return false end
-	return select(4, A.GetAddOnInfo(name)) and true or false
+	if not select(4, A.GetAddOnInfo(name)) then return false end
+	if A.GetAddOnEnableState then
+		local ok, state = pcall(A.GetAddOnEnableState, name, readable(UnitGUID and UnitGUID("player")))
+		if ok and state == 0 then return false end
+	end
+	return true
 end
 
 -- The trait configs that can hold the player's talents, most trusted first:
@@ -467,6 +496,7 @@ end
 ---------------------------------------------------------------------------
 
 function Compat.IsQuestCompleted(questID)
+	if type(questID) ~= "number" then return false end
 	if C_QuestLog and C_QuestLog.IsQuestFlaggedCompleted then
 		return C_QuestLog.IsQuestFlaggedCompleted(questID) and true or false
 	end
@@ -474,6 +504,7 @@ function Compat.IsQuestCompleted(questID)
 end
 
 function Compat.IsOnQuest(questID)
+	if type(questID) ~= "number" then return false end
 	if C_QuestLog and C_QuestLog.IsOnQuest then
 		return C_QuestLog.IsOnQuest(questID) and true or false
 	end
@@ -490,6 +521,7 @@ end
 -- with no lines (talk to someone, deliver an item) has only the flag.
 local COUNTED = { item = true, monster = true }
 function Compat.IsQuestReadyForTurnIn(questID)
+	if type(questID) ~= "number" then return false end
 	if not (C_QuestLog and C_QuestLog.IsOnQuest and C_QuestLog.IsOnQuest(questID)) then return false end
 	if not ((C_QuestLog.ReadyForTurnIn and C_QuestLog.ReadyForTurnIn(questID))
 		or (C_QuestLog.IsComplete and C_QuestLog.IsComplete(questID))) then return false end
@@ -505,6 +537,7 @@ end
 -- an event's NPC killed): C_QuestLog.IsFailed, which Forever's client answers
 -- (the Recorder's `fail` events come from it). False without the API.
 function Compat.IsQuestFailed(questID)
+	if type(questID) ~= "number" then return false end
 	local QL = C_QuestLog
 	if not (QL and QL.IsFailed and QL.IsOnQuest and QL.IsOnQuest(questID)) then return false end
 	return QL.IsFailed(questID) and true or false
@@ -546,6 +579,7 @@ local function placeholderText(text)
 	return hit
 end
 function Compat.GetQuestObjectives(questID)
+	if type(questID) ~= "number" then return nil end
 	if not (C_QuestLog and C_QuestLog.GetQuestObjectives) then return nil end
 	local now, moment = GetTime and GetTime(), ns.Moment and ns.Moment()
 	local memo = now ~= nil and moment ~= nil and questID ~= nil
@@ -590,16 +624,18 @@ end
 -- lines "%s : %d/%d |4personnage tué:personnages tués;" (a grammar escape the
 -- log resolves by the count; the space before the colon at times a no-break
 -- one): the escape is not part of the name, the no-break space is a space.
-function Compat.ObjectiveLabel(text)
+-- keepSlain: the line's words to show, "Gnolls slain" kept whole (#5945).
+function Compat.ObjectiveLabel(text, keepSlain)
 	if type(text) ~= "string" then return "" end
 	local s = text:gsub("|4[^|;]*;", ""):gsub("\194\160", " ")
 	s = s:gsub("^%s*%d+%s*/%s*%d+%s+", ""):gsub("[%s:]+%d+%s*/%s*%d+%s*$", "")
 	s = s:gsub("^%s+", ""):gsub("%s+$", "")
 	if s == "slain" or s:match("^%d+%s*/%s*%d+$") then return "" end
-	return (s:gsub("%s+slain$", ""))
+	return keepSlain and s or (s:gsub("%s+slain$", ""))
 end
 
 function Compat.GetQuestTitle(questID)
+	if type(questID) ~= "number" then return nil end
 	if C_QuestLog and C_QuestLog.GetTitleForQuestID then
 		local t = C_QuestLog.GetTitleForQuestID(questID)
 		if t and t ~= "" then return t end
@@ -610,8 +646,13 @@ end
 -- The quests in the log, in log order (headers and hidden entries left out).
 -- An optional set of quest IDs lets a reader interested in one quest use its
 -- index without asking the client for every entry.
-function Compat.GetLogQuests(only)
-	local out, QL = {}, C_QuestLog
+function Compat.GetLogQuests(only, out)
+	if out then
+		for i = #out, 1, -1 do out[i] = nil end
+	else
+		out = {}
+	end
+	local QL = C_QuestLog
 	if not (QL and QL.GetNumQuestLogEntries and QL.GetInfo) then return out end
 	if only then
 		local quest = next(only)
@@ -647,31 +688,83 @@ end
 -- those with QUEST_LOG_UPDATE; While-here's poll asks every 0.5 s and the
 -- travel planner on every plan. The old timer list is read live.
 local logTimer -- the walk's answer since the last quest-log change (nil: walk again)
+local timedIds, timedN, timedValid, timedEvents = {}, 0, false, false -- quest IDs with GetTimeAllowed > 0 since the last quest-log change
+
+local function scanTimed(QL, out)
+	timedN = 0
+	local complete = timedEvents
+	local rawN = QL.GetNumQuestLogEntries()
+	if isSecret(rawN) then complete = false end
+	local n = readable(rawN)
+	if type(n) == "number" then
+		for i = 1, n do
+			local rawInfo = QL.GetInfo(i)
+			if isSecret(rawInfo) then
+				complete = false
+			elseif rawInfo then
+				local rawHeader = rawInfo.isHeader
+				if isSecret(rawHeader) then
+					complete = false
+				elseif not rawHeader then
+					local rawQ = rawInfo.questID
+					if isSecret(rawQ) then
+						complete = false
+					else
+						local q = readable(rawQ)
+						if type(q) == "number" and q > 0 then
+							local ok, rawTotal, rawElapsed = pcall(QL.GetTimeAllowed, q)
+							if ok then
+								if isSecret(rawTotal) then
+									complete = false
+								else
+									local total = readable(rawTotal)
+									if type(total) == "number" and total > 0 then
+										timedN = timedN + 1
+										timedIds[timedN] = q
+										if out and out[q] == nil then
+											local elapsed = readable(rawElapsed)
+											local left = total - (type(elapsed) == "number" and elapsed or 0)
+											out[q] = left > 0 and left or 0
+										end
+									end
+								end
+							end
+						end
+					end
+				end
+			end
+		end
+	end
+	timedValid = complete
+end
+
 function Compat.QuestTimerRunning()
 	if GetQuestTimers and GetQuestTimers() then return true end
 	if logTimer ~= nil then return logTimer end
 	local QL = C_QuestLog
 	if not (QL and QL.GetTimeAllowed and QL.GetNumQuestLogEntries and QL.GetInfo) then return false end
-	logTimer = false
-	for i = 1, QL.GetNumQuestLogEntries() or 0 do
-		local info = QL.GetInfo(i)
-		local q = info and not info.isHeader and info.questID
-		if type(q) == "number" and q > 0 then
-			local ok, total = pcall(QL.GetTimeAllowed, q)
-			if ok and type(total) == "number" and total > 0 and not Compat.IsQuestReadyForTurnIn(q)
-				and not (QL.IsFailed and QL.IsFailed(q)) then
-				logTimer = true
-				break
-			end
+	if not timedValid then scanTimed(QL) end
+	local running = false
+	for i = 1, timedN do
+		local q = timedIds[i]
+		if not Compat.IsQuestReadyForTurnIn(q) and not (QL.IsFailed and readable(QL.IsFailed(q))) then
+			running = true
+			break
 		end
 	end
-	return logTimer
+	if timedValid then logTimer = running end
+	return running
 end
 if ns.RegisterEvent then
-	local function logChanged() logTimer = nil end
-	for _, event in ipairs({ "QUEST_LOG_UPDATE", "QUEST_ACCEPTED", "QUEST_REMOVED", "QUEST_TURNED_IN", "UNIT_QUEST_LOG_CHANGED", "PLAYER_ENTERING_WORLD" }) do
-		ns.RegisterEvent(event, logChanged)
+	local function logChanged() logTimer, timedValid = nil, false end
+	local function unitLogChanged(_, unit)
+		local u = readable(unit)
+		if u == nil or u == "player" then logChanged() end
 	end
+	for _, event in ipairs({ "QUEST_LOG_UPDATE", "QUEST_ACCEPTED", "QUEST_REMOVED", "QUEST_TURNED_IN", "PLAYER_ENTERING_WORLD" }) do
+		if ns.RegisterEvent(event, logChanged) ~= false then timedEvents = true end
+	end
+	if ns.RegisterEvent("UNIT_QUEST_LOG_CHANGED", unitLogChanged, "player") ~= false then timedEvents = true end
 end
 
 -- The timers running in the quest log: out[questID] = seconds left, for each
@@ -679,8 +772,9 @@ end
 -- are done (the hand-in is timed too). The old GetQuestTimers (seconds left,
 -- one per timer; GetQuestIndexForTimer names its log entry) where the client
 -- has it, else C_QuestLog.GetTimeAllowed's total less its elapsed (Forever's
--- client: #1327). Fills and returns `out` (a new table when nil), wiped
--- first. Nil-safe on any client.
+-- client: #1327). Which quests carry a timer is kept from the last quest-log
+-- change (timedIds); their remaining seconds are still read live. Fills and
+-- returns `out` (a new table when nil), wiped first. Nil-safe on any client.
 function Compat.QuestTimers(out)
 	out = out or {}
 	for q in pairs(out) do out[q] = nil end
@@ -688,29 +782,34 @@ function Compat.QuestTimers(out)
 	if not (QL and QL.GetNumQuestLogEntries and QL.GetInfo) then return out end
 	if GetQuestTimers and GetQuestIndexForTimer then
 		for i = 1, select("#", GetQuestTimers()) do
-			local left = select(i, GetQuestTimers())
-			local index = GetQuestIndexForTimer(i)
-			local info = index and QL.GetInfo(index)
-			local q = info and info.questID
+			local left = readable(select(i, GetQuestTimers()))
+			local index = readable(GetQuestIndexForTimer(i))
+			local info = type(index) == "number" and readable(QL.GetInfo(index))
+			local q = info and readable(info.questID)
 			if type(q) == "number" and q > 0 and type(left) == "number" then out[q] = left > 0 and left or 0 end
 		end
 	end
 	if QL.GetTimeAllowed then
-		for i = 1, QL.GetNumQuestLogEntries() or 0 do
-			local info = QL.GetInfo(i)
-			local q = info and not info.isHeader and info.questID
-			if type(q) == "number" and q > 0 and out[q] == nil then
-				local ok, total, elapsed = pcall(QL.GetTimeAllowed, q)
-				if ok and type(total) == "number" and total > 0 then
-					local left = total - (type(elapsed) == "number" and elapsed or 0)
-					out[q] = left > 0 and left or 0
+		if not timedValid then
+			scanTimed(QL, out)
+		else
+			for i = 1, timedN do
+				local q = timedIds[i]
+				if out[q] == nil then
+					local ok, total, elapsed = pcall(QL.GetTimeAllowed, q)
+					total = ok and readable(total) or nil
+					if type(total) == "number" and total > 0 then
+						elapsed = readable(elapsed)
+						local left = total - (type(elapsed) == "number" and elapsed or 0)
+						out[q] = left > 0 and left or 0
+					end
 				end
 			end
 		end
 	end
 	if QL.IsFailed then
 		for q in pairs(out) do
-			if QL.IsFailed(q) then out[q] = nil end
+			if readable(QL.IsFailed(q)) then out[q] = nil end
 		end
 	end
 	return out
@@ -735,6 +834,18 @@ function Compat.AskAbandonQuest(questID)
 	QL.SetSelectedQuest(questID)
 	QL.SetAbandonQuest()
 	show("ABANDON_QUEST", Compat.GetQuestTitle(questID) or "")
+	return true
+end
+
+-- Abandon questID directly on an explicit player click from the quest-log
+-- tidy list (UI/QuestRoom.lua, #5077). False when the client offers no way or
+-- the quest is not in the log.
+function Compat.AbandonQuest(questID)
+	local QL = C_QuestLog
+	if not (questID and Compat.IsOnQuest(questID) and QL and QL.SetSelectedQuest and QL.SetAbandonQuest and QL.AbandonQuest) then return false end
+	QL.SetSelectedQuest(questID)
+	QL.SetAbandonQuest()
+	QL.AbandonQuest()
 	return true
 end
 
@@ -855,20 +966,23 @@ end
 
 -- The count of each item in one container (bag id), read through
 -- C_Container; an empty table where the client has no such container or API.
+-- Also the container's slot count and how many of its slots held an item read with its stack (nil, nil: not read).
 local function containerCounts(bag, into)
 	local C = C_Container
 	if not (C and C.GetContainerNumSlots and (C.GetContainerItemID or C.GetContainerItemInfo)) then return into end
 	local ok, slots = pcall(C.GetContainerNumSlots, bag)
 	if not ok or type(slots) ~= "number" then return into end
+	local filled = 0
 	for slot = 1, slots do
 		local info = C.GetContainerItemInfo and C.GetContainerItemInfo(bag, slot)
 		local id = type(info) == "table" and info.itemID or (C.GetContainerItemID and C.GetContainerItemID(bag, slot))
 		if type(id) == "number" then
-			local n = type(info) == "table" and tonumber(info.stackCount) or 1
-			into[id] = (into[id] or 0) + n
+			local n = type(info) == "table" and tonumber(info.stackCount)
+			into[id] = (into[id] or 0) + (n or 1)
+			if n then filled = filled + 1 end
 		end
 	end
-	return into
+	return into, slots, filled
 end
 
 -- The keyring's items (KEYRING_CONTAINER, bag -2): quest keys go there on
@@ -891,18 +1005,39 @@ end
 -- GetItemCount counts the keyring, so when the keyring holds the item, the
 -- bags' own slots are read too and the keyring's count is added only when
 -- GetItemCount left it out (never counted twice).
+-- The slots' own count (b) follows from what the client answers: it counts the keyring (inBags = b + keys) or not
+-- (inBags = b), so with the same GetItemCount answer, keyring count and bags-only answer, b is the same and so is
+-- the result. It is kept per item and bank flag, and the slots are read only when one of the three differs
+-- (a key moved between a bag and the keyring changes the keyring count and the bags-only answer).
+local keyBags, keyBank = {}, {} -- item -> { GetItemCount's, the keyring's, the bags-only GetItemCount, the result }
 local function itemCount(itemID, includeBank)
 	local fn = (C_Item and C_Item.GetItemCount) or GetItemCount
 	if not fn then return 0 end
 	local n = fn(itemID, includeBank and true or nil) or 0
 	local keys = keyringCounts()[itemID]
 	if not keys then return n end
+	local inBags = includeBank and (fn(itemID) or 0) or n
+	local memo = includeBank and keyBank or keyBags
+	local m = memo[itemID]
+	if m and m[1] == n and m[2] == keys and m[3] == inBags then return m[4] end
 	local bags = bagScratch
 	for id in pairs(bags) do bags[id] = nil end
-	for bag = 0, NUM_BAG_SLOTS or 4 do containerCounts(bag, bags) end
-	local inBags = includeBank and (fn(itemID) or 0) or n
-	if inBags >= (bags[itemID] or 0) + keys then return n end
-	return n + keys
+	-- Kept only when every filled slot was read (a slot the client cannot give yet would make the scan too low): the
+	-- slots read with an item plus the free ones are all the slots, in each bag.
+	local whole = true
+	for bag = 0, NUM_BAG_SLOTS or 4 do
+		local _, slots, filled = containerCounts(bag, bags)
+		local C = C_Container
+		local free = slots and C.GetContainerNumFreeSlots and readable(C.GetContainerNumFreeSlots(bag))
+		if not (slots and type(free) == "number" and filled + free == slots) then whole = false end
+	end
+	local r = inBags >= (bags[itemID] or 0) + keys and n or n + keys
+	if not whole then
+		memo[itemID] = nil
+		return r
+	end
+	if m then m[1], m[2], m[3], m[4] = n, keys, inBags, r else memo[itemID] = { n, keys, inBags, r } end
+	return r
 end
 
 -- What Polestar has read of the bags: each item's count (in the bags; with
@@ -913,12 +1048,29 @@ end
 -- that does: a looted item no step asks about costs no evaluation).
 local seenBags, seenBank, seenWorn = {}, {}, {}
 local UNSAID = {} -- a worn state the client would not give
+local itemsVersion = 0 -- moves up when a read finds an answer reading differently from the seen one
 
 function Compat.GetItemCount(itemID, includeBank)
 	local n = itemCount(itemID, includeBank)
 	local seen = includeBank and seenBank or seenBags
-	if itemID ~= nil and seen[itemID] == nil then seen[itemID] = n end
+	if itemID ~= nil then
+		local was = seen[itemID]
+		if was == nil then
+			seen[itemID] = n
+		elseif was ~= n then
+			-- Read between two bag events: the seen answer stays, so ItemsChanged still reports it; the number moves
+			-- so a reader that sampled in between (the Characters snapshot) reads again at the next bag event.
+			itemsVersion = itemsVersion + 1
+		end
+	end
 	return n
+end
+
+-- Dalaran's western grate opens for either faction with the Dalaran Sewer Key
+-- (Heart of Disruption). A key in the bank cannot open it. Both the Codex
+-- and dungeon guides choose the door when asked, as the key can come and go.
+function Compat.UseAllianceEntrance(key)
+	return Compat.GetPlayerFaction() == "Alliance" and (key ~= "city-of-dalaran" or Compat.GetItemCount(277507) == 0)
 end
 
 -- Whether any answer read so far (above) reads differently now; each one is
@@ -938,7 +1090,15 @@ function Compat.ItemsChanged()
 		if now == nil then now = UNSAID end
 		if now ~= worn then seenWorn[id], changed = now, true end
 	end
+	if changed then itemsVersion = itemsVersion + 1 end
 	return changed
+end
+
+-- Moves up each time Compat.ItemsChanged finds a change, whoever asked, and each time a read of a seen item between
+-- two bag events gives another answer than the seen one (which stays, for ItemsChanged). A reader that wants to know whether any
+-- answer changed since its own last look compares this number: another caller's ItemsChanged cannot use it up.
+function Compat.ItemsVersion()
+	return itemsVersion
 end
 
 -- Whether an item does something when used (it has a spell): Tharnariun's
@@ -1042,14 +1202,16 @@ function Compat.ItemLink(itemID)
 	return nil
 end
 
--- An item's class and subclass (C_Item.GetItemInfoInstant: the client knows
--- them without the item being cached), or nil when it does not know the item.
+-- An item's class, subclass and equip slot ("INVTYPE_BODY"; "" when it is
+-- not worn) (C_Item.GetItemInfoInstant: the client knows them without the
+-- item being cached), or nil when it does not know the item.
 function Compat.ItemKind(itemID)
 	local fn = type(itemID) == "number" and C_Item and C_Item.GetItemInfoInstant
 	if not fn then return nil end
-	local ok, id, _, _, _, _, classID, subclassID = pcall(fn, itemID)
+	local ok, id, _, _, equipLoc, _, classID, subclassID = pcall(fn, itemID)
 	if not (ok and id) then return nil end
-	return classID, subclassID
+	if type(equipLoc) ~= "string" or isSecret(equipLoc) then equipLoc = "" end
+	return classID, subclassID, equipLoc
 end
 
 -- An item's level (C_Item.GetItemInfo's itemLevel) from its id or link, or
@@ -1077,14 +1239,17 @@ end
 -- it (GET_ITEM_INFO_RECEIVED fires with the item ID when it arrives) and
 -- returns false.
 function Compat.RequestItem(itemID)
-	if type(itemID) ~= "number" or not C_Item then return false end
+	if type(itemID) ~= "number" or not C_Item then return false, false end
 	local cached = C_Item.IsItemDataCachedByID
 	if cached then
 		local ok, yes = pcall(cached, itemID)
-		if ok and yes == true then return true end
+		if ok and yes == true then return true, false end
 	end
-	if C_Item.RequestLoadItemDataByID then pcall(C_Item.RequestLoadItemDataByID, itemID) end
-	return false
+	if C_Item.RequestLoadItemDataByID then
+		local ok = pcall(C_Item.RequestLoadItemDataByID, itemID)
+		return false, ok
+	end
+	return false, false
 end
 
 -- An item's name from its id in the client's language, or nil while the item
@@ -1304,12 +1469,14 @@ end
 -- when the client does not say (an instance, no C_Map).
 local ZONE_TYPE = 3
 function Compat.GetUnitZone(unit)
-	local map = C_Map and C_Map.GetBestMapForUnit and C_Map.GetBestMapForUnit(unit)
+	local map = readable(C_Map and C_Map.GetBestMapForUnit and C_Map.GetBestMapForUnit(unit))
 	if not map then return nil end
 	for _ = 1, 12 do
-		local info = C_Map.GetMapInfo and C_Map.GetMapInfo(map)
-		if not info or (info.mapType or ZONE_TYPE) <= ZONE_TYPE or not info.parentMapID or info.parentMapID == 0 then break end
-		map = info.parentMapID
+		local info = readable(C_Map.GetMapInfo and C_Map.GetMapInfo(map))
+		local mapType = info and readable(info.mapType)
+		local parent = info and readable(info.parentMapID)
+		if not info or (mapType or ZONE_TYPE) <= ZONE_TYPE or not parent or parent == 0 then break end
+		map = parent
 	end
 	return map
 end
@@ -1335,9 +1502,42 @@ end
 local function liveToWorld(map, x, y)
 	if not (C_Map and C_Map.GetWorldPosFromMapPos) then return nil end
 	local c, pos = C_Map.GetWorldPosFromMapPos(map, vec(x / 100, y / 100))
+	if isSecret(c) or isSecret(pos) then return nil end
 	local wx, wy = xyOf(pos)
-	if not c or not wx then return nil end
+	wx, wy = readable(wx), readable(wy)
+	if not c or type(wx) ~= "number" or type(wy) ~= "number" then return nil end
 	return c, wx, wy
+end
+
+-- Live bounds per map from corner world positions, computed once per map
+-- (reset if C_Map.GetWorldPosFromMapPos is replaced in tests). A third corner
+-- confirms axis-aligned linearity; non-linear, rotated or unmapped maps cache
+-- false and fall back to liveToWorld.
+local liveBounds, liveBoundsFn = {}, nil
+local function boundsOf(map)
+	local fn = C_Map and C_Map.GetWorldPosFromMapPos
+	if fn ~= liveBoundsFn then
+		liveBounds = {}
+		liveBoundsFn = fn
+	end
+	local b = liveBounds[map]
+	if b == nil then
+		b = false
+		local c1, top, left = liveToWorld(map, 0, 0)
+		local c2, bottom, right = liveToWorld(map, 100, 100)
+		if c1 and c1 == c2 and top ~= bottom and left ~= right then
+			local c3, top2, right2 = liveToWorld(map, 100, 0)
+			local c4, midX, midY = liveToWorld(map, 50, 50)
+			if c3 == c1 and c4 == c1
+				and math.abs(top2 - top) < 0.05 and math.abs(right2 - right) < 0.05
+				and math.abs(midX - (top + bottom) * 0.5) < 0.05
+				and math.abs(midY - (left + right) * 0.5) < 0.05 then
+				b = { c = c1, top = top, bottom = bottom, left = left, right = right }
+			end
+		end
+		liveBounds[map] = b
+	end
+	return b or nil
 end
 
 function Compat.MapToWorld(uiMapID, x, y, frame)
@@ -1347,37 +1547,70 @@ function Compat.MapToWorld(uiMapID, x, y, frame)
 		if not b then return nil end
 		return b.c, b.top + (b.bottom - b.top) * y / 100, b.left + (b.right - b.left) * x / 100
 	end
+	local b = boundsOf(uiMapID)
+	if b then
+		return b.c, b.top + (b.bottom - b.top) * y / 100, b.left + (b.right - b.left) * x / 100
+	end
 	return liveToWorld(uiMapID, x, y)
 end
 
+-- Outdoors with a readable UnitPosition matching the current map's continent
+-- (verified once per continent against C_Map), GetPlayerWorldPosition returns
+-- directly with zero Vector2D allocations. Indoors, in instances, when secret,
+-- or when a test replaces Compat/C_Map position readers, it falls back to C_Map.
+local spotVerified, spotUnitFn, spotMapPosFn = {}, nil, nil
+local defaultMapPos = Compat.GetPlayerMapPosition
+local defaultMapToWorld = Compat.MapToWorld
+
 function Compat.GetPlayerWorldPosition()
+	if Compat.GetPlayerMapPosition == defaultMapPos and Compat.MapToWorld == defaultMapToWorld
+		and not Compat.IsInInstance() and Compat.IsIndoors() == false then
+		local wx, wy, instance = Compat.PlayerSpot()
+		if wx then
+			local map = C_Map and C_Map.GetBestMapForUnit and readable(C_Map.GetBestMapForUnit("player"))
+			if map then
+				local b = boundsOf(map)
+				if b and b.c == instance then
+					local mapPosFn = C_Map.GetPlayerMapPosition
+					if UnitPosition ~= spotUnitFn or mapPosFn ~= spotMapPosFn then
+						spotVerified = {}
+						spotUnitFn, spotMapPosFn = UnitPosition, mapPosFn
+					end
+					local ok = spotVerified[instance]
+					if ok == true then
+						return instance, wx, wy
+					end
+					if ok == nil then
+						local pm, px, py = defaultMapPos()
+						if pm then
+							local mc, mwx, mwy = defaultMapToWorld(pm, px, py)
+							if mc == instance and math.abs(wx - mwx) <= 5 and math.abs(wy - mwy) <= 5 then
+								spotVerified[instance] = true
+								return instance, wx, wy
+							end
+							spotVerified[instance] = false
+							return mc, mwx, mwy
+						end
+						return nil
+					end
+				end
+			end
+		end
+	end
 	local map, x, y = Compat.GetPlayerMapPosition()
 	if not map then return nil end
 	return Compat.MapToWorld(map, x, y)
 end
 
--- Live bounds per map from two corner world positions, computed once.
-local liveBounds = {}
-local function boundsOf(map)
-	local b = liveBounds[map]
-	if b == nil then
-		b = false
-		local c1, top, left = liveToWorld(map, 0, 0)
-		local c2, bottom, right = liveToWorld(map, 100, 100)
-		if c1 and c1 == c2 and top ~= bottom and left ~= right then
-			b = { c = c1, top = top, bottom = bottom, left = left, right = right }
-		end
-		liveBounds[map] = b
-	end
-	return b or nil
-end
-
 function Compat.WorldToMap(continentID, wx, wy, uiMapID)
+	continentID, wx, wy, uiMapID = readable(continentID), readable(wx), readable(wy), readable(uiMapID)
 	if not (continentID and wx and wy and uiMapID) then return nil end
 	if C_Map and C_Map.GetMapPosFromWorldPos then
 		local map, pos = C_Map.GetMapPosFromWorldPos(continentID, vec(wx, wy), uiMapID)
-		local x, y = xyOf(pos)
-		if map == uiMapID and x then return x * 100, y * 100 end
+		map = readable(map)
+		local x, y = xyOf(readable(pos))
+		x, y = readable(x), readable(y)
+		if map == uiMapID and x and y then return x * 100, y * 100 end
 	end
 	local b = boundsOf(uiMapID)
 	if not b or b.c ~= continentID then return nil end
@@ -1454,8 +1687,11 @@ function Compat.IsItemEquipped(itemID)
 	local ok, r = pcall(fn, itemID)
 	local worn
 	if ok then worn = r and true or false end
-	if seenWorn[itemID] == nil then
+	local was = seenWorn[itemID]
+	if was == nil then
 		if worn == nil then seenWorn[itemID] = UNSAID else seenWorn[itemID] = worn end
+	elseif was ~= (worn == nil and UNSAID or worn) then
+		itemsVersion = itemsVersion + 1 -- as in Compat.GetItemCount
 	end
 	return worn
 end
@@ -1635,6 +1871,7 @@ end
 -- standingID (1 Hated .. 8 Exalted), value, barMin, barMax, name; nil for a
 -- faction the character has no data for.
 function Compat.GetFactionStanding(factionID)
+	reads.faction = true
 	if not factionID then return nil end
 	if C_Reputation and C_Reputation.GetFactionDataByID then
 		local d = C_Reputation.GetFactionDataByID(factionID)
@@ -1650,16 +1887,50 @@ function Compat.GetFactionStanding(factionID)
 end
 
 -- Whether the map area at (x, y) in live-frame percent is discovered.
-function Compat.IsAreaExploredAt(uiMapID, x, y)
+-- When `expected` is given (an area ID or a table keyed by area IDs / localized
+-- area names), only matching explored areas count so neighboring overlays do
+-- not check off an undiscovered subzone early (#6755).
+function Compat.IsAreaExploredAt(uiMapID, x, y, expected)
+	reads.explored = true
 	local M = C_MapExplorationInfo
 	if not (M and M.GetExploredAreaIDsAtPosition and uiMapID and x and y) then return nil end
 	local ids = M.GetExploredAreaIDsAtPosition(uiMapID, vec(x / 100, y / 100))
-	return type(ids) == "table" and #ids > 0
+	if type(ids) ~= "table" or #ids == 0 then return false end
+	if expected ~= nil then
+		if type(expected) == "number" then
+			for _, id in ipairs(ids) do if id == expected then return true end end
+			return false
+		elseif type(expected) == "table" then
+			for _, id in ipairs(ids) do
+				if expected[id] then return true end
+				local name = Compat.GetAreaName and Compat.GetAreaName(id)
+				if name and expected[name] then return true end
+			end
+			return false
+		end
+	end
+	return true
+end
+
+-- The name of an area the character has explored at (x, y) on uiMapID (a
+-- subzone: Roguefeather Den), in the client's language; nil where none is
+-- explored or the client can't tell (Free mode names a stop of several
+-- quests by it).
+function Compat.ExploredAreaName(uiMapID, x, y)
+	local M = C_MapExplorationInfo
+	if not (M and M.GetExploredAreaIDsAtPosition and uiMapID and x and y) then return nil end
+	local ids = M.GetExploredAreaIDsAtPosition(uiMapID, vec(x / 100, y / 100))
+	for _, id in ipairs(type(ids) == "table" and ids or {}) do
+		local name = Compat.GetAreaName(id)
+		if name then return name end
+	end
+	return nil
 end
 
 -- Achievements, including Forever's Legacy Challenges (achievements under
 -- the hood, read the same way by Blizzard_LegacySystem).
 function Compat.GetAchievement(id)
+	reads.achievement = true
 	if not (id and GetAchievementInfo) then return nil end
 	-- Completed counts only when this character earned it (the 13th return),
 	-- as Forever's Legacy UI does; account-wide completion is not enough.

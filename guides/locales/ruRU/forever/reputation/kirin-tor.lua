@@ -31,7 +31,8 @@ return {
 	-- Step 4: The City of Dalaran
 	["The City of Dalaran"] = "",
 	-- {quest:92457} Starving Arcane · {npc:246020} Shade of the Archmage · {npc:246748} Archmage Modera · {item:251961} Arcane Mote · {faction:2740} Kirin Tor
-	["The City of Dalaran is a dungeon for levels 28 to 33: go in through the sewers with the key Modera gave you. The arcane elementals throughout the city count for {quest:92457}. The {npc:246020}, the last boss, waits in the Purple Parlor above the Violet Citadel (a portal by {npc:246748} in the Citadel takes you up) and drops the {item:251961}. Beta players saw every kill in the dungeon pay {faction:2740} reputation, the bosses the most. Group of five advised below level 35."] = "",
+	["The City of Dalaran is a dungeon for levels 28 to 33: with the Dalaran Sewer Key Modera gave you, enter through the western sewer grate (8.5,59.3). The arcane elementals throughout the city count for {quest:92457}. The {npc:246020}, the last boss, waits in the Purple Parlor above the Violet Citadel (a portal by {npc:246748} in the Citadel takes you up) and drops the {item:251961}. Beta players saw every kill in the dungeon pay {faction:2740} reputation, the bosses the most. Group of five advised below level 35."] = "",
+	["City of Dalaran sewer entrance"] = "",
 	-- {item:251961} Arcane Mote · {npc:246020} Shade of the Archmage
 	["{item:251961}, from the {npc:246020}"] = "{item:251961}: {npc:246020}",
 

@@ -44,7 +44,7 @@ why Tirisfal quests while you level, the Plaguelands quests from 55, then Runecl
 # ASSUMED: another race's skeletal horses need Exalted with the Undercity (Classic rule; Forever's client puts no reputation gate on the items, so the vendor decides). In-game check: a non-Undead below Exalted at Zachariah Post.
 
 step Undercity: how it works
-  tip Undercity reputation comes from quests and cloth. Ralston Farnsley, the cloth quartermaster, stands in the Magic Quarter beside the tailors. He takes four one-time donations of 60 cloth (150 each) and then Additional Runecloth, 20 Runecloth for 50, as often as you like. Every point you earn with the Undercity also gives a quarter as much to Orgrimmar, Thunder Bluff and the Darkspear Trolls. While you level, do the Undercity's quests within 5 levels of them: Tirisfal at 1 to 12, Silverpine at 10 to 20, Hillsbrad and Tarren Mill at 20 to 33. The Legacy perk Diplomat adds up to 10%. Rewards: at Honored the Undercity's merchants sell to you for 10% less (the Classic rule), the horse vendor included; at Exalted other races can buy the skeletal horses: 20 gold for a level 40 horse, 200 gold for a level 60 warhorse, once you have mount training. The Undercity has no tabard or other reward.
+  tip Undercity reputation comes from quests and cloth. Ralston Farnsley, the cloth quartermaster, stands in the Magic Quarter beside the tailors. He takes four one-time donations of 60 cloth (150 each) and then Additional Runecloth, 20 Runecloth for 50, as often as you like. Every point you earn with the Undercity also gives a quarter as much to Orgrimmar, Thunder Bluff and the Darkspear Trolls. Forever pays low-level quests in full at any level, so Tirisfal, Silverpine, Hillsbrad and Tarren Mill pay full reputation whenever you do them. The Legacy perk Diplomat adds up to 10%. Rewards: at Honored the Undercity's merchants sell to you for 10% less (the Classic rule), the horse vendor included; at Exalted other races can buy the skeletal horses: 20 gold for a level 40 horse, 200 gold for a level 60 warhorse, once you have mount training. The Undercity has no tabard or other reward.
   zone Undercity
   goto 71.7,29.2 "Ralston Farnsley"   -- his donations are handed in from his window and never enter the log
 
@@ -66,11 +66,16 @@ step Deathknell: the next quests
 
 step Around Deathknell
   when done deathknell
-  tip The Equipment Boxes are all around the village. Night Web's Hollow is the mine to the north-west, with the Webbed Forsaken inside. Samuel Fipps is at the ruined camp by the road to the north-east, and Marla's Grave is in the front row of the village graveyard.
+  tip The Equipment Boxes are all around the village. Night Web's Hollow is the mine to the north-west, with the Webbed Forsaken inside. Samuel Fipps is at the ruined camp by the road to the north-east.
   collect 11127 x6 quest 3902.1       -- Scavenged Goods
   kill 1504 x10 quest 380.1           -- Young Night Web Spider
   kill 1505 x8 quest 380.2            -- Night Web Spider
   kill 271961 x6 quest 98389.1        -- Webbed Forsaken freed
+  collect 16333                       -- Samuel's Remains, from Samuel Fipps
+
+step Deathknell: Marla's Grave
+  when done deathknell
+  tip Marla's Grave is in the front row of the Deathknell graveyard.
   use 16333 quest 6395.1 @31.2,65.1 map 1420
   interact 178090 quest 6395.1        -- Marla's Grave, with Samuel's Remains
 
@@ -151,9 +156,8 @@ step Agamand Mills again
   turnin 426                          -- Deathguard Dillinger
 
 step Ralston Farnsley: A Donation of Wool
-  zone Undercity
-  tip From here it is cloth. Wool, Silk and Mageweave must all be handed in before Ralston offers the Runecloth donation, and Additional Runecloth needs the Runecloth donation. Buy cloth at the Auction House, or farm it: humanoids drop it, Wool from level 15 to 25, Silk 25 to 40, Mageweave 40 to 50, Runecloth 50 and up. At 60 farm mobs of level 52 or more: lower ones are grey.
   zone Ashenvale
+  tip From here it is cloth. Wool, Silk and Mageweave must all be handed in before Ralston offers the Runecloth donation, and Additional Runecloth needs the Runecloth donation. Buy cloth at the Auction House, or farm it: humanoids drop it, Wool from level 15 to 25, Silk 25 to 40, Mageweave 40 to 50, Runecloth 50 and up. At 60 farm mobs of level 52 or more: lower ones are grey.
   collect 2592 x60 @36,37             -- Wool Cloth: the Thistlefur furbolgs drop it about one kill in four
   turnin 7813 direct                  -- Ralston Farnsley: A Donation of Wool, +150
 
@@ -330,9 +334,8 @@ step Zul'Farrak: the Tablet of Theka
   when done shadra
   zone Tanaris
   tip Zul'Farrak is a level 44 to 54 dungeon in northern Tanaris; a level 60 can clear the way alone, or bring a group. Theka the Martyr, an elite troll, guards his tomb and the Tablet of Theka in the instance.
-  goto 38.7,20.0 "Zul'Farrak"
-  interact 142715
-  complete 2936                       -- read the Tablet of Theka
+  interact 142715 @38.7,20.0          -- Zul'Farrak: Tablet of Theka
+  complete 2936 @38.7,20.0            -- read the Tablet of Theka
 
 step Sen'jin Village: Gadrin's Parchment
   when done shadra

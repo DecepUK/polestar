@@ -119,7 +119,7 @@ window = function(frame, base, k)
 end,
 ```
 
-**A hook on every surface.** All twenty-two hooks are there; those that draw
+**A hook on every surface.** All twenty-eight hooks are there; those that draw
 add the same idea where it lands, after Polestar's own look is on: a glow of
 `accent2` behind the arrow's dial (`kit.glow`), a shadow under the step pins'
 numbers, the moonline over the guide window's title, a bar of `accent2`
@@ -130,10 +130,13 @@ in view, its name at the end of the window's menu, and a moonline on every
 card, toast and button (brighter under the mouse). A guide kind's regions get
 the same: a moonline under each row (`guideKindRow`, brighter on the row the
 step works on, gone once it is done) and one under a meter as long as its
-share (`guideMeter`). `guideAnchor` answers nil,
+share (`guideMeter`). In super compact the live goal's pill gets a 2 px rim
+of `accent2` (`guidePill` sets `info.edge` and `info.wide`), and Atlas's
+folded Journey line its bar's fill and glyph in `accent2` (`guideBar`).
+`guideAnchor` answers nil,
 `guidePlace` false and `guideTakes` false, `guidePerson` the height it is
 given, `guideInset` 0, `guideShows` the default it is given, `guideSpace`
-nil and `guideUpRow` leaves the rows as they are: Moonlit keeps the heads-up card,
+nil, and `guideUpRow`, `guideJourney`, `guideHere` and `cardLayout` leave the rows and the card's pieces as they are: Moonlit keeps the heads-up card,
 every part of the window and every goal where and as Polestar puts them.
 Two of them:
 

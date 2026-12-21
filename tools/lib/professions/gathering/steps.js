@@ -24,6 +24,7 @@ const { FACTIONS, zoneName, fmt } = require('./common');
 const { header } = require('../../generated');
 const { ZONES, HERB_NODES, MINING_NODES } = require('./tables');
 const { INSTRUCTION, TIP_MAX } = require('../tips');
+const { bookRead } = require('../describe');
 
 // A node kind as a row names it: the vein or deposit word dropped, Forever's starter kinds (Wilted Peacebloom,
 // Poor Copper Vein, Large Chunk of Amber) under the kind they share.
@@ -324,8 +325,13 @@ function renderRoute(ctx, prof, route) {
 					step('train', `Learn ${e.name}`, e.tip, [`  when !knows ${e.spell}`, ...((e.minLevel || 1) > 1 ? [`  level ${e.minLevel}`] : []), '  train class']);
 				} else if (e.pick) {
 					// Lockpicking: boxes to pick at their places (each object's spawns on its map, from the data); the skill
-					// stops at `levelCap` times the character level, so a level step comes first where the target asks it.
-					if (route.levelCap) reach(Math.ceil(e.pick / route.levelCap), `Needs level ${Math.ceil(e.pick / route.levelCap)}: the skill stops at ${route.levelCap} times it.`);
+					// stops at `levelCap` times the character level, so gate on the entry level needed to surpass `skill`
+					// (rather than the bracket's top) and note the full cap level in the tip.
+					if (route.levelCap) {
+						const enter = Math.floor(skill / route.levelCap) + 1;
+						const full = Math.ceil(e.pick / route.levelCap);
+						reach(enter, `Needs level ${enter} to pass ${skill}; ${e.pick} at level ${full}.`);
+					}
 					// One step per side where the sides pick different boxes (each `at` with its `only`): the row names the
 					// boxes and the place.
 					const groups = new Map();
@@ -359,8 +365,9 @@ function renderRoute(ctx, prof, route) {
 						continue;
 					}
 					if (r.minSkill > skill) errs.push(`${r.name} needs skill ${r.minSkill}; the route is at ${skill}`);
-					step('buy', `Buy ${itemName(e.book)}${e.row ? ` · ${e.row}` : ''}`, e.tip, [`  buy ${e.book} x1 nearest`, `  auction ${e.book} x1`]);
-					step('train', `Read ${itemName(e.book)}`, `Teaches ${r.name} ${P}: skill ${r.minSkill}, level ${r.minLevel}.`, [...(r.minLevel > 1 ? [`  level ${r.minLevel}`] : []), `  train ${pq} ${r.name} "Read ${itemName(e.book)}"`]);
+					const read = bookRead(P, r.name);
+					step('buy', `Buy ${itemName(e.book)}${e.row ? ` · ${e.row}` : ''}`, e.tip, [`  when ${read.when}`, `  buy ${e.book} x1 nearest`, `  auction ${e.book} x1`]);
+					step('train', `Read ${itemName(e.book)}`, `Teaches ${r.name} ${P}: skill ${r.minSkill}, level ${r.minLevel}.`, [`  ${read.label}`, ...(r.minLevel > 1 ? [`  level ${r.minLevel}`] : []), `  train ${pq} ${r.name} "Read ${itemName(e.book)}"`]);
 					rank = r.name;
 				} else if (e.pagle) {
 					for (const s of F.artisanSteps(ctx)) step('quest', s.title, s.tip, s.lines.map((l) => `  ${l}`));

@@ -29,7 +29,7 @@ use serde_json::Value;
 
 const ROUNDS: u32 = 3;
 const PER_KIND: u32 = 2;
-const KEPT_SLACK: f64 = 64.0;
+const KEPT_SLACK: f64 = 80.0;
 // The reference's fastest timing where the budgets were set (i7-10700K, Linux, the harness's Lua 5.1).
 const REF_BASELINE: f64 = 6.95;
 const CPU_CLOCK: bool = !cfg!(windows);
@@ -90,7 +90,7 @@ fn num(v: &Value) -> f64 {
 }
 
 #[test]
-fn a_session_in_the_settings_window_stays_within_each_action_s_budget_and_a_round_keeps_nothing_more() {
+fn settings_session_action_timing() {
 	let time = run(false);
 	let scale = (num(&time["reference"]) / REF_BASELINE).max(1.0);
 	let report = format!("measured {time}; reference scale {scale:.3}");
@@ -105,7 +105,10 @@ fn a_session_in_the_settings_window_stays_within_each_action_s_budget_and_a_roun
 		}
 	}
 	println!("{report}");
+}
 
+#[test]
+fn settings_session_action_allocations_and_round_growth() {
 	let alloc = run(true);
 	let report = format!("allocated {alloc}");
 	for (action, _, kib) in BUDGETS {

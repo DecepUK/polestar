@@ -103,7 +103,7 @@ return {
 	["Unstable Mana Rifts: mana for the western pylon"] = "从不稳定的法力裂隙为西侧水晶塔收集法力",
 	-- {item:255662} Mana Sieve
 	-- plural, as words: Unstable Mana Rifts = {npc:264149} Unstable Mana Rift · Coalesced Mana Crystals = {item:255667} Coalesced Mana Crystal
-	["The Unstable Mana Rifts are the floating sparks along the road north, and with the {item:255662} in the bags they give Coalesced Mana Crystals. Each pylon takes four, and the repair uses them up."] = "",
+	["Walk through the blue sparks that spawn from Unstable Mana Rifts to collect Coalesced Mana Crystals. Keep the {item:255662} in your bags. The rifts are along the road north. Each repair uses four crystals."] = "穿过不稳定的法力裂隙中冒出的蓝色火花，收集凝聚的法力水晶。把{item:255662}放在背包里。裂隙分布在向北的道路沿途。每次修复需要四块水晶。",
 	-- {item:255667} Coalesced Mana Crystal · {item:255662} Mana Sieve
 	-- plural, as words: Unstable Mana Rifts = {npc:264149} Unstable Mana Rift
 	["{item:255667}, from the Unstable Mana Rifts with the {item:255662}"] = "用{item:255662}从不稳定的法力裂隙收集{item:255667}",
@@ -112,8 +112,7 @@ return {
 	["The road south of the western pylon"] = "西侧水晶塔以南的道路",
 	-- {npc:252711} Decrepit Pylon Protector · {item:271882} Pile of Pylon Parts
 	-- plural, as words: Coalesced Mana Crystals = {item:255667} Coalesced Mana Crystal · Magram Necrokhans = {npc:253274} Magram Necrokhan · Nascent Pylon Protectors = {npc:276401} Nascent Pylon Protector
-	-- was: ["North up the road to the first pylon, gathering mana from the Unstable Mana Rifts on the way. Stop where the arrow points, on the road just south of the pylon, keeping to its west edge: the quiet side, with no Protectors behind you. Pull one {npc:252711} at a time down to that spot, the one nearest the pylon's south side first, and kill it there; then step up to the pylon's west side and use the Pile of Pylon Parts Mordent gave you: its {spell:1289727} takes your four Coalesced Mana Crystals.\nCareful: stay off the pylon's east and north-east side. The Protectors stand there two and three together, a Corpsefeeder (level 45, elite) walks among them and the Magram Necrokhans (elites, 45) stand just beyond: nearly every recorded death at this pylon happened east of it. If the Magram attack you (they do once you have killed Magram), wait at the arrow until any Necrokhan by the pylon walks off before you pull. Nascent Pylon Protectors (elites, 43) wander the road south of it: let them pass.\nIf you die here, walk your ghost back to the arrow before you come back to life: players who rose beside the pylon died again within seconds."] = "沿路向北前往第一座水晶塔，途中从不稳定的法力裂隙收集法力。在塔南边的路上按箭头指示靠西停下，那里比较安全，身后没有保护者。一次只把一只{npc:252711}引到这里击杀，先引最靠近塔南侧的那只。然后到塔西侧使用莫丹特给你的水晶塔零件堆，施放{spell:1289727}会消耗四颗凝聚的法力水晶。\n小心，避开水晶塔的东侧和东北侧。那里的保护者两三只扎堆，有一只食尸者（45级精英）在它们之间巡逻，玛格拉姆死灵可汗（45级精英）就在再往外一点的地方。记录中，这座水晶塔附近的死亡几乎都发生在塔东侧。如果玛格拉姆半人马对你有敌意（杀过他们就会这样），留在箭头指向的位置等塔旁的死灵可汗走远，再引怪。初生水晶塔保护者（43级精英）在塔南边的路上游荡，等它们过去。\n如果在这里死了，先让灵魂走回箭头指向的位置再复活。有玩家在塔旁复活，几秒内又死了。"
-	["The road just south of the pylon, on its west edge, is the quiet side, with no Protectors behind, and from there one {npc:252711} at a time comes away, the one nearest the pylon's south side first. The {item:271882}' Repair and Recharge Pylon takes the four Coalesced Mana Crystals.\nCareful: stay off the pylon's east and north-east side. The Protectors stand there two and three together, a Corpsefeeder (level 45, elite) walks among them and the Magram Necrokhans (elites, 45) stand just beyond: nearly every recorded death at this pylon happened east of it. If the Magram attack you (they do once you have killed Magram), wait at the arrow until any Necrokhan by the pylon walks off before you pull. Nascent Pylon Protectors (elites, 43) wander the road south of it: let them pass.\nIf you die here, walk your ghost back to the arrow before you come back to life: players who rose beside the pylon died again within seconds."] = "",
+	["The road just south of the pylon, on its west edge, is the quiet side, with no Protectors behind, and from there one {npc:252711} at a time comes away, the one nearest the pylon's south side first. The {item:271882}' Repair and Recharge Pylon takes the four Coalesced Mana Crystals.\nCareful: stay off the pylon's east and north-east side. The Protectors stand there two and three together, a Corpsefeeder (level 45, elite) walks among them and the Magram Necrokhans (elites, 45) stand just beyond: nearly every recorded death at this pylon happened east of it. If the Magram attack you (they do once you have killed Magram), wait at the arrow until any Necrokhan by the pylon walks off before you pull. Nascent Pylon Protectors (elites, 43) wander the road south of it: let them pass.\nIf you die here, walk your ghost back to the arrow before you come back to life: players who rose beside the pylon died again within seconds."] = "水晶塔西侧，紧挨塔南的路上比较安全，背后没有保护者。从这里一次只引一名{npc:252711}，先引塔南最近的那只。用{item:271882}修复并充能会消耗4块凝聚的法力水晶。\n避开塔的东侧和东北侧。那里的保护者两三只成群，有一只食尸者（45级精英）在中间巡逻，再往外还有玛格拉姆死灵可汗（45级精英）。此处记录到的死亡几乎都发生在塔东。如果你杀过玛格拉姆族人，他们会攻击你。引怪前先在箭头指向的位置等塔旁的死灵可汗走开。塔南路上还有初生水晶塔保护者（43级精英）巡逻，等它们经过再动手。\n如果死在这里，先以灵魂状态回到箭头指向的位置再复活。有人在塔边复活，几秒内就再次被击杀。",
 	["the road just south of the western pylon"] = "西侧水晶塔正南边的道路",
 
 	-- Step 19: The western pylon: repair it
@@ -126,9 +125,12 @@ return {
 	-- Step 20: Unstable Mana Rifts: mana for the eastern pylon
 	-- plural, as words: Unstable Mana Rifts = {npc:264149} Unstable Mana Rift
 	["Unstable Mana Rifts: mana for the eastern pylon"] = "从不稳定的法力裂隙为东侧水晶塔收集法力",
-	-- {item:271882} Pile of Pylon Parts
-	-- plural, as words: Coalesced Mana Crystals = {item:255667} Coalesced Mana Crystal
-	["The western repair used up the crystals, and the {item:271882} needs four more Coalesced Mana Crystals for the next repair."] = "",
+	-- {area:16677} Bristleback Retreat · {item:255662} Mana Sieve
+	-- plural, as words: Unstable Mana Rifts = {npc:264149} Unstable Mana Rift · Coalesced Mana Crystals = {item:255667} Coalesced Mana Crystal
+	["Walk through the blue sparks that spawn from Unstable Mana Rifts along the road east toward {area:16677} to collect Coalesced Mana Crystals. Keep the {item:255662} in your bags. Gather four more for the eastern repair."] = "把{item:255662}放在背包里，沿路向东前往{area:16677}。穿过沿途从不稳定的法力裂隙中冒出的蓝色火花，再收集4块凝聚的法力水晶，用来修复东侧水晶塔。",
+	-- {item:255667} Coalesced Mana Crystal · {item:255662} Mana Sieve
+	-- plural, as words: Unstable Mana Rifts = {npc:264149} Unstable Mana Rift
+	["{item:255667}, from the Unstable Mana Rifts along the valley road with the {item:255662}"] = "沿山谷道路走，用{item:255662}从不稳定的法力裂隙中收集{item:255667}",
 
 	-- Step 21: Bristleback Retreat: repair the eastern pylon
 	-- {area:16677} Bristleback Retreat
@@ -144,64 +146,80 @@ return {
 	-- {npc:253471} Mordent Evenshade
 	["{npc:253471}: hear him out"] = "{npc:253471}：听他讲完",
 
-	-- Step 23: Liranne
-	-- {quest:93568} Partially Digested Collar · {npc:255385} Liranne
-	["A Prowler gave up a {quest:93568}: {npc:255385}, north of the temple, knows whose it was."] = "一只潜行者吐出了{quest:93568}：神殿北边的{npc:255385}知道它是谁的。",
+	-- Step 23: Prowlers: Partially Digested Collar
+	-- {item:259461} Partially Digested Collar
+	-- plural, as words: Prowlers = {npc:255207} Prowler
+	["Prowlers: {item:259461}"] = "潜伏者：{item:259461}",
+	-- {area:16678} Evenshade's Overlook · {npc:255385} Liranne · {item:259461} Partially Digested Collar
+	-- plural, as words: Prowlers = {npc:255207} Prowler · Nascent Pylon Protectors = {npc:276401} Nascent Pylon Protector
+	["Optional: Prowlers (levels 41-43) roam the slopes south-east of {area:16678} toward {npc:255385} and usually drop a {item:259461} within one or two kills. Keep clear of the elite Nascent Pylon Protectors that wander the road."] = "可选步骤。从{area:16678}往东南走，通往{npc:255385}的山坡上有潜伏者（41-43级）游荡，通常击杀一两只就能拿到{item:259461}。注意避开路上巡逻的精英怪初生水晶塔保护者。",
+	-- {item:259461} Partially Digested Collar
+	-- plural, as words: Prowlers = {npc:255207} Prowler
+	["{item:259461}, from Prowlers"] = "击杀潜伏者，拾取{item:259461}",
 
-	-- Step 24: The temple: Magister Kirandis
+	-- Step 24: Liranne
+	-- {npc:255385} Liranne · {npc:255207} Prowler
+	["{npc:255385}, north of the temple, knows whose collar the {npc:255207} carried."] = "神殿北边的{npc:255385}知道{npc:255207}身上的项圈是谁的。",
+
+	-- Step 25: The temple: Magister Kirandis
 	-- {npc:254656} Magister Kirandis
 	["The temple: {npc:254656}"] = "神殿：{npc:254656}",
 	-- {npc:254656} Magister Kirandis · {npc:254578} Mithera · {quest:93341} Forlorn Gardens
 	["{npc:254656} waits inside the temple. Then {npc:254578}, on the temple's eastern side, has work in the {quest:93341}."] = "{npc:254656}在神殿内等候。随后神殿东侧的{npc:254578}有{quest:93341}的任务交给你。",
 
-	-- Step 25: The Forlorn Gardens: the pedestal
+	-- Step 26: The Forlorn Gardens: the pedestal
 	-- {quest:93341} Forlorn Gardens
 	["The {quest:93341}: the pedestal"] = "{quest:93341}：基座",
 	-- {quest:93341} Forlorn Gardens
 	["East of the temple the {quest:93341} have run wild, and their plants attack on sight. Examine the pedestal at the gardens' southern end."] = "神殿东边的{quest:93341}已经荒芜失控，那里的植物见人就攻击。检查花园南端的基座。",
 
-	-- Step 27: The Forlorn Gardens
+	-- Step 28: The Forlorn Gardens
 	-- {quest:93341} Forlorn Gardens
 	["The {quest:93341}"] = "{quest:93341}",
 	-- {npc:254674} Woodwyrd · {area:2100} Maraudon
 	-- plural, as words: Rowdy Roses = {npc:254566} Rowdy Rose · Terrible Tulips = {npc:254567} Terrible Tulip · Malevolent Marigolds = {npc:254572} Malevolent Marigold · Nascent Pylon Protectors = {npc:276401} Nascent Pylon Protector
 	["Rowdy Roses and Terrible Tulips grow all over the gardens; the Malevolent Marigolds keep to the northern part. {npc:254674}, the treant in the middle of the gardens, has a request of his own that needs water from {area:2100}, a dungeon: this guide leaves it.\nThe Shen'dralar who wander the gardens are neutral, like the temple's guards: leave them be and pull the flowers away from them. Careful: Nascent Pylon Protectors (elites, 43) wander the zone's middle, the gardens too: keep clear of them."] = "花园各处都长着{npc:254566}和{npc:254567}；{npc:254572}则集中在北部。花园中央的树人{npc:254674}也有自己的请求，需要地下城{area:2100}的水：本指南跳过它。\n在花园里游荡的辛德拉是中立的，和神殿守卫一样：别去惹他们，把花怪从他们身边拉开。小心：{npc:276401}（精英，43级）在地区中部游荡，花园里也有：远离它们。",
 
-	-- Step 28: Mithera
+	-- Step 29: Mithera
 	-- {npc:255486} Historian Biraxas · {npc:254656} Magister Kirandis · {npc:252711} Decrepit Pylon Protector
 	["{npc:255486}, inside the temple, has a task for you now that you have met {npc:254656}: the heart of a {npc:252711} (42-43, not elite), a short ride back up the road north."] = "见过{npc:254656}之后，神殿里的{npc:255486}有任务交给你：取一颗{npc:252711}（42-43级，非精英）的心脏，沿路向北骑一小段就到。",
 
-	-- Step 29: A Heart of Crystal
-	["The west face of the western pylon, where it was repaired, is the quiet side. Elite patrols pass on the road, and the Protectors stand in groups around the east side."] = "",
+	-- Step 30: A Heart of Crystal
+	["The west face of the western pylon, where it was repaired, is the quiet side. Elite patrols pass on the road, and the Protectors stand in groups around the east side."] = "西部水晶塔修过的那面朝西，比较安全。路上有精英巡逻，塔东的保护者则成群站在一起。",
 
-	-- Step 31: Mana Mania
+	-- Step 32: Mana Mania
 	-- {item:286648} Depleted Crystal Heart · {npc:264149} Unstable Mana Rift · {npc:276401} Nascent Pylon Protector
-	["The {item:286648} goes into an {npc:264149} on the road north of the temple. The {npc:276401} that comes out is an elite (level 43) but comes alone: most players in our recordings killed it without a group, from level 41 up."] = "",
+	["The {item:286648} goes into an {npc:264149} on the road north of the temple. The {npc:276401} that comes out is an elite (level 43) but comes alone: most players in our recordings killed it without a group, from level 41 up."] = "在神殿北边的路上，把{item:286648}投入一个{npc:264149}。召出的{npc:276401}是43级精英，只有它一只。记录中，多数玩家从41级起就能独自击杀。",
 
-	-- Step 32: Shadowprey Village
-	-- {zone:2652} Shen'dralas · {area:2657} Valley of Bones · {area:405} Desolace · {area:2408} Shadowprey Village · {area:1637} Orgrimmar · {zone:1444} Feralas · {area:1099} Camp Mojache
-	["{zone:2652} is done. Ride back north through the {area:2657} and west along {area:405}'s southern edge to {area:2408} and fly to {area:1637}: the next guide picks up there, with the {zone:1444} guide's hand-ins. Keep your hearthstone (bound at {area:1099}): the next guide uses it to get from {area:1637} back to {area:1099}."] = "{zone:2652}的路线已完成。向北穿过{area:2657}，再沿{area:405}南缘向西回到{area:2408}，飞往{area:1637}。下一份指南从那里接上，交{zone:1444}指南的任务。保持炉石绑定（{area:1099}），下一份指南会用它从{area:1637}回{area:1099}。",
+	-- Step 33: Shadowprey Village
+	-- {zone:2652} Shen'dralas · {area:2657} Valley of Bones · {area:405} Desolace · {area:2408} Shadowprey Village · {area:1637} Orgrimmar · {zone:1444} Feralas · {area:1099} Camp Mojache · {zone:1445} Dustwallow Marsh
+	["{zone:2652} is done. Ride back north through the {area:2657} and west along {area:405}'s southern edge to {area:2408} and fly to {area:1637}: the next guide picks up there, with the {zone:1444} guide's hand-ins. Keep your hearthstone (bound at {area:1099}): the next guide uses it to get from {zone:1445} back to {area:1099}."] = "{zone:2652}的路线已完成。向北穿过{area:2657}，沿{area:405}南缘向西回到{area:2408}，再飞往{area:1637}。下一篇指南从那里开始，先交还{zone:1444}指南中的任务。炉石继续绑定在{area:1099}，下一篇指南要用它从{zone:1445}返回{area:1099}。",
 	-- {area:2408} Shadowprey Village
 	["{area:2408} flight master"] = "{area:2408}的飞行管理员",
 
-	-- Step 33: Back to your route
+	-- Step 34: Back to your route
 	["Back to your route"] = "回到你的路线",
 	-- {zone:2652} Shen'dralas · {zone:1444} Feralas · {area:2657} Valley of Bones · {area:405} Desolace · {area:1108} Forgotten Coast · {area:1116} Feathermoon Stronghold
 	["{zone:2652} is done. Your {zone:1444} guide picks up from here: ride back north through the {area:2657}, west along {area:405}'s southern edge and south into {zone:1444}, to the dock on the {area:1108} where the boat crosses to {area:1116}."] = "{zone:2652}已完成。你的{zone:1444}指南从这里继续：骑马向北穿过{area:2657}，沿{area:405}南缘向西，再向南进入{zone:1444}，前往{area:1108}的码头，从那里坐船去{area:1116}。",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
+	-- ["A Prowler gave up a {quest:93568}: {npc:255385}, north of the temple, knows whose it was."] = "一只潜行者吐出了{quest:93568}：神殿北边的{npc:255385}知道它是谁的。",
 	-- ["East along the valley road to the eastern pylon and repair it the same way, a {npc:252711} first, coming in from the west: {npc:253527} (level 43, elite) and his bodyguards hold the south side of the quilboar camp, and a Corpsefeeder (level 45, elite) walks the road."] = "沿山谷道路向东前往东侧水晶塔，用同样方法修复，先杀一个{npc:252711}，从西边接近：{npc:253527}（43级精英）和他的保镖占据着野猪人营地南侧，还有一只食尸者（45级精英）在道路上巡逻。",
 	-- ["East through the valley to the strange crystal on its pedestal: clicking it starts {quest:92914}. The Decrepit Pylon Protectors (levels 42-43) around it are the mana elementals that guard it. Corpsefeeders (level 45, elite) roam the valley east of here."] = "向东穿过山谷，前往基座上的奇怪水晶：点击它开始{quest:92914}。周围的衰败的水晶塔守护者（42-43级）是守卫它的法力元素。食尸者（45级，精英）在此处以东的山谷中游荡。",
 	-- ["New in Forever: if a step is wrong, tell us on Polestar's Discord or GitHub and name the step.\nThe Outcast Necromancers and the Magram Necromancers of the valley drop a {quest:93644} whose writer lives in {zone:2652}: players got it within a few kills. The Magram centaurs leave you be until you attack; the Magram Necrokhans among them (level 45) are elites: leave them be.\nThe Gelkis and Magram centaurs have {area:2657} quest chains of their own, worth about 20,000 to 30,000 more experience, but each chain asks for Honored with its clan. The two clans are rivals, so work for one of them: the Gelkis and Magram Centaur Reputation guide, under Reputation, shows how."] = "无限服新增内容：如果某个步骤有误，请在Polestar的Discord或GitHub告诉我们，并注明是哪个步骤。\n山谷中的流放通灵师和玛格拉姆通灵师会掉落{quest:93644}，其作者住在{zone:2652}：玩家通常杀几只就能拿到。玛格拉姆半人马在你攻击前不会主动攻击；其中的玛格拉姆亡灵可汗（45级）是精英，别去招惹。\n吉尔吉斯和玛格拉姆半人马各有自己的{area:2657}任务链，能额外获得约20000到30000经验，但每条任务链都要求该部族声望达到尊敬。两个部族互为敌对，所以只能为其中一个效力：声望分类下的“吉尔吉斯与玛格拉姆半人马声望”指南会说明做法。",
 	-- ["North up the road to the first pylon, gathering mana from the Unstable Mana Rifts on the way. Decrepit Pylon Protectors guard it: kill one beside the pylon, then use {spell:1289727} on it, as players did to repair it.\nCareful: the pylon stands at the edge of the {area:2657}, where Magram Necrokhans and Corpsefeeders (elites, level 45) walk, and Nascent Pylon Protectors (elites, 43) wander the road. Pull the Decrepit Pylon Protectors away from them before you repair it."] = "沿道路向北前往第一座水晶塔，途中从不稳定的法力裂隙收集法力。衰朽的水晶塔守护者守卫着它：在水晶塔旁杀死一个，然后对其使用{spell:1289727}，像玩家修复它那样。\n注意：水晶塔位于{area:2657}边缘，玛格拉姆亡灵可汗和食尸者（45级精英）在此游荡，初生的水晶塔守护者（43级精英）在道路上徘徊。修复前先把衰朽的水晶塔守护者从它们身边引开。",
 	-- ["North up the road to the first pylon, gathering mana from the Unstable Mana Rifts on the way. Stop where the arrow points, on the road just south of the pylon, keeping to its west edge: the quiet side, with no Protectors behind you. Pull one {npc:252711} at a time down to that spot, the one nearest the pylon's south side first, and kill it there; then step up to the pylon's west side and use the Pile of Pylon Parts Mordent gave you: its {spell:1289727} takes your four Coalesced Mana Crystals.\nCareful: stay off the pylon's east and north-east side. The Protectors stand there two and three together, a Corpsefeeder (level 45, elite) walks among them and the Magram Necrokhans (elites, 45) stand just beyond: nearly every recorded death at this pylon happened east of it. If the Magram attack you (they do once you have killed Magram), wait at the arrow until any Necrokhan by the pylon walks off before you pull. Nascent Pylon Protectors (elites, 43) wander the road south of it: let them pass.\nIf you die here, walk your ghost back to the arrow before you come back to life: players who rose beside the pylon died again within seconds."] = "沿路向北前往第一座水晶塔，途中从不稳定的法力裂隙收集法力。在塔南边的路上按箭头指示靠西停下，那里比较安全，身后没有保护者。一次只把一只{npc:252711}引到这里击杀，先引最靠近塔南侧的那只。然后到塔西侧使用莫丹特给你的水晶塔零件堆，施放{spell:1289727}会消耗四颗凝聚的法力水晶。\n小心，避开水晶塔的东侧和东北侧。那里的保护者两三只扎堆，有一只食尸者（45级精英）在它们之间巡逻，玛格拉姆死灵可汗（45级精英）就在再往外一点的地方。记录中，这座水晶塔附近的死亡几乎都发生在塔东侧。如果玛格拉姆半人马对你有敌意（杀过他们就会这样），留在箭头指向的位置等塔旁的死灵可汗走远，再引怪。初生水晶塔保护者（43级精英）在塔南边的路上游荡，等它们过去。\n如果在这里死了，先让灵魂走回箭头指向的位置再复活。有玩家在塔旁复活，几秒内又死了。",
 	-- ["Take the {item:286647} to an {npc:264149} on the road north of the temple and throw it into the rift. The {npc:276401} that comes out is an elite (level 43) but it comes alone: most players in our recordings killed it without a group, from level 41 up."] = "带上{item:286647}，到神殿北边的路上找一个{npc:264149}，把心脏扔进裂隙。出来的{npc:276401}是精英（43级），会单独出现。记录中，大多数玩家从41级起就能单独击杀它。",
+	-- ["The Unstable Mana Rifts are the floating sparks along the road north, and with the {item:255662} in the bags they give Coalesced Mana Crystals. Each pylon takes four, and the repair uses them up."] = "沿路往北会看到漂浮的法力火花，那就是不稳定的法力裂隙。背包里有{item:255662}时，从这些裂隙可取得凝聚的法力水晶。每座水晶塔需要4块，修复时会消耗。",
 	-- ["The nearest Decrepit Pylon Protectors stand by the road north, from the middle of the zone up to the western pylon, and around {npc:253471}'s overlook: one of them carries the heart Biraxas wants."] = "最近的{npc:252711}站在北边的路旁，从地区中部一直到西边的水晶塔，以及{npc:253471}的瞭望台周围：其中一只带着毕拉克萨斯要的心脏。",
+	-- ["The western repair used up the crystals, and the {item:271882} needs four more Coalesced Mana Crystals for the next repair."] = "修复西部水晶塔已经用掉了水晶。下一次用{item:271882}修复时，还需要4块凝聚的法力水晶。",
 	-- ["The western repair used up your crystals: on the way east, use the {item:255662} on the Unstable Mana Rifts again for four more Coalesced Mana Crystals. The {item:271882} needs all four for the next repair."] = "修复西侧水晶塔用完了水晶。往东走时，再对不稳定的法力裂隙使用{item:255662}，收集四颗凝聚的法力水晶。下次用{item:271882}修复时会消耗全部四颗。",
 	-- ["The {item:255656} lies at the western edge of the village; Magram Guardians (levels 39-41) watch over it."] = "{item:255656}位于村落西缘，有玛格拉姆守护者（39-41级）看守。",
 	-- ["Use the west face of the western pylon, where you repaired it. Approach on the road from the south and pull one {npc:252711} back to you. Wait for the elite patrols to pass; do not follow a Protector around the east side."] = "沿道路从南边接近西侧水晶塔，把一只{npc:252711}引过来。等巡逻的精英经过，从塔西面之前修复的位置操作，别跟着保护者绕到塔东侧。",
 	-- ["Use the {item:255662} on the Unstable Mana Rifts, the floating sparks along the road north: each pylon takes four Coalesced Mana Crystals, and the repair uses them up."] = "沿道路向北，对路边漂浮的火花，也就是不稳定的法力裂隙，使用{item:255662}。每座水晶塔要用四颗凝聚的法力水晶，修复时会消耗掉。",
+	-- ["Walk through the blue sparks that spawn from Unstable Mana Rifts to collect Coalesced Mana Crystals. Keep the {item:255662} in your bags. Gather four more for the eastern repair."] = "穿过不稳定的法力裂隙中冒出的蓝色火花，收集凝聚的法力水晶。把{item:255662}放在背包里。再收集四块，用于修复东侧水晶塔。",
 	-- ["{npc:252711}, then {spell:1289727} on it"] = "{npc:252711}，然后对其使用{spell:1289727}",
+	-- ["{zone:2652} is done. Ride back north through the {area:2657} and west along {area:405}'s southern edge to {area:2408} and fly to {area:1637}: the next guide picks up there, with the {zone:1444} guide's hand-ins. Keep your hearthstone (bound at {area:1099}): the next guide uses it to get from {area:1637} back to {area:1099}."] = "{zone:2652}的路线已完成。向北穿过{area:2657}，再沿{area:405}南缘向西回到{area:2408}，飞往{area:1637}。下一份指南从那里接上，交{zone:1444}指南的任务。保持炉石绑定（{area:1099}），下一份指南会用它从{area:1637}回{area:1099}。",
 	-- ["{zone:2652} is done. Ride back north through the {area:2657} and west along {area:405}'s southern edge to {area:2408}: the next guide picks up in {area:1637}, with the {zone:1444} guide's hand-ins. Your hearthstone is bound at {area:1099}: if it is ready, hearth there and fly to {area:1637} from {area:1099} instead."] = "{zone:2652}已完成。骑马向北穿过{area:2657}，再沿{area:405}南缘向西前往{area:2408}：下一篇指南从{area:1637}开始，交还{zone:1444}指南的任务。你的炉石绑定在{area:1099}：如果炉石已冷却，就用炉石回去，从{area:1099}飞往{area:1637}。",
 	-- ["{zone:2652} is done: ride back north through the {area:2657}; the next step says where your route goes on from there."] = "{zone:2652}已完成：骑马向北穿过{area:2657}返回；下一步会告诉你之后的路线去向。",
 }

@@ -121,16 +121,22 @@ step Tabetha
   turnin 4961                         -- Tabetha
   accept 4976
 
-step The Orb of Dar'Orahil
+step Return to Menara
   zone The Barrens
-  tip Back to Menara in the tower above Ratchet with the cleansed orb. On the felhound path, accept her last quest and wait beside her while she completes the Orb of Dar'Orahil (do not attack her: the quest log calls it a kill), then speak to her again and pick the off-hand orb or the staff.
+  tip Back to Menara in the tower above Ratchet with the cleansed orb.
   level 40
   turnin 4976                         -- Menara Voidrender
+
+step The Orb of Dar'Orahil
+  when turnedin 4962
+  tip On the felhound path, accept her last quest and wait beside her while she completes the Orb of Dar'Orahil (do not attack her: the quest log calls it a kill), then speak to her again and pick the off-hand orb or the staff.
+  level 40
   accept 4964
   complete 4964 @62.5,35.4            -- Wait beside Menara while she makes the orb
   turnin 4964 choose 15108 15106      -- Menara Voidrender
 
 step The Orb of Noh'Orahil
+  when turnedin 4963
   tip On the infernal path, accept her last quest and wait beside Menara while she completes the Orb of Noh'Orahil, then speak to her again and pick the off-hand orb or the staff.
   level 40
   accept 4975

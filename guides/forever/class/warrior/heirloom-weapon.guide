@@ -127,6 +127,7 @@ step Speak with Dillinger
 
 step Deathguard Dillinger
   when !turnedin 1505
+  when !turnedin 1498
   zone Tirisfal Glades
   tip Dillinger stands by the graveyard on Brill's west edge. An Orc, Troll, Tauren or Skyborne who took Speak with Dillinger from Austil de Mon instead of Uzzek's road is led through Brill from here.
   turnin 1818                                 -- Deathguard Dillinger
@@ -134,6 +135,7 @@ step Deathguard Dillinger
 
 step Ulag the Cleaver
   when !turnedin 1505
+  when !turnedin 1498
   tip Ulag sleeps in the mausoleum in the graveyard just north of Dillinger. To wake him, click the flat skull plaque on the ground, left of the path to the mausoleum door; the seal lifts and Ulag (level 11, not elite) walks out. Start at full health.
   kill 6390 quest 1819.1                      -- Ulag the Cleaver
   turnin 1819                                 -- Deathguard Dillinger: Defensive Stance
@@ -141,12 +143,14 @@ step Ulag the Cleaver
 
 step Coleman Farthing
   when !turnedin 1505
+  when !turnedin 1498
   tip Coleman Farthing is in the Gallows' End Tavern, the inn on Brill's east side.
   turnin 1820                                 -- Coleman Farthing
   accept 1821
 
 step The Agamand Family Crypt
   when !turnedin 1505
+  when !turnedin 1498
   tip The four Agamand Weapon Racks are inside the Agamand Family Crypt at the north end of Agamand Mills, north of Brill, one rack per room: one in the lowest room, two in the pair of rooms up the stairs, one in the room above those. The axe rack stands in a dark corner. The crypt's undead come in packs of three or more and return quickly; the ones in the top room are not linked. The axe, dagger and mace racks take 15 minutes to refill after someone loots them.
   level 11
   collect 7567 quest 1821.1                   -- Agamand Family Axe
@@ -156,6 +160,7 @@ step The Agamand Family Crypt
 
 step Back to Coleman Farthing
   when !turnedin 1505
+  when !turnedin 1498
   turnin 1821                                 -- Coleman Farthing
   accept 1822
   turnin 1822 choose 7115 7117 7116 7118      -- Coleman Farthing

@@ -84,10 +84,12 @@ why The Air Totem that lets you place air totems, then a weapon of your choice a
 # ASSUMED: the Ravaging Tempest fight needs about three players (the Forever-new chain's quest flags; Forever's data marks Heed My Call a group quest but has no group size or the Tempest's level). In-game check: the Tempest's level and whether a duo manages it.
 # Level holds (Fitz's rule, 0.4.0: a step's mobs and quest level at most 1
 # above you, none above where the spot is dangerous; every step waits on its
-# own): Call of Air is a level 43 quest, so its totems wait for 42-43: Air
-# (Maraudine Scouts 37-38) at 43, Water (Mirefin 35-36) at 42, Fire (Stonevault
-# Skullthumpers 37-38) at 42, Earth (Lost One Mudlurkers 34-35) at 43, the
-# Ravaging Tempest (40) at 43.
+# own): Call of Air (level 30) hands in at 30 for the Air Totem, Elemental Aid
+# (level 33 RFK) opens at 32 and Eyes on the Sky at 33. Storm, Earth, and Fire
+# is a level 43 quest, so its totems wait for 42-43: Air (Maraudine Scouts
+# 37-38) at 43, Water (Mirefin 35-36) at 42, Fire (Stonevault Skullthumpers
+# 37-38) at 42, Earth (Lost One Mudlurkers 34-35) at 43; the Ravaging Tempest
+# (40) waits for 40.
 # Beta capped at 30: nothing past Call of Air was played; it follows the data
 # above.
 
@@ -108,7 +110,9 @@ step Alaana Stormwalker
 step Xanis Flameweaver
   only Tauren,Skyborne
   when !onquest 96136
+  when !turnedin 96136
   when !onquest 1531
+  when !turnedin 1531
   zone Thunder Bluff
   tip At 30 Xanis Flameweaver, a shaman trainer on Spirit Rise in Thunder Bluff, sends you to Prate Cloudseer in Thousand Needles. Your level 30 air totems (Grounding, Nature Resistance) need the Air Totem Prate gives. Already carry Searn Firewarder's Call of Air from Orgrimmar? It goes to Prate too: skip Xanis.
   level 30
@@ -117,7 +121,7 @@ step Xanis Flameweaver
 step Prate Cloudseer
   zone Thousand Needles
   tip Fly to Freewind Post. Prate Cloudseer stands on a ledge above a cave mouth in the canyon wall north-east of the post, not inside the cave: climb the slope beside it. She also gives you an hour of faster attacks and running.
-  level 43
+  level 30
   goto 53.5,42.6 "Prate Cloudseer"
 
 step
@@ -133,7 +137,7 @@ step
   turnin 96136 npc 5905 reward 5178           -- Prate Cloudseer: your Air Totem
 
 step Prate Cloudseer
-  level 43
+  level 32
   accept 79360 npc 5905
 
 step Charlga Razorflank
@@ -145,7 +149,7 @@ step Charlga Razorflank
 step Rau Cliffrunner
   zone Thousand Needles
   tip Rau Cliffrunner stands at Freewind Post.
-  level 42
+  level 33
   turnin 79360 npc 4722                       -- Rau Cliffrunner
   accept 79364 npc 4722
 
@@ -186,12 +190,12 @@ step Prate Cloudseer
 
 step The steam pools
   tip Prate hands over the Corrupted Totems. The totems at the steam pools north-west of Freewind Post call the corrupted elementals and then the Ravaging Tempest; Razormane quilboar join the fight while the ritual runs. A group quest: one or two friends at least. The Eye of the Tempest drops about every other kill, and every group member can loot it.
-  level 43
-  use 268582
-  collect 212792 x1 group 3                   -- Eye of the Tempest, from the Ravaging Tempest
+  level 40
+  use 268582 quest 79366.1 optional @36.7,39.8
+  collect 212792 quest 79366.1 group 3        -- Eye of the Tempest, from the Ravaging Tempest
 
 step Rau Cliffrunner
-  level 42
+  level 40
   turnin 79366 npc 4722                       -- Rau Cliffrunner
   accept 79442
 

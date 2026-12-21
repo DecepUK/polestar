@@ -170,3 +170,32 @@ test('riding notices retain English and destination when an NPC name or Names mo
 test('riding notices retain English on an English client even with a Chinese names chunk', () => {
 	assertRoutes(run(ridingScript(true), 'enUS'), false);
 });
+
+test('Dungeon Set 2 use goals omit summoning triggers and keep the actual targets', () => {
+	run(`
+		local function targets(goals)
+			for _, g in ipairs(goals) do g.status = "active" end
+			return B.TargetNames({ index = 1, goals = goals }, goals, true, false, 8, true)
+		end
+		for _, id in ipairs({ 16044, 16045, 16046, 16047, 16048, 16079 }) do
+			local use = { t = "use", fromNpcs = { { npc = id, npcName = "Internal" } } }
+			assert(#targets({ use }) == 0, tostring(id))
+		end
+		local names, verbs, ids = targets({
+			{ t = "use", item = 22051, fromNpcs = { { npc = 16046, npcName = "Internal" } } },
+			{ t = "kill", npc = 16101, target = "Jarien" },
+			{ t = "kill", npc = 16102, target = "Sothos" },
+		})
+		assert(#names == 2 and ids[1] == 16101 and ids[2] == 16102)
+		assert(verbs[1] == "kill" and verbs[2] == "kill")
+		local mixed, actions, sources = targets({
+			{ t = "use", fromNpcs = {
+				{ npc = 16079, npcName = "Internal" },
+				{ npc = 4700, npcName = "Aged Kodo" },
+				{ npc = 4701, npcName = "Dying Kodo" },
+			} },
+		})
+		assert(#mixed == 2 and sources[1] == 4700 and sources[2] == 4701)
+		assert(actions[1] == "use" and actions[2] == "use")
+	`);
+});

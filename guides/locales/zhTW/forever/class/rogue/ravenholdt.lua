@@ -15,8 +15,9 @@ return {
 	-- Step 1: The Elegant Letter
 	-- {item:17126} Elegant Letter
 	["The {item:17126}"] = "{item:17126}",
-	-- {npc:332} Master Mathias Shaw · {npc:918} Osborne the Night Man · {zone:1453} Stormwind · {zone:1454} Orgrimmar · {item:17126} Elegant Letter · {npc:13936} Ravenholdt · {item:17125} Seal of Ravenholdt · {npc:6707} Fahrad · {spell:1846} Detect Traps
-	["At 24 any capital's rogue trainer ({npc:332} or {npc:918} in {zone:1453}, Gest or Ormok in {zone:1454}, and the others) has an {item:17126} from {npc:13936} for you: ask for it in their talk window. Open it: the quest gives you the {item:17125} for {npc:6707}. Learn {spell:1846} from your trainer first if you have not; the way in is a test of it."] = "24級時，任何主城的盜賊訓練師（{zone:1453}的{npc:332}或{npc:918}、{zone:1454}的蓋斯特或奧姆克，以及其他訓練師）都有一封{npc:13936}寫給你的{item:17126}：在他們的對話視窗中索要。開啟它：任務會給你要交給{npc:6707}的{item:17125}。若還沒學，先從訓練師處學會{spell:1846}；進去的路就是它的考驗。",
+	-- {npc:332} Master Mathias Shaw · {npc:918} Osborne the Night Man · {zone:1453} Stormwind · {npc:3327} Gest · {zone:1454} Orgrimmar · {item:17126} Elegant Letter · {npc:13936} Ravenholdt · {item:17125} Seal of Ravenholdt · {npc:6707} Fahrad · {spell:1846} Detect Traps
+	-- was: ["At 24 any capital's rogue trainer ({npc:332} or {npc:918} in {zone:1453}, Gest or Ormok in {zone:1454}, and the others) has an {item:17126} from {npc:13936} for you: ask for it in their talk window. Open it: the quest gives you the {item:17125} for {npc:6707}. Learn {spell:1846} from your trainer first if you have not; the way in is a test of it."] = "24級時，任何主城的盜賊訓練師（{zone:1453}的{npc:332}或{npc:918}、{zone:1454}的蓋斯特或奧姆克，以及其他訓練師）都有一封{npc:13936}寫給你的{item:17126}：在他們的對話視窗中索要。開啟它：任務會給你要交給{npc:6707}的{item:17125}。若還沒學，先從訓練師處學會{spell:1846}；進去的路就是它的考驗。"
+	["At 24 any capital's rogue trainer ({npc:332} or {npc:918} in {zone:1453}, {npc:3327} or Ormok in {zone:1454}, and the others) has an {item:17126} from {npc:13936} for you: ask for it in their talk window. Open it: the quest gives you the {item:17125} for {npc:6707}. Learn {spell:1846} from your trainer first if you have not; the way in is a test of it."] = "",
 
 	-- Step 2: Ravenholdt Manor
 	-- {area:272} Tarren Mill · {area:271} Southshore · {area:275} Durnholde Keep · {spell:1846} Detect Traps · {area:3486} Ravenholdt Manor · {npc:6707} Fahrad · {npc:13936} Ravenholdt
@@ -76,6 +77,7 @@ return {
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["At 24 an {item:17126} from {npc:13936} starts this; the data gives it to you through {npc:332} or {npc:918} in {zone:1453}, or Gest or Ormok in {zone:1454}. The quest hands you the {item:17125} for {npc:6707}."] = "24級時，{npc:13936}的{item:17126}會開啟此任務；依資料，你會透過{zone:1453}的{npc:332}或{npc:918}，或{zone:1454}的蓋斯特或奧莫克收到它。任務會給你{item:17125}，交給{npc:6707}。",
+	-- ["At 24 any capital's rogue trainer ({npc:332} or {npc:918} in {zone:1453}, Gest or Ormok in {zone:1454}, and the others) has an {item:17126} from {npc:13936} for you: ask for it in their talk window. Open it: the quest gives you the {item:17125} for {npc:6707}. Learn {spell:1846} from your trainer first if you have not; the way in is a test of it."] = "24級時，任何主城的盜賊訓練師（{zone:1453}的{npc:332}或{npc:918}、{zone:1454}的蓋斯特或奧姆克，以及其他訓練師）都有一封{npc:13936}寫給你的{item:17126}：在他們的對話視窗中索要。開啟它：任務會給你要交給{npc:6707}的{item:17125}。若還沒學，先從訓練師處學會{spell:1846}；進去的路就是它的考驗。",
 	-- ["At 36, {npc:13085} sends you after Barton's scouting report. Barton leads a Syndicate party at {area:280}, in the east of the {zone:1416}: pick his pocket, do not kill him."] = "36級時，{npc:13085}派你去取巴爾頓的偵察報告。巴爾頓率領一支辛迪加隊伍在{zone:1416}東部的{area:280}：偷他的口袋，不要殺他。",
 	-- ["Horde fly to {area:272}, Alliance to {area:271}. The manor hides in the hills east of {area:272}, up a path into the {zone:1416}; the Rite of Cunning is passing its way in."] = "部落飛往{area:272}，聯盟飛往{area:271}。莊園隱藏在{area:272}東邊的山丘中，沿小路往上進入{zone:1416}；狡詐儀式是你進入的通行方式。",
 	-- ["Rite of Cunning"] = "狡詐儀式",

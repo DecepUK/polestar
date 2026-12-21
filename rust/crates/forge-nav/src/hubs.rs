@@ -36,14 +36,24 @@ pub const HUB_MAPS: [u32; 3] = [0, 1, 2991];
 /// The player faction templates of each side: Human, Dwarf, Night Elf, Gnome / Orc, Undead, Tauren, Troll.
 const PLAYER_ALLIANCE: [u32; 4] = [1, 3, 4, 115];
 const PLAYER_HORDE: [u32; 4] = [2, 5, 6, 116];
+const EXTRA_CIVILIAN: i64 = 0x2;
 const EXTRA_INVISIBLE: i64 = 0x80;
 pub const EXTRA_GUARD: i64 = 0x400;
 const AREA_CAPITAL: i64 = 0x100;
 /// Quest giver, vendor, flight master, trainer, innkeeper, banker, repair.
 pub const SERVICE_FLAGS: i64 = 0x2 | 0x4 | 0x8 | 0x10 | 0x80 | 0x100 | 0x4000;
 pub const GUARD_NAMES: [&str; 13] = ["Guard", "Sentinel", "Grunt", "Protector", "Deathguard", "Brave", "Watcher", "Watchman", "Mountaineer", "Peacekeeper", "Defender", "Enforcer", "Soldier"];
+/// Prefixes of dynamic raid-response guards spawned when towns are attacked; not fixed town bounds.
+pub const REACTIVE_GUARD_PREFIXES: [&str; 4] = ["Furious ", "Enraged ", "Vengeful ", "Rallied "];
 pub const MIN_GUARD_LEVEL: f64 = 10.0;
 pub const MIN_NAMED_GUARD_LEVEL: f64 = 20.0;
+/// Classic-db patrol radius (moves.3.json) at or above which an individual guard spawn is a roaming patrol.
+pub const PATROL_RADIUS: f64 = 120.0;
+/// Forever-db sighting spread (median radius from median centre) at or above which a guard-only NPC is a roaming patrol.
+pub const FOREVER_PATROL_MEDIAN_RADIUS: f64 = 200.0;
+/// Forever-db guard span above which kited sightings far past the median radius are trimmed.
+pub const FOREVER_OUTLIER_SPAN: f64 = 300.0;
+pub const FOREVER_OUTLIER_RADIUS: f64 = 250.0;
 pub const GUARD_RADIUS: f64 = 50.0;
 pub const SERVICE_RADIUS: f64 = 25.0;
 const LINK: f64 = 60.0;
@@ -154,6 +164,11 @@ pub fn guard_name(name: &str) -> bool {
 	})
 }
 
+/// Whether a guard name belongs to a dynamic town-raid response spawn rather than a fixed post guard.
+pub fn reactive_guard_name(name: &str) -> bool {
+	REACTIVE_GUARD_PREFIXES.iter().any(|p| name.starts_with(p))
+}
+
 /// A creature template -> (side, guard) or None (hubs.js roleOf). A template with a `side` (add_forever: a Forever NPC
 /// with no faction template) is that side's; any other is judged by its faction template.
 pub fn role_of(t: &Value, h: &Hostility) -> Option<(&'static str, bool)> {
@@ -182,7 +197,14 @@ pub fn role_of(t: &Value, h: &Hostility) -> Option<(&'static str, bool)> {
 		}
 	};
 	let min = n("minLevel");
-	let guard = if extra & EXTRA_GUARD != 0 { min >= MIN_GUARD_LEVEL } else { guard_name(t["name"].as_str().unwrap_or("")) && min >= MIN_NAMED_GUARD_LEVEL };
+	let name = t["name"].as_str().unwrap_or("");
+	let guard = if extra & EXTRA_CIVILIAN != 0 || reactive_guard_name(name) {
+		false
+	} else if extra & EXTRA_GUARD != 0 {
+		min >= MIN_GUARD_LEVEL
+	} else {
+		guard_name(name) && min >= MIN_NAMED_GUARD_LEVEL
+	};
 	if guard {
 		return Some((side, true));
 	}
@@ -362,6 +384,31 @@ pub fn passages() -> Vec<Passage> {
 		.collect()
 }
 
+/// A fixed outpost sentry pinned in hub-passages.json (applied only when same-side NPCs already exist within JOIN yd).
+pub struct Sentry {
+	pub id: String,
+	pub side: String,
+	pub map: u32,
+	pub at: [f64; 2],
+}
+
+/// The fixed outpost sentries of hub-passages.json.
+pub fn sentries() -> Vec<Sentry> {
+	let v: Value = serde_json::from_str(include_str!("hub-passages.json")).expect("hub-passages.json");
+	let num = |q: &Value, k: usize| q[k].as_f64().expect("hub-passages.json: a sentry position is [x, y]");
+	v["sentries"]
+		.as_array()
+		.into_iter()
+		.flatten()
+		.map(|s| Sentry {
+			id: s["id"].as_str().expect("hub-passages.json: sentry id").to_string(),
+			side: s["side"].as_str().expect("hub-passages.json: sentry side").to_string(),
+			map: s["map"].as_u64().expect("hub-passages.json: sentry map") as u32,
+			at: [num(&s["at"], 0), num(&s["at"], 1)],
+		})
+		.collect()
+}
+
 /// Whether the polyline `road` comes within a disk [x, y, r] (a point of it at most r from the centre).
 pub fn road_crosses(road: &[[f64; 2]], d: &[f64; 3]) -> bool {
 	road.windows(2).any(|w| {
@@ -397,6 +444,8 @@ pub struct HubsIn<'a> {
 	pub spawns: &'a Value,
 	/// creature_template.json: { entry: { name, faction, npcFlags, extraFlags, rank, minLevel } }.
 	pub templates: &'a Value,
+	/// Optional moves.3.json's npc table: { entry: [[map, x, y, cx, cy, r], ...] }; guard spawns with r >= PATROL_RADIUS are skipped.
+	pub moves: Option<&'a Value>,
 	pub faction_templates: &'a [FxHashMap<String, String>],
 	pub area_table: &'a [FxHashMap<String, String>],
 	/// The grid's chunk area at a point (0 none).
@@ -404,6 +453,14 @@ pub struct HubsIn<'a> {
 	/// The area id of the zone map around a point (0 none).
 	pub zone_at: Option<&'a dyn Fn(u32, f64, f64) -> u32>,
 	pub maps: &'a [u32],
+}
+
+fn is_patrol_spawn(moves: Option<&Value>, entry: &str, map: u32, x: f64, y: f64) -> bool {
+	let Some(list) = moves.and_then(|m| m.get(entry)).and_then(Value::as_array) else { return false };
+	list.iter().any(|mv| {
+		let g = |k: usize| mv[k].as_f64().unwrap_or(f64::NAN);
+		(g(0) as u32) == map && (g(1) - x).abs() < 1.0 && (g(2) - y).abs() < 1.0 && g(5) >= PATROL_RADIUS
+	})
 }
 
 /// hubs.js buildHubs -> per map its hubs (JSON, in hubs.json's shape).
@@ -418,11 +475,24 @@ pub fn build_hubs(i: &HubsIn) -> Result<Vec<(u32, Vec<Value>)>, String> {
 	let mut entries: Vec<(i64, &Value)> = i.spawns.as_object().into_iter().flatten().filter_map(|(k, v)| Some((k.parse().ok()?, v))).collect();
 	entries.sort_by_key(|e| e.0);
 	for (entry, list) in entries {
-		let Some((side, guard)) = role_of(&i.templates[entry.to_string()], &h) else { continue };
+		let key = entry.to_string();
+		let Some((side, guard)) = role_of(&i.templates[&key], &h) else { continue };
 		for s in list.as_array().into_iter().flatten() {
 			let g = |k: usize| s[k].as_f64().unwrap_or(f64::NAN);
-			if let Some(at) = points.get_mut(&(g(0) as u32)) {
-				at[(side == "Horde") as usize].push(Pt { x: g(1), y: g(2), guard });
+			let (c, x, y) = (g(0) as u32, g(1), g(2));
+			if guard && is_patrol_spawn(i.moves, &key, c, x, y) {
+				continue;
+			}
+			if let Some(at) = points.get_mut(&c) {
+				at[(side == "Horde") as usize].push(Pt { x, y, guard });
+			}
+		}
+	}
+	for s in sentries() {
+		let si = (s.side == "Horde") as usize;
+		if let Some(at) = points.get_mut(&s.map) {
+			if at[si].iter().any(|p| js_hypot(p.x - s.at[0], p.y - s.at[1]) <= JOIN) {
+				at[si].push(Pt { x: s.at[0], y: s.at[1], guard: true });
 			}
 		}
 	}
@@ -576,20 +646,70 @@ pub fn forever_sides(npcs: &Value) -> FxHashMap<u64, &'static str> {
 	out
 }
 
+/// Filter Forever guard sightings on one map: drop roaming road patrols (median distance from median centre >=
+/// FOREVER_PATROL_MEDIAN_RADIUS) and trim kited outliers farther than FOREVER_OUTLIER_RADIUS when total span >
+/// FOREVER_OUTLIER_SPAN.
+fn filter_forever_guard_spawns(rows: Vec<(u64, f64, f64)>) -> Vec<Value> {
+	let mut by_map: std::collections::BTreeMap<u64, Vec<(f64, f64)>> = std::collections::BTreeMap::new();
+	for (m, x, y) in rows {
+		by_map.entry(m).or_default().push((x, y));
+	}
+	let mut out = Vec::new();
+	for (m, pts) in by_map {
+		if pts.len() < 3 {
+			for (x, y) in pts {
+				out.push(json!([m, x, y]));
+			}
+			continue;
+		}
+		let mut xs: Vec<f64> = pts.iter().map(|p| p.0).collect();
+		let mut ys: Vec<f64> = pts.iter().map(|p| p.1).collect();
+		xs.sort_by(|a, b| a.total_cmp(b));
+		ys.sort_by(|a, b| a.total_cmp(b));
+		let (mx, my) = (xs[xs.len() / 2], ys[ys.len() / 2]);
+		let mut rs: Vec<f64> = pts.iter().map(|&(x, y)| js_hypot(x - mx, y - my)).collect();
+		rs.sort_by(|a, b| a.total_cmp(b));
+		let med_r = rs[rs.len() / 2];
+		if med_r >= FOREVER_PATROL_MEDIAN_RADIUS {
+			continue;
+		}
+		let mut span = 0.0_f64;
+		for (idx, &(ax, ay)) in pts.iter().enumerate() {
+			for &(bx, by) in &pts[idx + 1..] {
+				span = span.max(js_hypot(ax - bx, ay - by));
+			}
+		}
+		let keep_r = (med_r * 3.0).clamp(150.0, FOREVER_OUTLIER_RADIUS);
+		for (x, y) in pts {
+			if span > FOREVER_OUTLIER_SPAN && js_hypot(x - mx, y - my) > keep_r {
+				continue;
+			}
+			out.push(json!([m, x, y]));
+		}
+	}
+	out
+}
+
 /// Forever's own NPCs for build_hubs: each row of forever-db's npc table (`npcs`: id, name, level_min, faction_template,
 /// rank) whose id classic-db's templates lack, with a level and a faction template or a side (`sides`, forever_sides),
 /// gets a template in creature_template.json's shape (`flags` its NpcFlags, forever_flags; no ExtraFlags, so a guard by
-/// its name and MIN_NAMED_GUARD_LEVEL; `side` when it has no faction template), and its spawns from forever-db's spawn
-/// table (`spawn_rows`: kind "npc", id, map, x, y) in spawnz.json's. -> how many NPCs it added.
+/// its name and MIN_NAMED_GUARD_LEVEL unless it is a service NPC; `side` when it has no faction template), and its spawns
+/// from forever-db's spawn table (`spawn_rows`: kind "npc", id, map, x, y) in spawnz.json's (with roaming guard patrols
+/// omitted and kited guard outliers trimmed). -> how many NPCs it added.
 pub fn add_forever(templates: &mut Value, spawns: &mut Value, npcs: &[Value], spawn_rows: &[Value], flags: &FxHashMap<u64, i64>, sides: &FxHashMap<u64, &'static str>) -> usize {
-	let mut added: FxHashMap<u64, Vec<Value>> = FxHashMap::default();
+	let mut added: FxHashMap<u64, (bool, Vec<(u64, f64, f64)>)> = FxHashMap::default();
 	for r in npcs {
-		let (Some(id), true) = (r["id"].as_u64(), r["level_min"].is_number()) else { continue };
+		let (Some(id), Some(min_level)) = (r["id"].as_u64(), r["level_min"].as_f64()) else { continue };
 		let key = id.to_string();
 		if templates.get(&key).is_some_and(Value::is_object) {
 			continue;
 		}
-		let mut t = json!({ "name": r["name"].as_str().unwrap_or(""), "faction": 0, "npcFlags": flags.get(&id).copied().unwrap_or(0), "extraFlags": 0, "rank": r["rank"].as_u64().unwrap_or(0), "minLevel": r["level_min"] });
+		let name = r["name"].as_str().unwrap_or("");
+		let npc_flags = flags.get(&id).copied().unwrap_or(0);
+		let is_service = npc_flags & SERVICE_FLAGS != 0;
+		let extra_flags = if is_service { EXTRA_CIVILIAN } else { 0 };
+		let guard_only = !is_service && !reactive_guard_name(name) && guard_name(name) && min_level >= MIN_NAMED_GUARD_LEVEL;
+		let mut t = json!({ "name": name, "faction": 0, "npcFlags": npc_flags, "extraFlags": extra_flags, "rank": r["rank"].as_u64().unwrap_or(0), "minLevel": r["level_min"] });
 		match (r["faction_template"].as_u64(), sides.get(&id)) {
 			(Some(faction), _) => t["faction"] = json!(faction),
 			(None, Some(side)) => t["side"] = json!(side),
@@ -597,18 +717,21 @@ pub fn add_forever(templates: &mut Value, spawns: &mut Value, npcs: &[Value], sp
 		}
 		if let Some(m) = templates.as_object_mut() {
 			m.insert(key, t);
-			added.insert(id, Vec::new());
+			added.insert(id, (guard_only, Vec::new()));
 		}
 	}
 	for s in spawn_rows.iter().filter(|s| s["kind"] == "npc") {
-		if let (Some(list), Some(map), Some(x), Some(y)) = (s["id"].as_u64().and_then(|id| added.get_mut(&id)), s["map"].as_u64(), s["x"].as_f64(), s["y"].as_f64()) {
-			list.push(json!([map, x, y]));
+		if let (Some((_, list)), Some(map), Some(x), Some(y)) = (s["id"].as_u64().and_then(|id| added.get_mut(&id)), s["map"].as_u64(), s["x"].as_f64(), s["y"].as_f64()) {
+			list.push((map, x, y));
 		}
 	}
 	let n = added.len();
 	if let Some(m) = spawns.as_object_mut() {
-		for (id, list) in added.into_iter().filter(|(_, l)| !l.is_empty()) {
-			m.entry(id.to_string()).or_insert(Value::Array(list));
+		for (id, (guard_only, rows)) in added {
+			let list: Vec<Value> = if guard_only { filter_forever_guard_spawns(rows) } else { rows.into_iter().map(|(map, x, y)| json!([map, x, y])).collect() };
+			if !list.is_empty() {
+				m.entry(id.to_string()).or_insert(Value::Array(list));
+			}
 		}
 	}
 	n
@@ -618,12 +741,12 @@ pub fn add_forever(templates: &mut Value, spawns: &mut Value, npcs: &[Value], sp
 pub fn rules() -> Value {
 	let names = GUARD_NAMES.join("|");
 	json!({
-		"guard": format!("one side's (hostile to the other side's players only) with ExtraFlags & 0x{EXTRA_GUARD:x} and MinLevel >= {MIN_GUARD_LEVEL}, or named /\\b({names})\\b/ and MinLevel >= {MIN_NAMED_GUARD_LEVEL}"),
+		"guard": format!("one side's (hostile to the other side's players only), not civilian (ExtraFlags & 0x{EXTRA_CIVILIAN:x}) or reactive raid-response, with ExtraFlags & 0x{EXTRA_GUARD:x} and MinLevel >= {MIN_GUARD_LEVEL}, or named /\\b({names})\\b/ and MinLevel >= {MIN_NAMED_GUARD_LEVEL}; classic-db patrol spawns with walk radius >= {PATROL_RADIUS} yd are skipped"),
 		"service": format!("one side's, not a guard, NpcFlags & 0x{SERVICE_FLAGS:x} (quest giver, vendor, flight master, trainer, innkeeper, banker, repair)"),
 		"hub": format!("single linkage at {LINK} yd; a cluster with >= {MIN_GUARDS} guard or >= {MIN_SERVICES} service NPCs is a hub, unless >= {SHARED} of the other side's guards and service NPCs stand within {JOIN} yd of it (a camp both sides share); hubs of one side within {JOIN} yd are listed as one (a naming merge: their disks unchanged, none added)"),
 		"name": "AreaTable: the capital (Flags_0 & 0x100) at least half the spawns stand in (chunk area or zone map), else the subzone under the centroid, else the most common subzone, else the zone",
 		"disks": format!("{GUARD_RADIUS} yd around a guard, {SERVICE_RADIUS} yd around a service NPC"),
-		"forever": "Forever's own NPCs (forever-db's npc and spawn tables, the ids classic-db lacks): a guard by its name, a service NPC by its codex roles (vendor, flight master, trainer, innkeeper, banker, repair) or as a quest's giver; one with no faction template is the side the codex has it friendly to, when only one",
+		"forever": format!("Forever's own NPCs (forever-db's npc and spawn tables, the ids classic-db lacks): a guard by its name when not a service NPC or reactive raid-response spawn (roaming road patrols with sighting median radius >= {FOREVER_PATROL_MEDIAN_RADIUS} yd are omitted; guard spans > {FOREVER_OUTLIER_SPAN} yd trim kited outliers past {FOREVER_OUTLIER_RADIUS} yd from the median), a service NPC by its codex roles (vendor, flight master, trainer, innkeeper, banker, repair) or as a quest's giver; one with no faction template is the side the codex has it friendly to, when only one"),
 		"passage": "a hub of `side` whose disks a road passage's road crosses (hub-passages.json: the only road through a hostile post) is written with passage true: listed, its disks price no walk",
 	})
 }

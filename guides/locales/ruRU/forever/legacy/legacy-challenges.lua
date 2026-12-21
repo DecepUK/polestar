@@ -117,8 +117,8 @@ return {
 	["{area:2437}: {npc:11519} (or {area:16919})"] = "",
 	-- {area:16919} Hall of Thanes · {npc:261319} Durgen Dirgehammer · {area:2437} Ragefire Chasm
 	["{area:16919}: {npc:261319} (or {area:2437})"] = "",
-	-- {area:153} Ruins of Lordaeron · {zone:1420} Tirisfal Glades · {npc:256035} Viktor the Vile
-	["{area:153} (Forever's, {zone:1420}): {npc:256035}"] = "",
+	-- {area:153} Ruins of Lordaeron · {zone:1420} Tirisfal Glades · {npc:250657} Rath'mael
+	["{area:153} (Forever's, {zone:1420}): {npc:250657}"] = "",
 	-- {area:718} Wailing Caverns · {npc:3678} Disciple of Naralex
 	["{area:718} (appears after the {npc:3678}'s event)"] = "{area:718} (появляется после события; NPC – {npc:3678})",
 	-- {area:17732} Excavation Site: Wetlands · {npc:260326} Relic Guardian
@@ -126,12 +126,12 @@ return {
 
 	-- Step 19: Dungeons: level 26-45
 	["Dungeons: level 26-45"] = "Подземелья: уровни 26-45",
-	-- {area:16550} The Drowned City · {area:17780} Krol'dok Stronghold · {zone:2548} Riverglades
-	["The final boss of every level 26-45 dungeon earns one point together. {area:16550} and {area:17780} (in the {zone:2548}) are new in Forever and not in our data: tick them off yourself."] = "",
+	-- {area:17780} Krol'dok Stronghold
+	["The final boss of every level 26-45 dungeon earns one point together. {area:17780}'s final boss (Overseer Mugg) is not in our data yet: tick it off yourself."] = "",
 	-- {zone:1416} Alterac Mountains · {npc:246020} Shade of the Archmage
 	["City of Dalaran (Forever's, {zone:1416}): {npc:246020}"] = "",
-	-- {area:16550} The Drowned City
-	["the final boss of the {area:16550}"] = "",
+	-- {area:16550} The Drowned City · {npc:260243} Min'loth the Serpent
+	["{area:16550} (Forever's): {npc:260243}"] = "",
 	-- {area:796} Scarlet Monastery
 	["{area:796}: Graveyard"] = "{area:796}: Кладбище",
 	-- {area:796} Scarlet Monastery
@@ -141,16 +141,15 @@ return {
 	-- {area:796} Scarlet Monastery
 	["{area:796}: Cathedral"] = "{area:796}: Собор",
 	-- {area:17780} Krol'dok Stronghold
-	["the final boss of {area:17780}"] = "",
+	["Overseer Mugg ({area:17780})"] = "",
 
 	-- Step 20: Dungeons: level 46-60
 	["Dungeons: level 46-60"] = "Подземелья: уровни 46-60",
-	-- {area:16620} Alcaz Prison · {area:1216} Blackmaw Hold · {area:16985} Shaper's Terrace
-	["The final boss of every level 46-60 dungeon earns one point together. {area:16620}, {area:1216} and the {area:16985} are new in Forever and not in our data: tick them off yourself."] = "",
-	-- {area:16620} Alcaz Prison
-	["the final boss of {area:16620}"] = "",
-	-- {area:1216} Blackmaw Hold
-	["the final boss of {area:1216}"] = "",
+	["The final boss of every level 46-60 dungeon earns one point together."] = "Последние боссы всех подземелий 46-60 вместе дают одно очко.",
+	-- {area:16620} Alcaz Prison · {npc:255702} Blazeroar
+	["{area:16620} (Forever's): {npc:255702}"] = "",
+	-- {area:1216} Blackmaw Hold · {npc:247231} Unbound Spirit
+	["{area:1216} (Forever's): {npc:247231}"] = "",
 	-- {area:1583} Blackrock Spire
 	["Lower {area:1583}"] = "{area:1583}: нижняя часть",
 	-- {area:1583} Blackrock Spire
@@ -162,30 +161,34 @@ return {
 	["Dire Maul East"] = "Забытый Город: восток",
 	["Dire Maul North"] = "Забытый Город: север",
 	["Dire Maul West"] = "Забытый Город: запад",
-	-- {area:16985} Shaper's Terrace
-	["the final boss of the {area:16985}"] = "",
+	-- {area:16985} The Shaper's Terrace · {npc:261809} Nanaya
+	["{area:16985} (Forever's): {npc:261809}"] = "",
 
 	-- Step 21: Raids: Onyxia
 	-- {npc:10184} Onyxia
 	["Raids: {npc:10184}"] = "Рейды: {npc:10184}",
 	-- {npc:10184} Onyxia · {area:2159} Onyxia's Lair · {zone:1445} Dustwallow Marsh · {item:16309} Drakefire Amulet · {zone:1428} Burning Steppes · {area:340} Kargath · {zone:1418} Badlands · {npc:10363} General Drakkisath
-	["Killing {npc:10184} is a point. {area:2159} is a 40-player raid in {zone:1445}, open from 9 December. Every raider needs the {item:16309} in the bags: the Alliance chain starts with Dragonkin Menace in the {zone:1428}, the Horde chain with Blood and Thunder in {area:340} ({zone:1418}); both end in Upper Blackrock Spire with {npc:10363}."] = "",
+	["Killing {npc:10184} is a point. {area:2159} is a 40-player raid in {zone:1445}. Every raider needs the {item:16309} in the bags: the Alliance chain starts with Dragonkin Menace in the {zone:1428}, the Horde chain with Blood and Thunder in {area:340} ({zone:1418}); both end in Upper Blackrock Spire with {npc:10363}."] = "",
 
 	-- Step 22: Raids: Hyjal Summit
 	["Raids: Hyjal Summit"] = "Рейды: Вершина Хиджала",
 	-- {zone:2482} Mount Hyjal
-	["All 13 Hyjal Summit bosses are a point. Hyjal Summit is a new 20-player Forever raid at the top of {zone:2482}, near Nordrassil, open from 9 December; its bosses are not in our data, so tick it off once all 13 are down."] = "Все 13 боссов Вершины Хиджала дают очко. Вершина Хиджала – новый рейд Forever на 20 игроков на вершине зоны {zone:2482}, у Нордрассила, открытый с 9 декабря; его боссов нет в наших данных, так что отметьте шаг, когда убьете всех 13.",
+	-- was: ["All 13 Hyjal Summit bosses are a point. Hyjal Summit is a new 20-player Forever raid at the top of {zone:2482}, near Nordrassil, open from 9 December; its bosses are not in our data, so tick it off once all 13 are down."] = "Все 13 боссов Вершины Хиджала дают очко. Вершина Хиджала – новый рейд Forever на 20 игроков на вершине зоны {zone:2482}, у Нордрассила, открытый с 9 декабря; его боссов нет в наших данных, так что отметьте шаг, когда убьете всех 13."
+	["All 13 Hyjal Summit bosses are a point. Hyjal Summit is a new 20-player Forever raid at the top of {zone:2482}, near Nordrassil; its bosses are not in our data, so tick it off once all 13 are down."] = "",
 	["all 13 Hyjal Summit bosses"] = "всех 13 боссов Вершины Хиджала",
 
 	-- Step 23: Raids: Barrow Deeps
 	["Raids: Barrow Deeps"] = "Рейды: Barrow Deeps",
 	-- {zone:2482} Mount Hyjal · {zone:1452} Winterspring · {area:1216} Blackmaw Hold
-	["All 8 Barrow Deeps bosses are a point. Barrow Deeps is a new 10-player Forever raid beneath {zone:2482}, entered from {zone:2482}, {zone:1452} or {area:1216} and open from 9 December; its bosses are not in our data, so tick it off once all 8 are down."] = "Все 8 боссов рейда Barrow Deeps дают очко. Это новый рейд Forever на 10 игроков под зоной {zone:2482}, вход из зон {zone:2482}, {zone:1452} или места {area:1216}, открыт с 9 декабря; его боссов нет в наших данных, так что отметьте шаг, когда убьете всех 8.",
+	-- was: ["All 8 Barrow Deeps bosses are a point. Barrow Deeps is a new 10-player Forever raid beneath {zone:2482}, entered from {zone:2482}, {zone:1452} or {area:1216} and open from 9 December; its bosses are not in our data, so tick it off once all 8 are down."] = "Все 8 боссов рейда Barrow Deeps дают очко. Это новый рейд Forever на 10 игроков под зоной {zone:2482}, вход из зон {zone:2482}, {zone:1452} или места {area:1216}, открыт с 9 декабря; его боссов нет в наших данных, так что отметьте шаг, когда убьете всех 8."
+	["All 8 Barrow Deeps bosses are a point. Barrow Deeps is a new 10-player Forever raid beneath {zone:2482}, entered from {zone:2482}, {zone:1452} or {area:1216}; its bosses are not in our data, so tick it off once all 8 are down."] = "",
 	["all 8 Barrow Deeps bosses"] = "всех 8 боссов Курганных глубин",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Adventure: {quest:8997} (Alliance)"] = "Приключения: {quest:8997} (Альянс)",
 	-- ["Adventure: {quest:8998} (Horde)"] = "Приключения: {quest:8998} (Орда)",
+	-- ["All 13 Hyjal Summit bosses are a point. Hyjal Summit is a new 20-player Forever raid at the top of {zone:2482}, near Nordrassil, open from 9 December; its bosses are not in our data, so tick it off once all 13 are down."] = "Все 13 боссов Вершины Хиджала дают очко. Вершина Хиджала – новый рейд Forever на 20 игроков на вершине зоны {zone:2482}, у Нордрассила, открытый с 9 декабря; его боссов нет в наших данных, так что отметьте шаг, когда убьете всех 13.",
+	-- ["All 8 Barrow Deeps bosses are a point. Barrow Deeps is a new 10-player Forever raid beneath {zone:2482}, entered from {zone:2482}, {zone:1452} or {area:1216} and open from 9 December; its bosses are not in our data, so tick it off once all 8 are down."] = "Все 8 боссов рейда Barrow Deeps дают очко. Это новый рейд Forever на 10 игроков под зоной {zone:2482}, вход из зон {zone:2482}, {zone:1452} или места {area:1216}, открыт с 9 декабря; его боссов нет в наших данных, так что отметьте шаг, когда убьете всех 8.",
 	-- ["Blizzard counts four battleground reputations, but our faction data has three per side ({zone:1460}, {zone:1461}, {zone:1459}). The fourth is likely tied to Forever's new PvP content; check the in-game Legacy panel."] = "Blizzard считает четыре репутации полей боя, но в наших данных по три на сторону ({zone:1460}, {zone:1461}, {zone:1459}). Четвертая, вероятно, связана с новым PvP-контентом Forever; проверьте панель наследия в игре.",
 	-- ["Exalted with each battleground faction is worth a point (4 in all; this page shows three, see the note). Follow the Polestar Reputation guides Warsong Gulch Reputation, Arathi Basin Reputation and Alterac Valley Reputation. The Diplomat Legacy perk increases reputation gains."] = "Превознесение у каждой фракции поля боя дает очко (всего 4; здесь показаны три, см. примечание). Следуйте гайдам Polestar по репутации: Ущелье Песни Войны, Низина Арати и Альтеракская долина. Бонус наследия «Дипломат» ускоряет рост репутации.",
 	-- ["Forever adds the dungeons {area:16919} and {area:153}; their bosses and brackets are not in our data yet."] = "Forever добавляет подземелья: {area:16919} и {area:153}; их боссов и диапазонов пока нет в наших данных.",

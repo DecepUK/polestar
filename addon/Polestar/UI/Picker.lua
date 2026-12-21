@@ -6,7 +6,7 @@
 -- Left: the hub rail (sections, Options at its foot; below), then the
 -- sidebar: the search under the wordmark, then the categories with their
 -- icons and counts (All, Leveling, Professions, Reputation, Exploration,
--- Legacy, Collectibles, Miscellaneous, Favorites). A category with no guide at all
+-- Legacy, Collectibles, Events, Miscellaneous, Favorites). A category with no guide at all
 -- is left out; one with none for this character fades. Dungeons have their own
 -- hub section, not a category.
 -- Middle: tabs (Home, "resume first": the active tab as a wide card over its
@@ -94,14 +94,13 @@ local function readSizes()
 end
 local ROW_X = 12 -- where list rows' grounds start in the middle pane
 local TEXT_X = SH.pad - ROW_X -- text inside a row, on the column's x=32 edge
-local ROW_H, FOLDER_H = 28, 32
+local ROW_H, FOLDER_H = 32, 34
+local LEVEL_COL_W = 54 -- aligned left level-range column on Leveling Browse rows
 -- Home's rhythm (the B modal template): 16 from the tab row to the body, a
 -- 16 label 8 over its content, 36 rows with a hairline between, 24 before
 -- each section label and under the last content; the tab card 114 tall, its
 -- text 16 in.
-local HOME_TOP, LABEL_H, LABEL_GAP, SECTION_GAP, HOME_ROW_H = 16, 16, 8, 24, 36
-local HERO_H, HERO_PAD = 114, 16
-local OTHER_TABS = 3 -- other tabs listed on Home before "Show all N"
+local HOME = { TOP = 16, LABEL_H = 16, LABEL_GAP = 8, SECTION_GAP = 24, ROW_H = 36, HERO_H = 114, HERO_PAD = 16, OTHER_TABS = 3 }
 local ART_H = SH.top -- the art ends on the tab row's hairline
 local DPAD = SH.side -- details pane inset, the sidebar's
 local FACT_W, FACT_GAP = 84, 10 -- the facts' label column and row gap
@@ -135,7 +134,7 @@ local VIEWS = { "home", "browse", "current", "recent" }
 local VIEW_LABEL = { home = L["Home"], browse = L["Browse"], current = L["Current"], recent = L["Recent"] }
 
 -- The guide format's categories, in the order players look for them.
-local CATEGORIES = { "Leveling", "Class", "Professions", "Reputation", "Exploration", "Legacy", "Collectibles", "Miscellaneous" }
+local CATEGORIES = { "Leveling", "Class", "Professions", "Reputation", "Exploration", "Legacy", "Collectibles", "Events", "Miscellaneous" }
 P.CATEGORIES = CATEGORIES
 local CATEGORY_RANK = {}
 for i, c in ipairs(CATEGORIES) do CATEGORY_RANK[c] = i end
@@ -203,12 +202,6 @@ local function bucketLabel(key)
 	if key == "Favorites" then return L["Favourites"] end
 	local r = packOfKey(key)
 	return r and (r.title or r.id) or L[key]
-end
-
-local function categoryLess(a, b)
-	local ra, rb = CATEGORY_RANK[a] or 100, CATEGORY_RANK[b] or 100
-	if ra ~= rb then return ra < rb end
-	return a < b
 end
 
 -- The character, for what the menu may list (Guides.GuideMatches,
@@ -780,6 +773,9 @@ local function guideFacts(g)
 	return f
 end
 
+-- The guide window's end page counts the next guide's quests the same way.
+UI.GuideFacts = guideFacts
+
 -- What a guide's turn-ins are worth to this character (Levels.ForGuide),
 -- kept while their level and XP stay the same: a turn-in moves the XP.
 local xpCache = {}
@@ -942,7 +938,8 @@ local function suggestions(byId, tabs, openIndex)
 		-- A follow-up shows from one level below its minimum.
 		if after and (openIndex[id] or (level and level + 1 < (G.Levels(byId[id], faction) or 1))) then return end
 		seen[id] = true
-		if guideState(id) == "done" then return end
+		local st = guideState(id)
+		if st == "done" or st == "passed" then return end
 		local g = byId[id]
 		out[#out + 1] = g
 		if after then
@@ -966,7 +963,9 @@ local function suggestions(byId, tabs, openIndex)
 end
 
 -- Play next: the top suggestion when it fits the player's level (it has a
--- reason) and is not open in a tab; nothing otherwise (no card, no mark).
+-- reason), is not open in a tab, and the active tab is not already an
+-- unfinished leveling guide whose level range still fits; nothing otherwise
+-- (no card, no mark).
 -- -> { guide, why } | nil
 local playNext
 -- The suggestions on show ({ sugg, why }): P.Render works them out again (on
@@ -975,7 +974,20 @@ local playNext
 -- them (P.Redraw), as ranking every guide each time made garbage.
 local shownSugg
 
-local function playNextOf(sugg, why, openIndex)
+local function playNextOf(sugg, why, openIndex, tabs, active, byId)
+	local cur = tabs and active and tabs[active]
+	local cg = cur and byId and byId[cur.guideId]
+	if cg and categoryOf(cg) == "Leveling" then
+		local st = guideState(cg.id)
+		if st ~= "done" and st ~= "passed" then
+			local G = ns.Guides
+			local player = playerInfo()
+			local level = player and player.level
+			local lo, hi
+			if G and G.Levels then lo, hi = G.Levels(cg, player and player.faction) end
+			if level and lo and level >= lo and level <= (hi or lo) then return nil end
+		end
+	end
 	local g = sugg[1]
 	if g and why[g] and not openIndex[g.id] then return { guide = g, why = why[g] } end
 end
@@ -983,12 +995,12 @@ end
 -- -> { guide, why } for the suggestion on show, or nil
 function P.PlayNext() return playNext end
 
--- Start: the guide loads when no tab is open, else it opens in a new tab.
+-- Start: the guide loads as Load guide does (in the active tab, or a new
+-- one while the menu was opened for one); the card's Open in new tab beside it.
 local function playNextStart()
 	local pn = playNext
 	if not pn then return end
-	local tabs = tabsInfo()
-	load(pn.guide.id, newTabMode or (tabs ~= nil and #tabs > 0))
+	load(pn.guide.id, newTabMode)
 end
 
 ---------------------------------------------------------------------------
@@ -1030,6 +1042,11 @@ end
 -- while open, right while folded. Elsewhere (Home, Current, Recent, a
 -- search) a header is only a label.
 local function folderPaint(f, hover)
+	if f.psFolder then
+		W.Color(f.Text, hover and "text" or "accent")
+		W.Color(f.Chevron, hover and "text" or "accent")
+		return
+	end
 	local tone = hover and "textDim" or "textMuted"
 	W.Color(f.Text, tone)
 	W.Color(f.Chevron, tone)
@@ -1069,7 +1086,7 @@ local function folderRow(i)
 	f.Rule = W.Divider(f, false, 0.7)
 	f.Rule:SetPoint("BOTTOMLEFT", f, "BOTTOMLEFT", TEXT_X, 0)
 	f.Rule:SetPoint("BOTTOMRIGHT", f, "BOTTOMRIGHT", -TEXT_X, 0)
-	f:SetScript("OnClick", folderClick)
+	f:SetScript("OnClick", ns.Hook("click Picker f", folderClick))
 	f:SetScript("OnEnter", folderEnter)
 	f:SetScript("OnLeave", folderLeave)
 	folderPool[i] = f
@@ -1084,27 +1101,29 @@ local function paintFolder(f, text, count, id, inline, mark)
 	f.Mark:SetShown(mark and true or false)
 	local collapsed = id ~= nil and P.IsCollapsed(id)
 	f.psCollapsed = collapsed
-	f:SetHeight(inline and LABEL_H or FOLDER_H)
-	f.Rule:SetShown(not inline)
+	f:SetHeight(inline and HOME.LABEL_H or FOLDER_H)
+	f.Rule:SetShown(not inline and not id)
 	f.Text:SetText(text)
 	f.Text:ClearAllPoints()
 	f.Count:SetText(count or "")
 	f.Count:ClearAllPoints()
+	f.Chevron:ClearAllPoints()
 	if inline then
 		f.Text:SetPoint("LEFT", f, "LEFT", TEXT_X, 0)
 		f.Count:SetPoint("LEFT", f.Text, "RIGHT", 8, 0)
-	else
-		f.Text:SetPoint("BOTTOMLEFT", f, "BOTTOMLEFT", TEXT_X, 7)
-	end
-	if id then
+	elseif id then
 		f.Chevron:SetTexture(Theme.Media(collapsed and "chevron-right" or "chevron-down"))
-		f.Count:SetPoint("BOTTOMRIGHT", f.Chevron, "BOTTOMLEFT", -6, 0)
+		f.Chevron:SetPoint("LEFT", f, "LEFT", TEXT_X, -2)
+		f.Text:SetPoint("LEFT", f.Chevron, "RIGHT", 8, 0)
+		f.Count:SetPoint("RIGHT", f, "RIGHT", -TEXT_X, -2)
 		f.psPadLabel = collapsed and L["Expand"] or L["Collapse"]
 		f.psTip = f.psPadLabel
-	elseif not inline then
+	else
+		f.Text:SetPoint("BOTTOMLEFT", f, "BOTTOMLEFT", TEXT_X, 7)
 		f.Count:SetPoint("BOTTOMRIGHT", f, "BOTTOMRIGHT", -TEXT_X, 7)
 		f.psTip, f.psPadLabel = nil, nil
-	else
+	end
+	if inline then
 		f.psTip, f.psPadLabel = nil, nil
 	end
 	f.Chevron:SetShown(id ~= nil)
@@ -1114,9 +1133,26 @@ local function paintFolder(f, text, count, id, inline, mark)
 	folderPaint(f, false)
 end
 
+-- A guide row's right-click (one with no tab card's menu): mark it finished
+-- (the player moved on before its end) or not finished
+-- (Engine.SetGuideFinished). Open in a tab, its steps say: the row is off.
+function P.guideMenu(row)
+	local E, g = ns.Engine, row.psGuide
+	if not (E and E.SetGuideFinished and g) then return end
+	local done = guideState(g.id) == "done"
+	local open = false
+	for _, t in ipairs(tabsInfo() or {}) do if t.guideId == g.id then open = true end end
+	W.ShowMenu(row, {
+		{ text = done and L["Mark as not finished"] or L["Mark as finished"], icon = done and "reset" or "check", disabled = open,
+			tip = open and L["Open in a tab: its steps say when it is finished."] or nil, onClick = function()
+			if E.SetGuideFinished(g.id, not done) then P.Render() end
+		end },
+	}, { point = "TOPLEFT", relPoint = "BOTTOMLEFT", x = 0, y = -2 })
+end
+
 local function rowClick(self, button)
 	if button == "RightButton" then
-		if self.psIndex then cardMenu(self) end
+		if self.psIndex then cardMenu(self) elseif self.psGuide then P.guideMenu(self) end
 		return
 	end
 	if self.psGuide then P.Select(self.psGuide.id) end
@@ -1192,7 +1228,7 @@ local function guideRow(i)
 	r.Forever.Mark:SetPoint("CENTER", r.Forever, "CENTER", 0, 0)
 	r.Forever:SetScript("OnEnter", foreverEnter)
 	r.Forever:SetScript("OnLeave", foreverLeave)
-	r.Forever:SetScript("OnClick", foreverClick)
+	r.Forever:SetScript("OnClick", ns.Hook("click Picker r.Forever", foreverClick))
 	r.Forever:SetScript("OnDoubleClick", foreverDoubleClick)
 	r.Forever:Hide()
 	-- A guide with group content (compiled `group`): "Group" after the range
@@ -1218,7 +1254,7 @@ local function guideRow(i)
 	r.Mini:SetPoint("RIGHT", r.Pct, "LEFT", -8, 0)
 	r.Mini:Hide()
 	r:RegisterForClicks("LeftButtonUp", "RightButtonUp")
-	r:SetScript("OnClick", rowClick)
+	r:SetScript("OnClick", ns.Hook("click Picker r", rowClick))
 	r:SetScript("OnDoubleClick", rowDoubleClick)
 	r:SetScript("OnEnter", W.SimpleTip)
 	r:SetScript("OnLeave", W.HideTip)
@@ -1232,16 +1268,18 @@ local NOTE_MIN = 24 -- a note with less room than this is left out
 -- note: the right-hand text ("Tab 2", "Tab 2 · 25%"), or nil; title: the
 -- title to show (P.Titles), else the guide's own. home: Home's row, { rule
 -- = a hairline over it, frac = an open tab's progress, index = that tab }.
-local function paintRow(r, g, note, width, title, home, suggested)
+local function paintRow(r, g, note, width, title, home, suggested, browseRule)
 	r.psGuide = g
 	r.psIndex = home and home.index or nil
 	r.psCard = r.psIndex and true or nil
-	r:SetHeight(home and HOME_ROW_H or ROW_H)
-	r.Rule:SetShown(home and home.rule and true or false)
+	r:SetHeight(home and HOME.ROW_H or ROW_H)
+	local tabular = (home == nil and categoryOf(g) == "Leveling")
+	r.Rule:SetShown((home and home.rule) or browseRule or false)
 	-- A profession guide wears its profession's own icon in every list (UI.GuideArt), a paired guide its two side by
 	-- side (the gathering one first, 3 apart so they never read as one tile), a single one's in the second place,
 	-- so the icons end on one line; Home's rows their category glyph.
 	local art, art2 = UI.GuideArt(g)
+	if art then tabular = false end
 	r.Icon:SetShown(home ~= nil or art ~= nil)
 	r.Icon:ClearAllPoints()
 	r.Icon:SetPoint("LEFT", r, "LEFT", TEXT_X + ((art and not art2 and not home) and (14 + 3) or 0), 0)
@@ -1263,7 +1301,8 @@ local function paintRow(r, g, note, width, title, home, suggested)
 		if art2 then UI.SetArtOrGlyph(icon2, art2) end
 	end
 	-- Every profession row keeps room for two icons, so a single guide's title lines up with a paired one's.
-	local iconW = art and (14 + 3 + 14 + 10) or home and (14 + 10) or 0
+	-- Leveling Browse rows place the level range in a clean aligned column on the left.
+	local iconW = tabular and LEVEL_COL_W or (art and (14 + 3 + 14 + 10) or home and (14 + 10) or 0)
 	r.Title:ClearAllPoints()
 	r.Title:SetPoint("LEFT", r, "LEFT", TEXT_X + iconW, 0)
 	local frac = home and home.frac
@@ -1280,8 +1319,13 @@ local function paintRow(r, g, note, width, title, home, suggested)
 	local sel = P.Selected() == g.id
 	r.Selected:SetShown(sel)
 	r.Bar:SetShown(sel or suggested == true)
-	local done = guideState(g.id) == "done"
+	-- A finished guide's check; a guide passed whole by the catch-up with quests of it not done (#5389), muted,
+	-- "Passed" at the note's head and the count in the tooltip.
+	local state, _, _, short = guideState(g.id)
+	local done = state == "done" or state == "passed"
 	r.Check:SetShown(done)
+	W.Color(r.Check, state == "passed" and "textMuted" or "success")
+	if state == "passed" then note = note and (L["Passed"] .. DOT .. note) or L["Passed"] end
 	-- A Class guide this character cannot start yet recedes and says when.
 	local E = ns.Engine
 	local gate = not done and E and E.StartGate and E.StartGate(g.id)
@@ -1296,19 +1340,34 @@ local function paintRow(r, g, note, width, title, home, suggested)
 	r.Title:SetWidth(0) -- measured below from scratch, as the note
 	r.Title:SetText(title or g.title or g.id)
 	W.Color(r.Title, sel and "text" or ((done or gate) and "textDim" or "text"))
-	if home and not art then W.Color(r.Icon, sel and "accent" or "textMuted") end
+	if home and not art then W.Color(r.Icon, sel and "accent" or "icon") end
 	-- On the selected row's wash the muted range and tab note go a step up,
 	-- so they keep 4.5:1 there as on the plain ground.
-	W.Color(r.Range, sel and "textDim" or "textMuted")
+	W.Color(r.Range, (tabular and sel) and "accent" or (sel and "textDim" or "textMuted"))
 	W.Color(r.Note, sel and "textDim" or "textMuted")
 	local lv = UI.GuideRange(g)
-	r.Range:SetText(lv and ("(" .. lv .. ")") or "")
+	r.Range:ClearAllPoints()
+	if tabular then
+		r.Range:SetPoint("LEFT", r, "LEFT", TEXT_X, 0)
+		r.Range:SetWidth(LEVEL_COL_W - 6)
+		r.Range:SetText(lv or "")
+	else
+		r.Range:SetWidth(0)
+		r.Range:SetPoint("LEFT", r.Title, "RIGHT", 5, 0)
+		r.Range:SetText(lv and ("(" .. lv .. ")") or "")
+	end
+	if tabular and not note and g.stepCount then
+		note = g.stepCount == 1 and L["1 step"] or string.format(L["%d steps"], g.stepCount)
+	end
+	local anchorAfter = tabular and r.Title or r.Range
+	r.Forever:ClearAllPoints()
+	r.Forever:SetPoint("LEFT", anchorAfter, "RIGHT", 4, 0)
 	local expW = inForeverZone(g) and (FOREVER_W + 4 + 4) or 0
 	r.Forever:SetShown(expW > 0)
 	local groupW = showsGroup(g) and (W.SetChip(r.Group, L["Group"], "dungeon") + 6) or 0
 	r.Group:SetShown(groupW > 0)
 	r.Group:ClearAllPoints()
-	r.Group:SetPoint("LEFT", expW > 0 and r.Forever or r.Range, "RIGHT", expW > 0 and 2 or 6, 0)
+	r.Group:SetPoint("LEFT", expW > 0 and r.Forever or anchorAfter, "RIGHT", expW > 0 and 2 or 6, 0)
 	-- A pack's guide carries its pack's title, except in that pack's own list.
 	local pack = packOf(g)
 	if pack and not (view == "browse" and category == PACK .. pack.id) then
@@ -1329,7 +1388,8 @@ local function paintRow(r, g, note, width, title, home, suggested)
 		sugW = W.SetChip(r.Suggest, L["Suggested"], "accent") + 8
 	end
 	r.Suggest:SetShown(suggested == true)
-	local left = width - TEXT_X * 2 - iconW - barW - sugW - (lv and (r.Range:GetStringWidth() + 5) or 0) - groupW - expW
+	local inlineRangeW = (not tabular and lv) and (r.Range:GetStringWidth() + 5) or 0
+	local left = width - TEXT_X * 2 - iconW - barW - sugW - inlineRangeW - groupW - expW
 	local natural = note and floor(r.Note:GetStringWidth() + 1) or 0
 	local noteW = note and min(natural, floor(width * 0.45), left - min(full, TITLE_MIN) - 12) or 0
 	-- Left out only when cut below NOTE_MIN; a short note ("Test") shows whole.
@@ -1350,6 +1410,10 @@ local function paintRow(r, g, note, width, title, home, suggested)
 		r.psTipLines = { loadHint() }
 	else
 		r.psTip, r.psTipLines = loadHint(), nil
+	end
+	if state == "passed" then
+		r.psTipLines = r.psTipLines or {}
+		table.insert(r.psTipLines, 1, { short == 1 and L["Passed: 1 of its quests not done"] or string.format(L["Passed: %d of its quests not done"], short), Theme.Color("textDim") })
 	end
 	-- An open tab's row has the tab's menu on a right-click (cardMenu).
 	if r.psIndex then
@@ -1397,10 +1461,10 @@ local function heroCard()
 	hero = c
 	P.hero = c
 	c.psCard = true
-	c:SetSize(w, HERO_H)
+	c:SetSize(w, HOME.HERO_H)
 	Theme.Skin(c, "panel")
 	W.Hover(c)
-	c.Art = ZoneArt.Create(c, w - 2, HERO_H - 2, "panel", 0.3)
+	c.Art = ZoneArt.Create(c, w - 2, HOME.HERO_H - 2, "panel", 0.3)
 	c.Art:SetPoint("TOPLEFT", c, "TOPLEFT", 1, -1)
 	c.Art.psZoom = 1.6
 	c.Art:SetAlpha(0.6)
@@ -1423,29 +1487,29 @@ local function heroCard()
 		end
 	end)
 	c.Eyebrow = W.Text(c.Front, "caption", "accent")
-	c.Eyebrow:SetPoint("TOPLEFT", c, "TOPLEFT", HERO_PAD, -14)
+	c.Eyebrow:SetPoint("TOPLEFT", c, "TOPLEFT", HOME.HERO_PAD, -14)
 	c.Title = W.Text(c.Front, "title", "text")
-	c.Title:SetPoint("TOPLEFT", c, "TOPLEFT", HERO_PAD, -30)
+	c.Title:SetPoint("TOPLEFT", c, "TOPLEFT", HOME.HERO_PAD, -30)
 	c.Range = W.Text(c.Front, "body", "textMuted")
 	c.Range:SetPoint("LEFT", c.Title, "RIGHT", 6, 0)
 	c.Group = W.Chip(c.Front)
 	c.Group:SetPoint("LEFT", c.Range, "RIGHT", 8, 0)
 	c.Group:Hide()
 	c.Step = W.Text(c.Front, "small", "textDim")
-	c.Step:SetPoint("TOPLEFT", c, "TOPLEFT", HERO_PAD, -58)
-	c.Step:SetWidth(w - HERO_PAD * 2)
+	c.Step:SetPoint("TOPLEFT", c, "TOPLEFT", HOME.HERO_PAD, -58)
+	c.Step:SetWidth(w - HOME.HERO_PAD * 2)
 	c.More = W.IconButton(c.Front, "menu", 24, L["Tab options"], function(self) cardMenu(hero, self) end, 14)
-	c.More:SetPoint("BOTTOMRIGHT", c, "BOTTOMRIGHT", -HERO_PAD, 14)
+	c.More:SetPoint("BOTTOMRIGHT", c, "BOTTOMRIGHT", -HOME.HERO_PAD, 14)
 	c.Go = W.Button(c.Front, L["Continue"], function() heroGo(hero) end, { primary = true, height = 24 })
 	c.Pct = W.Text(c.Front, "number", "textDim")
 	c.Pct:SetJustifyH("RIGHT")
 	c.Pct:SetPoint("RIGHT", c.Go, "LEFT", -12, 0)
 	c.Line = W.ProgressLine(c.Front, 2)
-	c.Line:SetPoint("LEFT", c, "BOTTOMLEFT", HERO_PAD, 14 + 12)
+	c.Line:SetPoint("LEFT", c, "BOTTOMLEFT", HOME.HERO_PAD, 14 + 12)
 	c.Meta = W.Text(c.Front, "small", "textMuted")
-	c.Meta:SetPoint("LEFT", c, "BOTTOMLEFT", HERO_PAD, 14 + 12)
+	c.Meta:SetPoint("LEFT", c, "BOTTOMLEFT", HOME.HERO_PAD, 14 + 12)
 	c:RegisterForClicks("LeftButtonUp", "RightButtonUp")
-	c:SetScript("OnClick", heroClick)
+	c:SetScript("OnClick", ns.Hook("click Picker c", heroClick))
 	c:SetScript("OnDoubleClick", heroDoubleClick)
 	c:SetScript("OnEnter", W.SimpleTip)
 	c:SetScript("OnLeave", W.HideTip)
@@ -1455,7 +1519,7 @@ end
 -- The card's name, whole where the line has room, cut short past it; the
 -- tooltip then has it whole. -> the card's tooltip title
 local function heroTitle(c, g, title)
-	local inner = c:GetWidth() - HERO_PAD * 2
+	local inner = c:GetWidth() - HOME.HERO_PAD * 2
 	local lv = UI.GuideRange(g)
 	c.Range:SetText(lv and ("(" .. lv .. ")") or "")
 	local groupW = showsGroup(g) and (W.SetChip(c.Group, L["Group"], "dungeon") + 8) or 0
@@ -1508,7 +1572,7 @@ local function layoutHero(t, i, byId, y)
 	local frac = total > 0 and (t.done or 0) / total or 0
 	c.Pct:SetText(floor(frac * 100 + 0.5) .. "%")
 	c.Pct:Show()
-	local lineW = c:GetWidth() - HERO_PAD * 2 - 24 - 8 - c.Go:GetWidth() - 12 - math.ceil(W.TextWidth(c.Pct)) - 12
+	local lineW = c:GetWidth() - HOME.HERO_PAD * 2 - 24 - 8 - c.Go:GetWidth() - 12 - math.ceil(W.TextWidth(c.Pct)) - 12
 	c.Line:SetWidth(max(20, lineW))
 	W.SetProgress(c.Line, frac, max(20, lineW))
 	c.Line:Show()
@@ -1516,7 +1580,7 @@ local function layoutHero(t, i, byId, y)
 	c:ClearAllPoints()
 	c:SetPoint("TOPLEFT", win.Body, "TOPLEFT", SH.pad, -y)
 	c:Show()
-	return y + HERO_H
+	return y + HOME.HERO_H
 end
 
 -- "Start here": the top suggestion's card at y; why: its reason. -> the y under it
@@ -1542,56 +1606,38 @@ local function layoutStart(g, why, y)
 	c.Meta:Show()
 	W.SetButtonText(c.Go, L["Load guide"])
 	c.Go:ClearAllPoints()
-	c.Go:SetPoint("BOTTOMRIGHT", c, "BOTTOMRIGHT", -HERO_PAD, 14)
+	c.Go:SetPoint("BOTTOMRIGHT", c, "BOTTOMRIGHT", -HOME.HERO_PAD, 14)
 	c.More:Hide()
 	c.Pct:Hide()
 	c.Line:Hide()
 	c:ClearAllPoints()
 	c:SetPoint("TOPLEFT", win.Body, "TOPLEFT", SH.pad, -y)
 	c:Show()
-	return y + HERO_H
+	return y + HOME.HERO_H
 end
 
 -- The Play next card (Home under the active tab's card, Browse above the
--- list): the zone's art at its left, "Play next", the guide and its levels,
--- why it is suggested, and Start. One focus stop for the pad (Start is the X
--- action there).
-local PLAY_H, PLAY_ART = 108, 72
-
+-- list): the next-zone card (UI/NextCard.lua), one step quieter than the
+-- active tab's card: its zone's painting, "Play next", the guide and its
+-- levels, "Fits level 29 · +1.6 levels · 24 quests" (why it is suggested,
+-- what it is worth: Levels.ForGuide, its quests), "Then: Thousand Needles &
+-- Desolace (30–34)" (where it leads), Start (as Load guide) and Open in new
+-- tab. A click selects it; one focus stop for the pad (Start is the X action
+-- there).
 local playCard
 local playDrawn -- the card was drawn by this render
 
 local function playNextCard()
 	local c = playCard
 	if c then return c end
-	c = CreateFrame("Button", nil, win.Body)
-	c:SetHeight(PLAY_H)
-	Theme.Skin(c, "button")
-	c.Sel = c:CreateTexture(nil, "BACKGROUND")
+	c = UI.NextCard.Create(win.Body, { quiet = true, button = true })
+	W.Hover(c)
+	c.Sel = c:CreateTexture(nil, "BACKGROUND", nil, 1)
 	c.Sel:SetTexture(Theme.Media("white"))
 	c.Sel:SetAllPoints(c)
 	W.Painter(c.Sel, function(t) t:SetVertexColor(Theme.Wash("selected")) end)
-	c.Art = ZoneArt.Create(c, PLAY_ART, PLAY_H, "panel", 0.1)
-	c.Art:SetPoint("TOPLEFT", c, "TOPLEFT", 0, 0)
-	c.Ring = W.Tex(c, "OVERLAY", "white", "accent")
-	c.Ring:SetHeight(1)
-	c.Ring:SetPoint("TOPLEFT", c, "TOPLEFT", 0, 0)
-	c.Ring:SetPoint("TOPRIGHT", c, "TOPRIGHT", 0, 0)
-	c.Eyebrow = W.Text(c, "label", "accent")
-	c.Eyebrow:SetPoint("TOPLEFT", c, "TOPLEFT", PLAY_ART + 14, -10)
-	c.Eyebrow:SetText(L["Play next"])
-	c.Title = W.Text(c, "body", "text")
-	c.Title:SetPoint("TOPLEFT", c, "TOPLEFT", PLAY_ART + 14, -28)
-	c.Range = W.Text(c, "body", "textMuted")
-	c.Range:SetPoint("LEFT", c.Title, "RIGHT", 5, 0)
-	c.Why = W.Text(c, "note", "textDim")
-	c.Why:SetWordWrap(true)
-	c.Why:SetJustifyV("TOP")
-	c.Why:SetPoint("TOPLEFT", c, "TOPLEFT", PLAY_ART + 14, -48)
-	c.Start = W.Button(c, L["Start"], playNextStart, { primary = true, height = 22 })
-	c.Start:SetPoint("BOTTOMRIGHT", c, "BOTTOMRIGHT", -12, 10)
 	c.psPlayNext = true
-	c:SetScript("OnClick", rowClick)
+	c:SetScript("OnClick", ns.Hook("click Picker c", rowClick))
 	c:SetScript("OnDoubleClick", playNextStart)
 	c:SetScript("OnEnter", W.SimpleTip)
 	c:SetScript("OnLeave", W.HideTip)
@@ -1611,21 +1657,25 @@ local function layoutPlayNext(x, y, width)
 	local E = ns.Engine
 	local fx, fy
 	if E and E.GuideFocus then fx, fy = E.GuideFocus(g.id) end
-	ZoneArt.Paint(c.Art, g.zone, fx, fy, skyIndex(g.id))
-	local textW = width - PLAY_ART - 14 - 12
-	c.Range:SetText("")
-	c.Title:SetWidth(0)
-	c.Title:SetText(baseTitle(g))
-	local lv = UI.GuideRange(g)
-	c.Range:SetText(lv and ("(" .. lv .. ")") or "")
-	c.Title:SetWidth(max(40, min(textW - (lv and (c.Range:GetStringWidth() + 5) or 0), floor(c.Title:GetStringWidth() + 1))))
-	c.Why:SetWidth(textW)
-	c.Why:SetText(pn.why or "")
-	c:SetWidth(width)
+	local parts = { pn.why }
+	local xp = g.category == "Leveling" and guideXP(g.id)
+	if xp and xp.levels and xp.levels > 0 then parts[#parts + 1] = UI.LevelTip.Text(xp.levels) end
+	local q = guideFacts(g).quests
+	if q > 0 then parts[#parts + 1] = q == 1 and L["1 quest"] or string.format(L["%d quests"], q) end
+	local after = nextFact(g, headersById())
+	UI.NextCard.Set(c, {
+		zone = g.zone, fx = fx, fy = fy, index = skyIndex(g.id),
+		eyebrow = L["Play next"],
+		title = baseTitle(g), range = UI.GuideRange(g),
+		why = table.concat(parts, DOT),
+		after = after and string.format(L["Then: %s"], after) or nil,
+		primary = { label = L["Start"], action = playNextStart },
+		secondary = { label = L["Open in new tab"], action = function() load(g.id, true) end },
+	})
+	local h = UI.NextCard.Layout(c, width)
 	c:ClearAllPoints()
 	c:SetPoint("TOPLEFT", win.Body, "TOPLEFT", x, -y)
-	c:Show()
-	return y + PLAY_H
+	return y + h
 end
 
 -- Home's way into the rest: Leveling, Class and Professions with their
@@ -1795,7 +1845,7 @@ local function rewardTile(i)
 	t.Name:SetWidth(DETAIL_W - DPAD * 2 - FACT_W - REWARD_H - 8)
 	t:SetScript("OnEnter", rewardEnter)
 	t:SetScript("OnLeave", W.HideTip)
-	t:SetScript("OnClick", rewardClick)
+	t:SetScript("OnClick", ns.Hook("click Picker t", rewardClick))
 	details.Rewards[i] = t
 	return t
 end
@@ -1857,7 +1907,7 @@ local function paintReward(t, e)
 	else
 		t.Icon:SetTexture(Theme.Media(e.item and "icon-collect" or "icon-train"))
 		t.Icon:SetTexCoord(0, 1, 0, 1)
-		W.Color(t.Icon, "textMuted")
+		W.Color(t.Icon, "icon")
 	end
 	if r then
 		Theme.Border(t.Well, r, g, b, 0.9)
@@ -1893,13 +1943,13 @@ local function buildDetails()
 	d:SetWidth(DETAIL_W)
 	d:SetFrameLevel(win.Content:GetFrameLevel() + 6)
 	d:EnableMouse(true)
-	W.Fill(d, "panel")
+	W.Fill(d, "pane")
 	local rule = W.Divider(d, true)
 	rule:SetPoint("TOPLEFT", d, "TOPLEFT", 0, 0)
 	rule:SetPoint("BOTTOMLEFT", d, "BOTTOMLEFT", 0, 0)
 	local inner = DETAIL_W - DPAD * 2
 
-	d.Art = ZoneArt.Create(d, DETAIL_W, ART_H, "panel")
+	d.Art = ZoneArt.Create(d, DETAIL_W, ART_H, "pane")
 	d.Art.psZoom = 1.5 -- the wider band shows more of the zone
 	d.Art:SetPoint("TOPLEFT", d, "TOPLEFT", 0, 0)
 	ns.DragWindow(d.Art, win)
@@ -1952,6 +2002,12 @@ local function buildDetails()
 	d.LeadWhy:SetJustifyV("TOP")
 	d.LeadWhy:SetWidth(DETAIL_W - DPAD * 2)
 	d.LeadWhy:Hide()
+	-- Where players usually start and finish a leveling guide, under the chips (UI.GuideRouteLine).
+	d.RouteLine = W.Text(d, "note", "textDim")
+	d.RouteLine:SetWordWrap(true)
+	d.RouteLine:SetJustifyV("TOP")
+	d.RouteLine:SetWidth(DETAIL_W - DPAD * 2)
+	d.RouteLine:Hide()
 	-- What a leveling guide is worth in levels; hovering opens its panel
 	-- (UI/LevelTip.lua) on the window.
 	d.XP = UI.LevelTip.Chip(d, win)
@@ -1989,6 +2045,18 @@ local function buildDetails()
 	d.NewTab = W.Button(d, L["Open in new tab"], function() load(P.Selected(), true) end, { height = 32, icon = "plus" })
 	d.NewTab:SetPoint("BOTTOMRIGHT", d, "BOTTOMRIGHT", -DPAD, DPAD)
 	d.Load:SetPoint("BOTTOMLEFT", d, "BOTTOMLEFT", DPAD, DPAD)
+	-- Over them: what the guide holds for you (Engine.GuideTally), and Mark as
+	-- finished at the right (Engine.SetGuideFinished).
+	d.Mark = W.Button(d, L["Mark as finished"], function()
+		local E, g = ns.Engine, P.Selected()
+		if not (E and E.SetGuideFinished and g) then return end
+		if E.SetGuideFinished(g, not (guideState(g) == "done")) then P.Render() end
+	end, { height = 24 })
+	d.Mark:SetPoint("BOTTOMRIGHT", d, "BOTTOMRIGHT", -DPAD, DPAD + 32 + 10)
+	d.Tally = W.Text(d, "small", "textDim")
+	d.Tally:SetJustifyH("LEFT")
+	d.Tally:SetWordWrap(false)
+	d.Tally:SetPoint("LEFT", d, "BOTTOMLEFT", DPAD, DPAD + 32 + 10 + 12)
 
 	-- Nothing selected yet.
 	d.EmptyTitle = W.Text(d, "display", "text")
@@ -2041,12 +2109,14 @@ local function renderDetails(byId, tabs, active)
 	local id = P.Selected()
 	local g = id and byId[id]
 	local E = ns.Engine
-	local parts = { d.Star, d.Title, d.ProgLabel, d.ProgPct, d.Prog, d.FactRule, d.Scroll, d.Load, d.NewTab, d.Credits, d.Source }
+	local parts = { d.Star, d.Title, d.ProgLabel, d.ProgPct, d.Prog, d.FactRule, d.Scroll, d.Load, d.NewTab, d.Credits, d.Source, d.Mark, d.Tally }
 	if not g then
+		d.Art.psDesat = nil
 		d.psArt = ZoneArt.Paint(d.Art, nil, nil, nil, 1)
 		for _, p in ipairs(parts) do p:Hide() end
 		d.LeadHead:Hide()
 		d.LeadWhy:Hide()
+		d.RouteLine:Hide()
 		for _, c in ipairs(d.Chips) do c:Hide() end
 		UI.LevelTip.Set(d.XP, nil)
 		for _, f in ipairs(d.Facts) do
@@ -2064,9 +2134,16 @@ local function renderDetails(byId, tabs, active)
 	d.EmptyTitle:Hide()
 	d.EmptyNote:Hide()
 	for _, p in ipairs(parts) do p:Show() end
-	local fx, fy
-	if E and E.GuideFocus then fx, fy = E.GuideFocus(g.id) end
-	d.psArt = ZoneArt.Paint(d.Art, g.zone, fx, fy, skyIndex(g.id))
+	local banner = ZoneArt.Banner and ZoneArt.Banner(g.zone)
+	if banner then
+		d.Art.psDesat = 0
+		d.psArt = ZoneArt.Picture(d.Art, banner)
+	else
+		d.Art.psDesat = nil
+		local fx, fy
+		if E and E.GuideFocus then fx, fy = E.GuideFocus(g.id) end
+		d.psArt = ZoneArt.Paint(d.Art, g.zone, fx, fy, skyIndex(g.id))
+	end
 	local fav = P.IsFavorite(g.id)
 	W.SetIconState(d.Star, fav)
 	d.Star.psTip = fav and L["Remove from favourites"] or L["Add to favourites"]
@@ -2134,15 +2211,31 @@ local function renderDetails(byId, tabs, active)
 	if type(g.races) == "table" then for _, race in ipairs(g.races) do addChip(UI.RaceName(race)) end end
 	if type(g.classes) == "table" then for _, cl in ipairs(g.classes) do addChip(UI.ClassName(cl)) end end
 	for i = n + 1, #d.Chips do d.Chips[i]:Hide() end
-	y = y + (line + 1) * W.CHIP_H + line * 6 + 16
+	y = y + (line + 1) * W.CHIP_H + line * 6
+	-- A leveling guide's levels are where the route keeps you, not where it starts and ends ("Tanaris 46-48" read as
+	-- "takes you from 46 to 48"): under the chips, where players usually start and finish it.
+	local routeLine = UI.GuideRouteLine(g)
+	d.RouteLine:SetShown(routeLine ~= nil)
+	if routeLine then
+		d.RouteLine:SetText(routeLine)
+		d.RouteLine:ClearAllPoints()
+		d.RouteLine:SetPoint("TOPLEFT", d, "TOPLEFT", DPAD, -(y + 8))
+		y = y + 8 + d.RouteLine:GetStringHeight()
+	end
+	y = y + 16
 
 	-- Progress: GetGuideState, plus the tab's step when it is open.
 	local state, done, total = guideState(g.id)
 	local tabIndex, tab
 	for i, t in ipairs(tabs or {}) do if t.guideId == g.id then tabIndex, tab = i, t end end
+	-- What the guide holds for you (Engine.GuideTally): the tally over the buttons, and a guide
+	-- marked finished by hand says so, beside a tally that may say it isn't done.
+	local tally = E and E.GuideTally and E.GuideTally(g.id)
 	local label
 	if state == "done" then
-		label = L["Finished"]
+		label = tally and tally.marked and L["Marked as finished"] or L["Finished"]
+	elseif state == "passed" then
+		label = L["Passed"]
 	elseif tab then
 		label = tab.stepIndex and string.format(L["Open in tab %d  \194\183  step %d of %d"], tabIndex, tab.stepNumber or tab.stepIndex, tab.stepTotal or tab.stepCount or 0)
 			or string.format(L["Open in tab %d"], tabIndex)
@@ -2152,7 +2245,7 @@ local function renderDetails(byId, tabs, active)
 		label = L["Not started"]
 	end
 	local frac
-	if total and total > 0 then frac = (done or 0) / total elseif state == "done" then frac = 1 end
+	if total and total > 0 then frac = (done or 0) / total elseif state == "done" or state == "passed" then frac = 1 end
 	d.ProgLabel:SetText(label)
 	d.ProgLabel:ClearAllPoints()
 	d.ProgLabel:SetPoint("TOPLEFT", d, "TOPLEFT", DPAD, -y)
@@ -2198,11 +2291,42 @@ local function renderDetails(byId, tabs, active)
 		G.Unpeek(g.id, fresh)
 	end
 	if g.category == "Professions" then
-		-- A profession guide's facts are about the profession: its skill range and the tools it has you get. Its
-		-- levels are the chip above; steps, quests and the zones of both factions' loops say nothing here (Fitz, 0.4.4).
+		-- A profession guide's facts are about the profession: its skill range, the tools it has you get, and what its
+		-- materials come to (what you still need, before the guide is loaded: #3649). Its levels are the chip above;
+		-- steps, quests and the zones of both factions' loops say nothing here (Fitz, 0.4.4).
 		local lo, hi = (type(g.title) == "string" and g.title or ""):match("(%d+)%-(%d+)%s*$")
 		if lo then facts[#facts + 1] = { L["Skill"], lo .. "-" .. hi } end
 		if #info.tools > 0 then facts[#facts + 1] = { L["Tools"], rewards = info.tools } end
+		local M = ns.Materials
+		local ms = M and M.Summary and M.Summary(g.id)
+		if ms then
+			local text, tipLines
+			if ms.toGet == 0 then
+				text = L["All in hand"]
+			else
+				local parts = {}
+				if ms.buy > 0 then parts[#parts + 1] = string.format(L["%d to buy"], ms.buy) end
+				if ms.gather > 0 then parts[#parts + 1] = string.format(L["%d to gather"], ms.gather) end
+				text = table.concat(parts, ", ")
+				if ms.priced > 0 and ns.MoneyText then
+					local money = ns.MoneyText(ms.cost)
+					text = text .. DOT .. (ms.priced == ms.buy and string.format(L["about %s"], money)
+						or string.format(L["about %s (%d of %d priced)"], money, ms.priced, ms.buy))
+				end
+				tipLines = {}
+				local shown = 0
+				for _, e in ipairs(ms.items) do
+					if e.toGet > 0 then
+						shown = shown + 1
+						if shown <= 12 then
+							tipLines[#tipLines + 1] = string.format("%s %s", ns.Thousands and ns.Thousands(e.toGet) or tostring(e.toGet), e.name)
+						end
+					end
+				end
+				if shown > 12 then tipLines[#tipLines + 1] = string.format(L["+%d more"], shown - 12) end
+			end
+			facts[#facts + 1] = { L["Materials"], text, ms.toGet == 0 and "textDim" or nil, tip = tipLines and L["Materials"] or nil, tipLines = tipLines }
+		end
 	else
 		if g.stepCount then facts[#facts + 1] = { L["Steps"], tostring(g.stepCount) } end
 		if info.quests > 0 then facts[#facts + 1] = { L["Quests"], tostring(info.quests) } end
@@ -2220,7 +2344,8 @@ local function renderDetails(byId, tabs, active)
 	-- From here down (facts, credits, pitch, pros, cons) the pane scrolls
 	-- above the buttons, so a long reward list never runs under them. `at`
 	-- places a region at the pane's x and y in the scroll's content.
-	local bottom = DPAD + 32 + 16
+	-- Over the tally's row (Mark as finished) and the buttons.
+	local bottom = DPAD + 32 + 16 + (E and E.SetGuideFinished and (24 + 10) or 0)
 	-- The scroll reaches SM past the facts on the left and top, so no glyph
 	-- overhang of a label or name is clipped by its edge.
 	local y0, child = y - SM, d.Scroll.Child
@@ -2311,10 +2436,12 @@ local function renderDetails(byId, tabs, active)
 			W.Color(row.Value, f[3] or "text")
 			local cut = false
 			if type(f[2]) == "table" then cut = fitZones(row.Value, f[2]) else row.Value:SetText(f[2]) end
-			row.Hit.psTip = cut and f[1] or nil
-			row.Hit.psTipLines = cut and { table.concat(f[2], ARROW) } or nil
-			row.Hit:SetShown(cut)
-			row.Hit:EnableMouse(cut)
+			local tip = cut and f[1] or f.tip
+			local tipLines = cut and { table.concat(f[2], ARROW) } or f.tipLines
+			row.Hit.psTip = tip
+			row.Hit.psTipLines = tipLines
+			row.Hit:SetShown(tip ~= nil)
+			row.Hit:EnableMouse(tip ~= nil)
 			at(row.Label, DPAD, y + 1)
 			row.Value:ClearAllPoints()
 			at(row.Value, DPAD + factW, y)
@@ -2436,7 +2563,36 @@ local function renderDetails(byId, tabs, active)
 		setButtonWidth(d.Load, inner)
 		setPrimary(d.Load, true)
 	end
+	-- The tally: steps done and skipped (open in a tab), else quests done and
+	-- steps skipped; Mark as finished or not, none for a guide open in a tab.
+	local tallyText
+	if tally then
+		local bits = {}
+		if tally.steps and tally.steps > 0 then
+			bits[1] = string.format(L["%d of %d steps done"], tally.stepsDone or 0, tally.steps)
+			if tally.skipped > 0 then bits[2] = string.format(L["%d skipped"], tally.skipped) end
+		else
+			if tally.quests > 0 then bits[1] = string.format(L["%d of %d quests done"], tally.questsDone, tally.quests) end
+			if tally.skipped > 0 then bits[#bits + 1] = string.format(L["%d steps skipped"], tally.skipped) end
+		end
+		tallyText = table.concat(bits, DOT)
+	end
+	if E and E.SetGuideFinished then
+		local done = state == "done"
+		W.SetButtonText(d.Mark, done and L["Mark as not finished"] or L["Mark as finished"])
+		setButtonWidth(d.Mark, nil)
+		-- Open in a tab, its steps say when it is finished: no button, the tally the row's width.
+		d.Mark.psTip = done and L["Takes the guide's check off the list."] or L["Moved on before its end? The list shows it finished."]
+		d.Mark:SetShown(not tab)
+		d.Tally:SetText(tallyText or "")
+		d.Tally:SetWidth(math.max(40, inner - (tab and 0 or d.Mark:GetWidth() + 8)))
+		d.Tally:SetShown(tallyText ~= nil and tallyText ~= "")
+	else
+		d.Mark:Hide()
+		d.Tally:Hide()
+	end
 	P.detail = { id = g.id, art = d.psArt, state = state, tab = tabIndex, label = label, frac = frac, facts = shownFacts,
+		tally = tallyText, mark = d.Mark:IsShown() and d.Mark.Label and d.Mark.Label:GetText() or nil, markOn = d.Mark:IsShown() and true or false,
 		reward = #shownRewards > 0 and shownRewards or nil, credits = credits, source = source }
 end
 
@@ -2533,9 +2689,21 @@ end
 function P.Sections() return sections end
 function P.Section() return section or GUIDES.key end
 
+local function sectionByKey(key)
+	for _, s in ipairs(sections) do if s.key == key then return s end end
+	return nil
+end
+
+local function allowedInLite(s)
+	return s ~= nil and (s.builtin or s.lite) and true or false
+end
+
 local function activeSection()
 	if not section then return nil end
-	for _, s in ipairs(sections) do if s.key == section and not s.builtin then return s end end
+	local lite = ns.LiteMode and ns.LiteMode()
+	for _, s in ipairs(sections) do
+		if s.key == section and not s.builtin and (not lite or s.lite) then return s end
+	end
 	return nil
 end
 P.ActiveSection = activeSection
@@ -2545,7 +2713,11 @@ function P.Query() return query end
 -- Show a section ("Guides" or nil: the guide list). The hub search starts
 -- empty in every section.
 function P.ShowSection(key)
-	if key == GUIDES.key then key = nil end
+	if key == GUIDES.key then
+		key = nil
+	elseif key ~= nil and ns.LiteMode and ns.LiteMode() then
+		if not allowedInLite(sectionByKey(key)) then key = nil end
+	end
 	if key ~= section and win then
 		query = ""
 		win.Search:SetText("")
@@ -2556,10 +2728,15 @@ end
 
 -- The section `delta` away on the rail (LB / RB on a gamepad).
 function P.StepSection(delta)
+	local lite = ns.LiteMode and ns.LiteMode()
+	local visible = {}
+	for _, s in ipairs(sections) do
+		if not lite or allowedInLite(s) then visible[#visible + 1] = s end
+	end
 	local cur = P.Section()
-	for i, s in ipairs(sections) do
+	for i, s in ipairs(visible) do
 		if s.key == cur then
-			local to = sections[i + delta]
+			local to = visible[i + delta]
 			if to then P.ShowSection(to.key) end
 			return
 		end
@@ -2569,19 +2746,32 @@ end
 -- The hub's search wordings, longest first: the box shows the first that fits.
 local HUB_SEARCH = { L["Search guides, items, NPCs"], L["Search guides, items"], L["Search"] }
 
+local function detailPaneFor(s)
+	if not s then return details end
+	return s.detailPane and s.detailPane() or nil
+end
+
+local function placeDetailChrome(s)
+	local pane = detailPaneFor(s)
+	local onPane = pane ~= nil and rawget(pane, "Art") ~= nil
+	win.Close:SetParent(onPane and pane.Art.Over or win.Header)
+	win.Close:ClearAllPoints()
+	win.Close:SetPoint("TOPRIGHT", onPane and pane.Art or win.Header, "TOPRIGHT", -12, -12)
+	if onPane and rawget(pane, "Scrim") then win.Close:SetFrameLevel(pane.Scrim:GetFrameLevel() + 2) end
+	if win.HeaderTools and win.HeaderTools.Place then win.HeaderTools:Place() end
+	if win.PlaceThanks then win.PlaceThanks() end
+end
+
 local function sectionLayout(s)
 	local on = s ~= nil
+	local dw = (not on) and DETAIL_W or (s.detailWidth or 0)
 	details:SetShown(not on)
 	win.Content:SetShown(not on)
 	win.Header:ClearAllPoints()
 	win.Header:SetPoint("TOPLEFT", win.Main, "TOPLEFT", 0, 0)
-	win.Header:SetPoint("TOPRIGHT", win.Main, "TOPRIGHT", on and 0 or -DETAIL_W, 0)
-	win.Band:SetTexCoord(Theme.BandCoords(on and (MID_W + DETAIL_W) or MID_W, SH.header))
-	win.Close:SetParent(on and win.Header or details.Art.Over)
-	win.Close:ClearAllPoints()
-	win.Close:SetPoint("TOPRIGHT", on and win.Header or details.Art, "TOPRIGHT", -12, -12)
-	if not on then win.Close:SetFrameLevel(details.Scrim:GetFrameLevel() + 2) end
-	if win.PlaceThanks then win.PlaceThanks() end
+	win.Header:SetPoint("TOPRIGHT", win.Main, "TOPRIGHT", -dw, 0)
+	win.Band:SetTexCoord(Theme.BandCoords(dw > 0 and MID_W or (MID_W + DETAIL_W), SH.header))
+	placeDetailChrome(s)
 	W.SetSearchPlaceholder(win.Search, (s and s.searchPlaceholder) or (s and s.search and L["Search"]) or HUB_SEARCH)
 	win.Search:SetShown(not s or s.search ~= nil)
 end
@@ -2595,6 +2785,7 @@ local function renderSection(s)
 	for _, o in ipairs(sections) do
 		if o.psFrame then o.psFrame:SetShown(o == s) end
 	end
+	if s.detailPane then placeDetailChrome(s) end
 	-- No tabs until the section sets its own (its render may).
 	W.ShellTabs(win, nil)
 	s.render()
@@ -2602,16 +2793,17 @@ local function renderSection(s)
 	local f = s.psFrame
 	f:ClearAllPoints()
 	f:SetPoint("TOPLEFT", win.TabRow:IsShown() and win.TabRow or win.Header, "BOTTOMLEFT", 0, 0)
-	f:SetPoint("BOTTOMRIGHT", win.Main, "BOTTOMRIGHT", 0, 0)
+	f:SetPoint("BOTTOMRIGHT", win.Main, "BOTTOMRIGHT", -(s.detailWidth or 0), 0)
 end
 
 -- The hub's sections as rail items (the settings window shows the same rail);
 -- a section with `foot = true` sits at the rail's foot instead, above
 -- Options (P.FootItems).
 function P.RailItems()
+	local lite = ns.LiteMode and ns.LiteMode()
 	local items = {}
 	for _, s in ipairs(sections) do
-		if not s.foot then items[#items + 1] = { key = s.key, label = s.label or s.key, icon = s.icon } end
+		if not s.foot and (not lite or allowedInLite(s)) then items[#items + 1] = { key = s.key, label = s.label or s.key, icon = s.icon } end
 	end
 	return items
 end
@@ -2619,12 +2811,18 @@ end
 -- The rail's foot from the bottom up: Options (onOptions opens the settings;
 -- nil: the shell's own onSelect), then every `foot` section above it.
 function P.FootItems(onOptions)
+	local lite = ns.LiteMode and ns.LiteMode()
 	local items = { { key = "Options", label = L["Settings"], icon = "sliders", tip = L["Settings"], onClick = onOptions } }
 	for _, s in ipairs(sections) do
-		if s.foot then items[#items + 1] = { key = s.key, label = s.label or s.key, icon = s.icon } end
+		if s.foot and (not lite or allowedInLite(s)) then items[#items + 1] = { key = s.key, label = s.label or s.key, icon = s.icon } end
 	end
 	return items
 end
+ns.On("MODE_CHANGED", function(lite)
+	railItems, footItems = nil, nil
+	if lite and section and not allowedInLite(sectionByKey(section)) then section = nil end
+	if win and win:IsShown() then P.Render() end
+end)
 
 -- The rail: every section, Options at its foot with the foot sections above it.
 local function openOptions() if UI.ShowOptions then UI.ShowOptions() end end
@@ -2662,7 +2860,7 @@ local function renderHome(tabs, active, byId, openIndex, counts, width, sugg, wh
 		f:SetPoint("TOPLEFT", win.Body, "TOPLEFT", ROW_X, -y)
 		f:SetWidth(width)
 		f:Show()
-		y = y + LABEL_H + LABEL_GAP
+		y = y + HOME.LABEL_H + HOME.LABEL_GAP
 		return f
 	end
 	local function homeRow(g, note, shownTitle, opts)
@@ -2672,13 +2870,13 @@ local function renderHome(tabs, active, byId, openIndex, counts, width, sugg, wh
 		r:ClearAllPoints()
 		r:SetPoint("TOPLEFT", win.Body, "TOPLEFT", ROW_X, -y)
 		r:Show()
-		y = y + HOME_ROW_H
+		y = y + HOME.ROW_H
 		visibleIds[#visibleIds + 1] = g.id
 	end
 	local function tabNote(id)
 		return openIndex[id] and string.format(L["Tab %d"], openIndex[id]) or nil
 	end
-	y = HOME_TOP
+	y = HOME.TOP
 	local player = playerInfo()
 	local level = player and player.level
 	local shown = P.Titles(sugg)
@@ -2708,7 +2906,7 @@ local function renderHome(tabs, active, byId, openIndex, counts, width, sugg, wh
 		-- Play next under the active tab's card; its guide is not repeated below.
 		local alsoFor = sugg
 		if playNext then
-			y = layoutPlayNext(SH.pad, y + SECTION_GAP, MID_W - SH.pad * 2)
+			y = layoutPlayNext(SH.pad, y + HOME.SECTION_GAP, MID_W - SH.pad * 2)
 			visibleIds[#visibleIds + 1] = playNext.guide.id
 			alsoFor = {}
 			for _, g in ipairs(sugg) do if g ~= playNext.guide then alsoFor[#alsoFor + 1] = g end end
@@ -2716,15 +2914,15 @@ local function renderHome(tabs, active, byId, openIndex, counts, width, sugg, wh
 		-- The other tabs, three of them until "Show all N" on their label.
 		local rest = #order - 1
 		if rest > 0 then
-			y = y + SECTION_GAP
+			y = y + HOME.SECTION_GAP
 			local f = label(L["Other tabs"], rest)
-			if rest > OTHER_TABS then
+			if rest > HOME.OTHER_TABS then
 				W.SetButtonText(more, allCards and L["Show fewer"] or string.format(L["Show all %d"], rest))
 				more:ClearAllPoints()
 				more:SetPoint("RIGHT", f, "RIGHT", -(TEXT_X - 8), 0)
 				more:Show()
 			end
-			local n = allCards and rest or min(rest, OTHER_TABS)
+			local n = allCards and rest or min(rest, HOME.OTHER_TABS)
 			local open = {}
 			for k = 1, n do
 				local t = tabs[order[k + 1]]
@@ -2739,7 +2937,7 @@ local function renderHome(tabs, active, byId, openIndex, counts, width, sugg, wh
 			end
 		end
 		if #alsoFor > 0 then
-			y = y + SECTION_GAP
+			y = y + HOME.SECTION_GAP
 			label(playNext and level and string.format(L["Also for level %d"], level) or L["Suggested for you"], #alsoFor)
 			for k, g in ipairs(alsoFor) do homeRow(g, tabNote(g.id) or why[g], shown[g], { rule = k > 1 }) end
 		end
@@ -2751,14 +2949,14 @@ local function renderHome(tabs, active, byId, openIndex, counts, width, sugg, wh
 			nc = 1
 			visibleIds[#visibleIds + 1] = sugg[1].id
 			if #sugg > 1 then
-				y = y + SECTION_GAP
+				y = y + HOME.SECTION_GAP
 				label(level and string.format(L["Also for level %d"], level) or L["Suggested for you"], #sugg - 1)
 				for k = 2, #sugg do
 					local g = sugg[k]
 					homeRow(g, why[g], shown[g], { rule = k > 2 })
 				end
 			end
-			y = y + SECTION_GAP
+			y = y + HOME.SECTION_GAP
 			label(L["Find more"])
 		else
 			label(L["Find a guide"])
@@ -2862,7 +3060,7 @@ local function render()
 		shownSugg = { sugg = sugg, why = why }
 	end
 	local sugg, why = shownSugg.sugg, shownSugg.why
-	playNext = playNextOf(sugg, why, openIndex)
+	playNext = playNextOf(sugg, why, openIndex, tabs, active, byId)
 	playDrawn = false
 	local y, nf, ng, nc = 8, 0, 0, 0
 	visibleIds = {}
@@ -2881,16 +3079,19 @@ local function render()
 	local function tabNote(id, withPct)
 		local i = openIndex[id]
 		if not i then return nil end
-		if not withPct then return string.format(L["Tab %d"], i) end
+		if not withPct then
+			if i == active then return string.format(L["Tab %d  \194\183  active"], i) end
+			return string.format(L["Tab %d"], i)
+		end
 		local t = tabs[i]
 		local tot = t.total or t.stepCount or 0
 		local pct = tot > 0 and floor((t.done or 0) / tot * 100 + 0.5) or 0
 		return string.format(L["Tab %d  \194\183  %d%%"], i, pct)
 	end
-	local function row(g, note, shownTitle)
+	local function row(g, note, shownTitle, browseRule)
 		ng = ng + 1
 		local r = guideRow(ng)
-		paintRow(r, g, note, width, shownTitle, nil, playNext ~= nil and playNext.guide.id == g.id)
+		paintRow(r, g, note, width, shownTitle, nil, playNext ~= nil and playNext.guide.id == g.id, browseRule)
 		r:ClearAllPoints()
 		r:SetPoint("TOPLEFT", win.Body, "TOPLEFT", ROW_X, -y)
 		r:Show()
@@ -2905,6 +3106,7 @@ local function render()
 		-- A search lists every match: no folder folds then.
 		local folds = query == ""
 		local lastFolder = false
+		local inFolder = 0
 		-- Play next above the list, and its band marked while folded.
 		local sugFolder
 		if playNext then
@@ -2915,11 +3117,13 @@ local function render()
 		end
 		for _, e in ipairs(entries) do
 			if e.kind == "folder" then
-				if lastFolder then y = y + 10 end
+				if lastFolder then y = y + 12 end
 				folder(e.text, e.count, folds and e.id or nil, e == sugFolder and folds and P.IsCollapsed(e.id))
 				lastFolder = true
+				inFolder = 0
 			elseif not (folds and P.IsCollapsed(e.folder.id)) then
-				row(e.guide, tabNote(e.guide.id), e.title)
+				inFolder = inFolder + 1
+				row(e.guide, tabNote(e.guide.id), e.title, inFolder > 1)
 			end
 		end
 		-- Items, NPCs and quests that match, under the guides (UI/Lookup.lua).
@@ -3028,7 +3232,7 @@ local function render()
 		win.TurnOn:Hide()
 	end
 	W.ShellWatermark(win, empty ~= nil)
-	W.ShellBody(win, y + (view == "home" and SECTION_GAP or 16))
+	W.ShellBody(win, y + (view == "home" and HOME.SECTION_GAP or 16))
 	renderDetails(byId, tabs, active)
 	P.shown = { view = view, guides = ng, folders = nf, cards = nc }
 end
@@ -3129,9 +3333,11 @@ local function build()
 	win = W.Shell("PolestarPicker", {
 		width = WIN_W, height = WIN_H, sidebar = SIDE_W,
 		rail = true, title = L["Guides"], scalePath = "ui.pickerScale", scaleButton = true, scaleLabel = L["Guides scale"],
-		scaleTip = L["The guides window only. Click to pick a size; right-click to reset."], searchPlaceholder = HUB_SEARCH,
-		onSearch = onSearch,
+		scaleTip = L["The guides window only: its scale and its text size. Right-click resets the scale."], searchPlaceholder = HUB_SEARCH,
+		onSearch = onSearch, textPath = "ui.pickerTextSize", textLabel = L["Text size"],
 	})
+	-- Its text follows its own size (ui.pickerTextSize), as the guide window's does.
+	Theme.TextScope(win, "ui.pickerTextSize")
 	P.frame = win
 	UI.Report.SidebarLink(win)
 	-- Special thanks to: a name drawn anew each time the window opens, at the
@@ -3142,16 +3348,32 @@ local function build()
 	-- ground (Theme/Widgets.lua's W.HeaderScaleButton puts it back in the header
 	-- beside the close button on the other pages).
 	win.psPlaceScale = function(t, away)
-		if not details then return end
-		details.psScaleHere = away
-		if away then
-			local over = details.Art.Over
+		local pane = detailPaneFor(activeSection())
+		if details and details ~= pane then
+			details.psScaleHere = false
+			if rawget(details, "FitScrim") then details.FitScrim() end
+		end
+		for _, s in ipairs(sections) do
+			local sp = s.detailPane and s.detailPane()
+			if sp and sp ~= pane then
+				sp.psScaleHere = false
+				if rawget(sp, "FitScrim") then sp.FitScrim() end
+			end
+		end
+		if not pane then return end
+		pane.psScaleHere = away
+		if away and rawget(pane, "Art") then
+			local over = pane.Art.Over
 			if t:GetParent() ~= over then t:SetParent(over) end
 			t:ClearAllPoints()
-			t:SetPoint("RIGHT", details.Star, "LEFT", -4, 0)
-			t:SetFrameLevel(details.Scrim:GetFrameLevel() + 2)
+			if rawget(pane, "Star") then
+				t:SetPoint("RIGHT", pane.Star, "LEFT", -4, 0)
+			else
+				t:SetPoint("RIGHT", win.Close, "LEFT", -4, 0)
+			end
+			if rawget(pane, "Scrim") then t:SetFrameLevel(pane.Scrim:GetFrameLevel() + 2) end
 		end
-		details.FitScrim()
+		if rawget(pane, "FitScrim") then pane.FitScrim() end
 	end
 	P.search = win.Search
 	P.scroll = win.Scroll
@@ -3201,7 +3423,13 @@ local function build()
 	W.ShellFooter(win, nil, nil)
 
 	buildDetails()
-	win:HookScript("OnShow", function() P.Render() end)
+	win:HookScript("OnShow", function()
+		P.Render()
+		if ns.PlaySound then ns.PlaySound((SOUNDKIT and SOUNDKIT.IG_QUEST_LOG_OPEN) or 844, "SFX") end
+	end)
+	win:HookScript("OnHide", function()
+		if ns.PlaySound then ns.PlaySound((SOUNDKIT and SOUNDKIT.IG_QUEST_LOG_CLOSE) or 845, "SFX") end
+	end)
 	-- A gamepad moves through the hub (UI/Gamepad.lua): LB / RB step the
 	-- rail's sections, X loads the guide on a focused row, Y closes a
 	-- Continue card's tab.
@@ -3333,7 +3561,7 @@ ns.On("GUIDE_CHANGED", function(id)
 	end)
 end)
 ns.On("SETTING_CHANGED", function(path)
-	if path == "ui.pickerCollapsed" or path == "" or path == "ui" then P.Render() end
+	if path == "ui.pickerCollapsed" or path == "behavior.suggestFrom" or path == "behavior" or path == "" or path == "ui" then P.Render() end
 end)
 local function guidesChanged()
 	factCache = {}
@@ -3343,3 +3571,5 @@ end
 ns.On("GUIDES_REGISTERED", guidesChanged)
 ns.On("PACKS_CHANGED", guidesChanged)
 ns.On("TABS_CHANGED", function() P.Render() end)
+ns.On("MATERIALS_CHANGED", function() if win and win:IsShown() then P.Render() end end)
+ns.On("MATERIALS_PRICES", function() if win and win:IsShown() then P.Render() end end)

@@ -335,3 +335,21 @@ fn markers_made_in_combat_set_the_right_button_passthrough_only_once_combat_ends
 	assert_eq!(out[0], json!([true, true, 0]), "markers drawn in combat, waiting, no restricted call: {out:?}");
 	assert_eq!(out[1], json!([true, 0]), "every marker lets the right button through after combat: {out:?}");
 }
+
+#[test]
+fn preview_quests_ignores_secret_unit_faction_group() {
+	let out = run(r#"
+		local SECRET, asked = {}, false
+		local origSecret, origFaction = issecretvalue, UnitFactionGroup
+		issecretvalue = function(v)
+			if rawequal(v, SECRET) then asked = true return true end
+			return origSecret and origSecret(v) or false
+		end
+		UnitFactionGroup = function() return SECRET end
+		Polestar.Set("mobMarkers.preview", true)
+		local ok = pcall(open, 1429)
+		UnitFactionGroup = origFaction
+		issecretvalue = origSecret
+		emit({ ok = ok, asked = asked })"#);
+	assert_eq!(out[0], json!({ "ok": true, "asked": true }));
+}

@@ -20,3 +20,9 @@ test('pack: a quest record ends with the profession it needs, l<line>,<rank> (#1
 	assert.ok(packed(quest({ skill: 171, skillLevel: null })).includes(';x4950;l171,'), 'no rank in the data');
 	assert.ok(!/;l\d/.test(packed(quest({}))), 'no profession: no field');
 });
+
+test('pack: a quest record carries reqSpell (Q<spell>) and exclSpells (X<spell>,...) (#5921)', () => {
+	assert.ok(packed(quest({ skill: 164, skillLevel: 250, reqSpell: 9787, exclSpells: [17039, 17040] })).includes(';x4950;l164,250;Q9787;X17039,17040'));
+	assert.ok(packed(quest({ activePre: [17], reqSpell: 9787, exclSpells: [17039] })).includes(';A17;Q9787;X17039'), 'an active prerequisite and both spell gates coexist');
+	assert.ok(!/;[QX]\d/.test(packed(quest({ skill: 164, skillLevel: 250 }))), 'no spell gate: no Q/X field');
+});

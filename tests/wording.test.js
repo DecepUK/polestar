@@ -41,7 +41,8 @@ function walk(p) {
 // data packs). Outside a git checkout, every file under them.
 function repoFiles() {
 	const git = spawnSync('git', ['ls-files', '-z', '--cached', '--others', '--exclude-standard', '--', ...PATHS], { cwd: ROOT, encoding: 'utf8' });
-	if (git.status === 0) return git.stdout.split('\0').filter(Boolean).sort().map((rel) => path.join(ROOT, rel)).filter((f) => fs.existsSync(f));
+	// Skip submodule directories (e.g. addon/Polestar_Arcade), which `git ls-files` lists as gitlinks.
+	if (git.status === 0) return git.stdout.split('\0').filter(Boolean).sort().map((rel) => path.join(ROOT, rel)).filter((f) => fs.existsSync(f) && fs.statSync(f).isFile());
 	return PATHS.flatMap((rel) => walk(path.join(ROOT, rel)));
 }
 
@@ -183,8 +184,8 @@ test('every rule matches its examples and passes the plain uses it lists', () =>
 		assert.ok(SCOPES.includes(r.scope), `${r.id}: scope ${r.scope}`);
 		assert.ok(r.match.length, `${r.id} has an example`);
 		const set = { hashed: [], rules: [r] };
-		for (const s of r.match) assert.equal(hits(s, set).length, 1, `${r.id} misses its example ${r.match.indexOf(s) + 1}`);
-		for (const s of r.pass) assert.deepEqual(hits(s, set), [], `${r.id} matches its plain use ${r.pass.indexOf(s) + 1}`);
+		for (const s of r.match) assert.equal(hits(s, set, SCOPES).length, 1, `${r.id} misses its example ${r.match.indexOf(s) + 1}`);
+		for (const s of r.pass) assert.deepEqual(hits(s, set, SCOPES), [], `${r.id} matches its plain use ${r.pass.indexOf(s) + 1}`);
 	}
 });
 

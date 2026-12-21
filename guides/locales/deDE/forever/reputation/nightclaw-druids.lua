@@ -10,7 +10,7 @@ return {
 	-- plural, as words: Nightclaw Druids = {npc:254152} Nightclaw Druid
 	["Nightclaw Druids Reputation"] = "Ruf: Nightclaw Druids",
 	-- {zone:2521} Zephras Isle
-	["{zone:2521}'s hidden druids: five cultist ears pay 1000 reputation, best done before you outlevel the isle."] = "Die versteckten Druiden von {zone:2521}: fünf Ohren von Kultisten zahlen 1000 Ruf, am besten erledigt, bevor du der Insel entwächst.",
+	["{zone:2521}'s hidden druids: five cultist ears pay 200 reputation after the opening storyline and first ear hand-in."] = "",
 	-- {skill:164} Blacksmithing · {skill:165} Leatherworking · {skill:197} Tailoring
 	["48 {skill:164}, {skill:165} and {skill:197} patterns"] = "48 Muster für {skill:164}, {skill:165} und {skill:197}",
 
@@ -74,7 +74,7 @@ return {
 
 	-- Step 11: Mercy Falls on Deaf Ears
 	-- {npc:254151} Vayn Moongaze
-	["Back to {npc:254151} inside the den. Ten ears for 1000 reputation and a green piece: leather gloves, cloth pants or mail boots. {npc:254151} then takes ears five at a time, for 1000 each, as often as you like, up to level 18; in Classic the pay drops from level 19 and is 200 from level 22. The Legacy perk Diplomat adds up to 10% to every gain."] = "Zurück zu {npc:254151} im Bau. Zehn Ohren für 1000 Ruf und ein grünes Teil: Lederhandschuhe, Stoffhose oder Kettenstiefel. {npc:254151} nimmt danach Ohren zu je fünf, für je 1000, beliebig oft, bis Stufe 18; in Classic sinkt die Bezahlung ab Stufe 19 und beträgt ab Stufe 22 noch 200. Der Vermächtnis-Vorteil „Diplomat“ fügt jedem Gewinn bis zu 10% hinzu.",
+	["Back to {npc:254151} inside the den. Five ears for 1000 reputation and a green piece: leather gloves, cloth pants or mail boots. {npc:254151} then takes ears five at a time, for 200 reputation each, as often as you like. Forever pays low-level quests in full at any level. The Legacy perk Diplomat adds up to 10% to every gain."] = "",
 
 	-- Step 12: Back to Valanaar
 	-- {area:16638} Valanaar
@@ -85,21 +85,23 @@ return {
 	-- Step 13: Friendly to Honored
 	["Friendly to Honored"] = "Freundlich bis Wohlwollend",
 	-- {npc:254151} Vayn Moongaze
-	["The storyline and {npc:254151}'s first quest leave you at Friendly with 2100 to spare. Honored is 3900 more: four turn-ins of five ears up to level 18, twenty from level 22. Friendly opens 32 of {npc:254151}'s patterns, in two colours, Cloudy and Azure: Blacksmithing Skyforged Wristguards and Chain (skill 50, 9s 50c), Gauntlets and Greaves (55, 11s); Leatherworking Gustwoven and Windraveled bracers and belts (50) and gloves and boots (55); Tailoring Stormsewn Cuffs and Cord (50), Handwraps and Shoes (55). They bind when you buy them, so buy them on the crafter."] = "Die Geschichte und die erste Quest von {npc:254151} lassen dich bei Freundlich mit 2100 Reserve zurück. Wohlwollend ist 3900 mehr: vier Abgaben zu je fünf Ohren bis Stufe 18, zwanzig ab Stufe 22. Freundlich öffnet 32 der Muster von {npc:254151}, in zwei Farben, Cloudy und Azure: Schmiedekunst Skyforged Wristguards und Chain (Fertigkeit 50, 9s 50c), Gauntlets und Greaves (55, 11s); Lederverarbeitung Gustwoven- und Windraveled-Armschienen und -Gürtel (50) sowie Handschuhe und Stiefel (55); Schneiderei Stormsewn Cuffs und Cord (50), Handwraps und Shoes (55). Sie werden beim Kauf gebunden, kaufe sie also am Handwerker.",
+	-- was: ["The storyline and {npc:254151}'s first quest leave you at Friendly with 2100 to spare. Honored is 3900 more: four turn-ins of five ears up to level 18, twenty from level 22. Friendly opens 32 of {npc:254151}'s patterns, in two colours, Cloudy and Azure: Blacksmithing Skyforged Wristguards and Chain (skill 50, 9s 50c), Gauntlets and Greaves (55, 11s); Leatherworking Gustwoven and Windraveled bracers and belts (50) and gloves and boots (55); Tailoring Stormsewn Cuffs and Cord (50), Handwraps and Shoes (55). They bind when you buy them, so buy them on the crafter."] = "Die Geschichte und die erste Quest von {npc:254151} lassen dich bei Freundlich mit 2100 Reserve zurück. Wohlwollend ist 3900 mehr: vier Abgaben zu je fünf Ohren bis Stufe 18, zwanzig ab Stufe 22. Freundlich öffnet 32 der Muster von {npc:254151}, in zwei Farben, Cloudy und Azure: Schmiedekunst Skyforged Wristguards und Chain (Fertigkeit 50, 9s 50c), Gauntlets und Greaves (55, 11s); Lederverarbeitung Gustwoven- und Windraveled-Armschienen und -Gürtel (50) sowie Handschuhe und Stiefel (55); Schneiderei Stormsewn Cuffs und Cord (50), Handwraps und Shoes (55). Sie werden beim Kauf gebunden, kaufe sie also am Handwerker."
+	["The storyline and {npc:254151}'s first quest leave you at Friendly with 2100 to spare. Honored is 3900 more: 20 turn-ins of five ears (100 ears) at 200 each. Friendly opens 32 of {npc:254151}'s patterns, in two colours, Cloudy and Azure: Blacksmithing Skyforged Wristguards and Chain (skill 50, 9s 50c), Gauntlets and Greaves (55, 11s); Leatherworking Gustwoven and Windraveled bracers and belts (50) and gloves and boots (55); Tailoring Stormsewn Cuffs and Cord (50), Handwraps and Shoes (55). They bind when you buy them, so buy them on the crafter."] = "",
 	["five ears per turn-in"] = "fünf Ohren pro Abgabe",
 	-- {quest:93459} More Al'Aketh Ears · {npc:254151} Vayn Moongaze
-	["{quest:93459}: 1000 reputation, handed in from {npc:254151}'s window"] = "{quest:93459}: 1000 Ruf, über das Fenster von {npc:254151} abgegeben",
+	-- was: ["{quest:93459}: 1000 reputation, handed in from {npc:254151}'s window"] = "{quest:93459}: 1000 Ruf, über das Fenster von {npc:254151} abgegeben"
+	["{quest:93459}: 200 reputation, handed in from {npc:254151}'s window"] = "",
 	-- {npc:254151} Vayn Moongaze
 	["{npc:254151}'s patterns"] = "Die Muster von {npc:254151}",
 
 	-- Step 14: Honored to Revered
 	["Honored to Revered"] = "Wohlwollend bis Respektvoll",
-	["Honored opens the chest and leg patterns (skill 60, 12s 50c): Skyforged chainmail and legguards, Gustwoven harness and trousers, Windraveled jerkin and pants, Stormsewn vest and leggings. Revered is 12000 more: 12 turn-ins (60 ears, about 160 cultist kills at the Shrine) up to level 18, 60 turn-ins (300 ears) from level 22."] = "Wohlwollend öffnet die Brust- und Beinmuster (Fertigkeit 60, 12s 50c): Skyforged-Kettenhemd und -Beinschutz, Gustwoven-Harness und -Hose, Windraveled-Jerkin und -Hose, Stormsewn-Weste und -Leggings. Respektvoll ist 12000 mehr: 12 Abgaben (60 Ohren, etwa 160 Kultisten-Kills am Schrein) bis Stufe 18, 60 Abgaben (300 Ohren) ab Stufe 22.",
+	["Honored opens the chest and leg patterns (skill 60, 12s 50c): Skyforged chainmail and legguards, Gustwoven harness and trousers, Windraveled jerkin and pants, Stormsewn vest and leggings. Revered is 12000 more: 60 turn-ins (300 ears, about 800 cultist kills at the Shrine) at 200 each."] = "",
 
 	-- Step 15: Revered to Exalted
 	["Revered to Exalted"] = "Respektvoll bis Ehrfürchtig",
 	-- {item:280347} Shadowgale Squirrel
-	["Revered opens the {item:280347}, a companion pet, for 50s. Exalted is 21000 more: 21 turn-ins (105 ears, about 280 kills) up to level 18, 105 turn-ins (525 ears) from level 22."] = "Respektvoll öffnet den {item:280347}, ein Begleiter-Haustier, für 50s. Ehrfürchtig ist 21000 mehr: 21 Abgaben (105 Ohren, etwa 280 Kills) bis Stufe 18, 105 Abgaben (525 Ohren) ab Stufe 22.",
+	["Revered opens the {item:280347}, a companion pet, for 50s. Exalted is 21000 more: 105 turn-ins (525 ears, about 1400 kills) at 200 each."] = "",
 	-- {item:280347} Shadowgale Squirrel
 	["{item:280347}, 50s"] = "{item:280347}, 50s",
 
@@ -110,5 +112,11 @@ return {
 	["Exalted opens the {item:280363}, green cloth shoulders for level 15, for 8s 16c."] = "Ehrfürchtig öffnet die {item:280363}, grüne Stoffschultern für Stufe 15, für 8s 16c.",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
+	-- ["Back to {npc:254151} inside the den. Ten ears for 1000 reputation and a green piece: leather gloves, cloth pants or mail boots. {npc:254151} then takes ears five at a time, for 1000 each, as often as you like, up to level 18; in Classic the pay drops from level 19 and is 200 from level 22. The Legacy perk Diplomat adds up to 10% to every gain."] = "Zurück zu {npc:254151} im Bau. Zehn Ohren für 1000 Ruf und ein grünes Teil: Lederhandschuhe, Stoffhose oder Kettenstiefel. {npc:254151} nimmt danach Ohren zu je fünf, für je 1000, beliebig oft, bis Stufe 18; in Classic sinkt die Bezahlung ab Stufe 19 und beträgt ab Stufe 22 noch 200. Der Vermächtnis-Vorteil „Diplomat“ fügt jedem Gewinn bis zu 10% hinzu.",
+	-- ["Honored opens the chest and leg patterns (skill 60, 12s 50c): Skyforged chainmail and legguards, Gustwoven harness and trousers, Windraveled jerkin and pants, Stormsewn vest and leggings. Revered is 12000 more: 12 turn-ins (60 ears, about 160 cultist kills at the Shrine) up to level 18, 60 turn-ins (300 ears) from level 22."] = "Wohlwollend öffnet die Brust- und Beinmuster (Fertigkeit 60, 12s 50c): Skyforged-Kettenhemd und -Beinschutz, Gustwoven-Harness und -Hose, Windraveled-Jerkin und -Hose, Stormsewn-Weste und -Leggings. Respektvoll ist 12000 mehr: 12 Abgaben (60 Ohren, etwa 160 Kultisten-Kills am Schrein) bis Stufe 18, 60 Abgaben (300 Ohren) ab Stufe 22.",
+	-- ["Revered opens the {item:280347}, a companion pet, for 50s. Exalted is 21000 more: 21 turn-ins (105 ears, about 280 kills) up to level 18, 105 turn-ins (525 ears) from level 22."] = "Respektvoll öffnet den {item:280347}, ein Begleiter-Haustier, für 50s. Ehrfürchtig ist 21000 mehr: 21 Abgaben (105 Ohren, etwa 280 Kills) bis Stufe 18, 105 Abgaben (525 Ohren) ab Stufe 22.",
+	-- ["The storyline and {npc:254151}'s first quest leave you at Friendly with 2100 to spare. Honored is 3900 more: four turn-ins of five ears up to level 18, twenty from level 22. Friendly opens 32 of {npc:254151}'s patterns, in two colours, Cloudy and Azure: Blacksmithing Skyforged Wristguards and Chain (skill 50, 9s 50c), Gauntlets and Greaves (55, 11s); Leatherworking Gustwoven and Windraveled bracers and belts (50) and gloves and boots (55); Tailoring Stormsewn Cuffs and Cord (50), Handwraps and Shoes (55). They bind when you buy them, so buy them on the crafter."] = "Die Geschichte und die erste Quest von {npc:254151} lassen dich bei Freundlich mit 2100 Reserve zurück. Wohlwollend ist 3900 mehr: vier Abgaben zu je fünf Ohren bis Stufe 18, zwanzig ab Stufe 22. Freundlich öffnet 32 der Muster von {npc:254151}, in zwei Farben, Cloudy und Azure: Schmiedekunst Skyforged Wristguards und Chain (Fertigkeit 50, 9s 50c), Gauntlets und Greaves (55, 11s); Lederverarbeitung Gustwoven- und Windraveled-Armschienen und -Gürtel (50) sowie Handschuhe und Stiefel (55); Schneiderei Stormsewn Cuffs und Cord (50), Handwraps und Shoes (55). Sie werden beim Kauf gebunden, kaufe sie also am Handwerker.",
 	-- ["{quest:93459}: 1000 reputation"] = "{quest:93459}: 1000 Ruf",
+	-- ["{quest:93459}: 1000 reputation, handed in from {npc:254151}'s window"] = "{quest:93459}: 1000 Ruf, über das Fenster von {npc:254151} abgegeben",
+	-- ["{zone:2521}'s hidden druids: five cultist ears pay 1000 reputation, best done before you outlevel the isle."] = "Die versteckten Druiden von {zone:2521}: fünf Ohren von Kultisten zahlen 1000 Ruf, am besten erledigt, bevor du der Insel entwächst.",
 }

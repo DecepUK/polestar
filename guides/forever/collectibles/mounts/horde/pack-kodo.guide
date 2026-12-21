@@ -23,7 +23,7 @@ step Durotar Supply and Logistics
   goto 49.5,29.0 "Durotar Supply and Logistics camp"
   rep "Durotar Supply and Logistics" Exalted
 
-step Pack Kodo
+step Reins of the Pack Kodo
   tip The reins need level 60 and Journeyman Riding to ride (Forever client); you can buy them earlier.
   vendor 256400 "Okamache" @49.6,28.8
   buy 262766 "Reins of the Pack Kodo" npc 256400 -- 6,000 Merchant's Favor

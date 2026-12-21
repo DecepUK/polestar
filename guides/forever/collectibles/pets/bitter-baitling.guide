@@ -50,6 +50,6 @@ step Back to Riggle
   collect 274026 "Extravagant Extravaganza Coin" @27.4,76.9 -- The winner's coin, from Riggle
 
 step Jang
+  when !knows 1299341
   tip Jang, Riggle's apprentice, stands beside him on the Booty Bay docks and trades the Bitter Baitling for the coin.
-  vendor 15078                        -- Jang
   buy 276275 "Bitter Baitling" npc 15078 -- 1 Extravagant Extravaganza Coin

@@ -71,7 +71,9 @@ fn a_far_targets_measure_leaves_the_places_dearer_than_the_players_walk_at_a_flo
 	.into_iter()
 	.next()
 	.unwrap_or(Value::Null);
-	for (name, left) in [("rcm", 3), ("barrens", 6)] {
+	// Walking around the mesa palisade raises the player's bound. Two more
+	// places now cost less than that walk and must be priced in full.
+	for (name, left) in [("rcm", 3), ("barrens", 4)] {
 		let r = &out[name];
 		let wrong = r["wrong"].as_array().map(|a| a.len()).unwrap_or(0);
 		assert_eq!(wrong, 0, "{name}: every price as without the ceiling, every floor between the bound and the walk: {r}");

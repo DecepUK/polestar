@@ -7,6 +7,8 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const { deflate } = require('./deflate');
+const { decodeTGA } = require('../lib/tga');
+const { decodeBlp } = require('../lib/planner/art/blp');
 
 const H = { LEFT: 0, CENTER: 0.5, RIGHT: 1, TOPLEFT: 0, TOP: 0.5, TOPRIGHT: 1, BOTTOMLEFT: 0, BOTTOM: 0.5, BOTTOMRIGHT: 1 };
 const V = { TOP: 0, CENTER: 0.5, BOTTOM: 1, TOPLEFT: 0, LEFT: 0.5, TOPRIGHT: 0, RIGHT: 0.5, BOTTOMLEFT: 1, BOTTOMRIGHT: 1 };
@@ -19,18 +21,13 @@ const isRegion = (o) => o.kind === 'Texture' || o.kind === 'FontString' || o.kin
 // Textures
 
 function readTGA(file) {
-	const b = fs.readFileSync(file);
-	const w = b.readUInt16LE(12), h = b.readUInt16LE(14);
-	const topLeft = (b[17] & 0x20) !== 0;
-	const px = Buffer.alloc(w * h * 4);
-	for (let y = 0; y < h; y++) {
-		const sy = topLeft ? y : h - 1 - y;
-		for (let x = 0; x < w; x++) {
-			const s = 18 + (sy * w + x) * 4, d = (y * w + x) * 4;
-			px[d] = b[s + 2]; px[d + 1] = b[s + 1]; px[d + 2] = b[s]; px[d + 3] = b[s + 3];
-		}
-	}
-	return { w, h, px };
+	const t = decodeTGA(fs.readFileSync(file));
+	return { w: t.width, h: t.height, px: t.rgba };
+}
+
+function readBLP(file) {
+	const b = decodeBlp(fs.readFileSync(file), { levels: 1 });
+	return { w: b.width, h: b.height, px: Buffer.from(b.mips[0].rgba) };
 }
 
 const CRC = (() => {
@@ -78,16 +75,18 @@ class TextureCache {
 	load(name) {
 		if (!this.src.has(name)) {
 			const fid = /^fid:(\d+)$/.exec(name);
-			// "Nav/<name>", "Map/<name>": Polestar's Media/Nav textures (pins,
-			// glow, arrow) and Media/Map ones (medallions, map glyphs).
-			const sub = /^(Nav|Map)\/([\w-]+)$/.exec(name);
+			// "Nav/<name>", "Map/<name>", "Zones/<name>": Polestar's Media/Nav
+			// textures (pins, glow, arrow), Media/Map (medallions, map glyphs),
+			// and Media/Zones (painted BLP2 zone headers).
+			const sub = /^(Nav|Map|Zones)\/([\w-]+)$/.exec(name);
 			// "addon:<Folder>/<path>": another addon's texture (a skin addon's
 			// Media, docs/SKINS-API.md), under the addon folder beside Polestar's.
 			const other = /^addon:([\w-]+)\/(.+)$/.exec(name);
+			const isZone = sub && sub[1] === 'Zones';
 			const file = fid ? (this.clientArt ? path.join(this.clientArt, `${fid[1]}.tga`) : null)
 				: other ? path.join(this.dir, '..', '..', '..', other[1], other[2] + '.tga')
-				: sub ? path.join(this.dir, '..', sub[1], sub[2] + '.tga') : path.join(this.dir, name + '.tga');
-			this.src.set(name, file && fs.existsSync(file) ? readTGA(file) : null);
+				: sub ? path.join(this.dir, '..', sub[1], sub[2] + (isZone ? '.blp' : '.tga')) : path.join(this.dir, name + '.tga');
+			this.src.set(name, file && fs.existsSync(file) ? (isZone ? readBLP(file) : readTGA(file)) : null);
 		}
 		return this.src.get(name);
 	}
@@ -329,7 +328,7 @@ function textureName(p) {
 	if (typeof p === 'number' || /^\d+$/.test(String(p))) return `fid:${p}`;
 	const m = /Polestar\\Media\\UI\\([\w-]+)$/.exec(p);
 	if (m) return m[1];
-	const sub = /Polestar\\Media\\(Nav|Map)\\([\w-]+)$/.exec(p);
+	const sub = /Polestar\\Media\\(Nav|Map|Zones)\\([\w-]+)$/.exec(p);
 	if (sub) return `${sub[1]}/${sub[2]}`;
 	// Another addon's own texture (a skin addon's, docs/SKINS-API.md):
 	// "Interface\AddOns\<Folder>\<path>" -> "addon:<Folder>/<path>".
@@ -859,4 +858,4 @@ ${groups.join('\n')}
 `;
 }
 
-module.exports = { svg, compose, TextureCache, readTGA, png, wrap, measure, resolve };
+module.exports = { svg, compose, TextureCache, readTGA, readBLP, png, wrap, measure, resolve };

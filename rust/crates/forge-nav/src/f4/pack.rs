@@ -551,6 +551,7 @@ fn fnv(b: &[u8], p: usize, n: usize) -> u32 {
 	h
 }
 
+#[derive(Default)]
 struct Motion {
 	np: usize,
 	ov_owner: Vec<u32>,
@@ -1228,16 +1229,14 @@ impl Cluster {
 	pub fn bytes(&self) -> usize {
 		let rows = self.i_ordinal.len();
 		let in_keys = if rows == 0 { 0 } else { (rows * 8 / 7).next_power_of_two() * (16 + 1) };
-		std::mem::size_of::<Cluster>()
-			+ in_keys
-			+ heap!(self; val, moves, z, cls, first_floor, at_cell, link_off, link_val, owner, over_kind, spec_idx, spec_x, spec_y, spec_z, spec_col, spec_layer, over_idx, ov_column, ov_layer, ov_to_column, ov_to_layer, path_off, pv_col, pv_layer, pv_z, a_hash, i_dx, i_dy, i_ordinal, i_hash, a_from, a_to, a_dx, a_dy, a_kind, a_yards, a_cost, a_path, out_off, out_idx, in_off, in_idx)
+		let arrays = heap!(self; val, moves, z, cls, first_floor, at_cell, link_off, link_val, owner, over_kind, spec_idx, spec_x, spec_y, spec_z, spec_col, spec_layer, over_idx, ov_column, ov_layer, ov_to_column, ov_to_layer, path_off, pv_col, pv_layer, pv_z, a_hash, i_dx, i_dy, i_ordinal, i_hash, a_from, a_to, a_dx, a_dy, a_kind, a_yards, a_cost, a_path, out_off, out_idx, in_off, in_idx);
+		std::mem::size_of::<Cluster>() + in_keys + arrays
 	}
 }
 
 pub type ReadField<'a> = dyn FnMut(&str, u32) -> R<Option<Vec<u8>>> + 'a;
 
-/// PathGrid.lua decodeGrid + Motion.Bind + filterMotionMoves for cluster k. None when the cluster has no grid.
-pub fn decode_cluster(meta: &Meta, k: u32, read: &mut ReadField) -> R<Option<Cluster>> {
+fn decode_layers(meta: &Meta, k: u32, read: &mut ReadField) -> R<Option<Dec>> {
 	let c = meta.c as usize;
 	let step = meta.zstep;
 	let Some(s) = read("grid", k)? else { return Ok(None) };
@@ -1310,6 +1309,20 @@ pub fn decode_cluster(meta: &Meta, k: u32, read: &mut ReadField) -> R<Option<Clu
 	d.cls.truncate(n0);
 	d.at.resize(n0, -1);
 	d.z.resize(n0, f64::NAN);
+	Ok(Some(d))
+}
+
+/// Read the ordinary surfaces the in-game walker sees, without refined motion ports.
+pub(crate) fn decode_surface_grid(meta: &Meta, k: u32, read: &mut ReadField) -> R<Option<Cluster>> {
+	let Some(d) = decode_layers(meta, k, read)? else { return Ok(None) };
+	let n0 = d.val.len();
+	Ok(Some(bind(meta, k, d, n0, Motion::default())?))
+}
+
+/// PathGrid.lua decodeGrid + Motion.Bind + filterMotionMoves for cluster k. None when the cluster has no grid.
+pub fn decode_cluster(meta: &Meta, k: u32, read: &mut ReadField) -> R<Option<Cluster>> {
+	let Some(d) = decode_layers(meta, k, read)? else { return Ok(None) };
+	let n0 = d.val.len();
 	let motion = read("motion", k)?;
 	let mo = decode_motion(motion.as_deref())?;
 	let mut c = bind(meta, k, d, n0, mo)?;

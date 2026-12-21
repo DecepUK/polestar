@@ -4,11 +4,14 @@
 --
 --   Order.Sort(rows, rule, pin, last, dist) -> rows   -- rule "balanced" | "near" | "xp"
 --   Order.Why(rows, rule) -> { { key, n? }, ... }      -- the 1-3 strongest reasons for rows[1]
+--   Order.Stops(rows, dist) -> rows, stops             -- quests done at one place, one stop (#5078)
 --   Order.Effort(lines, ready) -> seconds              -- the work left in a quest
 --
--- A row: { quest, ready, xp, effort, travel, place, hard, started, open, mobs,
--- ender } (Free.lua's questRow): travel the walking planner's seconds to its
--- next place; open the places of its open objectives; mobs a set of the mobs
+-- A row: { quest, ready, gain, effort, travel, place, later, started,
+-- otherContinent, open, mobs, ender } (Free.lua's questRow): gain what the quest pays (its
+-- XP; at the level cap, what its rewards are worth, Order.REWARDS); travel
+-- the walking planner's seconds to its next place; later a group's quest that may not come first
+-- now; open the places of its open objectives; mobs a set of the mobs
 -- its open objectives are had from ("n<id>"); ender the hand-in NPC's key while
 -- it is ready. dist(a, b) -> the straight line's seconds between two places
 -- (ns.DirectTravelCost), CROSS across continents, nil when either is unplaced.
@@ -37,10 +40,6 @@ Order.EFFORT = {
 	start = 15,
 	ready = 6,
 }
-
--- Nearest first: the walk, less NEAR.bonus seconds for each other quest's
--- place within NEAR.yards (at most NEAR.max) and NEAR.ready for a hand-in.
-Order.NEAR = { yards = 150, bonus = 10, max = 3, ready = 6 }
 
 -- The hold: the last plan's first quest stays first while the best beats it
 -- by less than this (nearest: within share times its score plus seconds;
@@ -86,6 +85,32 @@ Order.BALANCED = {
 	-- (the way back for the ones left).
 	here = 45,
 	leave = 4,
+	-- The trip back (#b41c680e: from Freewind Post, A New Ore Sample's
+	-- hand-in a flight away at Camp Taurajo came before Steelsnap and the
+	-- agave in Thousand Needles, and the way back after it): while open
+	-- quests remain within `area` seconds of the player, a stop further than
+	-- `here` from each of them also costs the way from it back to the nearest
+	-- of them, times `back` (a second of it counted as `walk` seconds of
+	-- work). With nothing left in the area the far stops come in their own
+	-- order, the lookahead pairing those on one trip. Replayed (balreplay,
+	-- levels 1-60): 15,389 → 15,412 XP an hour on the tuning half, 15,467 →
+	-- 15,460 on the test half; Fitz's log 1,242 → 1,095 s of travel.
+	area = 150,
+	back = 0.4,
+}
+
+-- At the level cap XP is worth nothing, so a quest's gain is what its
+-- rewards are worth there, in copper (Free.lua's rewardValue): `base` for
+-- any quest done, so with nothing else between them the time decides; its
+-- money; `rep` copper a point of reputation with a faction not Exalted yet;
+-- `upgrade` for a gear upgrade among its rewards (the best choice, or a
+-- fixed reward), else what the best choice and the fixed rewards sell for.
+-- Money or reputation the data does not know counts the median of the
+-- quests that know it, so a gap neither wins nor sinks a quest.
+Order.REWARDS = {
+	base = 5000,
+	rep = 20,
+	upgrade = 50000,
 }
 
 -- The seconds of work left in a quest at the player's `level`: per count left
@@ -106,9 +131,13 @@ function Order.Effort(lines, ready, level)
 	return s
 end
 
-local function tierOf(r)
-	if not r.place or not r.travel or r.travel >= CROSS then return 2 end
-	return r.hard and 1 or 0
+local function tierOf(r, rule)
+	if rule == "near" then
+		return (r.place and r.travel) and 0 or 1
+	end
+	if r.later then return 2 end
+	if not r.place or not r.travel or r.otherContinent or r.travel >= CROSS then return 1 end
+	return 0
 end
 
 local function before(a, b)
@@ -140,7 +169,7 @@ local function balanced(rows, dist)
 	local B = Order.BALANCED
 	local xps = {}
 	for _, r in ipairs(rows) do
-		if r.xp and r.xp > 0 then xps[#xps + 1] = r.xp end
+		if r.gain and r.gain > 0 then xps[#xps + 1] = r.gain end
 	end
 	sort(xps)
 	local fill = #xps > 0 and xps[floor((#xps + 1) / 2)] or B.xp
@@ -153,7 +182,7 @@ local function balanced(rows, dist)
 				s = { n = 0, xp = 0, row = r }
 				stops[r.ender] = s
 			end
-			s.n, s.xp = s.n + 1, s.xp + (r.xp or fill)
+			s.n, s.xp = s.n + 1, s.xp + (r.gain or fill)
 			if r.travel and (not s.row.travel or r.travel < s.row.travel) then s.row = r end
 		end
 	end
@@ -162,7 +191,7 @@ local function balanced(rows, dist)
 		if not o.ready and o.travel and o.travel <= B.here then here = here + 1 end
 	end
 	for _, r in ipairs(rows) do
-		local b = { gain = r.xp or fill, work = r.effort or 0, share = 0, way = false, stop = 1, leave = 0 }
+		local b = { gain = r.gain or fill, work = r.effort or 0, share = 0, way = false, stop = 1, leave = 0 }
 		r.bal = b
 		if r.ready then
 			local s = r.ender and stops[r.ender]
@@ -192,6 +221,21 @@ local function balanced(rows, dist)
 		local t = r.travel
 		local others = here - ((not r.ready and t and t <= B.here) and 1 or 0)
 		if t and t > B.here and others > 0 then b.leave = t * B.leave end
+		if t and t > B.here and r.place and B.back > 0 then
+			local ret
+			for _, o in ipairs(rows) do
+				if o ~= r and not o.ready and o.place and o.travel and o.travel <= B.area then
+					local d = dist(r.place, o.place) or CROSS
+					-- One near the stop is done from there, no way back for it.
+					if d <= B.here then
+						ret = nil
+						break
+					end
+					if not ret or d < ret then ret = d end
+				end
+			end
+			if ret then b.leave = max(b.leave, ret * B.walk * B.back) end
+		end
 	end
 end
 
@@ -226,29 +270,23 @@ local function lookahead(rows, dist)
 	end
 end
 
--- The quests in the order Free mode takes them. Every order: tiers first (at
--- your level here; then 3+ levels above or a group's; then another continent
--- or nowhere placed). Nearest: the walk less a little for each other quest's
--- place nearby and for a hand-in; after the first, each next one nearest the
--- last one's place. Most XP a minute: XP over the walk and the work left.
--- Balanced: Order.BALANCED's score; after the first, each next one scored
--- from the last one's place. A pinned quest first; the first of the last plan
--- stays first unless another beats it clearly (`last`).
+-- The quests in the order Free mode takes them. Balanced and Most XP: tiers
+-- first (placed quests on this continent; then another continent or nowhere
+-- placed; then a group's quest that may not come first now, `later`, when the
+-- player opted into Only first in a group). Nearest: always strictly by nearest
+-- travel time (placed quests before unplaced; no group or continent tiers);
+-- after the first, each next one nearest the last one's place. Most XP a
+-- minute: XP over the walk and the work left. Balanced: Order.BALANCED's score;
+-- after the first, each next one scored from the last one's place. A pinned
+-- quest first; the first of the last plan stays first unless another beats it
+-- clearly (`last`).
 function Order.Sort(rows, rule, pin, last, dist)
-	local N = Order.NEAR
 	if rule == "balanced" then balanced(rows, dist) end
 	local minTravel = {}
 	for _, r in ipairs(rows) do
-		r.tier = tierOf(r)
-		local near = 0
-		for _, o in ipairs(rows) do
-			if o ~= r and r.place and o.place then
-				local d = dist(r.place, o.place)
-				if d and d * RUN <= N.yards then near = near + 1 end
-			end
-		end
+		r.tier = tierOf(r, rule)
 		local t = r.travel or CROSS
-		r.rate = (r.xp or 0) * 60 / max(1, t + (r.effort or 0))
+		r.rate = (r.gain or 0) * 60 / max(1, t + (r.effort or 0))
 		if rule == "xp" then
 			-- Higher rate first: a score as low as the rate is high.
 			r.score = -r.rate
@@ -256,7 +294,7 @@ function Order.Sort(rows, rule, pin, last, dist)
 			r.bal.rate = rateOf(r, t, true)
 			r.score = -r.bal.rate
 		else
-			r.score = max(1, t - min(near, N.max) * N.bonus - (r.ready and N.ready or 0))
+			r.score = max(0, t)
 		end
 		if not minTravel[r.tier] or t < minTravel[r.tier] then minTravel[r.tier] = t end
 	end
@@ -298,7 +336,8 @@ function Order.Sort(rows, rule, pin, last, dist)
 				local v = d
 				if rule == "balanced" then v = -rateOf(r, d) end
 				local b = left[bi]
-				if not bi or r.tier < b.tier or (r.tier == b.tier and (v < bv or (v == bv and r.quest < b.quest))) then
+				local rt, bt = r.travel or CROSS, b and (b.travel or CROSS) or CROSS
+				if not bi or r.tier < b.tier or (r.tier == b.tier and (v < bv or (v == bv and (rt < bt or (rt == bt and r.quest < b.quest))))) then
 					bi, bv = i, v
 				end
 			end
@@ -318,11 +357,48 @@ function Order.Sort(rows, rule, pin, last, dist)
 	return rows
 end
 
+-- Quests on the same mobs, or whose open objectives lie within STOP.yards of
+-- one another, are one stop (#5078: Test of Endurance's Grenka and Stop the
+-- Screeching's harpies at Roguefeather Den): done together, the arrow never
+-- flips between them. Of the sorted rows, each still open one gathers the
+-- open ones after it in its tier that share its place both ways (its next
+-- place near one of theirs and theirs near its), never a finished quest
+-- (its hand-in is a stop of its own) nor a group's quest waiting for one;
+-- the stop takes the first's place in the order. -> rows (the stops' quests
+-- in order), stops ({ { row, ... }, ... } in order, one row for a lone quest).
+Order.STOP = { yards = 120 }
+
+function Order.Stops(rows, dist)
+	local Y = Order.STOP.yards
+	local function open(r) return not r.ready and not r.later and r.place ~= nil end
+	local used, stops, out = {}, {}, {}
+	for i, r in ipairs(rows) do
+		if not used[i] then
+			used[i] = true
+			local stop = { r }
+			if open(r) then
+				for j = i + 1, #rows do
+					local o = rows[j]
+					if not used[j] and open(o) and o.tier == r.tier and o.group == r.group and shares(r, o, Y, dist) and shares(o, r, Y, dist) then
+						used[j] = true
+						stop[#stop + 1] = o
+					end
+				end
+			end
+			stops[#stops + 1] = stop
+			for _, x in ipairs(stop) do out[#out + 1] = x end
+		end
+	end
+	return out, stops
+end
+
 -- The 1-3 strongest reasons the first row is first, strongest first: { key,
 -- n? } with key "pinned" | "stop" (n finished quests at one NPC) | "ready" (a
 -- finished quest) | "shared" (n of your quests at this stop) | "way" (a
 -- hand-in on the way) | "started" | "nearest" | "xp" (most XP for the trip:
--- the order's own rate, Balanced's with its weights) | "held" (kept while you
+-- the order's own rate, Balanced's with its weights) | "party" (a group's
+-- quest in its place because a party member has it too, `party`) | "later"
+-- (a group's quest that waits for one, `later`) | "held" (kept while you
 -- walk).
 function Order.Why(rows, rule, pin)
 	local r = rows[1]
@@ -330,6 +406,11 @@ function Order.Why(rows, rule, pin)
 	if pin and r.quest == pin then return { { key = "pinned" } } end
 	local list = {}
 	local function add(key, strength, n) list[#list + 1] = { key = key, s = strength, n = n } end
+	-- A group's quest: what lifted it out of the last tier, or that it waits there.
+	if rule ~= "near" then
+		if r.party then add("party", 2) end
+		if r.later then add("later", 2) end
+	end
 	local B = Order.BALANCED
 	local b = rule == "balanced" and r.bal or nil
 	if b then

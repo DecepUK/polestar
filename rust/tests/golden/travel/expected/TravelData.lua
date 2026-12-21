@@ -222,8 +222,8 @@ N.RegisterTravelData({
 	},
 	-- bind location names (as GetBindLocation reports them), AreaTable area (WoW Forever client build 1.60.1.70450), innkeeper NPC, position
 	inns = {
-		{area=87,c=0,f="e",map=1429,names={"Goldshire"},npc=295,wx=-9462.6,wy=15.2,x=43.8,y=65.8},
-		{area=362,c=1,f="e",map=1411,names={"Razor Hill"},npc=6928,wx=341.9,wy=-4685.6,x=51.5,y=41.6},
+		{area=87,c=0,f="e",faction=1,map=1429,names={"Goldshire"},npc=295,wx=-9462.6,wy=15.2,x=43.8,y=65.8},
+		{area=362,c=1,f="e",faction=2,map=1411,names={"Razor Hill"},npc=6928,wx=341.9,wy=-4685.6,x=51.5,y=41.6},
 	},
 })
 

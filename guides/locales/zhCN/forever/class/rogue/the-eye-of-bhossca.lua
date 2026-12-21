@@ -10,12 +10,20 @@ return {
 	-- {item:277246} Ruby-Adorned Blade · {area:796} Scarlet Monastery · {quest:78307} The Horn of Xelthos
 	["The {item:277246}, C's payment for a solo job in the {area:796}, after {quest:78307}."] = "{item:277246}，C为{area:796}的一次单人工作支付的报酬，在{quest:78307}之后。",
 
-	-- Step 1: C's dead drop
+	-- Step 1: Prerequisite: The Horn of Xelthos
+	-- {quest:78307} The Horn of Xelthos
+	["Prerequisite: {quest:78307}"] = "前置任务：“{quest:78307}”",
+	-- {quest:78307} The Horn of Xelthos · {object:410369} Dead Drop · {area:204} Pyrewood Village
+	["C's second job only unlocks after you finish {quest:78307} and hand in its payment at the {object:410369} near {area:204}. Open the \"{quest:78307}\" class guide first."] = "完成“{quest:78307}”并在{area:204}附近的{object:410369}交还报酬任务后，才能接到“C”的第二份委托。请先打开“{quest:78307}”职业指南。",
+	-- {quest:78307} The Horn of Xelthos
+	["Finish {quest:78307} first"] = "先完成“{quest:78307}”",
+
+	-- Step 2: C's dead drop
 	["C's dead drop"] = "C的秘密投递点",
 	-- {quest:78307} The Horn of Xelthos · {object:410369} Dead Drop · {area:204} Pyrewood Village · {area:236} Shadowfang Keep
 	["C's next job comes by letter: once you are level 30 and have done the horn job ({quest:78307}, its payment from this {object:410369} handed in), visit any capital city and C's letter arrives in the mailbox; only then does the {object:410369} near {area:204}, in southern Silverpine just south of {area:236}, offer it. The quest data lists a minimum of 25, but players get the letter, and the job, at 30."] = "C的下一份工作通过信件送来：当你达到30级并完成了号角的工作（{quest:78307}，以及从这个{object:410369}领取的报酬已交还），去任意主城，C的信就会寄到邮箱；只有那时，{area:204}附近的{object:410369}（在银松森林南部、{area:236}以南）才会提供这份工作。任务数据中写的最低等级是25，但玩家在30级才收到信和工作。",
 
-	-- Step 2: The Scarlet Monastery
+	-- Step 3: The Scarlet Monastery
 	-- {area:796} Scarlet Monastery
 	["The {area:796}"] = "{area:796}",
 	-- {zone:1420} Tirisfal Glades · {item:210955} Scarlet Initiate's Uniform · {object:412147} Supply Locker (no name in this language: may be words) · {spell:921} Pick Pocket · {npc:4293} Scarlet Scryer · {item:210963} Scryer's Key · {object:412759} Personal Letterbox (no name in this language: may be words) · {item:210967} Confidential Message · {item:210968} Reliquary Key
@@ -23,7 +31,7 @@ return {
 	["Solo route: Graveyard key, Library letter, Graveyard benches and coffer, then Library reliquary for the eye. Read the letter before the bench puzzle; check the disguise each time you change wings."] = "单人路线：墓地偷钥匙→图书馆取信→墓地长椅机关与石棺→图书馆遗物匣取眼睛。先读信再做长椅机关，每次切换区域后检查伪装。",
 	["the locked reliquary in the Library"] = "图书馆里上锁的圣物匣",
 
-	-- Step 3: Back to the dead drop
+	-- Step 4: Back to the dead drop
 	["Back to the dead drop"] = "回到秘密投递点",
 	-- {object:410369} Dead Drop
 	["The {object:410369} near Pyrewood takes the eye. C's payment letter comes by mail, to a capital mailbox on the next planned city visit, before the reward quest here. The payment may not be available immediately; do not repeat the infiltration just because the reward has not appeared."] = "把眼睛交到焚木村附近的 {object:410369}。C 的报酬信会寄到邮箱。下次按路线回主城时先查收来信，再回来接奖励任务。报酬可能要等一会儿才到，暂时没收到就先等候，无需再次潜入。",

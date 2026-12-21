@@ -281,6 +281,102 @@ fn fonts_keep_skin_and_user_choices_with_client_fonts_for_cjk_and_fira_for_russi
 	assert_eq!(en["inter"], INTER, "enUS with Inter picked");
 }
 
+// Turkish has no client: it is shown with the Language setting on another client, whose Latin font has no ğ, ş, ı
+// or İ. With the skin's font left unset the face is Fira Sans, as for Russian; a font the player picked stays.
+#[test]
+fn turkish_shown_on_an_english_client_draws_the_skins_game_face_in_fira_and_keeps_a_picked_font() {
+	const GAME: &str = "Fonts\\FRIZQT__.TTF";
+	const FIRA: &str = "Interface\\AddOns\\Polestar\\Media\\Fonts\\FiraSans-SemiBold.ttf";
+	const INTER: &str = "Interface\\AddOns\\Polestar\\Media\\Fonts\\Inter-SemiBold.ttf";
+	let out = run(r#"
+		local out = {}
+		out.english = (T.FontSpec("title"))
+		Polestar.Names.SetLanguage("trTR")
+		out.default = (T.FontSpec("title"))
+		Polestar.Set("ui.skin", "blizzard")
+		out.blizzard = (T.FontSpec("title"))
+		Polestar.Set("ui.skin", "polestar")
+		Polestar.Set("ui.font", "game")
+		out.game = (T.FontSpec("title"))
+		Polestar.Set("ui.font", "inter")
+		out.inter = (T.FontSpec("title"))
+		emit(out)"#);
+	assert_eq!(out["english"], GAME, "English: the game font");
+	assert_eq!(out["default"], FIRA, "Turkish, the skin's font: Fira Sans");
+	assert_eq!(out["blizzard"], FIRA, "Turkish on a game skin: Fira Sans");
+	assert_eq!(out["game"], GAME, "Turkish with \"the game's\" font picked");
+	assert_eq!(out["inter"], INTER, "Turkish with Inter picked");
+}
+
+// Russian, Korean or Chinese chosen with the Language setting on a client of another language: the client's own
+// game font has no letters for them (an English client's FRIZQT__ has no Cyrillic, Hangul or Chinese), and a font
+// set by its file keeps none of the game's fallback, so the text came out as boxes. Polestar's text then takes the
+// game's font for the shown language, as that language's client does: Russian keeps Fira Sans where the skin picks
+// the face and the game's Cyrillic font where the player picked the game's; Korean and Chinese take the game's
+// Korean, Simplified or Traditional Chinese font, also for a string with a name in that script.
+#[test]
+fn russian_korean_or_chinese_shown_on_another_client_draws_in_the_game_font_for_that_language() {
+	const FIRA: &str = "Interface\\AddOns\\Polestar\\Media\\Fonts\\FiraSans-SemiBold.ttf";
+	const INTER: &str = "Interface\\AddOns\\Polestar\\Media\\Fonts\\Inter-SemiBold.ttf";
+	let shown = |client: &str, language: &str| {
+		run_with(
+			&format!(
+				r#"
+		Polestar.Names.SetLanguage("{language}")
+		local out = {{ language = T.FontLanguage() }}
+		out.default = (T.FontSpec("title"))
+		Polestar.Set("ui.skin", "blizzard")
+		out.blizzard = (T.FontSpec("title"))
+		Polestar.Set("ui.skin", "polestar")
+		Polestar.Set("ui.font", "game")
+		out.game = (T.FontSpec("title"))
+		Polestar.Set("ui.font", "inter")
+		out.inter = (T.FontSpec("title"))
+		Polestar.Set("ui.font", "skin")
+		local fs = W.Text(UIParent, "title", "x")
+		fs:SetText("김민준"); out.hangul = (fs:GetFont())
+		fs:SetText("張偉"); out.han = (fs:GetFont())
+		fs:SetText("Привет"); out.cyrillic = (fs:GetFont())
+		emit(out)"#
+			),
+			&format!("function GetLocale() return \"{client}\" end"),
+		)
+	};
+
+	let ru = shown("enUS", "ruRU");
+	assert_eq!(ru["language"], "ruRU");
+	assert_eq!(ru["default"], FIRA, "Russian on an English client, the skin's font: Fira Sans");
+	assert_eq!(ru["blizzard"], FIRA, "Russian on a game skin: Fira Sans");
+	assert_eq!(ru["game"], "Fonts\\FRIZQT___CYR.TTF", "Russian with the game's font picked: the game's Cyrillic font");
+	assert_eq!(ru["inter"], INTER, "Russian with Inter picked");
+	assert_eq!(ru["cyrillic"], FIRA, "a Russian string");
+	assert_eq!(ru["hangul"], "Fonts\\2002.TTF", "a Korean name in it");
+
+	for (client, language, font) in [
+		("enUS", "koKR", "Fonts\\2002.TTF"),
+		("deDE", "zhCN", "Fonts\\ARKai_T.ttf"),
+		("enUS", "zhTW", "Fonts\\blei00d.TTF"),
+		("ruRU", "koKR", "Fonts\\2002.TTF"),
+		("zhCN", "zhTW", "Fonts\\blei00d.TTF"),
+	] {
+		let out = shown(client, language);
+		let at = format!("{language} on a {client} client");
+		assert_eq!(out["language"], language, "{at}");
+		for key in ["default", "blizzard", "game", "inter"] {
+			assert_eq!(out[key], font, "{at}: {key}");
+		}
+		let script = if language == "koKR" { "hangul" } else { "han" };
+		assert_eq!(out[script], font, "{at}: a string in its script");
+		assert_eq!(out["cyrillic"], font, "{at}: a Cyrillic string, which its font draws too");
+	}
+
+	let own = shown("koKR", "koKR");
+	assert_eq!(own["language"], "koKR");
+	assert_eq!(own["hangul"], own["default"], "Korean on a Korean client: the client's own font, as before");
+	let english = shown("enUS", "enUS");
+	assert_eq!(english["default"], "Fonts\\FRIZQT__.TTF", "English on an English client: the game font, as before");
+}
+
 #[test]
 fn font_application_keeps_size_and_outline_on_failure_and_skips_unchanged_fonts() {
 	let out = run(r#"
@@ -338,8 +434,10 @@ fn ellesmereui_an_optional_scheme_and_follow_toggles_never_a_lock() {
 		Polestar.Set("ui.scheme", "ellesmere")
 		local euiGround = { T.Color("bg") }
 		local euiPal = T.Palette()
+		-- The accent's swatch: Theme > Colour (the page opens on Skin).
 		Polestar.UI.ShowOptions("appearance")
-		local look = Polestar.UI.Options.Controls("appearance")
+		Polestar.UI.Options.Select("theme", "Colour")
+		local look = Polestar.UI.Options.Controls("theme", "Colour")
 		local swatch = look["ui.accent"]
 		local note = swatch.Note:GetText()
 		swatch:Click("LeftButton")
@@ -446,7 +544,8 @@ fn ergobars_follows_its_accent_panel_and_font_through_the_same_contract_as_elles
 		Polestar.Set("ui.matchFont", true)
 		local font = { fs:GetFont() }
 		Polestar.UI.ShowOptions("appearance")
-		local note = Polestar.UI.Options.Controls("appearance")["ui.accent"].Note:GetText()
+		Polestar.UI.Options.Select("theme", "Colour")
+		local note = Polestar.UI.Options.Controls("theme", "Colour")["ui.accent"].Note:GetText()
 		emit({ registered = stub.ergo.registered, provider = T.SkinProvider(), follows = T.IsEllesmere(), before = before,
 			after = after, schemes = schemes, label = label, ground = ground, font = font, note = note })"#,
 		ERGOBARS,
@@ -570,6 +669,10 @@ fn a_face_not_loaded_at_first_paint_draws_its_strings_once_set_again_a_frame_lat
 			fs:SetText("Innkeeper Heather")
 			return fs
 		end
+		-- Already in the world past the login loading screen (behind the loading
+		-- screen, Fonts.ready waits until LOADING_SCREEN_DISABLED; see #6380).
+		stub.fire("LOADING_SCREEN_DISABLED")
+		stub.advance(3.5)
 		-- Aurora: its Inter, through the theme.
 		Polestar.Set("ui.skin", "aurora")
 		local aurora = watch(UIParent:CreateFontString())
@@ -737,9 +840,20 @@ fn every_texture_the_ui_shows_and_every_goal_verb_icon_exists_as_a_valid_tga() {
 	let (paths, card_art) = (list("seen"), list("cardArt"));
 	let paths: Vec<&str> = paths.iter().map(|p| p.as_str()).collect();
 	let prefix = "Interface\\AddOns\\Polestar\\Media\\UI\\";
+	let zones_prefix = "Interface\\AddOns\\Polestar\\Media\\Zones\\";
 	let ours: Vec<&str> = paths.iter().filter_map(|p| p.strip_prefix(prefix)).collect();
-	let others: Vec<&str> = paths.iter().copied().filter(|p| !p.starts_with(prefix)).collect();
+	let zones: Vec<&str> = paths.iter().filter_map(|p| p.strip_prefix(zones_prefix)).collect();
+	let others: Vec<&str> = paths.iter().copied().filter(|p| !p.starts_with(prefix) && !p.starts_with(zones_prefix)).collect();
 	assert_eq!(others, Vec::<&str>::new(), "the UI only uses its own textures");
+	for z in &zones {
+		let file = addons_dir().join("Polestar").join("Media").join("Zones").join(format!("{z}.blp"));
+		assert!(file.exists(), "zone banner {z}.blp exists");
+		let b = std::fs::read(&file).unwrap();
+		assert!(b.len() >= 1172 && &b[..4] == b"BLP2", "{z}: valid BLP2 header");
+		let w = u32::from_le_bytes([b[12], b[13], b[14], b[15]]) as usize;
+		let h = u32::from_le_bytes([b[16], b[17], b[18], b[19]]) as usize;
+		assert!(w > 0 && h > 0 && (w & w.wrapping_sub(1)) == 0 && (h & h.wrapping_sub(1)) == 0, "{z} is {w}x{h}");
+	}
 	assert!(!card_art.is_empty(), "the game looks' picker cards draw the client's art");
 	for p in &card_art {
 		assert!(p.starts_with("Interface\\") && !p.starts_with("Interface\\AddOns\\"), "a picker card draws the client's own files, never another addon's: {p}");
@@ -758,11 +872,39 @@ fn every_texture_the_ui_shows_and_every_goal_verb_icon_exists_as_a_valid_tga() {
 			continue;
 		}
 		let b = std::fs::read(&file).unwrap();
-		let w = u16::from_le_bytes([b[12], b[13]]);
-		let h = u16::from_le_bytes([b[14], b[15]]);
-		assert_eq!(b[2], 2, "{n}: uncompressed true-colour");
+		let w = u16::from_le_bytes([b[12], b[13]]) as usize;
+		let h = u16::from_le_bytes([b[14], b[15]]) as usize;
+		assert!(b[2] == 2 || b[2] == 10, "{n}: true-colour TGA (type 2 or 10), got {}", b[2]);
+		assert_eq!(b[16], 32, "{n}: 32-bit TGA");
 		assert!((w & w.wrapping_sub(1)) == 0 && (h & h.wrapping_sub(1)) == 0, "{n} is {w}x{h}");
-		let opaque = b.iter().skip(18 + 3).step_by(4).filter(|&&x| x > 0).count();
+		let total = w * h;
+		let opaque = if b[2] == 2 {
+			assert_eq!(b.len(), 18 + total * 4, "{n}: uncompressed pixel count");
+			b.iter().skip(18 + 3).step_by(4).filter(|&&x| x > 0).count()
+		} else {
+			let (mut i, mut pix, mut non_zero) = (18usize, 0usize, 0usize);
+			while pix < total {
+				let hdr = b[i];
+				i += 1;
+				let count = (hdr & 0x7f) as usize + 1;
+				if hdr & 0x80 != 0 {
+					if b[i + 3] > 0 {
+						non_zero += count;
+					}
+					i += 4;
+				} else {
+					for k in 0..count {
+						if b[i + k * 4 + 3] > 0 {
+							non_zero += 1;
+						}
+					}
+					i += count * 4;
+				}
+				pix += count;
+			}
+			assert_eq!(pix, total, "{n}: RLE pixel count");
+			non_zero
+		};
 		assert!(opaque > 0, "{n} is empty");
 	}
 	assert_eq!(missing, Vec::<&str>::new());
@@ -1106,12 +1248,12 @@ fn skins_on_forever_the_guide_strip_s_tabs_keep_their_outline_clear_of_the_windo
 				h = host:GetHeight(), clear = b:GetHeight() - host:GetHeight(), inset = x }
 		end
 		local out = { active = art(GF.tabs[1]), rest = art(GF.tabs[2]), strip = GF.parts.strip:GetHeight() }
-		local line = GF.parts.strip.psSkin.kit.stripLine
-		local p, _, rp, x = line:GetPoint(1)
-		out.line = { line:IsShown() and line.texture, p, rp, x, line:GetHeight() }
+		local line = GF.parts.strip.psSkin and GF.parts.strip.psSkin.kit and GF.parts.strip.psSkin.kit.stripLine
+		out.line = line ~= nil and line:IsShown() or false
 		uistub.openTabs({ { uistub.elwynn, 3 }, { uistub.tailoring, 2 } }, 2)
 		out.moved = { first = art(GF.tabs[1]).outline, second = art(GF.tabs[2]).outline }
 		-- the Options tabs are not on the window's edge: the tab outline as the client draws it
+		PolestarDB.optionsLayout = "classic"
 		Polestar.UI.ShowOptions("guide")
 		out.options = {}
 		for _, t in ipairs(PolestarOptions.tabButtons) do
@@ -1123,9 +1265,9 @@ fn skins_on_forever_the_guide_strip_s_tabs_keep_their_outline_clear_of_the_windo
 		end }"#,
 	);
 	assert_eq!(out["strip"], 30, "Forever's strip is 30 high");
-	assert_eq!(out["active"], json!({ "lit": false, "outline": "atlas:Options_Tab_Active_Middle", "h": 24, "clear": 6, "inset": 5 }), "the active outline 6 under the edge, 5 in");
-	assert_eq!(out["rest"], json!({ "lit": false, "outline": "atlas:Options_Tab_Middle", "h": 21, "clear": 9, "inset": 5 }), "a resting tab 3 lower");
-	assert_eq!(out["line"], json!(["atlas:Options_HorizontalDivider", "BOTTOMLEFT", "BOTTOMLEFT", 4, 1]), "the Settings divider along the strip's foot");
+	assert_eq!(out["active"], json!({ "lit": false, "outline": "atlas:Options_Tab_Active_Middle", "h": 26, "clear": 4, "inset": 3 }), "the active floating tab outline 4 under the edge, 3 in");
+	assert_eq!(out["rest"], json!({ "lit": false, "outline": "atlas:Options_Tab_Middle", "h": 23, "clear": 7, "inset": 3 }), "a resting floating tab 3 lower");
+	assert_eq!(out["line"], false, "floating tabs rest on the window's own top border without an extra strip rule");
 	assert_eq!(out["moved"], json!({ "first": "atlas:Options_Tab_Middle", "second": "atlas:Options_Tab_Active_Middle" }));
 	let options = out["options"].as_array().unwrap();
 	assert!(options.len() > 1);
@@ -1472,9 +1614,9 @@ fn a_tab_s_close_button_is_the_same_size_in_every_game_look_on_the_middle_of_the
 		end }"#,
 	);
 	let on = |art: bool, glyph: Value| json!({ "button": 14, "onArt": art, "glyph": glyph });
-	let bare = |art: bool| json!({ "button": { "glyph": 1 }, "onArt": art, "glyph": 0 });
-	assert_eq!(out["forever"], json!({ "active": on(true, json!(-3)), "rest": on(true, json!(-4.5)) }), "Forever: a 30 strip, outlines 24 and 21 high");
-	assert_eq!(out["blizzard"], json!({ "active": bare(true), "rest": bare(false) }), "Blizzard: the glyph alone");
+	let bare = |art: bool, glyph: Value| json!({ "button": { "glyph": 1 }, "onArt": art, "glyph": glyph });
+	assert_eq!(out["forever"], json!({ "active": on(true, json!(-2)), "rest": on(true, json!(-3.5)) }), "Forever: a 30 strip, floating outlines 26 and 23 high");
+	assert_eq!(out["blizzard"], json!({ "active": bare(true, json!(-1)), "rest": bare(true, json!(-2.5)) }), "Blizzard: the glyph alone on floating tabs");
 	assert_eq!(out["classic"], json!({ "active": on(true, json!(-2)), "rest": on(true, json!(-3.5)) }), "Classic: a 28 strip, chat tabs 24 and 21 high");
 }
 
@@ -1505,7 +1647,8 @@ fn blizzard_s_tab_close_glyph_stays_shown_after_a_look_that_hid_it_and_dims_with
 // art (no fill under it), its header flat charcoal over the tab strip and the navigator, its parts parted by grey
 // hairlines, its selected row (the active tab, the current goal) flat grey, the navigator's buttons, a tab's close
 // and a heads-up card's close their glyphs alone, nothing under the focus; WoW Forever keeps its black body, its
-// square plates, its bronze rods and its gold-lit goal.
+// square plates, its bronze rods and its gold-lit goal, and in the Transparent style, as every look, neither its
+// ground nor its line.
 #[test]
 fn skins_blizzard_s_guide_window_is_the_damage_meter_apart_from_wow_forever_s() {
 	let out = run_with(
@@ -1550,6 +1693,8 @@ fn skins_blizzard_s_guide_window_is_the_damage_meter_apart_from_wow_forever_s() 
 		local out = { blizzard = look() }
 		Polestar.Set("ui.skin", "forever")
 		out.forever = look()
+		Polestar.Set("ui.style", "transparent")
+		out.foreverClear = { fill = F.psSkin.bg:IsShown(), edge = F.psSkin.kit.edge:IsShown() }
 		emit(out)"#,
 		r#"C_Texture = { GetAtlasInfo = function(name)
 			return { file = "atlas:" .. name, leftTexCoord = 0, rightTexCoord = 1, topTexCoord = 0, bottomTexCoord = 1, width = 110, height = 110 }
@@ -1557,7 +1702,7 @@ fn skins_blizzard_s_guide_window_is_the_damage_meter_apart_from_wow_forever_s() 
 	);
 	assert_eq!(
 		out["blizzard"],
-		json!({ "ground": 7499559, "fill": false, "plate": false, "glyph": 1, "header": false, "bar": "1f1f1f", "lit": "2a2a2a", "tab": "2a2a2a",
+		json!({ "ground": 7499559, "fill": false, "plate": false, "glyph": 1, "header": false, "bar": "1f1f1f", "lit": "2a2a2a", "tab": false,
 			"close": 1, "card": 1, "pct": 90, "separator": "3a3a3a" }),
 		"the meter's window"
 	);
@@ -1567,10 +1712,11 @@ fn skins_blizzard_s_guide_window_is_the_damage_meter_apart_from_wow_forever_s() 
 			"card": "art", "pct": 100, "separator": "ae9d81~" }),
 		"the Settings panel's parts"
 	);
+	assert_eq!(out["foreverClear"], json!({ "fill": false, "edge": false }), "Transparent on: Forever's guide window floats frameless");
 }
 
 #[test]
-fn text_size_scales_every_role_at_once_apart_from_the_window_scale_within_80_to_140_percent() {
+fn text_size_scales_every_role_at_once_apart_from_the_window_scale_within_50_to_150_percent() {
 	let out = run(r#"
 		local fs = UIParent:CreateFontString()
 		T.Font(fs, "title")
@@ -1583,7 +1729,7 @@ fn text_size_scales_every_role_at_once_apart_from_the_window_scale_within_80_to_
 		emit({ grown = bigger / base, spec = spec == bigger, capped = capped / base, scale = Polestar.Get("ui.scale") })"#);
 	assert!((out["grown"].as_f64().unwrap() - 1.2).abs() < 0.05, "a text already drawn grows with the setting: {}", out["grown"]);
 	assert_eq!(out["spec"], true);
-	assert!((out["capped"].as_f64().unwrap() - 1.4).abs() < 0.05, "at most 140%: {}", out["capped"]);
+	assert!((out["capped"].as_f64().unwrap() - 1.5).abs() < 0.05, "at most 150%: {}", out["capped"]);
 	assert_eq!(out["scale"], 1, "the window scale is left alone");
 }
 
@@ -1643,7 +1789,7 @@ fn the_guide_window_s_text_takes_its_own_size_and_the_rest_of_polestar_s_text_th
 	assert_eq!(out["otherKept"], 1, "the rest of Polestar's text is left alone");
 	assert!((out["guideKept"].as_f64().unwrap() - 1.2).abs() < 0.05, "the general size leaves the guide window alone: {}", out["guideKept"]);
 	assert!((out["otherShrunk"].as_f64().unwrap() - 0.8).abs() < 0.05, "the general size still sizes the rest: {}", out["otherShrunk"]);
-	assert!((out["guideCapped"].as_f64().unwrap() - 1.4).abs() < 0.05, "at most 140%: {}", out["guideCapped"]);
+	assert!((out["guideCapped"].as_f64().unwrap() - 1.5).abs() < 0.05, "at most 150%: {}", out["guideCapped"]);
 }
 
 // A migration (Core/Profiles.lua's registry): once per account, over the settings in use and every stored profile,

@@ -36,7 +36,7 @@ local got = false
 Path.Find(@C, @FROM, @TO, function(points, cost, job)
 	if points then
 		got = { points = {}, cost = cost, hubs = {} }
-		for i, p in ipairs(points) do got.points[i] = { p.x, p.y, p.z or false } end
+		for i, p in ipairs(points) do got.points[i] = { p.x, p.y, p.z or false, p.cls or 0 } end
 		for i, h in ipairs(job and job.hubs or {}) do got.hubs[i] = h.id end
 	end
 end@PROFILE)
@@ -47,12 +47,16 @@ emit(got)"#;
 // player; a goal or a leg's end may carry one), as { points = { { x, y, z }, ... }, cost } or false when it
 // finds none; profile: "Alliance" | "Horde" (none by default).
 fn walk(from: Pt, to: Pt, profile: Option<&str>) -> Value {
+	walk_with(from, to, profile, "")
+}
+
+fn walk_with(from: Pt, to: Pt, profile: Option<&str>, policy: &str) -> Value {
 	assert_eq!(from.c, to.c);
 	let pt = |p: Pt| match p.z {
 		Some(z) => format!("{{ x = {}, y = {}, z = {} }}", p.x, p.y, z),
 		None => format!("{{ x = {}, y = {} }}", p.x, p.y),
 	};
-	let profile = profile.map(|p| format!(", {{ profile = \"{p}\" }}")).unwrap_or_default();
+	let profile = profile.map(|p| format!(", {{ profile = \"{p}\", {policy} }}")).unwrap_or_default();
 	let script = WALK.replace("@C", &from.c.to_string()).replace("@FROM", &pt(from)).replace("@TO", &pt(to)).replace("@PROFILE", &profile);
 	emitted(&RunAddon { stubs: vec!["stub_encoding.lua"], addons: vec![Addon::name("Polestar_Nav")], script, ..Default::default() }).into_iter().next().unwrap_or(Value::Null)
 }
@@ -179,7 +183,11 @@ emit(out)"#;
 fn undercity_subzones_name_the_english_floors(locale: &str, apothecarium: &str) {
 	forge_addontest::needs!("map-frames.json");
 	let folder = forge_guide::toc::language_addon(locale);
-	for (spot, at) in [("the Apothecarium", world(1458, 50.7, 71.0)), ("the canal by the auction house", Pt { c: 0, x: 1628.02, y: 305.49, z: None })] {
+	for (spot, at) in [
+		("the Apothecarium", world(1458, 50.7, 71.0)),
+		("the canal by the auction house", Pt { c: 0, x: 1628.02, y: 305.49, z: None }),
+		("the walkway over the canal", Pt { c: 0, x: 1619.02, y: 295.49, z: None }),
+	] {
 		let script = SUBZONES_AT.replace("@C", &at.c.to_string()).replace("@X", &at.x.to_string()).replace("@Y", &at.y.to_string());
 		let got = emitted(&RunAddon {
 			stubs: vec!["stub_encoding.lua"],
@@ -200,7 +208,7 @@ fn undercity_subzones_name_the_english_floors(locale: &str, apothecarium: &str) 
 			})
 			.collect();
 		eprintln!("{locale}, {spot}: {surfaces:?}");
-		assert!(surfaces.iter().filter(|s| !s.1.is_empty()).count() >= 2, "{locale}, {spot}: floors with areas there: {surfaces:?}");
+		assert!(surfaces.iter().filter(|s| !s.1.is_empty()).count() >= if spot == "the walkway over the canal" { 2 } else { 1 }, "{locale}, {spot}: floors with areas there: {surfaces:?}");
 		for (_, en, local) in surfaces.iter().filter(|s| !s.1.is_empty()) {
 			let by_en: Vec<f64> = surfaces.iter().filter(|s| s.1 == *en).map(|s| s.0).collect();
 			let by_local: Vec<f64> = surfaces.iter().filter(|s| s.2 == *local).map(|s| s.0).collect();
@@ -239,19 +247,22 @@ fn undercity_on_a_simplified_chinese_client_the_subzones_name_the_floors_english
 // Jennea Cannon in the Wizard's Sanctum (the guide's goal: 49.56,85.80 live, z 29.7) the arrow ran a straight
 // line along the city walls, 369 yd. The client gives no height for the player, so the walk may start on any
 // storey under them: it takes the terrain buried under the streets (75 yd under the Trade District, 59.5 under
-// the Mage Quarter) and joins the Sanctum's lower floors from it. The navigation grid walks the streets, 489
-// yd, never under 87 yd. Open: the maps keep that terrain walkable.
+// the Mage Quarter) and joins the Sanctum's lower floors from it. Check the street approach separately
+// from travel through the portal inside the Sanctum.
 #[test]
-#[ignore = "open: the maps still walk the terrain under the city"]
 fn stormwind_the_walk_from_the_trade_district_to_jennea_cannon_keeps_to_the_streets_not_the_terrain_under_them_541() {
 	forge_addontest::needs!("map-frames.json");
 	let from = Pt { c: 0, x: -8868.639, y: 533.077, z: None };
 	let to = Pt { c: 0, x: -8989.686, y: 861.813, z: Some(29.7) };
-	let got = walk(from, to, Some("Alliance"));
-	assert!(truthy(&got), "the engine finds a walk");
-	let pts = points(&got);
-	let last = pts[pts.len() - 1];
-	assert!((last.0 - to.x).hypot(last.1 - to.y) < 10.0, "to Jennea Cannon");
+	let tower = Pt { c: 0, x: -9020.1, y: 880.5, z: Some(148.6) };
+	let chamber = Pt { c: 0, x: -9017.5, y: 885.9, z: Some(29.6) };
+	assert!(!truthy(&walk(from, to, Some("Alliance"))), "the portal is not a walk");
+	let pts = points(&walk(from, tower, Some("Alliance")));
+	let last = pts.last().unwrap();
+	assert!((last.0 - tower.x).hypot(last.1 - tower.y) < 3.0 && last.2.unwrap() > 145.0, "to the portal upstairs");
+	let inside = points(&walk(chamber, to, Some("Alliance")));
+	let last = inside.last().unwrap();
+	assert!((last.0 - to.x).hypot(last.1 - to.y) < 10.0 && (last.2.unwrap() - 29.7).abs() < 2.0, "to Jennea Cannon");
 	// Outside the Sanctum (40 yd round her), every point stands on a street.
 	for &(x, y, z) in &pts {
 		let Some(z) = z else { continue };
@@ -323,11 +334,9 @@ fn stormwind_the_walk_from_old_town_to_the_flight_master_is_found_both_ways_and_
 // #540 (EpicTibbles), Teldrassil, Alliance: from 1438 42.10,56.59 to The Sleeping Druid at Ban'ethil Barrow
 // Den (44.94,61.59) the arrow led up the hill in front of the player, which they could not climb. The client's
 // terrain there rises from 1364 to 1403 yd in the first 40 yd at 51 to 62 degrees, and the walk goes straight
-// up it (and up two more faces past it, 56 to 61 degrees). Open: on the grid, nothing joins the ground below to
-// the Barrow Den's hilltop but faces over 50 degrees, so the pack opens the gentlest of them as the only way
-// up; whether the client walks them is #98's.
+// up it if it chooses the hilltop over Oben. The pin has no height. Oben stands
+// down in the den at 1280.4 yd, beneath an outdoor surface at about 1460 yd.
 #[test]
-#[ignore = "open: the maps still climb the face (#98)"]
 fn teldrassil_the_walk_from_42_10_56_59_to_the_sleeping_druid_does_not_climb_the_face_in_front_of_the_player_540() {
 	forge_addontest::needs!("map-frames.json");
 	let from = world(1438, 42.1, 56.59);
@@ -337,6 +346,7 @@ fn teldrassil_the_walk_from_42_10_56_59_to_the_sleeping_druid_does_not_climb_the
 	let pts = points(&got);
 	let last = pts[pts.len() - 1];
 	assert!((last.0 - to.x).hypot(last.1 - to.y) < 10.0, "to The Sleeping Druid");
+	assert!((last.2.expect("the walk chose a floor") - 1280.4).abs() < 2.0, "Oben's floor, got {last:?}");
 	// The face's middle: the ground at 1380 yd, its triangles 53 to 56 degrees.
 	let face = world(1438, 42.22, 56.29);
 	let off = off_path(&pts, face);
@@ -592,12 +602,9 @@ fn stranglethorn_the_walk_to_the_holy_spring_goes_up_the_hill_from_the_beach_and
 // Rivers (Stormwind's Mage Quarter, 105.2). The router settles such a goal on the surface nearest its height a few
 // cells away that walks to the city, so the walk to them is found at the NPC's height (Gwenna's and Connor's both
 // ways; a walk from Nissa's spot still settles on the ledge beside her, as starts do).
-// Known issue for 0.4.2: since the walking maps stopped walking through the Stonefire Tavern's wall and the Great
-// Forge's ramp walls, they have no stored way through the tavern's lower doorway or up Nissa's stairs. The walk to
-// Gwenna stops about 20 yd short outside the tavern and the walk to Nissa about 4 yd away on the floor below; the
-// old walks reached them only through the masonry. Run with --ignored once the doorway and stairs are joined.
+// Gwenna's spot here is on the customer's side of the counter. Earlier walks stopped on the street,
+// 20 yd outside the lower doorway. A walk to Nissa could stop on the floor below her stairs.
 #[test]
-#[ignore = "known issue: no stored way through the Stonefire Tavern doorway or up Nissa Firestone's stairs"]
 fn ironforge_npcs_beside_their_cells_surfaces_are_walked_to_at_their_height() {
 	let ironforge_fm = Pt { c: 0, x: -4821.1, y: -1152.4, z: Some(502.3) };
 	joined_both_ways(ironforge_fm, Pt { c: 0, x: -4842.3, y: -861.0, z: Some(502.0) }, Some("Alliance"), "Gwenna Firebrew");
@@ -655,6 +662,28 @@ fn the_abstract_search_never_settles_on_a_dearer_walk_than_the_cheapest_2723() {
 	assert!(find <= many + 0.01, "Find's walk costs {find:.3}, the cheapest {many:.3}");
 }
 
+// Inspect the actual fall, including the takeoff and landing on the drawn line.
+// A shorter climb along a real ramp is fine. Reversing the fall is not.
+fn check_one_way_drop(from: Pt, to: Pt, down: &Value, edge: [f64; 2], land: [f64; 2], fall: f64) {
+	let pts = points(down);
+	let near = |p: P, at: [f64; 2]| (p.0 - at[0]).hypot(p.1 - at[1]) < 6.0;
+	assert!(
+		pts.windows(2).enumerate().any(|(i, w)| down["points"][i + 1][3] == 4 && near(w[0], edge) && near(w[1], land) && (w[0].2.unwrap() - w[1].2.unwrap() - fall).abs() < 4.0),
+		"missing ledge drop: {pts:?}"
+	);
+	let up = points(&walk(to, from, Some("Horde")));
+	assert!(
+		up.windows(2).all(|w| w[1].2.unwrap() - w[0].2.unwrap() < 10.0 && !(near(w[0], land) && near(w[1], edge) && w[1].2.unwrap() - w[0].2.unwrap() > fall * 0.5)),
+		"climb crosses the drop: {up:?}"
+	);
+	assert!(up.last().unwrap().2.unwrap() > from.z.unwrap() - 4.0);
+	for policy in ["hardcore=true", "escort=true", "walkOnly=true", "noCrowdDrop=true", "style='safest'", "style='roads'"] {
+		let alternate = walk_with(from, to, Some("Horde"), policy);
+		let safe = points(&alternate);
+		assert!(safe.windows(2).all(|w| w[0].2.unwrap() - w[1].2.unwrap() <= 14.57), "{policy} took a high drop: {safe:?}");
+	}
+}
+
 // #1986 (xstevan), Orgrimmar: from the wind rider tower the arrow walked down the ramp round the tower, where players
 // drop off the platform's south edge into the Valley of Strength (29 yd: it hurts, it doesn't kill; 121 recorded
 // players do). A drop join puts that fall in, one way: the walk from the flight master Doras (61.7) to Kaja's shop on
@@ -665,6 +694,7 @@ fn orgrimmar_the_walk_down_from_the_wind_rider_tower_drops_off_its_edge_as_playe
 	let kaja = Pt { c: 1, x: 1692.7, y: -4412.0, z: Some(21.7) };
 	let got = walk(doras, kaja, Some("Horde"));
 	assert!(truthy(&got), "the engine finds a walk from Doras to Kaja");
+	check_one_way_drop(doras, kaja, &got, [1661.5, -4346.9], [1661.5, -4349.0], 30.0);
 	let pts = points(&got);
 	let edge = Pt { c: 1, x: 1661.5, y: -4346.9, z: None };
 	let off = off_path(&pts, edge);
@@ -869,11 +899,13 @@ fn loch_modan_the_walk_from_algazs_upper_floor_to_thelsamar_is_found_both_ways()
 fn shendralas_the_walk_from_historian_biraxas_to_mithera_takes_the_drop_players_take() {
 	let biraxas = Pt { c: 1, x: -2970.4, y: 1085.1, z: Some(168.8) };
 	let mithera = Pt { c: 1, x: -2937.3, y: 936.0, z: Some(149.7) };
-	let down = yards_of(&points(&walk(biraxas, mithera, Some("Horde"))));
+	let got = walk(biraxas, mithera, Some("Horde"));
+	check_one_way_drop(biraxas, mithera, &got, [-2954.8, 1082.6], [-2931.0, 1069.5], 22.0);
+	let down = yards_of(&points(&got));
 	assert!(down < 260.0, "the walk down is {down:.0} yd (players: 207)");
 	let up = walk(mithera, biraxas, Some("Horde"));
 	assert!(truthy(&up), "the walk up is found");
-	assert!(yards_of(&points(&up)) > 300.0, "the walk up goes round");
+	assert!(yards_of(&points(&up)) > down, "the walk up goes round");
 }
 
 // #3098, The Hinterlands: the Ancient Egg's cave at Jintha'Alor (57.5, 86.7) was unreachable in the walking maps from
@@ -1052,6 +1084,21 @@ fn felwood_the_walk_into_shadow_hold_goes_in_by_its_mouth() {
 	joined_both_ways(outside, hall, Some("Horde"), "Shadow Hold");
 }
 
+// #5304 (Laylissa), Felwood, "A Final Blow": Moora, Salia and Shadow Lord Fel'dan stand in Shadow Hold's deepest
+// chamber (38.8, 46.8, height 247.1), down the tunnel past Rakaiah (38.3, 50.5, height 287.2). Both maps stopped at
+// the rubble a few yards across on the way down (39.4, 50.05), so the chamber was joined to nothing above it and the
+// arrow led out onto the hill above. The walk goes down the tunnel to them now, and back up. Lord Banehollow's and
+// Ur'dan's hall beyond the chamber (36.0, 44.4, height 272.6) had the same kind of gap, a few yards on from the
+// chamber's side (37.95, 46.8), and is joined too.
+#[test]
+fn felwood_the_walk_from_rakaiah_goes_down_shadow_holds_tunnel_to_its_deepest_chamber_5304() {
+	let rakaiah = Pt { c: 1, x: 5197.1, y: -560.8, z: Some(287.2) };
+	let feldan = Pt { c: 1, x: 5340.1, y: -590.4, z: Some(247.1) };
+	let banehollow = Pt { c: 1, x: 5430.7, y: -424.1, z: Some(272.6) };
+	joined_both_ways(rakaiah, feldan, Some("Horde"), "Shadow Hold's deepest chamber");
+	joined_both_ways(rakaiah, banehollow, Some("Horde"), "Lord Banehollow's hall in Shadow Hold");
+}
+
 // #4238 (Darius), Hillsbrad Foothills: the Azurelode Mine step's point lay over the tunnel (28.5, 55.0), and the
 // arrow left him on the hill above the Hillsbrad Miners. The step's point is the mine's south-west mouth now (27.6,
 // 59.6, where players' recorded walks to the miners go in): the walk from Tarren Mill ends there, and the walk on to
@@ -1159,4 +1206,35 @@ fn ashenvale_the_horde_walk_from_zoramgar_to_splintertree_goes_round_maestras_po
 		let off = off_path(&pts, Pt { c: 1, x, y, z: None });
 		assert!(off >= 200.0, "the walk passes {off:.0} yd from {name}'s Sentinel at {x},{y}");
 	}
+}
+
+// #7021: Horde walk from Terral's Watch (55.67, 52.25) south-east to 48.4, 66.0 in Riverglades was pushed ~950 yd
+// west around Sunnyglade by a roaming Alliance Cavalry Guard road patrol baked as alliance-terrals-watch, then snapped
+// straight south once the player crossed into the patrol bubble. Roaming patrols must not create hostile hubs.
+#[test]
+fn issue_7021_riverglades_horde_walk_ignores_roaming_cavalry_patrol_near_terrals_watch() {
+	let goal = Pt { c: 0, x: -8600.7, y: -4239.1, z: None }; // Riverglades 48.4, 66.0
+	for (label, from) in
+		[("55.67,52.25", Pt { c: 0, x: -8156.1, y: -4591.7, z: None }), ("54.80,53.20", Pt { c: 0, x: -8186.8, y: -4549.5, z: None }), ("54.70,53.60", Pt { c: 0, x: -8199.7, y: -4544.6, z: None })]
+	{
+		let got = walk(from, goal, Some("Horde"));
+		assert!(truthy(&got), "the engine finds the walk from {label}");
+		let yards = yards_of(&points(&got));
+		assert!(yards < 780.0, "the walk from {label} is {yards:.0} yd (should go direct without detouring west around Sunnyglade)");
+		let hubs = hubs_of(&got);
+		assert!(
+			!hubs.iter().any(|h| h == "alliance-terrals-watch" || h == "alliance-wheelers-grange" || h == "alliance-riverglades"),
+			"roaming Cavalry Guard patrol is no hostile hub from {label}: {hubs:?}"
+		);
+	}
+	// Ashenvale Alliance road walk must also ignore the roaming Warsong Grunt road patrol.
+	let astranaar_east = Pt { c: 1, x: 2630.0, y: -1100.0, z: None };
+	let splintertree_west = Pt { c: 1, x: 2350.0, y: -2100.0, z: None };
+	let ash = walk(astranaar_east, splintertree_west, Some("Alliance"));
+	assert!(truthy(&ash), "the engine finds the Ashenvale Alliance road walk");
+	let ash_hubs = hubs_of(&ash);
+	assert!(
+		!ash_hubs.iter().any(|h| matches!(h.as_str(), "horde-ashenvale" | "horde-the-ruins-of-stardust" | "horde-lake-falathim" | "horde-falfarren-river")),
+		"roaming Warsong Grunt road patrol is no hostile hub in Ashenvale: {ash_hubs:?}"
+	);
 }

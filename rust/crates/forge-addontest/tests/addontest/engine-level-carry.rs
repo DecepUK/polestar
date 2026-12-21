@@ -287,12 +287,15 @@ Polestar.Set("behavior.autoAccept", false)
 E.SetGuide("{FW}"); stub.advance(0.25)
 stub.fire("QUEST_LOG_UPDATE"); stub.advance(11)
 local g = E.GetGuide()
-local at
+local at, erelas
 for i, step in ipairs(g.steps) do
 	if step.title == "Rut'theran Village" and E.Applies(i) and not at then at = i end
+	for _, goal in ipairs(step.goals) do
+		if goal.t == "accept" and goal.quest == 978 then erelas = i end
+	end
 end
 local sk = {{}}
-for i = 1, at - 1 do sk[i] = true end
+for i = 1, erelas - 1 do if i ~= at then sk[i] = true end end
 Polestar.CharState().skipped["{FW}"] = sk
 stub.fire("QUEST_LOG_UPDATE"); stub.advance(1)
 local r = {{ at = E.GetLiveStep() == at }}
@@ -304,7 +307,7 @@ local ends = {{}}
 for _, q in ipairs(E.WaitingQuests(g.id)) do ends[#ends + 1] = q.quest end
 r.ends = ends
 -- The rest of Felwood done; the guide-end window's Start.
-for i = at + 1, #g.steps do sk[i] = true end
+for i = erelas + 1, #g.steps do sk[i] = true end
 stub.fire("QUEST_LOG_UPDATE"); stub.advance(1)
 r.started = E.StartNext("{FW}"); stub.advance(1)
 g = E.GetGuide()
@@ -336,9 +339,51 @@ emit(r)"#
 	assert_eq!(out["ends"], json!([978]), "listed for Felwood's guide-end window: {out}");
 	assert_eq!(out["started"], true);
 	assert_eq!(out["guide"], "forever/alliance/50-60/03-winterspring");
-	assert_eq!(out["carry"], false, "Winterspring never passes Erelas: {out}");
+	assert!(out["carry"].as_u64().is_some(), "Winterspring keeps a catch-up Erelas accept on its end-of-guide Rut'theran stop: {out}");
 	// 52 in Winterspring brings the route back to Everlook's own accepts waiting for 52 (the flight there is a hidden via
 	// since #4467, so the guide had moved on past them), never to Erelas in Teldrassil.
 	assert_eq!(json!([out["backGuide"], out["backHas978"]]), json!(["forever/alliance/50-60/03-winterspring", false]), "52 in Winterspring: no jump back to Erelas: {out}");
 	assert_eq!(out["still"], 52, "still waiting: {out}");
+}
+
+// Two passed `when` steps that both turn behind the live step in one event (HubHearth's playtest: Hillsbrad
+// Foothills' steps 25 and 28, both `when onquest 529`, as a catch-up character takes 529 at step 34): each is stored
+// as skipped and the arrow stays. Settled once, the second became the live step and the route went back to it.
+const TWO_HUNTS: &str = r#"
+local A = 1440
+local function acc(q, title, x, y) return { t = "accept", quest = q, title = title, map = A, x = x, y = y, qlvl = 10 } end
+local function hand(q, title, x, y) return { t = "turnin", quest = q, title = title, map = A, x = x, y = y } end
+local function kill(q, x, y) return { t = "kill", target = "Wildkin", count = 3, quest = q, oi = 1, map = A, x = x, y = y } end
+local at12 = { { k = "level", op = ">=", n = 12 } }
+Polestar.RegisterGuide({ id = "test/four", pack = "test", title = "Fourth Zone", faction = "Horde", minLevel = 10, maxLevel = 14, steps = {
+	{ title = "Hunter", goals = { acc(60, "First Hunt", 40, 40) } },
+	{ title = "The first elite", when = at12, goals = { kill(60, 42, 42) } },
+	{ title = "Tracker", goals = { acc(61, "Second Hunt", 44, 44) } },
+	{ title = "The second elite", when = at12, goals = { kill(61, 46, 46) } },
+	{ title = "Road", goals = { acc(62, "Next", 60, 60) } },
+	{ title = "Town", goals = { acc(63, "Later", 70, 70) } },
+	{ title = "Town", goals = { hand(62, "Next", 70, 70), hand(63, "Later", 70, 70), hand(60, "First Hunt", 70, 70), hand(61, "Second Hunt", 70, 70) } },
+} })
+"#;
+
+#[test]
+fn two_passed_when_steps_that_hold_behind_the_live_step_at_once_are_both_stored_and_the_arrow_stays() {
+	let out = run_guides(
+		TWO_HUNTS,
+		NEAR,
+		None,
+		r#"
+E.SetGuide("test/four"); flush()
+w.accept(60, { 2 }); flush()
+w.accept(61, { 4 }); flush()
+w.accept(62, {}); flush()
+local r = { live = E.GetLiveStep() }
+w.setLevel(12); flush()
+local sk = PolestarCharDB.skipped["test/four"] or {}
+r.after, r.first, r.second = E.GetLiveStep(), sk[2] or false, sk[4] or false
+emit(r)"#,
+	);
+	assert_eq!(out["live"], 6, "{out}");
+	assert_eq!(out["after"], 6, "the arrow stays: {out}");
+	assert_eq!((out["first"].clone(), out["second"].clone()), (json!(true), json!(true)), "both hunts are still to do: {out}");
 }
