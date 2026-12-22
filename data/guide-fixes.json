@@ -12634,7 +12634,7 @@
 				"guide": "forever/horde/orc/01-durotar"
 			},
 			"when": "onquest 1505",
-			"note": "Horde start audit (0.4.0, agreed with the Silverpine/Barrens slice): the last walk of Durotar went Razor Hill -> Far Watch Post -> Orgrimmar (+1,160 yd) only to hand Conscript of the Horde (840) to Kargal Battlescar, who stands at the Barrens guide's first stop anyway, where Crossroads Conscription (842) follows from him. Only Warriors, who hand Veteran Uzzek (1505) to Uzzek beside him and gather the Singed Scales on the road north, make the walk now; everyone else hands 840 in on that first Barrens stop.",
+			"note": "Horde start audit (0.4.0, agreed with the Silverpine/Barrens slice): the last walk of Durotar went Razor Hill -> Far Watch Post -> Orgrimmar (+1,160 yd) only to hand Conscript of the Horde (840) to Kargal Battlescar, who stands at the Barrens guide's first stop anyway, where Crossroads Conscription (842) follows from him. Only Warriors, who hand Veteran Uzzek (1505) to Uzzek beside him after the Razormane Grounds, stop there in Durotar; everyone else hands 840 in on that first Barrens stop.",
 			"source": [
 				{
 					"kind": "recording",
@@ -12656,7 +12656,7 @@
 				"guide": "forever/horde/troll/01-durotar"
 			},
 			"when": "onquest 1505",
-			"note": "Horde start audit (0.4.0, agreed with the Silverpine/Barrens slice): the last walk of Durotar went Razor Hill -> Far Watch Post -> Orgrimmar (+1,160 yd) only to hand Conscript of the Horde (840) to Kargal Battlescar, who stands at the Barrens guide's first stop anyway, where Crossroads Conscription (842) follows from him. Only Warriors, who hand Veteran Uzzek (1505) to Uzzek beside him and gather the Singed Scales on the road north, make the walk now; everyone else hands 840 in on that first Barrens stop.",
+			"note": "Horde start audit (0.4.0, agreed with the Silverpine/Barrens slice): the last walk of Durotar went Razor Hill -> Far Watch Post -> Orgrimmar (+1,160 yd) only to hand Conscript of the Horde (840) to Kargal Battlescar, who stands at the Barrens guide's first stop anyway, where Crossroads Conscription (842) follows from him. Only Warriors, who hand Veteran Uzzek (1505) to Uzzek beside him after the Razormane Grounds, stop there in Durotar; everyone else hands 840 in on that first Barrens stop.",
 			"source": [
 				{
 					"kind": "recording",
@@ -25714,6 +25714,176 @@
 				}
 			],
 			"issue": 6869
+		},
+		{
+			"id": "durotar-veteran-uzzek-level-10-orc",
+			"faction": "Horde",
+			"at": {
+				"quest": 1505,
+				"goal": "accept",
+				"guide": "forever/horde/orc/01-durotar"
+			},
+			"level": 10,
+			"only": "Warrior",
+			"note": "Orc and Troll Durotar, Path of Defense with the Thunder Ridge quests: Veteran Uzzek needs level 10, and the stop that now takes it may come before 10.",
+			"source": [
+				{
+					"kind": "client",
+					"ref": "as compiled in Polestar 0.5.1: quests 1505 and 1498 (minimum level 10); 1498.1 Singed Scale (6486) from npcs 3130 Thunder Lizard and 3131 Lightning Hide, the lizards of 97282.1"
+				}
+			]
+		},
+		{
+			"id": "durotar-uzzek-after-razormane-tip-orc",
+			"faction": "Horde",
+			"at": {
+				"quest": 1505,
+				"goal": "turnin",
+				"guide": "forever/horde/orc/01-durotar"
+			},
+			"tip": "Far Watch Post stands across the Southfury River from the Razormane Grounds, on the Barrens side. Kargal Battlescar and Uzzek stand together there. The Singed Scales Uzzek asks for drop from the Thunder Ridge lizards, on your way north.",
+			"note": "Orc and Troll Durotar, Path of Defense with the Thunder Ridge quests: the stop comes after the Razormane Grounds now, not on the road from Razor Hill to Orgrimmar.",
+			"source": [
+				{
+					"kind": "client",
+					"ref": "as compiled in Polestar 0.5.1: quests 1505 and 1498 (minimum level 10); 1498.1 Singed Scale (6486) from npcs 3130 Thunder Lizard and 3131 Lightning Hide, the lizards of 97282.1"
+				}
+			]
+		},
+		{
+			"id": "durotar-singed-scales-with-the-lizards-orc",
+			"faction": "Horde",
+			"at": {
+				"quest": 1498,
+				"goal": "objective",
+				"objective": 1,
+				"guide": "forever/horde/orc/01-durotar"
+			},
+			"step": {
+				"after": {
+					"quest": 97282,
+					"goal": "objective",
+					"objective": 1
+				}
+			},
+			"note": "Orc and Troll Durotar, Path of Defense with the Thunder Ridge quests: the Warriors' scales come right after the organs, from the same lizards. A step of its own, since Stormy Potential is optional and its step can be skipped.",
+			"source": [
+				{
+					"kind": "client",
+					"ref": "as compiled in Polestar 0.5.1: quests 1505 and 1498 (minimum level 10); 1498.1 Singed Scale (6486) from npcs 3130 Thunder Lizard and 3131 Lightning Hide, the lizards of 97282.1"
+				}
+			]
+		},
+		{
+			"id": "durotar-path-of-defense-hand-in-orc",
+			"faction": "Horde",
+			"at": {
+				"quest": 1498,
+				"goal": "turnin",
+				"guide": "forever/horde/02-the-barrens"
+			},
+			"step": {
+				"copy": true,
+				"guide": "forever/horde/orc/01-durotar",
+				"after": {
+					"quest": 806,
+					"goal": "objective",
+					"objective": 1
+				},
+				"tip": "Uzzek stands at Far Watch Post, south-west of Fizzle's camp across the Southfury River. Handing in to him earns Defensive Stance."
+			},
+			"note": "Orc and Troll Durotar, Path of Defense with the Thunder Ridge quests: Defensive Stance before Silverpine instead of on the Barrens guide's first stop. The Barrens step stays for whoever still carries the quest ready.",
+			"source": [
+				{
+					"kind": "client",
+					"ref": "as compiled in Polestar 0.5.1: quests 1505 and 1498 (minimum level 10); 1498.1 Singed Scale (6486) from npcs 3130 Thunder Lizard and 3131 Lightning Hide, the lizards of 97282.1"
+				}
+			]
+		},
+		{
+			"id": "durotar-veteran-uzzek-level-10-troll",
+			"faction": "Horde",
+			"at": {
+				"quest": 1505,
+				"goal": "accept",
+				"guide": "forever/horde/troll/01-durotar"
+			},
+			"level": 10,
+			"only": "Warrior",
+			"note": "Orc and Troll Durotar, Path of Defense with the Thunder Ridge quests: Veteran Uzzek needs level 10, and the stop that now takes it may come before 10.",
+			"source": [
+				{
+					"kind": "client",
+					"ref": "as compiled in Polestar 0.5.1: quests 1505 and 1498 (minimum level 10); 1498.1 Singed Scale (6486) from npcs 3130 Thunder Lizard and 3131 Lightning Hide, the lizards of 97282.1"
+				}
+			]
+		},
+		{
+			"id": "durotar-uzzek-after-razormane-tip-troll",
+			"faction": "Horde",
+			"at": {
+				"quest": 1505,
+				"goal": "turnin",
+				"guide": "forever/horde/troll/01-durotar"
+			},
+			"tip": "Far Watch Post stands across the Southfury River from the Razormane Grounds, on the Barrens side. Kargal Battlescar and Uzzek stand together there. The Singed Scales Uzzek asks for drop from the Thunder Ridge lizards, on your way north.",
+			"note": "Orc and Troll Durotar, Path of Defense with the Thunder Ridge quests: the stop comes after the Razormane Grounds now, not on the road from Razor Hill to Orgrimmar.",
+			"source": [
+				{
+					"kind": "client",
+					"ref": "as compiled in Polestar 0.5.1: quests 1505 and 1498 (minimum level 10); 1498.1 Singed Scale (6486) from npcs 3130 Thunder Lizard and 3131 Lightning Hide, the lizards of 97282.1"
+				}
+			]
+		},
+		{
+			"id": "durotar-singed-scales-with-the-lizards-troll",
+			"faction": "Horde",
+			"at": {
+				"quest": 1498,
+				"goal": "objective",
+				"objective": 1,
+				"guide": "forever/horde/troll/01-durotar"
+			},
+			"step": {
+				"after": {
+					"quest": 97282,
+					"goal": "objective",
+					"objective": 1
+				}
+			},
+			"note": "Orc and Troll Durotar, Path of Defense with the Thunder Ridge quests: the Warriors' scales come right after the organs, from the same lizards. A step of its own, since Stormy Potential is optional and its step can be skipped.",
+			"source": [
+				{
+					"kind": "client",
+					"ref": "as compiled in Polestar 0.5.1: quests 1505 and 1498 (minimum level 10); 1498.1 Singed Scale (6486) from npcs 3130 Thunder Lizard and 3131 Lightning Hide, the lizards of 97282.1"
+				}
+			]
+		},
+		{
+			"id": "durotar-path-of-defense-hand-in-troll",
+			"faction": "Horde",
+			"at": {
+				"quest": 1498,
+				"goal": "turnin",
+				"guide": "forever/horde/02-the-barrens"
+			},
+			"step": {
+				"copy": true,
+				"guide": "forever/horde/troll/01-durotar",
+				"after": {
+					"quest": 806,
+					"goal": "objective",
+					"objective": 1
+				},
+				"tip": "Uzzek stands at Far Watch Post, south-west of Fizzle's camp across the Southfury River. Handing in to him earns Defensive Stance."
+			},
+			"note": "Orc and Troll Durotar, Path of Defense with the Thunder Ridge quests: Defensive Stance before Silverpine instead of on the Barrens guide's first stop. The Barrens step stays for whoever still carries the quest ready.",
+			"source": [
+				{
+					"kind": "client",
+					"ref": "as compiled in Polestar 0.5.1: quests 1505 and 1498 (minimum level 10); 1498.1 Singed Scale (6486) from npcs 3130 Thunder Lizard and 3131 Lightning Hide, the lizards of 97282.1"
+				}
+			]
 		}
 	]
 }

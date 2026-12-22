@@ -326,16 +326,14 @@ for (const DUROTAR of DUROTARS) test(`${DUROTAR}: Gruko's report (#240): Thazz'r
 // Below to Orgnil, and the Barrens guide walked 2,197 yd back to the Crossroads for the five quests the
 // player had stood next to. Razor Hill comes on the walk from Margoz to Far Watch Post, as in Orc's guide;
 // both races hand Crossroads Conscription to Sergra on the Barrens guide's first stop, with the five quests.
-// Since the 0.4.2 route round only Hunters and Warriors go back to Razor Hill from Margoz (Thotar, Uzzek's road);
+// Since the 0.4.2 route round only Hunters go back to Razor Hill from Margoz (Thotar; Warriors meet Uzzek earlier);
 // everyone else walks Margoz -> Orgrimmar and hands Threat from Below in when the Barrens guide steps into Razor Hill.
 for (const DUROTAR of DUROTARS) test(`${DUROTAR}: Threat from Below is handed in at Razor Hill on the way to Far Watch Post, and the Crossroads waits for the Barrens guide`, { skip }, () => {
 	const list = goals(DUROTAR);
 	const threat = at(list, 'the Threat from Below turn-in', is('turnin', 99051));
-	// Horde 12-30 re-chain: Durotar ends in Orgrimmar. Warriors hand Conscript of the Horde to Kargal at Far Watch Post
-	// before Orgrimmar, after Orgnil; everyone else carries it to the Barrens guide's Far Watch stop (0.4.0 start audit).
-	// Since the 0.4.2 route round it is taken on the Razor Hill stop after Fizzle, not at 10 (Shamans: on their way to Kranal).
-	const warrior = list.filter(forClass('WARRIOR'));
-	assert.ok(at(warrior, 'turnin 840', is('turnin', 840)) > at(warrior, 'turnin 99051', is('turnin', 99051)), 'Kargal after Orgnil');
+	// Horde 12-30 re-chain: Durotar ends in Orgrimmar. Conscript of the Horde is carried to the Barrens guide's Far Watch
+	// stop (0.4.0 start audit), but for Shamans and Warriors, who pass Kargal at 10 on the way to Kranal Fiss and Uzzek.
+	// Since the 0.4.2 route round everyone else takes it on the Razor Hill stop after Fizzle, not at 10.
 	const mage = list.filter(forClass('MAGE'));
 	assert.ok(at(mage, 'accept 840', is('accept', 840)) > at(mage, "Fizzle's Eye (806)", (g) => g.t === 'collect' && g.quest === 806), 'a Mage takes Conscript of the Horde after Fizzle, not at 10');
 	const orgnil = list[threat].goal.npc;
@@ -1698,8 +1696,8 @@ test(`${BARRENS_12}: #1644: no oasis trip for the seed test alone; the seed test
 // Flow review, Durotar: Warriors walked past Kargal Battlescar, 3 yd from Uzzek, to the thunder lizards
 // and back for Conscript of the Horde. Troll Durotar: Lar Prowltusk on the first Sen'jin stop (as the
 // Orc guide), Razor Hill once after Tiragarde Keep, the eggs and tiger fur where the coast walk meets them.
-// Since the final route review (0.3.5) that Far Watch stop ends the Durotar guide: Kargal and Uzzek together, the
-// lizards on Thunder Ridge on the road north to Orgrimmar, Path of Defense to Uzzek when the Barrens guide passes.
+// That Far Watch stop comes between the Razormane Grounds and Rezlak: Kargal and Uzzek together, then the lizards on
+// Thunder Ridge. The Barrens guide keeps a Path of Defense hand-in for whoever still carries it.
 for (const race of ['Orc', 'Troll']) test(`forever/horde/${race.toLowerCase()}/01-durotar.guide: flow review: ${race} Warriors hand Conscript of the Horde to Kargal with Uzzek`, { skip }, () => {
 	const list = goals(`forever/horde/${race.toLowerCase()}/01-durotar.guide`).filter(forClass('WARRIOR'));
 	assert.equal(list[at(list, 'turnin 840', is('turnin', 840))].s, list[at(list, 'turnin 1505', is('turnin', 1505))].s, 'with Uzzek, before the lizards');
@@ -2688,6 +2686,23 @@ test('#1952: Silverpine Forest\'s Orgrimmar and Undercity Camping 101 trainer st
 });
 
 
+// Orc and Troll Warriors took Veteran Uzzek (1505) after Fizzle Darkstorm, so Path of Defense (1498) sent them back at
+// the end of Durotar for Singed Scales from the Thunder Ridge lizards they had already killed for Stormy Potential
+// (97282). Uzzek comes before Thunder Ridge, the scales with those lizards, and Defensive Stance after Fizzle.
+for (const DUROTAR of DUROTARS) test(`${DUROTAR}: Warriors do Path of Defense with the Thunder Ridge quests, in one visit`, { skip }, () => {
+	const list = goals(DUROTAR).filter(forClass('WARRIOR'));
+	const quilboar = at(list, 'Encroachment (837)', (g) => g.t === 'kill' && g.quest === 837);
+	const uzzek = at(list, 'accept 1498', is('accept', 1498));
+	const scales = at(list, 'Singed Scales (1498)', (g) => g.t === 'collect' && g.quest === 1498);
+	const fizzle = at(list, "Fizzle's Eye (806)", (g) => g.t === 'collect' && g.quest === 806);
+	assert.ok(at(list, 'accept 1505', is('accept', 1505)) < quilboar && quilboar < uzzek, 'the letter, the Razormane Grounds, then Uzzek');
+	assert.ok(uzzek < at(list, 'accept 834', is('accept', 834)), 'Uzzek before Rezlak');
+	assert.equal(list[scales].s, list[at(list, 'the lizards (97282)', (g) => g.t === 'collect' && g.quest === 97282)].s + 1, 'the scales right after the organs');
+	const stance = at(list, 'turnin 1498', is('turnin', 1498));
+	assert.ok(scales < fizzle && fizzle < stance && stance < at(list, 'turnin 806', is('turnin', 806)), 'the scales, Fizzle, Defensive Stance, then Razor Hill');
+});
+
+
 // Horde start audit (0.4.0): 01-mulgore ends with the walk from the Crossroads past Far Watch Post to Orgrimmar. Tauren
 // Warriors hand Veteran Uzzek (1505) to Uzzek and gather the Singed Scales on Thunder Ridge on that walk; Shamans hand
 // Call of Fire (1523) to Kranal Fiss, take Telf Joolam's 1525 and the Reagent Pouch, instead of walking back into
@@ -2719,8 +2734,8 @@ test(`${MULGORE}: Tauren Warriors and Shamans do their level-10 class quests on 
 
 // Horde start audit (0.4.0): Durotar's last walk went Razor Hill -> Far Watch Post -> Orgrimmar only to hand in
 // Conscript of the Horde (840); Kargal Battlescar stands at the Barrens guide's first stop anyway. The Far Watch step
-// is now only for Warriors (Veteran Uzzek, 1505), and everyone else carries 840 to that stop.
-test('Durotar (Orc, Troll): only Warriors walk to Far Watch Post at the end of the guide', { skip }, () => {
+// is only for Warriors (Veteran Uzzek, 1505; before Rezlak), and everyone else carries 840 to that stop.
+test('Durotar (Orc, Troll): only Warriors hand Conscript of the Horde to Kargal beside Uzzek', { skip }, () => {
 	const fixes = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'guide-fixes.json'), 'utf8')).fixes;
 	for (const guide of DUROTARS) {
 		const list = goals(guide);

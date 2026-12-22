@@ -9836,7 +9836,7 @@
 			},
 			{
 				"q": 840,
-				"reason": "Horde starts (0.4.2 route round): Tauren, Undead and Skyborne take Conscript of the Horde from Takrin Pathseeker in Razor Hill on the Barrens guide's first stop, a short step east of the road every start walks from Orgrimmar to Far Watch Post, and hand it to Kargal minutes later (they never had it). Orcs and Trolls take it on Durotar's Razor Hill stop after Fizzle Darkstorm, where they hand in Encroachment, instead of on a return to Razor Hill at 10 that only the classes with a level-10 class quest there still make; Shamans take it at 10 on their way to Kranal Fiss, Warriors hand it in with Uzzek's quest at the end of Durotar.",
+				"reason": "Horde starts (0.4.2 route round): Tauren, Undead and Skyborne take Conscript of the Horde from Takrin Pathseeker in Razor Hill on the Barrens guide's first stop, a short step east of the road every start walks from Orgrimmar to Far Watch Post, and hand it to Kargal minutes later (they never had it). Orcs and Trolls take it on Durotar's Razor Hill stop after Fizzle Darkstorm, where they hand in Encroachment, instead of on a return to Razor Hill at 10 that only the classes with a level-10 class quest there still make; Shamans take it at 10 on their way to Kranal Fiss, Warriors at 10 on their way to Uzzek, beside Kargal.",
 				"issue": "#3255"
 			},
 			{
@@ -12635,10 +12635,10 @@
 			{
 				"q": 1505,
 				"after": [
-					"turnin",
-					6062
+					"accept",
+					837
 				],
-				"reason": "Horde Durotar fix pass (2026-11-20): the level-10 class letters of Warriors (Veteran Uzzek, 1505), Warlocks (Gan'rul's 1506) and Troll Priests (Hex of Weakness, 5654) are taken on the second Razor Hill stop (about 11.2 by the level model), with that stop's training: each only carries a letter to a place the route reaches after it (Far Watch Post, Orgrimmar). Only Hunters and Shamans, whose level-10 quests are worked before that stop, top up to 10 by the huts and walk back into Razor Hill for them.",
+				"reason": "Orc and Troll Durotar: Warriors took Veteran Uzzek (1505) only on the Razor Hill stop after Fizzle Darkstorm, so Path of Defense (1498) sent them back at the end of the guide to the Thunder Ridge lizards they had already killed for Stormy Potential, and Defensive Stance waited for the Barrens guide. Tarshaw's letter is taken at 10 on the Razor Hill stop before the Razormane Grounds, as Hunters and Shamans take theirs; Warlocks and Troll Priests still take their letters after Fizzle.",
 				"issue": "-"
 			},
 			{
@@ -12647,7 +12647,7 @@
 					"turnin",
 					6062
 				],
-				"reason": "Horde Durotar fix pass (2026-11-20): the level-10 class letters of Warriors (Veteran Uzzek, 1505), Warlocks (Gan'rul's 1506) and Troll Priests (Hex of Weakness, 5654) are taken on the second Razor Hill stop (about 11.2 by the level model), with that stop's training: each only carries a letter to a place the route reaches after it (Far Watch Post, Orgrimmar). Only Hunters and Shamans, whose level-10 quests are worked before that stop, top up to 10 by the huts and walk back into Razor Hill for them.",
+				"reason": "Horde Durotar fix pass (2026-11-20): the level-10 class letters of Warlocks (Gan'rul's 1506) and Troll Priests (Hex of Weakness, 5654) are taken on the second Razor Hill stop (about 11.2 by the level model), with that stop's training: each only carries a letter to a place the route reaches after it (Orgrimmar). Only Hunters, Shamans and Warriors, whose level-10 quests are worked before that stop, top up to 10 by the huts and walk back into Razor Hill for them.",
 				"issue": "-"
 			},
 			{
@@ -12656,7 +12656,7 @@
 					"turnin",
 					6062
 				],
-				"reason": "Horde Durotar fix pass (2026-11-20): the level-10 class letters of Warriors (Veteran Uzzek, 1505), Warlocks (Gan'rul's 1506) and Troll Priests (Hex of Weakness, 5654) are taken on the second Razor Hill stop (about 11.2 by the level model), with that stop's training: each only carries a letter to a place the route reaches after it (Far Watch Post, Orgrimmar). Only Hunters and Shamans, whose level-10 quests are worked before that stop, top up to 10 by the huts and walk back into Razor Hill for them.",
+				"reason": "Horde Durotar fix pass (2026-11-20): the level-10 class letters of Warlocks (Gan'rul's 1506) and Troll Priests (Hex of Weakness, 5654) are taken on the second Razor Hill stop (about 11.2 by the level model), with that stop's training: each only carries a letter to a place the route reaches after it (Orgrimmar). Only Hunters, Shamans and Warriors, whose level-10 quests are worked before that stop, top up to 10 by the huts and walk back into Razor Hill for them.",
 				"issue": "-"
 			},
 			{
@@ -15883,17 +15883,6 @@
 			{
 				"a": [
 					"turnin",
-					99051
-				],
-				"b": [
-					"turnin",
-					840
-				],
-				"why": "#1077 flow audit, Troll Durotar: Threat from Below is handed to Orgnil in Razor Hill on the walk from Margoz to Far Watch Post, as in Orc's guide. The Troll cut handed in Conscript of the Horde first, took the Crossroads stop (Meats to Orgrimmar, Crossroads Conscription, the flight path), walked 2,490 yd back to Razor Hill, and the Barrens guide walked 2,197 yd back to the Crossroads for the five quests the player had stood next to"
-			},
-			{
-				"a": [
-					"turnin",
 					840
 				],
 				"b": [
@@ -17483,7 +17472,7 @@
 					97246
 				],
 				"faction": "Horde",
-				"why": "Final route review (2026-11-08): Warriors take Path of Defense from Uzzek beside Kargal at the end of the Durotar guide and gather the Singed Scales on Thunder Ridge on the road north to Orgrimmar (see the pair turnin 840 before accept 97246)."
+				"why": "Warriors gather the Singed Scales for Path of Defense in Durotar, with the Thunder Ridge quests, before the first Orgrimmar stop."
 			},
 			{
 				"a": [
@@ -19190,6 +19179,45 @@
 				],
 				"faction": "Horde",
 				"why": "Silithus (50-60/06-silithus): accept Secret Communication (8318) and Dearest Natalia (8304) on the first Cenarion Hold stop so texts drop naturally during the Twilight camp clears."
+			},
+			{
+				"a": [
+					"task",
+					837
+				],
+				"b": [
+					"turnin",
+					1505
+				],
+				"faction": "Horde",
+				"why": "Orc and Troll Durotar: Warriors go on to Uzzek at Far Watch Post from the Razormane Grounds, across the river from it, on the way to Rezlak.",
+				"source": "Player report; route read from the 0.5.1 guides"
+			},
+			{
+				"a": [
+					"accept",
+					1498
+				],
+				"b": [
+					"accept",
+					834
+				],
+				"faction": "Horde",
+				"why": "Durotar: Path of Defense is taken before the walk north to Rezlak and Thunder Ridge, so its Singed Scales drop while the lizards are killed for Stormy Potential. Tauren Warriors already do both in this order at the end of 01-mulgore.",
+				"source": "Player report; route read from the 0.5.1 guides"
+			},
+			{
+				"a": [
+					"task",
+					1498
+				],
+				"b": [
+					"task",
+					806
+				],
+				"faction": "Horde",
+				"why": "Orc and Troll Durotar: the Singed Scales with the lizards, before Fizzle Darkstorm: one visit to Thunder Ridge.",
+				"source": "Player report; route read from the 0.5.1 guides"
 			}
 		],
 		"leftout": [
