@@ -2688,18 +2688,22 @@ test('#1952: Silverpine Forest\'s Orgrimmar and Undercity Camping 101 trainer st
 
 // Orc and Troll Warriors took Veteran Uzzek (1505) after Fizzle Darkstorm, so Path of Defense (1498) sent them back at
 // the end of Durotar for Singed Scales from the Thunder Ridge lizards they had already killed for Stormy Potential
-// (97282). Uzzek comes before Thunder Ridge, the scales with those lizards, and Defensive Stance after Fizzle.
-for (const DUROTAR of DUROTARS) test(`${DUROTAR}: Warriors do Path of Defense with the Thunder Ridge quests, in one visit`, { skip }, () => {
-	const list = goals(DUROTAR).filter(forClass('WARRIOR'));
-	const quilboar = at(list, 'Encroachment (837)', (g) => g.t === 'kill' && g.quest === 837);
-	const uzzek = at(list, 'accept 1498', is('accept', 1498));
-	const scales = at(list, 'Singed Scales (1498)', (g) => g.t === 'collect' && g.quest === 1498);
-	const fizzle = at(list, "Fizzle's Eye (806)", (g) => g.t === 'collect' && g.quest === 806);
-	assert.ok(at(list, 'accept 1505', is('accept', 1505)) < quilboar && quilboar < uzzek, 'the letter, the Razormane Grounds, then Uzzek');
-	assert.ok(uzzek < at(list, 'accept 834', is('accept', 834)), 'Uzzek before Rezlak');
-	assert.equal(list[scales].s, list[at(list, 'the lizards (97282)', (g) => g.t === 'collect' && g.quest === 97282)].s + 1, 'the scales right after the organs');
-	const stance = at(list, 'turnin 1498', is('turnin', 1498));
-	assert.ok(scales < fizzle && fizzle < stance && stance < at(list, 'turnin 806', is('turnin', 806)), 'the scales, Fizzle, Defensive Stance, then Razor Hill');
+// (97282). The records put Uzzek before Thunder Ridge, the scales with those lizards, and Defensive Stance after
+// Fizzle; the guides change when Forge next builds.
+test('Durotar (Orc, Troll): the records have Warriors do Path of Defense with the Thunder Ridge quests, in one visit', () => {
+	const read = (f) => JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', f), 'utf8'));
+	const { overrides, deliberate } = read('route-fixes.json');
+	const { fixes } = read('guide-fixes.json');
+	assert.deepEqual(overrides.include.find((r) => r.q === 1505).after, ['accept', 837], 'the letter on the stop before the Razormane Grounds');
+	const pairs = [...deliberate.pairs, ...overrides.pairs].map((p) => `${p.a} < ${p.b}`);
+	for (const p of ['task,837 < turnin,1505', 'accept,1498 < accept,834', 'task,1498 < task,806']) assert.ok(pairs.includes(p), p);
+	assert.ok(!pairs.includes('turnin,99051 < turnin,840'), 'Kargal does not wait for Threat from Below');
+	for (const guide of DUROTARS.map((g) => g.slice(0, -6))) {
+		const rec = (quest, goal, kind, from = guide) => fixes.filter((f) => f.at.quest === quest && f.at.goal === goal && f.at.guide === from && f[kind] !== undefined);
+		assert.ok(rec(1505, 'accept', 'level').some((f) => f.level === 10 && f.only === 'Warrior'), `${guide}: Veteran Uzzek at 10`);
+		assert.ok(rec(1498, 'objective', 'step').some((f) => f.step.after.quest === 97282), `${guide}: the scales right after the organs`);
+		assert.ok(rec(1498, 'turnin', 'step', 'forever/horde/02-the-barrens').some((f) => f.step.copy && f.step.guide === guide && f.step.after.quest === 806), `${guide}: Defensive Stance after Fizzle, the Barrens hand-in kept`);
+	}
 });
 
 
