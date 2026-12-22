@@ -192,9 +192,15 @@ local function planOf(g)
 	return p
 end
 
+local unneededFast, unneededFull
+local function clearUnneeded()
+	unneededFast, unneededFull = nil, nil
+end
+
 function Plan.Invalidate()
 	plans, others, uses = {}, nil, {}
 	guideQuests, guideQuestsWho = setmetatable({}, { __mode = "k" }), nil
+	clearUnneeded()
 end
 
 local function copy(entry, status)
@@ -645,14 +651,28 @@ end
 -- guides for `fromGuide`, for callers that only need the list or count
 -- (GuideFrameMenu, Plan.LogOverflow).
 function Plan.Unneeded(opts)
-	local C, E, out = ns.Compat, ns.Engine, {}
+	local C, E = ns.Compat, ns.Engine
 	local player = C.GetPlayerInfo() or {}
 	local level = player.level
 	local active = E and E.GetGuide and E.GetGuide()
-	local plan = active and planOf(active) or nil
+	local step = E and E.GetLiveStep and E.GetLiveStep() or nil
 	local skipFrom = opts == true or (type(opts) == "table" and opts.noFromGuide == true)
+	local log = C.GetLogQuests() or NONE
+	local slot
+	if skipFrom then slot = unneededFast else slot = unneededFull end
+	if slot and slot.active == active and slot.step == step and slot.level == level
+		and slot.class == player.class and slot.race == player.race and slot.faction == player.faction
+		and #slot.log == #log then
+		local same = true
+		for i = 1, #log do
+			if slot.log[i] ~= log[i] then same = false; break end
+		end
+		if same then return slot.out end
+	end
+	local out = {}
+	local plan = active and planOf(active) or nil
 	local keep
-	for _, q in ipairs(C.GetLogQuests() or NONE) do
+	for _, q in ipairs(log) do
 		local r = Plan.GetTurnIn(q)
 		if r.status == "noGuide" or r.status == "choice" or r.status == "unloaded" then return nil end
 		local status = r.status
@@ -681,6 +701,14 @@ function Plan.Unneeded(opts)
 			}
 		end
 	end
+	local snap = {}
+	for i = 1, #log do snap[i] = log[i] end
+	local entry = {
+		active = active, step = step, level = level,
+		class = player.class, race = player.race, faction = player.faction,
+		log = snap, out = out,
+	}
+	if skipFrom then unneededFast = entry else unneededFull = entry end
 	return out
 end
 
@@ -1285,7 +1313,7 @@ local function syncTabGuides(openIds)
 			tabById[id] = g
 		end
 	end
-	if replaced then Plan.Invalidate() else others = nil end
+	if replaced then Plan.Invalidate() else others = nil; clearUnneeded() end
 end
 ns.On("TABS_CHANGED", function(list)
 	local open = {}
@@ -1301,7 +1329,14 @@ end)
 -- "Dungeons in my route" (behavior.dungeons; a profile switch changes every setting).
 ns.On("SETTING_CHANGED", function(path)
 	if path == "behavior.dungeons" or path == "behavior" or path == nil or path == "" then Plan.Invalidate() end
+	if path == "behavior.skipGrey" or path == "behavior.skipGreyMargin" then clearUnneeded() end
 end)
+for _, msg in ipairs({ "STEP_CHANGED", "PLAYER_SKIPPED_QUEST", "PLAYER_UNSKIPPED_QUEST" }) do
+	ns.On(msg, clearUnneeded)
+end
+for _, event in ipairs({ "QUEST_ACCEPTED", "PLAYER_LEVEL_UP" }) do
+	ns.RegisterEvent(event, clearUnneeded)
+end
 
 -- CARRIED_CHANGED: the finished quests no open route hands in (Plan.Carried)
 -- are no longer the ones its last caller read. They change with the quest
@@ -1335,9 +1370,9 @@ local function queueCarried()
 	carriedQueued = true
 	ns.After(1, Plan.CheckCarried)
 end
-ns.On("QUEST_LOG_REFRESH", function() logReady = true; queueCarried() end)
+ns.On("QUEST_LOG_REFRESH", function() logReady = true; clearUnneeded(); queueCarried() end)
 for _, event in ipairs({ "QUEST_TURNED_IN", "QUEST_REMOVED", "UPDATE_FACTION", "CHAT_MSG_COMBAT_FACTION_CHANGE" }) do
-	ns.RegisterEvent(event, queueCarried)
+	ns.RegisterEvent(event, function() clearUnneeded(); queueCarried() end)
 end
 for _, event in ipairs({ "GUIDES_REGISTERED", "PACKS_CHANGED", "ROUTE_CHOSEN", "CODEX_LOADED", "DUNGEON_ANSWERED" }) do
 	ns.On(event, queueCarried)

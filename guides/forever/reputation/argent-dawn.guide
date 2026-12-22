@@ -168,6 +168,7 @@ step Honored to Revered: dungeons and stones
   rep 529 Revered
 
 step Mantles of the Dawn
+  when rep "Argent Dawn" Revered
   zone Eastern Plaguelands
   tip At Revered, Quartermaster Miranda Breechlock takes 10 Argent Dawn Valor Tokens for Mantles of the Dawn (100 reputation). After it, any Argent Dawn quartermaster sells the five shoulder enchants for 10 gold each: Flame, Frost, Arcane, Nature and Shadow Mantle of the Dawn, +5 to that resistance. Revered also opens the Blessed Sunfruit and its juice (60 silver) and the Revered recipes.
   collect 12844 x10 optional @71.7,50.23 map 1423 live -- Argent Dawn Valor Tokens, from the stone turn-ins
@@ -187,6 +188,7 @@ step Revered to Exalted
   rep 529 Exalted
 
 step Chromatic Mantle of the Dawn
+  when rep "Argent Dawn" Exalted
   tip At Exalted, Quartermaster Miranda Breechlock takes 25 Argent Dawn Valor Tokens for the Chromatic Mantle of the Dawn (150 reputation): +5 to every resistance, on your shoulders. After it, the quartermasters sell more for 40 gold each.
   collect 12844 x25 optional @71.7,50.23 map 1423 live -- Argent Dawn Valor Tokens
   accept 5517

@@ -179,3 +179,33 @@ emit({
 	assert.equal(r.same, true);
 	assert.equal(r.cross, true);
 });
+
+test('#6578: an unknown Crusader drop rate does not outrank the measured Scarlet Spellbinder rate', () => {
+	const codex = fixture([[{ map: 9001, x: 52, y: 50 }], [{ map: 9001, x: 80, y: 50 }]]);
+	const item = 16252;
+	codex.items[item] = { id: item, name: 'Formula: Enchant Weapon - Crusader', quality: 1, kind: 'recipe', sources: [
+		{ type: 'drop', npc: 4494, chance: 0.18, from: ['client'] },
+		{ type: 'drop', npc: 9451, from: ['client'] },
+	] };
+	codex.npcs[4494] = { ...codex.npcs[DROPPER], id: 4494, name: 'Scarlet Spellbinder', level: 57 };
+	codex.npcs[9451] = { ...codex.npcs[DROPPER + 100], id: 9451, name: 'Scarlet Archmage', level: 57 };
+	const [out] = run(codex, `
+stub.world.setLevel(60)
+stub.advance(0.5)
+local rows = L.Sources("recipe", ${item})
+local guide = assert(L.BuildGuide("recipe", ${item}))
+local target = guide.steps[1].goals[2]
+emit({ rows[1].src.npc, rows[2].src.npc, rows[2].chance or false, target and target.npc or false })`);
+	assert.deepEqual(out, [4494, 9451, false, 4494]);
+});
+
+test('#6578: with no measured drops the default effort applies without showing a rate', () => {
+	const codex = fixture([ring(1), ring(1)]);
+	for (const src of codex.items[ITEM].sources) delete src.chance;
+	const [rows] = run(codex, `
+local rows = L.Sources("item", ${ITEM})
+local npc = Polestar.Codex.Npc(${DROPPER})
+local per = L.KillSeconds(npc.level, 20, npc.elite)
+emit({ rows[1].effort / per, rows[2].effort / per, rows[1].chance or false, rows[2].chance or false })`);
+	assert.deepEqual(rows, [10, 10, false, false]);
+});

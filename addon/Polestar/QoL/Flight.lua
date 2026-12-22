@@ -521,6 +521,9 @@ end
 -- The map's own work on opening: mark the node, then take the flight.
 local function onOpen()
 	if not Flight.open then return end
+	local travel = ns.Nav and ns.Nav.travel
+	if travel and travel.RefreshTaxiMap then travel.RefreshTaxiMap() end
+	if not Flight.open then return end
 	Flightmap.Watch(drawMark)
 	Flight.Highlight()
 	Flight.AutoTake()

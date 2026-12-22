@@ -338,11 +338,16 @@ impl SessionFiles {
 
 	/// The sessions whose player counts.
 	pub fn counted(&self) -> usize {
-		self.files.iter().filter(|f| f.counts).count()
+		self.counted_names().count()
 	}
 
 	pub fn names(&self) -> impl Iterator<Item = &str> {
 		self.files.iter().map(|f| f.file.as_str())
+	}
+
+	/// Counted sessions in file order, without reading their events again.
+	pub fn counted_names(&self) -> impl Iterator<Item = &str> {
+		self.files.iter().filter(|f| f.counts).map(|f| f.file.as_str())
 	}
 
 	/// Every session in file order, read from disk as it is reached.
@@ -3759,6 +3764,8 @@ mod tests {
 		assert_eq!(stringify(&t1.quest("364"), None), stringify(&t2.quest("364"), None));
 		assert_eq!(rev.finish(), revision(&whole));
 		std::fs::remove_dir_all(&dir).unwrap();
+		// Expiry can use the scan alone, even with the session files gone.
+		assert!(scan.counted_names().eq(whole.iter().filter(|r| r.counts).map(|r| r.file.as_str())));
 	}
 
 	#[test]

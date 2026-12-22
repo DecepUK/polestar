@@ -468,6 +468,19 @@
 				"ref": "#5745: Mountaineer Cornelius's goto (42.9,49.6 era) in the same Grizzled Den step lies inside the cave under the hilltop; the walking grid's floors there are the hilltop (496) and the indoor cave floor at 352 (WMOAreaTable 20994, The Grizzled Den)"
 			},
 			"note": "01-dun-morogh (Gnome and Dwarf), step \"The Grizzled Den\": Mountaineer Cornelius inside the cave."
+		},
+		{
+			"id": "rec-1441-26.43-32.93",
+			"map": 1441,
+			"x": 26.43,
+			"y": 32.93,
+			"frame": "era",
+			"z": 100,
+			"source": {
+				"kind": "in-game-check",
+				"ref": "#6581 (Meta, 0.5.0.2): /polestar where 1441 @26.43,32.29 live z 100 height zero on the cliff, 19 yd from the planks' trigger at 26.43,32.93 above Windbreak Canyon"
+			},
+			"note": "forever/horde/07-ashenvale & forever/horde/30-40/02-thousand-needles: Test of Faith (1149) complete at the end of the wooden planks on the cliff (z 100), not the canyon floor below."
 		}
 	]
 }

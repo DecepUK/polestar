@@ -106,7 +106,8 @@ return {
 	["Work the Gorishi Wasps along the northern outer edge of the {area:540}, clear of the denser hive center. Careful: Gorishi Workers that drop below 45% health can call nearby allies within 25 yd."] = "",
 
 	-- Step 19: Research Equipment
-	["The expedition's lost equipment lies in the south-west jungle."] = "探險隊遺失的設備在西南方的叢林裡。",
+	-- plural, as words: Plated Stegodons = {npc:6502} Plated Stegodon · Elder Diemetradons = {npc:9164} Elder Diemetradon
+	["Watch for elite Plated Stegodons (52-54) near the equipment in the south-west jungle. Wait for a gap between them and the level 53-55 Elder Diemetradons."] = "",
 
 	-- Step 20: Western jungle and hot springs: kill these as you meet them
 	["Western jungle and hot springs: kill these as you meet them"] = "",
@@ -321,6 +322,7 @@ return {
 	-- ["The book lies in the ruined inn of {area:2627}."] = "帳本在{area:2627}的廢墟旅店裡。",
 	-- ["The doll's head and its two sides lie in the houses around {npc:10926}; join them from your bags."] = "洋娃娃的腦袋和左右兩側散落在{npc:10926}周圍的房子裡；在背包中將它們組合起來。",
 	-- ["The expedition's crate sits at an abandoned camp in the eastern jungle."] = "探險隊的箱子在東部叢林中一處廢棄的營地裡。",
+	-- ["The expedition's lost equipment lies in the south-west jungle."] = "探險隊遺失的設備在西南方的叢林裡。",
 	-- ["The gorillas live on the north-east plateau. Stay out of the deepest cave: {npc:9622} lives there."] = "猩猩住在東北方的高地上。不要進入最深的洞穴：{npc:9622}住在那裡。",
 	-- ["The hearth lands in {area:976}: {npc:11758} takes the {area:983} and Tran'rek Thistleshrub Valley, both done on the way into the crater."] = "爐石會回到{area:976}：{npc:11758}接受{area:983}和特蘭雷克薊叢谷的任務，兩者都在進入環形山的路上完成。",
 	-- ["The mountain lets you out beside {area:252}, full of 55-57 orcs. Follow the road east along the northern cliffs to the Horde camp at {area:251}."] = "出了山就在{area:252}旁邊，那裡滿是55-57級的獸人。沿著道路向東，沿北側懸崖前往{area:251}的部落營地。",

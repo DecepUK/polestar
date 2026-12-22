@@ -468,7 +468,8 @@ step The Drowned Reef: Elven Gems
   loop
   goto 17.5,88.7 map 1417 r 30
   goto 17.0,88.5 map 1417 r 30
-  collect 4492 quest 666.1            -- Underwater, outer western sea floor clear of Prince Nazjak
+  equip 4491 optional
+  collect 4492 quest 666.1            -- Underwater. Wear the Goggles of Gem Hunting to see the gems on the minimap.
 
 step Faldir's Cove
   zone Arathi Highlands

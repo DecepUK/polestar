@@ -268,10 +268,29 @@ fn path_str(p: &Path) -> String {
 	lua_string(&p.to_string_lossy())
 }
 
+/// A folder for a `package.path` template: without the `\\?\` prefix a canonical path has on Windows
+/// (`\\?\C:\x` → `C:\x`, `\\?\UNC\server\share` → `\\server\share`; anything else as it is). `?` is the
+/// template's wildcard, so with the prefix in a template `require` looks for `\\<module>\C:\...` and finds
+/// no stub.
+pub fn path_dir(p: &Path) -> String {
+	let s = p.to_string_lossy();
+	const UNC: &str = r"\\?\UNC\";
+	const DRIVE: &str = r"\\?\";
+	match s.strip_prefix(UNC) {
+		Some(rest) => format!(r"\\{rest}"),
+		None => match s.strip_prefix(DRIVE) {
+			// `C:\x`: a drive letter and a colon, not a volume (`\\?\Volume{...}`).
+			Some(rest) if rest.as_bytes().get(1) == Some(&b':') => rest.to_owned(),
+			_ => s.into_owned(),
+		},
+	}
+}
+
 /// The program [`run_addon`] runs (one chunk).
 pub fn build_program(opts: &RunAddon) -> Result<String, String> {
 	let stubs = stubs_dir();
-	let mut lines = vec![format!("package.path = {} .. package.path", lua_string(&format!("{}/?.lua;", stubs.display()))), format!("dofile({})", path_str(&stubs.join("wow_stub.lua")))];
+	let path = lua_string(&format!("{}/?.lua;", path_dir(&stubs)));
+	let mut lines = vec![format!("package.path = {} .. package.path", path), format!("dofile({})", path_str(&stubs.join("wow_stub.lua")))];
 	for s in &opts.stubs {
 		lines.push(format!("dofile({})", path_str(&stubs.join(s))));
 	}
@@ -518,8 +537,20 @@ fn thread_cpu_seconds() -> f64 {
 
 #[cfg(test)]
 mod tests {
-	use super::checkout_root;
+	use super::{checkout_root, path_dir};
 	use crate::tmp::TempDir;
+	use std::path::Path;
+
+	/// `?` is `package.path`'s wildcard: a canonical Windows folder loses its `\\?\` there and no other
+	/// spelling changes.
+	#[test]
+	fn a_template_folder_loses_the_verbatim_prefix_and_keeps_every_other_spelling() {
+		assert_eq!(path_dir(Path::new(r"\\?\C:\Users\x\polestar\tests\lua")), r"C:\Users\x\polestar\tests\lua");
+		assert_eq!(path_dir(Path::new(r"\\?\UNC\nas\games\polestar\tests\lua")), r"\\nas\games\polestar\tests\lua");
+		assert_eq!(path_dir(Path::new(r"\\?\Volume{1234}\x")), r"\\?\Volume{1234}\x");
+		assert_eq!(path_dir(Path::new("/home/x/polestar/tests/lua")), "/home/x/polestar/tests/lua");
+		assert_eq!(path_dir(Path::new("polestar/tests/lua")), "polestar/tests/lua");
+	}
 
 	#[test]
 	fn the_root_is_the_checkout_the_tests_run_in_not_the_one_they_were_built_in() {

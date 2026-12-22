@@ -245,7 +245,8 @@ step The Dying Ancients
 step Sunderbark
   when group 92959
   tip Sunderbark is elite: grouping up is advised.
-  kill 248709                           -- Sunderbark
+  interact 659742 @63.5,73.9            -- Corrupted Tree
+  kill 248709 @63.5,73.9                -- Sunderbark
   complete 92959 @63.1,73.8             -- plant the seed in his remains
 
 step Fraxinus
@@ -326,13 +327,24 @@ step The warlocks
   collect 273290 quest 95378.3          -- Bones of Frezzlie Popwhiz
   kill 260440 quest 95379.1             -- Brashann Grimdark
 
-step The Ashen workstations
-  tip While you are in the Ashen camp, destroy the four workstations before heading back south to Felflick.
-  goto 42.5,73.1 "Slime Workstation"
-  goto 44.3,68.3 "Alchemy Workstation"
-  goto 46.6,68.0 "Disease Workstation"
-  goto 49.6,69.6 "Vessel Workstation"
-  use 273323 @42.5,73.1
+step The Ashen workstations: Slime Workstation
+  when onquest 95316
+  when !complete 95316
+  tip All four workstations in the Ashen camp need a Slimy Pinecone before you head back south to Felflick.
+  use 273323 @42.5,73.1 "Slime Workstation"
+
+step The Ashen workstations: Alchemy Workstation
+  when onquest 95316
+  when !complete 95316
+  use 273323 @44.3,68.3 "Alchemy Workstation"
+
+step The Ashen workstations: Disease Workstation
+  when onquest 95316
+  when !complete 95316
+  use 273323 @46.6,68.0 "Disease Workstation"
+
+step The Ashen workstations: Vessel Workstation
+  use 273323 @49.6,69.6 "Vessel Workstation"
   complete 95316
 
 step Felflick

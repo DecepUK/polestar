@@ -2454,3 +2454,34 @@ test('whole mouse strokes measure the turn exactly although the view answers a f
  near(W.writes,0)
  `)>0);
 });
+
+test('restricted marker reads fall back to facing during drawing, probing and recording', () => {
+ assert.ok(runtime(`
+ ${SECRET}
+ W.marker=true; W.pin={uiMapID=947,position={x=.5,y=.5}}; W.pitch=.3
+ enable(); frame(2.1)
+ ok(R.CameraState().source=="marker")
+ SlashCmdList.POLESTAR("trail record")
+ ok(R.Recording())
+ local N=C_Navigation
+ local function check(api,key)
+  local original=api[key]
+  for _,read in ipairs({function() error("protected") end, function() return token end}) do
+   api[key]=read
+   W.secret=token
+   frame(.1)
+   ok(R.CameraState().source:find("^facing"),key)
+   ok(R.Probe().navDistance~=token,key)
+   ok(R.GroundFrame().used>0,key)
+  end
+  api[key]=original
+  W.secret=nil
+  frame(.1)
+  ok(R.CameraState().source=="marker",key.." restored")
+ end
+ for _,key in ipairs({"IsShown","GetCenter","GetEffectiveScale"}) do check(N.GetFrame(),key) end
+ for _,key in ipairs({"GetFrame","GetDistance","WasClampedToScreen","HasValidScreenPosition"}) do check(N,key) end
+ check(C_SuperTrack,"IsSuperTrackingUserWaypoint")
+ ok(R.Recording())
+ `)>0);
+});

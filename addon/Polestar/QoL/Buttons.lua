@@ -1065,7 +1065,12 @@ end
 -- its row (#5753): `a`, a finished tile's dimming in it. (On TL: the main chunk's
 -- locals are at their limit.)
 function TL.modelAlpha(b, a)
-	if type(b.Model) == "table" then b.Model:SetAlpha(a * (b.psGrey and 0.45 or 1)) end
+	local m = b.Model
+	if type(m) ~= "table" then return end
+	m:SetAlpha(a * (b.psGrey and 0.45 or 1))
+	-- Some creature effects still draw at zero alpha (#7033). Hide only the
+	-- model, not the secure row. SetKeepModelOnHide preserves the creature.
+	if m.drawn and m:IsShown() ~= (a > 0) then m:SetShown(a > 0) end
 end
 
 local function applyAlpha(b)
@@ -1548,7 +1553,8 @@ local function bagQuestItem()
 end
 
 -- Item for the quest item button, or nil. view, raw: QoL.CurrentStep()'s,
--- when the caller has them. When the step has none: the "While you're here"
+-- when the caller has them. Open equip goals can offer wearable items after
+-- explicit use goals. When the step has none: the "While you're here"
 -- line's (Engine.GetWhileHere), its use goal's item or its quest's log item.
 function Buttons.ChooseQuestItem(view, raw)
 	if not view then view, raw = QoL.CurrentStep() end
@@ -1566,6 +1572,14 @@ function Buttons.ChooseQuestItem(view, raw)
 		end
 	end
 	if starter then return starter end
+	for g = 1, #goals do
+		local gv = goals[g]
+		local goal = raw and raw[g]
+		if gv.t == "equip" and QoL.Open(gv) and not (gv.off or (goal and goal.off)) then
+			local item = gv.item or (goal and goal.item)
+			if item and Client.ItemCount(item) > 0 and ns.Compat.IsItemEquipped(item) ~= true then return item end
+		end
+	end
 	openCount = 0
 	for g = 1, #goals do
 		local gv = goals[g]
@@ -3599,7 +3613,7 @@ do
 	-- try again), so it is called once the client has it. true when drawn,
 	-- false while it waits, nil once it waited too long.
 	local function paintModel(r, m, close)
-		if m.drawn == r.npc and m:IsShown() then return true end
+		if m.drawn == r.npc then return true end
 		m.drawn = nil
 		m:Hide()
 		local now = GetTime and GetTime() or 0
@@ -3610,7 +3624,7 @@ do
 			return false
 		end
 		waiting[r.npc] = nil
-		m:Show()
+		if m:GetAlpha() > 0 then m:Show() end
 		m.drawn = r.npc
 		m:SetCreature(r.npc)
 		if m.SetPortraitZoom then m:SetPortraitZoom(1) end
@@ -5698,6 +5712,8 @@ end)
 ns.On("QUEST_LOG_REFRESH", refreshOnLog)
 -- The bags' green items for an Enchanting guide's disenchant (QoL/DisenchantBag.lua), and the way picked.
 ns.On("DISENCHANT_BAG_CHANGED", TL.refreshFullSoon)
+-- A wearable item an open `equip` goal names (Buttons.ChooseQuestItem) leaves the button once it is worn.
+ns.RegisterEvent("PLAYER_EQUIPMENT_CHANGED", TL.refreshFullSoon)
 ns.RegisterEvent("BAG_UPDATE_COOLDOWN", repaintItems)
 -- The route's teleport in the Hearthstone's slot: its cooldown's sweep, and what the step key does with it.
 ns.RegisterEvent("SPELL_UPDATE_COOLDOWN", function()

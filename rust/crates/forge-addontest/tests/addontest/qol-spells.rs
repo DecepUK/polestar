@@ -397,6 +397,23 @@ fn a_new_rank_learned_at_the_trainer_tells_the_old_ranks_once() {
 	assert_eq!(out[2], 2, "the same list is not told again");
 }
 
+#[test]
+fn trainer_check_ignores_secret_unit_race_id() {
+	let out = run_qol(
+		r#"
+		local SECRET = 1
+		local origSecret, origRace = issecretvalue, UnitRace
+		issecretvalue = function(v) return v == SECRET or (origSecret and origSecret(v)) end
+		UnitRace = function() return "Human", "Human", SECRET end
+		q.money = 1000
+		levelUp(10)
+		local n = cards[1]
+		UnitRace, issecretvalue = origRace, origSecret
+		emit({ count = #cards, hasElfSpell = #ids(n and n.spells), errors = #Polestar.Errors() })"#,
+	);
+	assert_eq!(out[0], json!({ "count": 1, "hasElfSpell": 4, "errors": 0 }));
+}
+
 // ---------------------------------------------------------------------------
 // Section 2: the cards
 // ---------------------------------------------------------------------------

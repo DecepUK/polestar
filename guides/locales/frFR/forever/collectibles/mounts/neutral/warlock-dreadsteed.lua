@@ -64,21 +64,29 @@ return {
 	-- {area:1763} Jaedenar · {area:1997} Bloodvenom Post · {zone:1448} Felwood · {area:1770} Shadow Hold · {item:18802} Shadowy Potion · {spell:23179} Taint of Shadow · {quest:7623} Lord Banehollow
 	["{area:1763} lies just south of {area:1997} in western {zone:1448}, west of the road; of its two caves, {area:1770} is the northern one, further up the hill. A {item:18802} makes the Shadow Council there treat you as one of their own for 20 minutes ({spell:23179}), and {quest:7623} talks only while it lasts. The oozes in the red pool and the succubus Rakaiah beyond them still attack. Banehollow, a great winged dreadlord, is at the back: past the second, red pool, up the ramp and across two bridges."] = "",
 
-	-- Step 11: Ulathek the Traitor
-	-- {npc:14523} Ulathek · {spell:23179} Taint of Shadow · {npc:9516} Lord Banehollow
-	["{npc:14523} waits in a small side room up a bridge you passed on the way down. Speak to him and he and four guards attack (all level 57, none elite): let your voidwalker hold the guards and burn {npc:14523}, sacrificing it if you must. Or click off your {spell:23179} aura to start the fight, kill {npc:14523}, then drink another potion: the guards stop at once. Take his heart back to {npc:9516} with a potion active."] = "{npc:14523} attend dans une petite salle latérale, en haut d'un pont que vous avez passé en descendant. Parlez-lui et il attaque avec quatre gardes (tous de niveau 57, aucun élite) : laissez votre marcheur du Vide retenir les gardes et concentrez-vous sur {npc:14523}, en sacrifiant le marcheur s'il le faut. Ou bien retirez votre aura {spell:23179} pour lancer le combat, tuez {npc:14523}, puis buvez une autre potion : les gardes s'arrêtent aussitôt. Rapportez son cœur à {npc:9516} avec une potion active.",
+	-- Step 11: Into Shadow Hold
+	-- {area:1770} Shadow Hold
+	["Into {area:1770}"] = "",
+	-- {area:1770} Shadow Hold · {area:1763} Jaedenar
+	["{area:1770} is the northern of {area:1763}'s two caves, further up the hill; the work is deep inside."] = "",
 
-	-- Step 12: Xorothian Stardust
-	-- {npc:14522} Ur'dan · {quest:7623} Lord Banehollow · {item:18687} Xorothian Stardust · {item:18802} Shadowy Potion
-	["{npc:14522}, beside {quest:7623}, sells the {item:18687} for 150 gold. He deals with you only while a {item:18802} is active."] = "{npc:14522}, à côté de {quest:7623}, vend la {item:18687} pour 150 pièces d'or. Il ne traite avec vous que tant qu'une {item:18802} est active.",
+	-- Step 12: Ulathek the Traitor
+	-- {npc:14523} Ulathek · {area:1770} Shadow Hold · {spell:23179} Taint of Shadow · {npc:9516} Lord Banehollow
+	-- was: ["{npc:14523} waits in a small side room up a bridge you passed on the way down. Speak to him and he and four guards attack (all level 57, none elite): let your voidwalker hold the guards and burn {npc:14523}, sacrificing it if you must. Or click off your {spell:23179} aura to start the fight, kill {npc:14523}, then drink another potion: the guards stop at once. Take his heart back to {npc:9516} with a potion active."] = "{npc:14523} attend dans une petite salle latérale, en haut d'un pont que vous avez passé en descendant. Parlez-lui et il attaque avec quatre gardes (tous de niveau 57, aucun élite) : laissez votre marcheur du Vide retenir les gardes et concentrez-vous sur {npc:14523}, en sacrifiant le marcheur s'il le faut. Ou bien retirez votre aura {spell:23179} pour lancer le combat, tuez {npc:14523}, puis buvez une autre potion : les gardes s'arrêtent aussitôt. Rapportez son cœur à {npc:9516} avec une potion active."
+	["{npc:14523} waits inside {area:1770}, in a small side room up a bridge you passed on the way down. Speak to him and he and four guards attack (all level 57, none elite): let your voidwalker hold the guards and burn {npc:14523}, sacrificing it if you must. Or click off your {spell:23179} aura to start the fight, kill {npc:14523}, then drink another potion: the guards stop at once. Take his heart back to {npc:9516} with a potion active."] = "",
+
+	-- Step 14: Xorothian Stardust
+	-- {npc:14522} Ur'dan · {quest:7623} Lord Banehollow · {area:1770} Shadow Hold · {item:18687} Xorothian Stardust · {item:18802} Shadowy Potion
+	-- was: ["{npc:14522}, beside {quest:7623}, sells the {item:18687} for 150 gold. He deals with you only while a {item:18802} is active."] = "{npc:14522}, à côté de {quest:7623}, vend la {item:18687} pour 150 pièces d'or. Il ne traite avec vous que tant qu'une {item:18802} est active."
+	["{npc:14522}, beside {quest:7623} deep inside {area:1770}, sells the {item:18687} for 150 gold. He deals with you only while a {item:18802} is active."] = "",
 	-- {item:18687} Xorothian Stardust · {npc:14522} Ur'dan
 	["{item:18687}, from {npc:14522}"] = "{item:18687}, chez {npc:14522}",
 
-	-- Step 13: Imp Delivery
+	-- Step 15: Imp Delivery
 	-- {npc:14437} Gorzeeki Wildeyes · {quest:7625} Xorothian Stardust · {npc:14522} Ur'dan · {quest:7623} Lord Banehollow · {zone:1448} Felwood · {quest:7630} Arcanite · {item:18688} Imp in a Jar · {area:2057} Scholomance
 	["Back to {npc:14437} with the {quest:7625} (buy it from {npc:14522} beside {quest:7623} in {zone:1448} if you haven't yet); with the {quest:7630} also done he gives you the {item:18688} for the {area:2057}. Put a group of five together now: a party, not a raid group."] = "",
 
-	-- Step 14: The Scholomance
+	-- Step 16: The Scholomance
 	-- {area:2057} Scholomance
 	["The {area:2057}"] = "{area:2057}",
 	-- {area:2057} Scholomance · {area:2298} Caer Darrow · {zone:1422} Western Plaguelands · {item:13704} Skeleton Key · {npc:10508} Ras Frostwhisper · {item:18688} Imp in a Jar · {npc:14500} J'eevee
@@ -86,7 +94,7 @@ return {
 	-- {item:18688} Imp in a Jar
 	["Use the {item:18688} at the alchemy lab inside"] = "Utilisez le {item:18688} au laboratoire d'alchimie à l'intérieur",
 
-	-- Step 15: Dreadsteed of Xoroth
+	-- Step 17: Dreadsteed of Xoroth
 	-- {npc:14437} Gorzeeki Wildeyes · {npc:14436} Mor'zul Bloodbringer · {item:18663} J'eevee's Jar · {item:18629} Black Lodestone · {item:18670} Xorothian Glyphs
 	-- plural, as words: Soul Shards = {item:6265} Soul Shard
 	["Back to {npc:14437}, then {npc:14436} hands you his instructions. Buy {item:18663} (150 gold), the {item:18629} (50) and the {item:18670} (50) from {npc:14437}; a warlock friend who owns them can bring theirs instead. Every other warlock who will recharge the nodes needs a Lodestone of their own. Carry 15 or more Soul Shards."] = "Retournez voir {npc:14437}, puis {npc:14436} vous remet ses instructions. Achetez le {item:18663} (150 pièces d'or), la {item:18629} (50) et les {item:18670} (50) à {npc:14437} ; un ami démoniste qui les possède peut apporter les siens à la place. Chaque autre démoniste qui rechargera les nœuds a besoin de sa propre magnétite. Ayez sur vous 15 Fragments d'âme ou plus.",
@@ -97,14 +105,14 @@ return {
 	-- {item:18670} Xorothian Glyphs
 	["{item:18670}, 50 gold"] = "{item:18670}, 50 pièces d'or",
 
-	-- Step 16: Into Dire Maul West
+	-- Step 18: Into Dire Maul West
 	["Into Dire Maul West"] = "Dans Haches-Tripes Ouest",
 	-- {area:2577} Dire Maul · {zone:1444} Feralas · {item:18249} Crescent Key · {npc:11496} Immol'thar
 	["{area:2577} stands in the ruins of central {zone:1444}: from the gate at the foot of the ruins, walk up through the outer courtyards to the west wing's door at the north end. That door and an inner door need the {item:18249} (it drops from Pusillin in Dire Maul East) or a rogue with 300 Lockpicking. Bring a party of five. Lower {npc:11496}'s shield by killing the guardians of the five pylons (two stand in his own room), then kill {npc:11496}: his dais is the summoning circle. Rest and rebuff before you start."] = "{area:2577} se dresse dans les ruines du centre de {zone:1444} : depuis la porte au pied des ruines, montez à travers les cours extérieures jusqu'à la porte de l'aile ouest, à l'extrémité nord. Cette porte et une porte intérieure exigent la {item:18249} (elle tombe sur Pusillin à Haches-Tripes Est) ou un voleur avec 300 en Crochetage. Venez avec un groupe de cinq. Abaissez le bouclier d'{npc:11496} en tuant les gardiens des cinq pylônes (deux se tiennent dans sa propre salle), puis tuez {npc:11496} : son estrade est le cercle d'invocation. Reposez-vous et renouvelez vos améliorations avant de commencer.",
 	-- {npc:11496} Immol'thar
 	["{npc:11496}, inside the west wing"] = "{npc:11496}, dans l'aile ouest",
 
-	-- Step 17: The ritual
+	-- Step 19: The ritual
 	["The ritual"] = "Le rituel",
 	-- {npc:11496} Immol'thar · {npc:14500} J'eevee · {item:6265} Soul Shard · {npc:14502} Xorothian Dreadsteed · {npc:14506} Lord Hel'nurath · {npc:14504} Dreadsteed Spirit
 	-- plural, as words: Dread Guards = {npc:14483} Dread Guard
@@ -138,8 +146,10 @@ return {
 	-- ["{area:2577} stands in the ruins of central {zone:1444}; the ritual circle is in its west wing, past {npc:11496}, and the door needs the {item:18249} or a rogue. Use {item:18663} to start; when the bell, the wheel or the candle fades, click it with the {item:18629} (a {item:6265} each). When the demons stop coming, use the {item:18670}, defeat the {npc:14502} and its dreadlord master, and speak to the {npc:14504}. Bring a group."] = "{area:2577} se dresse dans les ruines du centre de {zone:1444} ; le cercle rituel est dans son aile ouest, après {npc:11496}, et la porte demande {item:18249} ou un voleur. Utilisez {item:18663} pour commencer ; quand la cloche, la roue ou la bougie faiblit, cliquez dessus avec {item:18629} (un {item:6265} à chaque fois). Quand les démons cessent d'arriver, utilisez {item:18670}, vainquez le {npc:14502} et son maître seigneur de l'effroi, puis parlez à l'{npc:14504}. Venez en groupe.",
 	-- ["{npc:14437} wants 10 Elixirs of Shadow Power ({skill:171}), 6 Large Brilliant Shards ({skill:333}), 25 {item:11370} ({skill:186}, in {area:1584} and the {zone:1427}) and 35 Black Dragonscales ({skill:393}, black dragonkin of the {zone:1428}). Make or gather what your professions allow; buy the rest at the Auction House."] = "{npc:14437} veut 10 Elixirs de Puissance de l'ombre ({skill:171}), 6 Grands éclats brillants ({skill:333}), 25 {item:11370} ({skill:186}, dans les {area:1584} et la {zone:1427}) et 35 Ecailles de dragon noir ({skill:393}, sur les draconiens noirs des {zone:1428}). Fabriquez ou récoltez ce que vos métiers permettent ; achetez le reste à l'hôtel des ventes.",
 	-- ["{npc:14504}: it binds itself to you"] = "{npc:14504} : il se lie à vous",
+	-- ["{npc:14522}, beside {quest:7623}, sells the {item:18687} for 150 gold. He deals with you only while a {item:18802} is active."] = "{npc:14522}, à côté de {quest:7623}, vend la {item:18687} pour 150 pièces d'or. Il ne traite avec vous que tant qu'une {item:18802} est active.",
 	-- ["{npc:14522}, beside {quest:7623}, sells the {item:18687}; he only deals with you while a {item:18802} is active. Bring plenty of gold."] = "{npc:14522}, à côté de {quest:7623}, vend {item:18687} ; il ne traite avec vous que sous l'effet d'une {item:18802}. Prévoyez beaucoup d'or.",
 	-- ["{npc:14523} waits in a side chamber by a bridge on the way back up. Speak to him and he and his four guards attack; none are elite. Take his heart back to {npc:9516}, drinking another potion if the first wore off."] = "{npc:14523} attend dans une salle latérale près d'un pont, sur le chemin du retour. Parlez-lui : lui et ses quatre gardes attaquent ; aucun n'est élite. Rapportez son cœur à {npc:9516}, en buvant une autre potion si la première s'est dissipée.",
+	-- ["{npc:14523} waits in a small side room up a bridge you passed on the way down. Speak to him and he and four guards attack (all level 57, none elite): let your voidwalker hold the guards and burn {npc:14523}, sacrificing it if you must. Or click off your {spell:23179} aura to start the fight, kill {npc:14523}, then drink another potion: the guards stop at once. Take his heart back to {npc:9516} with a potion active."] = "{npc:14523} attend dans une petite salle latérale, en haut d'un pont que vous avez passé en descendant. Parlez-lui et il attaque avec quatre gardes (tous de niveau 57, aucun élite) : laissez votre marcheur du Vide retenir les gardes et concentrez-vous sur {npc:14523}, en sacrifiant le marcheur s'il le faut. Ou bien retirez votre aura {spell:23179} pour lancer le combat, tuez {npc:14523}, puis buvez une autre potion : les gardes s'arrêtent aussitôt. Rapportez son cœur à {npc:9516} avec une potion active.",
 	-- ["{quest:7562} and his goblin {npc:14437} camp at the {area:255}, in the north-west of the {zone:1428}, west of {area:254}. The chain is long, costs gold at {npc:14437}'s and ends in two dungeons."] = "{quest:7562} et son gobelin {npc:14437} campent à l'{area:255}, au nord-ouest des {zone:1428}, à l'ouest du {area:254}. La chaîne est longue, coûte de l'or chez {npc:14437} et se termine dans deux donjons.",
 	-- ["{quest:7625}, from {npc:14522}"] = "{quest:7625}, auprès de {npc:14522}",
 }

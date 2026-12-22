@@ -661,3 +661,47 @@ test('Blasted Lands coastal strip area matches TravelData.lua and overland route
 	assert.equal(out.coastZone, 'misty-reed-strand-coast');
 	assert.equal(out.nethergardeZone, 1419);
 });
+
+test('Feathermoon Stronghold islands area matches TravelData.lua and routes across the bay by boat instead of swimming (#6951)', () => {
+	const feralas = { c: 1, top: -2366.667, bottom: -7000, left: 5441.667, right: -1508.333 };
+	const areas = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'crossings.json'), 'utf8')).areas;
+	const island = areas.find((a) => a.id === 'feathermoon-islands');
+	assert.ok(island, 'feathermoon-islands area entry exists in data/crossings.json');
+	const f = new Frames(
+		{ ...readFix('map-frames.json').era, 1444: feralas },
+		{ ...readFix('zones.json'), 1444: { name: 'Feralas', type: 3 } },
+	);
+	const set = validateCrossings({ schema: 1, areas: [island] }, f);
+	assert.deepEqual(set.errors, []);
+	const generated = crossingsLua(set, f, { complete: true, live: {} }).find((line) => line.includes('id = "feathermoon-islands"'));
+	assert.ok(generated, 'crossingsLua generates the feathermoon-islands line');
+	assert.ok(fs.readFileSync(path.join(ROOT, 'addon', 'Polestar', 'Nav', 'TravelData.lua'), 'utf8').includes(generated));
+
+	const { emitted: [out] } = runAddon({ script: plannerLua() + `
+		local N = Polestar.Nav
+		local function route(from, to)
+			local res = {}
+			for _, l in ipairs(N.PlanRoute({
+				c = 1, map = from.map, wx = from.wx, wy = from.wy,
+				target = to, faction = 1, level = 46, speed = 7,
+			}) or {}) do
+				res[#res + 1] = l.transport and l.transport.id or l.kind
+			end
+			return res
+		end
+		local courierBoat = { c = 1, map = 1444, wx = -5384.4, wy = 2285.7, label = "Wrecked Row Boat" }
+		local shalzarusCave = { c = 1, map = 1444, wx = -5634.5, wy = 3457.5, label = "Mysterious Relic" }
+		emit({
+			toMainland = route({ map = 1444, wx = -4500.3, wy = 3135.0 }, courierBoat),
+			toIsleOfDread = route({ map = 1444, wx = -4381.7, wy = 3289.3 }, shalzarusCave),
+			islandZone = N.travel.ZoneOf(1444, 1, -4500.3, 3135.0),
+			zorbinBeach = N.travel.ZoneOf(1444, 1, -4023.4, 2897.9),
+			courierZone = N.travel.ZoneOf(1444, 1, -5384.4, 2285.7),
+		})
+	` });
+	assert.deepEqual(out.toMainland, ['walk', 'boat-feathermoon', 'walk']);
+	assert.deepEqual(out.toIsleOfDread, ['walk']);
+	assert.equal(out.islandZone, 'feathermoon-islands');
+	assert.equal(out.zorbinBeach, 1444);
+	assert.equal(out.courierZone, 1444);
+});

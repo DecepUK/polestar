@@ -106,7 +106,8 @@ return {
 	["Work the Gorishi Wasps along the northern outer edge of the {area:540}, clear of the denser hive center. Careful: Gorishi Workers that drop below 45% health can call nearby allies within 25 yd."] = "",
 
 	-- Step 19: Research Equipment
-	["The expedition's lost equipment lies in the south-west jungle."] = "Die verlorene Ausrüstung der Expedition liegt im südwestlichen Dschungel.",
+	-- plural, as words: Plated Stegodons = {npc:6502} Plated Stegodon · Elder Diemetradons = {npc:9164} Elder Diemetradon
+	["Watch for elite Plated Stegodons (52-54) near the equipment in the south-west jungle. Wait for a gap between them and the level 53-55 Elder Diemetradons."] = "",
 
 	-- Step 20: Western jungle and hot springs: kill these as you meet them
 	["Western jungle and hot springs: kill these as you meet them"] = "",
@@ -342,6 +343,7 @@ return {
 	-- ["The book lies in the ruined inn of {area:2627}."] = "Das Buch liegt im zerstörten Gasthaus von {area:2627}.",
 	-- ["The doll's head and its two sides lie in the houses around {npc:10926}; join them from your bags."] = "Der Kopf der Puppe und ihre beiden Seiten liegen in den Häusern um {npc:10926}; füge sie in deinen Taschen zusammen.",
 	-- ["The expedition's crate sits at an abandoned camp in the eastern jungle."] = "Die Kiste der Expedition steht in einem verlassenen Lager im östlichen Dschungel.",
+	-- ["The expedition's lost equipment lies in the south-west jungle."] = "Die verlorene Ausrüstung der Expedition liegt im südwestlichen Dschungel.",
 	-- ["The gorillas live on the north-east plateau. Stay out of the deepest cave: {npc:9622} lives there."] = "Die Gorillas leben auf dem nordöstlichen Plateau. Bleib aus der hintersten Höhle fern: Dort lebt {npc:9622}.",
 	-- ["The hearth lands in {area:976}: {npc:11758} takes the {area:983} and Tran'rek Thistleshrub Valley, both done on the way into the crater."] = "Der Ruhestein bringt dich nach {area:976}: {npc:11758} nimmt {area:983} und das Tal von Tran'rek Distelstrauch an, beides auf dem Weg in den Krater erledigt.",
 	-- ["The mountain lets you out beside {area:252}, full of 55-57 orcs. Follow the road east along the northern cliffs to the Horde camp at {area:251}."] = "Der Berg lässt dich neben der {area:252} hinaus, voller Orcs der Stufe 55-57. Folge der Straße an den nördlichen Klippen nach Osten zum Lager der Horde am {area:251}.",

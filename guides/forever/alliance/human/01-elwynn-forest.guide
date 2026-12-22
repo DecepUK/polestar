@@ -629,7 +629,7 @@ step Surena Caledon
 step The Binding
   only Warlock
   zone Stormwind City
-  tip Gakin the Darkbinder and the summoning circle are in the cellar of the Slaughtered Lamb, in Stormwind's Mage Quarter.
+  tip Gakin the Darkbinder is in the cellar of the Slaughtered Lamb, in Stormwind's Mage Quarter. Take the stairs behind Gakin down and follow the lowest corridor to the side stairs on the left for the glowing purple summoning circle.
   enter "Stormwind City" @69.5,85.5
   turnin 1688                                 -- Gakin the Darkbinder
   accept 1689

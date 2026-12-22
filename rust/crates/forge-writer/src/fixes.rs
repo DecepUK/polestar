@@ -2047,6 +2047,28 @@ mod tests {
 	}
 
 	#[test]
+	fn elven_gem_collection_gets_optional_goggles_on_both_routes() {
+		let alliance = include_str!("../../../../guides/forever/alliance/40-50/01-stranglethorn-vale.guide");
+		let horde = include_str!("../../../../guides/forever/horde/30-40/05-arathi-highlands.guide");
+		let all: Value = serde_json::from_str(include_str!("../../../../data/guide-fixes.json")).unwrap();
+		let record = all["fixes"].as_array().unwrap().iter().find(|r| r["id"] == "arathi-elven-gems-equip-goggles").unwrap();
+		let offer = all["fixes"].as_array().unwrap().iter().find(|r| r["id"] == "arathi-elven-gems-offer-goggles").unwrap();
+		let fixes = json!({ "fixes": [record, offer] });
+		for source in [alliance, horde] {
+			let seed = source.replace("  equip 4491 optional\n", "").replace(record["goalNote"].as_str().unwrap(), "Elven Gem");
+			let (out, rows) = run(&seed, json!({}), fixes.clone(), &[666]);
+			let mut lines = out.lines().map(str::trim);
+			assert_eq!(lines.find(|line| *line == "equip 4491 optional"), Some("equip 4491 optional"));
+			assert!(lines.next().is_some_and(|line| line.starts_with("collect 4492 quest 666") && line.ends_with(record["goalNote"].as_str().unwrap())));
+			assert!(rows.iter().all(|r| r.state == "applied"));
+			assert_eq!(out.matches("equip 4491 optional").count(), 1);
+			let (again, rows) = run(&out, json!({}), fixes.clone(), &[666]);
+			assert_eq!(again, out);
+			assert!(rows.iter().all(|r| r.state == "redundant"));
+		}
+	}
+
+	#[test]
 	fn booty_bay_bind_goals_point_downstairs() {
 		let all: Value = serde_json::from_str(include_str!("../../../../data/guide-fixes.json")).unwrap();
 		let record = all["fixes"].as_array().unwrap().iter().find(|r| r["id"] == "booty-bay-innkeeper-floor").unwrap();

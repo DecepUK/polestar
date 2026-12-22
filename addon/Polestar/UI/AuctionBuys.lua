@@ -572,9 +572,23 @@ function AU.CanBuyGoal(goal)
 end
 
 -- The guide window's menu: "Auction house buys (N)" while there are any.
-function AU.MenuItem()
+function AU.MenuItem(cachedOnly)
 	if not on() then return nil end
-	local n = #AB().List("all")
+	local A = AB()
+	local list
+	if cachedOnly and A.CachedList then
+		list = A.CachedList("all")
+		if not list then
+			local E = ns.Engine
+			local hasGuide = E and E.GetGuide and E.GetGuide()
+			local log = ns.Compat and ns.Compat.GetLogQuests and ns.Compat.GetLogQuests()
+			if not hasGuide and not (log and log[1]) then return nil end
+			return { text = L["Auction house buys"], icon = "icon-buy", onClick = AU.Show }
+		end
+	else
+		list = A.List("all")
+	end
+	local n = #list
 	if n == 0 then return nil end
 	return { text = format(L["Auction house buys (%d)"], n), icon = "icon-buy", onClick = AU.Show }
 end

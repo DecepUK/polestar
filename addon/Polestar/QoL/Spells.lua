@@ -169,8 +169,11 @@ local function player()
 end
 
 local function raceBit()
-	local id = UnitRace and select(3, UnitRace("player"))
-	return tonumber(id)
+	if not UnitRace then return nil end
+	local id = select(3, UnitRace("player"))
+	local R = ns.Compat and ns.Compat.Readable
+	if R then id = R(id) elseif issecretvalue and issecretvalue(id) then id = nil end
+	return type(id) == "number" and id or tonumber(id)
 end
 
 local function raceOk(entry, rid)

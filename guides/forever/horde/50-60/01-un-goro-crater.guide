@@ -125,7 +125,7 @@ step The Slithering Scar: Scent Gland
   collect 11837 quest 4496.1 npc 6551 @46.37,74.48 map 1449
 
 step Research Equipment
-  tip The expedition's lost equipment lies in the south-west jungle.
+  tip Watch for elite Plated Stegodons (52-54) near the equipment in the south-west jungle. Wait for a gap between them and the level 53-55 Elder Diemetradons.
   collect 11112 quest 3881.2 @38.5,66.1
 
 step Western jungle and hot springs: kill these as you meet them

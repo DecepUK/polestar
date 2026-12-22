@@ -207,8 +207,8 @@ return {
 
 	-- Step 51: Craft 23 Bolts of Mageweave · keep them for the leggings at 185
 	["Craft 23 Bolts of Mageweave · keep them for the leggings at 185"] = "制作 23 卷魔纹布卷 · 留到 185 点制作护腿",
-	-- {skill:197} Tailoring
-	["They take {skill:197} to about 150."] = "这一批可把{skill:197}练到约 150 点。",
+	-- {item:4338} Mageweave Cloth
+	["Each extra bolt for skill takes 5 more {item:4338}."] = "",
 
 	-- Step 53: Buy 40 Red Dye
 	-- {item:2604} Red Dye
@@ -630,6 +630,7 @@ return {
 	-- ["Teaches {item:13863} (needs {skill:197} 230). Vendors sell it in limited stock that restocks."] = "学会{item:13863}（需要{skill:197} 230）。商人限量出售并会补货。",
 	-- ["Teaches {item:254123} (needs {skill:197} 250)."] = "学会{item:254123}（需要{skill:197} 250）。",
 	-- ["Teaches {item:7053} (needs {skill:197} 140). Vendors sell it in limited stock that restocks."] = "学会{item:7053}（需要{skill:197} 140）。商人限量出售并会补货。",
+	-- ["They take {skill:197} to about 150."] = "这一批可把{skill:197}练到约 150 点。",
 	-- ["What 1-75 takes that the Auction House sells: 144 {item:2589}. The counts drop by what your bags, bank and mail hold."] = "1-75阶段所需材料中拍卖行有售的：144个{item:2589}。背包、银行和邮箱中已有的数量会自动扣除。",
 	-- ["What 150-225 takes that the Auction House sells: 264 {item:4306} and 900 {item:4338}. The counts drop by what your bags, bank and mail hold."] = "150-225阶段所需材料中拍卖行有售的：264个{item:4306}和900个{item:4338}。背包、银行和邮箱中已有的数量会自动扣除。",
 	-- ["What 225-300 takes that the Auction House sells: 420 {item:8170}, 3195 {item:14047}, 124 {item:14227} and a {item:14504}. The counts drop by what your bags, bank and mail hold."] = "225-300阶段所需材料中拍卖行有售的：420个{item:8170}、3195个{item:14047}、124个{item:14227}和1个{item:14504}。背包、银行和邮箱中已有的数量会自动扣除。",

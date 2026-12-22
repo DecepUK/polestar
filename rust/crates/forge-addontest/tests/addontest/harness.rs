@@ -33,7 +33,8 @@ fn an_addon_loads_by_its_toc_with_its_name_and_namespace_and_is_marked_as_addon_
 	let out = run_addon(&RunAddon {
 		stubs: vec!["stub_recorder.lua"],
 		addons: vec![Addon::name("Polestar_Recorder")],
-		script: r#"local n = 0; for src, name in pairs(stub.addonSources) do if name == "Polestar_Recorder" and src:find("/addon/Polestar_Recorder/", 1, true) then n = n + 1 end end; emit(n > 0)"#
+		// The source is the checkout's own path, with Windows' separators there.
+		script: r#"local n = 0; for src, name in pairs(stub.addonSources) do if name == "Polestar_Recorder" and src:gsub("\\", "/"):find("/addon/Polestar_Recorder/", 1, true) then n = n + 1 end end; emit(n > 0)"#
 			.into(),
 		..Default::default()
 	})
@@ -69,4 +70,14 @@ emit({ string.format("%2$s %1$s", "a", "b"), ("%2$5.1f|%1$-3s|%%|%3$d"):format("
 	assert_eq!(out, vec![json!(["b a", "  2.5|x  |%|7", "c c", "b, a", "5%"])]);
 	let e = run_addon(&RunAddon { script: r#"emit(string.format("%3$s", "a", "b"))"#.into(), ..Default::default() }).unwrap_err();
 	assert!(e.contains("bad argument #4 to 'format' (no value)"), "{e}");
+}
+
+/// The stubs are on `package.path`: stub_maps.lua and stub_nav.lua require stub_ground. The checkout's folder
+/// is canonical, and a canonical Windows path begins with `\\?\`, whose `?` is the template's wildcard: with
+/// that prefix in the template `require` looked for `\\stub_ground\C:\...` and every map and navigation test
+/// stopped at its first line there.
+#[test]
+fn a_stub_requires_another_by_its_name_whatever_the_checkout_s_folder_is_spelled() {
+	let out = run_addon(&RunAddon { script: r#"emit({ ground = type(require("stub_ground")) })"#.into(), ..Default::default() }).unwrap();
+	assert_eq!(out, vec![json!({ "ground": "function" })]);
 }

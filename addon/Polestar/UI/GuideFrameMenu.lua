@@ -192,7 +192,7 @@ ns.UI.GuideFrame.Part(function(GF)
 		end
 		-- The quest items to buy at the auction house (UI/AuctionBuys.lua), while there are any; a profession guide's
 		-- materials to buy in the same window, while one with materials runs (#4274).
-		local ah = not lite and UI.AuctionBuys and UI.AuctionBuys.MenuItem()
+		local ah = not lite and UI.AuctionBuys and UI.AuctionBuys.MenuItem(true)
 		if ah then add(ah) end
 		local shopping = not lite and UI.AuctionBuys and UI.AuctionBuys.ShoppingMenuItem()
 		if shopping then add(shopping) end

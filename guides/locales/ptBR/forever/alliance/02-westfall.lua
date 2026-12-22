@@ -64,7 +64,7 @@ return {
 
 	-- Step 14: The Binding
 	-- {npc:6122} Gakin the Darkbinder · {object:2164} Slaughtered Lamb · {zone:1453} Stormwind · {object:2101} Mage Quarter
-	["{npc:6122} is in the cellar of the {object:2164}, in {zone:1453}'s {object:2101}."] = "",
+	["{npc:6122} is in the cellar of the {object:2164}, in {zone:1453}'s {object:2101}. Take the stairs behind {npc:6122} down and follow the lowest corridor to the side stairs on the left for the glowing purple summoning circle."] = "",
 	-- {npc:5676} Summoned Voidwalker · {item:6928} Bloodstone Choker
 	["{npc:5676}: use the {item:6928} at the circle"] = "{npc:5676}: use o {item:6928} no círculo",
 

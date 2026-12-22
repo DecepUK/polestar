@@ -128,8 +128,8 @@ test('every zone crossing in data/crossings.json is walkable end-to-end and reac
 		}
 	}
 
-	assert.equal(crossCount, 69, `expected 69 continental crossings in data/crossings.json, got ${crossCount}`);
-	assert.equal(dirCount, 137, `expected 137 directed crossings in data/crossings.json, got ${dirCount}`);
+	assert.equal(crossCount, 70, `expected 70 continental crossings in data/crossings.json, got ${crossCount}`);
+	assert.equal(dirCount, 139, `expected 139 directed crossings in data/crossings.json, got ${dirCount}`);
 	for (const direction of ['a->b', 'b->a']) {
 		const id = `mulgore--stonetalon-mountains-north-trail|${direction}`;
 		assert.ok(queries.some((q) => q.id === id), `missing northern trail walk ${id}`);

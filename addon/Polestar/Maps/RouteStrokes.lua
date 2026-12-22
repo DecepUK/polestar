@@ -470,6 +470,12 @@ local function bows(path)
 	return path.n == 2 and (path.kind == "boat" or path.kind == "zeppelin" or path.kind == "airship")
 end
 
+local function segmentStrength(path, i, strength)
+	local entry = path.indoor and path.indoor[i]
+	if entry and (path.progress or 0) < entry then return strength * 0.58 end
+	return strength
+end
+
 -- How a path is drawn in the view's style; sets fade, its strength.
 local function modeOf(path)
 	local kind = path.kind
@@ -608,9 +614,10 @@ function Strokes.Map(buffer, paths, view)
 					-- and a walk's path points a few: keep longer strokes (the line's
 					-- pieces at least LINE_MIN), but always the last point.
 					local least = kind == "flight" and 3 or merges and LINE_MIN
-					local short = least and px and x and i < n and c == pc
+					local short = least and (not path.indoor or path.indoor[i] == path.indoor[i+1]) and px and x and i < n and c == pc
 						and ((x - px) * width) ^ 2 + ((y - py) * height) ^ 2 < (least / scale) ^ 2
 					if not short then
+						fade = segmentStrength(path, i, strength)
 						if px and x and c == pc then Line(px, py, x, y, color, mode) end
 						pc, px, py = c, x, y
 					end
@@ -803,8 +810,9 @@ function Strokes.Minimap(buffer, paths, view)
 					local ci = cs[i]
 					local bx, by
 					if ci == c then bx, by = Project(xs[i], ys[i], x, y, radius, cosine, sine) end
-					if not (merges and px and bx and pc == ci and i < n
+					if not (merges and (not path.indoor or path.indoor[i] == path.indoor[i+1]) and px and bx and pc == ci and i < n
 						and ((bx - px) * mmHalf) ^ 2 + ((by - py) * mmHalf) ^ 2 < least) then
+						fade = segmentStrength(path, i, strength)
 						if px and bx and pc == ci then MinimapSegment(px, py, bx, by, color, mode) end
 						pc, px, py = ci, bx, by
 					end

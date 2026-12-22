@@ -688,7 +688,7 @@ test('Culling the Competition: Slag Pit is the Taskmasters\' last stop (#3722); 
 		[5840, 10, [[38.15, 51.36], [37.69, 49.65], [40.58, 49.48], [40.01, 48.33]]],
 	]) {
 		const { goal, step } = target(id);
-		assert.deepEqual(goal.spots.map(({ x, y, r }) => [x, y, r]), points.map(p => [...p, radius]));
+		assert.deepEqual(goal.spots.filter((s) => !s.alt).map(({ x, y, r }) => [x, y, r]), points.map(p => [...p, radius]));
 		assert.equal(goal.count, id === 5840 ? 8 : 15);
 		if (id === 5840) assert.ok(!step.when?.some(p => p.k === 'group'));
 	}
@@ -2731,10 +2731,14 @@ test('Alliance Desolace: Centaur Bounty\'s ears and the Carved Centaur Totems ar
 	const local = new Set([4632, 4633, 4634, 4635, 4636, 4637, 5600, 12976, 12977]);
 	for (const [quest, item] of [[1387, 6067], [93224, 254432]]) {
 		const { goal } = list[at(list, `collect ${item} quest ${quest}`, (g) => g.t === 'collect' && g.item === item && g.quest === quest)];
-		assert.ok(goal.spots.length >= 2, `${quest}: search more than one Kolkar camp`);
+		assert.ok(goal.spots.filter((s) => !s.alt).length >= 2, `${quest}: search more than one Kolkar camp`);
 		const groups = goal.fromNpcsAt?.split(';');
 		if (groups) assert.equal(groups.length, goal.spots.length, `${quest}: a target list for every spot`);
 		for (const [i, spot] of goal.spots.entries()) {
+			if (spot.alt) {
+				assert.ok(spot.n > 0 && groups?.[i], 'each alternative camp has its own targets');
+				continue;
+			}
 			assert.ok(spot.x >= 67 && spot.x <= 76 && spot.y >= 38 && spot.y <= 53, `${quest}: spot ${spot.x},${spot.y} is in Kolkar Village`);
 			const targets = groups ? groups[i].split(',').filter(Boolean).map(k => goal.fromNpcs[Number(k) - 1]) : goal.fromNpcs;
 			assert.ok(targets.length && targets.every(n => local.has(n.npc)), `${quest}: every target at ${spot.x},${spot.y} belongs to the Kolkar camp`);

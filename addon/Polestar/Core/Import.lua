@@ -629,7 +629,7 @@ local function fromTree(tree)
 			return nil, (L["This import string holds a text longer than Polestar reads (%s): %d characters at most."]):format(escape(entry.field), entry.long)
 		end
 		if type(entry) == "table" and entry.field then
-			return nil, (L["This import string holds a field Polestar does not read (%s). It may need a newer Polestar."]):format(escape(entry.field))
+			return nil, (L["This import string holds a field Polestar does not read (%s)."]):format(escape(entry.field))
 		end
 		return nil, damaged()
 	end

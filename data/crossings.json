@@ -624,6 +624,22 @@
 			}
 		},
 		{
+			"id": "feralas--thousand-needles-thalanaar",
+			"source": "Thalanaar flight master (taxi node 31) and the path to her from Thousand Needles on the shipped walking maps (#6805, from 33.75,25.91). The northern crossing leads away from the camp.",
+			"a": {
+				"map": 1444,
+				"x": 89.46,
+				"y": 45.87,
+				"radius": 15
+			},
+			"b": {
+				"map": 1441,
+				"x": 8.89,
+				"y": 17.88,
+				"radius": 15
+			}
+		},
+		{
 			"id": "carbonite-the-barrens--thousand-needles",
 			"a": {
 				"map": 1413,
@@ -1456,6 +1472,13 @@
 			"z": { "min": 200, "max": 350 },
 			"target": true,
 			"note": "Archmage Xylem's tower plateau on the cliff in Azshara: Nyrill's portal down (26.47,46.27, z 227.4), Sanath Lim-yo's landing (26.33,46.25, z 227.3), Coral Moongale (29.65,41.37, z 275.6), Archmage Xylem (29.25,40.21, z 304.8), Rayan Dawnrisen (30.01,40.18, z 304.9), and Joy Ar'nareth (30.02,40.14, z 304.9) stand on the plateau above z 200, while Sanath Lim-yo's camp (28.11,50.09, z 121.1) and surrounding cliff-foot spawns sit outside or below z 174. Reached only via Sanath Lim-yo's teleport and left via Nyrill's, so ground travel cannot walk up the cliff to Nyrill; heightless targets in the plateau box still resolve to the plateau while cliff-foot points stay in Azshara (#5879)."
+		},
+		{
+			"id": "feathermoon-islands",
+			"name": "Feathermoon Stronghold",
+			"map": 1444,
+			"box": { "x1": 20.0, "y1": 37.0, "x2": 36.5, "y2": 86.0 },
+			"note": "Sardor Isle (Feathermoon Stronghold, flight master at 30.26,43.32, inn at 30.97,43.49, boat dock at 31.01,39.51, and Ruins of Solarsal) together with the Isle of Dread south of it (Lord Shalzaru at 28.5,70.5) sit offshore on Feralas's map (1444), separated from mainland Feralas (east of x 41 and north of y 36, including The Forgotten Coast dock at 43.13,42.76 and Zorbin Fandazzle's northern beach at 34-38.6,32.9-35.8) by open water. Isolating the islands keeps Sardor Isle <-> Isle of Dread swims direct while routes between Feathermoon Stronghold and mainland Feralas use the Feathermoon ferry or flight master instead of swimming across the bay (#6951)."
 		}
 	]
 }

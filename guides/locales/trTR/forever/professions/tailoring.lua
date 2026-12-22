@@ -207,8 +207,8 @@ return {
 
 	-- Step 51: Craft 23 Bolts of Mageweave · keep them for the leggings at 185
 	["Craft 23 Bolts of Mageweave · keep them for the leggings at 185"] = "23 Bolt of Mageweave üret · bunları 185'teki bacaklıklar için sakla",
-	-- {skill:197} Tailoring
-	["They take {skill:197} to about 150."] = "Bunlar {skill:197} becerini yaklaşık 150'ye çıkarır.",
+	-- {item:4338} Mageweave Cloth
+	["Each extra bolt for skill takes 5 more {item:4338}."] = "",
 
 	-- Step 53: Buy 40 Red Dye
 	-- {item:2604} Red Dye
@@ -561,4 +561,7 @@ return {
 	-- {item:254123} Runecloth Cuffs
 	["Craft 31 {item:254123} until 290"] = "290'a kadar 31 {item:254123} üret",
 	["Then only the two Auction House patterns reach 300."] = "Bundan sonra seni 300'e yalnızca Auction House'tan alınan iki desen çıkarır.",
+
+	-- No longer in the guide (its English changed or it went away): reuse or delete.
+	-- ["They take {skill:197} to about 150."] = "Bunlar {skill:197} becerini yaklaşık 150'ye çıkarır.",
 }

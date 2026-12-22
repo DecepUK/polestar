@@ -265,8 +265,8 @@ return {
 
 	-- Step 62: Craft 23 Bolts of Mageweave · keep them for the leggings at 185
 	["Craft 23 Bolts of Mageweave · keep them for the leggings at 185"] = "",
-	-- {skill:197} Tailoring
-	["They take {skill:197} to about 150."] = "",
+	-- {item:4338} Mageweave Cloth
+	["Each extra bolt for skill takes 5 more {item:4338}."] = "",
 
 	-- Step 63: Get 69 Strange Dust · Disenchant: Professions tab (K by default)
 	-- {item:10940} Strange Dust

@@ -8,7 +8,7 @@ use forge_guide::js::{cmp_utf16, V};
 use super::geo::{round, Frames};
 use super::taxi::{spawn_points, LiveFrames};
 
-const INNS: [(&[&str], i64, i64); 51] = [
+const INNS: [(&[&str], i64, i64); 52] = [
 	(&["Goldshire"], 1429, 295),
 	(&["Thunderbrew Distillery", "Kharanos"], 1426, 1247),
 	(&["Deepwater Tavern", "Menethil Harbor"], 1437, 1464),
@@ -71,6 +71,9 @@ const INNS: [(&[&str], i64, i64); 51] = [
 	// Eternity", AreaTable 16849 under Mount Hyjal) and lands there with the Hearthstone twice after; the
 	// Mount Hyjal guides bind there (`sethome "Summit of Eternity"`).
 	(&["Summit of Eternity"], 2482, 243815),
+	// Azshara, Talrendis Point (Forever innkeeper Berdun Cliffbrew, #6702): AreaTable 3137 under
+	// Azshara (16).
+	(&["Talrendis Point"], 1447, 240482),
 ];
 
 pub struct Inn {
@@ -218,6 +221,32 @@ mod tests {
 		let got: Vec<_> = inns.iter().map(|i| (i.location.as_str(), i.area, i.npc, i.map, i.x, i.y, i.f, i.c)).collect();
 		assert_eq!(got, [("Summit of Eternity", Some(16849.0), 243815, 2482, 70.87, 51.55, "l", 1.0)]);
 		let theirs: Vec<&String> = warnings.iter().filter(|w| w.starts_with("inn Summit of Eternity:")).collect();
+		assert!(theirs.is_empty(), "{theirs:?}");
+	}
+
+	// #6702: Talrendis Point's innkeeper Berdun Cliffbrew (240482) in Azshara (1447) carries
+	// AreaTable 3137 so a Hearthstone bound there is routed from anywhere in Azeroth.
+	#[test]
+	fn talrendis_point_s_innkeeper_berdun_cliffbrew_stands_in_azshara_with_area_3137() {
+		let zones = parse_json(r#"{"1447":{"id":1447,"name":"Azshara","areaId":16,"c":1}}"#).unwrap();
+		let frames = Frames::new(&parse_json(r#"{"1447":{"c":1,"top":5341.667,"bottom":1960.417,"left":-3277.083,"right":-8347.916}}"#).unwrap(), &zones);
+		let azshara = parse_json(r#"{"c":1,"top":5341.667,"bottom":1960.417,"left":-3277.083,"right":-8347.916}"#).unwrap();
+		let live: LiveFrames = [(1447, Frame::of(&azshara))].into_iter().collect();
+		let npcs = parse_json(r#"{"240482":{"id":240482,"name":"Berdun Cliffbrew","faction":"A","roles":["innkeeper"],"spawns":{"1447":{"f":"l","pts":[[12.51,77.33]]}}}}"#).unwrap();
+		let areas = parse_json(
+			r#"{"build":"1.60.1.1",
+				"byId":{
+					"16":{"id":16,"name":"Azshara","c":1,"parent":0},
+					"3137":{"id":3137,"name":"Talrendis Point","c":1,"parent":16}},
+				"byName":{
+					"azshara":[{"id":16,"name":"Azshara","c":1,"parent":0}],
+					"talrendis point":[{"id":3137,"name":"Talrendis Point","c":1,"parent":16}]}}"#,
+		)
+		.unwrap();
+		let (inns, warnings) = build_inns(&frames, &npcs, &live, &areas, &zones);
+		let got: Vec<_> = inns.iter().map(|i| (i.location.as_str(), i.area, i.npc, i.faction, i.map, i.x, i.y, i.f, i.c)).collect();
+		assert_eq!(got, [("Talrendis Point", Some(3137.0), 240482, 1, 1447, 12.51, 77.33, "l", 1.0)]);
+		let theirs: Vec<&String> = warnings.iter().filter(|w| w.starts_with("inn Talrendis Point:")).collect();
 		assert!(theirs.is_empty(), "{theirs:?}");
 	}
 }

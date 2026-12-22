@@ -17,6 +17,13 @@ const ELWYNN: u32 = 1429;
 const DUN_MOROGH: u32 = 1426;
 const TELDRASSIL: u32 = 1438;
 const DUROTAR: u32 = 1411;
+const SWAMP_OF_SORROWS: u32 = 1435;
+const ASHENVALE: u32 = 1440;
+const FELWOOD: u32 = 1448;
+const DUSTWALLOW: u32 = 1445;
+const FERALAS: u32 = 1444;
+const LOCH_MODAN: u32 = 1432;
+const ALTERAC: u32 = 1416;
 const MULGORE: u32 = 1412;
 const TIRISFAL: u32 = 1420;
 const ZEPHRAS: u32 = 2521;
@@ -257,6 +264,21 @@ pub const CURATED: &[(&str, &str, u32)] = &[
 	("DRUID", "Xyton Silverwind", ZEPHRAS),
 	("DRUID", "Lotheluum Starbreeze", ZEPHRAS),
 	("DRUID", "Naeluna Swiftmend", ZEPHRAS),
+	// Out-of-town trainers: their ids were listed by hand for #1507 (training with them counts),
+	// so that a step and the reminder can name them too (#6115).
+	("WARRIOR", "Malosh", SWAMP_OF_SORROWS),
+	("SHAMAN", "Haromm", SWAMP_OF_SORROWS),
+	("HUNTER", "Ogromm", SWAMP_OF_SORROWS),
+	("WARLOCK", "Kartosh", SWAMP_OF_SORROWS),
+	("HUNTER", "Danlaar Nightstride", ASHENVALE),
+	("HUNTER", "Alenndaar Lapidaar", ASHENVALE),
+	("HUNTER", "Kaerbrus", FELWOOD),
+	("DRUID", "Golhine the Hooded", FELWOOD),
+	("PALADIN", "Brother Karman", DUSTWALLOW),
+	("WARRIOR", "Captain Evencane", DUSTWALLOW),
+	("DRUID", "Jannos Lighthoof", FERALAS),
+	("HUNTER", "Dargh Trueaim", LOCH_MODAN),
+	("DRUID", "Alfina Nightgaze", ALTERAC),
 	// Trainers with no <… Trainer> tag, seen training in the game.
 	("WARLOCK", "Strahad Farsan", BARRENS),
 	// Out-of-capital trainers.

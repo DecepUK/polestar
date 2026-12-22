@@ -12,7 +12,7 @@ use crate::codec::border_edges_match_slab;
 use crate::cost::{
 	attr, drop_extra_cost_yards, move_type, offmesh_flags, tile_key, voxel_to_world, world_to_tile, wrng_area, FALL_COMFORT_FREE, FALL_MAX, FALL_MAX_WATER, GEO_DROP_MAX, RUN_SPEED, SAFE_FALL,
 };
-use crate::prune::{point_in_poly_2d, PruneBridge};
+use crate::prune::{point_in_poly_2d, Islands, PruneBridge};
 use crate::telemetry::{MapTelemetry, VetoDrop};
 use crate::wrng::{border_edge_side, side_delta, RawTile, WrngContinent};
 use forge_nav::grid::cell_centre;
@@ -285,7 +285,7 @@ fn reviewed(map: u32) -> Vec<OverrideEntry> {
 	out
 }
 
-fn floor_z(mesh: &WrngContinent, t: &RawTile, pi: usize, x: f64, y: f64) -> Option<f64> {
+pub(crate) fn floor_z(mesh: &WrngContinent, t: &RawTile, pi: usize, x: f64, y: f64) -> Option<f64> {
 	let p = &t.polys[pi];
 	let vert = |idx: usize| t.vert_world(mesh.orig_wx, mesh.orig_wy, p.verts[idx]);
 	let a = vert(0);
@@ -450,6 +450,10 @@ pub fn snap_mesh_3d(mesh: &WrngContinent, wx: f64, wy: f64, wz: f64, max_xy: f64
 			let Some(&ti) = mesh.by_key.get(&tile_key(tx, ty)) else { continue };
 			let t = &mesh.tiles[ti];
 			for (pi, p) in t.polys.iter().enumerate() {
+				// Do not move an existing lift, stitch or drop onto a one-way slide.
+				if p.area == wrng_area::RUTSCH && area_filter.is_none() {
+					continue;
+				}
 				if let Some(af) = area_filter {
 					if p.area != af {
 						continue;
@@ -485,6 +489,7 @@ pub struct OffMeshStats {
 	pub dry_drops: usize,
 	pub water_drops: usize,
 	pub telemetry_stitches: usize,
+	pub indoor_stitches: usize,
 	pub telemetry_drops: usize,
 	pub rejected_portal: usize,
 	pub rejected_veto: usize,
@@ -691,6 +696,172 @@ fn ledge_area_under_100(mesh: &WrngContinent, internal_adj: &[Vec<Vec<u16>>], ti
 	area < 100.0
 }
 
+type Point = [f64; 3];
+
+#[derive(Clone, Copy)]
+struct Rim {
+	tile: usize,
+	poly: usize,
+	a: Point,
+	b: Point,
+}
+
+impl Rim {
+	fn at(self, t: f64) -> Point {
+		std::array::from_fn(|i| self.a[i] + t * (self.b[i] - self.a[i]))
+	}
+
+	// A closest pair either includes an endpoint or is perpendicular
+	// to both edges. Also project in XY to catch split sloping edges.
+	fn matches(self, other: Self, mut visit: impl FnMut(Point, Point, bool)) {
+		let sub = |a: Point, b: Point| -> Point { std::array::from_fn(|i| a[i] - b[i]) };
+		let dot = |a: Point, b: Point| a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+		let (u, v, w) = (sub(self.b, self.a), sub(other.b, other.a), sub(self.a, other.a));
+		for (edge, points, flip) in [(self, other, false), (other, self, true)] {
+			let mut d = sub(edge.b, edge.a);
+			for xy in [false, true] {
+				if xy {
+					d[2] = 0.;
+				}
+				let len2 = dot(d, d);
+				if len2 == 0. {
+					continue;
+				}
+				for p in [points.a, points.b] {
+					let q = edge.at((dot(sub(p, edge.a), d) / len2).clamp(0., 1.));
+					if flip {
+						visit(p, q, xy)
+					} else {
+						visit(q, p, xy)
+					}
+				}
+			}
+		}
+		let (a, b, c, d, e) = (dot(u, u), dot(u, v), dot(v, v), dot(u, w), dot(v, w));
+		let det = a * c - b * b;
+		if det > 1e-9 {
+			let (s, t) = ((b * e - c * d) / det, (a * e - b * d) / det);
+			if (0.0..=1.).contains(&s) && (0.0..=1.).contains(&t) {
+				visit(self.at(s), other.at(t), false);
+			}
+		}
+	}
+}
+
+fn headroom(grid: &forge_nav::grid::Grid, map: u32, pt: Point) -> bool {
+	use forge_nav::grid::{cell_of, flag, TILE_CELLS};
+	let (col, row, i, j) = cell_of(pt[0], pt[1]);
+	let Some(tile) = grid.tile(map, col, row) else {
+		return false;
+	};
+	let k = j as usize * TILE_CELLS + i as usize;
+	(tile.first[k]..tile.first[k + 1])
+		.map(|e| e as usize)
+		.min_by(|&a, &b| (tile.z[a] as f64 - pt[2]).abs().total_cmp(&(tile.z[b] as f64 - pt[2]).abs()))
+		.is_some_and(|e| (tile.z[e] as f64 - pt[2]).abs() <= 1.1 && tile.flags[e] & flag::BLOCKED == 0 && tile.ceil[e] - tile.z[e] >= 1.6)
+}
+
+fn indoor_stitches(mesh: &WrngContinent, islands: &Islands, grid_dir: Option<&Path>) -> Result<Vec<(u32, bool, OffMeshLink)>, String> {
+	let rooms = &islands.rooms;
+	if rooms.is_empty() {
+		return Ok(vec![]);
+	}
+	let grid = grid_dir.map(|dir| forge_nav::grid::Grid::open(dir, 8)).transpose().map_err(|e| e.to_string())?;
+	let mut nearby = FxHashSet::default();
+	for (&(key, _), r) in &islands.roots {
+		if rooms.contains(r) {
+			let t = &mesh.tiles[mesh.by_key[&key]];
+			for dx in -1..=1 {
+				for dy in -1..=1 {
+					nearby.insert(tile_key(t.tx + dx, t.ty + dy));
+				}
+			}
+		}
+	}
+	let mut mainland = FxHashMap::<u32, Vec<Rim>>::default();
+	let mut inner = Vec::new();
+	for (ti, t) in mesh.tiles.iter().enumerate().filter(|(_, t)| nearby.contains(&t.key())) {
+		let mut edges = FxHashSet::default();
+		for p in &t.polys {
+			for (i, &v) in p.verts.iter().enumerate() {
+				edges.insert((v, p.verts[(i + 1) % p.verts.len()]));
+			}
+		}
+		for (pi, p) in t.polys.iter().enumerate() {
+			if !DRY.contains(&p.area) || p.raw_idx >= 32768 {
+				continue;
+			}
+			let root = islands.roots.get(&(t.key(), p.raw_idx));
+			for (i, &v) in p.verts.iter().enumerate() {
+				let w = p.verts[(i + 1) % p.verts.len()];
+				if edges.contains(&(w, v)) || p.ext_links.iter().any(|e| e.edge as usize == i) {
+					continue;
+				}
+				let rim = Rim { tile: ti, poly: pi, a: t.vert_world(mesh.orig_wx, mesh.orig_wy, v), b: t.vert_world(mesh.orig_wx, mesh.orig_wy, w) };
+				match root {
+					None => mainland.entry(t.key()).or_default().push(rim),
+					Some(&r) if rooms.contains(&r) => inner.push((r, rim)),
+					_ => {}
+				}
+			}
+		}
+	}
+	let mut candidates = Vec::new();
+	for (r, src) in inner {
+		let t = &mesh.tiles[src.tile];
+		for dx in -1..=1 {
+			for dy in -1..=1 {
+				let key = tile_key(t.tx + dx, t.ty + dy);
+				let Some(outer) = mainland.get(&key) else { continue };
+				for &dst in outer {
+					if (0..3).any(|i| src.a[i].min(src.b[i]) > dst.a[i].max(dst.b[i]) + 3.5 || dst.a[i].min(dst.b[i]) > src.a[i].max(src.b[i]) + 3.5) {
+						continue;
+					}
+					src.matches(dst, |a, b, xy| {
+						let dxy = (a[0] - b[0]).hypot(a[1] - b[1]);
+						let dz = (a[2] - b[2]).abs();
+						let crack = src.tile == dst.tile && dxy <= 0.6 && dz <= 1.1 && xy;
+						if !crack && (xy || dxy > 3.5 || dz > 2.2 || dxy.hypot(dz) > 3.8) {
+							return;
+						}
+						if !crack && grid.as_ref().is_some_and(|g| ![a, b, std::array::from_fn(|i| (a[i] + b[i]) * 0.5)].into_iter().all(|p| headroom(g, mesh.map_id, p))) {
+							return;
+						}
+						let u = &mesh.tiles[dst.tile];
+						candidates.push((
+							r,
+							crack,
+							OffMeshLink {
+								from_tx: t.tx as i16,
+								from_ty: t.ty as i16,
+								from_poly: src.poly as u16 + 1,
+								to_tx: u.tx as i16,
+								to_ty: u.ty as i16,
+								to_poly: dst.poly as u16 + 1,
+								sx: a[0] as f32,
+								sy: a[1] as f32,
+								sz: a[2] as f32,
+								ex: b[0] as f32,
+								ey: b[1] as f32,
+								ez: b[2] as f32,
+								move_type: move_type::STITCH,
+								flags: offmesh_flags::BIDIR,
+								extra_cost_half_yd: 0,
+								chokepoint_idx: 0,
+							},
+						));
+					});
+				}
+			}
+		}
+	}
+	// Prefer a split edge, then the shortest clear doorway. Keep alternatives
+	// until the collision pass has seen the entire batch.
+	candidates.sort_by(|a, b| a.0.cmp(&b.0).then(b.1.cmp(&a.1)).then_with(|| a.2.dist_3d().total_cmp(&b.2.dist_3d())));
+	candidates.dedup();
+	Ok(candidates)
+}
+
 /// A local packer may check the final endpoints against collision geometry.
 /// The leading links are authored lifts and overrides. Return one decision
 /// per link, in input order, before any rejected links are removed.
@@ -707,6 +878,7 @@ pub fn build_offmesh(
 	telemetry: Option<&MapTelemetry>,
 	synthesize_drops: bool,
 	clearance: Option<&LinkFilter>,
+	islands: &Islands,
 ) -> Result<(Vec<OffMeshLink>, OffMeshStats), String> {
 	let map_id = mesh.map_id;
 	let portals = load_portal_pairs(root, map_id);
@@ -1223,10 +1395,14 @@ pub fn build_offmesh(
 	// particular, a verified safe fall cannot become a crowd fall by snapping.
 	let cuts = crate::cuts::for_map(map_id);
 	let counts = [stats.lifts, stats.overrides, stats.telemetry_stitches, stats.telemetry_drops, stats.dry_drops + stats.water_drops];
+	let ordinary = links.len();
+	let candidates = if clearance.is_some() { indoor_stitches(mesh, islands, grid_dir)? } else { Vec::new() };
+	links.extend(candidates.iter().map(|c| c.2));
 	let clear = clearance.map(|check| check(map_id, &links, stats.lifts + stats.overrides)).transpose()?;
 	if clear.as_ref().is_some_and(|ok| ok.len() != links.len()) {
 		return Err("collision pass returned the wrong number of links".into());
 	}
+	links.truncate(ordinary);
 	let mut decisions = clear.into_iter().flatten();
 	let mut kept = [0; 5];
 	let (mut index, mut group) = (0, 0);
@@ -1312,6 +1488,25 @@ pub fn build_offmesh(
 		}
 		true
 	});
+	// A rejected drop does not connect a room. Count the links that survived
+	// collision checks and cuts before choosing a single stitch per room.
+	let mut connected = FxHashSet::default();
+	if !candidates.is_empty() {
+		for l in &links {
+			for (key, p) in [(l.from_tile_key(), l.from_poly), (l.to_tile_key(), l.to_poly)] {
+				let raw = mesh.tiles[mesh.by_key[&key]].polys[p as usize - 1].raw_idx;
+				if let Some(&r) = islands.roots.get(&(key, raw)) {
+					connected.insert(r);
+				}
+			}
+		}
+	}
+	for ((room, _, mut l), clear) in candidates.into_iter().zip(decisions) {
+		if clear && validate(&mut l) && l.is_bidir() && connected.insert(room) {
+			links.push(l);
+			stats.indoor_stitches += 1;
+		}
+	}
 	stats.lifts = kept[0];
 	stats.overrides = kept[1];
 	stats.telemetry_stitches = kept[2];
@@ -1351,6 +1546,51 @@ mod tests {
 		tile.verts.push(VoxelVert { gx: gx1, gz: gz1, gy });
 		tile.verts.push(VoxelVert { gx: gx1, gz: gz0, gy });
 		tile.polys.push(RawPoly { raw_idx, verts: vec![base, base + 1, base + 2, base + 3], area: wrng_area::BODEN, attr: attr_byte, wmo_area: 144_410, ext_links: Vec::new() });
+	}
+
+	#[test]
+	fn indoor_stitches_require_clear_collision_in_both_directions() {
+		let build = |gap: u8, rise: u16, wall: bool| {
+			let mut t = RawTile { tx: 0, ty: 0, detour_tile_idx: 0, z_base: 0., walkable_climb: 1., verts: vec![], polys: vec![], has_offmesh: false };
+			make_rect_poly(&mut t, 0, 10, 30, 10, 20, 0, attr::COVERED_ROOF);
+			make_rect_poly(&mut t, 1, 15, 25, 20 + gap, 30 + gap, rise, attr::COVERED_ROOF);
+			let mut islands = Islands::default();
+			islands.rooms.insert(7);
+			islands.roots.insert((t.key(), 1), 7);
+			let mut mesh = WrngContinent {
+				map_id: 0,
+				orig_wx: 0.,
+				orig_wy: 0.,
+				orig_wz: 0.,
+				tile_w: TILE_SIDE,
+				tile_h: TILE_SIDE,
+				by_key: [(t.key(), 0)].into_iter().collect(),
+				tiles: vec![t],
+				stats: Default::default(),
+			};
+			let check = |_, links: &[OffMeshLink], _: usize| {
+				let x = (20. + gap as f64 / 2.) * VOXEL;
+				let face = [[x, -20., -2.], [x, 20., -2.], [x, 5., 12.]];
+				Ok(links
+					.iter()
+					.map(|l| {
+						let a = [l.sx as f64, l.sy as f64, l.sz as f64];
+						let b = [l.ex as f64, l.ey as f64, l.ez as f64];
+						crate::clearance::Sweep::stitch(a, b).iter().all(|s| s.stitch_mask(if wall { face } else { [[x, 0., 0.], [x, 10., 0.], [x + 10., 10., 0.]] }) != 3)
+					})
+					.collect())
+			};
+			build_offmesh(&mut mesh, Path::new(""), None, None, None, &[], None, false, Some(&check), &islands).unwrap().0
+		};
+		for (gap, rise) in [(0, 0), (6, 0), (4, 4)] {
+			let links = build(gap, rise, false);
+			assert_eq!(links.len(), 1);
+			assert!(links[0].is_bidir() && links[0].move_type == move_type::STITCH);
+			assert_eq!(links[0].extra_cost_half_yd, 0);
+			assert!(build(gap, rise, true).is_empty());
+		}
+		assert!(build(14, 0, false).is_empty());
+		assert!(build(4, 9, false).is_empty());
 	}
 
 	#[test]
@@ -1401,7 +1641,7 @@ mod tests {
 		let empty_root = std::env::temp_dir().join("forge-navmesh-empty-offmesh-root");
 		let _ = std::fs::create_dir_all(&empty_root);
 
-		let (links, _stats) = build_offmesh(&mut mesh, &empty_root, None, None, None, &[], None, true, None).expect("build_offmesh");
+		let (links, _stats) = build_offmesh(&mut mesh, &empty_root, None, None, None, &[], None, true, None, &Islands::default()).expect("build_offmesh");
 		// Case 1 emits drop from poly 1 (raw 0) -> poly 2 (raw 1).
 		assert!(links.iter().any(|l| l.from_poly == 1 && l.to_poly == 2 && l.move_type == move_type::DROP), "expected open-sky city ledge drop 1->2, got {links:?}");
 		// Case 2 (indoor COVERED_ROOF) must NOT emit any drop from poly 3 (raw 2).
@@ -1416,7 +1656,7 @@ mod tests {
 			veto_drops: vec![VetoDrop { sx: drop12.sx as f64, sy: drop12.sy as f64, sz: drop12.sz as f64, ex: drop12.ex as f64, ey: drop12.ey as f64, ez: drop12.ez as f64, radius: 5.0 }],
 			..Default::default()
 		};
-		let (links_vetoed, _) = build_offmesh(&mut mesh, &empty_root, None, None, None, &[], Some(&tel), true, None).expect("build_offmesh vetoed");
+		let (links_vetoed, _) = build_offmesh(&mut mesh, &empty_root, None, None, None, &[], Some(&tel), true, None, &Islands::default()).expect("build_offmesh vetoed");
 		assert!(!links_vetoed.iter().any(|l| l.from_poly == 1 && l.to_poly == 2), "C0 veto must suppress matched geometric drop 1->2");
 
 		// Case 5: High non-lethal 32 yd city tower bridge drop (z=62 -> z=30) emits DROP_CROWD (not DROP),
@@ -1429,7 +1669,7 @@ mod tests {
 		let mut by_key1 = FxHashMap::default();
 		by_key1.insert(t1.key(), 0);
 		let mut mesh1 = WrngContinent { map_id: 9998, orig_wx: 0.0, orig_wy: 0.0, orig_wz: 0.0, tile_w: TILE_SIDE, tile_h: TILE_SIDE, tiles: vec![t1], by_key: by_key1, stats: IngestStats::default() };
-		let (links_hi, _) = build_offmesh(&mut mesh1, &empty_root, None, None, None, &[], None, true, None).expect("build_offmesh high");
+		let (links_hi, _) = build_offmesh(&mut mesh1, &empty_root, None, None, None, &[], None, true, None, &Islands::default()).expect("build_offmesh high");
 		assert!(links_hi.iter().any(|l| l.from_poly == 1 && l.to_poly == 2 && l.move_type == move_type::DROP_CROWD), "32 yd open-sky tower drop must emit DROP_CROWD: {links_hi:?}");
 		assert!(!links_hi.iter().any(|l| l.from_poly == 3 && l.to_poly == 4), "65 yd lethal cliff must NEVER emit a drop: {links_hi:?}");
 
@@ -1445,7 +1685,7 @@ mod tests {
 		let mut by_key2 = FxHashMap::default();
 		by_key2.insert(t2.key(), 0);
 		let mut mesh2 = WrngContinent { map_id: 9997, orig_wx: 0.0, orig_wy: 0.0, orig_wz: 0.0, tile_w: TILE_SIDE, tile_h: TILE_SIDE, tiles: vec![t2], by_key: by_key2, stats: IngestStats::default() };
-		let (links_roof, _) = build_offmesh(&mut mesh2, &empty_root, None, None, None, &[], None, true, None).expect("build_offmesh roof");
+		let (links_roof, _) = build_offmesh(&mut mesh2, &empty_root, None, None, None, &[], None, true, None, &Islands::default()).expect("build_offmesh roof");
 		assert!(!links_roof.iter().any(|l| l.from_poly == 1 && l.to_poly == 2), "city street must not drop onto buried non-city ADT terrain: {links_roof:?}");
 		assert!(!links_roof.iter().any(|l| l.from_poly == 3 && l.to_poly == 4), "open-sky ledge must not drop into a COVERED_ROOF chamber: {links_roof:?}");
 		let _ = std::fs::remove_dir_all(&empty_root);
@@ -1475,7 +1715,7 @@ mod tests {
 			verified_drops: vec![crate::telemetry::VerifiedDrop { sx: wx(25.0), sy: wy(20.0), sz: 60.0, ex: wx(25.0), ey: wy(70.0), ez: 30.0, kind: "crowd".into() }],
 			..Default::default()
 		};
-		let (links, stats) = build_offmesh(&mut mesh, &empty_root, None, None, None, &[], Some(&tel), true, None).expect("build_offmesh empirical");
+		let (links, stats) = build_offmesh(&mut mesh, &empty_root, None, None, None, &[], Some(&tel), true, None, &Islands::default()).expect("build_offmesh empirical");
 		assert!(
 			links.iter().any(|l| l.from_poly == 1 && l.to_poly == 3 && l.move_type == move_type::DROP_CROWD && (l.flags & offmesh_flags::EMPIRICAL_VERIFIED) != 0),
 			"empirical player drop must survive intermediate deck chord check: stats={stats:?} links={links:?}"
@@ -1486,7 +1726,7 @@ mod tests {
 			veto_drops: vec![VetoDrop { sx: wx(25.0), sy: wy(20.0), sz: 60.0, ex: wx(25.0), ey: wy(70.0), ez: 30.0, radius: 8.0 }],
 			..Default::default()
 		};
-		let (links_vetoed, _) = build_offmesh(&mut mesh, &empty_root, None, None, None, &[], Some(&tel_veto), true, None).expect("build_offmesh empirical veto");
+		let (links_vetoed, _) = build_offmesh(&mut mesh, &empty_root, None, None, None, &[], Some(&tel_veto), true, None, &Islands::default()).expect("build_offmesh empirical veto");
 		assert!(!links_vetoed.iter().any(|l| l.from_poly == 1 && l.to_poly == 3), "veto must still block empirical drop 1->3");
 		let _ = std::fs::remove_dir_all(&empty_root);
 	}

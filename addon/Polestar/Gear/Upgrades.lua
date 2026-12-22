@@ -88,11 +88,26 @@ local function betterEval(a, b)
 	return (a.id or 0) < (b.id or 0)
 end
 
-local cacheAll, cacheReach, cacheMeta
+local cacheAll, cacheReach, cacheMeta, cacheGuideId, cacheStep
 local REACH_CHAPTERS = 2 -- current guide + next guide on the route
 
 local function invalidate()
-	cacheAll, cacheReach, cacheMeta = nil, nil, nil
+	cacheAll, cacheReach, cacheMeta, cacheGuideId, cacheStep = nil, nil, nil, nil, nil
+end
+
+local function onStepChanged()
+	if not cacheAll then return end
+	local E = ns.Engine
+	local g = E and E.GetGuide and E.GetGuide()
+	local id = g and g.id or nil
+	local step = E and E.GetLiveStep and E.GetLiveStep() or nil
+	if id ~= cacheGuideId or step ~= cacheStep then invalidate() end
+end
+
+-- Return the cached upgrade lists without running a route scan (nil when cold).
+function Gear.CachedRouteUpgrades(all)
+	if not cacheAll then return nil, nil end
+	return all and cacheAll or cacheReach, cacheMeta
 end
 
 function Gear.RouteUpgrades(all)
@@ -101,14 +116,18 @@ function Gear.RouteUpgrades(all)
 	end
 	local Plan = ns.RoutePlan
 	local ahead = Plan and Plan.Ahead and Plan.Ahead() or nil
+	local E = ns.Engine
+	local curGuide = E and E.GetGuide and E.GetGuide()
+	local curGuideId = curGuide and curGuide.id or nil
+	local curStep = E and E.GetLiveStep and E.GetLiveStep() or nil
 	if not ahead then
 		local empty = {}
-		cacheAll, cacheReach, cacheMeta = empty, empty, { noGuide = true, pending = false, routePending = false, total = 0, reach = 0 }
+		cacheAll, cacheReach, cacheMeta, cacheGuideId, cacheStep = empty, empty, { noGuide = true, pending = false, routePending = false, total = 0, reach = 0 }, curGuideId, curStep
 		return empty, cacheMeta
 	end
 	if not (Gear.CanScore and Gear.CanScore()) then
 		local empty = {}
-		cacheAll, cacheReach, cacheMeta = empty, empty, { noGuide = false, pending = false, routePending = ahead.pending, total = 0, reach = 0 }
+		cacheAll, cacheReach, cacheMeta, cacheGuideId, cacheStep = empty, empty, { noGuide = false, pending = false, routePending = ahead.pending, total = 0, reach = 0 }, curGuideId, curStep
 		return empty, cacheMeta
 	end
 	local C, E, G, DB, D = ns.Compat, ns.Engine, ns.Guides, ns.ItemDB, ns.Dungeons
@@ -250,12 +269,19 @@ function Gear.RouteUpgrades(all)
 	end
 
 	local meta = { noGuide = false, pending = pending, routePending = ahead.pending, total = #out, reach = #reach }
-	if not pending then cacheAll, cacheReach, cacheMeta = out, reach, meta end
+	if not pending then cacheAll, cacheReach, cacheMeta, cacheGuideId, cacheStep = out, reach, meta, curGuideId, curStep end
 	return all and out or reach, meta
 end
 
 ns.On("GEAR_UPDATED", invalidate)
 ns.On("GUIDE_CHANGED", invalidate)
-ns.On("STEP_CHANGED", invalidate)
-ns.On("STEP_UPDATED", invalidate)
+ns.On("STEP_CHANGED", onStepChanged)
 ns.On("ITEMDB_LOADED", invalidate)
+ns.On("ROUTE_CHOSEN", invalidate)
+ns.On("DUNGEON_ANSWERED", invalidate)
+ns.On("PLAYER_SKIPPED_QUEST", invalidate)
+ns.On("PLAYER_UNSKIPPED_QUEST", invalidate)
+ns.RegisterEvent("QUEST_TURNED_IN", invalidate)
+ns.On("SETTING_CHANGED", function(path)
+	if path == "" or path == nil or path == "gear" or path == "gear.minUpgrade" then invalidate() end
+end)

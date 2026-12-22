@@ -3775,7 +3775,7 @@ fn the_guide_window_reads_the_moments_shared_step_views() {
 			local reads, unshared = 0, 0
 			local view = E.GetStepView
 			E.GetStepView = function(i, shared)
-				local src = debug.getinfo(2, "S").source or ""
+				local src = (debug.getinfo(2, "S").source or ""):gsub("\\", "/")
 				if src:find("UI/GuideFrame", 1, true) then
 					reads = reads + 1
 					if not shared then unshared = unshared + 1 end

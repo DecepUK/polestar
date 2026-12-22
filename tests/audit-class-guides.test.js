@@ -182,7 +182,7 @@ test('P1-4 & P1-6 & #6345: All 9 Dungeon Set 2 guides start at level 58 for solo
 				}
 			}
 		}
-		assert.equal(optionalUseCount, 9, `${rel}: all 9 group/revealer use goals marked optional`);
+		assert.equal(optionalUseCount, 16, `${rel}: all 16 group/revealer use goals marked optional`);
 		assert.equal(rightPieceCount, 1, `${rel}: consumed Right Piece 22046 marked optional`);
 	}
 });

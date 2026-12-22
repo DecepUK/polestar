@@ -226,6 +226,21 @@ fn a_test_creature_is_no_drop_source() {
 	assert!(!out.db.npcs.contains_key(&1979) && !out.db.npcs.contains_key(&1980) && !out.db.npcs.contains_key(&1981), "no test creature pulled in");
 }
 
+#[test]
+fn corrected_droppers_survive_the_quest_target_cutoff_7099() {
+	let dir = data_with("paletusk", |raw| {
+		raw.get_mut("quests.json").unwrap()["95162"] = json!({"id":95162, "title":"Paletusk Harvesting", "objectives":[{"type":"item","id":769,"count":10}]});
+		raw.get_mut("items.json").unwrap()["769"] = json!({"id":769, "name":"Chunk of Boar Meat", "drops":{"npc":{"3099":98, "3100":74, "255851":null}}});
+		let npcs = raw.get_mut("npcs.json").unwrap();
+		npcs["3099"] = json!({"name":"Dire Mottled Boar"});
+		npcs["3100"] = json!({"name":"Elder Mottled Boar"});
+		npcs["255851"] = json!({"name":"Mature Paletusk"});
+	});
+	let out = build(&dir, &root(), &Options { max_droppers: 1, ..Options::default() }).unwrap();
+	assert_eq!(out.db.items[&769], vals(json!(["Chunk of Boar Meat", 2, 3099, 98, 255851, 0, 0])));
+	assert!(out.db.npcs.contains_key(&255851));
+}
+
 // QuestieDB 1.1.5 lists object 7983211, which has no name, as a source of Flintfire's Shipment (quest 98321): the
 // addon reads every NPC and object record's name, so a nameless one reads a fallback and keeps its spawns (the pin).
 #[test]

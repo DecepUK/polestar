@@ -443,7 +443,7 @@ pub fn encode_tile_vxl2(tile: &RawTile, border_ex: &[BorderException]) -> Result
 		if !(3..=8).contains(&nv_poly) {
 			return Err(format!("codec: tile ({},{}) poly {pi} invalid vert count {nv_poly}", tile.tx, tile.ty));
 		}
-		let ac = area_code::from_wrng(p.area).unwrap_or(area_code::BODEN);
+		let ac = area_code::from_wrng(p.area).ok_or_else(|| format!("unsupported ground area {}", p.area))?;
 		let op_byte = (if is_root { 0x80 } else { 0x00 }) | ((ac & 3) << 5) | ((nv_poly - 3) as u8 & 0x07);
 		op_stream.push(op_byte);
 		attr_stream.push(p.attr);

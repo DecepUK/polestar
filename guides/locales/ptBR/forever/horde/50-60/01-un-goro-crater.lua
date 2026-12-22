@@ -106,7 +106,8 @@ return {
 	["Work the Gorishi Wasps along the northern outer edge of the {area:540}, clear of the denser hive center. Careful: Gorishi Workers that drop below 45% health can call nearby allies within 25 yd."] = "",
 
 	-- Step 19: Research Equipment
-	["The expedition's lost equipment lies in the south-west jungle."] = "O equipamento perdido da expedição está na selva a sudoeste.",
+	-- plural, as words: Plated Stegodons = {npc:6502} Plated Stegodon · Elder Diemetradons = {npc:9164} Elder Diemetradon
+	["Watch for elite Plated Stegodons (52-54) near the equipment in the south-west jungle. Wait for a gap between them and the level 53-55 Elder Diemetradons."] = "",
 
 	-- Step 20: Western jungle and hot springs: kill these as you meet them
 	["Western jungle and hot springs: kill these as you meet them"] = "",
@@ -335,6 +336,7 @@ return {
 	-- ["The book lies in the ruined inn of {area:2627}.\nThe Large Termite Mounds stand all over the hills east of {area:2627}. Use the {item:15042} on each mound you pass."] = "O livro está na estalagem em ruínas de {area:2627}.\nOs Cupinzeiros Grandes estão espalhados pelas colinas a leste de {area:2627}. Use a {item:15042} em cada cupinzeiro que passar.",
 	-- ["The doll's head and its two sides lie in the houses around {npc:10926}; join them from your bags."] = "A cabeça da boneca e suas duas metades estão nas casas em volta de {npc:10926}; junte-as pelas bolsas.",
 	-- ["The expedition's crate sits at an abandoned camp in the eastern jungle."] = "O caixote da expedição está num acampamento abandonado na selva a leste.",
+	-- ["The expedition's lost equipment lies in the south-west jungle."] = "O equipamento perdido da expedição está na selva a sudoeste.",
 	-- ["The gorillas live on the north-east plateau. Stay out of the deepest cave: {npc:9622} lives there."] = "Os gorilas vivem no platô a nordeste. Fique fora da caverna mais funda: {npc:9622} mora lá.",
 	-- ["The hearth lands in {area:976}: {npc:11758} takes the {area:983} and Tran'rek Thistleshrub Valley, both done on the way into the crater."] = "A Pedra de Regresso leva você a {area:976}: {npc:11758} aceita {area:983} e o Vale Tran'rek Cardoarbusto, ambos feitos a caminho da cratera.",
 	-- ["The mountain lets you out beside {area:252}, full of 55-57 orcs. Follow the road east along the northern cliffs to the Horde camp at {area:251}."] = "A montanha sai ao lado de {area:252}, cheia de orcs de nível 55-57. Siga a estrada para o leste pelos penhascos ao norte até o acampamento da Horda em {area:251}.",

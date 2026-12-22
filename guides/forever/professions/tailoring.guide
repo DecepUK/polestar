@@ -318,8 +318,9 @@ step Learn Bolt of Mageweave
   learn 3865 npc 1346,4576
 
 step Craft 23 Bolts of Mageweave · keep them for the leggings at 185
-  tip They take Tailoring to about 150.
+  tip Each extra bolt for skill takes 5 more Mageweave Cloth.
   craft 3865 x23
+  skill Tailoring 150
 
 section Tailoring 150-170
 

@@ -42,6 +42,14 @@ pub const HANG_UPHILL_MULT: f64 = 50.0;
 /// Tangent of 30 deg: uphill threshold for `BEREICH_HANG`.
 pub const HANG_UPHILL_TAN: f64 = 0.577_350_269_189_625_7;
 
+/// Fastest, Balanced, Roads, Safest. Replaces the ordinary terrain cost.
+pub const RUTSCH_DOWN_MULT: [f64; 4] = [1.15, 1.4, 3.5, 3.5];
+
+#[inline]
+pub fn slide_step(dz: f64) -> bool {
+	dz <= WALKABLE_CLIMB + 1e-6
+}
+
 /// Raw WRNG polygon area codes.
 pub mod wrng_area {
 	pub const HANG: u8 = 10;
@@ -60,7 +68,7 @@ pub mod area_code {
 	pub const BODEN: u8 = 0;
 	pub const WASSER: u8 = 1;
 	pub const HANG: u8 = 2;
-	pub const RESERVED: u8 = 3;
+	pub const RUTSCH: u8 = 3;
 
 	#[inline]
 	pub fn from_wrng(area: u8) -> Option<u8> {
@@ -68,6 +76,7 @@ pub mod area_code {
 			super::wrng_area::BODEN => Some(BODEN),
 			super::wrng_area::WASSER => Some(WASSER),
 			super::wrng_area::HANG => Some(HANG),
+			super::wrng_area::RUTSCH => Some(RUTSCH),
 			_ => None,
 		}
 	}
@@ -156,6 +165,7 @@ pub mod macro_edge_flags {
 	pub const ALLY_HUB: u8 = 8;
 	pub const HORDE_HUB: u8 = 16;
 	pub const HAS_WATER: u8 = 32;
+	pub const STEEP_SLIDE: u8 = 64;
 	pub const SPECIAL_MASK: u8 = IS_LIFT | IS_DROP | IS_CROWD_DROP;
 }
 

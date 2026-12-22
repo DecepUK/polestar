@@ -371,3 +371,28 @@ fn suggest_only_picks_leveling_guides_other_categories_are_left_to_the_player() 
 	});
 	assert_eq!(out[0], json!({ "none": false, "pick": "test/lvl" }));
 }
+
+#[test]
+fn standing_name_handles_secret_unit_sex_without_error() {
+	let out = emitted(&RunAddon {
+		stubs: vec!["stub_world.lua"],
+		addons: vec![core()],
+		script: r#"
+			local SECRET = {}
+			local origSecret, origSex, origGetText = issecretvalue, UnitSex, GetText
+			local passedSecret = false
+			issecretvalue = function(v) return rawequal(v, SECRET) or (origSecret and origSecret(v)) end
+			UnitSex = function() return SECRET end
+			GetText = function(tag, sex)
+				if rawequal(sex, SECRET) then passedSecret = true end
+				return _G[tag]
+			end
+			local name = Polestar.StandingName(6)
+			UnitSex, GetText, issecretvalue = origSex, origGetText, origSecret
+			emit({ name = name, passedSecret = passedSecret, errors = #Polestar.Errors() })
+		"#
+		.into(),
+		..Default::default()
+	});
+	assert_eq!(out[0], json!({ "name": "Honored", "passedSecret": false, "errors": 0 }));
+}

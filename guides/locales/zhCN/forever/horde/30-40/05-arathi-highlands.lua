@@ -341,8 +341,8 @@ return {
 	-- Step 56: The Drowned Reef: Elven Gems
 	-- {item:4493} Elven Gems · {npc:2779} Prince Nazjak
 	["Swim west past the wrecks to the outer western sea floor (17.5,88.7 to 17.0,88.5) to gather ten {item:4493} clear of {npc:2779}'s patrol."] = "向西游过沉船，到西侧外围的海底（17.5,88.7 至 17.0,88.5）收集10颗{item:4493}，避开{npc:2779}的巡逻路线。",
-	-- {npc:2779} Prince Nazjak
-	["Underwater, outer western sea floor clear of {npc:2779}"] = "潜到西侧外围的海底，远离{npc:2779}",
+	-- {item:4491} Goggles of Gem Hunting
+	["Underwater. Wear the {item:4491} to see the gems on the minimap."] = "",
 
 	-- Step 57: Faldir's Cove
 	-- {npc:2487} Fleet Master Seahorn · {area:35} Booty Bay
@@ -430,6 +430,7 @@ return {
 	-- ["The {area:279} crater"] = "{area:279} 巨坑",
 	-- ["The {object:1763} poster by the inn"] = "旅店旁的{object:1763}告示",
 	-- ["Underwater"] = "在水下",
+	-- ["Underwater, outer western sea floor clear of {npc:2779}"] = "潜到西侧外围的海底，远离{npc:2779}",
 	-- ["Warriors, Paladins, Rogues, Priests, Mages and Warlocks (not Hunters, Shamans or Druids): {npc:4486} stands beside the flight master. The Dabyrie family's farm lies on the road east through Arathi later in this guide, and your level 40 training brings you back to this flight master from {area:340}: she takes the heads then."] = "战士、圣骑士、潜行者、牧师、法师和术士（猎人、萨满祭司或德鲁伊跳过）找飞行管理员旁的{npc:4486}。按本指南稍后沿路向东穿过阿拉希高地时，会经过达比雷家的农场。到40级从{area:340}回来训练时，会再到这个飞行点，到时把头颅交给她。",
 	-- ["West of the cove the Daggerspine Raiders and Sorceresses (38-40) hold the shore: pull them one at a time. The two wrecks lie in the shallows off it, the charts and logs inside them; the gems lie on the sea floor around the wrecks."] = "海湾西边，刺脊袭击者和刺脊巫师（38-40级）占据海岸：一次拉一个。两艘沉船在近海浅水中，海图和日志在船里；宝石在沉船周围的海底。",
 	-- ["West of the inner circle, Stromgarde's ruins: the Syndicate hold the east half (the Sigil drops from their Conjurors, Prowlers and Magi), the Boulderfist the west half by the {area:325} ({npc:2773} waits in one of the roofless houses beside it)."] = "内禁锢法阵西面是激流堡废墟：辛迪加占据东半边（符印由他们的辛迪咒术师、辛迪加潜伏者和辛迪加占星师掉落）；石拳食人魔占据{area:325}旁的西半边（{npc:2773}在塔旁一间没有屋顶的房子里）。",

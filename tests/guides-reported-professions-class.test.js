@@ -34,6 +34,30 @@ const {
 	refData,
 } = require('./helpers/guides-reported');
 
+// Follow-up to #6598 / #7016 / #7019: every return visit to Bodley's ghost in all nine Dungeon Set 2 guides offers
+// the Extra-Dimensional Ghost Revealer (22115) before turning in, matching the initial Bodley step and Anthion's steps.
+test('Dungeon Set 2 (#7016, #7019): every Bodley visit offers the Ghost Revealer before turn-in', () => {
+	const guides = fs.readdirSync(path.join(OFFICIAL_DIR, 'forever/class'))
+		.map((c) => path.join(OFFICIAL_DIR, 'forever/class', c, 'dungeon-set-2.guide'));
+	assert.equal(guides.length, 9);
+	for (const file of guides) {
+		const diag = new Diagnostics();
+		const ast = parseGuide(fs.readFileSync(file, 'utf8'), file, diag);
+		assert.deepEqual(diag.errors, []);
+		const name = path.relative(OFFICIAL_DIR, file);
+		const bodleySteps = ast.steps.filter((s) => /^Bodley\b/.test(s.title || ''));
+		assert.equal(bodleySteps.length, 8, `${name}: eight Bodley steps`);
+		for (const step of bodleySteps) {
+			const revealIdx = step.goals.findIndex((g) => g.verb === 'use' && g.item === 22115);
+			const turninIdx = step.goals.findIndex((g) => g.verb === 'turnin');
+			assert.ok(revealIdx >= 0 && turninIdx > revealIdx, `${name} (${step.title}): use 22115 before turnin`);
+			const reveal = step.goals[revealIdx];
+			assert.equal(reveal.optional, true, `${name} (${step.title}): use 22115 is optional`);
+			assert.deepEqual([reveal.coordMap, reveal.x, reveal.y], [1428, 32.2, 25.8], `${name} (${step.title}): at Bodley's ledge`);
+		}
+	}
+});
+
 // These approaches contain only explicit coordinates and quest-state predicates, so
 // exercise their actual source without the optional reference data. The task after
 // each approach makes its applicability observable without the later chain's work.
@@ -610,7 +634,7 @@ test('forever/class/shaman/call-of-air-alliance.guide: #2859: the Air Totem at 3
 test('Phear\'s report: a kill or collect leads to the camp that holds its mobs, not a stray one or two far from it', { skip }, () => {
 	// [guide, the goal, the camp's x and y range (map percent), its strays are another dropper's]
 	// The Grizzled Scalp's far place is the Den Mother (6788), a different dropper alone at 51.5,38.3:
-	// the step pins the bears' camp, so she is not marked at all (#273), rather than kept as an alternative.
+	// the step pins the bears' camp and keeps her as an alternative (#273).
 	const cases = [
 		...DUN_MOROGHS.map((guide) => [guide, 'Frostmane Headhunter (Frostmane Hold)', (g) => g.t === 'kill' && g.npc === 1123 && g.quest === 287, [20, 27, 49, 56]]),
 		['forever/alliance/03-darkshore-return.guide', 'Grizzled Scalp', (g) => g.t === 'collect' && g.item === 5414, [37, 46, 69, 83], true],
@@ -626,7 +650,7 @@ test('Phear\'s report: a kill or collect leads to the camp that holds its mobs, 
 			assert.ok(inCamp(camp)(goal), `${guide}: ${what}: the point ${goal.x},${goal.y} is at the camp`);
 			const arrow = goal.spots.filter((s) => !s.alt);
 			assert.ok(arrow.length && arrow.every(inCamp(camp)), `${guide}: ${what}: the arrow picks only the camp: ${JSON.stringify(goal.spots)}`);
-			if (otherDropper) assert.ok(!goal.spots.some((s) => !inCamp(camp)(s)), `${guide}: ${what}: the other dropper's place is not marked`);
+			if (otherDropper) assert.ok(goal.spots.some((s) => s.alt && Math.hypot(s.x - 51.5, s.y - 38.3) < 1), 'the Den Mother stays an alternative');
 			else assert.ok(goal.spots.some((s) => s.alt && !inCamp(camp)(s)), `${guide}: ${what}: the strays stay alternatives`);
 		}
 		assert.ok(goals(guide).some(({ goal }) => pred(goal)), `${guide}: ${what} is in the guide`);
@@ -1708,6 +1732,33 @@ test('#6874: Dungeon Set 2 points each Dire Maul goal at its wing\'s portal, not
 		for (const g of pinned) {
 			const d = target(g);
 			assert.deepEqual([g.x, g.y], [d.x, d.y], `${name}:${g.line} ${g.verb} goes to the ${d.wing} portal`);
+		}
+	}
+});
+
+// #7010 (imp, 0.5.0.3 Beta): Blackrock Depths goals in Dungeon Set 2 (Theldren's Ring of Law and Lord Incendius)
+// still pointed at Blackrock Mountain's north gate (34.8,85.3) instead of the Blackrock Depths portal (26.8,72.6)
+// recorded in data/codex/entrances.json.
+test('Dungeon Set 2 (#7010): Blackrock Depths steps point at the BRD portal, not the north gate', () => {
+	const entrances = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'codex', 'entrances.json'), 'utf8')).entrances;
+	const brd = entrances.find((e) => e.key === 'blackrock-depths');
+	assert.ok(brd, 'blackrock-depths entrance exists in data/codex/entrances.json');
+	const guides = fs.readdirSync(path.join(OFFICIAL_DIR, 'forever/class'))
+		.map((c) => path.join(OFFICIAL_DIR, 'forever/class', c, 'dungeon-set-2.guide'));
+	assert.equal(guides.length, 9);
+	for (const file of guides) {
+		const diag = new Diagnostics();
+		const ast = parseGuide(fs.readFileSync(file, 'utf8'), file, diag);
+		assert.deepEqual(diag.errors, []);
+		const name = path.relative(OFFICIAL_DIR, file);
+		const brdGoals = ast.steps.flatMap((s) => s.goals).filter((g) => (
+			(g.verb === 'use' && g.item === 21986)
+			|| (g.verb === 'kill' && (g.npc === 16059 || g.npc === 9017))
+			|| (g.verb === 'collect' && (g.item === 22047 || g.item === 21987))
+		));
+		assert.equal(brdGoals.length, 5, `${name}: five BRD goals`);
+		for (const g of brdGoals) {
+			assert.deepEqual([g.x, g.y], [brd.x, brd.y], `${name}:${g.line} ${g.verb} points to BRD portal`);
 		}
 	}
 });

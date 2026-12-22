@@ -95,7 +95,7 @@ function mapsLua(data) {
 }
 
 // SIM_WORK: per quest of the packs' guides, the objectives a hand-in cannot
-// take on its own (kill, talk, object, event lines of the quest data), as
+// take on its own (required kill, talk, object and event lines), as
 // { i = line, t = kind, id, map, x, y }. A quest's item lines stay out: an
 // item may come before the accept, from a reward or a vendor, which the stub
 // bags do not follow. The simulated player finishes these lines only through
@@ -110,7 +110,7 @@ function workLua(list, data) {
 		const quest = data.quests[q];
 		const lines = ((quest && quest.objectives) || [])
 			.map((o, i) => ({ o, i: i + 1 }))
-			.filter(({ o }) => o.type === 'kill' || o.type === 'talk' || o.type === 'object' || o.type === 'event')
+			.filter(({ o }) => o.optional !== true && ['kill', 'talk', 'object', 'event'].includes(o.type))
 			.map(({ o, i }) => `{ i = ${i}, t = ${JSON.stringify(o.type)}, id = ${o.id == null ? 'nil' : o.id}, n = ${o.count || 1}, map = ${o.map == null ? 'nil' : o.map}, x = ${o.x == null ? 'nil' : o.x}, y = ${o.y == null ? 'nil' : o.y} }`);
 		if (lines.length) rows.push(`[${q}] = { ${lines.join(', ')} }`);
 	}
@@ -980,7 +980,7 @@ for _, s in ipairs(G.steps) do
 		end
 	end
 end
--- A quest's lines: those the guide's goals point at, and its kill, talk,
+-- A quest's lines: those the guide's goals point at, and its required kill, talk,
 -- object and event lines from the data (SIM_WORK), which only their goals
 -- finish: the game takes no hand-in with one open (act's turnin).
 local WORK_KIND = { kill = "monster", talk = "monster", object = "object", event = "event" }
@@ -1280,7 +1280,26 @@ local function act(i, g, r)
 		-- The aura on the player, or gone for a goal with off.
 		w.setAura(r.spell, not r.off)
 	elseif t == "explore" then
-		local id = 900000 + i * 100 + g.index
+		-- The area the goal names in its source text: the engine counts only that area,
+		-- or an area named like that zone, explored there (Engine exploredAt, #6781), and
+		-- no longer the arrival (#6824). {area:N} is that AreaTable ID; {zone:N} is an area
+		-- the client names like map N; a goal naming neither takes any area.
+		local src = Polestar.GuideTexts and Polestar.GuideTexts.ExploreSource and Polestar.GuideTexts.ExploreSource(r)
+		src = type(src) == "string" and src or ""
+		local id = tonumber(src:match("{area:(%d+)}"))
+		if not id then
+			id = 900000 + i * 100 + g.index
+			local zone = tonumber(src:match("{zone:(%d+)}"))
+			local name = zone and Polestar.Compat.GetMapName(zone)
+			if name then
+				if not PLAYTEST_AREA_NAMES then
+					PLAYTEST_AREA_NAMES = {}
+					local base = C_Map.GetAreaInfo
+					C_Map.GetAreaInfo = function(areaID) return PLAYTEST_AREA_NAMES[areaID] or base(areaID) end
+				end
+				PLAYTEST_AREA_NAMES[id] = name
+			end
+		end
 		w.addArea(r.map, r.x - 1, r.y - 1, r.x + 1, r.y + 1, id)
 		w.moveTo(r.map, r.x, r.y, r.z)
 		w.explore(id)

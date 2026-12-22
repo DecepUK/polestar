@@ -965,7 +965,20 @@ local function playerWorld()
 	return { c, wx, wy }
 end
 
-local function movedFar()
+local function isActiveTab()
+	local E = Engine()
+	local g = E and E.GetGuide and E.GetGuide()
+	return g ~= nil and g.id == GID
+end
+
+-- Reordering steps would drop a look ahead. Keep plannedAt so the next
+-- tick catches up on returning to the live step. Log changes still plan.
+local function movementDue()
+	if isActiveTab() then
+		local E = Engine()
+		local live, viewed = E.GetLiveStep(), E.GetStepIndex()
+		if live and viewed and viewed > live then return false end
+	end
 	local cur = playerWorld()
 	if not cur then return false end
 	if not plannedAt then return true end
@@ -1156,7 +1169,7 @@ function Free.Plan(force)
 		aloft = true
 		if not force then return end
 	end
-	if not force and planned == signature() and not movedFar() then return end
+	if not force and planned == signature() and not movementDue() then return end
 	rebuild()
 end
 
@@ -1190,11 +1203,6 @@ local function inCombat()
 	local K = ns.Compat
 	return K.InCombat and K.InCombat() or false
 end
-local function isActiveTab()
-	local E = Engine()
-	local g = E and E.GetGuide and E.GetGuide()
-	return g ~= nil and g.id == GID
-end
 
 -- Whether its tab is open, kept from TABS_CHANGED: the quest log's bursts
 -- (50 events a frame) ask nothing more while Free mode is off.
@@ -1203,7 +1211,7 @@ local moveWatch
 local function syncMoveWatch()
 	if open and not moveWatch and ns.NewTicker then
 		moveWatch = ns.NewTicker(MOVE_TICK_SECONDS, function()
-			if open and isActiveTab() and not inCombat() and not onTaxi() and not pending and movedFar() then
+			if open and isActiveTab() and not inCombat() and not onTaxi() and not pending and movementDue() then
 				Free.Plan()
 			end
 		end)
@@ -1220,7 +1228,7 @@ ns.On("TABS_CHANGED", function(list)
 	syncMoveWatch()
 end)
 ns.On("GUIDE_CHANGED", function(guideId)
-	if open and guideId == GID and not inCombat() and not onTaxi() and not pending and movedFar() then
+	if open and guideId == GID and not inCombat() and not onTaxi() and not pending and movementDue() then
 		Free.Plan()
 	end
 end)

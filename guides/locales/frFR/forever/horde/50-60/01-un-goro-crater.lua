@@ -106,7 +106,8 @@ return {
 	["Work the Gorishi Wasps along the northern outer edge of the {area:540}, clear of the denser hive center. Careful: Gorishi Workers that drop below 45% health can call nearby allies within 25 yd."] = "",
 
 	-- Step 19: Research Equipment
-	["The expedition's lost equipment lies in the south-west jungle."] = "L'équipement perdu de l'expédition se trouve dans la jungle du sud-ouest.",
+	-- plural, as words: Plated Stegodons = {npc:6502} Plated Stegodon · Elder Diemetradons = {npc:9164} Elder Diemetradon
+	["Watch for elite Plated Stegodons (52-54) near the equipment in the south-west jungle. Wait for a gap between them and the level 53-55 Elder Diemetradons."] = "",
 
 	-- Step 20: Western jungle and hot springs: kill these as you meet them
 	["Western jungle and hot springs: kill these as you meet them"] = "",
@@ -339,6 +340,7 @@ return {
 	-- ["The book lies in the ruined inn of {area:2627}.\nThe Large Termite Mounds stand all over the hills east of {area:2627}. Use the {item:15042} on each mound you pass."] = "Le livre se trouve dans l'auberge en ruine de {area:2627}.\nLes Grandes termitières se dressent partout dans les collines à l'est de {area:2627}. Utilisez le {item:15042} sur chaque termitière que vous croisez.",
 	-- ["The doll's head and its two sides lie in the houses around {npc:10926}; join them from your bags."] = "La tête de la poupée et ses deux côtés sont dans les maisons autour de {npc:10926} ; assemblez-les depuis vos sacs.",
 	-- ["The expedition's crate sits at an abandoned camp in the eastern jungle."] = "La caisse de l'expédition est dans un camp abandonné de la jungle de l'est.",
+	-- ["The expedition's lost equipment lies in the south-west jungle."] = "L'équipement perdu de l'expédition se trouve dans la jungle du sud-ouest.",
 	-- ["The gorillas live on the north-east plateau. Stay out of the deepest cave: {npc:9622} lives there."] = "Les gorilles vivent sur le plateau du nord-est. N'entrez pas dans la grotte la plus profonde : {npc:9622} y vit.",
 	-- ["The hearth lands in {area:976}: {npc:11758} takes the {area:983} and Tran'rek Thistleshrub Valley, both done on the way into the crater."] = "La pierre de foyer vous ramène à {area:976} : {npc:11758} prend l'{area:983} et Tran'rek la vallée des Chardonniers, toutes deux faites en route vers le cratère.",
 	-- ["The mountain lets you out beside {area:252}, full of 55-57 orcs. Follow the road east along the northern cliffs to the Horde camp at {area:251}."] = "La montagne débouche près du {area:252}, plein d'orcs de niveau 55-57. Suivez la route vers l'est le long des falaises du nord jusqu'au camp de la Horde à la {area:251}.",

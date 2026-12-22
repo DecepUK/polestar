@@ -507,8 +507,8 @@ return {
 	["The two wrecks lie in the bay west of the cove. The charts and logs are inside them; the gems lie on the sea floor around them. Daggerspine naga (38-40) swim the whole bay.\nCareful: the charts and logs lie deep inside the wrecks: watch your breath bar and come up between them; a water breathing potion makes it easy."] = "",
 	-- {npc:2595} Daggerspine Raider
 	["{npc:2595}, underwater"] = "{npc:2595}, su altında",
-	-- {item:4492} Elven Gem
-	["{item:4492}; underwater"] = "{item:4492}; su altında",
+	-- {item:4491} Goggles of Gem Hunting
+	["Underwater. Wear the {item:4491} to see the gems on the minimap."] = "",
 	-- {npc:2596} Daggerspine Sorceress
 	["{npc:2596}, underwater"] = "{npc:2596}, su altında",
 	-- {object:2709} Maiden's Folly Log
@@ -606,6 +606,7 @@ return {
 	-- ["The Jungle Stalkers roam the slopes west of the mine."] = "Jungle Stalkers madenin batısındaki yamaçlarda dolaşır.",
 	-- ["The Silt Crawlers (40-41) crowd the north end of the eastern shore, and the driftwood washes up along it from there.\nCareful: the big Monstrous Crawlers (43-44) further south on the shore are over you: take the legs at the north end and pick up the driftwood without pulling them."] = "Silt Crawlers (40-41) doğu kıyısının kuzey ucunda toplanır, sürüklenmiş odunlar da oradan itibaren kıyı boyunca karaya vurur.\nDikkat: kıyının daha güneyindeki büyük Monstrous Crawlers (43-44) senden yüksek: bacakları kuzey uçta topla ve odunları onları çekmeden al.",
 	-- ["You missed this on the route's earlier visit here: take it now, before the Bloodsail camp. Its gorillas live on the hills just above the camp."] = "Rotanın buraya daha önceki uğrayışında bunu kaçırdın: şimdi, Bloodsail kampından önce al. Gorilleri kampın hemen üstündeki tepelerde yaşar.",
+	-- ["{item:4492}; underwater"] = "{item:4492}; su altında",
 	-- ["{item:4611}; underwater"] = "{item:4611}; su altında",
 	-- ["{npc:2487}, top floor: {quest:669}, if you did {area:327} with a group"] = "{npc:2487}, en üst kat: {area:327}'u grupla yaptıysan {quest:669}",
 	-- ["{npc:5637} is in the Reclaimers' hall by the {object:32356}, {npc:2786} in the {object:32383}."] = "{npc:5637}, {object:32356} yanındaki Reclaimers salonunda, {npc:2786} ise {object:32383}'da.",

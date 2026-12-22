@@ -469,7 +469,7 @@ return {
 
 	-- Step 93: The Binding
 	-- {npc:6122} Gakin the Darkbinder · {object:2164} Slaughtered Lamb · {area:1519} Stormwind · {object:2101} Mage Quarter
-	["{npc:6122} and the summoning circle are in the cellar of the {object:2164}, in {area:1519}'s {object:2101}."] = "{npc:6122} и круг призыва находятся в подвале таверны {object:2164}, в районе {object:2101} города {area:1519}.",
+	["{npc:6122} is in the cellar of the {object:2164}, in {area:1519}'s {object:2101}. Take the stairs behind {npc:6122} down and follow the lowest corridor to the side stairs on the left for the glowing purple summoning circle."] = "",
 	["Subdue the voidwalker"] = "Одолейте демона Бездны",
 
 	-- Step 94: Back to Elwynn Forest
@@ -612,6 +612,7 @@ return {
 	-- ["{npc:514}, at the smithy beside Dughan: {npc:1416} in {zone:1453} takes it (02-westfall)"] = "{npc:514}, в кузнице рядом с Даганом: задание принимает {npc:1416} ({zone:1453}) (02-westfall)",
 	-- ["{npc:514}, at the smithy: {npc:1416} in {zone:1453} takes it (02-westfall)"] = "{npc:514}, в кузнице: задание принимает {npc:1416} в {zone:1453} (02-westfall)",
 	-- ["{npc:524}: tame it with the {item:15908}"] = "{npc:524}: приручите с помощью предмета {item:15908}",
+	-- ["{npc:6122} and the summoning circle are in the cellar of the {object:2164}, in {area:1519}'s {object:2101}."] = "{npc:6122} и круг призыва находятся в подвале таверны {object:2164}, в районе {object:2101} города {area:1519}.",
 	-- ["{npc:6171}: Redemption"] = "{npc:6171}: Искупление",
 	-- ["{npc:6306}: Camping 101, skinners; inside"] = "{npc:6306}: «Походное дело для начинающих», снятие шкур; внутри",
 	-- ["{npc:6306}: skinners only, the pelts are skinned"] = "{npc:6306}: только для снятия шкур, шкуры нужно снимать",

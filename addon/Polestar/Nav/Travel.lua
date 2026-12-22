@@ -2260,16 +2260,16 @@ local function planBody(p, S)
 				end
 				local cost = secs
 				if secs and t.kind ~= "portal" then
-					local avgWait = dockSide[u] == "a" and t.waitA or t.waitB
 					if departure then
-						local wait, ride = departure(t, dockSide[u], tu)
+						local wait, ride, timed = departure(t, dockSide[u], tu)
 						if wait and ride then
 							secs = wait + ride
 							-- A timetable wait evaluated minutes into the future (after prior flights/walks/rides)
-							-- is fragile: a small delay misses the departure and pays a full cycle. Blend short
-							-- future waits partway toward the average in search cost only (never ETA).
+							-- is fragile: a small delay misses the departure and pays a full cycle. Keep the
+							-- half-cycle margin for timed connections only, never for untimed waits or ETA.
 							local wCost = wait
-							if tu > 60 and avgWait and wait < avgWait then
+							local avgWait = dockSide[u] == "a" and t.waitA or t.waitB
+							if timed ~= false and tu > 60 and avgWait and wait < avgWait then
 								local blend = math.min(0.5, (tu - 60) / 300)
 								wCost = wait + (avgWait - wait) * blend
 							end
@@ -3343,10 +3343,10 @@ local function departureFn()
 	local now = transitNow()
 	local next = X.NextDeparture
 	return function(t, side, after)
-		local ok, wait, ride = pcall(next, t.kind, t.id, now + after, side)
+		local ok, wait, ride, timed = pcall(next, t.kind, t.id, now + after, side)
 		if ok and type(wait) == "number" and type(ride) == "number" and wait >= 0 and ride >= 0
 			and wait < huge and ride < huge then
-			return wait, ride
+			return wait, ride, timed
 		end
 		return nil
 	end
@@ -3717,6 +3717,7 @@ local function plan(target, held)
 	local places = W and W.Measure and {} or nil
 	local pz, pfloors = W and W.Floor and W.Floor(pc, px, py) or nil, W and W.Floors and W.Floors(pc, px, py) or nil
 	floorless = pz == nil and pfloors == nil
+	Travel.planZ = pz
 	local walkCost = W and W.Measured and W.Measured(tc, twx, twy, ghost, tz) or nil
 	-- A portal whose entrance the engine found no walk to from the player
 	-- (Travel.WalkUnreachable) is left out while the engine has a walk from the
@@ -3819,6 +3820,7 @@ local function plan(target, held)
 		walkCost = walkCost,
 		walkHooks = walkHooks,
 		walkDanger = walkDanger(pc, px, py, tc, twx, twy),
+		altTrip = target.altTrip,
 		places = places,
 	}
 	local route = Nav.PlanRoute(plan)
@@ -3972,7 +3974,7 @@ function Travel.Replan(now)
 		return
 	end
 	local old, was, oldCi, oldBoarded, oldProgress, oldSince, oldOwed = legs, legs and legs[ci], ci, boarded, progressYards, legSince, remeasureOwed
-	local oldFloorless, oldMoveSince, oldTracked, oldOffTrack = floorless, board.ownMove, board.tracked, board.offTrackAt
+	local oldFloorless, oldMoveSince, oldTracked, oldOffTrack, oldPlanZ = floorless, board.ownMove, board.tracked, board.offTrackAt, Travel.planZ
 	legs, ci, boarded, dirty, progressYards, legSince, remeasureOwed, board.ownMove, board.tracked, board.offTrackAt = nil, 1, false, false, nil, GetTime(), false, nil, false, nil
 	local target = Nav.GetTarget()
 	if skipFor ~= target then
@@ -3986,7 +3988,7 @@ function Travel.Replan(now)
 	if soft and keepLive(old, oldCi, oldProgress, legs, target, pc, px, py) then
 		-- (floorless too: the fresh plan made without the player's floor is not the one kept, and planning once more
 		-- with the floor would take it after all.)
-		legs, ci, boarded, progressYards, legSince, remeasureOwed, floorless, board.ownMove, board.tracked, board.offTrackAt = old, oldCi, oldBoarded, oldProgress, oldSince, oldOwed, oldFloorless, oldMoveSince, oldTracked, oldOffTrack
+		legs, ci, boarded, progressYards, legSince, remeasureOwed, floorless, board.ownMove, board.tracked, board.offTrackAt, Travel.planZ = old, oldCi, oldBoarded, oldProgress, oldSince, oldOwed, oldFloorless, oldMoveSince, oldTracked, oldOffTrack, oldPlanZ
 		if pc then planAt, planC, planX, planY = GetTime(), pc, px, py end
 		-- An approach already followed beyond the search's start is live.
 		local r = nearWalk.tried
@@ -4001,7 +4003,7 @@ function Travel.Replan(now)
 	if (soft and Travel.KeepSame(old, oldCi, legs, target))
 		or ((soft or entering) and Travel.KeepPass(old, oldCi, legs, target, pc, px, py, entering)) then
 		local fresh = legs
-		legs, ci, boarded, progressYards, legSince, remeasureOwed, floorless, board.ownMove, board.tracked, board.offTrackAt = old, oldCi, oldBoarded, oldProgress, oldSince, oldOwed, oldFloorless, oldMoveSince, oldTracked, oldOffTrack
+		legs, ci, boarded, progressYards, legSince, remeasureOwed, floorless, board.ownMove, board.tracked, board.offTrackAt, Travel.planZ = old, oldCi, oldBoarded, oldProgress, oldSince, oldOwed, oldFloorless, oldMoveSince, oldTracked, oldOffTrack, oldPlanZ
 		if pc then planAt, planC, planX, planY = GetTime(), pc, px, py end
 		if Travel.TakePrices(fresh) then
 			Travel.version = Travel.version + 1
@@ -4185,12 +4187,14 @@ function Nav.EstimateTravel(from, to, budgeted, noHearth, work, later)
 	if t0 then budgetSpent = budgetSpent + (clock() - t0) end
 	local seconds
 	if plan then seconds = plan[1] and (plan[1].seconds + plan[1].rest) or 0 end
+	local first = plan and plan[1]
+	local hearth = not noHearth and first and (first.kind == "hearth" or first.bind) and true or false
 	if work or offer or later then return seconds end -- background, live and later-on-a-route estimates bypass the shared cache
 	if not hit then
 		if #estimateOrder >= CACHE_MAX then estimates[table.remove(estimateOrder, 1)] = nil end
 		estimateOrder[#estimateOrder + 1] = key
 	end
-	estimates[key] = { at = now, seconds = seconds }
+	estimates[key] = { at = now, seconds = seconds, hearth = hearth }
 	return seconds
 end
 
@@ -4216,27 +4220,46 @@ end
 -- estimate that can't be keyed (a flight master's map open, an end not placed) is the plain one.
 -- -> seconds | nil
 Travel.coarse = { CELL = 50, SECONDS = 60, MAX = 64, cache = {}, order = {} }
-function Nav.EstimateTravelCoarse(to)
-	local key, fc, fwx, fwy, _, _, _, _, _, fz = Travel.EstimateKey(nil, to)
-	if not key then return Nav.EstimateTravel(nil, to) end
+local function coarseCell(to, noHearth)
+	local key, fc, fwx, fwy, _, _, _, _, _, fz = Travel.EstimateKey(nil, to, noHearth)
+	if not key then return nil end
 	local K = Travel.coarse
 	local known, seen = 0, 0
 	for _ in pairs(knownNodes()) do known = known + 1 end
 	for _ in pairs(seenSet()) do seen = seen + 1 end
 	local C = ns.Compat
 	local wait = hearthWait()
-	local cell = format("%d:%d:%d:%s%s|%d:%d:%s:%d:%s", fc, floor(fwx / K.CELL), floor(fwy / K.CELL), fz and floor(fz / 10) or "?",
+	return format("%d:%d:%d:%s%s|%d:%d:%s:%d:%s", fc, floor(fwx / K.CELL), floor(fwy / K.CELL), fz and floor(fz / 10) or "?",
 		key:match(">.*$") or key, known, seen, tostring(C and C.GetBindLocation and C.GetBindLocation()), #(teleportList() or {}),
 		wait == nil and "-" or wait > 0 and "w" or "r")
+end
+function Nav.EstimateUsesHearth(to, coarse, noHearth)
+	if noHearth then return false end
+	local now = GetTime()
+	if coarse then
+		local cell = coarseCell(to, false)
+		local hit = cell and Travel.coarse.cache[cell]
+		if hit and now - hit.at < Travel.coarse.SECONDS then return hit.hearth or false end
+	end
+	local key = Travel.EstimateKey(nil, to, false)
+	local hit = key and estimates[key]
+	if hit and now - hit.at < CACHE_SECONDS then return hit.hearth or false end
+	return false
+end
+function Nav.EstimateTravelCoarse(to, noHearth)
+	local cell = coarseCell(to, noHearth)
+	if not cell then return Nav.EstimateTravel(nil, to, nil, noHearth) end
+	local K = Travel.coarse
 	local now = GetTime()
 	local hit = K.cache[cell]
 	if hit and now - hit.at < K.SECONDS then return hit.seconds end
-	local seconds = Nav.EstimateTravel(nil, to)
+	local seconds = Nav.EstimateTravel(nil, to, nil, noHearth)
+	local hearth = Nav.EstimateUsesHearth(to, false, noHearth)
 	if not hit then
 		if #K.order >= K.MAX then K.cache[table.remove(K.order, 1)] = nil end
 		K.order[#K.order + 1] = cell
 	end
-	K.cache[cell] = { at = now, seconds = seconds }
+	K.cache[cell] = { at = now, seconds = seconds, hearth = hearth }
 	return seconds
 end
 
@@ -4768,6 +4791,7 @@ function Nav.PlanRoute(p)
 		q.noHearth = true
 		local other = planRoute(q)
 		local trip = other and (other[1] and other[1].seconds + other[1].rest or 0)
+		if p.altTrip and (not trip or p.altTrip < trip) then trip = p.altTrip end
 		local saved = trip and trip - (first.seconds + first.rest)
 		if trip and (trip < TK.HEARTH_MIN_TRIP or saved < (p.hearthHeld and TK.HEARTH_HOLD or TK.HEARTH_MARGIN)) then
 			legs = other
@@ -4784,6 +4808,12 @@ local CHOKE_TO = {
 	tunnel = L["Through the tunnel to %s"],
 	pass = L["Through the pass to %s"],
 	cave = L["Walk to the %s cave mouth"],
+	crypt = L["Walk to the crypt at %s"],
+	tomb = L["Walk to the tomb at %s"],
+	mine = L["Walk to the mine at %s"],
+	barrow = L["Walk to the barrow den at %s"],
+	tower = L["Walk to the tower at %s"],
+	keep = L["Walk to the keep at %s"],
 	building = L["Walk to the %s entrance"],
 	lift = L["Walk to %s"],
 }
@@ -4793,6 +4823,12 @@ local CHOKE_IN = {
 	tunnel = L["Through the tunnel in %s"],
 	pass = L["Through the pass in %s"],
 	cave = L["Walk to the cave mouth in %s"],
+	crypt = L["Walk to the crypt in %s"],
+	tomb = L["Walk to the tomb in %s"],
+	mine = L["Walk to the mine in %s"],
+	barrow = L["Walk to the barrow den in %s"],
+	tower = L["Walk to the tower in %s"],
+	keep = L["Walk to the keep in %s"],
 	building = L["Walk to the entrance in %s"],
 	lift = L["Walk to the lift in %s"],
 }
@@ -4802,17 +4838,58 @@ local CHOKE_BARE = {
 	tunnel = L["Through the tunnel"],
 	pass = L["Through the pass"],
 	cave = L["Walk to the cave mouth"],
+	crypt = L["Walk to the crypt"],
+	tomb = L["Walk to the tomb"],
+	mine = L["Walk to the mine"],
+	barrow = L["Walk to the barrow den"],
+	tower = L["Walk to the tower"],
+	keep = L["Walk to the keep"],
 	building = L["Walk to the entrance"],
 	lift = L["Walk to the lift"],
 }
--- A character who can ride (ns.CanRide): the walks to a cave or building
--- mouth, by place, zone or bare; every other kind keeps its caption above
--- (a lift's walk leads to a ride of its own). (A field, not a local: the
--- file's main chunk keeps clear of Lua 5.1's 200 locals.)
+-- Only indoor approaches change when riding. A lift has its own ride leg.
 Travel.CHOKE_RIDE = {
-	to = { cave = L["Ride to the %s cave mouth"], building = L["Ride to the %s entrance"] },
-	zone = { cave = L["Ride to the cave mouth in %s"], building = L["Ride to the entrance in %s"] },
-	bare = { cave = L["Ride to the cave mouth"], building = L["Ride to the entrance"] },
+	to = {
+		cave = L["Ride to the %s cave mouth"],
+		crypt = L["Ride to the crypt at %s"],
+		tomb = L["Ride to the tomb at %s"],
+		mine = L["Ride to the mine at %s"],
+		barrow = L["Ride to the barrow den at %s"],
+		tower = L["Ride to the tower at %s"],
+		keep = L["Ride to the keep at %s"],
+		building = L["Ride to the %s entrance"],
+	},
+	zone = {
+		cave = L["Ride to the cave mouth in %s"],
+		crypt = L["Ride to the crypt in %s"],
+		tomb = L["Ride to the tomb in %s"],
+		mine = L["Ride to the mine in %s"],
+		barrow = L["Ride to the barrow den in %s"],
+		tower = L["Ride to the tower in %s"],
+		keep = L["Ride to the keep in %s"],
+		building = L["Ride to the entrance in %s"],
+	},
+	bare = {
+		cave = L["Ride to the cave mouth"],
+		crypt = L["Ride to the crypt"],
+		tomb = L["Ride to the tomb"],
+		mine = L["Ride to the mine"],
+		barrow = L["Ride to the barrow den"],
+		tower = L["Ride to the tower"],
+		keep = L["Ride to the keep"],
+		building = L["Ride to the entrance"],
+	},
+}
+
+-- Test the pack's English name, even when Walk.Stops resolved a localised
+-- area. Older packs call mines, forts and even city gates caves.
+Travel.STRUCTURE = {
+	Cave = "cave", Caves = "cave", Cavern = "cave", Caverns = "cave", Grotto = "cave", Den = "cave", Lair = "cave", Burrow = "cave", Mound = "cave",
+	Crypt = "crypt", Crypts = "crypt", Catacombs = "crypt", Tomb = "tomb", Tombs = "tomb", Sepulcher = "tomb", Mausoleum = "tomb",
+	Mine = "mine", Mines = "mine", Quarry = "mine", Barrow = "barrow", Barrows = "barrow",
+	Tower = "tower", Towers = "tower", Lighthouse = "tower", Spire = "tower", Fortress = "keep", Keep = "keep", Hold = "keep",
+	Bastion = "keep", Stronghold = "keep", Hall = "keep", Armory = "keep", Castle = "keep", Citadel = "keep", Garrison = "keep",
+	Gate = "gate", Gates = "gate", Tunnel = "tunnel",
 }
 
 local function present(s)
@@ -4854,13 +4931,26 @@ local function stopLabel(s, c)
 			place = format(s.side == "top" and L["%s, Top"] or L["%s, Bottom"], place)
 		elseif s.kind == "building" and innDoor(c, s.wx, s.wy) then
 			place = format(L["%s Inn"], place)
-		elseif s.kind == "building" or s.kind == "cave" then
-			-- A mouth named after the area the player stands in says nothing about where it leads:
-			-- a house's door in the Ruins of Andorhal read "Walk to the Ruins of Andorhal entrance"
-			-- inside the ruins, as if it were the way into them (#2863). It is just the entrance.
-			local C, sub = ns.Compat, nil
-			if C and C.GetZoneText then sub = select(2, C.GetZoneText()) end
-			if sub == place then return ride and ride.bare[kind] or CHOKE_BARE[kind] end
+		elseif Travel.CHOKE_RIDE.to[kind] or (not s.to and (kind == "gate" or kind == "tunnel")) then
+			local english = present(s.entry and s.entry.name) or place
+			if Travel.CHOKE_RIDE.to[kind] then
+				-- Inside the named area, a door leads into a room, not into the area (#2863).
+				local C, sub = ns.Compat, nil
+				if C and C.GetZoneText then sub = select(2, C.GetZoneText()) end
+				if sub == place or place == s.zone or english:lower() == kind or english == "Entrance" then
+					return ride and ride.bare.building or CHOKE_BARE.building
+				end
+				if kind == "cave" then
+					if english == "Raven Hill Cemetery" then kind = "crypt"
+					elseif english == "Aerie Peak" then kind = "keep" end
+				end
+			end
+			for word in english:gmatch("%S+") do
+				local named = Travel.STRUCTURE[word]
+				if named and (named == kind or kind == "cave") then
+					return format(ride and L["Ride to %s"] or L["Walk to %s"], place)
+				end
+			end
 		end
 		local caption = ride and ride.to[kind] or CHOKE_TO[kind]
 		-- "Walk to the %s cave mouth" for The Screeching Canyon: one article, not "the The".
@@ -6214,19 +6304,28 @@ function Travel.Remeasured()
 	end
 	local target = Nav.GetTarget()
 	local now = legs[ci]
+	local oldPlanZ = Travel.planZ
 	local fresh, pc, px, py, owed = plan(target, now and (now.kind == "hearth" or now.bind) and legsFor == target)
 	if not fresh then
-		if not Travel.RefusedTail(legs, ci, pc, px, py) then return false end
+		if not Travel.RefusedTail(legs, ci, pc, px, py) then
+			Travel.planZ = oldPlanZ
+			return false
+		end
 		legs, ci, boarded, progressYards, board.ownMove, board.tracked, board.offTrackAt = nil, 1, false, nil, nil, false, nil
 	elseif sameWay(fresh, 1, legs, ci) or Travel.KeepPass(legs, ci, fresh, target, pc, px, py) then
-		if not takePrices(fresh) then return false end
+		if not takePrices(fresh) then
+			Travel.planZ = oldPlanZ
+			return false
+		end
 	elseif Travel.KeepFinish(fresh, target, pc, px, py) then
+		Travel.planZ = oldPlanZ
 		return false
 	elseif owed and not Travel.RefusedTail(legs, ci, pc, px, py) then
 		-- Another way that rides to a landing whose walk into the target is
 		-- being measured: kept until that measure lands (it plans again then).
 		-- Priced by its straight estimate against the player's measured walk,
 		-- it flew a player at Camp Taurajo back to the Crossroads (#1728).
+		Travel.planZ = oldPlanZ
 		return false
 	else
 		legs, ci, boarded, progressYards, legSince, board.ownMove, board.tracked, board.offTrackAt = fresh, 1, false, nil, GetTime(), nil, false, nil
@@ -6371,13 +6470,23 @@ function Travel:Refresh()
 	if not dirty and not onLift and not riding() and movedAway() then dirty = "zone" end
 	-- A shared time held back by the NAV_TRANSIT limit (below).
 	if not dirty and not riding() and Travel.TransitOwed and Travel.TransitOwed() then dirty = true end
-	-- The player's floor (or the floors they may be on) known after a plan made without it: once more with it (a start
-	-- in the Undercity's entrance hall is on the fixed way out, not under it).
-	if not dirty and floorless and not riding() then
+	-- The player's floor (or the floors they may be on) known after a plan made without it,
+	-- or resolved onto an approach chain floor after planning from a disconnected level
+	-- (e.g. stepping off the Undercity south lift into Ruins after planning on -41): replan (#6703).
+	if not dirty and not onLift and not riding() then
 		local W, C = Nav.walk, ns.Compat
 		local pc, px, py
 		if C and C.GetPlayerWorldPosition then pc, px, py = C.GetPlayerWorldPosition() end
-		if pc and W and ((W.Floor and W.Floor(pc, px, py)) or (W.Floors and W.Floors(pc, px, py))) then dirty = true end
+		if pc and W then
+			local z = W.Floor and W.Floor(pc, px, py) or nil
+			local fs = W.Floors and W.Floors(pc, px, py) or nil
+			if (floorless and (z or fs)) or (legs and Travel.planZ == nil and z ~= nil) then
+				dirty = true
+			elseif legs and z ~= nil and Travel.planZ ~= nil and math.abs(z - Travel.planZ) > FLOOR_DZ and covered[pc] then
+				local nowIn = insideChain(pc, px, py, z)
+				if nowIn and nowIn ~= insideChain(pc, px, py, Travel.planZ) then dirty = true end
+			end
+		end
 	end
 	if not dirty and remeasureOwed and not onLift and not riding() then
 		Travel.Remeasured()
@@ -6483,13 +6592,25 @@ function Travel.TransitOwed()
 	end
 	return false
 end
-ns.RegisterEvent("TAXIMAP_OPENED", function()
+-- The client can assign slots after TAXIMAP_OPENED (#5578). Check again
+-- before marking a flight, keeping the live leg's offer when nothing changed.
+function Travel.RefreshTaxiMap()
 	local before = Travel.taxiOffer
 	local added = recordTaxiMap()
-	if added or before or Travel.taxiOffer then
-		Travel.Replan()
+	local after = Travel.taxiOffer
+	if before and after and before.map == after.map and before.node == after.node and before.faction == after.faction then
+		local same = true
+		for id in pairs(before.reachable) do
+			if not after.reachable[id] then same = false; break end
+		end
+		for id in pairs(after.reachable) do
+			if not before.reachable[id] then same = false; break end
+		end
+		if same then Travel.taxiOffer = before end
 	end
-end)
+	if added or before ~= Travel.taxiOffer then Travel.Replan() end
+end
+ns.RegisterEvent("TAXIMAP_OPENED", Travel.RefreshTaxiMap)
 ns.RegisterEvent("TAXIMAP_CLOSED", function()
 	if Travel.taxiOffer then
 		Travel.taxiOffer = nil

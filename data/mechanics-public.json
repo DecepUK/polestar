@@ -1576,6 +1576,21 @@
 			],
 			"note": "The Lich, Ras Frostwhisper (5466): He gives and takes this quest. Magistrate Marduke (11286) is a ghost at Caer Darrow in Western Plaguelands, and a player sees and talks to him only with the Spectral Essence trinket (13544) equipped; the trinket is a reward of Kirtonos the Herald (5384), the quest this chain follows. Source: the player report #4686 (in the game, the trinket has to be equipped to see him and take the quest from him); the server's creature data: Marduke carries the Shroud of Death aura (10848) that hides Caer Darrow's ghosts, and of those ghosts only he gives or takes quests; our data: Marduke's spawn and quest lists, and the Spectral Essence among the rewards of 5384."
 		},
+		"92959": {
+			"kinds": [{ "kind": "object-click", "confidence": "high" }],
+			"params": [{ "kind": "object-click", "object": 659742, "npc": 248709 }],
+			"steps": [
+				{
+					"n": 1,
+					"action": "interact",
+					"target": { "type": "object", "id": 659742 },
+					"place": { "map": 2482, "x": 63.5, "y": 73.9, "f": "l" },
+					"fact": "Click the Corrupted Tree to summon Sunderbark. Kill him and plant the seed in his remains.",
+					"confidence": "high"
+				}
+			],
+			"note": "The Dying Ancients (#5288): The Corrupted Tree stands at 63.5,73.9 in Mount Hyjal, where players recorded the objective credit for planting the seed."
+		},
 		"4903": {
 			"steps": [
 				{

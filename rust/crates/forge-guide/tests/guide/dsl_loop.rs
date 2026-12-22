@@ -50,7 +50,9 @@ fn a_loop_step_turns_its_gotos_into_the_spawn_areas_of_its_kill_collect_and_inte
 	assert_eq!(g.iter().map(|g| g["t"].clone()).collect::<Vec<_>>(), [json!("kill"), json!("collect"), json!("interact"), json!("note")], "the gotos are gone");
 	for x in &g[..3] {
 		assert_eq!([&x["map"], &x["x"], &x["y"], &x["f"]], [&json!(1429), &json!(47.6), &json!(35.1), &json!("e")], "{}: placed at the first point, in its frame", x["t"]);
-		assert_eq!(x["spots"], spots(), "{}: every point, in order, its goto's r or 30 yd", x["t"]);
+		let all = x["spots"].as_array().unwrap();
+		assert!(all[3..].iter().all(|s| s["alt"] == true && s["n"].as_u64().unwrap() > 0));
+		assert_eq!(json!(all[..3]), spots(), "{}: every point, in order, its goto's r or 30 yd", x["t"]);
 		assert_eq!(x["spread"], true, "{}: searched one after another", x["t"]);
 	}
 	assert_eq!(g[0]["quest"], 7);
@@ -115,7 +117,7 @@ fn a_goal_placed_with_x_y_keeps_its_point_and_its_own_spawn_areas() {
 	assert!(r.errors.is_empty(), "{}", r.text);
 	let own = goals(&compiled(&["step Own", "  collect 750 x2 @40,60"]))[0].clone();
 	let g = goals(&r);
-	assert_eq!(g[0]["spots"].as_array().unwrap().len(), 2);
+	assert_eq!(g[0]["spots"].as_array().unwrap().iter().map(|s| s["alt"] == true).collect::<Vec<_>>(), [false, false, true, true]);
 	assert_eq!(g[1], own);
 }
 
@@ -183,6 +185,90 @@ fn a_loop_collect_names_the_droppers_at_each_of_its_points_a_point_none_of_the_l
 	let steps = r.steps();
 	let goal = &steps[0]["goals"][0];
 	let names: Vec<&str> = goal["fromNpcs"].as_array().unwrap().iter().map(|n| n["npcName"].as_str().unwrap()).collect();
-	assert_eq!(names, ["Kolkar Raider", "Kolkar Scout", "Kolkar Mauler"], "{goal}");
-	assert_eq!(goal["fromNpcsAt"], "1,2;3");
+	assert_eq!(names, ["Kolkar Raider", "Kolkar Scout", "Kolkar Mauler", "Gelkis Raider", "Gelkis Scout"], "{goal}");
+	assert_eq!(goal["fromNpcsAt"], "1,2;3;4,5");
+}
+
+#[test]
+fn loop_targets_partial_overlap_frames_and_enemy_towns_match_js() {
+	let tables = serde_json::from_slice(&std::fs::read(fixtures().join("spawn-coverage.json")).unwrap()).unwrap();
+	let text = guide_text(&["step Camp", "  loop", "  goto 20,20 live r 10", "  goto 30,30 live", "  collect 95940 x5", "  kill 95943", "  kill 95944", "step Pin", "  kill 95942 @40,40 live"]);
+	let r = compile_with(&text, &data_from(&tables, Value::Null, Value::Null));
+	assert!(r.errors.is_empty(), "{}", r.text);
+	let steps = r.steps();
+	let goals = &steps[0]["goals"];
+	let spots: Vec<_> = goals[0]["spots"].as_array().unwrap().iter().map(|s| json!([s["x"], s["alt"] == true])).collect();
+	assert_eq!(json!(spots), json!([[20, false], [30, false], [20, true], [40.8, true]]));
+	assert_eq!(goals[0]["fromNpcsAt"], "1;1;1;2");
+	assert_eq!(goals[1]["spots"].as_array().unwrap()[2..], [json!({"x":20,"y":20,"r":15,"n":1,"alt":true})]);
+	assert_eq!(goals[2]["spots"][2]["x"], 60);
+	assert_eq!(steps[1]["goals"][0]["spots"][0]["n"], 4);
+}
+
+#[test]
+fn release_farms_cover_every_spawn_in_world_yards() {
+	use forge_guide::{data::load_data, heights::world_point, js::V, obj};
+	let dir = repo().join("data/forever");
+	if !dir.join("professions.json").is_file() {
+		return;
+	}
+	let data = load_data(&dir).unwrap();
+	let cases: Vec<(String, String, u32, Vec<u32>)> = serde_json::from_slice(&std::fs::read(fixtures().join("spawn-farms.json")).unwrap()).unwrap();
+	let compile_file = |file: &str| {
+		let text = std::fs::read_to_string(repo().join(format!("guides/forever/{file}.guide"))).unwrap();
+		compile_with(&text, &data).guides[0].get("steps").items().into_iter().flat_map(|s| s.get("goals").items()).collect::<Vec<_>>()
+	};
+	for (file, key, id, npcs) in cases {
+		let goals = compile_file(&file);
+		let matches: Vec<_> = goals
+			.iter()
+			.filter(|g| {
+				g.get(&key).num() == f64::from(id)
+					&& g.get("t").as_str()
+						== Some(match key.as_str() {
+							"npc" => "kill",
+							"item" => "collect",
+							_ => "level",
+						})
+			})
+			.collect();
+		assert!(!matches.is_empty(), "{file} {id}");
+		for g in matches {
+			let map = g.get("map");
+			let world = |x: V, y: V, f: V| {
+				let p = world_point(&data, &obj! {"map"=>map.clone(),"x"=>x,"y"=>y,"f"=>f}.into());
+				(p.get("wx").num(), p.get("wy").num())
+			};
+			let spots = g.get("spots").items();
+			if let Some(at) = g.get("fromNpcsAt").as_str() {
+				assert_eq!(at.split(';').count(), spots.len());
+			}
+			let discs: Vec<_> = spots.iter().map(|s| (world(s.get("x"), s.get("y"), g.get("f")), s.get("r").num())).collect();
+			for &npc in &npcs {
+				let row = data.spawns("npc", &V::from(f64::from(npc))).into_iter().find(|r| r.get("map").strict_eq(&map)).unwrap();
+				for p in row.get("pts").items().into_iter().chain(row.get("more").items()) {
+					let (x, y) = world(p.at(0), p.at(1), row.get("f"));
+					assert!(discs.iter().any(|&((a, b), r)| (a - x).hypot(b - y) <= r + 0.01), "{file} {npc} {p:?}");
+				}
+				if id == 1524 {
+					assert!(g.get("fromNpcs").items().iter().any(|n| n.get("npc").num() == f64::from(npc)), "#7089 target {npc}");
+				}
+			}
+		}
+	}
+	let cyrus = compile_file("horde/50-60/04-azshara").into_iter().find(|g| g.get("item").num() == 10575.).unwrap();
+	assert_eq!(cyrus.get("spots").len(), 2);
+	assert!(cyrus.get("fromNpcs").items().is_empty());
+}
+
+#[test]
+fn common_and_verified_droppers_exclude_camps_four_levels_above_the_route() {
+	let tables = serde_json::from_slice(&std::fs::read(fixtures().join("spawn-coverage.json")).unwrap()).unwrap();
+	let text = guide_text(&["step Camp", "  accept 95940 @20,20", "  collect 95940 quest 95940.1", "  collect 95940 quest 95940.1 @20,20"]);
+	let r = compile_with(&text, &data_from(&tables, Value::Null, Value::Null));
+	assert!(r.errors.is_empty(), "{}", r.text);
+	for goal in &r.steps()[0]["goals"].as_array().unwrap()[1..] {
+		assert_eq!(goal["fromNpcs"], json!([{"npc": 95941, "npcName": "Leader"}]));
+		assert!(goal["spots"].as_array().is_none_or(|spots| spots.iter().all(|s| s["x"].as_f64().unwrap() < 60.0)));
+	}
 }

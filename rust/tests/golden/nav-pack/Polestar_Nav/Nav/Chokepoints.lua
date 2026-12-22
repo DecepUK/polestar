@@ -2,7 +2,7 @@
 -- Chokepoints a walk passes, for its named steps (tools/lib/nav/chokepoints.js; Nav/Walk.lua reads them).
 -- Per continent: { wx, wy, z, r, kind, name, area?, zone, zoneArea?, sides?, liftEnd?, lift?, liftObject?, pair? } in UnitPosition's frame
 -- (area, zoneArea: AreaTable ids of name and zone, for their names in the client's language; liftObject: the lift's GameObject)
--- (wx north, wy west), yards; kind lift | gate | bridge | tunnel | cave | building | pass; pair indexes this list.
+-- (wx north, wy west), yards; kind lift | gate | bridge | tunnel | pass | cave | building | crypt | tomb | mine | barrow | tower | keep; pair indexes this list.
 PolestarNavChokepoints = PolestarNavChokepoints or {}
 PolestarNavChokepoints[0] = {
 	{ wx = -374, wy = -203.1, z = 0, r = 6, kind = "lift", name = "Westvale", area = 9001, zone = "Westvale", zoneArea = 9001, lift = "Mesa Elevator", liftObject = 1, liftEnd = "bottom", pair = 2 },

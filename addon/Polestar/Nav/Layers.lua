@@ -138,6 +138,8 @@ end
 local CHOKE_ICON = {
 	lift = "map:elevator", gate = "map:portal", building = "map:portal", bridge = "map:bridge",
 	cave = "map:cave", tunnel = "map:cave", pass = "map:pass",
+	mine = "map:cave", barrow = "map:cave", crypt = "map:portal", tomb = "map:portal",
+	tower = "map:portal", keep = "map:portal",
 }
 
 local function updateRoute(world)

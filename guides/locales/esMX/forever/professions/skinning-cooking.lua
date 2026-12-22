@@ -372,24 +372,24 @@ return {
 	-- plural, as words: Tender Wolf Steaks = {item:18045} Tender Wolf Steak
 	["For 55 Tender Wolf Steaks."] = "",
 
-	-- Step 94: Get 12 Giant Eggs
+	-- Step 94: Reach level 35
+	["Reach level 35"] = "Llega a nivel 35",
+	-- {quest:6610} Clamlette Surprise
+	["{quest:6610} asks for level 35."] = "{quest:6610} pide nivel 35.",
+
+	-- Step 95: Get 12 Giant Eggs
 	-- plural, as words: Giant Eggs = {item:12207} Giant Egg
 	["Get 12 Giant Eggs"] = "Consigue 12 huevos gigantes",
 	-- {quest:6610} Clamlette Surprise · {skill:185} Cooking
 	["For {quest:6610}, which teaches Artisan {skill:185}."] = "Para {quest:6610}, que enseña {skill:185} de artesano.",
 
-	-- Step 95: Get 10 Zesty Clam Meat
+	-- Step 96: Get 10 Zesty Clam Meat
 	-- {item:7974} Zesty Clam Meat
 	["Get 10 {item:7974}"] = "Consigue 10 {item:7974}",
 
-	-- Step 96: Get 20 Alterac Swiss
+	-- Step 97: Get 20 Alterac Swiss
 	-- {item:8932} Alterac Swiss
 	["Get 20 {item:8932}"] = "Consigue 20 {item:8932}",
-
-	-- Step 97: Reach level 35
-	["Reach level 35"] = "Llega a nivel 35",
-	-- {quest:6610} Clamlette Surprise
-	["{quest:6610} asks for level 35."] = "{quest:6610} pide nivel 35.",
 
 	-- Step 98: Accept Clamlette Surprise
 	-- {quest:6610} Clamlette Surprise

@@ -372,24 +372,24 @@ return {
 	-- {item:5527} Goblin Deviled Clams
 	["Cook 28 {item:5527} until 175"] = "175'e kadar 28 {item:5527} pişir",
 
-	-- Step 99: Get 12 Giant Eggs
+	-- Step 99: Reach level 35
+	["Reach level 35"] = "35. seviyeye ulaş",
+	-- {quest:6610} Clamlette Surprise
+	["{quest:6610} asks for level 35."] = "{quest:6610} görevi 35. seviye ister.",
+
+	-- Step 100: Get 12 Giant Eggs
 	-- plural, as words: Giant Eggs = {item:12207} Giant Egg
 	["Get 12 Giant Eggs"] = "12 Giant Egg edin",
 	-- {quest:6610} Clamlette Surprise · {skill:185} Cooking
 	["For {quest:6610}, which teaches Artisan {skill:185}."] = "Sana Artisan {skill:185} öğreten {quest:6610} görevi için.",
 
-	-- Step 100: Get 10 Zesty Clam Meat
+	-- Step 101: Get 10 Zesty Clam Meat
 	-- {item:7974} Zesty Clam Meat
 	["Get 10 {item:7974}"] = "10 {item:7974} edin",
 
-	-- Step 101: Get 20 Alterac Swiss
+	-- Step 102: Get 20 Alterac Swiss
 	-- {item:8932} Alterac Swiss
 	["Get 20 {item:8932}"] = "20 {item:8932} edin",
-
-	-- Step 102: Reach level 35
-	["Reach level 35"] = "35. seviyeye ulaş",
-	-- {quest:6610} Clamlette Surprise
-	["{quest:6610} asks for level 35."] = "{quest:6610} görevi 35. seviye ister.",
 
 	-- Step 103: Accept Clamlette Surprise
 	-- {quest:6610} Clamlette Surprise

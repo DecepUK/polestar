@@ -422,6 +422,25 @@ local function solvePair(st, sTile, sPoly, sx, sy, sz, sRescued, gTile, gPoly, g
 			end
 		end
 	end
+	-- Only price a second route for an indirect Roads walk. Use the same
+	-- snapped floors, departure checks and player options on both searches.
+	local yards = state.yards
+	if type(res) == "table" and res.hasRoad and type(opts) == "table" and opts.style == "roads"
+		and yards > 300 and yards > dist2D * 1.4 and yards > dist2D + 120 then
+		local safe = {}
+		for k, v in pairs(opts) do safe[k] = v end
+		safe.style, safe.noCrowdDrop = "balanced", true
+		local alt = Backend.NewFind(st.map, from, to, safe)
+		local result, line, price = solvePair(st, sTile, sPoly, sx, sy, sz, sRescued,
+			gTile, gPoly, gx, gy, gz, from, to, safe, alt, strict, directOnly)
+		state.expansions = state.expansions + alt.expansions
+		if result == "ok" and yards > alt.yards * 1.25 and yards > alt.yards + 120
+			and (line.wet or 0) <= (res.wet or 0) then
+			state.yards, state.reached, state.walkChecked = alt.yards, alt.reached, alt.walkChecked
+			state.hubs, state.avoided = alt.hubs, alt.avoided
+			return "ok", line, price
+		end
+	end
 	return "ok", res, cost
 end
 

@@ -104,7 +104,8 @@ return {
 	["Work the Gorishi Wasps along the northern outer edge of the {area:540}, clear of the denser hive center. Careful: Gorishi Workers that drop below 45% health can call nearby allies within 25 yd."] = "沿{area:540}北侧外围击杀格里什异种蝎，避开虫群密集的巢穴中心。小心，格里什工蝎的生命值低于45%时，可能会向25码内的同伴求援。",
 
 	-- Step 19: Research Equipment
-	["The expedition's lost equipment lies in the south-west jungle."] = "考察队丢失的研究设备在西南丛林里。",
+	-- plural, as words: Plated Stegodons = {npc:6502} Plated Stegodon · Elder Diemetradons = {npc:9164} Elder Diemetradon
+	["Watch for elite Plated Stegodons (52-54) near the equipment in the south-west jungle. Wait for a gap between them and the level 53-55 Elder Diemetradons."] = "",
 
 	-- Step 20: Western jungle and hot springs: kill these as you meet them
 	["Western jungle and hot springs: kill these as you meet them"] = "西部丛林和温泉：沿途击杀以下目标",
@@ -345,6 +346,7 @@ return {
 	-- ["The book lies in the ruined inn of {area:2627}.\nThe Large Termite Mounds stand all over the hills east of {area:2627}. Use the {item:15042} on each mound you pass."] = "书在 {area:2627} 被毁的旅店里。\n大白蚁丘遍布 {area:2627} 东侧的丘陵。对沿途经过的每个蚁丘使用 {item:15042}。",
 	-- ["The doll's head and its two sides lie in the houses around {npc:10926}; join them from your bags."] = "洋娃娃的脑袋和两半身体在{npc:10926}周围的房子里；在背包里把它们拼起来。",
 	-- ["The expedition's crate sits at an abandoned camp in the eastern jungle."] = "考察队的食物箱在东部丛林一个废弃的营地里。",
+	-- ["The expedition's lost equipment lies in the south-west jungle."] = "考察队丢失的研究设备在西南丛林里。",
 	-- ["The gorillas live on the north-east plateau. Stay out of the deepest cave: {npc:9622} lives there."] = "猩猩住在东北的高地上。别进入最深的洞穴：{npc:9622}住在那里。",
 	-- ["The hearth lands in {area:976}: {npc:11758} takes the {area:983} and Tran'rek Thistleshrub Valley, both done on the way into the crater."] = "炉石落在{area:976}：{npc:11758}接收{area:983}和特兰雷克·蓟丛谷的任务，两者都在进入环形山的路上完成了。",
 	-- ["The mountain lets you out beside {area:252}, full of 55-57 orcs. Follow the road east along the northern cliffs to the Horde camp at {area:251}."] = "从山里出来就在{area:252}旁边，那里满是55-57级的兽人。沿北边悬崖的道路向东，前往部落营地{area:251}。",

@@ -427,6 +427,7 @@ function Follow.Smooth(xs, ys, zs, n, sight, hill, moves, at)
 				local cover = xs.covered
 				if (cover and (cover[j] or (cover[j+1] and cover[j+1] ~= "ramp" and cover[j+2]) or (cover[i] and cover[out-1])))
 					or (xs.boarding and (xs.boarding[j] or xs.boarding[j+1]))
+					or (xs.actions and (xs.actions[j] or xs.actions[j+1]))
 					or (xs.drops and (xs.drops[j] or xs.drops[j+1]))
 					or (xs.detail and xs.detail[j]) or mustStay(xs, ys, zs, n, j, moves, at) then break end
 			end
@@ -444,6 +445,7 @@ function Follow.Smooth(xs, ys, zs, n, sight, hill, moves, at)
 		if xs.detail then xs.detail[out] = xs.detail[best] end
 		if xs.boarding then xs.boarding[out] = xs.boarding[best] end
 		if xs.covered then xs.covered[out] = xs.covered[best] end
+		if xs.actions then xs.actions[out] = xs.actions[best] end
 		if xs.drops then xs.drops[out] = xs.drops[best] end
 		i = best
 	end
@@ -452,6 +454,7 @@ function Follow.Smooth(xs, ys, zs, n, sight, hill, moves, at)
 		if xs.covered then xs.covered[k] = nil end
 		if xs.detail then xs.detail[k] = nil end
 		if xs.boarding then xs.boarding[k] = nil end
+		if xs.actions then xs.actions[k] = nil end
 		if xs.drops then xs.drops[k] = nil end
 	end
 	return out

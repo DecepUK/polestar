@@ -92,6 +92,29 @@ test('a loop collect names the droppers at each of its points, a point none of t
 	const r = compile(guideText(['step Kolkar Village', '  loop', '  goto 30,30 r 60', '  goto 40,30 r 60', `  collect ${CAMP_ITEM} x5`]), data);
 	assert.deepEqual(r.errors, [], r.text);
 	const [goal] = goalsOf(r);
-	assert.deepEqual(goal.fromNpcs.map((n) => n.npcName), ['Kolkar Raider', 'Kolkar Scout', 'Kolkar Mauler']);
-	assert.equal(goal.fromNpcsAt, '1,2;3');
+	assert.deepEqual(goal.fromNpcs.map((n) => n.npcName), ['Kolkar Raider', 'Kolkar Scout', 'Kolkar Mauler', 'Gelkis Raider', 'Gelkis Scout']);
+	assert.equal(goal.fromNpcsAt, '1,2;3;4,5');
+});
+
+test('loop targets, partial overlap, frame projection and enemy towns match the Rust resolver', () => {
+	const data = new Data(require('./fixtures/dsl/spawn-coverage.json'));
+	const r = compile(guideText(['step Camp', '  loop', '  goto 20,20 live r 10', '  goto 30,30 live',
+		'  collect 95940 x5', '  kill 95943', '  kill 95944', 'step Pin', '  kill 95942 @40,40 live']), data);
+	assert.deepEqual(r.errors, [], r.text);
+	const [farm, walker, guard] = goalsOf(r);
+	assert.deepEqual(farm.spots.map((s) => [s.x, !!s.alt]), [[20, false], [30, false], [20, true], [40.8, true]]);
+	assert.equal(farm.fromNpcsAt, '1;1;1;2');
+	assert.deepEqual(walker.spots.slice(2), [{ x: 20, y: 20, r: 15, n: 1, alt: true }]);
+	assert.equal(guard.spots[2].x, 60, 'the only spawn is inside the enemy camp');
+	assert.equal(goalsOf(r, 1)[0].spots[0].n, 4);
+});
+
+test('common and verified droppers exclude camps four levels above the route', () => {
+	const data = new Data(require('./fixtures/dsl/spawn-coverage.json'));
+	const r = compile(guideText(['step Camp', '  accept 95940 @20,20', '  collect 95940 quest 95940.1', '  collect 95940 quest 95940.1 @20,20']), data);
+	assert.deepEqual(r.errors, [], r.text);
+	for (const goal of goalsOf(r).slice(1)) {
+		assert.deepEqual(goal.fromNpcs.map((n) => n.npc), [95941]);
+		assert.ok((goal.spots || []).every((s) => s.x < 60));
+	}
 });

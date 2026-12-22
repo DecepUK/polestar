@@ -3,6 +3,15 @@
 	"about": "Reviewed 3D navigation mesh off-mesh overrides for Polestar (format 6). Portals belong strictly in TravelData and are never listed here.",
 	"overrides": [
 		{
+			"id": "stoutlager-inn-stairs",
+			"map": 0,
+			"kind": "stitch",
+			"bidir": true,
+			"from": [-5382.49, -2951.29, 322.74],
+			"to": [-5388.80, -2949.78, 330.98],
+			"note": "The narrow stairs between the main floor and the loft at Stoutlager Inn in Loch Modan."
+		},
+		{
 			"id": "blackfathom-sunken-ruins-dive",
 			"map": 1,
 			"kind": "dive",

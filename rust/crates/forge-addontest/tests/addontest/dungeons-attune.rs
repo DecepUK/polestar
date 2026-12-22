@@ -1380,3 +1380,64 @@ emit({ icon = icon, first = first, sideBySide = y1 == y2 and x2 > x1, sameHeight
 	);
 	assert_eq!(out["last"], json!(["smelting-key", "check", 0.6]), "done: ticked, at the end, dimmed: {out}");
 }
+
+// #5761 (imp): an attunement item dropped by many creatures inside a dungeon (like A Crumpled Up Note in Blackrock
+// Depths) must not claim only one arbitrary NPC drops it.
+#[test]
+fn a_multi_dropper_attunement_item_names_the_instance_instead_of_one_npc_5761() {
+	let f = Fx::new();
+	let mut c = f.codex.clone();
+	c["npcs"]["644"] =
+		json!({ "id": 644, "name": "Rhahk'Zor", "level": 19, "levelMax": null, "faction": null, "rare": false, "elite": true, "boss": true, "instance": "deadmines", "roles": [], "spawns": [] });
+	c["items"]["90011"]["sources"] = json!([
+		{ "type": "drop", "npc": 639, "chance": 25 },
+		{ "type": "drop", "npc": 644, "chance": 25 },
+	]);
+	let pk = pack_of(&c, &f.inputs);
+	let out = f.run(
+		&pk,
+		r#"
+local def = D.AttuneGuide("deadmines", "smelting-key")
+local g = def.steps[1].goals[1]
+emit({ map = g.map, x = g.x, y = g.y, npc = g.npc or false, npcName = g.npcName or false, note = def.steps[1].goals[2].text })"#,
+		"Alliance",
+		"Human",
+	);
+	let guide = &out[0];
+	assert_eq!(guide["map"], 1436);
+	assert_eq!(guide["x"], 42.5);
+	assert_eq!(guide["y"], 71.7);
+	assert_eq!(guide["npc"], false);
+	assert_eq!(guide["npcName"], false);
+	assert_eq!(guide["note"], "Drops from creatures inside The Deadmines.");
+}
+
+#[test]
+fn mixed_attunement_drops_keep_the_chosen_npc_inside_and_outside_5761() {
+	let f = Fx::new();
+	let mut c = f.codex.clone();
+	c["npcs"]["90040"] = json!({
+		"id": 90040, "name": "Outdoor Keeper", "level": 19, "instance": null, "roles": [],
+		"spawns": [{ "map": 1436, "x": 50, "y": 50 }]
+	});
+	for (chance, expected) in [(20, 639), (30, 90040)] {
+		c["items"]["90011"]["sources"] = json!([
+			{ "type": "drop", "npc": 639, "chance": 25 },
+			{ "type": "drop", "npc": 90040, "chance": chance },
+		]);
+		let pk = pack_of(&c, &f.inputs);
+		let out = f.run(
+			&pk,
+			r#"
+local goals = D.AttuneGuide("deadmines", "smelting-key").steps[1].goals
+emit({ goals[1].npc or false, goals[1].npcName or false, goals[2] and goals[2].text or false })"#,
+			"Alliance",
+			"Human",
+		);
+		if expected == 639 {
+			assert_eq!(out[0], json!([639, "Edwin VanCleef", "Edwin VanCleef drops it inside The Deadmines."]));
+		} else {
+			assert_eq!(out[0], json!([90040, "Outdoor Keeper", false]));
+		}
+	}
+}

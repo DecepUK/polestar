@@ -59,6 +59,7 @@ pub mod timed;
 pub mod tipactions;
 pub mod toc;
 pub mod tokens;
+mod towns;
 pub mod trainers;
 pub mod validate;
 pub mod walks;

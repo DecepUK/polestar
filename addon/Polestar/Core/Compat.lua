@@ -829,6 +829,7 @@ end
 -- interface, whose focus owns the game's dialogs (abandon from the quest log
 -- there).
 function Compat.AskAbandonQuest(questID)
+	if type(questID) ~= "number" then return false end
 	local QL, show = C_QuestLog, StaticPopup_Show
 	if ns.GamepadUI() or not (QL and QL.SetSelectedQuest and QL.SetAbandonQuest and show) then return false end
 	QL.SetSelectedQuest(questID)
@@ -852,6 +853,7 @@ end
 -- Share a quest with the party, as the quest log's Share button does. False
 -- when the client offers no way or says it cannot be shared.
 function Compat.ShareQuest(questID)
+	if type(questID) ~= "number" then return false end
 	local QL = C_QuestLog
 	if not (QL and QL.SetSelectedQuest and QuestLogPushQuest) then return false end
 	if QL.IsPushableQuest and not QL.IsPushableQuest(questID) then return false end
@@ -959,6 +961,7 @@ end
 -- A quest's level as the game shows it (the "[12]" before its title in the
 -- log: C_QuestLog.GetQuestDifficultyLevel), or nil when the client can't say.
 function Compat.GetQuestLevel(questID)
+	if type(questID) ~= "number" then return nil end
 	local QL = C_QuestLog
 	local level = QL and QL.GetQuestDifficultyLevel and Compat.Readable(QL.GetQuestDifficultyLevel(questID))
 	return type(level) == "number" and level > 0 and level or nil
@@ -1225,14 +1228,14 @@ function Compat.ItemLevel(item)
 end
 
 -- How an item binds (C_Item.GetItemInfo's bindType: 0 not at all, 1 when
--- picked up, 2 when equipped, 3 when used, 4 as a quest item), or nil while
--- the item is not cached (RequestItem asks for it).
+-- picked up, 2 when equipped, 3 when used, 4 as a quest item), or nil when
+-- the item is not cached or the client did not report a binding.
 function Compat.ItemBinding(itemID)
 	local fn = type(itemID) == "number" and ((C_Item and C_Item.GetItemInfo) or GetItemInfo)
 	if not fn then return nil end
 	local ok, name, _, _, _, _, _, _, _, _, _, _, _, _, bind = pcall(fn, itemID)
 	if not (ok and name) then return nil end
-	return tonumber(bind) or 0
+	return tonumber(bind)
 end
 
 -- true when the item is in the client's cache; otherwise asks the server for

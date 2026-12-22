@@ -23,6 +23,7 @@ fn data_texts() -> rustc_hash::FxHashMap<String, String> {
 	quests.insert("502".into(), quest(502, "Fox Pelts", None, None, serde_json::json!([{ "type": "item", "id": 100, "count": 5 }])));
 	quests.insert("503".into(), quest(503, "Warrior Calling", None, Some(1), serde_json::json!([])));
 	quests.insert("504".into(), quest(504, "Orcish Pride", Some(2), None, serde_json::json!([])));
+	quests.insert("505".into(), quest(505, "Rat Tales", None, None, serde_json::json!([{ "type": "talk", "id": 11, "optional": true }, { "type": "kill", "id": 10, "count": 8 }])));
 	// (Started by an item: the Empty Powder Keg pattern, R2.)
 	let mut keg = quest(540, "Powder Keg", None, None, serde_json::json!([{ "type": "item", "id": 101, "count": 1 }]));
 	keg["start"] = serde_json::json!({ "npc": [], "object": [], "item": [101] });
@@ -183,6 +184,16 @@ fn drop_requires_blocks_item_objectives_until_eligible() {
 	let fs = play_drop_requires("kill", &[], true, false, false, true);
 	assert!(fs.iter().any(|f| f.rule == "R5" && f.severity == Severity::Fail), "{fs:#?}");
 	assert!(play_drop_requires("kill", &[("accept", 510), ("accept", 511)], true, false, false, true).is_empty());
+}
+
+#[test]
+fn r5_skips_only_optional_objectives_and_keeps_line_numbers() {
+	let body = "step Elder Testa\n  accept 505\nstep Elder Testa\n  turnin 505\n";
+	for legacy in [true, false] {
+		let missing = rules_of(&play(body, &[persona("Orc", "WARRIOR")], legacy), "R5");
+		assert_eq!(missing.len(), 1, "{missing:#?}");
+		assert!(missing[0].reason.contains("objective 2"), "{missing:#?}");
+	}
 }
 
 #[test]

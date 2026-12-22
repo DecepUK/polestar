@@ -469,7 +469,7 @@ return {
 
 	-- Step 93: The Binding
 	-- {npc:6122} Gakin the Darkbinder · {object:2164} Slaughtered Lamb · {area:1519} Stormwind · {object:2101} Mage Quarter
-	["{npc:6122} and the summoning circle are in the cellar of the {object:2164}, in {area:1519}'s {object:2101}."] = "{npc:6122} ve çağırma çemberi, {area:1519}'deki {object:2101} içinde, {object:2164}'in mahzenindedir.",
+	["{npc:6122} is in the cellar of the {object:2164}, in {area:1519}'s {object:2101}. Take the stairs behind {npc:6122} down and follow the lowest corridor to the side stairs on the left for the glowing purple summoning circle."] = "",
 	["Subdue the voidwalker"] = "Voidwalker'ı boyun eğdir",
 
 	-- Step 94: Back to Elwynn Forest
@@ -532,4 +532,7 @@ return {
 	["Riverpaw Runts and Outrunners hold the hills south of the garrison, along the {zone:1436} border."] = "Riverpaw Runts ve Outrunners, garnizonun güneyindeki tepeleri, {zone:1436} sınırı boyunca tutar.",
 	-- plural, as words: Painted Gnoll Armbands = {item:782} Painted Gnoll Armband
 	["Painted Gnoll Armbands"] = "Painted Gnoll Armbands",
+
+	-- No longer in the guide (its English changed or it went away): reuse or delete.
+	-- ["{npc:6122} and the summoning circle are in the cellar of the {object:2164}, in {area:1519}'s {object:2101}."] = "{npc:6122} ve çağırma çemberi, {area:1519}'deki {object:2101} içinde, {object:2164}'in mahzenindedir.",
 }

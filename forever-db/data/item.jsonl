@@ -87,7 +87,7 @@
 {"id":723,"name":"Goretusk Liver"}
 {"id":724,"name":"Goretusk Liver Pie"}
 {"id":725,"name":"Gnoll Paw","quest_item":true}
-{"id":727,"name":"Notched Shortsword of the Boar"}
+{"id":727,"name":"Notched Shortsword"}
 {"id":728,"name":"Recipe: Westfall Stew"}
 {"id":729,"name":"Stringy Vulture Meat"}
 {"id":730,"name":"Murloc Eye"}
@@ -133,8 +133,8 @@
 {"id":785,"name":"Mageroyal"}
 {"id":787,"name":"Slitherskin Mackerel"}
 {"id":788,"name":"Test Fire Sword"}
-{"id":789,"name":"Stout Battlehammer of Healing"}
-{"id":790,"name":"Forester's Axe of Frost Protection"}
+{"id":789,"name":"Stout Battlehammer"}
+{"id":790,"name":"Forester's Axe"}
 {"id":791,"name":"Gnarled Ash Staff"}
 {"id":792,"name":"Knitted Sandals"}
 {"id":793,"name":"Knitted Gloves"}
@@ -185,11 +185,11 @@
 {"id":858,"name":"Lesser Healing Potion"}
 {"id":859,"name":"Fine Cloth Shirt"}
 {"id":860,"name":"Cavalier's Boots"}
-{"id":862,"name":"Runed Ring of the Eagle"}
-{"id":863,"name":"Gloom Reaper of Fire Protection"}
+{"id":862,"name":"Runed Ring"}
+{"id":863,"name":"Gloom Reaper"}
 {"id":864,"name":"Knightly Longsword"}
-{"id":865,"name":"Leaden Mace of the Sorcerer"}
-{"id":866,"name":"Monk's Staff of the Eagle"}
+{"id":865,"name":"Leaden Mace"}
+{"id":866,"name":"Monk's Staff"}
 {"id":867,"name":"Gloves of Holy Might"}
 {"id":868,"name":"Ardent Custodian"}
 {"id":869,"name":"Dazzling Longsword"}
@@ -406,7 +406,7 @@
 {"id":1204,"name":"The Green Tower"}
 {"id":1205,"name":"Melon Juice"}
 {"id":1206,"name":"Moss Agate"}
-{"id":1207,"name":"Murphstar of Spirit"}
+{"id":1207,"name":"Murphstar"}
 {"id":1208,"name":"Maybell's Love Letter","quest_item":true}
 {"id":1210,"name":"Shadowgem"}
 {"id":1211,"name":"Gnoll War Harness"}
@@ -651,16 +651,16 @@
 {"id":1603,"name":"Tablet of Call Spirit II"}
 {"id":1604,"name":"Chromatic Sword"}
 {"id":1607,"name":"Soulkeeper"}
-{"id":1608,"name":"Skullcrusher Mace of the Whale"}
-{"id":1613,"name":"Spiritchaser Staff of Holy Wrath"}
+{"id":1608,"name":"Skullcrusher Mace"}
+{"id":1613,"name":"Spiritchaser Staff"}
 {"id":1619,"name":"Tablet of Lightning Storm II"}
 {"id":1623,"name":"Raptor Skin Pouch"}
 {"id":1624,"name":"Skullsplitter Helm"}
-{"id":1625,"name":"Exquisite Flamberge of Power"}
+{"id":1625,"name":"Exquisite Flamberge"}
 {"id":1630,"name":"Broken Electro-lantern"}
 {"id":1637,"name":"Letter to Ello","quest_item":true}
-{"id":1639,"name":"Grinning Axe of the Bandit"}
-{"id":1640,"name":"Monstrous War Axe of the Owl"}
+{"id":1639,"name":"Grinning Axe"}
+{"id":1640,"name":"Monstrous War Axe"}
 {"id":1641,"name":"Codex of Shadow Word: Pain III"}
 {"id":1645,"name":"Moonberry Juice"}
 {"id":1648,"name":"Codex of Heal IV"}
@@ -890,11 +890,11 @@
 {"id":1986,"name":"Gutrender"}
 {"id":1987,"name":"Krazek's Fixed Pot","quest_item":true}
 {"id":1988,"name":"Chief Brigadier Gauntlets"}
-{"id":1990,"name":"Ballast Maul of Healing"}
+{"id":1990,"name":"Ballast Maul"}
 {"id":1991,"name":"Goblin Power Shovel"}
 {"id":1992,"name":"Swampchill Fetish"}
 {"id":1993,"name":"Ogremind Ring"}
-{"id":1994,"name":"Ebonclaw Reaver of Power"}
+{"id":1994,"name":"Ebonclaw Reaver"}
 {"id":1996,"name":"Voodoo Band"}
 {"id":1997,"name":"Pressed Felt Robe"}
 {"id":1998,"name":"Bloodscalp Channeling Staff"}
@@ -951,14 +951,14 @@
 {"id":2067,"name":"Frostbit Staff"}
 {"id":2069,"name":"Black Bear Hide Vest"}
 {"id":2070,"name":"Darnassian Bleu"}
-{"id":2072,"name":"Dwarven Magestaff of the Boar"}
-{"id":2073,"name":"Dwarven Hatchet of Magic"}
+{"id":2072,"name":"Dwarven Magestaff"}
+{"id":2073,"name":"Dwarven Hatchet"}
 {"id":2074,"name":"Solid Shortblade"}
-{"id":2075,"name":"Priest's Mace of the Owl"}
-{"id":2077,"name":"Magician Staff of the Prophet"}
-{"id":2078,"name":"Northern Shortsword of the Owl"}
-{"id":2079,"name":"Sergeant's Warhammer of Healing"}
-{"id":2080,"name":"Hillborne Axe of the Bandit"}
+{"id":2075,"name":"Priest's Mace"}
+{"id":2077,"name":"Magician Staff"}
+{"id":2078,"name":"Northern Shortsword"}
+{"id":2079,"name":"Sergeant's Warhammer"}
+{"id":2080,"name":"Hillborne Axe"}
 {"id":2081,"name":"Monster - Torch, Offhand"}
 {"id":2082,"name":"Wizbang's Gunnysack"}
 {"id":2084,"name":"Darksteel Bastard Sword"}
@@ -1002,7 +1002,7 @@
 {"id":2137,"name":"Whittling Knife"}
 {"id":2138,"name":"Sharpened Letter Opener"}
 {"id":2139,"name":"Dirk"}
-{"id":2140,"name":"Carving Knife of Spirit"}
+{"id":2140,"name":"Carving Knife"}
 {"id":2141,"name":"Cuirboulli Vest"}
 {"id":2142,"name":"Cuirboulli Belt"}
 {"id":2143,"name":"Cuirboulli Boots"}
@@ -1390,7 +1390,7 @@
 {"id":2625,"name":"Menethil Statuette","quest_item":true}
 {"id":2628,"name":"Senir's Report","quest_item":true}
 {"id":2629,"name":"Intrepid Strongbox Key","quest_item":true}
-{"id":2632,"name":"Curved Dagger of the Falcon"}
+{"id":2632,"name":"Curved Dagger"}
 {"id":2633,"name":"Jungle Remedy"}
 {"id":2634,"name":"Venom Fern Extract","quest_item":true}
 {"id":2635,"name":"Loose Chain Belt"}
@@ -1540,7 +1540,7 @@
 {"id":2816,"name":"Death Speaker Scepter"}
 {"id":2817,"name":"Soft Leather Tunic"}
 {"id":2818,"name":"Stretched Leather Trousers"}
-{"id":2819,"name":"Cross Dagger of Nature Protection"}
+{"id":2819,"name":"Cross Dagger"}
 {"id":2820,"name":"Nifty Stopwatch"}
 {"id":2821,"name":"Mo'grosh Masher"}
 {"id":2822,"name":"Mo'grosh Toothpick"}
@@ -1863,32 +1863,32 @@
 {"id":3182,"name":"Spider's Silk"}
 {"id":3183,"name":"Mangy Claw","quest_item":true}
 {"id":3184,"name":"Hook Dagger"}
-{"id":3185,"name":"Acrobatic Staff of the Sorcerer"}
-{"id":3186,"name":"Viking Sword of the Falcon"}
-{"id":3187,"name":"Sacrificial Kris of Magic"}
+{"id":3185,"name":"Acrobatic Staff"}
+{"id":3186,"name":"Viking Sword"}
+{"id":3187,"name":"Sacrificial Kris"}
 {"id":3188,"name":"Coral Claymore"}
 {"id":3189,"name":"Wood Chopper"}
 {"id":3190,"name":"Beatstick"}
 {"id":3191,"name":"Arced War Axe"}
-{"id":3192,"name":"Short Bastard Sword of Agility"}
-{"id":3193,"name":"Oak Mallet of the Whale"}
+{"id":3192,"name":"Short Bastard Sword"}
+{"id":3193,"name":"Oak Mallet"}
 {"id":3194,"name":"Black Malice"}
-{"id":3195,"name":"Barbaric Battle Axe of the Bear"}
-{"id":3196,"name":"Edged Bastard Sword of Arcane Protection"}
-{"id":3197,"name":"Stonecutter Claymore of Holy Wrath"}
-{"id":3198,"name":"Battering Hammer of Fire Protection"}
-{"id":3199,"name":"Battle Slayer of Healing"}
+{"id":3195,"name":"Barbaric Battle Axe"}
+{"id":3196,"name":"Edged Bastard Sword"}
+{"id":3197,"name":"Stonecutter Claymore"}
+{"id":3198,"name":"Battering Hammer"}
+{"id":3199,"name":"Battle Slayer"}
 {"id":3200,"name":"Burnt Leather Bracers"}
-{"id":3201,"name":"Barbarian War Axe of Stamina"}
+{"id":3201,"name":"Barbarian War Axe"}
 {"id":3202,"name":"Forest Leather Bracers"}
 {"id":3203,"name":"Dense Triangle Mace"}
 {"id":3204,"name":"Deepwood Bracers"}
 {"id":3205,"name":"Inscribed Leather Bracers"}
-{"id":3206,"name":"Cavalier Two-hander of the Boar"}
+{"id":3206,"name":"Cavalier Two-hander"}
 {"id":3207,"name":"Hunting Bracers"}
-{"id":3208,"name":"Conk Hammer of the Beast"}
+{"id":3208,"name":"Conk Hammer"}
 {"id":3209,"name":"Ancient War Sword"}
-{"id":3210,"name":"Brutal War Axe of the Bandit"}
+{"id":3210,"name":"Brutal War Axe"}
 {"id":3211,"name":"Burnished Bracers"}
 {"id":3212,"name":"Lambent Scale Bracers"}
 {"id":3213,"name":"Veteran Bracers"}
@@ -2098,7 +2098,7 @@
 {"id":3427,"name":"Stylish Black Shirt"}
 {"id":3428,"name":"Common Gray Shirt"}
 {"id":3429,"name":"Guardsman Belt"}
-{"id":3430,"name":"Sniper Rifle of Frost Protection"}
+{"id":3430,"name":"Sniper Rifle"}
 {"id":3431,"name":"Bone-studded Leather"}
 {"id":3432,"name":"Monster - Glaive - 1 Blade Basic"}
 {"id":3433,"name":"Monster - Spear, Badass"}
@@ -2374,7 +2374,7 @@
 {"id":3737,"name":"Recipe: Soothing Turtle Bisque"}
 {"id":3738,"name":"Brewing Rod"}
 {"id":3739,"name":"Skull Ring"}
-{"id":3740,"name":"Decapitating Sword of Arcane Protection"}
+{"id":3740,"name":"Decapitating Sword"}
 {"id":3741,"name":"Stomping Boots"}
 {"id":3742,"name":"Bow of Plunder"}
 {"id":3743,"name":"Sentry Buckler"}
@@ -2706,9 +2706,9 @@
 {"id":4084,"name":"Blackforge Leggings"}
 {"id":4085,"name":"Krazek's Crock Pot","quest_item":true}
 {"id":4086,"name":"Flash Rifle"}
-{"id":4087,"name":"Trueshot Bow of the Boar"}
-{"id":4088,"name":"Dreadblade of the Bandit"}
-{"id":4089,"name":"Ricochet Blunderbuss of the Bandit"}
+{"id":4087,"name":"Trueshot Bow"}
+{"id":4088,"name":"Dreadblade"}
+{"id":4089,"name":"Ricochet Blunderbuss"}
 {"id":4090,"name":"Mug O' Hurt"}
 {"id":4091,"name":"Widowmaker"}
 {"id":4092,"name":"Prismatic Basilisk Scale"}
@@ -3158,19 +3158,19 @@
 {"id":4558,"name":"Empty Barrel"}
 {"id":4559,"name":"CHU's QUEST ITEM"}
 {"id":4560,"name":"Fine Scimitar"}
-{"id":4561,"name":"Scalping Tomahawk of the Owl"}
-{"id":4562,"name":"Severing Axe of the Bear"}
+{"id":4561,"name":"Scalping Tomahawk"}
+{"id":4562,"name":"Severing Axe"}
 {"id":4563,"name":"Billy Club"}
-{"id":4564,"name":"Spiked Club of Holy Wrath"}
+{"id":4564,"name":"Spiked Club"}
 {"id":4565,"name":"Simple Dagger"}
-{"id":4566,"name":"Sturdy Quarterstaff of the Gorilla"}
-{"id":4567,"name":"Merc Sword of Intellect"}
+{"id":4566,"name":"Sturdy Quarterstaff"}
+{"id":4567,"name":"Merc Sword"}
 {"id":4568,"name":"Grunt Axe"}
-{"id":4569,"name":"Staunch Hammer of Power"}
-{"id":4570,"name":"Birchwood Maul of Power"}
-{"id":4571,"name":"War Knife of Magic"}
+{"id":4569,"name":"Staunch Hammer"}
+{"id":4570,"name":"Birchwood Maul"}
+{"id":4571,"name":"War Knife"}
 {"id":4574,"name":"Destroy Me"}
-{"id":4575,"name":"Medicine Staff of the Tiger"}
+{"id":4575,"name":"Medicine Staff"}
 {"id":4576,"name":"Light Bow"}
 {"id":4577,"name":"Compact Shotgun"}
 {"id":4580,"name":"Sabertooth Fang"}
@@ -3748,8 +3748,8 @@
 {"id":5212,"name":"Blazing Wand"}
 {"id":5213,"name":"Scorching Wand"}
 {"id":5214,"name":"Wand of Eventide"}
-{"id":5215,"name":"Ember Wand of Intellect"}
-{"id":5216,"name":"Umbral Wand of the Eagle"}
+{"id":5215,"name":"Ember Wand"}
+{"id":5216,"name":"Umbral Wand"}
 {"id":5217,"name":"Tainted Heart","quest_item":true}
 {"id":5218,"name":"Cleansed Timberling Heart","quest_item":true}
 {"id":5219,"name":"Inscribed Bark","quest_item":true}
@@ -4617,10 +4617,10 @@
 {"id":6263,"name":"Blue Overalls"}
 {"id":6264,"name":"Greater Adept's Robe"}
 {"id":6265,"name":"Soul Shard"}
-{"id":6266,"name":"Disciple's Vest of the Owl"}
-{"id":6267,"name":"Disciple's Pants of the Sorcerer"}
-{"id":6268,"name":"Pioneer Tunic of the Monkey"}
-{"id":6269,"name":"Pioneer Trousers of Stamina"}
+{"id":6266,"name":"Disciple's Vest"}
+{"id":6267,"name":"Disciple's Pants"}
+{"id":6268,"name":"Pioneer Tunic"}
+{"id":6269,"name":"Pioneer Trousers"}
 {"id":6270,"name":"Pattern: Blue Linen Vest"}
 {"id":6271,"name":"Pattern: Red Linen Vest"}
 {"id":6272,"name":"Pattern: Blue Linen Robe"}
@@ -4687,8 +4687,8 @@
 {"id":6333,"name":"Spikelash Dagger"}
 {"id":6334,"name":"Monster - Mace, Green"}
 {"id":6335,"name":"Grizzled Boots"}
-{"id":6336,"name":"Infantry Tunic of the Monkey"}
-{"id":6337,"name":"Infantry Leggings of the Monkey"}
+{"id":6336,"name":"Infantry Tunic"}
+{"id":6337,"name":"Infantry Leggings"}
 {"id":6338,"name":"Silver Rod"}
 {"id":6339,"name":"Runed Silver Rod"}
 {"id":6340,"name":"Fenrus' Hide"}
@@ -4859,7 +4859,7 @@
 {"id":6509,"name":"Infantry Belt"}
 {"id":6510,"name":"Infantry Gauntlets"}
 {"id":6511,"name":"Journeyman's Robe"}
-{"id":6512,"name":"Disciple's Robe of the Eagle"}
+{"id":6512,"name":"Disciple's Robe"}
 {"id":6513,"name":"Disciple's Sash"}
 {"id":6514,"name":"Disciple's Cloak"}
 {"id":6515,"name":"Disciple's Gloves"}
@@ -4883,88 +4883,88 @@
 {"id":6533,"name":"Aquadynamic Fish Attractor"}
 {"id":6534,"name":"Forged Steel Bars","quest_item":true}
 {"id":6535,"name":"Tablet of Verga","quest_item":true}
-{"id":6536,"name":"Willow Vest of Arcane Protection"}
-{"id":6537,"name":"Willow Boots of Intellect"}
-{"id":6538,"name":"Willow Robe of Nature Protection"}
-{"id":6539,"name":"Willow Belt of Fiery Wrath"}
-{"id":6540,"name":"Willow Pants of Intellect"}
-{"id":6541,"name":"Willow Gloves of the Sorcerer"}
-{"id":6542,"name":"Willow Cape of Stamina"}
-{"id":6543,"name":"Willow Bracers of Spirit"}
+{"id":6536,"name":"Willow Vest"}
+{"id":6537,"name":"Willow Boots"}
+{"id":6538,"name":"Willow Robe"}
+{"id":6539,"name":"Willow Belt"}
+{"id":6540,"name":"Willow Pants"}
+{"id":6541,"name":"Willow Gloves"}
+{"id":6542,"name":"Willow Cape"}
+{"id":6543,"name":"Willow Bracers"}
 {"id":6544,"name":"Voidwalker Summoning Scroll"}
-{"id":6545,"name":"Soldier's Armor of Strength"}
-{"id":6546,"name":"Soldier's Leggings of the Monkey"}
-{"id":6547,"name":"Soldier's Gauntlets of the Gorilla"}
-{"id":6548,"name":"Soldier's Girdle of the Boar"}
+{"id":6545,"name":"Soldier's Armor"}
+{"id":6546,"name":"Soldier's Leggings"}
+{"id":6547,"name":"Soldier's Gauntlets"}
+{"id":6548,"name":"Soldier's Girdle"}
 {"id":6549,"name":"Soldier's Cloak"}
-{"id":6550,"name":"Soldier's Wristguards of the Wolf"}
-{"id":6551,"name":"Soldier's Boots of Spirit"}
-{"id":6552,"name":"Bard's Tunic of Magic"}
-{"id":6553,"name":"Bard's Trousers of the Boar"}
-{"id":6554,"name":"Bard's Gloves of the Eagle"}
+{"id":6550,"name":"Soldier's Wristguards"}
+{"id":6551,"name":"Soldier's Boots"}
+{"id":6552,"name":"Bard's Tunic"}
+{"id":6553,"name":"Bard's Trousers"}
+{"id":6554,"name":"Bard's Gloves"}
 {"id":6555,"name":"Bard's Cloak"}
-{"id":6556,"name":"Bard's Bracers of the Bear"}
-{"id":6557,"name":"Bard's Boots of Strength"}
-{"id":6558,"name":"Bard's Belt of Spirit"}
-{"id":6559,"name":"Bard's Buckler of the Monkey"}
-{"id":6560,"name":"Soldier's Shield of the Wolf"}
+{"id":6556,"name":"Bard's Bracers"}
+{"id":6557,"name":"Bard's Boots"}
+{"id":6558,"name":"Bard's Belt"}
+{"id":6559,"name":"Bard's Buckler"}
+{"id":6560,"name":"Soldier's Shield"}
 {"id":6561,"name":"Seer's Padded Armor"}
-{"id":6562,"name":"Shimmering Boots of the Owl"}
-{"id":6563,"name":"Shimmering Bracers of the Sorcerer"}
-{"id":6564,"name":"Shimmering Cloak of the Monkey"}
-{"id":6565,"name":"Shimmering Gloves of the Eagle"}
+{"id":6562,"name":"Shimmering Boots"}
+{"id":6563,"name":"Shimmering Bracers"}
+{"id":6564,"name":"Shimmering Cloak"}
+{"id":6565,"name":"Shimmering Gloves"}
 {"id":6566,"name":"Shimmering Amice"}
-{"id":6567,"name":"Shimmering Armor of the Eagle"}
-{"id":6568,"name":"Shimmering Trousers of the Sorcerer"}
-{"id":6569,"name":"Shimmering Robe of the Bear"}
-{"id":6570,"name":"Shimmering Sash of Arcane Protection"}
-{"id":6571,"name":"Scouting Buckler of the Falcon"}
-{"id":6572,"name":"Defender Shield of Shadow Protection"}
-{"id":6573,"name":"Defender Boots of the Falcon"}
-{"id":6574,"name":"Defender Bracers of Stamina"}
-{"id":6575,"name":"Defender Cloak of Holy Wrath"}
-{"id":6576,"name":"Defender Girdle of Agility"}
-{"id":6577,"name":"Defender Gauntlets of the Whale"}
-{"id":6578,"name":"Defender Leggings of the Bear"}
+{"id":6567,"name":"Shimmering Armor"}
+{"id":6568,"name":"Shimmering Trousers"}
+{"id":6569,"name":"Shimmering Robe"}
+{"id":6570,"name":"Shimmering Sash"}
+{"id":6571,"name":"Scouting Buckler"}
+{"id":6572,"name":"Defender Shield"}
+{"id":6573,"name":"Defender Boots"}
+{"id":6574,"name":"Defender Bracers"}
+{"id":6575,"name":"Defender Cloak"}
+{"id":6576,"name":"Defender Girdle"}
+{"id":6577,"name":"Defender Gauntlets"}
+{"id":6578,"name":"Defender Leggings"}
 {"id":6579,"name":"Defender Spaulders"}
-{"id":6580,"name":"Defender Tunic of Defense"}
-{"id":6581,"name":"Scouting Belt of the Whale"}
-{"id":6582,"name":"Scouting Boots of Power"}
-{"id":6583,"name":"Scouting Bracers of Magic"}
-{"id":6584,"name":"Scouting Tunic of the Whale"}
-{"id":6585,"name":"Scouting Cloak of the Boar"}
-{"id":6586,"name":"Scouting Gloves of the Falcon"}
-{"id":6587,"name":"Scouting Trousers of Power"}
+{"id":6580,"name":"Defender Tunic"}
+{"id":6581,"name":"Scouting Belt"}
+{"id":6582,"name":"Scouting Boots"}
+{"id":6583,"name":"Scouting Bracers"}
+{"id":6584,"name":"Scouting Tunic"}
+{"id":6585,"name":"Scouting Cloak"}
+{"id":6586,"name":"Scouting Gloves"}
+{"id":6587,"name":"Scouting Trousers"}
 {"id":6588,"name":"Scouting Spaulders"}
 {"id":6589,"name":"Viridian Band"}
-{"id":6590,"name":"Battleforge Boots of Arcane Protection"}
-{"id":6591,"name":"Battleforge Wristguards of the Bear"}
-{"id":6592,"name":"Battleforge Armor of the Owl"}
-{"id":6593,"name":"Battleforge Cloak of the Boar"}
-{"id":6594,"name":"Battleforge Girdle of Frost Protection"}
-{"id":6595,"name":"Battleforge Gauntlets of the Defender"}
-{"id":6596,"name":"Battleforge Legguards of the Tiger"}
-{"id":6597,"name":"Battleforge Shoulderguards of Stamina"}
-{"id":6598,"name":"Dervish Buckler of the Channeler"}
-{"id":6599,"name":"Battleforge Shield of the Whale"}
-{"id":6600,"name":"Dervish Belt of the Bandit"}
-{"id":6601,"name":"Dervish Boots of Frost Protection"}
-{"id":6602,"name":"Dervish Bracers of the Knight"}
-{"id":6603,"name":"Dervish Tunic of the Boar"}
-{"id":6604,"name":"Dervish Cape of Strength"}
-{"id":6605,"name":"Dervish Gloves of the Monkey"}
+{"id":6590,"name":"Battleforge Boots"}
+{"id":6591,"name":"Battleforge Wristguards"}
+{"id":6592,"name":"Battleforge Armor"}
+{"id":6593,"name":"Battleforge Cloak"}
+{"id":6594,"name":"Battleforge Girdle"}
+{"id":6595,"name":"Battleforge Gauntlets"}
+{"id":6596,"name":"Battleforge Legguards"}
+{"id":6597,"name":"Battleforge Shoulderguards"}
+{"id":6598,"name":"Dervish Buckler"}
+{"id":6599,"name":"Battleforge Shield"}
+{"id":6600,"name":"Dervish Belt"}
+{"id":6601,"name":"Dervish Boots"}
+{"id":6602,"name":"Dervish Bracers"}
+{"id":6603,"name":"Dervish Tunic"}
+{"id":6604,"name":"Dervish Cape"}
+{"id":6605,"name":"Dervish Gloves"}
 {"id":6606,"name":"Dervish Mantle"}
-{"id":6607,"name":"Dervish Leggings of the Wolf"}
+{"id":6607,"name":"Dervish Leggings"}
 {"id":6608,"name":"Bright Armor"}
-{"id":6609,"name":"Sage's Cloth of the Channeler"}
-{"id":6610,"name":"Sage's Robe of the Channeler"}
-{"id":6611,"name":"Sage's Sash of the Elder"}
-{"id":6612,"name":"Sage's Boots of the Elder"}
-{"id":6613,"name":"Sage's Bracers of Holy Wrath"}
-{"id":6614,"name":"Sage's Cloak of the Boar"}
-{"id":6615,"name":"Sage's Gloves of the Whale"}
-{"id":6616,"name":"Sage's Pants of the Sorcerer"}
-{"id":6617,"name":"Sage's Mantle of Holy Wrath"}
+{"id":6609,"name":"Sage's Cloth"}
+{"id":6610,"name":"Sage's Robe"}
+{"id":6611,"name":"Sage's Sash"}
+{"id":6612,"name":"Sage's Boots"}
+{"id":6613,"name":"Sage's Bracers"}
+{"id":6614,"name":"Sage's Cloak"}
+{"id":6615,"name":"Sage's Gloves"}
+{"id":6616,"name":"Sage's Pants"}
+{"id":6617,"name":"Sage's Mantle"}
 {"id":6618,"name":"Monster - Orb"}
 {"id":6619,"name":"Manual: The Path of Defense"}
 {"id":6620,"name":"Elaborate Parchment"}
@@ -5312,7 +5312,7 @@
 {"id":7101,"name":"Bug Eye"}
 {"id":7106,"name":"Zodiac Gloves"}
 {"id":7107,"name":"Belt of the Stars"}
-{"id":7108,"name":"Infantry Shield of Spirit"}
+{"id":7108,"name":"Infantry Shield"}
 {"id":7109,"name":"Pioneer Buckler"}
 {"id":7110,"name":"Silver-thread Armor"}
 {"id":7111,"name":"Nightsky Armor"}
@@ -5401,9 +5401,9 @@
 {"id":7327,"name":"Thun'grim's Dagger"}
 {"id":7328,"name":"Thun'grim's Mace"}
 {"id":7329,"name":"Thun'grim's Sword"}
-{"id":7330,"name":"Infiltrator Buckler of Stamina"}
-{"id":7331,"name":"Phalanx Shield of the Bear"}
-{"id":7332,"name":"Regal Armor of the Eagle"}
+{"id":7330,"name":"Infiltrator Buckler"}
+{"id":7331,"name":"Phalanx Shield"}
+{"id":7332,"name":"Regal Armor"}
 {"id":7333,"name":"Overseer's Whistle","quest_item":true}
 {"id":7334,"name":"Efflorescent Robe"}
 {"id":7335,"name":"Grizzly Tunic"}
@@ -5424,11 +5424,11 @@
 {"id":7350,"name":"Disciple's Bracers"}
 {"id":7351,"name":"Disciple's Boots"}
 {"id":7352,"name":"Earthen Leather Shoulders"}
-{"id":7353,"name":"Elder's Padded Armor of Fire Protection"}
-{"id":7354,"name":"Elder's Boots of Intellect"}
-{"id":7355,"name":"Elder's Bracers of Spirit"}
-{"id":7356,"name":"Elder's Cloak of the Falcon"}
-{"id":7357,"name":"Elder's Hat of the Owl"}
+{"id":7353,"name":"Elder's Padded Armor"}
+{"id":7354,"name":"Elder's Boots"}
+{"id":7355,"name":"Elder's Bracers"}
+{"id":7356,"name":"Elder's Cloak"}
+{"id":7357,"name":"Elder's Hat"}
 {"id":7358,"name":"Pilferer's Gloves"}
 {"id":7359,"name":"Heavy Earthen Gloves"}
 {"id":7360,"name":"Pattern: Dark Leather Gloves"}
@@ -5437,11 +5437,11 @@
 {"id":7363,"name":"Pattern: Pilferer's Gloves"}
 {"id":7364,"name":"Pattern: Heavy Earthen Gloves"}
 {"id":7365,"name":"Gnoam Sprecklesprocket","quest_item":true}
-{"id":7366,"name":"Elder's Gloves of the Physician"}
-{"id":7367,"name":"Elder's Mantle of Stamina"}
-{"id":7368,"name":"Elder's Pants of the Hierophant"}
-{"id":7369,"name":"Elder's Robe of Fiery Wrath"}
-{"id":7370,"name":"Elder's Sash of the Physician"}
+{"id":7366,"name":"Elder's Gloves"}
+{"id":7367,"name":"Elder's Mantle"}
+{"id":7368,"name":"Elder's Pants"}
+{"id":7369,"name":"Elder's Robe"}
+{"id":7370,"name":"Elder's Sash"}
 {"id":7371,"name":"Heavy Quiver"}
 {"id":7372,"name":"Heavy Leather Ammo Pouch"}
 {"id":7373,"name":"Dusky Leather Leggings"}
@@ -5457,97 +5457,97 @@
 {"id":7390,"name":"Dusky Boots"}
 {"id":7391,"name":"Swift Boots"}
 {"id":7392,"name":"Green Whelp Scale"}
-{"id":7406,"name":"Infiltrator Cord of the Bandit"}
-{"id":7407,"name":"Infiltrator Armor of Stamina"}
-{"id":7408,"name":"Infiltrator Shoulders of the Channeler"}
-{"id":7409,"name":"Infiltrator Boots of the Whale"}
-{"id":7410,"name":"Infiltrator Bracers of the Bear"}
-{"id":7411,"name":"Infiltrator Cloak of the Boar"}
-{"id":7412,"name":"Infiltrator Gloves of the Bandit"}
-{"id":7413,"name":"Infiltrator Cap of the Whale"}
-{"id":7414,"name":"Infiltrator Pants of the Bandit"}
-{"id":7415,"name":"Dervish Spaulders of the Bandit"}
-{"id":7416,"name":"Phalanx Bracers of the Knight"}
-{"id":7417,"name":"Phalanx Boots of the Tiger"}
-{"id":7418,"name":"Phalanx Breastplate of Healing"}
-{"id":7419,"name":"Phalanx Cloak of the Owl"}
-{"id":7420,"name":"Phalanx Headguard of the Wolf"}
-{"id":7421,"name":"Phalanx Gauntlets of the Bear"}
-{"id":7422,"name":"Phalanx Girdle of Strength"}
-{"id":7423,"name":"Phalanx Leggings of the Champion"}
-{"id":7424,"name":"Phalanx Spaulders of the Beast"}
+{"id":7406,"name":"Infiltrator Cord"}
+{"id":7407,"name":"Infiltrator Armor"}
+{"id":7408,"name":"Infiltrator Shoulders"}
+{"id":7409,"name":"Infiltrator Boots"}
+{"id":7410,"name":"Infiltrator Bracers"}
+{"id":7411,"name":"Infiltrator Cloak"}
+{"id":7412,"name":"Infiltrator Gloves"}
+{"id":7413,"name":"Infiltrator Cap"}
+{"id":7414,"name":"Infiltrator Pants"}
+{"id":7415,"name":"Dervish Spaulders"}
+{"id":7416,"name":"Phalanx Bracers"}
+{"id":7417,"name":"Phalanx Boots"}
+{"id":7418,"name":"Phalanx Breastplate"}
+{"id":7419,"name":"Phalanx Cloak"}
+{"id":7420,"name":"Phalanx Headguard"}
+{"id":7421,"name":"Phalanx Gauntlets"}
+{"id":7422,"name":"Phalanx Girdle"}
+{"id":7423,"name":"Phalanx Leggings"}
+{"id":7424,"name":"Phalanx Spaulders"}
 {"id":7425,"name":"Cyrik's Head"}
 {"id":7426,"name":"Cerulean Ring"}
 {"id":7427,"name":"Cerulean Talisman"}
 {"id":7428,"name":"Shadowcat Hide"}
-{"id":7429,"name":"Twilight Armor of the Whale"}
-{"id":7430,"name":"Twilight Robe of Spirit"}
-{"id":7431,"name":"Twilight Pants of the Elder"}
-{"id":7432,"name":"Twilight Cowl of the Sorcerer"}
-{"id":7433,"name":"Twilight Gloves of the Elder"}
-{"id":7434,"name":"Twilight Boots of the Sorcerer"}
-{"id":7435,"name":"Twilight Mantle of the Channeler"}
-{"id":7436,"name":"Twilight Cape of the Gorilla"}
-{"id":7437,"name":"Twilight Cuffs of the Elder"}
-{"id":7438,"name":"Twilight Belt of the Elder"}
-{"id":7439,"name":"Sentinel Breastplate of the Gorilla"}
-{"id":7440,"name":"Sentinel Trousers of Frost Protection"}
-{"id":7441,"name":"Sentinel Cap of Strength"}
+{"id":7429,"name":"Twilight Armor"}
+{"id":7430,"name":"Twilight Robe"}
+{"id":7431,"name":"Twilight Pants"}
+{"id":7432,"name":"Twilight Cowl"}
+{"id":7433,"name":"Twilight Gloves"}
+{"id":7434,"name":"Twilight Boots"}
+{"id":7435,"name":"Twilight Mantle"}
+{"id":7436,"name":"Twilight Cape"}
+{"id":7437,"name":"Twilight Cuffs"}
+{"id":7438,"name":"Twilight Belt"}
+{"id":7439,"name":"Sentinel Breastplate"}
+{"id":7440,"name":"Sentinel Trousers"}
+{"id":7441,"name":"Sentinel Cap"}
 {"id":7442,"name":"Gyromast's Key","quest_item":true}
-{"id":7443,"name":"Sentinel Gloves of the Tiger"}
-{"id":7444,"name":"Sentinel Boots of the Bandit"}
-{"id":7445,"name":"Sentinel Shoulders of the Monkey"}
-{"id":7446,"name":"Sentinel Cloak of the Bandit"}
-{"id":7447,"name":"Sentinel Bracers of the Prophet"}
-{"id":7448,"name":"Sentinel Girdle of the Bandit"}
+{"id":7443,"name":"Sentinel Gloves"}
+{"id":7444,"name":"Sentinel Boots"}
+{"id":7445,"name":"Sentinel Shoulders"}
+{"id":7446,"name":"Sentinel Cloak"}
+{"id":7447,"name":"Sentinel Bracers"}
+{"id":7448,"name":"Sentinel Girdle"}
 {"id":7449,"name":"Pattern: Dusky Leather Leggings"}
 {"id":7450,"name":"Pattern: Green Whelp Armor"}
 {"id":7451,"name":"Pattern: Green Whelp Bracers"}
 {"id":7452,"name":"Pattern: Dusky Boots"}
 {"id":7453,"name":"Pattern: Swift Boots"}
-{"id":7454,"name":"Knight's Breastplate of the Champion"}
-{"id":7455,"name":"Knight's Legguards of Spirit"}
-{"id":7456,"name":"Knight's Headguard of the Monkey"}
-{"id":7457,"name":"Knight's Gauntlets of the Whale"}
-{"id":7458,"name":"Knight's Boots of the Bear"}
-{"id":7459,"name":"Knight's Pauldrons of the Beast"}
-{"id":7460,"name":"Knight's Cloak of Spirit"}
-{"id":7461,"name":"Knight's Bracers of the Beast"}
-{"id":7462,"name":"Knight's Girdle of the Knight"}
-{"id":7463,"name":"Sentinel Buckler of the Owl"}
+{"id":7454,"name":"Knight's Breastplate"}
+{"id":7455,"name":"Knight's Legguards"}
+{"id":7456,"name":"Knight's Headguard"}
+{"id":7457,"name":"Knight's Gauntlets"}
+{"id":7458,"name":"Knight's Boots"}
+{"id":7459,"name":"Knight's Pauldrons"}
+{"id":7460,"name":"Knight's Cloak"}
+{"id":7461,"name":"Knight's Bracers"}
+{"id":7462,"name":"Knight's Girdle"}
+{"id":7463,"name":"Sentinel Buckler"}
 {"id":7464,"name":"Glyphs of Summoning","quest_item":true}
-{"id":7465,"name":"Knight's Crest of Fire Protection"}
+{"id":7465,"name":"Knight's Crest"}
 {"id":7466,"name":"Vermilion Band"}
 {"id":7467,"name":"Vermilion Necklace"}
-{"id":7468,"name":"Regal Robe of Arcane Protection"}
-{"id":7469,"name":"Regal Leggings of Arcane Protection"}
-{"id":7470,"name":"Regal Wizard Hat of the Elder"}
-{"id":7471,"name":"Regal Gloves of the Elder"}
-{"id":7472,"name":"Regal Boots of Stamina"}
-{"id":7473,"name":"Regal Mantle of Intellect"}
-{"id":7474,"name":"Regal Cloak of the Owl"}
-{"id":7475,"name":"Regal Cuffs of the Owl"}
-{"id":7476,"name":"Regal Sash of the Sorcerer"}
-{"id":7477,"name":"Ranger Tunic of the Bandit"}
-{"id":7478,"name":"Ranger Leggings of the Wolf"}
-{"id":7479,"name":"Ranger Helm of Nature Protection"}
-{"id":7480,"name":"Ranger Gloves of the Beast"}
-{"id":7481,"name":"Ranger Boots of the Boar"}
-{"id":7482,"name":"Ranger Shoulders of the Channeler"}
-{"id":7483,"name":"Ranger Cloak of the Prophet"}
-{"id":7484,"name":"Ranger Wristguards of Agility"}
-{"id":7485,"name":"Ranger Cord of Spirit"}
-{"id":7486,"name":"Captain's Breastplate of the Bandit"}
-{"id":7487,"name":"Captain's Leggings of the Channeler"}
-{"id":7488,"name":"Captain's Circlet of the Sorcerer"}
-{"id":7489,"name":"Captain's Gauntlets of the Monkey"}
-{"id":7490,"name":"Captain's Boots of the Bear"}
-{"id":7491,"name":"Captain's Shoulderguards of the Bandit"}
-{"id":7492,"name":"Captain's Cloak of Holy Wrath"}
-{"id":7493,"name":"Captain's Bracers of Healing"}
-{"id":7494,"name":"Captain's Waistguard of the Boar"}
-{"id":7495,"name":"Captain's Buckler of the Elder"}
-{"id":7496,"name":"Field Plate Shield of the Eagle"}
+{"id":7468,"name":"Regal Robe"}
+{"id":7469,"name":"Regal Leggings"}
+{"id":7470,"name":"Regal Wizard Hat"}
+{"id":7471,"name":"Regal Gloves"}
+{"id":7472,"name":"Regal Boots"}
+{"id":7473,"name":"Regal Mantle"}
+{"id":7474,"name":"Regal Cloak"}
+{"id":7475,"name":"Regal Cuffs"}
+{"id":7476,"name":"Regal Sash"}
+{"id":7477,"name":"Ranger Tunic"}
+{"id":7478,"name":"Ranger Leggings"}
+{"id":7479,"name":"Ranger Helm"}
+{"id":7480,"name":"Ranger Gloves"}
+{"id":7481,"name":"Ranger Boots"}
+{"id":7482,"name":"Ranger Shoulders"}
+{"id":7483,"name":"Ranger Cloak"}
+{"id":7484,"name":"Ranger Wristguards"}
+{"id":7485,"name":"Ranger Cord"}
+{"id":7486,"name":"Captain's Breastplate"}
+{"id":7487,"name":"Captain's Leggings"}
+{"id":7488,"name":"Captain's Circlet"}
+{"id":7489,"name":"Captain's Gauntlets"}
+{"id":7490,"name":"Captain's Boots"}
+{"id":7491,"name":"Captain's Shoulderguards"}
+{"id":7492,"name":"Captain's Cloak"}
+{"id":7493,"name":"Captain's Bracers"}
+{"id":7494,"name":"Captain's Waistguard"}
+{"id":7495,"name":"Captain's Buckler"}
+{"id":7496,"name":"Field Plate Shield"}
 {"id":7497,"name":"Ivory Band"}
 {"id":7498,"name":"Top of Gelkak's Key","quest_item":true}
 {"id":7499,"name":"Middle of Gelkak's Key","quest_item":true}
@@ -5563,36 +5563,36 @@
 {"id":7514,"name":"Icefury Wand"}
 {"id":7515,"name":"Celestial Orb"}
 {"id":7516,"name":"Tabetha's Instructions"}
-{"id":7517,"name":"Gossamer Tunic of the Owl"}
-{"id":7518,"name":"Gossamer Robe of Frost Protection"}
-{"id":7519,"name":"Gossamer Pants of Arcane Wrath"}
-{"id":7520,"name":"Gossamer Headpiece of Healing"}
-{"id":7521,"name":"Gossamer Gloves of the Eagle"}
-{"id":7522,"name":"Gossamer Boots of the Owl"}
-{"id":7523,"name":"Gossamer Shoulderpads of the Elder"}
-{"id":7524,"name":"Gossamer Cape of the Bandit"}
-{"id":7525,"name":"Gossamer Bracers of the Channeler"}
-{"id":7526,"name":"Gossamer Belt of the Hierophant"}
-{"id":7527,"name":"Cabalist Chestpiece of Magic"}
-{"id":7528,"name":"Cabalist Leggings of the Wolf"}
-{"id":7529,"name":"Cabalist Helm of the Beast"}
-{"id":7530,"name":"Cabalist Gloves of the Falcon"}
-{"id":7531,"name":"Cabalist Boots of the Bandit"}
-{"id":7532,"name":"Cabalist Spaulders of the Elder"}
-{"id":7533,"name":"Cabalist Cloak of Spirit"}
-{"id":7534,"name":"Cabalist Bracers of the Boar"}
-{"id":7535,"name":"Cabalist Belt of the Owl"}
-{"id":7536,"name":"Champion's Wall Shield of the Champion"}
-{"id":7537,"name":"Gothic Shield of the Tiger"}
-{"id":7538,"name":"Champion's Armor of Healing"}
-{"id":7539,"name":"Champion's Leggings of the Tiger"}
-{"id":7540,"name":"Champion's Helmet of Magic"}
-{"id":7541,"name":"Champion's Gauntlets of the Bandit"}
-{"id":7542,"name":"Champion's Greaves of the Falcon"}
-{"id":7543,"name":"Champion's Pauldrons of Stamina"}
-{"id":7544,"name":"Champion's Cape of the Beast"}
-{"id":7545,"name":"Champion's Bracers of the Bandit"}
-{"id":7546,"name":"Champion's Girdle of the Bandit"}
+{"id":7517,"name":"Gossamer Tunic"}
+{"id":7518,"name":"Gossamer Robe"}
+{"id":7519,"name":"Gossamer Pants"}
+{"id":7520,"name":"Gossamer Headpiece"}
+{"id":7521,"name":"Gossamer Gloves"}
+{"id":7522,"name":"Gossamer Boots"}
+{"id":7523,"name":"Gossamer Shoulderpads"}
+{"id":7524,"name":"Gossamer Cape"}
+{"id":7525,"name":"Gossamer Bracers"}
+{"id":7526,"name":"Gossamer Belt"}
+{"id":7527,"name":"Cabalist Chestpiece"}
+{"id":7528,"name":"Cabalist Leggings"}
+{"id":7529,"name":"Cabalist Helm"}
+{"id":7530,"name":"Cabalist Gloves"}
+{"id":7531,"name":"Cabalist Boots"}
+{"id":7532,"name":"Cabalist Spaulders"}
+{"id":7533,"name":"Cabalist Cloak"}
+{"id":7534,"name":"Cabalist Bracers"}
+{"id":7535,"name":"Cabalist Belt"}
+{"id":7536,"name":"Champion's Wall Shield"}
+{"id":7537,"name":"Gothic Shield"}
+{"id":7538,"name":"Champion's Armor"}
+{"id":7539,"name":"Champion's Leggings"}
+{"id":7540,"name":"Champion's Helmet"}
+{"id":7541,"name":"Champion's Gauntlets"}
+{"id":7542,"name":"Champion's Greaves"}
+{"id":7543,"name":"Champion's Pauldrons"}
+{"id":7544,"name":"Champion's Cape"}
+{"id":7545,"name":"Champion's Bracers"}
+{"id":7546,"name":"Champion's Girdle"}
 {"id":7547,"name":"Onyx Ring"}
 {"id":7548,"name":"Onyx Choker"}
 {"id":7549,"name":"Fairy's Embrace"}
@@ -5603,7 +5603,7 @@
 {"id":7554,"name":"Willow Branch"}
 {"id":7555,"name":"Regal Star"}
 {"id":7556,"name":"Twilight Orb"}
-{"id":7557,"name":"Gossamer Rod of the Sorcerer"}
+{"id":7557,"name":"Gossamer Rod"}
 {"id":7558,"name":"Shimmering Stave"}
 {"id":7559,"name":"Runic Cane"}
 {"id":7560,"name":"Schematic: Gnomish Universal Remote"}
@@ -5943,7 +5943,7 @@
 {"id":8175,"name":"Nightscape Tunic"}
 {"id":8176,"name":"Nightscape Headband"}
 {"id":8177,"name":"Practice Sword"}
-{"id":8178,"name":"Training Sword of the Owl"}
+{"id":8178,"name":"Training Sword"}
 {"id":8179,"name":"Cadet's Bow"}
 {"id":8180,"name":"Hunting Bow"}
 {"id":8181,"name":"Hunting Rifle"}
@@ -5959,12 +5959,12 @@
 {"id":8191,"name":"Turtle Scale Helm"}
 {"id":8192,"name":"Nightscape Shoulders"}
 {"id":8193,"name":"Nightscape Pants"}
-{"id":8194,"name":"Goblin Nutcracker of the Elder"}
+{"id":8194,"name":"Goblin Nutcracker"}
 {"id":8195,"name":"Nightscape Cloak"}
-{"id":8196,"name":"Ebon Scimitar of Fire Protection"}
+{"id":8196,"name":"Ebon Scimitar"}
 {"id":8197,"name":"Nightscape Boots"}
 {"id":8198,"name":"Turtle Scale Bracers"}
-{"id":8199,"name":"Battlefield Destroyer of Shadow Protection"}
+{"id":8199,"name":"Battlefield Destroyer"}
 {"id":8200,"name":"Big Voodoo Robe"}
 {"id":8201,"name":"Big Voodoo Mask"}
 {"id":8202,"name":"Big Voodoo Pants"}
@@ -6711,14 +6711,14 @@
 {"id":9282,"name":"Blue Punch Card","quest_item":true}
 {"id":9283,"name":"Empty Leaden Collection Phial","quest_item":true}
 {"id":9284,"name":"Full Leaden Collection Phial","quest_item":true}
-{"id":9285,"name":"Field Plate Vambraces of the Eagle"}
-{"id":9286,"name":"Field Plate Armor of the Champion"}
-{"id":9287,"name":"Field Plate Gauntlets of the Beast"}
-{"id":9288,"name":"Field Plate Girdle of the Falcon"}
-{"id":9289,"name":"Field Plate Boots of the Prophet"}
-{"id":9290,"name":"Field Plate Helmet of the Beast"}
-{"id":9291,"name":"Field Plate Leggings of the Whale"}
-{"id":9292,"name":"Field Plate Pauldrons of the Whale"}
+{"id":9285,"name":"Field Plate Vambraces"}
+{"id":9286,"name":"Field Plate Armor"}
+{"id":9287,"name":"Field Plate Gauntlets"}
+{"id":9288,"name":"Field Plate Girdle"}
+{"id":9289,"name":"Field Plate Boots"}
+{"id":9290,"name":"Field Plate Helmet"}
+{"id":9291,"name":"Field Plate Leggings"}
+{"id":9292,"name":"Field Plate Pauldrons"}
 {"id":9293,"name":"Recipe: Magic Resistance Potion"}
 {"id":9294,"name":"Recipe: Wildvine Potion"}
 {"id":9295,"name":"Recipe: Invisibility Potion"}
@@ -6792,10 +6792,10 @@
 {"id":9384,"name":"Stonevault Shiv"}
 {"id":9385,"name":"Archaic Defender"}
 {"id":9386,"name":"Excavator's Brand"}
-{"id":9387,"name":"Revelosh's Boots of the Beast"}
-{"id":9388,"name":"Revelosh's Armguards of the Bear"}
-{"id":9389,"name":"Revelosh's Spaulders of Power"}
-{"id":9390,"name":"Revelosh's Gloves of Arcane Wrath"}
+{"id":9387,"name":"Revelosh's Boots"}
+{"id":9388,"name":"Revelosh's Armguards"}
+{"id":9389,"name":"Revelosh's Spaulders"}
+{"id":9390,"name":"Revelosh's Gloves"}
 {"id":9391,"name":"The Shoveler"}
 {"id":9392,"name":"Annealed Blade"}
 {"id":9393,"name":"Beacon of Hope"}
@@ -6814,8 +6814,8 @@
 {"id":9406,"name":"Spirewind Fetter"}
 {"id":9407,"name":"Stoneweaver Leggings"}
 {"id":9408,"name":"Ironshod Bludgeon"}
-{"id":9409,"name":"Ironaya's Bracers of Arcane Protection"}
-{"id":9410,"name":"Cragfists of the Beast"}
+{"id":9409,"name":"Ironaya's Bracers"}
+{"id":9410,"name":"Cragfists"}
 {"id":9411,"name":"Rockshard Pauldrons"}
 {"id":9412,"name":"Galgann's Fireblaster"}
 {"id":9413,"name":"The Rockpounder"}
@@ -6833,7 +6833,7 @@
 {"id":9425,"name":"Pendulum of Doom"}
 {"id":9426,"name":"Monolithic Bow"}
 {"id":9427,"name":"Stonevault Bonebreaker"}
-{"id":9428,"name":"Unearthed Bands of the Bandit"}
+{"id":9428,"name":"Unearthed Bands"}
 {"id":9429,"name":"Miner's Hat of the Deep"}
 {"id":9430,"name":"Spaulders of a Lost Age"}
 {"id":9431,"name":"Papal Fez"}
@@ -6860,13 +6860,13 @@
 {"id":9452,"name":"Hydrocane"}
 {"id":9453,"name":"Toxic Revenger"}
 {"id":9454,"name":"Acidic Walkers"}
-{"id":9455,"name":"Emissary Cuffs of Fire Protection"}
+{"id":9455,"name":"Emissary Cuffs"}
 {"id":9456,"name":"Glass Shooter"}
 {"id":9457,"name":"Royal Diplomatic Scepter"}
 {"id":9458,"name":"Thermaplugg's Central Core"}
 {"id":9459,"name":"Thermaplugg's Left Arm"}
 {"id":9460,"name":"Grimtotem Horn","quest_item":true}
-{"id":9461,"name":"Charged Gear of the Channeler"}
+{"id":9461,"name":"Charged Gear"}
 {"id":9462,"name":"Crate of Grimtotem Horns","quest_item":true}
 {"id":9463,"name":"Gordunni Cobalt","quest_item":true}
 {"id":9465,"name":"Digmaster 5000"}
@@ -7013,7 +7013,7 @@
 {"id":9637,"name":"Shinkicker Boots"}
 {"id":9638,"name":"Chelonian Cuffs"}
 {"id":9639,"name":"The Hand of Antu'sul"}
-{"id":9640,"name":"Vice Grips of Frost Protection"}
+{"id":9640,"name":"Vice Grips"}
 {"id":9641,"name":"Lifeblood Amulet"}
 {"id":9642,"name":"Band of the Great Tortoise"}
 {"id":9643,"name":"Optomatic Deflector"}
@@ -7070,233 +7070,233 @@
 {"id":9744,"name":"Simple Bands"}
 {"id":9745,"name":"Simple Cape"}
 {"id":9746,"name":"Simple Gloves"}
-{"id":9747,"name":"Simple Britches of Intellect"}
-{"id":9748,"name":"Simple Robe of the Falcon"}
-{"id":9749,"name":"Simple Blouse of the Owl"}
+{"id":9747,"name":"Simple Britches"}
+{"id":9748,"name":"Simple Robe"}
+{"id":9749,"name":"Simple Blouse"}
 {"id":9750,"name":"Nomad Sash"}
 {"id":9751,"name":"Nomad Sandals"}
 {"id":9752,"name":"Nomad Bands"}
-{"id":9753,"name":"Nomad Buckler of the Elder"}
+{"id":9753,"name":"Nomad Buckler"}
 {"id":9754,"name":"Nomad Cloak"}
 {"id":9755,"name":"Nomad Gloves"}
-{"id":9756,"name":"Nomad Trousers of the Whale"}
-{"id":9757,"name":"Nomad Tunic of Intellect"}
+{"id":9756,"name":"Nomad Trousers"}
+{"id":9757,"name":"Nomad Tunic"}
 {"id":9758,"name":"Cadet Belt"}
 {"id":9759,"name":"Cadet Boots"}
 {"id":9760,"name":"Cadet Bracers"}
 {"id":9761,"name":"Cadet Cloak"}
 {"id":9762,"name":"Cadet Gauntlets"}
-{"id":9763,"name":"Cadet Leggings of the Tiger"}
-{"id":9764,"name":"Cadet Shield of the Gorilla"}
-{"id":9765,"name":"Cadet Vest of Agility"}
-{"id":9766,"name":"Greenweave Sash of Arcane Protection"}
-{"id":9767,"name":"Greenweave Sandals of the Owl"}
-{"id":9768,"name":"Greenweave Bracers of the Whale"}
+{"id":9763,"name":"Cadet Leggings"}
+{"id":9764,"name":"Cadet Shield"}
+{"id":9765,"name":"Cadet Vest"}
+{"id":9766,"name":"Greenweave Sash"}
+{"id":9767,"name":"Greenweave Sandals"}
+{"id":9768,"name":"Greenweave Bracers"}
 {"id":9769,"name":"Greenweave Branch"}
-{"id":9770,"name":"Greenweave Cloak of Spirit"}
-{"id":9771,"name":"Greenweave Gloves of the Sorcerer"}
-{"id":9772,"name":"Greenweave Leggings of Intellect"}
-{"id":9773,"name":"Greenweave Robe of the Eagle"}
-{"id":9774,"name":"Greenweave Vest of Holy Wrath"}
-{"id":9775,"name":"Bandit Cinch of Power"}
-{"id":9776,"name":"Bandit Boots of Shadow Protection"}
-{"id":9777,"name":"Bandit Bracers of Arcane Wrath"}
-{"id":9778,"name":"Bandit Buckler of Agility"}
-{"id":9779,"name":"Bandit Cloak of Agility"}
-{"id":9780,"name":"Bandit Gloves of the Tiger"}
-{"id":9781,"name":"Bandit Pants of the Tiger"}
-{"id":9782,"name":"Bandit Jerkin of Defense"}
-{"id":9783,"name":"Raider's Chestpiece of Defense"}
-{"id":9784,"name":"Raider's Boots of the Monkey"}
-{"id":9785,"name":"Raider's Bracers of the Owl"}
-{"id":9786,"name":"Raider's Cloak of Strength"}
-{"id":9787,"name":"Raider's Gauntlets of Magic"}
-{"id":9788,"name":"Raider's Belt of the Whale"}
-{"id":9789,"name":"Raider's Legguards of Agility"}
-{"id":9790,"name":"Raider's Shield of Intellect"}
-{"id":9791,"name":"Ivycloth Tunic of the Sorcerer"}
-{"id":9792,"name":"Ivycloth Boots of the Eagle"}
-{"id":9793,"name":"Ivycloth Bracelets of Stamina"}
-{"id":9794,"name":"Ivycloth Cloak of the Wolf"}
-{"id":9795,"name":"Ivycloth Gloves of the Elder"}
-{"id":9796,"name":"Ivycloth Mantle of Spirit"}
-{"id":9797,"name":"Ivycloth Pants of Intellect"}
-{"id":9798,"name":"Ivycloth Robe of Spirit"}
-{"id":9799,"name":"Ivycloth Sash of the Whale"}
+{"id":9770,"name":"Greenweave Cloak"}
+{"id":9771,"name":"Greenweave Gloves"}
+{"id":9772,"name":"Greenweave Leggings"}
+{"id":9773,"name":"Greenweave Robe"}
+{"id":9774,"name":"Greenweave Vest"}
+{"id":9775,"name":"Bandit Cinch"}
+{"id":9776,"name":"Bandit Boots"}
+{"id":9777,"name":"Bandit Bracers"}
+{"id":9778,"name":"Bandit Buckler"}
+{"id":9779,"name":"Bandit Cloak"}
+{"id":9780,"name":"Bandit Gloves"}
+{"id":9781,"name":"Bandit Pants"}
+{"id":9782,"name":"Bandit Jerkin"}
+{"id":9783,"name":"Raider's Chestpiece"}
+{"id":9784,"name":"Raider's Boots"}
+{"id":9785,"name":"Raider's Bracers"}
+{"id":9786,"name":"Raider's Cloak"}
+{"id":9787,"name":"Raider's Gauntlets"}
+{"id":9788,"name":"Raider's Belt"}
+{"id":9789,"name":"Raider's Legguards"}
+{"id":9790,"name":"Raider's Shield"}
+{"id":9791,"name":"Ivycloth Tunic"}
+{"id":9792,"name":"Ivycloth Boots"}
+{"id":9793,"name":"Ivycloth Bracelets"}
+{"id":9794,"name":"Ivycloth Cloak"}
+{"id":9795,"name":"Ivycloth Gloves"}
+{"id":9796,"name":"Ivycloth Mantle"}
+{"id":9797,"name":"Ivycloth Pants"}
+{"id":9798,"name":"Ivycloth Robe"}
+{"id":9799,"name":"Ivycloth Sash"}
 {"id":9800,"name":"Ivy Orb"}
-{"id":9801,"name":"Superior Belt of the Owl"}
-{"id":9802,"name":"Superior Boots of the Knight"}
-{"id":9803,"name":"Superior Bracers of the Gorilla"}
-{"id":9804,"name":"Superior Buckler of Power"}
-{"id":9805,"name":"Superior Cloak of the Monkey"}
-{"id":9806,"name":"Superior Gloves of the Wolf"}
-{"id":9807,"name":"Superior Shoulders of Arcane Protection"}
-{"id":9808,"name":"Superior Leggings of the Monkey"}
-{"id":9809,"name":"Superior Tunic of the Bandit"}
-{"id":9810,"name":"Fortified Boots of Strength"}
-{"id":9811,"name":"Fortified Bracers of Arcane Protection"}
-{"id":9812,"name":"Fortified Cloak of the Wolf"}
-{"id":9813,"name":"Fortified Gauntlets of Nature Protection"}
-{"id":9814,"name":"Fortified Belt of the Whale"}
-{"id":9815,"name":"Fortified Leggings of the Gorilla"}
-{"id":9816,"name":"Fortified Shield of Intellect"}
-{"id":9817,"name":"Fortified Spaulders of the Owl"}
-{"id":9818,"name":"Fortified Chain of Spirit"}
-{"id":9819,"name":"Durable Tunic of the Channeler"}
-{"id":9820,"name":"Durable Boots of the Channeler"}
-{"id":9821,"name":"Durable Bracers of the Whale"}
-{"id":9822,"name":"Durable Cape of Fire Protection"}
-{"id":9823,"name":"Durable Gloves of the Elder"}
-{"id":9824,"name":"Durable Shoulders of Stamina"}
-{"id":9825,"name":"Durable Pants of the Sorcerer"}
-{"id":9826,"name":"Durable Robe of the Eagle"}
-{"id":9827,"name":"Scaled Leather Belt of the Gorilla"}
-{"id":9828,"name":"Scaled Leather Boots of Strength"}
-{"id":9829,"name":"Scaled Leather Bracers of Spirit"}
-{"id":9830,"name":"Scaled Shield of Nature Protection"}
-{"id":9831,"name":"Scaled Cloak of the Whale"}
-{"id":9832,"name":"Scaled Leather Gloves of Agility"}
-{"id":9833,"name":"Scaled Leather Leggings of the Tiger"}
-{"id":9834,"name":"Scaled Leather Shoulders of Power"}
-{"id":9835,"name":"Scaled Leather Tunic of the Monkey"}
-{"id":9836,"name":"Banded Armor of the Tiger"}
-{"id":9837,"name":"Banded Bracers of the Tiger"}
-{"id":9838,"name":"Banded Cloak of Nature Protection"}
-{"id":9839,"name":"Banded Gauntlets of the Whale"}
-{"id":9840,"name":"Banded Girdle of Healing"}
-{"id":9841,"name":"Banded Leggings of the Defender"}
-{"id":9842,"name":"Banded Pauldrons of the Falcon"}
-{"id":9843,"name":"Banded Shield of the Gorilla"}
-{"id":9844,"name":"Conjurer's Vest of the Sorcerer"}
-{"id":9845,"name":"Conjurer's Shoes of the Channeler"}
-{"id":9846,"name":"Conjurer's Bracers of Magic"}
-{"id":9847,"name":"Conjurer's Cloak of the Owl"}
-{"id":9848,"name":"Conjurer's Gloves of the Eagle"}
-{"id":9849,"name":"Conjurer's Hood of Stamina"}
-{"id":9850,"name":"Conjurer's Mantle of the Channeler"}
-{"id":9851,"name":"Conjurer's Breeches of the Physician"}
-{"id":9852,"name":"Conjurer's Robe of the Whale"}
-{"id":9853,"name":"Conjurer's Cinch of Spirit"}
-{"id":9854,"name":"Archer's Jerkin of the Channeler"}
-{"id":9855,"name":"Archer's Belt of the Bandit"}
-{"id":9856,"name":"Archer's Boots of the Eagle"}
-{"id":9857,"name":"Archer's Bracers of the Owl"}
-{"id":9858,"name":"Archer's Buckler of the Champion"}
-{"id":9859,"name":"Archer's Cap of the Bandit"}
-{"id":9860,"name":"Archer's Cloak of the Knight"}
-{"id":9861,"name":"Archer's Gloves of Healing"}
-{"id":9862,"name":"Archer's Trousers of the Eagle"}
-{"id":9863,"name":"Archer's Shoulderpads of the Bandit"}
-{"id":9864,"name":"Renegade Boots of the Eagle"}
-{"id":9865,"name":"Renegade Bracers of Healing"}
-{"id":9866,"name":"Renegade Chestguard of Fire Protection"}
-{"id":9867,"name":"Renegade Cloak of the Beast"}
-{"id":9868,"name":"Renegade Gauntlets of Stamina"}
-{"id":9869,"name":"Renegade Belt of Strength"}
-{"id":9870,"name":"Renegade Circlet of the Beast"}
-{"id":9871,"name":"Renegade Leggings of Healing"}
-{"id":9872,"name":"Renegade Pauldrons of Intellect"}
-{"id":9873,"name":"Renegade Shield of the Gorilla"}
-{"id":9874,"name":"Sorcerer Drape of Nature Protection"}
-{"id":9875,"name":"Sorcerer Sash of the Owl"}
-{"id":9876,"name":"Sorcerer Slippers of the Elder"}
-{"id":9877,"name":"Sorcerer Cloak of the Sorcerer"}
-{"id":9878,"name":"Sorcerer Hat of the Channeler"}
-{"id":9879,"name":"Sorcerer Bracelets of Spirit"}
-{"id":9880,"name":"Sorcerer Gloves of the Eagle"}
-{"id":9881,"name":"Sorcerer Mantle of Intellect"}
+{"id":9801,"name":"Superior Belt"}
+{"id":9802,"name":"Superior Boots"}
+{"id":9803,"name":"Superior Bracers"}
+{"id":9804,"name":"Superior Buckler"}
+{"id":9805,"name":"Superior Cloak"}
+{"id":9806,"name":"Superior Gloves"}
+{"id":9807,"name":"Superior Shoulders"}
+{"id":9808,"name":"Superior Leggings"}
+{"id":9809,"name":"Superior Tunic"}
+{"id":9810,"name":"Fortified Boots"}
+{"id":9811,"name":"Fortified Bracers"}
+{"id":9812,"name":"Fortified Cloak"}
+{"id":9813,"name":"Fortified Gauntlets"}
+{"id":9814,"name":"Fortified Belt"}
+{"id":9815,"name":"Fortified Leggings"}
+{"id":9816,"name":"Fortified Shield"}
+{"id":9817,"name":"Fortified Spaulders"}
+{"id":9818,"name":"Fortified Chain"}
+{"id":9819,"name":"Durable Tunic"}
+{"id":9820,"name":"Durable Boots"}
+{"id":9821,"name":"Durable Bracers"}
+{"id":9822,"name":"Durable Cape"}
+{"id":9823,"name":"Durable Gloves"}
+{"id":9824,"name":"Durable Shoulders"}
+{"id":9825,"name":"Durable Pants"}
+{"id":9826,"name":"Durable Robe"}
+{"id":9827,"name":"Scaled Leather Belt"}
+{"id":9828,"name":"Scaled Leather Boots"}
+{"id":9829,"name":"Scaled Leather Bracers"}
+{"id":9830,"name":"Scaled Shield"}
+{"id":9831,"name":"Scaled Cloak"}
+{"id":9832,"name":"Scaled Leather Gloves"}
+{"id":9833,"name":"Scaled Leather Leggings"}
+{"id":9834,"name":"Scaled Leather Shoulders"}
+{"id":9835,"name":"Scaled Leather Tunic"}
+{"id":9836,"name":"Banded Armor"}
+{"id":9837,"name":"Banded Bracers"}
+{"id":9838,"name":"Banded Cloak"}
+{"id":9839,"name":"Banded Gauntlets"}
+{"id":9840,"name":"Banded Girdle"}
+{"id":9841,"name":"Banded Leggings"}
+{"id":9842,"name":"Banded Pauldrons"}
+{"id":9843,"name":"Banded Shield"}
+{"id":9844,"name":"Conjurer's Vest"}
+{"id":9845,"name":"Conjurer's Shoes"}
+{"id":9846,"name":"Conjurer's Bracers"}
+{"id":9847,"name":"Conjurer's Cloak"}
+{"id":9848,"name":"Conjurer's Gloves"}
+{"id":9849,"name":"Conjurer's Hood"}
+{"id":9850,"name":"Conjurer's Mantle"}
+{"id":9851,"name":"Conjurer's Breeches"}
+{"id":9852,"name":"Conjurer's Robe"}
+{"id":9853,"name":"Conjurer's Cinch"}
+{"id":9854,"name":"Archer's Jerkin"}
+{"id":9855,"name":"Archer's Belt"}
+{"id":9856,"name":"Archer's Boots"}
+{"id":9857,"name":"Archer's Bracers"}
+{"id":9858,"name":"Archer's Buckler"}
+{"id":9859,"name":"Archer's Cap"}
+{"id":9860,"name":"Archer's Cloak"}
+{"id":9861,"name":"Archer's Gloves"}
+{"id":9862,"name":"Archer's Trousers"}
+{"id":9863,"name":"Archer's Shoulderpads"}
+{"id":9864,"name":"Renegade Boots"}
+{"id":9865,"name":"Renegade Bracers"}
+{"id":9866,"name":"Renegade Chestguard"}
+{"id":9867,"name":"Renegade Cloak"}
+{"id":9868,"name":"Renegade Gauntlets"}
+{"id":9869,"name":"Renegade Belt"}
+{"id":9870,"name":"Renegade Circlet"}
+{"id":9871,"name":"Renegade Leggings"}
+{"id":9872,"name":"Renegade Pauldrons"}
+{"id":9873,"name":"Renegade Shield"}
+{"id":9874,"name":"Sorcerer Drape"}
+{"id":9875,"name":"Sorcerer Sash"}
+{"id":9876,"name":"Sorcerer Slippers"}
+{"id":9877,"name":"Sorcerer Cloak"}
+{"id":9878,"name":"Sorcerer Hat"}
+{"id":9879,"name":"Sorcerer Bracelets"}
+{"id":9880,"name":"Sorcerer Gloves"}
+{"id":9881,"name":"Sorcerer Mantle"}
 {"id":9882,"name":"Sorcerer Sphere"}
-{"id":9883,"name":"Sorcerer Pants of the Owl"}
-{"id":9884,"name":"Sorcerer Robe of the Hierophant"}
-{"id":9885,"name":"Huntsman's Boots of the Eagle"}
-{"id":9886,"name":"Huntsman's Bands of the Bear"}
-{"id":9887,"name":"Huntsman's Armor of Arcane Protection"}
-{"id":9889,"name":"Huntsman's Cap of the Monkey"}
-{"id":9890,"name":"Huntsman's Cape of Shadow Protection"}
-{"id":9891,"name":"Huntsman's Belt of the Bandit"}
-{"id":9892,"name":"Huntsman's Gloves of the Hierophant"}
-{"id":9893,"name":"Huntsman's Leggings of Spirit"}
-{"id":9894,"name":"Huntsman's Shoulders of the Bandit"}
-{"id":9895,"name":"Jazeraint Boots of the Tiger"}
-{"id":9896,"name":"Jazeraint Bracers of the Beast"}
-{"id":9897,"name":"Jazeraint Chestguard of the Bear"}
-{"id":9898,"name":"Jazeraint Cloak of Stamina"}
-{"id":9899,"name":"Jazeraint Shield of Power"}
-{"id":9900,"name":"Jazeraint Gauntlets of the Gorilla"}
-{"id":9901,"name":"Jazeraint Belt of the Tiger"}
-{"id":9902,"name":"Jazeraint Helm of the Monkey"}
-{"id":9903,"name":"Jazeraint Leggings of the Bandit"}
-{"id":9904,"name":"Jazeraint Pauldrons of the Bandit"}
-{"id":9905,"name":"Royal Blouse of the Whale"}
-{"id":9906,"name":"Royal Sash of Healing"}
-{"id":9907,"name":"Royal Boots of the Eagle"}
-{"id":9908,"name":"Royal Cape of Fiery Wrath"}
-{"id":9909,"name":"Royal Bands of Holy Wrath"}
-{"id":9910,"name":"Royal Gloves of the Hierophant"}
-{"id":9911,"name":"Royal Trousers of Intellect"}
-{"id":9912,"name":"Royal Amice of the Owl"}
-{"id":9913,"name":"Royal Gown of Arcane Protection"}
+{"id":9883,"name":"Sorcerer Pants"}
+{"id":9884,"name":"Sorcerer Robe"}
+{"id":9885,"name":"Huntsman's Boots"}
+{"id":9886,"name":"Huntsman's Bands"}
+{"id":9887,"name":"Huntsman's Armor"}
+{"id":9889,"name":"Huntsman's Cap"}
+{"id":9890,"name":"Huntsman's Cape"}
+{"id":9891,"name":"Huntsman's Belt"}
+{"id":9892,"name":"Huntsman's Gloves"}
+{"id":9893,"name":"Huntsman's Leggings"}
+{"id":9894,"name":"Huntsman's Shoulders"}
+{"id":9895,"name":"Jazeraint Boots"}
+{"id":9896,"name":"Jazeraint Bracers"}
+{"id":9897,"name":"Jazeraint Chestguard"}
+{"id":9898,"name":"Jazeraint Cloak"}
+{"id":9899,"name":"Jazeraint Shield"}
+{"id":9900,"name":"Jazeraint Gauntlets"}
+{"id":9901,"name":"Jazeraint Belt"}
+{"id":9902,"name":"Jazeraint Helm"}
+{"id":9903,"name":"Jazeraint Leggings"}
+{"id":9904,"name":"Jazeraint Pauldrons"}
+{"id":9905,"name":"Royal Blouse"}
+{"id":9906,"name":"Royal Sash"}
+{"id":9907,"name":"Royal Boots"}
+{"id":9908,"name":"Royal Cape"}
+{"id":9909,"name":"Royal Bands"}
+{"id":9910,"name":"Royal Gloves"}
+{"id":9911,"name":"Royal Trousers"}
+{"id":9912,"name":"Royal Amice"}
+{"id":9913,"name":"Royal Gown"}
 {"id":9914,"name":"Royal Scepter"}
-{"id":9915,"name":"Royal Headband of Stamina"}
-{"id":9916,"name":"Tracker's Belt of the Eagle"}
-{"id":9917,"name":"Tracker's Boots of Spirit"}
-{"id":9918,"name":"Brigade Defender of Spirit"}
-{"id":9919,"name":"Tracker's Cloak of the Owl"}
-{"id":9920,"name":"Tracker's Gloves of the Eagle"}
-{"id":9921,"name":"Tracker's Headband of the Bandit"}
-{"id":9922,"name":"Tracker's Leggings of the Beast"}
-{"id":9923,"name":"Tracker's Shoulderpads of Strength"}
-{"id":9924,"name":"Tracker's Tunic of Strength"}
-{"id":9925,"name":"Tracker's Wristguards of Shadow Protection"}
-{"id":9926,"name":"Brigade Boots of Spirit"}
-{"id":9927,"name":"Brigade Bracers of Stamina"}
-{"id":9928,"name":"Brigade Breastplate of the Bandit"}
-{"id":9929,"name":"Brigade Cloak of the Gorilla"}
-{"id":9930,"name":"Brigade Gauntlets of Fire Protection"}
-{"id":9931,"name":"Brigade Girdle of the Hierophant"}
-{"id":9932,"name":"Brigade Circlet of the Wolf"}
-{"id":9933,"name":"Brigade Leggings of the Channeler"}
-{"id":9934,"name":"Brigade Pauldrons of the Gorilla"}
-{"id":9935,"name":"Embossed Plate Shield of the Bear"}
-{"id":9936,"name":"Abjurer's Boots of the Channeler"}
-{"id":9937,"name":"Abjurer's Bands of the Elder"}
-{"id":9938,"name":"Abjurer's Cloak of the Bandit"}
-{"id":9939,"name":"Abjurer's Gloves of Intellect"}
-{"id":9940,"name":"Abjurer's Hood of the Channeler"}
-{"id":9941,"name":"Abjurer's Mantle of the Channeler"}
-{"id":9942,"name":"Abjurer's Pants of the Sorcerer"}
-{"id":9943,"name":"Abjurer's Robe of the Eagle"}
-{"id":9944,"name":"Abjurer's Crystal of the Channeler"}
-{"id":9945,"name":"Abjurer's Sash of the Hierophant"}
-{"id":9946,"name":"Abjurer's Tunic of the Whale"}
-{"id":9947,"name":"Chieftain's Belt of the Bandit"}
-{"id":9948,"name":"Chieftain's Boots of the Boar"}
-{"id":9949,"name":"Chieftain's Bracers of Power"}
-{"id":9950,"name":"Chieftain's Breastplate of Arcane Wrath"}
-{"id":9951,"name":"Chieftain's Cloak of the Eagle"}
-{"id":9952,"name":"Chieftain's Gloves of the Bear"}
-{"id":9953,"name":"Chieftain's Headdress of the Whale"}
-{"id":9954,"name":"Chieftain's Leggings of Healing"}
-{"id":9955,"name":"Chieftain's Shoulders of Frost Protection"}
-{"id":9956,"name":"Warmonger's Bracers of the Bear"}
-{"id":9957,"name":"Warmonger's Chestpiece of the Gorilla"}
-{"id":9958,"name":"Warmonger's Buckler of Power"}
-{"id":9959,"name":"Warmonger's Cloak of the Knight"}
-{"id":9960,"name":"Warmonger's Gauntlets of the Bandit"}
-{"id":9961,"name":"Warmonger's Belt of the Whale"}
-{"id":9962,"name":"Warmonger's Greaves of Arcane Protection"}
-{"id":9963,"name":"Warmonger's Circlet of Stamina"}
-{"id":9964,"name":"Warmonger's Leggings of Intellect"}
-{"id":9965,"name":"Warmonger's Pauldrons of the Whale"}
-{"id":9966,"name":"Embossed Plate Armor of the Knight"}
-{"id":9967,"name":"Embossed Plate Gauntlets of the Defender"}
-{"id":9968,"name":"Embossed Plate Girdle of the Knight"}
-{"id":9969,"name":"Embossed Plate Helmet of Strength"}
-{"id":9970,"name":"Embossed Plate Leggings of Agility"}
-{"id":9971,"name":"Embossed Plate Pauldrons of Healing"}
-{"id":9972,"name":"Embossed Plate Bracers of the Falcon"}
-{"id":9973,"name":"Embossed Plate Boots of the Champion"}
-{"id":9974,"name":"Overlord's Shield of Nature Protection"}
+{"id":9915,"name":"Royal Headband"}
+{"id":9916,"name":"Tracker's Belt"}
+{"id":9917,"name":"Tracker's Boots"}
+{"id":9918,"name":"Brigade Defender"}
+{"id":9919,"name":"Tracker's Cloak"}
+{"id":9920,"name":"Tracker's Gloves"}
+{"id":9921,"name":"Tracker's Headband"}
+{"id":9922,"name":"Tracker's Leggings"}
+{"id":9923,"name":"Tracker's Shoulderpads"}
+{"id":9924,"name":"Tracker's Tunic"}
+{"id":9925,"name":"Tracker's Wristguards"}
+{"id":9926,"name":"Brigade Boots"}
+{"id":9927,"name":"Brigade Bracers"}
+{"id":9928,"name":"Brigade Breastplate"}
+{"id":9929,"name":"Brigade Cloak"}
+{"id":9930,"name":"Brigade Gauntlets"}
+{"id":9931,"name":"Brigade Girdle"}
+{"id":9932,"name":"Brigade Circlet"}
+{"id":9933,"name":"Brigade Leggings"}
+{"id":9934,"name":"Brigade Pauldrons"}
+{"id":9935,"name":"Embossed Plate Shield"}
+{"id":9936,"name":"Abjurer's Boots"}
+{"id":9937,"name":"Abjurer's Bands"}
+{"id":9938,"name":"Abjurer's Cloak"}
+{"id":9939,"name":"Abjurer's Gloves"}
+{"id":9940,"name":"Abjurer's Hood"}
+{"id":9941,"name":"Abjurer's Mantle"}
+{"id":9942,"name":"Abjurer's Pants"}
+{"id":9943,"name":"Abjurer's Robe"}
+{"id":9944,"name":"Abjurer's Crystal"}
+{"id":9945,"name":"Abjurer's Sash"}
+{"id":9946,"name":"Abjurer's Tunic"}
+{"id":9947,"name":"Chieftain's Belt"}
+{"id":9948,"name":"Chieftain's Boots"}
+{"id":9949,"name":"Chieftain's Bracers"}
+{"id":9950,"name":"Chieftain's Breastplate"}
+{"id":9951,"name":"Chieftain's Cloak"}
+{"id":9952,"name":"Chieftain's Gloves"}
+{"id":9953,"name":"Chieftain's Headdress"}
+{"id":9954,"name":"Chieftain's Leggings"}
+{"id":9955,"name":"Chieftain's Shoulders"}
+{"id":9956,"name":"Warmonger's Bracers"}
+{"id":9957,"name":"Warmonger's Chestpiece"}
+{"id":9958,"name":"Warmonger's Buckler"}
+{"id":9959,"name":"Warmonger's Cloak"}
+{"id":9960,"name":"Warmonger's Gauntlets"}
+{"id":9961,"name":"Warmonger's Belt"}
+{"id":9962,"name":"Warmonger's Greaves"}
+{"id":9963,"name":"Warmonger's Circlet"}
+{"id":9964,"name":"Warmonger's Leggings"}
+{"id":9965,"name":"Warmonger's Pauldrons"}
+{"id":9966,"name":"Embossed Plate Armor"}
+{"id":9967,"name":"Embossed Plate Gauntlets"}
+{"id":9968,"name":"Embossed Plate Girdle"}
+{"id":9969,"name":"Embossed Plate Helmet"}
+{"id":9970,"name":"Embossed Plate Leggings"}
+{"id":9971,"name":"Embossed Plate Pauldrons"}
+{"id":9972,"name":"Embossed Plate Bracers"}
+{"id":9973,"name":"Embossed Plate Boots"}
+{"id":9974,"name":"Overlord's Shield"}
 {"id":9978,"name":"Gahz'ridian Detector","quest_item":true}
 {"id":9998,"name":"Black Mageweave Vest"}
 {"id":9999,"name":"Black Mageweave Leggings"}
@@ -7350,235 +7350,235 @@
 {"id":10054,"name":"Lavender Mageweave Shirt"}
 {"id":10055,"name":"Pink Mageweave Shirt"}
 {"id":10056,"name":"Orange Mageweave Shirt"}
-{"id":10057,"name":"Duskwoven Tunic of the Eagle"}
-{"id":10058,"name":"Duskwoven Sandals of Intellect"}
-{"id":10059,"name":"Duskwoven Bracers of the Owl"}
-{"id":10060,"name":"Duskwoven Cape of Arcane Protection"}
-{"id":10061,"name":"Duskwoven Turban of the Elder"}
-{"id":10062,"name":"Duskwoven Gloves of Spirit"}
-{"id":10063,"name":"Duskwoven Amice of the Channeler"}
-{"id":10064,"name":"Duskwoven Pants of the Owl"}
-{"id":10065,"name":"Duskwoven Robe of the Owl"}
-{"id":10066,"name":"Duskwoven Sash of Stamina"}
-{"id":10067,"name":"Righteous Waistguard of the Wolf"}
-{"id":10068,"name":"Righteous Boots of the Owl"}
-{"id":10069,"name":"Righteous Bracers of Frost Protection"}
-{"id":10070,"name":"Righteous Armor of the Wolf"}
-{"id":10071,"name":"Righteous Cloak of the Bandit"}
-{"id":10072,"name":"Righteous Gloves of the Hierophant"}
-{"id":10073,"name":"Righteous Helmet of the Beast"}
-{"id":10074,"name":"Righteous Leggings of the Tiger"}
-{"id":10075,"name":"Righteous Spaulders of Healing"}
-{"id":10076,"name":"Lord's Armguards of Frost Protection"}
-{"id":10077,"name":"Lord's Breastplate of the Boar"}
-{"id":10078,"name":"Lord's Crest of the Prophet"}
-{"id":10079,"name":"Lord's Cape of the Gorilla"}
-{"id":10080,"name":"Lord's Gauntlets of the Bear"}
-{"id":10081,"name":"Lord's Girdle of Stamina"}
-{"id":10082,"name":"Lord's Boots of the Boar"}
-{"id":10083,"name":"Lord's Crown of Strength"}
-{"id":10084,"name":"Lord's Legguards of the Whale"}
-{"id":10085,"name":"Lord's Pauldrons of the Monkey"}
-{"id":10086,"name":"Gothic Plate Armor of the Hierophant"}
-{"id":10087,"name":"Gothic Plate Gauntlets of the Hierophant"}
-{"id":10088,"name":"Gothic Plate Girdle of the Falcon"}
-{"id":10089,"name":"Gothic Sabatons of the Owl"}
-{"id":10090,"name":"Gothic Plate Helmet of Magic"}
-{"id":10091,"name":"Gothic Plate Leggings of the Knight"}
-{"id":10092,"name":"Gothic Plate Spaulders of the Bear"}
-{"id":10093,"name":"Revenant Deflector of the Monkey"}
-{"id":10094,"name":"Gothic Plate Vambraces of Agility"}
-{"id":10095,"name":"Councillor's Boots of Frozen Wrath"}
-{"id":10096,"name":"Councillor's Cuffs of the Whale"}
-{"id":10097,"name":"Councillor's Circlet of the Whale"}
-{"id":10098,"name":"Councillor's Cloak of the Monkey"}
-{"id":10099,"name":"Councillor's Gloves of the Eagle"}
-{"id":10100,"name":"Councillor's Shoulders of Spirit"}
-{"id":10101,"name":"Councillor's Pants of the Elder"}
-{"id":10102,"name":"Councillor's Robes of the Whale"}
-{"id":10103,"name":"Councillor's Sash of the Eagle"}
-{"id":10104,"name":"Councillor's Tunic of the Whale"}
-{"id":10105,"name":"Wanderer's Armor of the Boar"}
-{"id":10106,"name":"Wanderer's Boots of the Hierophant"}
-{"id":10107,"name":"Wanderer's Bracers of Arcane Wrath"}
-{"id":10108,"name":"Wanderer's Cloak of the Sorcerer"}
-{"id":10109,"name":"Wanderer's Belt of the Bandit"}
-{"id":10110,"name":"Wanderer's Gloves of the Monkey"}
-{"id":10111,"name":"Wanderer's Hat of Power"}
-{"id":10112,"name":"Wanderer's Leggings of Intellect"}
-{"id":10113,"name":"Wanderer's Shoulders of the Tiger"}
-{"id":10118,"name":"Ornate Breastplate of the Monkey"}
-{"id":10119,"name":"Ornate Greaves of the Boar"}
-{"id":10120,"name":"Ornate Cloak of the Hierophant"}
-{"id":10121,"name":"Ornate Gauntlets of the Boar"}
-{"id":10122,"name":"Ornate Girdle of Healing"}
-{"id":10123,"name":"Ornate Circlet of the Sorcerer"}
-{"id":10124,"name":"Ornate Legguards of the Sorcerer"}
-{"id":10125,"name":"Ornate Pauldrons of the Tiger"}
-{"id":10126,"name":"Ornate Bracers of the Bandit"}
-{"id":10127,"name":"Revenant Bracers of Frost Protection"}
-{"id":10128,"name":"Revenant Chestplate of Agility"}
-{"id":10129,"name":"Revenant Gauntlets of the Beast"}
-{"id":10130,"name":"Revenant Girdle of Arcane Protection"}
-{"id":10131,"name":"Revenant Boots of Stamina"}
-{"id":10132,"name":"Revenant Helmet of Spirit"}
-{"id":10133,"name":"Revenant Leggings of the Owl"}
-{"id":10134,"name":"Revenant Shoulders of Intellect"}
-{"id":10135,"name":"High Councillor's Tunic of Spirit"}
-{"id":10136,"name":"High Councillor's Bracers of the Channeler"}
-{"id":10137,"name":"High Councillor's Boots of Frozen Wrath"}
-{"id":10138,"name":"High Councillor's Cloak of the Falcon"}
-{"id":10139,"name":"High Councillor's Circlet of the Eagle"}
-{"id":10140,"name":"High Councillor's Gloves of the Channeler"}
-{"id":10141,"name":"High Councillor's Pants of the Sorcerer"}
-{"id":10142,"name":"High Councillor's Mantle of Intellect"}
+{"id":10057,"name":"Duskwoven Tunic"}
+{"id":10058,"name":"Duskwoven Sandals"}
+{"id":10059,"name":"Duskwoven Bracers"}
+{"id":10060,"name":"Duskwoven Cape"}
+{"id":10061,"name":"Duskwoven Turban"}
+{"id":10062,"name":"Duskwoven Gloves"}
+{"id":10063,"name":"Duskwoven Amice"}
+{"id":10064,"name":"Duskwoven Pants"}
+{"id":10065,"name":"Duskwoven Robe"}
+{"id":10066,"name":"Duskwoven Sash"}
+{"id":10067,"name":"Righteous Waistguard"}
+{"id":10068,"name":"Righteous Boots"}
+{"id":10069,"name":"Righteous Bracers"}
+{"id":10070,"name":"Righteous Armor"}
+{"id":10071,"name":"Righteous Cloak"}
+{"id":10072,"name":"Righteous Gloves"}
+{"id":10073,"name":"Righteous Helmet"}
+{"id":10074,"name":"Righteous Leggings"}
+{"id":10075,"name":"Righteous Spaulders"}
+{"id":10076,"name":"Lord's Armguards"}
+{"id":10077,"name":"Lord's Breastplate"}
+{"id":10078,"name":"Lord's Crest"}
+{"id":10079,"name":"Lord's Cape"}
+{"id":10080,"name":"Lord's Gauntlets"}
+{"id":10081,"name":"Lord's Girdle"}
+{"id":10082,"name":"Lord's Boots"}
+{"id":10083,"name":"Lord's Crown"}
+{"id":10084,"name":"Lord's Legguards"}
+{"id":10085,"name":"Lord's Pauldrons"}
+{"id":10086,"name":"Gothic Plate Armor"}
+{"id":10087,"name":"Gothic Plate Gauntlets"}
+{"id":10088,"name":"Gothic Plate Girdle"}
+{"id":10089,"name":"Gothic Sabatons"}
+{"id":10090,"name":"Gothic Plate Helmet"}
+{"id":10091,"name":"Gothic Plate Leggings"}
+{"id":10092,"name":"Gothic Plate Spaulders"}
+{"id":10093,"name":"Revenant Deflector"}
+{"id":10094,"name":"Gothic Plate Vambraces"}
+{"id":10095,"name":"Councillor's Boots"}
+{"id":10096,"name":"Councillor's Cuffs"}
+{"id":10097,"name":"Councillor's Circlet"}
+{"id":10098,"name":"Councillor's Cloak"}
+{"id":10099,"name":"Councillor's Gloves"}
+{"id":10100,"name":"Councillor's Shoulders"}
+{"id":10101,"name":"Councillor's Pants"}
+{"id":10102,"name":"Councillor's Robes"}
+{"id":10103,"name":"Councillor's Sash"}
+{"id":10104,"name":"Councillor's Tunic"}
+{"id":10105,"name":"Wanderer's Armor"}
+{"id":10106,"name":"Wanderer's Boots"}
+{"id":10107,"name":"Wanderer's Bracers"}
+{"id":10108,"name":"Wanderer's Cloak"}
+{"id":10109,"name":"Wanderer's Belt"}
+{"id":10110,"name":"Wanderer's Gloves"}
+{"id":10111,"name":"Wanderer's Hat"}
+{"id":10112,"name":"Wanderer's Leggings"}
+{"id":10113,"name":"Wanderer's Shoulders"}
+{"id":10118,"name":"Ornate Breastplate"}
+{"id":10119,"name":"Ornate Greaves"}
+{"id":10120,"name":"Ornate Cloak"}
+{"id":10121,"name":"Ornate Gauntlets"}
+{"id":10122,"name":"Ornate Girdle"}
+{"id":10123,"name":"Ornate Circlet"}
+{"id":10124,"name":"Ornate Legguards"}
+{"id":10125,"name":"Ornate Pauldrons"}
+{"id":10126,"name":"Ornate Bracers"}
+{"id":10127,"name":"Revenant Bracers"}
+{"id":10128,"name":"Revenant Chestplate"}
+{"id":10129,"name":"Revenant Gauntlets"}
+{"id":10130,"name":"Revenant Girdle"}
+{"id":10131,"name":"Revenant Boots"}
+{"id":10132,"name":"Revenant Helmet"}
+{"id":10133,"name":"Revenant Leggings"}
+{"id":10134,"name":"Revenant Shoulders"}
+{"id":10135,"name":"High Councillor's Tunic"}
+{"id":10136,"name":"High Councillor's Bracers"}
+{"id":10137,"name":"High Councillor's Boots"}
+{"id":10138,"name":"High Councillor's Cloak"}
+{"id":10139,"name":"High Councillor's Circlet"}
+{"id":10140,"name":"High Councillor's Gloves"}
+{"id":10141,"name":"High Councillor's Pants"}
+{"id":10142,"name":"High Councillor's Mantle"}
 {"id":10143,"name":"High Councillor's Robe"}
-{"id":10144,"name":"High Councillor's Sash of Intellect"}
-{"id":10145,"name":"Mighty Girdle of the Bear"}
-{"id":10146,"name":"Mighty Boots of the Owl"}
-{"id":10147,"name":"Mighty Armsplints of Spirit"}
-{"id":10148,"name":"Mighty Cloak of the Tiger"}
-{"id":10149,"name":"Mighty Gauntlets of the Eagle"}
-{"id":10150,"name":"Mighty Helmet of Intellect"}
-{"id":10151,"name":"Mighty Tunic of the Beast"}
-{"id":10152,"name":"Mighty Leggings of Agility"}
-{"id":10153,"name":"Mighty Spaulders of Intellect"}
-{"id":10154,"name":"Mercurial Girdle of the Channeler"}
-{"id":10155,"name":"Mercurial Greaves of the Hierophant"}
-{"id":10156,"name":"Mercurial Bracers of Fire Protection"}
-{"id":10157,"name":"Mercurial Breastplate of the Whale"}
-{"id":10158,"name":"Mercurial Guard of the Monkey"}
-{"id":10159,"name":"Mercurial Cloak of the Defender"}
-{"id":10160,"name":"Mercurial Circlet of the Elder"}
-{"id":10161,"name":"Mercurial Gauntlets of the Boar"}
-{"id":10162,"name":"Mercurial Legguards of the Wolf"}
-{"id":10163,"name":"Mercurial Pauldrons of the Gorilla"}
-{"id":10164,"name":"Templar Chestplate of Stamina"}
-{"id":10165,"name":"Templar Gauntlets of the Knight"}
-{"id":10166,"name":"Templar Girdle of Magic"}
-{"id":10167,"name":"Templar Boots of the Knight"}
-{"id":10168,"name":"Templar Crown of the Champion"}
-{"id":10169,"name":"Templar Legplates of Power"}
-{"id":10170,"name":"Templar Pauldrons of the Boar"}
-{"id":10171,"name":"Templar Bracers of the Champion"}
-{"id":10172,"name":"Mystical Mantle of the Prophet"}
-{"id":10173,"name":"Mystical Bracers of Spirit"}
-{"id":10174,"name":"Mystical Cape of Intellect"}
-{"id":10175,"name":"Mystical Headwrap of the Owl"}
-{"id":10176,"name":"Mystical Gloves of Arcane Protection"}
-{"id":10177,"name":"Mystical Leggings of Frost Protection"}
-{"id":10178,"name":"Mystical Robe of the Eagle"}
-{"id":10179,"name":"Mystical Boots of Stamina"}
-{"id":10180,"name":"Mystical Belt of the Owl"}
-{"id":10181,"name":"Mystical Armor of Stamina"}
-{"id":10182,"name":"Swashbuckler's Breastplate of the Gorilla"}
-{"id":10183,"name":"Swashbuckler's Boots of the Prophet"}
-{"id":10184,"name":"Swashbuckler's Bracers of Healing"}
-{"id":10185,"name":"Swashbuckler's Cape of Power"}
-{"id":10186,"name":"Swashbuckler's Gloves of Power"}
-{"id":10187,"name":"Swashbuckler's Eyepatch of the Elder"}
-{"id":10188,"name":"Swashbuckler's Leggings of the Gorilla"}
-{"id":10189,"name":"Swashbuckler's Shoulderpads of the Eagle"}
-{"id":10190,"name":"Swashbuckler's Belt of the Tiger"}
-{"id":10191,"name":"Crusader's Armguards of Arcane Protection"}
-{"id":10192,"name":"Crusader's Boots of Nature's Wrath"}
-{"id":10193,"name":"Crusader's Armor of the Bandit"}
-{"id":10194,"name":"Crusader's Cloak of the Gorilla"}
-{"id":10195,"name":"Crusader's Shield of the Eagle"}
-{"id":10196,"name":"Crusader's Gauntlets of the Bandit"}
-{"id":10197,"name":"Crusader's Belt of the Bandit"}
-{"id":10198,"name":"Crusader's Helm of Strength"}
-{"id":10199,"name":"Crusader's Leggings of Intellect"}
-{"id":10200,"name":"Crusader's Pauldrons of the Bandit"}
-{"id":10201,"name":"Overlord's Greaves of the Beast"}
-{"id":10202,"name":"Overlord's Vambraces of the Wolf"}
-{"id":10203,"name":"Overlord's Chestplate of the Hierophant"}
-{"id":10204,"name":"Heavy Lamellar Shield of Intellect"}
-{"id":10205,"name":"Overlord's Gauntlets of the Wolf"}
-{"id":10206,"name":"Overlord's Girdle of the Knight"}
-{"id":10207,"name":"Overlord's Crown of the Beast"}
-{"id":10208,"name":"Overlord's Legplates of Arcane Protection"}
-{"id":10209,"name":"Overlord's Spaulders of the Defender"}
-{"id":10210,"name":"Elegant Mantle of Spirit"}
-{"id":10211,"name":"Elegant Boots of Shadow Wrath"}
-{"id":10212,"name":"Elegant Cloak of the Champion"}
-{"id":10213,"name":"Elegant Bracers of the Channeler"}
-{"id":10214,"name":"Elegant Gloves of the Sorcerer"}
-{"id":10215,"name":"Elegant Robes of Fiery Wrath"}
-{"id":10216,"name":"Elegant Belt of Intellect"}
-{"id":10217,"name":"Elegant Leggings of Arcane Wrath"}
-{"id":10218,"name":"Elegant Tunic of the Sorcerer"}
-{"id":10219,"name":"Elegant Circlet of the Elder"}
-{"id":10220,"name":"Nightshade Tunic of the Sorcerer"}
-{"id":10221,"name":"Nightshade Girdle of Arcane Protection"}
-{"id":10222,"name":"Nightshade Boots of the Bear"}
-{"id":10223,"name":"Nightshade Armguards of the Owl"}
-{"id":10224,"name":"Nightshade Cloak of Shadow Wrath"}
-{"id":10225,"name":"Nightshade Gloves of the Beast"}
-{"id":10226,"name":"Nightshade Helmet of Defense"}
-{"id":10227,"name":"Nightshade Leggings of Fire Protection"}
-{"id":10228,"name":"Nightshade Spaulders of the Champion"}
-{"id":10229,"name":"Engraved Bracers of Power"}
-{"id":10230,"name":"Engraved Breastplate of the Boar"}
-{"id":10231,"name":"Engraved Cape of the Bear"}
-{"id":10232,"name":"Engraved Gauntlets of Intellect"}
-{"id":10233,"name":"Engraved Girdle of Strength"}
-{"id":10234,"name":"Engraved Boots of Shadow Protection"}
-{"id":10235,"name":"Engraved Helm of the Whale"}
-{"id":10236,"name":"Engraved Leggings of the Bandit"}
-{"id":10237,"name":"Engraved Pauldrons of the Channeler"}
-{"id":10238,"name":"Heavy Lamellar Boots of the Champion"}
-{"id":10239,"name":"Heavy Lamellar Vambraces of the Eagle"}
-{"id":10240,"name":"Heavy Lamellar Chestpiece of the Knight"}
-{"id":10241,"name":"Heavy Lamellar Helm of Defense"}
-{"id":10242,"name":"Heavy Lamellar Gauntlets of Stamina"}
-{"id":10243,"name":"Heavy Lamellar Girdle of Strength"}
-{"id":10244,"name":"Heavy Lamellar Leggings of Arcane Protection"}
-{"id":10245,"name":"Heavy Lamellar Pauldrons of the Falcon"}
-{"id":10246,"name":"Master's Vest of the Sorcerer"}
-{"id":10247,"name":"Master's Boots of the Channeler"}
-{"id":10248,"name":"Master's Bracers of Arcane Protection"}
+{"id":10144,"name":"High Councillor's Sash"}
+{"id":10145,"name":"Mighty Girdle"}
+{"id":10146,"name":"Mighty Boots"}
+{"id":10147,"name":"Mighty Armsplints"}
+{"id":10148,"name":"Mighty Cloak"}
+{"id":10149,"name":"Mighty Gauntlets"}
+{"id":10150,"name":"Mighty Helmet"}
+{"id":10151,"name":"Mighty Tunic"}
+{"id":10152,"name":"Mighty Leggings"}
+{"id":10153,"name":"Mighty Spaulders"}
+{"id":10154,"name":"Mercurial Girdle"}
+{"id":10155,"name":"Mercurial Greaves"}
+{"id":10156,"name":"Mercurial Bracers"}
+{"id":10157,"name":"Mercurial Breastplate"}
+{"id":10158,"name":"Mercurial Guard"}
+{"id":10159,"name":"Mercurial Cloak"}
+{"id":10160,"name":"Mercurial Circlet"}
+{"id":10161,"name":"Mercurial Gauntlets"}
+{"id":10162,"name":"Mercurial Legguards"}
+{"id":10163,"name":"Mercurial Pauldrons"}
+{"id":10164,"name":"Templar Chestplate"}
+{"id":10165,"name":"Templar Gauntlets"}
+{"id":10166,"name":"Templar Girdle"}
+{"id":10167,"name":"Templar Boots"}
+{"id":10168,"name":"Templar Crown"}
+{"id":10169,"name":"Templar Legplates"}
+{"id":10170,"name":"Templar Pauldrons"}
+{"id":10171,"name":"Templar Bracers"}
+{"id":10172,"name":"Mystical Mantle"}
+{"id":10173,"name":"Mystical Bracers"}
+{"id":10174,"name":"Mystical Cape"}
+{"id":10175,"name":"Mystical Headwrap"}
+{"id":10176,"name":"Mystical Gloves"}
+{"id":10177,"name":"Mystical Leggings"}
+{"id":10178,"name":"Mystical Robe"}
+{"id":10179,"name":"Mystical Boots"}
+{"id":10180,"name":"Mystical Belt"}
+{"id":10181,"name":"Mystical Armor"}
+{"id":10182,"name":"Swashbuckler's Breastplate"}
+{"id":10183,"name":"Swashbuckler's Boots"}
+{"id":10184,"name":"Swashbuckler's Bracers"}
+{"id":10185,"name":"Swashbuckler's Cape"}
+{"id":10186,"name":"Swashbuckler's Gloves"}
+{"id":10187,"name":"Swashbuckler's Eyepatch"}
+{"id":10188,"name":"Swashbuckler's Leggings"}
+{"id":10189,"name":"Swashbuckler's Shoulderpads"}
+{"id":10190,"name":"Swashbuckler's Belt"}
+{"id":10191,"name":"Crusader's Armguards"}
+{"id":10192,"name":"Crusader's Boots"}
+{"id":10193,"name":"Crusader's Armor"}
+{"id":10194,"name":"Crusader's Cloak"}
+{"id":10195,"name":"Crusader's Shield"}
+{"id":10196,"name":"Crusader's Gauntlets"}
+{"id":10197,"name":"Crusader's Belt"}
+{"id":10198,"name":"Crusader's Helm"}
+{"id":10199,"name":"Crusader's Leggings"}
+{"id":10200,"name":"Crusader's Pauldrons"}
+{"id":10201,"name":"Overlord's Greaves"}
+{"id":10202,"name":"Overlord's Vambraces"}
+{"id":10203,"name":"Overlord's Chestplate"}
+{"id":10204,"name":"Heavy Lamellar Shield"}
+{"id":10205,"name":"Overlord's Gauntlets"}
+{"id":10206,"name":"Overlord's Girdle"}
+{"id":10207,"name":"Overlord's Crown"}
+{"id":10208,"name":"Overlord's Legplates"}
+{"id":10209,"name":"Overlord's Spaulders"}
+{"id":10210,"name":"Elegant Mantle"}
+{"id":10211,"name":"Elegant Boots"}
+{"id":10212,"name":"Elegant Cloak"}
+{"id":10213,"name":"Elegant Bracers"}
+{"id":10214,"name":"Elegant Gloves"}
+{"id":10215,"name":"Elegant Robes"}
+{"id":10216,"name":"Elegant Belt"}
+{"id":10217,"name":"Elegant Leggings"}
+{"id":10218,"name":"Elegant Tunic"}
+{"id":10219,"name":"Elegant Circlet"}
+{"id":10220,"name":"Nightshade Tunic"}
+{"id":10221,"name":"Nightshade Girdle"}
+{"id":10222,"name":"Nightshade Boots"}
+{"id":10223,"name":"Nightshade Armguards"}
+{"id":10224,"name":"Nightshade Cloak"}
+{"id":10225,"name":"Nightshade Gloves"}
+{"id":10226,"name":"Nightshade Helmet"}
+{"id":10227,"name":"Nightshade Leggings"}
+{"id":10228,"name":"Nightshade Spaulders"}
+{"id":10229,"name":"Engraved Bracers"}
+{"id":10230,"name":"Engraved Breastplate"}
+{"id":10231,"name":"Engraved Cape"}
+{"id":10232,"name":"Engraved Gauntlets"}
+{"id":10233,"name":"Engraved Girdle"}
+{"id":10234,"name":"Engraved Boots"}
+{"id":10235,"name":"Engraved Helm"}
+{"id":10236,"name":"Engraved Leggings"}
+{"id":10237,"name":"Engraved Pauldrons"}
+{"id":10238,"name":"Heavy Lamellar Boots"}
+{"id":10239,"name":"Heavy Lamellar Vambraces"}
+{"id":10240,"name":"Heavy Lamellar Chestpiece"}
+{"id":10241,"name":"Heavy Lamellar Helm"}
+{"id":10242,"name":"Heavy Lamellar Gauntlets"}
+{"id":10243,"name":"Heavy Lamellar Girdle"}
+{"id":10244,"name":"Heavy Lamellar Leggings"}
+{"id":10245,"name":"Heavy Lamellar Pauldrons"}
+{"id":10246,"name":"Master's Vest"}
+{"id":10247,"name":"Master's Boots"}
+{"id":10248,"name":"Master's Bracers"}
 {"id":10249,"name":"Master's Cloak"}
-{"id":10250,"name":"Master's Hat of Nature Protection"}
-{"id":10251,"name":"Master's Gloves of the Sorcerer"}
-{"id":10252,"name":"Master's Leggings of the Whale"}
-{"id":10253,"name":"Master's Mantle of the Eagle"}
-{"id":10254,"name":"Master's Robe of Spirit"}
-{"id":10255,"name":"Master's Belt of the Eagle"}
-{"id":10256,"name":"Adventurer's Bracers of the Champion"}
-{"id":10257,"name":"Adventurer's Boots of Intellect"}
-{"id":10258,"name":"Adventurer's Cape of the Tiger"}
-{"id":10259,"name":"Adventurer's Belt of Nature Protection"}
-{"id":10260,"name":"Adventurer's Gloves of the Falcon"}
-{"id":10261,"name":"Adventurer's Bandana of the Tiger"}
-{"id":10262,"name":"Adventurer's Legguards of the Eagle"}
-{"id":10263,"name":"Adventurer's Shoulders of Arcane Protection"}
+{"id":10250,"name":"Master's Hat"}
+{"id":10251,"name":"Master's Gloves"}
+{"id":10252,"name":"Master's Leggings"}
+{"id":10253,"name":"Master's Mantle"}
+{"id":10254,"name":"Master's Robe"}
+{"id":10255,"name":"Master's Belt"}
+{"id":10256,"name":"Adventurer's Bracers"}
+{"id":10257,"name":"Adventurer's Boots"}
+{"id":10258,"name":"Adventurer's Cape"}
+{"id":10259,"name":"Adventurer's Belt"}
+{"id":10260,"name":"Adventurer's Gloves"}
+{"id":10261,"name":"Adventurer's Bandana"}
+{"id":10262,"name":"Adventurer's Legguards"}
+{"id":10263,"name":"Adventurer's Shoulders"}
 {"id":10264,"name":"Adventurer's Tunic"}
-{"id":10265,"name":"Masterwork Bracers of Strength"}
-{"id":10266,"name":"Masterwork Breastplate of the Boar"}
-{"id":10267,"name":"Masterwork Cape of the Bandit"}
-{"id":10268,"name":"Masterwork Gauntlets of the Bear"}
-{"id":10269,"name":"Masterwork Girdle of Strength"}
-{"id":10270,"name":"Masterwork Boots of Shadow Protection"}
-{"id":10271,"name":"Masterwork Shield of Nature Protection"}
-{"id":10272,"name":"Masterwork Circlet of the Elder"}
-{"id":10273,"name":"Masterwork Legplates of Stamina"}
-{"id":10274,"name":"Masterwork Pauldrons of the Whale"}
-{"id":10275,"name":"Emerald Breastplate of Intellect"}
-{"id":10276,"name":"Emerald Sabatons of the Defender"}
-{"id":10277,"name":"Emerald Gauntlets of the Owl"}
-{"id":10278,"name":"Emerald Girdle of the Beast"}
-{"id":10279,"name":"Emerald Helm of Agility"}
-{"id":10280,"name":"Emerald Legplates of the Prophet"}
-{"id":10281,"name":"Emerald Pauldrons of Agility"}
-{"id":10282,"name":"Emerald Vambraces of Agility"}
+{"id":10265,"name":"Masterwork Bracers"}
+{"id":10266,"name":"Masterwork Breastplate"}
+{"id":10267,"name":"Masterwork Cape"}
+{"id":10268,"name":"Masterwork Gauntlets"}
+{"id":10269,"name":"Masterwork Girdle"}
+{"id":10270,"name":"Masterwork Boots"}
+{"id":10271,"name":"Masterwork Shield"}
+{"id":10272,"name":"Masterwork Circlet"}
+{"id":10273,"name":"Masterwork Legplates"}
+{"id":10274,"name":"Masterwork Pauldrons"}
+{"id":10275,"name":"Emerald Breastplate"}
+{"id":10276,"name":"Emerald Sabatons"}
+{"id":10277,"name":"Emerald Gauntlets"}
+{"id":10278,"name":"Emerald Girdle"}
+{"id":10279,"name":"Emerald Helm"}
+{"id":10280,"name":"Emerald Legplates"}
+{"id":10281,"name":"Emerald Pauldrons"}
+{"id":10282,"name":"Emerald Vambraces"}
 {"id":10283,"name":"Wolf Heart Samples","quest_item":true}
 {"id":10284,"name":"Simple Flour"}
 {"id":10285,"name":"Shadow Silk"}
 {"id":10286,"name":"Heart of the Wild"}
-{"id":10287,"name":"Greenweave Mantle of the Owl"}
-{"id":10288,"name":"Sage's Circlet of the Whale"}
-{"id":10289,"name":"Durable Hat of the Owl"}
+{"id":10287,"name":"Greenweave Mantle"}
+{"id":10288,"name":"Sage's Circlet"}
+{"id":10289,"name":"Durable Hat"}
 {"id":10290,"name":"Pink Dye"}
 {"id":10298,"name":"Gnomeregan Band"}
 {"id":10299,"name":"Gnomeregan Amulet"}
@@ -7621,12 +7621,12 @@
 {"id":10359,"name":"Everlast Boots"}
 {"id":10360,"name":"Black Kingsnake"}
 {"id":10361,"name":"Brown Snake"}
-{"id":10362,"name":"Ornate Shield of the Boar"}
-{"id":10363,"name":"Engraved Wall of the Defender"}
-{"id":10364,"name":"Templar Shield of the Gorilla"}
-{"id":10365,"name":"Emerald Shield of the Whale"}
-{"id":10366,"name":"Demon Guard of Magic"}
-{"id":10367,"name":"Hyperion Shield of the Prophet"}
+{"id":10362,"name":"Ornate Shield"}
+{"id":10363,"name":"Engraved Wall"}
+{"id":10364,"name":"Templar Shield"}
+{"id":10365,"name":"Emerald Shield"}
+{"id":10366,"name":"Demon Guard"}
+{"id":10367,"name":"Hyperion Shield"}
 {"id":10368,"name":"Imbued Plate Armor"}
 {"id":10369,"name":"Imbued Plate Gauntlets"}
 {"id":10370,"name":"Imbued Plate Girdle"}
@@ -7635,22 +7635,22 @@
 {"id":10373,"name":"Imbued Plate Leggings"}
 {"id":10374,"name":"Imbued Plate Pauldrons"}
 {"id":10375,"name":"Imbued Plate Vambraces"}
-{"id":10376,"name":"Commander's Boots of the Champion"}
-{"id":10377,"name":"Commander's Vambraces of the Defender"}
-{"id":10378,"name":"Commander's Armor of the Gorilla"}
-{"id":10379,"name":"Commander's Helm of the Physician"}
-{"id":10380,"name":"Commander's Gauntlets of Holy Wrath"}
-{"id":10381,"name":"Commander's Girdle of the Defender"}
-{"id":10382,"name":"Commander's Leggings of the Knight"}
-{"id":10383,"name":"Commander's Pauldrons of Holy Wrath"}
+{"id":10376,"name":"Commander's Boots"}
+{"id":10377,"name":"Commander's Vambraces"}
+{"id":10378,"name":"Commander's Armor"}
+{"id":10379,"name":"Commander's Helm"}
+{"id":10380,"name":"Commander's Gauntlets"}
+{"id":10381,"name":"Commander's Girdle"}
+{"id":10382,"name":"Commander's Leggings"}
+{"id":10383,"name":"Commander's Pauldrons"}
 {"id":10384,"name":"Hyperion Armor"}
-{"id":10385,"name":"Hyperion Greaves of Spirit"}
-{"id":10386,"name":"Hyperion Gauntlets of the Monkey"}
-{"id":10387,"name":"Hyperion Girdle of the Knight"}
-{"id":10388,"name":"Hyperion Helm of the Wolf"}
-{"id":10389,"name":"Hyperion Legplates of the Defender"}
-{"id":10390,"name":"Hyperion Pauldrons of the Gorilla"}
-{"id":10391,"name":"Hyperion Vambraces of the Gorilla"}
+{"id":10385,"name":"Hyperion Greaves"}
+{"id":10386,"name":"Hyperion Gauntlets"}
+{"id":10387,"name":"Hyperion Girdle"}
+{"id":10388,"name":"Hyperion Helm"}
+{"id":10389,"name":"Hyperion Legplates"}
+{"id":10390,"name":"Hyperion Pauldrons"}
+{"id":10391,"name":"Hyperion Vambraces"}
 {"id":10392,"name":"Crimson Snake"}
 {"id":10393,"name":"Cockroach"}
 {"id":10394,"name":"Prairie Dog Whistle"}
@@ -7660,12 +7660,12 @@
 {"id":10401,"name":"Blackened Defias Gloves"}
 {"id":10402,"name":"Blackened Defias Boots"}
 {"id":10403,"name":"Blackened Defias Belt"}
-{"id":10404,"name":"Durable Belt of Stamina"}
+{"id":10404,"name":"Durable Belt"}
 {"id":10405,"name":"Bandit Shoulders"}
-{"id":10406,"name":"Scaled Leather Headband of the Wolf"}
+{"id":10406,"name":"Scaled Leather Headband"}
 {"id":10407,"name":"Raider's Shoulderpads"}
-{"id":10408,"name":"Banded Helm of the Owl"}
-{"id":10409,"name":"Banded Boots of the Beast"}
+{"id":10408,"name":"Banded Helm"}
+{"id":10409,"name":"Banded Boots"}
 {"id":10410,"name":"Leggings of the Fang"}
 {"id":10411,"name":"Footpads of the Fang"}
 {"id":10412,"name":"Belt of the Fang"}
@@ -7937,30 +7937,30 @@
 {"id":10774,"name":"Fleshhide Shoulders"}
 {"id":10775,"name":"Carapace of Tuten'kash"}
 {"id":10776,"name":"Silky Spider Cape"}
-{"id":10777,"name":"Arachnid Gloves of the Boar"}
+{"id":10777,"name":"Arachnid Gloves"}
 {"id":10778,"name":"Necklace of Sanctuary"}
 {"id":10779,"name":"Demon's Blood"}
 {"id":10780,"name":"Mark of Hakkar"}
 {"id":10781,"name":"Hakkari Breastplate"}
 {"id":10782,"name":"Hakkari Shroud"}
-{"id":10783,"name":"Atal'ai Spaulders of the Bandit"}
-{"id":10784,"name":"Atal'ai Breastplate of Intellect"}
-{"id":10785,"name":"Atal'ai Leggings of the Whale"}
-{"id":10786,"name":"Atal'ai Boots of the Gorilla"}
-{"id":10787,"name":"Atal'ai Gloves of Intellect"}
-{"id":10788,"name":"Atal'ai Girdle of Agility"}
+{"id":10783,"name":"Atal'ai Spaulders"}
+{"id":10784,"name":"Atal'ai Breastplate"}
+{"id":10785,"name":"Atal'ai Leggings"}
+{"id":10786,"name":"Atal'ai Boots"}
+{"id":10787,"name":"Atal'ai Gloves"}
+{"id":10788,"name":"Atal'ai Girdle"}
 {"id":10789,"name":"Manual of Engineering Disciplines","quest_item":true}
 {"id":10790,"name":"Gnome Engineer Membership Card","quest_item":true}
 {"id":10791,"name":"Goblin Engineer Membership Card","quest_item":true}
 {"id":10792,"name":"Nixx's Pledge of Secrecy","quest_item":true}
 {"id":10793,"name":"Overspark's Pledge of Secrecy","quest_item":true}
 {"id":10794,"name":"Oglethorpe's Pledge of Secrecy","quest_item":true}
-{"id":10795,"name":"Drakeclaw Band of Strength"}
-{"id":10796,"name":"Drakestone of the Hierophant"}
+{"id":10795,"name":"Drakeclaw Band"}
+{"id":10796,"name":"Drakestone"}
 {"id":10797,"name":"Firebreather"}
 {"id":10798,"name":"Atal'alarion's Tusk Ring"}
 {"id":10799,"name":"Headspike"}
-{"id":10800,"name":"Darkwater Bracers of Healing"}
+{"id":10800,"name":"Darkwater Bracers"}
 {"id":10801,"name":"Slitherscale Boots"}
 {"id":10802,"name":"Wingveil Cloak"}
 {"id":10803,"name":"Blade of the Wretched"}
@@ -7979,7 +7979,7 @@
 {"id":10825,"name":"Monster - Sword, Red Long"}
 {"id":10826,"name":"Staff of Lore"}
 {"id":10827,"name":"Surveyor's Tunic"}
-{"id":10828,"name":"Dire Nail of the Gorilla"}
+{"id":10828,"name":"Dire Nail"}
 {"id":10829,"name":"Dragon's Eye"}
 {"id":10830,"name":"M73 Frag Grenade"}
 {"id":10831,"name":"Fel Orb","quest_item":true}
@@ -8060,7 +8060,7 @@
 {"id":11114,"name":"Dinosaur Bone","quest_item":true}
 {"id":11115,"name":"Secret Safe Key"}
 {"id":11116,"name":"A Mangled Journal"}
-{"id":11118,"name":"Archaedic Stone of Nature Protection"}
+{"id":11118,"name":"Archaedic Stone"}
 {"id":11119,"name":"Milly's Harvest","quest_item":true}
 {"id":11120,"name":"Belgrom's Hammer"}
 {"id":11121,"name":"Darkwater Talwar"}
@@ -8388,10 +8388,10 @@
 {"id":11755,"name":"Verek's Collar"}
 {"id":11762,"name":"Monster - Axe, Hatchet Gold"}
 {"id":11763,"name":"Monster - Axe, Hatchet Red"}
-{"id":11764,"name":"Cinderhide Armsplints of the Boar"}
-{"id":11765,"name":"Pyremail Wristguards of Strength"}
-{"id":11766,"name":"Flameweave Cuffs of the Sorcerer"}
-{"id":11767,"name":"Emberplate Armguards of the Hierophant"}
+{"id":11764,"name":"Cinderhide Armsplints"}
+{"id":11765,"name":"Pyremail Wristguards"}
+{"id":11766,"name":"Flameweave Cuffs"}
+{"id":11767,"name":"Emberplate Armguards"}
 {"id":11768,"name":"Incendic Bracers"}
 {"id":11782,"name":"Boreal Mantle"}
 {"id":11783,"name":"Chillsteel Girdle"}
@@ -8512,7 +8512,7 @@
 {"id":11931,"name":"Dreadforge Retaliator"}
 {"id":11932,"name":"Guiding Stave of Wisdom"}
 {"id":11933,"name":"Imperial Jewel"}
-{"id":11934,"name":"Emperor's Seal of Stamina"}
+{"id":11934,"name":"Emperor's Seal"}
 {"id":11935,"name":"Magmus Stone"}
 {"id":11936,"name":"Relic Hunter Belt"}
 {"id":11937,"name":"Fat Sack of Coins"}
@@ -8537,90 +8537,90 @@
 {"id":11962,"name":"Manacle Cuffs"}
 {"id":11963,"name":"Penance Spaulders"}
 {"id":11964,"name":"Swiftstrike Cudgel"}
-{"id":11965,"name":"Quartz Ring of Intellect"}
+{"id":11965,"name":"Quartz Ring"}
 {"id":11966,"name":"Small Sack of Coins"}
-{"id":11967,"name":"Zircon Band of the Tiger"}
-{"id":11968,"name":"Amber Hoop of the Boar"}
-{"id":11969,"name":"Jacinth Circle of the Eagle"}
-{"id":11970,"name":"Spinel Ring of the Gorilla"}
-{"id":11971,"name":"Amethyst Band of Strength"}
-{"id":11972,"name":"Carnelian Loop of the Prophet"}
-{"id":11973,"name":"Hematite Link of Regeneration"}
-{"id":11974,"name":"Aquamarine Ring of the Bandit"}
-{"id":11975,"name":"Topaz Ring of the Bear"}
-{"id":11976,"name":"Sardonyx Knuckle of Eluding"}
-{"id":11977,"name":"Serpentine Loop of the Sorcerer"}
-{"id":11978,"name":"Jasper Link of the Prophet"}
-{"id":11979,"name":"Peridot Circle of Regeneration"}
-{"id":11980,"name":"Opal Ring of Stamina"}
-{"id":11981,"name":"Lead Band of the Owl"}
-{"id":11982,"name":"Viridian Band of the Wolf"}
-{"id":11983,"name":"Chrome Ring of Concentration"}
-{"id":11984,"name":"Cobalt Ring of the Channeler"}
-{"id":11985,"name":"Cerulean Ring of Regeneration"}
-{"id":11986,"name":"Thallium Hoop of Regeneration"}
-{"id":11987,"name":"Iridium Circle of Shadow Protection"}
-{"id":11988,"name":"Tellurium Band of Strength"}
-{"id":11989,"name":"Vanadium Loop of the Bear"}
-{"id":11990,"name":"Selenium Loop of the Falcon"}
-{"id":11991,"name":"Quicksilver Ring of Fire Protection"}
-{"id":11992,"name":"Vermilion Band of the Owl"}
-{"id":11993,"name":"Clay Ring of Fire Protection"}
-{"id":11994,"name":"Coral Band of Eluding"}
-{"id":11995,"name":"Ivory Band of the Wolf"}
-{"id":11996,"name":"Basalt Ring of Agility"}
-{"id":11997,"name":"Greenstone Circle of Stamina"}
-{"id":11998,"name":"Jet Loop of the Bear"}
-{"id":11999,"name":"Lodestone Hoop of the Knight"}
+{"id":11967,"name":"Zircon Band"}
+{"id":11968,"name":"Amber Hoop"}
+{"id":11969,"name":"Jacinth Circle"}
+{"id":11970,"name":"Spinel Ring"}
+{"id":11971,"name":"Amethyst Band"}
+{"id":11972,"name":"Carnelian Loop"}
+{"id":11973,"name":"Hematite Link"}
+{"id":11974,"name":"Aquamarine Ring"}
+{"id":11975,"name":"Topaz Ring"}
+{"id":11976,"name":"Sardonyx Knuckle"}
+{"id":11977,"name":"Serpentine Loop"}
+{"id":11978,"name":"Jasper Link"}
+{"id":11979,"name":"Peridot Circle"}
+{"id":11980,"name":"Opal Ring"}
+{"id":11981,"name":"Lead Band"}
+{"id":11982,"name":"Viridian Band"}
+{"id":11983,"name":"Chrome Ring"}
+{"id":11984,"name":"Cobalt Ring"}
+{"id":11985,"name":"Cerulean Ring"}
+{"id":11986,"name":"Thallium Hoop"}
+{"id":11987,"name":"Iridium Circle"}
+{"id":11988,"name":"Tellurium Band"}
+{"id":11989,"name":"Vanadium Loop"}
+{"id":11990,"name":"Selenium Loop"}
+{"id":11991,"name":"Quicksilver Ring"}
+{"id":11992,"name":"Vermilion Band"}
+{"id":11993,"name":"Clay Ring"}
+{"id":11994,"name":"Coral Band"}
+{"id":11995,"name":"Ivory Band"}
+{"id":11996,"name":"Basalt Ring"}
+{"id":11997,"name":"Greenstone Circle"}
+{"id":11998,"name":"Jet Loop"}
+{"id":11999,"name":"Lodestone Hoop"}
 {"id":12000,"name":"Limb Cleaver"}
-{"id":12001,"name":"Onyx Ring of the Prophet"}
-{"id":12002,"name":"Marble Circle of the Gorilla"}
+{"id":12001,"name":"Onyx Ring"}
+{"id":12002,"name":"Marble Circle"}
 {"id":12003,"name":"Dark Dwarven Lager"}
-{"id":12004,"name":"Obsidian Band of the Wolf"}
-{"id":12005,"name":"Granite Ring of the Tiger"}
-{"id":12006,"name":"Meadow Ring of the Falcon"}
-{"id":12007,"name":"Prairie Ring of Eluding"}
-{"id":12008,"name":"Savannah Ring of the Bandit"}
-{"id":12009,"name":"Tundra Ring of the Bandit"}
-{"id":12010,"name":"Fen Ring of the Tiger"}
-{"id":12011,"name":"Forest Hoop of the Sorcerer"}
-{"id":12012,"name":"Marsh Ring of Strength"}
-{"id":12013,"name":"Desert Ring of Eluding"}
-{"id":12014,"name":"Arctic Ring of the Beast"}
-{"id":12015,"name":"Swamp Ring of the Channeler"}
-{"id":12016,"name":"Jungle Ring of the Bandit"}
-{"id":12017,"name":"Prismatic Band of the Gorilla"}
+{"id":12004,"name":"Obsidian Band"}
+{"id":12005,"name":"Granite Ring"}
+{"id":12006,"name":"Meadow Ring"}
+{"id":12007,"name":"Prairie Ring"}
+{"id":12008,"name":"Savannah Ring"}
+{"id":12009,"name":"Tundra Ring"}
+{"id":12010,"name":"Fen Ring"}
+{"id":12011,"name":"Forest Hoop"}
+{"id":12012,"name":"Marsh Ring"}
+{"id":12013,"name":"Desert Ring"}
+{"id":12014,"name":"Arctic Ring"}
+{"id":12015,"name":"Swamp Ring"}
+{"id":12016,"name":"Jungle Ring"}
+{"id":12017,"name":"Prismatic Band"}
 {"id":12018,"name":"Conservator Helm"}
-{"id":12019,"name":"Cerulean Talisman of Eluding"}
-{"id":12020,"name":"Thallium Choker of Spirit"}
+{"id":12019,"name":"Cerulean Talisman"}
+{"id":12020,"name":"Thallium Choker"}
 {"id":12021,"name":"Shieldplate Sabatons"}
-{"id":12022,"name":"Iridium Chain of Shadow Protection"}
-{"id":12023,"name":"Tellurium Necklace of the Elder"}
-{"id":12024,"name":"Vanadium Talisman of Stamina"}
-{"id":12025,"name":"Selenium Chain of the Hierophant"}
-{"id":12026,"name":"Quicksilver Pendant of the Tiger"}
-{"id":12027,"name":"Vermilion Necklace of the Elder"}
-{"id":12028,"name":"Basalt Necklace of Regeneration"}
-{"id":12029,"name":"Greenstone Talisman of the Boar"}
-{"id":12030,"name":"Jet Chain of Shadow Protection"}
-{"id":12031,"name":"Lodestone Necklace of Frost Protection"}
-{"id":12032,"name":"Onyx Choker of the Owl"}
+{"id":12022,"name":"Iridium Chain"}
+{"id":12023,"name":"Tellurium Necklace"}
+{"id":12024,"name":"Vanadium Talisman"}
+{"id":12025,"name":"Selenium Chain"}
+{"id":12026,"name":"Quicksilver Pendant"}
+{"id":12027,"name":"Vermilion Necklace"}
+{"id":12028,"name":"Basalt Necklace"}
+{"id":12029,"name":"Greenstone Talisman"}
+{"id":12030,"name":"Jet Chain"}
+{"id":12031,"name":"Lodestone Necklace"}
+{"id":12032,"name":"Onyx Choker"}
 {"id":12033,"name":"Thaurissan Family Jewels"}
-{"id":12034,"name":"Marble Necklace of the Prophet"}
-{"id":12035,"name":"Obsidian Pendant of Stamina"}
-{"id":12036,"name":"Granite Necklace of the Elder"}
+{"id":12034,"name":"Marble Necklace"}
+{"id":12035,"name":"Obsidian Pendant"}
+{"id":12036,"name":"Granite Necklace"}
 {"id":12037,"name":"Mystery Meat"}
 {"id":12038,"name":"Lagrave's Seal"}
-{"id":12039,"name":"Tundra Necklace of Eluding"}
-{"id":12040,"name":"Forest Pendant of the Prophet"}
+{"id":12039,"name":"Tundra Necklace"}
+{"id":12040,"name":"Forest Pendant"}
 {"id":12041,"name":"Windshear Leggings"}
-{"id":12042,"name":"Marsh Chain of Intellect"}
-{"id":12043,"name":"Desert Choker of Stamina"}
-{"id":12044,"name":"Arctic Pendant of Spirit"}
-{"id":12045,"name":"Swamp Pendant of the Knight"}
-{"id":12046,"name":"Jungle Necklace of the Bandit"}
-{"id":12047,"name":"Spectral Necklace of Shadow Protection"}
-{"id":12048,"name":"Prismatic Pendant of the Owl"}
+{"id":12042,"name":"Marsh Chain"}
+{"id":12043,"name":"Desert Choker"}
+{"id":12044,"name":"Arctic Pendant"}
+{"id":12045,"name":"Swamp Pendant"}
+{"id":12046,"name":"Jungle Necklace"}
+{"id":12047,"name":"Spectral Necklace"}
+{"id":12048,"name":"Prismatic Pendant"}
 {"id":12049,"name":"Splintsteel Armor"}
 {"id":12050,"name":"Hazecover Boots"}
 {"id":12051,"name":"Brazen Gauntlets"}
@@ -8883,7 +8883,7 @@
 {"id":12523,"name":"Monster - Gun, Silver Musket"}
 {"id":12524,"name":"Blue-feathered Amulet","quest_item":true}
 {"id":12525,"name":"Jaron's Supplies","quest_item":true}
-{"id":12527,"name":"Ribsplitter of the Wolf"}
+{"id":12527,"name":"Ribsplitter"}
 {"id":12528,"name":"The Judge's Gavel"}
 {"id":12529,"name":"Smolderweb Carrier"}
 {"id":12530,"name":"Spire Spider Egg","quest_item":true}
@@ -9199,7 +9199,7 @@
 {"id":12923,"name":"Awbee's Scale","quest_item":true}
 {"id":12924,"name":"Ritual Candle"}
 {"id":12925,"name":"Arikara Serpent Skin","quest_item":true}
-{"id":12926,"name":"Flaming Band of Spirit"}
+{"id":12926,"name":"Flaming Band"}
 {"id":12927,"name":"Truestrike Shoulders"}
 {"id":12928,"name":"Umi's Mechanical Yeti","quest_item":true}
 {"id":12929,"name":"Emberfury Talisman"}
@@ -9225,15 +9225,15 @@
 {"id":12949,"name":"Monster - Sword2H, Red White Broad"}
 {"id":12950,"name":"Monster - Mace2H, Warhammer Ebony"}
 {"id":12951,"name":"Monster - Axe, 2H War - Red"}
-{"id":12952,"name":"Gyth's Skull of Shadow Resistance"}
-{"id":12953,"name":"Dragoneye Coif of Shadow Resistance"}
+{"id":12952,"name":"Gyth's Skull"}
+{"id":12953,"name":"Dragoneye Coif"}
 {"id":12954,"name":"Davil's Libram","quest_item":true}
 {"id":12955,"name":"Redpath's Shield","quest_item":true}
 {"id":12956,"name":"Skull of Horgus","quest_item":true}
 {"id":12957,"name":"Shattered Sword of Marduk","quest_item":true}
 {"id":12958,"name":"Recipe: Transmute Arcanite"}
 {"id":12959,"name":"Monster - Staff, Demon Skull Staff"}
-{"id":12960,"name":"Tribal War Feathers of Nature Resistance"}
+{"id":12960,"name":"Tribal War Feathers"}
 {"id":12963,"name":"Blademaster Leggings"}
 {"id":12964,"name":"Tristam Legguards"}
 {"id":12965,"name":"Spiritshroud Leggings"}
@@ -9504,7 +9504,7 @@
 {"id":13255,"name":"Trueaim Gauntlets"}
 {"id":13256,"name":"Egan's Blaster"}
 {"id":13257,"name":"Demonic Runed Spaulders"}
-{"id":13258,"name":"Slaghide Gauntlets of the Champion"}
+{"id":13258,"name":"Slaghide Gauntlets"}
 {"id":13259,"name":"Ribsteel Footguards"}
 {"id":13260,"name":"Wind Dancer Boots"}
 {"id":13261,"name":"Globe of D'sak"}
@@ -9605,8 +9605,8 @@
 {"id":13383,"name":"Woollies of the Prancing Minstrel"}
 {"id":13384,"name":"Rainbow Girdle"}
 {"id":13385,"name":"Tome of Knowledge"}
-{"id":13386,"name":"Archivist Cape of the Eagle"}
-{"id":13387,"name":"Foresight Girdle of the Gorilla"}
+{"id":13386,"name":"Archivist Cape"}
+{"id":13387,"name":"Foresight Girdle"}
 {"id":13388,"name":"The Postmaster's Tunic"}
 {"id":13389,"name":"The Postmaster's Trousers"}
 {"id":13390,"name":"The Postmaster's Band"}
@@ -9628,7 +9628,7 @@
 {"id":13406,"name":"Monster - Item, Mutton Offhand"}
 {"id":13407,"name":"Monster - Item, Mutton with Bite Offhand"}
 {"id":13408,"name":"Soul Breaker"}
-{"id":13409,"name":"Tearfall Bracers of Stamina"}
+{"id":13409,"name":"Tearfall Bracers"}
 {"id":13422,"name":"Stonescale Eel"}
 {"id":13423,"name":"Stonescale Oil"}
 {"id":13442,"name":"Mighty Rage Potion"}
@@ -10023,14 +10023,14 @@
 {"id":14087,"name":"Beaded Cuffs"}
 {"id":14088,"name":"Beaded Cloak"}
 {"id":14089,"name":"Beaded Gloves"}
-{"id":14090,"name":"Beaded Britches of Spirit"}
-{"id":14091,"name":"Beaded Robe of the Gorilla"}
+{"id":14090,"name":"Beaded Britches"}
+{"id":14091,"name":"Beaded Robe"}
 {"id":14092,"name":"Monster - Staff, Holy Staff Archbishop Benedictus"}
 {"id":14093,"name":"Beaded Cord"}
-{"id":14094,"name":"Beaded Wraps of the Whale"}
+{"id":14094,"name":"Beaded Wraps"}
 {"id":14095,"name":"Native Bands"}
-{"id":14096,"name":"Native Vest of Intellect"}
-{"id":14097,"name":"Native Pants of the Whale"}
+{"id":14096,"name":"Native Vest"}
+{"id":14097,"name":"Native Pants"}
 {"id":14098,"name":"Native Cloak"}
 {"id":14099,"name":"Native Sash"}
 {"id":14100,"name":"Brightcloth Robe"}
@@ -10042,31 +10042,31 @@
 {"id":14106,"name":"Felcloth Robe"}
 {"id":14107,"name":"Felcloth Pants"}
 {"id":14108,"name":"Felcloth Boots"}
-{"id":14109,"name":"Native Robe of Spirit"}
+{"id":14109,"name":"Native Robe"}
 {"id":14110,"name":"Native Sandals"}
 {"id":14111,"name":"Felcloth Hood"}
 {"id":14112,"name":"Felcloth Shoulders"}
-{"id":14113,"name":"Aboriginal Sash of the Whale"}
-{"id":14114,"name":"Aboriginal Footwraps of Stamina"}
+{"id":14113,"name":"Aboriginal Sash"}
+{"id":14114,"name":"Aboriginal Footwraps"}
 {"id":14115,"name":"Aboriginal Bands"}
 {"id":14116,"name":"Aboriginal Cape"}
-{"id":14117,"name":"Aboriginal Gloves of Fire Protection"}
+{"id":14117,"name":"Aboriginal Gloves"}
 {"id":14118,"name":"Monster - Bow, C02/B02 Black"}
-{"id":14119,"name":"Aboriginal Loincloth of Spirit"}
-{"id":14120,"name":"Aboriginal Robe of the Eagle"}
-{"id":14121,"name":"Aboriginal Vest of the Sorcerer"}
-{"id":14122,"name":"Ritual Bands of Stamina"}
-{"id":14123,"name":"Ritual Cape of Stamina"}
-{"id":14124,"name":"Ritual Gloves of the Whale"}
-{"id":14125,"name":"Ritual Leggings of Stamina"}
+{"id":14119,"name":"Aboriginal Loincloth"}
+{"id":14120,"name":"Aboriginal Robe"}
+{"id":14121,"name":"Aboriginal Vest"}
+{"id":14122,"name":"Ritual Bands"}
+{"id":14123,"name":"Ritual Cape"}
+{"id":14124,"name":"Ritual Gloves"}
+{"id":14125,"name":"Ritual Leggings"}
 {"id":14126,"name":"Ritual Amice"}
-{"id":14127,"name":"Ritual Shroud of the Gorilla"}
+{"id":14127,"name":"Ritual Shroud"}
 {"id":14128,"name":"Wizardweave Robe"}
-{"id":14129,"name":"Ritual Sandals of the Eagle"}
+{"id":14129,"name":"Ritual Sandals"}
 {"id":14130,"name":"Wizardweave Turban"}
-{"id":14131,"name":"Ritual Belt of Stamina"}
+{"id":14131,"name":"Ritual Belt"}
 {"id":14132,"name":"Wizardweave Leggings"}
-{"id":14133,"name":"Ritual Tunic of Spirit"}
+{"id":14133,"name":"Ritual Tunic"}
 {"id":14134,"name":"Cloak of Fire"}
 {"id":14136,"name":"Robe of Winter Night"}
 {"id":14137,"name":"Mooncloth Leggings"}
@@ -10091,185 +10091,185 @@
 {"id":14156,"name":"Bottomless Bag"}
 {"id":14157,"name":"Pagan Mantle"}
 {"id":14158,"name":"Pagan Vest"}
-{"id":14159,"name":"Pagan Shoes of the Sorcerer"}
-{"id":14160,"name":"Pagan Bands of Stamina"}
-{"id":14161,"name":"Pagan Cape of Power"}
-{"id":14162,"name":"Pagan Mitts of the Eagle"}
-{"id":14163,"name":"Pagan Wraps of the Sorcerer"}
-{"id":14164,"name":"Pagan Belt of the Eagle"}
-{"id":14165,"name":"Pagan Britches of the Sorcerer"}
-{"id":14166,"name":"Buccaneer's Bracers of Spirit"}
-{"id":14167,"name":"Buccaneer's Cape of Stamina"}
-{"id":14168,"name":"Buccaneer's Gloves of Intellect"}
+{"id":14159,"name":"Pagan Shoes"}
+{"id":14160,"name":"Pagan Bands"}
+{"id":14161,"name":"Pagan Cape"}
+{"id":14162,"name":"Pagan Mitts"}
+{"id":14163,"name":"Pagan Wraps"}
+{"id":14164,"name":"Pagan Belt"}
+{"id":14165,"name":"Pagan Britches"}
+{"id":14166,"name":"Buccaneer's Bracers"}
+{"id":14167,"name":"Buccaneer's Cape"}
+{"id":14168,"name":"Buccaneer's Gloves"}
 {"id":14169,"name":"Aboriginal Shoulder Pads"}
 {"id":14170,"name":"Buccaneer's Mantle"}
-{"id":14171,"name":"Buccaneer's Pants of Spirit"}
-{"id":14172,"name":"Buccaneer's Robes of Agility"}
-{"id":14173,"name":"Buccaneer's Cord of the Sorcerer"}
-{"id":14174,"name":"Buccaneer's Boots of Holy Wrath"}
-{"id":14175,"name":"Buccaneer's Vest of the Whale"}
-{"id":14176,"name":"Watcher's Boots of Nature Protection"}
-{"id":14177,"name":"Watcher's Cuffs of the Hierophant"}
-{"id":14178,"name":"Watcher's Cap of Stamina"}
-{"id":14179,"name":"Watcher's Cape of Magic"}
-{"id":14180,"name":"Watcher's Jerkin of Magic"}
-{"id":14181,"name":"Watcher's Handwraps of Stamina"}
-{"id":14182,"name":"Watcher's Mantle of the Owl"}
-{"id":14183,"name":"Watcher's Leggings of Spirit"}
-{"id":14184,"name":"Watcher's Robes of the Owl"}
-{"id":14185,"name":"Watcher's Cinch of Spirit"}
-{"id":14186,"name":"Raincaller Mantle of Stamina"}
-{"id":14187,"name":"Raincaller Cuffs of Stamina"}
-{"id":14188,"name":"Raincaller Cloak of the Monkey"}
-{"id":14189,"name":"Raincaller Cap of the Sorcerer"}
-{"id":14190,"name":"Raincaller Vest of the Elder"}
-{"id":14191,"name":"Raincaller Mitts of Spirit"}
-{"id":14192,"name":"Raincaller Robes of the Eagle"}
-{"id":14193,"name":"Raincaller Pants of the Eagle"}
-{"id":14194,"name":"Raincaller Cord of the Eagle"}
-{"id":14195,"name":"Raincaller Boots of the Prophet"}
-{"id":14196,"name":"Thistlefur Sandals of Stamina"}
-{"id":14197,"name":"Thistlefur Bands of the Owl"}
-{"id":14198,"name":"Thistlefur Cloak of the Hierophant"}
-{"id":14199,"name":"Thistlefur Gloves of the Channeler"}
-{"id":14200,"name":"Thistlefur Cap of the Sorcerer"}
-{"id":14201,"name":"Thistlefur Mantle of Intellect"}
-{"id":14202,"name":"Thistlefur Jerkin of the Elder"}
-{"id":14203,"name":"Thistlefur Pants of the Whale"}
-{"id":14204,"name":"Thistlefur Robe of the Owl"}
-{"id":14205,"name":"Thistlefur Belt of the Owl"}
-{"id":14206,"name":"Vital Bracelets of the Elder"}
-{"id":14207,"name":"Vital Leggings of Arcane Protection"}
-{"id":14208,"name":"Vital Headband of Magic"}
-{"id":14209,"name":"Vital Sash of the Prophet"}
-{"id":14210,"name":"Vital Cape of Agility"}
-{"id":14211,"name":"Vital Handwraps of the Elder"}
-{"id":14212,"name":"Vital Shoulders of the Prophet"}
-{"id":14213,"name":"Vital Raiment of the Hierophant"}
-{"id":14214,"name":"Vital Boots of Spirit"}
-{"id":14215,"name":"Vital Tunic of Shadow Protection"}
-{"id":14216,"name":"Geomancer's Jerkin of the Sorcerer"}
-{"id":14217,"name":"Geomancer's Cord of the Elder"}
-{"id":14218,"name":"Geomancer's Boots of the Whale"}
-{"id":14219,"name":"Geomancer's Cloak of the Bandit"}
-{"id":14220,"name":"Geomancer's Cap of the Eagle"}
-{"id":14221,"name":"Geomancer's Bracers of Stamina"}
-{"id":14222,"name":"Geomancer's Gloves of Shadow Protection"}
-{"id":14223,"name":"Geomancer's Spaulders of the Whale"}
-{"id":14224,"name":"Geomancer's Trousers of Intellect"}
-{"id":14225,"name":"Geomancer's Wraps of Nature Protection"}
-{"id":14226,"name":"Embersilk Bracelets of Nature Protection"}
+{"id":14171,"name":"Buccaneer's Pants"}
+{"id":14172,"name":"Buccaneer's Robes"}
+{"id":14173,"name":"Buccaneer's Cord"}
+{"id":14174,"name":"Buccaneer's Boots"}
+{"id":14175,"name":"Buccaneer's Vest"}
+{"id":14176,"name":"Watcher's Boots"}
+{"id":14177,"name":"Watcher's Cuffs"}
+{"id":14178,"name":"Watcher's Cap"}
+{"id":14179,"name":"Watcher's Cape"}
+{"id":14180,"name":"Watcher's Jerkin"}
+{"id":14181,"name":"Watcher's Handwraps"}
+{"id":14182,"name":"Watcher's Mantle"}
+{"id":14183,"name":"Watcher's Leggings"}
+{"id":14184,"name":"Watcher's Robes"}
+{"id":14185,"name":"Watcher's Cinch"}
+{"id":14186,"name":"Raincaller Mantle"}
+{"id":14187,"name":"Raincaller Cuffs"}
+{"id":14188,"name":"Raincaller Cloak"}
+{"id":14189,"name":"Raincaller Cap"}
+{"id":14190,"name":"Raincaller Vest"}
+{"id":14191,"name":"Raincaller Mitts"}
+{"id":14192,"name":"Raincaller Robes"}
+{"id":14193,"name":"Raincaller Pants"}
+{"id":14194,"name":"Raincaller Cord"}
+{"id":14195,"name":"Raincaller Boots"}
+{"id":14196,"name":"Thistlefur Sandals"}
+{"id":14197,"name":"Thistlefur Bands"}
+{"id":14198,"name":"Thistlefur Cloak"}
+{"id":14199,"name":"Thistlefur Gloves"}
+{"id":14200,"name":"Thistlefur Cap"}
+{"id":14201,"name":"Thistlefur Mantle"}
+{"id":14202,"name":"Thistlefur Jerkin"}
+{"id":14203,"name":"Thistlefur Pants"}
+{"id":14204,"name":"Thistlefur Robe"}
+{"id":14205,"name":"Thistlefur Belt"}
+{"id":14206,"name":"Vital Bracelets"}
+{"id":14207,"name":"Vital Leggings"}
+{"id":14208,"name":"Vital Headband"}
+{"id":14209,"name":"Vital Sash"}
+{"id":14210,"name":"Vital Cape"}
+{"id":14211,"name":"Vital Handwraps"}
+{"id":14212,"name":"Vital Shoulders"}
+{"id":14213,"name":"Vital Raiment"}
+{"id":14214,"name":"Vital Boots"}
+{"id":14215,"name":"Vital Tunic"}
+{"id":14216,"name":"Geomancer's Jerkin"}
+{"id":14217,"name":"Geomancer's Cord"}
+{"id":14218,"name":"Geomancer's Boots"}
+{"id":14219,"name":"Geomancer's Cloak"}
+{"id":14220,"name":"Geomancer's Cap"}
+{"id":14221,"name":"Geomancer's Bracers"}
+{"id":14222,"name":"Geomancer's Gloves"}
+{"id":14223,"name":"Geomancer's Spaulders"}
+{"id":14224,"name":"Geomancer's Trousers"}
+{"id":14225,"name":"Geomancer's Wraps"}
+{"id":14226,"name":"Embersilk Bracelets"}
 {"id":14227,"name":"Ironweb Spider Silk"}
-{"id":14228,"name":"Embersilk Coronet of the Physician"}
-{"id":14229,"name":"Embersilk Cloak of Defense"}
-{"id":14230,"name":"Embersilk Tunic of Arcane Protection"}
-{"id":14231,"name":"Embersilk Mitts of the Owl"}
-{"id":14232,"name":"Embersilk Mantle of Nature Protection"}
-{"id":14233,"name":"Embersilk Leggings of the Whale"}
-{"id":14234,"name":"Embersilk Robes of Frost Protection"}
-{"id":14235,"name":"Embersilk Cord of Intellect"}
-{"id":14236,"name":"Embersilk Boots of the Eagle"}
-{"id":14237,"name":"Darkmist Armor of the Hierophant"}
-{"id":14238,"name":"Darkmist Boots of Fire Protection"}
-{"id":14239,"name":"Darkmist Cape of Arcane Protection"}
-{"id":14240,"name":"Darkmist Bands of the Prophet"}
-{"id":14241,"name":"Darkmist Handguards of the Whale"}
-{"id":14242,"name":"Darkmist Pants of the Eagle"}
-{"id":14243,"name":"Darkmist Mantle of Holy Wrath"}
-{"id":14244,"name":"Darkmist Wraps of Spirit"}
-{"id":14245,"name":"Darkmist Girdle of the Physician"}
-{"id":14246,"name":"Darkmist Wizard Hat of Intellect"}
-{"id":14247,"name":"Lunar Mantle of Intellect"}
-{"id":14248,"name":"Lunar Bindings of the Elder"}
-{"id":14249,"name":"Lunar Vest of the Whale"}
-{"id":14250,"name":"Lunar Slippers of the Hierophant"}
-{"id":14251,"name":"Lunar Cloak of the Gorilla"}
-{"id":14252,"name":"Lunar Coronet of Holy Wrath"}
-{"id":14253,"name":"Lunar Handwraps of the Sorcerer"}
-{"id":14254,"name":"Lunar Raiment of the Elder"}
-{"id":14255,"name":"Lunar Belt of Spirit"}
+{"id":14228,"name":"Embersilk Coronet"}
+{"id":14229,"name":"Embersilk Cloak"}
+{"id":14230,"name":"Embersilk Tunic"}
+{"id":14231,"name":"Embersilk Mitts"}
+{"id":14232,"name":"Embersilk Mantle"}
+{"id":14233,"name":"Embersilk Leggings"}
+{"id":14234,"name":"Embersilk Robes"}
+{"id":14235,"name":"Embersilk Cord"}
+{"id":14236,"name":"Embersilk Boots"}
+{"id":14237,"name":"Darkmist Armor"}
+{"id":14238,"name":"Darkmist Boots"}
+{"id":14239,"name":"Darkmist Cape"}
+{"id":14240,"name":"Darkmist Bands"}
+{"id":14241,"name":"Darkmist Handguards"}
+{"id":14242,"name":"Darkmist Pants"}
+{"id":14243,"name":"Darkmist Mantle"}
+{"id":14244,"name":"Darkmist Wraps"}
+{"id":14245,"name":"Darkmist Girdle"}
+{"id":14246,"name":"Darkmist Wizard Hat"}
+{"id":14247,"name":"Lunar Mantle"}
+{"id":14248,"name":"Lunar Bindings"}
+{"id":14249,"name":"Lunar Vest"}
+{"id":14250,"name":"Lunar Slippers"}
+{"id":14251,"name":"Lunar Cloak"}
+{"id":14252,"name":"Lunar Coronet"}
+{"id":14253,"name":"Lunar Handwraps"}
+{"id":14254,"name":"Lunar Raiment"}
+{"id":14255,"name":"Lunar Belt"}
 {"id":14256,"name":"Felcloth"}
-{"id":14257,"name":"Lunar Leggings of Spirit"}
-{"id":14258,"name":"Bloodwoven Cord of Healing"}
-{"id":14259,"name":"Bloodwoven Boots of the Whale"}
-{"id":14260,"name":"Bloodwoven Bracers of the Eagle"}
-{"id":14261,"name":"Bloodwoven Cloak of the Gorilla"}
-{"id":14262,"name":"Bloodwoven Mitts of Stamina"}
-{"id":14263,"name":"Bloodwoven Mask of Arcane Protection"}
-{"id":14264,"name":"Bloodwoven Pants of Intellect"}
-{"id":14265,"name":"Bloodwoven Wraps of Spirit"}
-{"id":14266,"name":"Bloodwoven Pads of the Eagle"}
-{"id":14267,"name":"Bloodwoven Jerkin of Intellect"}
-{"id":14268,"name":"Gaea's Cuffs of Intellect"}
-{"id":14269,"name":"Gaea's Slippers of the Channeler"}
-{"id":14270,"name":"Gaea's Cloak of the Tiger"}
-{"id":14271,"name":"Gaea's Circlet of Stamina"}
-{"id":14272,"name":"Gaea's Handwraps of the Whale"}
-{"id":14273,"name":"Gaea's Amice of the Physician"}
-{"id":14274,"name":"Gaea's Leggings of Shadow Protection"}
-{"id":14275,"name":"Gaea's Raiment of Frost Protection"}
-{"id":14276,"name":"Gaea's Belt of Spirit"}
-{"id":14277,"name":"Gaea's Tunic of the Channeler"}
-{"id":14278,"name":"Opulent Mantle of the Channeler"}
-{"id":14279,"name":"Opulent Bracers of the Sorcerer"}
-{"id":14280,"name":"Opulent Cape of Power"}
-{"id":14281,"name":"Opulent Crown of Spirit"}
-{"id":14282,"name":"Opulent Gloves of the Prophet"}
-{"id":14283,"name":"Opulent Leggings of Stamina"}
-{"id":14284,"name":"Opulent Robes of the Channeler"}
-{"id":14285,"name":"Opulent Boots of Intellect"}
-{"id":14286,"name":"Opulent Belt of the Physician"}
-{"id":14287,"name":"Opulent Tunic of Intellect"}
-{"id":14288,"name":"Arachnidian Armor of the Owl"}
-{"id":14289,"name":"Arachnidian Girdle of the Hierophant"}
-{"id":14290,"name":"Arachnidian Footpads of Intellect"}
-{"id":14291,"name":"Arachnidian Bracelets of the Channeler"}
-{"id":14292,"name":"Arachnidian Cape of the Bandit"}
-{"id":14293,"name":"Arachnidian Circlet of the Channeler"}
-{"id":14294,"name":"Arachnidian Gloves of the Owl"}
-{"id":14295,"name":"Arachnidian Legguards of the Channeler"}
-{"id":14296,"name":"Arachnidian Pauldrons of the Elder"}
-{"id":14297,"name":"Arachnidian Robes of the Eagle"}
-{"id":14298,"name":"Bonecaster's Spaulders of Spirit"}
-{"id":14299,"name":"Bonecaster's Boots of the Channeler"}
-{"id":14300,"name":"Bonecaster's Cape of the Prophet"}
-{"id":14301,"name":"Bonecaster's Bindings of the Whale"}
-{"id":14302,"name":"Bonecaster's Gloves of Fiery Wrath"}
-{"id":14303,"name":"Bonecaster's Shroud of the Channeler"}
-{"id":14304,"name":"Bonecaster's Belt of the Physician"}
-{"id":14305,"name":"Bonecaster's Sarong of the Elder"}
-{"id":14306,"name":"Bonecaster's Vest of the Whale"}
-{"id":14307,"name":"Bonecaster's Crown of Stamina"}
-{"id":14308,"name":"Celestial Tunic of the Eagle"}
-{"id":14309,"name":"Celestial Belt of Healing"}
-{"id":14310,"name":"Celestial Slippers of the Sorcerer"}
-{"id":14311,"name":"Celestial Bindings of the Eagle"}
-{"id":14312,"name":"Celestial Crown of the Sorcerer"}
-{"id":14313,"name":"Celestial Cape of the Hierophant"}
-{"id":14314,"name":"Celestial Handwraps of the Eagle"}
-{"id":14315,"name":"Celestial Kilt of Intellect"}
-{"id":14316,"name":"Celestial Pauldrons of Intellect"}
-{"id":14317,"name":"Celestial Silk Robes of Spirit"}
-{"id":14318,"name":"Resplendent Tunic of the Hierophant"}
-{"id":14319,"name":"Resplendent Boots of Holy Wrath"}
-{"id":14320,"name":"Resplendent Bracelets of the Eagle"}
-{"id":14321,"name":"Resplendent Cloak of Intellect"}
-{"id":14322,"name":"Resplendent Circlet of Stamina"}
-{"id":14323,"name":"Resplendent Gauntlets of the Channeler"}
-{"id":14324,"name":"Resplendent Sarong of the Owl"}
-{"id":14325,"name":"Resplendent Epaulets of the Elder"}
-{"id":14326,"name":"Resplendent Robes of Intellect"}
-{"id":14327,"name":"Resplendent Belt of the Sorcerer"}
-{"id":14328,"name":"Eternal Chestguard of Arcane Wrath"}
-{"id":14329,"name":"Eternal Boots of Spirit"}
-{"id":14330,"name":"Eternal Bindings of the Eagle"}
-{"id":14331,"name":"Eternal Cloak of Nature's Wrath"}
-{"id":14332,"name":"Eternal Crown of the Channeler"}
-{"id":14333,"name":"Eternal Gloves of the Whale"}
-{"id":14334,"name":"Eternal Sarong of the Channeler"}
-{"id":14335,"name":"Eternal Spaulders of Spirit"}
-{"id":14336,"name":"Eternal Wraps of Intellect"}
-{"id":14337,"name":"Eternal Cord of the Sorcerer"}
+{"id":14257,"name":"Lunar Leggings"}
+{"id":14258,"name":"Bloodwoven Cord"}
+{"id":14259,"name":"Bloodwoven Boots"}
+{"id":14260,"name":"Bloodwoven Bracers"}
+{"id":14261,"name":"Bloodwoven Cloak"}
+{"id":14262,"name":"Bloodwoven Mitts"}
+{"id":14263,"name":"Bloodwoven Mask"}
+{"id":14264,"name":"Bloodwoven Pants"}
+{"id":14265,"name":"Bloodwoven Wraps"}
+{"id":14266,"name":"Bloodwoven Pads"}
+{"id":14267,"name":"Bloodwoven Jerkin"}
+{"id":14268,"name":"Gaea's Cuffs"}
+{"id":14269,"name":"Gaea's Slippers"}
+{"id":14270,"name":"Gaea's Cloak"}
+{"id":14271,"name":"Gaea's Circlet"}
+{"id":14272,"name":"Gaea's Handwraps"}
+{"id":14273,"name":"Gaea's Amice"}
+{"id":14274,"name":"Gaea's Leggings"}
+{"id":14275,"name":"Gaea's Raiment"}
+{"id":14276,"name":"Gaea's Belt"}
+{"id":14277,"name":"Gaea's Tunic"}
+{"id":14278,"name":"Opulent Mantle"}
+{"id":14279,"name":"Opulent Bracers"}
+{"id":14280,"name":"Opulent Cape"}
+{"id":14281,"name":"Opulent Crown"}
+{"id":14282,"name":"Opulent Gloves"}
+{"id":14283,"name":"Opulent Leggings"}
+{"id":14284,"name":"Opulent Robes"}
+{"id":14285,"name":"Opulent Boots"}
+{"id":14286,"name":"Opulent Belt"}
+{"id":14287,"name":"Opulent Tunic"}
+{"id":14288,"name":"Arachnidian Armor"}
+{"id":14289,"name":"Arachnidian Girdle"}
+{"id":14290,"name":"Arachnidian Footpads"}
+{"id":14291,"name":"Arachnidian Bracelets"}
+{"id":14292,"name":"Arachnidian Cape"}
+{"id":14293,"name":"Arachnidian Circlet"}
+{"id":14294,"name":"Arachnidian Gloves"}
+{"id":14295,"name":"Arachnidian Legguards"}
+{"id":14296,"name":"Arachnidian Pauldrons"}
+{"id":14297,"name":"Arachnidian Robes"}
+{"id":14298,"name":"Bonecaster's Spaulders"}
+{"id":14299,"name":"Bonecaster's Boots"}
+{"id":14300,"name":"Bonecaster's Cape"}
+{"id":14301,"name":"Bonecaster's Bindings"}
+{"id":14302,"name":"Bonecaster's Gloves"}
+{"id":14303,"name":"Bonecaster's Shroud"}
+{"id":14304,"name":"Bonecaster's Belt"}
+{"id":14305,"name":"Bonecaster's Sarong"}
+{"id":14306,"name":"Bonecaster's Vest"}
+{"id":14307,"name":"Bonecaster's Crown"}
+{"id":14308,"name":"Celestial Tunic"}
+{"id":14309,"name":"Celestial Belt"}
+{"id":14310,"name":"Celestial Slippers"}
+{"id":14311,"name":"Celestial Bindings"}
+{"id":14312,"name":"Celestial Crown"}
+{"id":14313,"name":"Celestial Cape"}
+{"id":14314,"name":"Celestial Handwraps"}
+{"id":14315,"name":"Celestial Kilt"}
+{"id":14316,"name":"Celestial Pauldrons"}
+{"id":14317,"name":"Celestial Silk Robes"}
+{"id":14318,"name":"Resplendent Tunic"}
+{"id":14319,"name":"Resplendent Boots"}
+{"id":14320,"name":"Resplendent Bracelets"}
+{"id":14321,"name":"Resplendent Cloak"}
+{"id":14322,"name":"Resplendent Circlet"}
+{"id":14323,"name":"Resplendent Gauntlets"}
+{"id":14324,"name":"Resplendent Sarong"}
+{"id":14325,"name":"Resplendent Epaulets"}
+{"id":14326,"name":"Resplendent Robes"}
+{"id":14327,"name":"Resplendent Belt"}
+{"id":14328,"name":"Eternal Chestguard"}
+{"id":14329,"name":"Eternal Boots"}
+{"id":14330,"name":"Eternal Bindings"}
+{"id":14331,"name":"Eternal Cloak"}
+{"id":14332,"name":"Eternal Crown"}
+{"id":14333,"name":"Eternal Gloves"}
+{"id":14334,"name":"Eternal Sarong"}
+{"id":14335,"name":"Eternal Spaulders"}
+{"id":14336,"name":"Eternal Wraps"}
+{"id":14337,"name":"Eternal Cord"}
 {"id":14338,"name":"Empty Water Tube","quest_item":true}
 {"id":14339,"name":"Moonwell Water Tube","quest_item":true}
 {"id":14340,"name":"Freezing Lich Robes"}
@@ -10771,95 +10771,95 @@
 {"id":14892,"name":"Test Glaive J"}
 {"id":14893,"name":"Monster - Axe, Horde C01 Gold"}
 {"id":14894,"name":"Lily Root"}
-{"id":14895,"name":"Saltstone Surcoat of the Hierophant"}
-{"id":14896,"name":"Saltstone Sabatons of the Wolf"}
-{"id":14897,"name":"Saltstone Gauntlets of Magic"}
-{"id":14898,"name":"Saltstone Girdle of Stamina"}
-{"id":14899,"name":"Saltstone Helm of Intellect"}
-{"id":14900,"name":"Saltstone Legplates of Healing"}
-{"id":14901,"name":"Saltstone Shoulder Pads of Intellect"}
-{"id":14902,"name":"Saltstone Shield of Spirit"}
-{"id":14903,"name":"Saltstone Armsplints of Strength"}
-{"id":14904,"name":"Brutish Breastplate of Strength"}
-{"id":14905,"name":"Brutish Gauntlets of Healing"}
-{"id":14906,"name":"Brutish Belt of Strength"}
-{"id":14907,"name":"Brutish Helmet of Strength"}
-{"id":14908,"name":"Brutish Legguards of the Wolf"}
-{"id":14909,"name":"Brutish Shoulders of Spirit"}
-{"id":14910,"name":"Brutish Armguards of the Whale"}
-{"id":14911,"name":"Brutish Boots of Stamina"}
-{"id":14912,"name":"Brutish Shield of the Falcon"}
-{"id":14913,"name":"Jade Greaves of the Monkey"}
-{"id":14914,"name":"Jade Bracers of the Wolf"}
-{"id":14915,"name":"Jade Breastplate of the Beast"}
-{"id":14916,"name":"Jade Deflector of the Physician"}
-{"id":14917,"name":"Jade Gauntlets of the Beast"}
-{"id":14918,"name":"Jade Belt of Holy Wrath"}
-{"id":14919,"name":"Jade Circlet of the Beast"}
-{"id":14920,"name":"Jade Legplates of the Champion"}
-{"id":14921,"name":"Jade Epaulets of Stamina"}
-{"id":14922,"name":"Lofty Sabatons of the Wolf"}
-{"id":14923,"name":"Lofty Armguards of the Tiger"}
-{"id":14924,"name":"Lofty Breastplate of the Knight"}
-{"id":14925,"name":"Lofty Helm of the Wolf"}
-{"id":14926,"name":"Lofty Gauntlets of Intellect"}
-{"id":14927,"name":"Lofty Belt of the Beast"}
-{"id":14928,"name":"Lofty Legguards of the Champion"}
-{"id":14929,"name":"Lofty Shoulder Pads of Holy Wrath"}
-{"id":14930,"name":"Lofty Shield of the Monkey"}
-{"id":14931,"name":"Heroic Armor of the Eagle"}
-{"id":14932,"name":"Heroic Greaves of Shadow Protection"}
-{"id":14933,"name":"Heroic Gauntlets of the Beast"}
-{"id":14934,"name":"Heroic Girdle of the Hierophant"}
-{"id":14935,"name":"Heroic Skullcap of Agility"}
-{"id":14936,"name":"Heroic Legplates of the Champion"}
-{"id":14937,"name":"Heroic Pauldrons of Intellect"}
-{"id":14938,"name":"Heroic Bracers of the Beast"}
-{"id":14939,"name":"Warbringer's Chestguard of the Wolf"}
-{"id":14940,"name":"Warbringer's Sabatons of Power"}
-{"id":14941,"name":"Warbringer's Armsplints of the Eagle"}
-{"id":14942,"name":"Warbringer's Gauntlets of Arcane Protection"}
-{"id":14943,"name":"Warbringer's Belt of the Whale"}
-{"id":14944,"name":"Warbringer's Crown of Stamina"}
-{"id":14945,"name":"Warbringer's Legguards of the Beast"}
-{"id":14946,"name":"Warbringer's Spaulders of Frost Protection"}
-{"id":14947,"name":"Warbringer's Shield of the Defender"}
-{"id":14948,"name":"Bloodforged Chestpiece of Stamina"}
-{"id":14949,"name":"Bloodforged Gauntlets of Strength"}
-{"id":14950,"name":"Bloodforged Belt of the Tiger"}
-{"id":14951,"name":"Bloodforged Sabatons of the Knight"}
-{"id":14952,"name":"Bloodforged Helmet of the Tiger"}
-{"id":14953,"name":"Bloodforged Legplates of the Beast"}
-{"id":14954,"name":"Bloodforged Shield of the Champion"}
-{"id":14955,"name":"Bloodforged Shoulder Pads of the Owl"}
-{"id":14956,"name":"Bloodforged Bindings of Intellect"}
-{"id":14957,"name":"High Chief's Sabatons of the Wolf"}
-{"id":14958,"name":"High Chief's Armor of the Champion"}
-{"id":14959,"name":"High Chief's Gauntlets of the Wolf"}
-{"id":14960,"name":"High Chief's Belt of the Monkey"}
-{"id":14961,"name":"High Chief's Crown of Power"}
-{"id":14962,"name":"High Chief's Legguards of Spirit"}
-{"id":14963,"name":"High Chief's Pauldrons of the Bear"}
-{"id":14964,"name":"High Chief's Shield of the Champion"}
-{"id":14965,"name":"High Chief's Bindings of Spirit"}
-{"id":14966,"name":"Glorious Breastplate of the Knight"}
-{"id":14967,"name":"Glorious Gauntlets of the Beast"}
-{"id":14968,"name":"Glorious Belt of the Beast"}
-{"id":14969,"name":"Glorious Headdress of Magic"}
-{"id":14970,"name":"Glorious Legplates of Nature Protection"}
-{"id":14971,"name":"Glorious Shoulder Pads of Stamina"}
-{"id":14972,"name":"Glorious Sabatons of Fire Protection"}
-{"id":14973,"name":"Glorious Shield of the Gorilla"}
-{"id":14974,"name":"Glorious Bindings of the Beast"}
-{"id":14975,"name":"Exalted Harness of the Knight"}
-{"id":14976,"name":"Exalted Gauntlets of the Owl"}
-{"id":14977,"name":"Exalted Girdle of the Knight"}
-{"id":14978,"name":"Exalted Sabatons of the Boar"}
-{"id":14979,"name":"Exalted Helmet of the Beast"}
-{"id":14980,"name":"Exalted Legplates of the Falcon"}
-{"id":14981,"name":"Exalted Epaulets of Holy Wrath"}
-{"id":14982,"name":"Exalted Shield of the Monkey"}
-{"id":14983,"name":"Exalted Armsplints of Agility"}
+{"id":14895,"name":"Saltstone Surcoat"}
+{"id":14896,"name":"Saltstone Sabatons"}
+{"id":14897,"name":"Saltstone Gauntlets"}
+{"id":14898,"name":"Saltstone Girdle"}
+{"id":14899,"name":"Saltstone Helm"}
+{"id":14900,"name":"Saltstone Legplates"}
+{"id":14901,"name":"Saltstone Shoulder Pads"}
+{"id":14902,"name":"Saltstone Shield"}
+{"id":14903,"name":"Saltstone Armsplints"}
+{"id":14904,"name":"Brutish Breastplate"}
+{"id":14905,"name":"Brutish Gauntlets"}
+{"id":14906,"name":"Brutish Belt"}
+{"id":14907,"name":"Brutish Helmet"}
+{"id":14908,"name":"Brutish Legguards"}
+{"id":14909,"name":"Brutish Shoulders"}
+{"id":14910,"name":"Brutish Armguards"}
+{"id":14911,"name":"Brutish Boots"}
+{"id":14912,"name":"Brutish Shield"}
+{"id":14913,"name":"Jade Greaves"}
+{"id":14914,"name":"Jade Bracers"}
+{"id":14915,"name":"Jade Breastplate"}
+{"id":14916,"name":"Jade Deflector"}
+{"id":14917,"name":"Jade Gauntlets"}
+{"id":14918,"name":"Jade Belt"}
+{"id":14919,"name":"Jade Circlet"}
+{"id":14920,"name":"Jade Legplates"}
+{"id":14921,"name":"Jade Epaulets"}
+{"id":14922,"name":"Lofty Sabatons"}
+{"id":14923,"name":"Lofty Armguards"}
+{"id":14924,"name":"Lofty Breastplate"}
+{"id":14925,"name":"Lofty Helm"}
+{"id":14926,"name":"Lofty Gauntlets"}
+{"id":14927,"name":"Lofty Belt"}
+{"id":14928,"name":"Lofty Legguards"}
+{"id":14929,"name":"Lofty Shoulder Pads"}
+{"id":14930,"name":"Lofty Shield"}
+{"id":14931,"name":"Heroic Armor"}
+{"id":14932,"name":"Heroic Greaves"}
+{"id":14933,"name":"Heroic Gauntlets"}
+{"id":14934,"name":"Heroic Girdle"}
+{"id":14935,"name":"Heroic Skullcap"}
+{"id":14936,"name":"Heroic Legplates"}
+{"id":14937,"name":"Heroic Pauldrons"}
+{"id":14938,"name":"Heroic Bracers"}
+{"id":14939,"name":"Warbringer's Chestguard"}
+{"id":14940,"name":"Warbringer's Sabatons"}
+{"id":14941,"name":"Warbringer's Armsplints"}
+{"id":14942,"name":"Warbringer's Gauntlets"}
+{"id":14943,"name":"Warbringer's Belt"}
+{"id":14944,"name":"Warbringer's Crown"}
+{"id":14945,"name":"Warbringer's Legguards"}
+{"id":14946,"name":"Warbringer's Spaulders"}
+{"id":14947,"name":"Warbringer's Shield"}
+{"id":14948,"name":"Bloodforged Chestpiece"}
+{"id":14949,"name":"Bloodforged Gauntlets"}
+{"id":14950,"name":"Bloodforged Belt"}
+{"id":14951,"name":"Bloodforged Sabatons"}
+{"id":14952,"name":"Bloodforged Helmet"}
+{"id":14953,"name":"Bloodforged Legplates"}
+{"id":14954,"name":"Bloodforged Shield"}
+{"id":14955,"name":"Bloodforged Shoulder Pads"}
+{"id":14956,"name":"Bloodforged Bindings"}
+{"id":14957,"name":"High Chief's Sabatons"}
+{"id":14958,"name":"High Chief's Armor"}
+{"id":14959,"name":"High Chief's Gauntlets"}
+{"id":14960,"name":"High Chief's Belt"}
+{"id":14961,"name":"High Chief's Crown"}
+{"id":14962,"name":"High Chief's Legguards"}
+{"id":14963,"name":"High Chief's Pauldrons"}
+{"id":14964,"name":"High Chief's Shield"}
+{"id":14965,"name":"High Chief's Bindings"}
+{"id":14966,"name":"Glorious Breastplate"}
+{"id":14967,"name":"Glorious Gauntlets"}
+{"id":14968,"name":"Glorious Belt"}
+{"id":14969,"name":"Glorious Headdress"}
+{"id":14970,"name":"Glorious Legplates"}
+{"id":14971,"name":"Glorious Shoulder Pads"}
+{"id":14972,"name":"Glorious Sabatons"}
+{"id":14973,"name":"Glorious Shield"}
+{"id":14974,"name":"Glorious Bindings"}
+{"id":14975,"name":"Exalted Harness"}
+{"id":14976,"name":"Exalted Gauntlets"}
+{"id":14977,"name":"Exalted Girdle"}
+{"id":14978,"name":"Exalted Sabatons"}
+{"id":14979,"name":"Exalted Helmet"}
+{"id":14980,"name":"Exalted Legplates"}
+{"id":14981,"name":"Exalted Epaulets"}
+{"id":14982,"name":"Exalted Shield"}
+{"id":14983,"name":"Exalted Armsplints"}
 {"id":15002,"name":"Nimboya's Pike","quest_item":true}
 {"id":15003,"name":"Primal Belt"}
 {"id":15004,"name":"Primal Boots"}
@@ -10867,16 +10867,16 @@
 {"id":15006,"name":"Primal Buckler"}
 {"id":15007,"name":"Primal Cape"}
 {"id":15008,"name":"Primal Mitts"}
-{"id":15009,"name":"Primal Leggings of the Monkey"}
-{"id":15010,"name":"Primal Wraps of the Whale"}
-{"id":15011,"name":"Lupine Cord of Spirit"}
-{"id":15012,"name":"Lupine Slippers of Healing"}
+{"id":15009,"name":"Primal Leggings"}
+{"id":15010,"name":"Primal Wraps"}
+{"id":15011,"name":"Lupine Cord"}
+{"id":15012,"name":"Lupine Slippers"}
 {"id":15013,"name":"Lupine Cuffs"}
-{"id":15014,"name":"Lupine Buckler of the Falcon"}
+{"id":15014,"name":"Lupine Buckler"}
 {"id":15015,"name":"Lupine Cloak"}
-{"id":15016,"name":"Lupine Handwraps of Stamina"}
-{"id":15017,"name":"Lupine Leggings of Stamina"}
-{"id":15018,"name":"Lupine Vest of Intellect"}
+{"id":15016,"name":"Lupine Handwraps"}
+{"id":15017,"name":"Lupine Leggings"}
+{"id":15018,"name":"Lupine Vest"}
 {"id":15019,"name":"Lupine Mantle"}
 {"id":15042,"name":"Empty Termite Jar","quest_item":true}
 {"id":15043,"name":"Plagueland Termites","quest_item":true}
@@ -10941,92 +10941,92 @@
 {"id":15107,"name":"Orb of Noh'Orahil"}
 {"id":15108,"name":"Orb of Dar'Orahil"}
 {"id":15109,"name":"Staff of Soran'ruk"}
-{"id":15110,"name":"Rigid Belt of Agility"}
-{"id":15111,"name":"Rigid Moccasins of Arcane Protection"}
-{"id":15112,"name":"Rigid Bracelets of Intellect"}
-{"id":15113,"name":"Rigid Buckler of the Channeler"}
-{"id":15114,"name":"Rigid Cape of Strength"}
-{"id":15115,"name":"Rigid Gloves of Nature Protection"}
-{"id":15116,"name":"Rigid Shoulders of Spirit"}
-{"id":15117,"name":"Rigid Leggings of Frost Protection"}
-{"id":15118,"name":"Rigid Tunic of the Hierophant"}
+{"id":15110,"name":"Rigid Belt"}
+{"id":15111,"name":"Rigid Moccasins"}
+{"id":15112,"name":"Rigid Bracelets"}
+{"id":15113,"name":"Rigid Buckler"}
+{"id":15114,"name":"Rigid Cape"}
+{"id":15115,"name":"Rigid Gloves"}
+{"id":15116,"name":"Rigid Shoulders"}
+{"id":15117,"name":"Rigid Leggings"}
+{"id":15118,"name":"Rigid Tunic"}
 {"id":15119,"name":"Highborne Pants"}
-{"id":15120,"name":"Robust Girdle of the Tiger"}
-{"id":15121,"name":"Robust Boots of the Bandit"}
-{"id":15122,"name":"Robust Bracers of Frost Protection"}
-{"id":15123,"name":"Robust Buckler of Stamina"}
-{"id":15124,"name":"Robust Cloak of Arcane Protection"}
-{"id":15125,"name":"Robust Gloves of Power"}
-{"id":15126,"name":"Robust Leggings of the Gorilla"}
-{"id":15127,"name":"Robust Shoulders of the Bandit"}
-{"id":15128,"name":"Robust Tunic of Nature's Wrath"}
-{"id":15129,"name":"Robust Helm of the Falcon"}
-{"id":15130,"name":"Cutthroat's Vest of the Falcon"}
-{"id":15131,"name":"Cutthroat's Boots of Strength"}
-{"id":15132,"name":"Cutthroat's Armguards of the Bandit"}
-{"id":15133,"name":"Cutthroat's Buckler of the Bear"}
-{"id":15134,"name":"Cutthroat's Hat of the Wolf"}
-{"id":15135,"name":"Cutthroat's Cape of the Bear"}
-{"id":15136,"name":"Cutthroat's Belt of the Bandit"}
-{"id":15137,"name":"Cutthroat's Mitts of the Owl"}
+{"id":15120,"name":"Robust Girdle"}
+{"id":15121,"name":"Robust Boots"}
+{"id":15122,"name":"Robust Bracers"}
+{"id":15123,"name":"Robust Buckler"}
+{"id":15124,"name":"Robust Cloak"}
+{"id":15125,"name":"Robust Gloves"}
+{"id":15126,"name":"Robust Leggings"}
+{"id":15127,"name":"Robust Shoulders"}
+{"id":15128,"name":"Robust Tunic"}
+{"id":15129,"name":"Robust Helm"}
+{"id":15130,"name":"Cutthroat's Vest"}
+{"id":15131,"name":"Cutthroat's Boots"}
+{"id":15132,"name":"Cutthroat's Armguards"}
+{"id":15133,"name":"Cutthroat's Buckler"}
+{"id":15134,"name":"Cutthroat's Hat"}
+{"id":15135,"name":"Cutthroat's Cape"}
+{"id":15136,"name":"Cutthroat's Belt"}
+{"id":15137,"name":"Cutthroat's Mitts"}
 {"id":15138,"name":"Onyxia Scale Cloak"}
-{"id":15139,"name":"Cutthroat's Pants of Shadow Protection"}
-{"id":15140,"name":"Cutthroat's Mantle of Stamina"}
+{"id":15139,"name":"Cutthroat's Pants"}
+{"id":15140,"name":"Cutthroat's Mantle"}
 {"id":15141,"name":"Onyxia Scale Breastplate"}
-{"id":15142,"name":"Ghostwalker Boots of the Bandit"}
-{"id":15143,"name":"Ghostwalker Bindings of the Boar"}
-{"id":15144,"name":"Ghostwalker Rags of Healing"}
-{"id":15145,"name":"Ghostwalker Buckler of the Whale"}
-{"id":15146,"name":"Ghostwalker Crown of the Bandit"}
-{"id":15147,"name":"Ghostwalker Cloak of the Prophet"}
-{"id":15148,"name":"Ghostwalker Belt of Power"}
-{"id":15149,"name":"Ghostwalker Gloves of Spirit"}
-{"id":15150,"name":"Ghostwalker Pads of Intellect"}
-{"id":15151,"name":"Ghostwalker Legguards of the Falcon"}
-{"id":15152,"name":"Nocturnal Shoes of the Boar"}
-{"id":15153,"name":"Nocturnal Cloak of Healing"}
-{"id":15154,"name":"Nocturnal Sash of the Bandit"}
-{"id":15155,"name":"Nocturnal Gloves of the Bandit"}
-{"id":15156,"name":"Nocturnal Cap of Fire Protection"}
-{"id":15157,"name":"Nocturnal Leggings of Intellect"}
-{"id":15158,"name":"Nocturnal Shoulder Pads of the Wolf"}
-{"id":15159,"name":"Nocturnal Tunic of the Falcon"}
-{"id":15160,"name":"Nocturnal Wristbands of the Knight"}
-{"id":15161,"name":"Imposing Belt of Stamina"}
-{"id":15162,"name":"Imposing Boots of the Bear"}
-{"id":15163,"name":"Imposing Bracers of the Wolf"}
-{"id":15164,"name":"Imposing Vest of the Beast"}
-{"id":15165,"name":"Imposing Cape of Spirit"}
-{"id":15166,"name":"Imposing Gloves of the Wolf"}
-{"id":15167,"name":"Imposing Bandana of the Bandit"}
-{"id":15168,"name":"Imposing Pants of Intellect"}
-{"id":15169,"name":"Imposing Shoulders of the Bandit"}
-{"id":15170,"name":"Potent Armor of the Whale"}
-{"id":15171,"name":"Potent Boots of the Beast"}
-{"id":15172,"name":"Potent Bands of the Monkey"}
-{"id":15173,"name":"Potent Cape of the Beast"}
-{"id":15174,"name":"Potent Gloves of the Whale"}
-{"id":15175,"name":"Potent Helmet of the Hierophant"}
-{"id":15176,"name":"Potent Pants of the Beast"}
-{"id":15177,"name":"Potent Shoulders of the Beast"}
-{"id":15178,"name":"Potent Belt of the Boar"}
-{"id":15179,"name":"Praetorian Padded Armor of the Tiger"}
+{"id":15142,"name":"Ghostwalker Boots"}
+{"id":15143,"name":"Ghostwalker Bindings"}
+{"id":15144,"name":"Ghostwalker Rags"}
+{"id":15145,"name":"Ghostwalker Buckler"}
+{"id":15146,"name":"Ghostwalker Crown"}
+{"id":15147,"name":"Ghostwalker Cloak"}
+{"id":15148,"name":"Ghostwalker Belt"}
+{"id":15149,"name":"Ghostwalker Gloves"}
+{"id":15150,"name":"Ghostwalker Pads"}
+{"id":15151,"name":"Ghostwalker Legguards"}
+{"id":15152,"name":"Nocturnal Shoes"}
+{"id":15153,"name":"Nocturnal Cloak"}
+{"id":15154,"name":"Nocturnal Sash"}
+{"id":15155,"name":"Nocturnal Gloves"}
+{"id":15156,"name":"Nocturnal Cap"}
+{"id":15157,"name":"Nocturnal Leggings"}
+{"id":15158,"name":"Nocturnal Shoulder Pads"}
+{"id":15159,"name":"Nocturnal Tunic"}
+{"id":15160,"name":"Nocturnal Wristbands"}
+{"id":15161,"name":"Imposing Belt"}
+{"id":15162,"name":"Imposing Boots"}
+{"id":15163,"name":"Imposing Bracers"}
+{"id":15164,"name":"Imposing Vest"}
+{"id":15165,"name":"Imposing Cape"}
+{"id":15166,"name":"Imposing Gloves"}
+{"id":15167,"name":"Imposing Bandana"}
+{"id":15168,"name":"Imposing Pants"}
+{"id":15169,"name":"Imposing Shoulders"}
+{"id":15170,"name":"Potent Armor"}
+{"id":15171,"name":"Potent Boots"}
+{"id":15172,"name":"Potent Bands"}
+{"id":15173,"name":"Potent Cape"}
+{"id":15174,"name":"Potent Gloves"}
+{"id":15175,"name":"Potent Helmet"}
+{"id":15176,"name":"Potent Pants"}
+{"id":15177,"name":"Potent Shoulders"}
+{"id":15178,"name":"Potent Belt"}
+{"id":15179,"name":"Praetorian Padded Armor"}
 {"id":15180,"name":"Praetorian Girdle"}
-{"id":15181,"name":"Praetorian Boots of Agility"}
-{"id":15182,"name":"Praetorian Wristbands of the Boar"}
-{"id":15183,"name":"Praetorian Cloak of Strength"}
-{"id":15184,"name":"Praetorian Gloves of the Beast"}
-{"id":15185,"name":"Praetorian Coif of the Falcon"}
-{"id":15186,"name":"Praetorian Leggings of Nature's Wrath"}
-{"id":15187,"name":"Praetorian Pauldrons of Spirit"}
-{"id":15188,"name":"Grand Armguards of the Falcon"}
-{"id":15189,"name":"Grand Boots of Strength"}
-{"id":15190,"name":"Grand Cloak of the Gorilla"}
-{"id":15191,"name":"Grand Belt of the Owl"}
-{"id":15192,"name":"Grand Gauntlets of the Whale"}
-{"id":15193,"name":"Grand Crown of the Boar"}
-{"id":15194,"name":"Grand Legguards of Power"}
-{"id":15195,"name":"Grand Breastplate of the Falcon"}
+{"id":15181,"name":"Praetorian Boots"}
+{"id":15182,"name":"Praetorian Wristbands"}
+{"id":15183,"name":"Praetorian Cloak"}
+{"id":15184,"name":"Praetorian Gloves"}
+{"id":15185,"name":"Praetorian Coif"}
+{"id":15186,"name":"Praetorian Leggings"}
+{"id":15187,"name":"Praetorian Pauldrons"}
+{"id":15188,"name":"Grand Armguards"}
+{"id":15189,"name":"Grand Boots"}
+{"id":15190,"name":"Grand Cloak"}
+{"id":15191,"name":"Grand Belt"}
+{"id":15192,"name":"Grand Gauntlets"}
+{"id":15193,"name":"Grand Crown"}
+{"id":15194,"name":"Grand Legguards"}
+{"id":15195,"name":"Grand Breastplate"}
 {"id":15196,"name":"Private's Tabard"}
 {"id":15197,"name":"Scout's Tabard"}
 {"id":15198,"name":"Knight's Colors"}
@@ -11040,185 +11040,185 @@
 {"id":15207,"name":"Steelcap Shield"}
 {"id":15208,"name":"Cenarion Moondust","quest_item":true}
 {"id":15209,"name":"Relic Bundle","quest_item":true}
-{"id":15210,"name":"Raider Shortsword of Spirit"}
+{"id":15210,"name":"Raider Shortsword"}
 {"id":15211,"name":"Militant Shortsword"}
-{"id":15212,"name":"Fighter Broadsword of the Bear"}
-{"id":15213,"name":"Mercenary Blade of Agility"}
-{"id":15214,"name":"Nobles Brand of the Owl"}
-{"id":15215,"name":"Furious Falchion of the Bandit"}
-{"id":15216,"name":"Rune Sword of the Bandit"}
-{"id":15217,"name":"Widow Blade of the Hierophant"}
-{"id":15218,"name":"Crystal Sword of Fire Protection"}
-{"id":15219,"name":"Dimensional Blade of Intellect"}
-{"id":15220,"name":"Battlefell Sabre of the Monkey"}
-{"id":15221,"name":"Holy War Sword of Strength"}
-{"id":15222,"name":"Barbed Club of Fire Protection"}
-{"id":15223,"name":"Jagged Star of Defense"}
+{"id":15212,"name":"Fighter Broadsword"}
+{"id":15213,"name":"Mercenary Blade"}
+{"id":15214,"name":"Nobles Brand"}
+{"id":15215,"name":"Furious Falchion"}
+{"id":15216,"name":"Rune Sword"}
+{"id":15217,"name":"Widow Blade"}
+{"id":15218,"name":"Crystal Sword"}
+{"id":15219,"name":"Dimensional Blade"}
+{"id":15220,"name":"Battlefell Sabre"}
+{"id":15221,"name":"Holy War Sword"}
+{"id":15222,"name":"Barbed Club"}
+{"id":15223,"name":"Jagged Star"}
 {"id":15224,"name":"Battlesmasher"}
-{"id":15225,"name":"Sequoia Hammer of the Hierophant"}
-{"id":15226,"name":"Giant Club of the Owl"}
-{"id":15227,"name":"Diamond-Tip Bludgeon of the Falcon"}
-{"id":15228,"name":"Smashing Star of Power"}
-{"id":15229,"name":"Blesswind Hammer of Shadow Protection"}
-{"id":15230,"name":"Ridge Cleaver of Spirit"}
-{"id":15231,"name":"Splitting Hatchet of the Boar"}
-{"id":15232,"name":"Hacking Cleaver of the Bandit"}
-{"id":15233,"name":"Savage Axe of Strength"}
-{"id":15234,"name":"Greater Scythe of the Elder"}
-{"id":15235,"name":"Crescent Edge of the Eagle"}
-{"id":15236,"name":"Moon Cleaver of the Tiger"}
-{"id":15237,"name":"Corpse Harvester of the Tiger"}
-{"id":15238,"name":"Warlord's Axe of Defense"}
-{"id":15239,"name":"Felstone Reaver of the Monkey"}
-{"id":15240,"name":"Demon's Claw of the Bandit"}
-{"id":15241,"name":"Battle Knife of Spirit"}
-{"id":15242,"name":"Honed Stiletto of the Tiger"}
-{"id":15243,"name":"Deadly Kris of the Boar"}
-{"id":15244,"name":"Razor Blade of the Falcon"}
-{"id":15245,"name":"Vorpal Dagger of Intellect"}
-{"id":15246,"name":"Demon Blade of the Wolf"}
-{"id":15247,"name":"Bloodstrike Dagger of Nature Protection"}
-{"id":15248,"name":"Gleaming Claymore of Healing"}
-{"id":15249,"name":"Polished Zweihander of Frost Protection"}
-{"id":15250,"name":"Glimmering Flamberge of the Bandit"}
-{"id":15251,"name":"Headstriker Sword of the Bandit"}
-{"id":15252,"name":"Tusker Sword of the Knight"}
-{"id":15253,"name":"Beheading Blade of Holy Wrath"}
-{"id":15254,"name":"Dark Espadon of Holy Wrath"}
-{"id":15255,"name":"Gallant Flamberge of Healing"}
-{"id":15256,"name":"Massacre Sword of Power"}
-{"id":15257,"name":"Shin Blade of the Falcon"}
-{"id":15258,"name":"Divine Warblade of the Owl"}
-{"id":15259,"name":"Hefty Battlehammer of Strength"}
-{"id":15260,"name":"Stone Hammer of the Monkey"}
-{"id":15261,"name":"Sequoia Branch of Arcane Protection"}
-{"id":15262,"name":"Greater Maul of Power"}
-{"id":15263,"name":"Royal Mallet of the Falcon"}
-{"id":15264,"name":"Backbreaker of Spirit"}
-{"id":15265,"name":"Painbringer of the Physician"}
-{"id":15266,"name":"Fierce Mauler of the Beast"}
-{"id":15267,"name":"Brutehammer of Holy Wrath"}
-{"id":15268,"name":"Twin-bladed Axe of the Owl"}
-{"id":15269,"name":"Massive Battle Axe of the Owl"}
-{"id":15270,"name":"Gigantic War Axe of Nature Protection"}
-{"id":15271,"name":"Colossal Great Axe of the Whale"}
-{"id":15272,"name":"Razor Axe of the Eagle"}
-{"id":15273,"name":"Death Striker of Frost Protection"}
-{"id":15274,"name":"Diviner Long Staff of Magic"}
-{"id":15275,"name":"Thaumaturgist Staff of Stamina"}
-{"id":15276,"name":"Magus Long Staff of Strength"}
+{"id":15225,"name":"Sequoia Hammer"}
+{"id":15226,"name":"Giant Club"}
+{"id":15227,"name":"Diamond-Tip Bludgeon"}
+{"id":15228,"name":"Smashing Star"}
+{"id":15229,"name":"Blesswind Hammer"}
+{"id":15230,"name":"Ridge Cleaver"}
+{"id":15231,"name":"Splitting Hatchet"}
+{"id":15232,"name":"Hacking Cleaver"}
+{"id":15233,"name":"Savage Axe"}
+{"id":15234,"name":"Greater Scythe"}
+{"id":15235,"name":"Crescent Edge"}
+{"id":15236,"name":"Moon Cleaver"}
+{"id":15237,"name":"Corpse Harvester"}
+{"id":15238,"name":"Warlord's Axe"}
+{"id":15239,"name":"Felstone Reaver"}
+{"id":15240,"name":"Demon's Claw"}
+{"id":15241,"name":"Battle Knife"}
+{"id":15242,"name":"Honed Stiletto"}
+{"id":15243,"name":"Deadly Kris"}
+{"id":15244,"name":"Razor Blade"}
+{"id":15245,"name":"Vorpal Dagger"}
+{"id":15246,"name":"Demon Blade"}
+{"id":15247,"name":"Bloodstrike Dagger"}
+{"id":15248,"name":"Gleaming Claymore"}
+{"id":15249,"name":"Polished Zweihander"}
+{"id":15250,"name":"Glimmering Flamberge"}
+{"id":15251,"name":"Headstriker Sword"}
+{"id":15252,"name":"Tusker Sword"}
+{"id":15253,"name":"Beheading Blade"}
+{"id":15254,"name":"Dark Espadon"}
+{"id":15255,"name":"Gallant Flamberge"}
+{"id":15256,"name":"Massacre Sword"}
+{"id":15257,"name":"Shin Blade"}
+{"id":15258,"name":"Divine Warblade"}
+{"id":15259,"name":"Hefty Battlehammer"}
+{"id":15260,"name":"Stone Hammer"}
+{"id":15261,"name":"Sequoia Branch"}
+{"id":15262,"name":"Greater Maul"}
+{"id":15263,"name":"Royal Mallet"}
+{"id":15264,"name":"Backbreaker"}
+{"id":15265,"name":"Painbringer"}
+{"id":15266,"name":"Fierce Mauler"}
+{"id":15267,"name":"Brutehammer"}
+{"id":15268,"name":"Twin-bladed Axe"}
+{"id":15269,"name":"Massive Battle Axe"}
+{"id":15270,"name":"Gigantic War Axe"}
+{"id":15271,"name":"Colossal Great Axe"}
+{"id":15272,"name":"Razor Axe"}
+{"id":15273,"name":"Death Striker"}
+{"id":15274,"name":"Diviner Long Staff"}
+{"id":15275,"name":"Thaumaturgist Staff"}
+{"id":15276,"name":"Magus Long Staff"}
 {"id":15277,"name":"Gray Kodo"}
-{"id":15278,"name":"Solstice Staff of the Beast"}
-{"id":15279,"name":"Ivory Wand of the Channeler"}
-{"id":15280,"name":"Wizard's Hand of the Prophet"}
-{"id":15281,"name":"Glowstar Rod of the Whale"}
-{"id":15282,"name":"Dragon Finger of the Physician"}
-{"id":15283,"name":"Lunar Wand of the Eagle"}
+{"id":15278,"name":"Solstice Staff"}
+{"id":15279,"name":"Ivory Wand"}
+{"id":15280,"name":"Wizard's Hand"}
+{"id":15281,"name":"Glowstar Rod"}
+{"id":15282,"name":"Dragon Finger"}
+{"id":15283,"name":"Lunar Wand"}
 {"id":15284,"name":"Long Battle Bow"}
 {"id":15285,"name":"Archer's Longbow"}
 {"id":15286,"name":"Long Redwood Bow"}
-{"id":15287,"name":"Crusader Bow of the Bandit"}
-{"id":15288,"name":"Blasthorn Bow of the Beast"}
-{"id":15289,"name":"Archstrike Bow of the Beast"}
+{"id":15287,"name":"Crusader Bow"}
+{"id":15288,"name":"Blasthorn Bow"}
+{"id":15289,"name":"Archstrike Bow"}
 {"id":15290,"name":"Brown Kodo"}
-{"id":15291,"name":"Harpy Needler of the Whale"}
+{"id":15291,"name":"Harpy Needler"}
 {"id":15292,"name":"Green Kodo"}
 {"id":15293,"name":"Teal Kodo"}
-{"id":15294,"name":"Siege Bow of the Tiger"}
-{"id":15295,"name":"Quillfire Bow of the Bandit"}
-{"id":15296,"name":"Hawkeye Bow of the Bandit"}
+{"id":15294,"name":"Siege Bow"}
+{"id":15295,"name":"Quillfire Bow"}
+{"id":15296,"name":"Hawkeye Bow"}
 {"id":15297,"name":"Grizzly Bracers"}
-{"id":15298,"name":"Grizzly Buckler of the Prophet"}
+{"id":15298,"name":"Grizzly Buckler"}
 {"id":15299,"name":"Grizzly Cape"}
 {"id":15300,"name":"Grizzly Gloves"}
 {"id":15301,"name":"Grizzly Slippers"}
 {"id":15302,"name":"Grizzly Belt"}
-{"id":15303,"name":"Grizzly Pants of the Gorilla"}
-{"id":15304,"name":"Grizzly Jerkin of the Whale"}
-{"id":15305,"name":"Feral Shoes of Healing"}
-{"id":15306,"name":"Feral Bindings of the Boar"}
-{"id":15307,"name":"Feral Buckler of the Champion"}
-{"id":15308,"name":"Feral Cord of Agility"}
-{"id":15309,"name":"Feral Cloak of Agility"}
-{"id":15310,"name":"Feral Gloves of Healing"}
-{"id":15311,"name":"Feral Harness of the Gorilla"}
-{"id":15312,"name":"Feral Leggings of Shadow Protection"}
+{"id":15303,"name":"Grizzly Pants"}
+{"id":15304,"name":"Grizzly Jerkin"}
+{"id":15305,"name":"Feral Shoes"}
+{"id":15306,"name":"Feral Bindings"}
+{"id":15307,"name":"Feral Buckler"}
+{"id":15308,"name":"Feral Cord"}
+{"id":15309,"name":"Feral Cloak"}
+{"id":15310,"name":"Feral Gloves"}
+{"id":15311,"name":"Feral Harness"}
+{"id":15312,"name":"Feral Leggings"}
 {"id":15313,"name":"Feral Shoulder Pads"}
 {"id":15314,"name":"Bundle of Relics"}
 {"id":15322,"name":"Smoothbore Gun"}
-{"id":15323,"name":"Percussion Shotgun of Strength"}
+{"id":15323,"name":"Percussion Shotgun"}
 {"id":15324,"name":"Burnside Rifle"}
-{"id":15325,"name":"Sharpshooter Harquebus of Agility"}
+{"id":15325,"name":"Sharpshooter Harquebus"}
 {"id":15326,"name":"Gleaming Throwing Axe"}
 {"id":15327,"name":"Wicked Throwing Dagger"}
 {"id":15328,"name":"Joseph's Key","quest_item":true}
-{"id":15329,"name":"Wrangler's Belt of Spirit"}
-{"id":15330,"name":"Wrangler's Boots of Intellect"}
-{"id":15331,"name":"Wrangler's Wristbands of Arcane Protection"}
-{"id":15332,"name":"Wrangler's Buckler of the Defender"}
-{"id":15333,"name":"Wrangler's Cloak of the Boar"}
-{"id":15334,"name":"Wrangler's Gloves of the Bandit"}
+{"id":15329,"name":"Wrangler's Belt"}
+{"id":15330,"name":"Wrangler's Boots"}
+{"id":15331,"name":"Wrangler's Wristbands"}
+{"id":15332,"name":"Wrangler's Buckler"}
+{"id":15333,"name":"Wrangler's Cloak"}
+{"id":15334,"name":"Wrangler's Gloves"}
 {"id":15335,"name":"Briarsteel Shortsword"}
-{"id":15336,"name":"Wrangler's Leggings of Strength"}
-{"id":15337,"name":"Wrangler's Wraps of the Gorilla"}
-{"id":15338,"name":"Wrangler's Mantle of Intellect"}
-{"id":15339,"name":"Pathfinder Hat of the Gorilla"}
-{"id":15340,"name":"Pathfinder Cloak of the Eagle"}
-{"id":15341,"name":"Pathfinder Footpads of Strength"}
-{"id":15342,"name":"Pathfinder Guard of the Boar"}
-{"id":15343,"name":"Pathfinder Gloves of Agility"}
-{"id":15344,"name":"Pathfinder Pants of Arcane Wrath"}
-{"id":15345,"name":"Pathfinder Shoulder Pads of the Owl"}
-{"id":15346,"name":"Pathfinder Vest of the Bandit"}
-{"id":15347,"name":"Pathfinder Belt of the Owl"}
-{"id":15348,"name":"Pathfinder Bracers of the Falcon"}
-{"id":15349,"name":"Headhunter's Belt of the Falcon"}
-{"id":15350,"name":"Headhunter's Slippers of the Hierophant"}
-{"id":15351,"name":"Headhunter's Bands of the Bandit"}
-{"id":15352,"name":"Headhunter's Buckler of the Eagle"}
-{"id":15353,"name":"Headhunter's Headdress of the Bear"}
-{"id":15354,"name":"Headhunter's Cloak of Healing"}
-{"id":15355,"name":"Headhunter's Mitts of the Bandit"}
-{"id":15356,"name":"Headhunter's Armor of the Eagle"}
-{"id":15357,"name":"Headhunter's Spaulders of Arcane Wrath"}
-{"id":15358,"name":"Headhunter's Woolies of the Monkey"}
-{"id":15359,"name":"Trickster's Vest of the Owl"}
-{"id":15360,"name":"Trickster's Bindings of Arcane Protection"}
-{"id":15361,"name":"Trickster's Sash of the Knight"}
-{"id":15362,"name":"Trickster's Boots of the Beast"}
-{"id":15363,"name":"Trickster's Headdress of Intellect"}
-{"id":15364,"name":"Trickster's Cloak of the Tiger"}
-{"id":15365,"name":"Trickster's Handwraps of the Bandit"}
-{"id":15366,"name":"Trickster's Leggings of the Bandit"}
-{"id":15367,"name":"Trickster's Protector of the Wolf"}
-{"id":15368,"name":"Trickster's Pauldrons of Magic"}
-{"id":15369,"name":"Wolf Rider's Belt of the Beast"}
-{"id":15370,"name":"Wolf Rider's Boots of Intellect"}
-{"id":15371,"name":"Wolf Rider's Cloak of the Eagle"}
-{"id":15372,"name":"Wolf Rider's Gloves of Nature's Wrath"}
-{"id":15373,"name":"Wolf Rider's Headgear of Arcane Wrath"}
-{"id":15374,"name":"Wolf Rider's Leggings of the Channeler"}
-{"id":15375,"name":"Wolf Rider's Shoulder Pads of Fire Protection"}
-{"id":15376,"name":"Wolf Rider's Padded Armor of the Beast"}
-{"id":15377,"name":"Wolf Rider's Wristbands of the Bandit"}
-{"id":15378,"name":"Rageclaw Belt of the Bandit"}
-{"id":15379,"name":"Rageclaw Boots of Frost Protection"}
-{"id":15380,"name":"Rageclaw Bracers of Stamina"}
-{"id":15381,"name":"Rageclaw Chestguard of Strength"}
-{"id":15382,"name":"Rageclaw Cloak of the Prophet"}
-{"id":15383,"name":"Rageclaw Gloves of the Monkey"}
-{"id":15384,"name":"Rageclaw Helm of Stamina"}
-{"id":15385,"name":"Rageclaw Leggings of the Bear"}
-{"id":15386,"name":"Rageclaw Shoulder Pads of the Falcon"}
-{"id":15387,"name":"Jadefire Bracelets of the Eagle"}
+{"id":15336,"name":"Wrangler's Leggings"}
+{"id":15337,"name":"Wrangler's Wraps"}
+{"id":15338,"name":"Wrangler's Mantle"}
+{"id":15339,"name":"Pathfinder Hat"}
+{"id":15340,"name":"Pathfinder Cloak"}
+{"id":15341,"name":"Pathfinder Footpads"}
+{"id":15342,"name":"Pathfinder Guard"}
+{"id":15343,"name":"Pathfinder Gloves"}
+{"id":15344,"name":"Pathfinder Pants"}
+{"id":15345,"name":"Pathfinder Shoulder Pads"}
+{"id":15346,"name":"Pathfinder Vest"}
+{"id":15347,"name":"Pathfinder Belt"}
+{"id":15348,"name":"Pathfinder Bracers"}
+{"id":15349,"name":"Headhunter's Belt"}
+{"id":15350,"name":"Headhunter's Slippers"}
+{"id":15351,"name":"Headhunter's Bands"}
+{"id":15352,"name":"Headhunter's Buckler"}
+{"id":15353,"name":"Headhunter's Headdress"}
+{"id":15354,"name":"Headhunter's Cloak"}
+{"id":15355,"name":"Headhunter's Mitts"}
+{"id":15356,"name":"Headhunter's Armor"}
+{"id":15357,"name":"Headhunter's Spaulders"}
+{"id":15358,"name":"Headhunter's Woolies"}
+{"id":15359,"name":"Trickster's Vest"}
+{"id":15360,"name":"Trickster's Bindings"}
+{"id":15361,"name":"Trickster's Sash"}
+{"id":15362,"name":"Trickster's Boots"}
+{"id":15363,"name":"Trickster's Headdress"}
+{"id":15364,"name":"Trickster's Cloak"}
+{"id":15365,"name":"Trickster's Handwraps"}
+{"id":15366,"name":"Trickster's Leggings"}
+{"id":15367,"name":"Trickster's Protector"}
+{"id":15368,"name":"Trickster's Pauldrons"}
+{"id":15369,"name":"Wolf Rider's Belt"}
+{"id":15370,"name":"Wolf Rider's Boots"}
+{"id":15371,"name":"Wolf Rider's Cloak"}
+{"id":15372,"name":"Wolf Rider's Gloves"}
+{"id":15373,"name":"Wolf Rider's Headgear"}
+{"id":15374,"name":"Wolf Rider's Leggings"}
+{"id":15375,"name":"Wolf Rider's Shoulder Pads"}
+{"id":15376,"name":"Wolf Rider's Padded Armor"}
+{"id":15377,"name":"Wolf Rider's Wristbands"}
+{"id":15378,"name":"Rageclaw Belt"}
+{"id":15379,"name":"Rageclaw Boots"}
+{"id":15380,"name":"Rageclaw Bracers"}
+{"id":15381,"name":"Rageclaw Chestguard"}
+{"id":15382,"name":"Rageclaw Cloak"}
+{"id":15383,"name":"Rageclaw Gloves"}
+{"id":15384,"name":"Rageclaw Helm"}
+{"id":15385,"name":"Rageclaw Leggings"}
+{"id":15386,"name":"Rageclaw Shoulder Pads"}
+{"id":15387,"name":"Jadefire Bracelets"}
 {"id":15388,"name":"Jadefire Belt"}
-{"id":15389,"name":"Jadefire Sabatons of Magic"}
-{"id":15390,"name":"Jadefire Chestguard of the Owl"}
-{"id":15391,"name":"Jadefire Cap of Healing"}
-{"id":15392,"name":"Jadefire Cloak of the Sorcerer"}
-{"id":15393,"name":"Jadefire Gloves of the Beast"}
-{"id":15394,"name":"Jadefire Pants of the Beast"}
-{"id":15395,"name":"Jadefire Epaulets of the Bear"}
+{"id":15389,"name":"Jadefire Sabatons"}
+{"id":15390,"name":"Jadefire Chestguard"}
+{"id":15391,"name":"Jadefire Cap"}
+{"id":15392,"name":"Jadefire Cloak"}
+{"id":15393,"name":"Jadefire Gloves"}
+{"id":15394,"name":"Jadefire Pants"}
+{"id":15395,"name":"Jadefire Epaulets"}
 {"id":15396,"name":"Curvewood Dagger"}
 {"id":15397,"name":"Oakthrush Staff"}
 {"id":15398,"name":"Sandcomber Boots"}
@@ -11248,24 +11248,24 @@
 {"id":15422,"name":"Frostsaber Leather"}
 {"id":15423,"name":"Chimera Leather"}
 {"id":15424,"name":"Axe of Orgrimmar"}
-{"id":15425,"name":"Peerless Bracers of Fire Protection"}
-{"id":15426,"name":"Peerless Boots of Healing"}
-{"id":15427,"name":"Peerless Cloak of Spirit"}
-{"id":15428,"name":"Peerless Belt of Agility"}
-{"id":15429,"name":"Peerless Gloves of Agility"}
-{"id":15430,"name":"Peerless Headband of the Beast"}
-{"id":15431,"name":"Peerless Leggings of the Sorcerer"}
-{"id":15432,"name":"Peerless Shoulders of the Eagle"}
-{"id":15433,"name":"Peerless Armor of the Sorcerer"}
-{"id":15434,"name":"Supreme Sash of the Beast"}
-{"id":15435,"name":"Supreme Shoes of the Champion"}
-{"id":15436,"name":"Supreme Bracers of Nature Protection"}
-{"id":15437,"name":"Supreme Cape of the Monkey"}
-{"id":15438,"name":"Supreme Gloves of the Owl"}
-{"id":15439,"name":"Supreme Crown of the Beast"}
-{"id":15440,"name":"Supreme Leggings of Magic"}
-{"id":15441,"name":"Supreme Shoulders of the Beast"}
-{"id":15442,"name":"Supreme Breastplate of the Beast"}
+{"id":15425,"name":"Peerless Bracers"}
+{"id":15426,"name":"Peerless Boots"}
+{"id":15427,"name":"Peerless Cloak"}
+{"id":15428,"name":"Peerless Belt"}
+{"id":15429,"name":"Peerless Gloves"}
+{"id":15430,"name":"Peerless Headband"}
+{"id":15431,"name":"Peerless Leggings"}
+{"id":15432,"name":"Peerless Shoulders"}
+{"id":15433,"name":"Peerless Armor"}
+{"id":15434,"name":"Supreme Sash"}
+{"id":15435,"name":"Supreme Shoes"}
+{"id":15436,"name":"Supreme Bracers"}
+{"id":15437,"name":"Supreme Cape"}
+{"id":15438,"name":"Supreme Gloves"}
+{"id":15439,"name":"Supreme Crown"}
+{"id":15440,"name":"Supreme Leggings"}
+{"id":15441,"name":"Supreme Shoulders"}
+{"id":15442,"name":"Supreme Breastplate"}
 {"id":15443,"name":"Kris of Orgrimmar"}
 {"id":15444,"name":"Staff of Orgrimmar"}
 {"id":15445,"name":"Hammer of Orgrimmar"}
@@ -11300,224 +11300,224 @@
 {"id":15474,"name":"Charger's Bindings"}
 {"id":15475,"name":"Charger's Cloak"}
 {"id":15476,"name":"Charger's Handwraps"}
-{"id":15477,"name":"Charger's Pants of Spirit"}
+{"id":15477,"name":"Charger's Pants"}
 {"id":15478,"name":"Charger's Shield"}
-{"id":15479,"name":"Charger's Armor of the Monkey"}
+{"id":15479,"name":"Charger's Armor"}
 {"id":15480,"name":"War Torn Girdle"}
 {"id":15481,"name":"War Torn Greaves"}
 {"id":15482,"name":"War Torn Bands"}
 {"id":15483,"name":"War Torn Cape"}
 {"id":15484,"name":"War Torn Handgrips"}
-{"id":15485,"name":"War Torn Pants of Intellect"}
-{"id":15486,"name":"War Torn Shield of the Gorilla"}
-{"id":15487,"name":"War Torn Tunic of the Owl"}
-{"id":15488,"name":"Bloodspattered Surcoat of the Wolf"}
-{"id":15489,"name":"Bloodspattered Sabatons of Holy Wrath"}
+{"id":15485,"name":"War Torn Pants"}
+{"id":15486,"name":"War Torn Shield"}
+{"id":15487,"name":"War Torn Tunic"}
+{"id":15488,"name":"Bloodspattered Surcoat"}
+{"id":15489,"name":"Bloodspattered Sabatons"}
 {"id":15490,"name":"Bloodspattered Cloak"}
-{"id":15491,"name":"Bloodspattered Gloves of the Gorilla"}
-{"id":15492,"name":"Bloodspattered Sash of Arcane Protection"}
-{"id":15493,"name":"Bloodspattered Loincloth of the Whale"}
-{"id":15494,"name":"Bloodspattered Shield of Frost Protection"}
-{"id":15495,"name":"Bloodspattered Wristbands of Stamina"}
+{"id":15491,"name":"Bloodspattered Gloves"}
+{"id":15492,"name":"Bloodspattered Sash"}
+{"id":15493,"name":"Bloodspattered Loincloth"}
+{"id":15494,"name":"Bloodspattered Shield"}
+{"id":15495,"name":"Bloodspattered Wristbands"}
 {"id":15496,"name":"Bloodspattered Shoulder Pads"}
-{"id":15497,"name":"Outrunner's Cord of Frost Protection"}
-{"id":15498,"name":"Outrunner's Slippers of the Gorilla"}
-{"id":15499,"name":"Outrunner's Cuffs of Agility"}
-{"id":15500,"name":"Outrunner's Chestguard of the Tiger"}
-{"id":15501,"name":"Outrunner's Cloak of Stamina"}
-{"id":15502,"name":"Outrunner's Gloves of the Whale"}
-{"id":15503,"name":"Outrunner's Legguards of Strength"}
-{"id":15504,"name":"Outrunner's Shield of the Champion"}
+{"id":15497,"name":"Outrunner's Cord"}
+{"id":15498,"name":"Outrunner's Slippers"}
+{"id":15499,"name":"Outrunner's Cuffs"}
+{"id":15500,"name":"Outrunner's Chestguard"}
+{"id":15501,"name":"Outrunner's Cloak"}
+{"id":15502,"name":"Outrunner's Gloves"}
+{"id":15503,"name":"Outrunner's Legguards"}
+{"id":15504,"name":"Outrunner's Shield"}
 {"id":15505,"name":"Outrunner's Pauldrons"}
-{"id":15506,"name":"Grunt's AnkleWraps of the Tiger"}
-{"id":15507,"name":"Grunt's Bracers of the Eagle"}
-{"id":15508,"name":"Grunt's Cape of Power"}
-{"id":15509,"name":"Grunt's Handwraps of the Monkey"}
-{"id":15510,"name":"Grunt's Belt of the Owl"}
-{"id":15511,"name":"Grunt's Legguards of the Wolf"}
-{"id":15512,"name":"Grunt's Shield of the Bear"}
-{"id":15513,"name":"Grunt's Pauldrons of Defense"}
-{"id":15514,"name":"Grunt's Chestpiece of the Hierophant"}
-{"id":15515,"name":"Spiked Chain Belt of Stamina"}
-{"id":15516,"name":"Spiked Chain Slippers of the Falcon"}
-{"id":15517,"name":"Spiked Chain Wristbands of Agility"}
-{"id":15518,"name":"Spiked Chain Breastplate of the Beast"}
-{"id":15519,"name":"Spiked Chain Cloak of the Bear"}
-{"id":15520,"name":"Spiked Chain Gauntlets of the Whale"}
-{"id":15521,"name":"Spiked Chain Leggings of Intellect"}
-{"id":15522,"name":"Spiked Chain Shield of Intellect"}
-{"id":15523,"name":"Spiked Chain Shoulder Pads of the Bear"}
-{"id":15524,"name":"Sentry's Surcoat of the Boar"}
-{"id":15525,"name":"Sentry's Slippers of the Beast"}
-{"id":15526,"name":"Sentry's Cape of the Boar"}
-{"id":15527,"name":"Sentry's Gloves of the Beast"}
-{"id":15528,"name":"Sentry's Sash of the Owl"}
-{"id":15529,"name":"Sentry's Leggings of the Defender"}
-{"id":15530,"name":"Sentry's Shield of Shadow Protection"}
-{"id":15531,"name":"Sentry's Shoulderguards of Strength"}
-{"id":15532,"name":"Sentry's Armsplints of Agility"}
-{"id":15533,"name":"Sentry's Headdress of the Wolf"}
-{"id":15534,"name":"Wicked Chain Boots of Power"}
-{"id":15535,"name":"Wicked Chain Bracers of the Beast"}
-{"id":15536,"name":"Wicked Chain Chestpiece of Nature Protection"}
-{"id":15537,"name":"Wicked Chain Cloak of the Owl"}
-{"id":15538,"name":"Wicked Chain Gauntlets of the Defender"}
-{"id":15539,"name":"Wicked Chain Waistband of the Knight"}
-{"id":15540,"name":"Wicked Chain Helmet of the Prophet"}
-{"id":15541,"name":"Wicked Chain Legguards of the Gorilla"}
-{"id":15542,"name":"Wicked Chain Shoulder Pads of the Falcon"}
-{"id":15543,"name":"Wicked Chain Shield of Spirit"}
-{"id":15544,"name":"Thick Scale Sabatons of Stamina"}
-{"id":15545,"name":"Thick Scale Bracelets of the Owl"}
-{"id":15546,"name":"Thick Scale Breastplate of Fire Protection"}
-{"id":15547,"name":"Thick Scale Cloak of Shadow Protection"}
-{"id":15548,"name":"Thick Scale Gauntlets of the Prophet"}
-{"id":15549,"name":"Thick Scale Belt of the Physician"}
-{"id":15550,"name":"Thick Scale Crown of the Owl"}
-{"id":15551,"name":"Thick Scale Legguards of the Champion"}
-{"id":15552,"name":"Thick Scale Shield of Healing"}
-{"id":15553,"name":"Thick Scale Shoulder Pads of the Champion"}
-{"id":15554,"name":"Pillager's Girdle of the Eagle"}
-{"id":15555,"name":"Pillager's Boots of the Champion"}
-{"id":15556,"name":"Pillager's Bracers of Intellect"}
-{"id":15557,"name":"Pillager's Chestguard of the Beast"}
-{"id":15558,"name":"Pillager's Crown of the Gorilla"}
-{"id":15559,"name":"Pillager's Cloak of the Bear"}
-{"id":15560,"name":"Pillager's Gloves of the Prophet"}
-{"id":15561,"name":"Pillager's Leggings of the Champion"}
-{"id":15562,"name":"Pillager's Pauldrons of Strength"}
-{"id":15563,"name":"Pillager's Shield of the Falcon"}
+{"id":15506,"name":"Grunt's AnkleWraps"}
+{"id":15507,"name":"Grunt's Bracers"}
+{"id":15508,"name":"Grunt's Cape"}
+{"id":15509,"name":"Grunt's Handwraps"}
+{"id":15510,"name":"Grunt's Belt"}
+{"id":15511,"name":"Grunt's Legguards"}
+{"id":15512,"name":"Grunt's Shield"}
+{"id":15513,"name":"Grunt's Pauldrons"}
+{"id":15514,"name":"Grunt's Chestpiece"}
+{"id":15515,"name":"Spiked Chain Belt"}
+{"id":15516,"name":"Spiked Chain Slippers"}
+{"id":15517,"name":"Spiked Chain Wristbands"}
+{"id":15518,"name":"Spiked Chain Breastplate"}
+{"id":15519,"name":"Spiked Chain Cloak"}
+{"id":15520,"name":"Spiked Chain Gauntlets"}
+{"id":15521,"name":"Spiked Chain Leggings"}
+{"id":15522,"name":"Spiked Chain Shield"}
+{"id":15523,"name":"Spiked Chain Shoulder Pads"}
+{"id":15524,"name":"Sentry's Surcoat"}
+{"id":15525,"name":"Sentry's Slippers"}
+{"id":15526,"name":"Sentry's Cape"}
+{"id":15527,"name":"Sentry's Gloves"}
+{"id":15528,"name":"Sentry's Sash"}
+{"id":15529,"name":"Sentry's Leggings"}
+{"id":15530,"name":"Sentry's Shield"}
+{"id":15531,"name":"Sentry's Shoulderguards"}
+{"id":15532,"name":"Sentry's Armsplints"}
+{"id":15533,"name":"Sentry's Headdress"}
+{"id":15534,"name":"Wicked Chain Boots"}
+{"id":15535,"name":"Wicked Chain Bracers"}
+{"id":15536,"name":"Wicked Chain Chestpiece"}
+{"id":15537,"name":"Wicked Chain Cloak"}
+{"id":15538,"name":"Wicked Chain Gauntlets"}
+{"id":15539,"name":"Wicked Chain Waistband"}
+{"id":15540,"name":"Wicked Chain Helmet"}
+{"id":15541,"name":"Wicked Chain Legguards"}
+{"id":15542,"name":"Wicked Chain Shoulder Pads"}
+{"id":15543,"name":"Wicked Chain Shield"}
+{"id":15544,"name":"Thick Scale Sabatons"}
+{"id":15545,"name":"Thick Scale Bracelets"}
+{"id":15546,"name":"Thick Scale Breastplate"}
+{"id":15547,"name":"Thick Scale Cloak"}
+{"id":15548,"name":"Thick Scale Gauntlets"}
+{"id":15549,"name":"Thick Scale Belt"}
+{"id":15550,"name":"Thick Scale Crown"}
+{"id":15551,"name":"Thick Scale Legguards"}
+{"id":15552,"name":"Thick Scale Shield"}
+{"id":15553,"name":"Thick Scale Shoulder Pads"}
+{"id":15554,"name":"Pillager's Girdle"}
+{"id":15555,"name":"Pillager's Boots"}
+{"id":15556,"name":"Pillager's Bracers"}
+{"id":15557,"name":"Pillager's Chestguard"}
+{"id":15558,"name":"Pillager's Crown"}
+{"id":15559,"name":"Pillager's Cloak"}
+{"id":15560,"name":"Pillager's Gloves"}
+{"id":15561,"name":"Pillager's Leggings"}
+{"id":15562,"name":"Pillager's Pauldrons"}
+{"id":15563,"name":"Pillager's Shield"}
 {"id":15564,"name":"Rugged Armor Kit"}
-{"id":15565,"name":"Marauder's Boots of the Defender"}
-{"id":15566,"name":"Marauder's Bracers of the Whale"}
-{"id":15567,"name":"Marauder's Tunic of the Bandit"}
-{"id":15568,"name":"Marauder's Cloak of the Boar"}
-{"id":15569,"name":"Marauder's Crest of the Elder"}
-{"id":15570,"name":"Marauder's Gauntlets of Magic"}
-{"id":15571,"name":"Marauder's Belt of the Beast"}
-{"id":15572,"name":"Marauder's Circlet of Intellect"}
-{"id":15573,"name":"Marauder's Leggings of Power"}
-{"id":15574,"name":"Marauder's Shoulder Pads of the Bandit"}
-{"id":15575,"name":"Sparkleshell Belt of the Monkey"}
-{"id":15576,"name":"Sparkleshell Sabatons of the Beast"}
-{"id":15577,"name":"Sparkleshell Bracers of the Champion"}
-{"id":15578,"name":"Sparkleshell Breastplate of the Bear"}
-{"id":15579,"name":"Sparkleshell Cloak of the Defender"}
-{"id":15580,"name":"Sparkleshell Headwrap of the Elder"}
-{"id":15581,"name":"Sparkleshell Gauntlets of the Whale"}
-{"id":15582,"name":"Sparkleshell Legguards of the Elder"}
-{"id":15583,"name":"Sparkleshell Shoulder Pads of Stamina"}
-{"id":15584,"name":"Sparkleshell Shield of Healing"}
+{"id":15565,"name":"Marauder's Boots"}
+{"id":15566,"name":"Marauder's Bracers"}
+{"id":15567,"name":"Marauder's Tunic"}
+{"id":15568,"name":"Marauder's Cloak"}
+{"id":15569,"name":"Marauder's Crest"}
+{"id":15570,"name":"Marauder's Gauntlets"}
+{"id":15571,"name":"Marauder's Belt"}
+{"id":15572,"name":"Marauder's Circlet"}
+{"id":15573,"name":"Marauder's Leggings"}
+{"id":15574,"name":"Marauder's Shoulder Pads"}
+{"id":15575,"name":"Sparkleshell Belt"}
+{"id":15576,"name":"Sparkleshell Sabatons"}
+{"id":15577,"name":"Sparkleshell Bracers"}
+{"id":15578,"name":"Sparkleshell Breastplate"}
+{"id":15579,"name":"Sparkleshell Cloak"}
+{"id":15580,"name":"Sparkleshell Headwrap"}
+{"id":15581,"name":"Sparkleshell Gauntlets"}
+{"id":15582,"name":"Sparkleshell Legguards"}
+{"id":15583,"name":"Sparkleshell Shoulder Pads"}
+{"id":15584,"name":"Sparkleshell Shield"}
 {"id":15585,"name":"Pardoc Grips"}
 {"id":15586,"name":"Fast-growing Flower"}
 {"id":15587,"name":"Ringtail Girdle"}
 {"id":15588,"name":"Bracesteel Belt"}
-{"id":15589,"name":"Steadfast Stompers of Nature's Wrath"}
-{"id":15590,"name":"Steadfast Bracelets of Strength"}
-{"id":15591,"name":"Steadfast Breastplate of the Bandit"}
-{"id":15592,"name":"Steadfast Buckler of the Champion"}
-{"id":15593,"name":"Steadfast Coronet of Nature's Wrath"}
-{"id":15594,"name":"Steadfast Cloak of the Champion"}
-{"id":15595,"name":"Steadfast Gloves of Spirit"}
-{"id":15596,"name":"Steadfast Legplates of the Bandit"}
-{"id":15597,"name":"Steadfast Shoulders of the Bandit"}
-{"id":15598,"name":"Steadfast Girdle of the Prophet"}
-{"id":15599,"name":"Ancient Greaves of Spirit"}
-{"id":15600,"name":"Ancient Vambraces of the Bandit"}
-{"id":15601,"name":"Ancient Chestpiece of Strength"}
-{"id":15602,"name":"Ancient Crown of the Owl"}
-{"id":15603,"name":"Ancient Cloak of Strength"}
-{"id":15604,"name":"Ancient Defender of the Boar"}
-{"id":15605,"name":"Ancient Gauntlets of the Whale"}
-{"id":15606,"name":"Ancient Belt of the Bandit"}
-{"id":15607,"name":"Ancient Legguards of Healing"}
-{"id":15608,"name":"Ancient Pauldrons of the Tiger"}
-{"id":15609,"name":"Bonelink Armor of the Bandit"}
-{"id":15610,"name":"Bonelink Bracers of the Bandit"}
-{"id":15611,"name":"Bonelink Cape of the Whale"}
-{"id":15612,"name":"Bonelink Gauntlets of Intellect"}
-{"id":15613,"name":"Bonelink Belt of Intellect"}
-{"id":15614,"name":"Bonelink Sabatons of the Beast"}
-{"id":15615,"name":"Bonelink Helmet of the Bear"}
-{"id":15616,"name":"Bonelink Legplates of Intellect"}
-{"id":15617,"name":"Bonelink Epaulets of Intellect"}
-{"id":15618,"name":"Bonelink Wall Shield of Agility"}
-{"id":15619,"name":"Gryphon Mail Belt of the Bandit"}
-{"id":15620,"name":"Gryphon Mail Bracelets of Healing"}
-{"id":15621,"name":"Gryphon Mail Buckler of Intellect"}
-{"id":15622,"name":"Gryphon Mail Breastplate of the Monkey"}
-{"id":15623,"name":"Gryphon Mail Crown of the Boar"}
-{"id":15624,"name":"Gryphon Cloak of the Sorcerer"}
-{"id":15625,"name":"Gryphon Mail Gauntlets of the Boar"}
-{"id":15626,"name":"Gryphon Mail Greaves of Stamina"}
-{"id":15627,"name":"Gryphon Mail Legguards of the Knight"}
-{"id":15628,"name":"Gryphon Mail Pauldrons of the Bandit"}
-{"id":15629,"name":"Formidable Bracers of the Physician"}
-{"id":15630,"name":"Formidable Sabatons of the Whale"}
-{"id":15631,"name":"Formidable Chestpiece of Intellect"}
-{"id":15632,"name":"Formidable Cape of the Whale"}
-{"id":15633,"name":"Formidable Crest of Stamina"}
-{"id":15634,"name":"Formidable Circlet of the Bandit"}
-{"id":15635,"name":"Formidable Gauntlets of Magic"}
-{"id":15636,"name":"Formidable Belt of the Eagle"}
-{"id":15637,"name":"Formidable Legguards of the Bandit"}
-{"id":15638,"name":"Formidable Shoulder Pads of the Knight"}
-{"id":15639,"name":"Ironhide Bracers of Strength"}
-{"id":15640,"name":"Ironhide Breastplate of the Bandit"}
-{"id":15641,"name":"Ironhide Belt of Stamina"}
-{"id":15642,"name":"Ironhide Greaves of the Sorcerer"}
-{"id":15643,"name":"Ironhide Cloak of Nature's Wrath"}
-{"id":15644,"name":"Ironhide Gauntlets of the Falcon"}
-{"id":15645,"name":"Ironhide Helmet of the Falcon"}
-{"id":15646,"name":"Ironhide Legguards of the Sorcerer"}
-{"id":15647,"name":"Ironhide Pauldrons of the Bandit"}
-{"id":15648,"name":"Ironhide Shield of the Owl"}
-{"id":15649,"name":"Merciless Bracers of the Falcon"}
-{"id":15650,"name":"Merciless Surcoat of the Wolf"}
-{"id":15651,"name":"Merciless Crown of the Tiger"}
-{"id":15652,"name":"Merciless Cloak of the Prophet"}
-{"id":15653,"name":"Merciless Gauntlets of Stamina"}
-{"id":15654,"name":"Merciless Belt of Strength"}
-{"id":15655,"name":"Merciless Legguards of Nature's Wrath"}
-{"id":15656,"name":"Merciless Epaulets of the Tiger"}
-{"id":15657,"name":"Merciless Shield of the Channeler"}
-{"id":15658,"name":"Impenetrable Sabatons of the Tiger"}
-{"id":15659,"name":"Impenetrable Bindings of the Bandit"}
-{"id":15660,"name":"Impenetrable Breastplate of the Tiger"}
-{"id":15661,"name":"Impenetrable Cloak of the Beast"}
-{"id":15662,"name":"Impenetrable Gauntlets of the Eagle"}
-{"id":15663,"name":"Impenetrable Belt of the Owl"}
-{"id":15664,"name":"Impenetrable Helmet of the Bandit"}
-{"id":15665,"name":"Impenetrable Legguards of the Falcon"}
-{"id":15666,"name":"Impenetrable Pauldrons of Frost Protection"}
-{"id":15667,"name":"Impenetrable Wall of the Tiger"}
-{"id":15668,"name":"Magnificent Bracers of the Monkey"}
-{"id":15669,"name":"Magnificent Breastplate of Strength"}
-{"id":15670,"name":"Magnificent Helmet of the Monkey"}
-{"id":15671,"name":"Magnificent Cloak of the Monkey"}
-{"id":15672,"name":"Magnificent Gauntlets of the Falcon"}
-{"id":15673,"name":"Magnificent Belt of the Physician"}
-{"id":15674,"name":"Magnificent Greaves of the Whale"}
-{"id":15675,"name":"Magnificent Guard of Power"}
-{"id":15676,"name":"Magnificent Leggings of Intellect"}
-{"id":15677,"name":"Magnificent Shoulders of the Bandit"}
-{"id":15678,"name":"Triumphant Sabatons of the Boar"}
-{"id":15679,"name":"Triumphant Bracers of the Bandit"}
-{"id":15680,"name":"Triumphant Chestpiece of the Sorcerer"}
-{"id":15681,"name":"Triumphant Cloak of the Eagle"}
-{"id":15682,"name":"Triumphant Gauntlets of the Falcon"}
-{"id":15683,"name":"Triumphant Girdle of the Owl"}
-{"id":15684,"name":"Triumphant Skullcap of the Whale"}
-{"id":15685,"name":"Triumphant Legplates of the Bandit"}
-{"id":15686,"name":"Triumphant Shoulder Pads of Spirit"}
-{"id":15687,"name":"Triumphant Shield of Healing"}
+{"id":15589,"name":"Steadfast Stompers"}
+{"id":15590,"name":"Steadfast Bracelets"}
+{"id":15591,"name":"Steadfast Breastplate"}
+{"id":15592,"name":"Steadfast Buckler"}
+{"id":15593,"name":"Steadfast Coronet"}
+{"id":15594,"name":"Steadfast Cloak"}
+{"id":15595,"name":"Steadfast Gloves"}
+{"id":15596,"name":"Steadfast Legplates"}
+{"id":15597,"name":"Steadfast Shoulders"}
+{"id":15598,"name":"Steadfast Girdle"}
+{"id":15599,"name":"Ancient Greaves"}
+{"id":15600,"name":"Ancient Vambraces"}
+{"id":15601,"name":"Ancient Chestpiece"}
+{"id":15602,"name":"Ancient Crown"}
+{"id":15603,"name":"Ancient Cloak"}
+{"id":15604,"name":"Ancient Defender"}
+{"id":15605,"name":"Ancient Gauntlets"}
+{"id":15606,"name":"Ancient Belt"}
+{"id":15607,"name":"Ancient Legguards"}
+{"id":15608,"name":"Ancient Pauldrons"}
+{"id":15609,"name":"Bonelink Armor"}
+{"id":15610,"name":"Bonelink Bracers"}
+{"id":15611,"name":"Bonelink Cape"}
+{"id":15612,"name":"Bonelink Gauntlets"}
+{"id":15613,"name":"Bonelink Belt"}
+{"id":15614,"name":"Bonelink Sabatons"}
+{"id":15615,"name":"Bonelink Helmet"}
+{"id":15616,"name":"Bonelink Legplates"}
+{"id":15617,"name":"Bonelink Epaulets"}
+{"id":15618,"name":"Bonelink Wall Shield"}
+{"id":15619,"name":"Gryphon Mail Belt"}
+{"id":15620,"name":"Gryphon Mail Bracelets"}
+{"id":15621,"name":"Gryphon Mail Buckler"}
+{"id":15622,"name":"Gryphon Mail Breastplate"}
+{"id":15623,"name":"Gryphon Mail Crown"}
+{"id":15624,"name":"Gryphon Cloak"}
+{"id":15625,"name":"Gryphon Mail Gauntlets"}
+{"id":15626,"name":"Gryphon Mail Greaves"}
+{"id":15627,"name":"Gryphon Mail Legguards"}
+{"id":15628,"name":"Gryphon Mail Pauldrons"}
+{"id":15629,"name":"Formidable Bracers"}
+{"id":15630,"name":"Formidable Sabatons"}
+{"id":15631,"name":"Formidable Chestpiece"}
+{"id":15632,"name":"Formidable Cape"}
+{"id":15633,"name":"Formidable Crest"}
+{"id":15634,"name":"Formidable Circlet"}
+{"id":15635,"name":"Formidable Gauntlets"}
+{"id":15636,"name":"Formidable Belt"}
+{"id":15637,"name":"Formidable Legguards"}
+{"id":15638,"name":"Formidable Shoulder Pads"}
+{"id":15639,"name":"Ironhide Bracers"}
+{"id":15640,"name":"Ironhide Breastplate"}
+{"id":15641,"name":"Ironhide Belt"}
+{"id":15642,"name":"Ironhide Greaves"}
+{"id":15643,"name":"Ironhide Cloak"}
+{"id":15644,"name":"Ironhide Gauntlets"}
+{"id":15645,"name":"Ironhide Helmet"}
+{"id":15646,"name":"Ironhide Legguards"}
+{"id":15647,"name":"Ironhide Pauldrons"}
+{"id":15648,"name":"Ironhide Shield"}
+{"id":15649,"name":"Merciless Bracers"}
+{"id":15650,"name":"Merciless Surcoat"}
+{"id":15651,"name":"Merciless Crown"}
+{"id":15652,"name":"Merciless Cloak"}
+{"id":15653,"name":"Merciless Gauntlets"}
+{"id":15654,"name":"Merciless Belt"}
+{"id":15655,"name":"Merciless Legguards"}
+{"id":15656,"name":"Merciless Epaulets"}
+{"id":15657,"name":"Merciless Shield"}
+{"id":15658,"name":"Impenetrable Sabatons"}
+{"id":15659,"name":"Impenetrable Bindings"}
+{"id":15660,"name":"Impenetrable Breastplate"}
+{"id":15661,"name":"Impenetrable Cloak"}
+{"id":15662,"name":"Impenetrable Gauntlets"}
+{"id":15663,"name":"Impenetrable Belt"}
+{"id":15664,"name":"Impenetrable Helmet"}
+{"id":15665,"name":"Impenetrable Legguards"}
+{"id":15666,"name":"Impenetrable Pauldrons"}
+{"id":15667,"name":"Impenetrable Wall"}
+{"id":15668,"name":"Magnificent Bracers"}
+{"id":15669,"name":"Magnificent Breastplate"}
+{"id":15670,"name":"Magnificent Helmet"}
+{"id":15671,"name":"Magnificent Cloak"}
+{"id":15672,"name":"Magnificent Gauntlets"}
+{"id":15673,"name":"Magnificent Belt"}
+{"id":15674,"name":"Magnificent Greaves"}
+{"id":15675,"name":"Magnificent Guard"}
+{"id":15676,"name":"Magnificent Leggings"}
+{"id":15677,"name":"Magnificent Shoulders"}
+{"id":15678,"name":"Triumphant Sabatons"}
+{"id":15679,"name":"Triumphant Bracers"}
+{"id":15680,"name":"Triumphant Chestpiece"}
+{"id":15681,"name":"Triumphant Cloak"}
+{"id":15682,"name":"Triumphant Gauntlets"}
+{"id":15683,"name":"Triumphant Girdle"}
+{"id":15684,"name":"Triumphant Skullcap"}
+{"id":15685,"name":"Triumphant Legplates"}
+{"id":15686,"name":"Triumphant Shoulder Pads"}
+{"id":15687,"name":"Triumphant Shield"}
 {"id":15688,"name":"Magic Beans"}
 {"id":15689,"name":"Trader's Ring"}
 {"id":15690,"name":"Kodobone Necklace"}
 {"id":15691,"name":"Sidegunner Shottie"}
 {"id":15692,"name":"Kodo Brander"}
-{"id":15693,"name":"Grand Shoulders of the Bandit"}
-{"id":15694,"name":"Merciless Greaves of Nature Protection"}
+{"id":15693,"name":"Grand Shoulders"}
+{"id":15694,"name":"Merciless Greaves"}
 {"id":15695,"name":"Studded Ring Shield"}
 {"id":15696,"name":"Ruined Tome","quest_item":true}
 {"id":15697,"name":"Kodo Rustler Boots"}
@@ -11677,7 +11677,7 @@
 {"id":15884,"name":"Augustus' Receipt Book","quest_item":true}
 {"id":15885,"name":"Pendant of the Sea Lion","quest_item":true}
 {"id":15886,"name":"Timolain's Phylactery","quest_item":true}
-{"id":15887,"name":"Heroic Guard of Spirit"}
+{"id":15887,"name":"Heroic Guard"}
 {"id":15890,"name":"Vanguard Shield"}
 {"id":15891,"name":"Hulking Shield"}
 {"id":15892,"name":"Slayer's Shield"}
@@ -13159,7 +13159,7 @@
 {"id":18292,"name":"Schematic: Core Marksman Rifle"}
 {"id":18293,"name":"Monster - Glaive - 2 Blade B03 Green"}
 {"id":18294,"name":"Elixir of Greater Water Breathing"}
-{"id":18295,"name":"Phasing Boots of Arcane Resistance"}
+{"id":18295,"name":"Phasing Boots"}
 {"id":18296,"name":"Marksman Bands"}
 {"id":18297,"name":"Thornling Seed"}
 {"id":18298,"name":"Unbridled Leggings"}
@@ -13183,7 +13183,7 @@
 {"id":18316,"name":"Obsidian Bauble"}
 {"id":18317,"name":"Tempest Talisman"}
 {"id":18318,"name":"Merciful Greaves"}
-{"id":18319,"name":"Fervent Helm of Arcane Resistance"}
+{"id":18319,"name":"Fervent Helm"}
 {"id":18320,"name":"Demondash Spaulders"}
 {"id":18321,"name":"Energetic Rod"}
 {"id":18322,"name":"Waterspout Boots"}
@@ -13246,7 +13246,7 @@
 {"id":18379,"name":"Odious Greaves"}
 {"id":18380,"name":"Eldritch Reinforced Legplates"}
 {"id":18381,"name":"Evil Eye Pendant"}
-{"id":18382,"name":"Fluctuating Cloak of Arcane Resistance"}
+{"id":18382,"name":"Fluctuating Cloak"}
 {"id":18383,"name":"Force Imbued Gauntlets"}
 {"id":18384,"name":"Bile-etched Spaulders"}
 {"id":18385,"name":"Robe of Everlasting Night"}
@@ -13389,7 +13389,7 @@
 {"id":18526,"name":"Crown of the Ogre King"}
 {"id":18527,"name":"Harmonious Gauntlets"}
 {"id":18528,"name":"Cyclone Spaulders"}
-{"id":18529,"name":"Elemental Plate Girdle of Arcane Resistance"}
+{"id":18529,"name":"Elemental Plate Girdle"}
 {"id":18530,"name":"Ogre Forged Hauberk"}
 {"id":18531,"name":"Unyielding Maul"}
 {"id":18532,"name":"Mindsurge Robe"}
@@ -13505,7 +13505,7 @@
 {"id":18681,"name":"Burial Shawl"}
 {"id":18682,"name":"Ghoul Skin Leggings"}
 {"id":18683,"name":"Hammer of the Vesper"}
-{"id":18684,"name":"Dimly Opalescent Ring of Frost Resistance"}
+{"id":18684,"name":"Dimly Opalescent Ring"}
 {"id":18686,"name":"Bone Golem Shoulders"}
 {"id":18687,"name":"Xorothian Stardust","quest_item":true}
 {"id":18688,"name":"Imp in a Jar","quest_item":true}
@@ -16259,7 +16259,7 @@
 {"id":22222,"name":"Plans: Thick Obsidian Breastplate"}
 {"id":22223,"name":"Foreman's Head Protector"}
 {"id":22224,"name":"Jeering Spectre's Essence","quest_item":true}
-{"id":22225,"name":"Dragonskin Cowl of Fire Resistance"}
+{"id":22225,"name":"Dragonskin Cowl"}
 {"id":22226,"name":"Druidical Remains","quest_item":true}
 {"id":22227,"name":"Starbreeze Village Relic","quest_item":true}
 {"id":22228,"name":"Brilliant Sword of Zealotry","quest_item":true}
@@ -25564,9 +25564,9 @@
 {"id":285279,"name":"Cracked Blacksmith Hammer"}
 {"id":285280,"name":"Mithril Blacksmith Hammer"}
 {"id":285281,"name":"Arcanite Blacksmith Hammer"}
-{"id":285282,"name":"Jagged Knives of Strength"}
-{"id":285283,"name":"Serrated Axes of the Bandit"}
-{"id":285284,"name":"Balanced Knives of Power"}
+{"id":285282,"name":"Jagged Knives"}
+{"id":285283,"name":"Serrated Axes"}
+{"id":285284,"name":"Balanced Knives"}
 {"id":285285,"name":"Schematic: Satchel of Copper Bombs"}
 {"id":285286,"name":"Schematic: Satchel of Bronze Bombs"}
 {"id":285287,"name":"Schematic: Satchel of Iron Bombs"}

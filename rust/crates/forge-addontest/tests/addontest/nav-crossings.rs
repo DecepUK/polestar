@@ -686,7 +686,7 @@ fn skipping_a_crossing_s_near_end_walks_on_later_plans_near_the_crossing_walk_on
 fn thunder_bluff_to_camp_taurajo_walks_to_the_nearby_flight_master_without_leaving_the_city_347() {
 	let legs = run_raw(
 		r#"
-			-- The report's map positions, converted through the shipped frames.
+			-- The report's map positions in the shipped frames.
 			local legs = Polestar.Nav.PlanRoute({
 				c = 1, map = 1456,
 				wx = -850 + (-1545.833 + 850) * 0.5434,
@@ -1220,6 +1220,42 @@ fn blasted_lands_overland_routes_to_swamp_of_sorrows_take_the_road_pass_not_mist
 	assert_eq!(out["coastFromKeep"], json!(["walk", "carbonite-blasted-lands--swamp-of-sorrows", "walk"]));
 	assert_eq!(out["coastZone"], "misty-reed-strand-coast");
 	assert_eq!(out["nethergardeZone"], 1419);
+}
+
+// #6951: Sardor Isle (Feathermoon Stronghold) and Isle of Dread share uiMap 1444 with mainland Feralas, so without
+// isolating the islands in areas, straight-line distance from Feathermoon to The Forgotten Coast beats waiting for
+// the ferry and plots a swim across the bay. Isolating the islands keeps the Isle of Dread swim direct while routing
+// mainland travel through the Feathermoon ferry.
+#[test]
+fn feralas_feathermoon_stronghold_routes_by_boat_not_swimming_6951() {
+	let out = run_raw(
+		r#"
+		local N = Polestar.Nav
+		local function route(from, to)
+			local res = {}
+			for _, l in ipairs(N.PlanRoute({
+				c = 1, map = from.map, wx = from.wx, wy = from.wy,
+				target = to, faction = 1, level = 46, speed = 7,
+			}) or {}) do
+				res[#res + 1] = l.transport and l.transport.id or l.kind
+			end
+			return res
+		end
+		local courierBoat = { c = 1, map = 1444, wx = -5384.4, wy = 2285.7, label = "Wrecked Row Boat" }
+		local shalzarusCave = { c = 1, map = 1444, wx = -5634.5, wy = 3457.5, label = "Mysterious Relic" }
+		emit({
+			toMainland = route({ map = 1444, wx = -4500.3, wy = 3135.0 }, courierBoat),
+			toIsleOfDread = route({ map = 1444, wx = -4381.7, wy = 3289.3 }, shalzarusCave),
+			islandZone = N.travel.ZoneOf(1444, 1, -4500.3, 3135.0),
+			zorbinBeach = N.travel.ZoneOf(1444, 1, -4023.4, 2897.9),
+			courierZone = N.travel.ZoneOf(1444, 1, -5384.4, 2285.7),
+		})"#,
+	);
+	assert_eq!(out["toMainland"], json!(["walk", "boat-feathermoon", "walk"]));
+	assert_eq!(out["toIsleOfDread"], json!(["walk"]));
+	assert_eq!(out["islandZone"], "feathermoon-islands");
+	assert_eq!(out["zorbinBeach"], 1444);
+	assert_eq!(out["courierZone"], 1444);
 }
 
 // #6004 (Giribaldi_TTV): when the walking engine measures a direct swim/walk from the player to the target across a

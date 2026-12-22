@@ -771,3 +771,35 @@ emit({ goal = goal })"#
 	let (x, y) = (goal["x"].as_f64().unwrap_or(0.0), goal["y"].as_f64().unwrap_or(0.0));
 	assert!((x - 26.97).abs() < 0.001 && (y - 34.68).abs() < 0.001, "on the nearest miner: {out}");
 }
+
+#[test]
+fn kroldok_materials_use_the_auction_house_for_each_faction_5427() {
+	if skip() {
+		return;
+	}
+	for (key, player, quest, city) in [("compound-key-h", &ORGRIMMAR, 94974, 1454), ("compound-key-a", &STORMWIND, 94981, 1453)] {
+		let who = Who { at: [2548.0, 59.92, 45.97], ..*player };
+		let out = attune_guide(
+			&format!("kroldok-stronghold:{key}"),
+			&who,
+			44,
+			r#"
+for _, s in ipairs(def.steps) do
+	for _, g in ipairs(s.goals) do
+		if g.t == "collect" then emit({item=g.item, map=g.map, quest=g.quest, count=g.count}) end
+	end
+end
+C_PlayerInfo = { IsSelfFoundActive = function() return true end }
+local gathering = D.AttuneGuide("kroldok-stronghold", a.id)
+for _, s in ipairs(gathering.steps) do
+	for _, g in ipairs(s.goals) do
+		if g.item == 4304 then emit({selfFoundMap=g.map}) end
+	end
+end"#,
+		);
+		assert!(out.iter().any(|g| g["selfFoundMap"].is_number() && g["selfFoundMap"] != city), "{key}: {out:?}");
+		for (item, count) in [(4304, 4), (3575, 12)] {
+			assert!(out.contains(&json!({"item":item, "map":city, "quest":quest, "count":count})), "{key} item {item}: {out:?}");
+		}
+	}
+}

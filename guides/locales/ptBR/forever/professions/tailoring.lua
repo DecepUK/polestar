@@ -207,8 +207,8 @@ return {
 
 	-- Step 51: Craft 23 Bolts of Mageweave · keep them for the leggings at 185
 	["Craft 23 Bolts of Mageweave · keep them for the leggings at 185"] = "",
-	-- {skill:197} Tailoring
-	["They take {skill:197} to about 150."] = "",
+	-- {item:4338} Mageweave Cloth
+	["Each extra bolt for skill takes 5 more {item:4338}."] = "",
 
 	-- Step 53: Buy 40 Red Dye
 	-- {item:2604} Red Dye

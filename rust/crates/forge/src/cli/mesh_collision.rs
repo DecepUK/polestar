@@ -39,10 +39,11 @@ pub fn check(root: &Path, wow: &Path, map: u32, links: &[OffMeshLink], reviewed:
 		let stitch = l.move_type == move_type::STITCH;
 		let recorded = !stitch && l.flags & offmesh_flags::EMPIRICAL_VERIFIED != 0;
 		let wall_only = (i < reviewed && stitch) || recorded;
+		let automatic = stitch && i >= reviewed && l.flags & offmesh_flags::EMPIRICAL_VERIFIED == 0;
 		let fall = !stitch && (i >= reviewed || !recorded);
 		for col in c..=cc {
 			for row in r..=rr {
-				jobs.entry((col, row)).or_insert_with(Vec::new).push((i, lo, hi, Sweep::new(a, b, fall), wall_only));
+				jobs.entry((col, row)).or_insert_with(Vec::new).push((i, lo, hi, Sweep::new(a, b, fall), wall_only, automatic.then(|| Sweep::stitch(a, b))));
 			}
 		}
 	}
@@ -68,12 +69,14 @@ pub fn check(root: &Path, wow: &Path, map: u32, links: &[OffMeshLink], reviewed:
 			for x in bin(x1, row)..=bin(x0, row) {
 				for y in bin(y1, col)..=bin(y0, col) {
 					for &j in &bins[x * 32 + y] {
-						let (i, lo, hi, sweep, wall_only) = &group[j];
-						if masks[*i] == 3 || x1 < lo[0] || x0 > hi[0] || y1 < lo[1] || y0 > hi[1] {
+						let (i, lo, hi, sweep, wall_only, stitch) = &group[j];
+						if masks[*i] & 3 == 3 || masks[*i] & 12 == 12 || x1 < lo[0] || x0 > hi[0] || y1 < lo[1] || y0 > hi[1] {
 							continue;
 						}
 						let face = std::array::from_fn(|m| std::array::from_fn(|k| t[3 * m + k] as f64));
-						if *wall_only {
+						if let Some([forward, reverse]) = stitch {
+							masks[*i] |= forward.stitch_mask(face) | (reverse.stitch_mask(face) << 2);
+						} else if *wall_only {
 							if sweep.wall(face) {
 								masks[*i] = 3;
 							}
@@ -85,6 +88,7 @@ pub fn check(root: &Path, wow: &Path, map: u32, links: &[OffMeshLink], reviewed:
 			}
 		}
 	}
-	eprintln!("map {map}: collision rejected {} connectors", masks.iter().filter(|&&m| m == 3).count());
-	Ok(masks.into_iter().map(|m| m != 3).collect())
+	let clear = |m: u8| m & 3 != 3 && m & 12 != 12;
+	eprintln!("map {map}: collision rejected {} connectors", masks.iter().filter(|&&m| !clear(m)).count());
+	Ok(masks.into_iter().map(clear).collect())
 }

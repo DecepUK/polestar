@@ -289,9 +289,9 @@ step Blackrock Depths: the Ring of Law
   zone Searing Gorge
   tip Blackrock Depths is the dungeon inside Blackrock Mountain, between the Searing Gorge and the Burning Steppes; a group of five. Walk into the Ring of Law so High Justice Grimstone sentences you, and while he reads the sentence plant the Banner of Provocation in the middle of the ring. After the first wave, Theldren and his gladiators come instead of the usual boss: five elites who fight like players (crowd control, dispels, no taunts). Kill them all; Theldren drops the Top Piece of Lord Valthalak's Amulet.
   level 59
-  use 21986 optional @34.8,85.3 live group 5  -- Banner of Provocation, in the ring
-  kill 16059 quest 9015.1 @34.8,85.3 live group 5  -- Theldren
-  collect 22047 quest 9015.2 @34.8,85.3 live  -- Top Piece of Lord Valthalak's Amulet
+  use 21986 optional @26.8,72.6 live group 5  -- Banner of Provocation, in the ring
+  kill 16059 quest 9015.1 @26.8,72.6 live group 5  -- Theldren
+  collect 22047 quest 9015.2 @26.8,72.6 live  -- Top Piece of Lord Valthalak's Amulet
 
 step Anthion Harmon: Anthion's Parting Words
   when group 9015
@@ -358,8 +358,8 @@ step Blackrock Depths and Upper Blackrock Spire
   zone Searing Gorge
   tip Lord Incendius guards the Black Anvil in Blackrock Depths (a group of five). Pyroguard Emberseer is the first boss of Upper Blackrock Spire, a group of up to ten. Each player with the quest loots their own.
   level 60
-  kill 9017 @34.8,85.3 live group 5  -- Lord Incendius, Blackrock Depths
-  collect 21987 quest 8961.1 @34.8,85.3 live
+  kill 9017 @26.8,72.6 live group 5  -- Lord Incendius, Blackrock Depths
+  collect 21987 quest 8961.1 @26.8,72.6 live
   kill 9816 @34.8,85.3 live group 10  -- Pyroguard Emberseer, Upper Blackrock Spire
   collect 21988 quest 8961.2 @34.8,85.3 live
 
@@ -377,6 +377,7 @@ step Bodley: Components of Importance
   tip Bodley's next task depends on your class: the piece the summoning brazier needs.
   level 60
   collect 22014 quest 8961.4 @32.2,25.8  -- Hallowed Brazier
+  use 22115 optional @32.2,25.8 map 1428
   turnin 8961
 
 step Components of Importance
@@ -395,6 +396,7 @@ step Components of Importance: Brilliant Sword of Zealotry
 step Bodley: The Left Piece of Lord Valthalak's Amulet
   when group 8964
   zone Burning Steppes
+  use 22115 optional @32.2,25.8 map 1428
   turnin 8964
 
 step The Left Piece of Lord Valthalak's Amulet
@@ -417,6 +419,7 @@ step The Left Piece of Lord Valthalak's Amulet: Jarien and Sothos
 step Bodley: I See Alcaz Island In Your Future...
   when group 8968
   zone Burning Steppes
+  use 22115 optional @32.2,25.8 map 1428
   turnin 8968
 
 step I See Alcaz Island In Your Future...
@@ -435,6 +438,7 @@ step Bloodkelp
 step Bodley: More Components of Importance
   when group 8970
   zone Burning Steppes
+  use 22115 optional @32.2,25.8 map 1428
   turnin 8970
 
 step More Components of Importance
@@ -453,6 +457,7 @@ step More Components of Importance: Starbreeze Village Relic
 step Bodley: The Right Piece of Lord Valthalak's Amulet
   when group 8985
   zone Burning Steppes
+  use 22115 optional @32.2,25.8 map 1428
   turnin 8985
 
 step The Right Piece of Lord Valthalak's Amulet
@@ -476,6 +481,7 @@ step The Right Piece of Lord Valthalak's Amulet: Isalien
 step Bodley: Final Preparations
   when group 8990
   zone Burning Steppes
+  use 22115 optional @32.2,25.8 map 1428
   turnin 8990
 
 step Final Preparations
@@ -510,6 +516,7 @@ step Bodley: Back to the Beginning
   when group 8995
   zone Burning Steppes
   tip Hand Bodley the Brazier of Beckoning.
+  use 22115 optional @32.2,25.8 map 1428
   turnin 8996
   accept 8997 only Alliance
   accept 8998 only Horde

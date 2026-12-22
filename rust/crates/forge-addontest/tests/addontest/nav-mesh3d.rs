@@ -10,7 +10,7 @@ use std::path::{Path, PathBuf};
 use std::time::Instant;
 
 use flate2::read::ZlibDecoder;
-use forge_addontest::run::{addons_dir, dir_files, lua_string, parse_emitted, stubs_dir};
+use forge_addontest::run::{addons_dir, dir_files, lua_string, parse_emitted, path_dir, stubs_dir};
 use forge_navmesh::cost::{Profile, Style};
 use forge_navmesh::router::{MeshRouter, SearchOpts};
 use mlua::Lua;
@@ -92,7 +92,7 @@ fn open_nav3d_lua(pack: &Path, native_zlib: bool, before_lua: &str) -> (Lua, std
 	let stubs = stubs_dir();
 	let mut init = format!(
 		"package.path = {} .. package.path\ndofile({})\ndofile({})\n",
-		lua_string(&format!("{}/?.lua;", stubs.display())),
+		lua_string(&format!("{}/?.lua;", path_dir(&stubs))),
 		lua_string(&stubs.join("wow_stub.lua").to_string_lossy()),
 		lua_string(&stubs.join("stub_encoding.lua").to_string_lossy()),
 	);

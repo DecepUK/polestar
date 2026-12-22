@@ -1,0 +1,15 @@
+{
+  "zones": { "1429": { "id": 1429, "name": "Elwynn Forest", "type": 3 } },
+  "map-frames": {
+    "era": { "1429": { "c": 0, "left": 888.8, "right": -111.2, "top": -11619, "bottom": -12619 } },
+    "forever": { "1429": { "c": 0, "left": 1088.8, "right": -911.2, "top": -11419, "bottom": -13419 } }
+  },
+  "quests": { "95940": { "id": 95940, "level": 12, "title": "Camp Tokens", "objectives": [{ "type": "item", "id": 95940, "count": 5 }] } },
+  "items": { "95940": { "id": 95940, "name": "Camp Token", "drops": { "npc": { "95941": 100, "95942": 20 }, "object": {} }, "vendors": [] } },
+  "npcs": {
+    "95941": { "id": 95941, "name": "Leader", "level": 8, "spawns": { "1429": { "f": "e", "pts": [[20,20]] } } },
+    "95942": { "id": 95942, "name": "Scout", "level": 14, "spawns": { "1429": { "f": "e", "pts": [[60,60],[61,60]], "more": [[62,60],[63,60]] } } },
+    "95943": { "id": 95943, "name": "Walker", "spawns": { "1429": { "f": "l", "pts": [[20,20],[60,60]] } } },
+    "95944": { "id": 95944, "name": "Guard", "spawns": { "1429": { "f": "l", "pts": [[60,60]] } } }
+  }
+}

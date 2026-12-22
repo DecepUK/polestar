@@ -371,24 +371,24 @@ return {
 	-- plural, as words: Tender Wolf Steaks = {item:18045} Tender Wolf Steak
 	["For 55 Tender Wolf Steaks."] = "用于制作 55 份嫩狼肉排。",
 
-	-- Step 94: Get 12 Giant Eggs
+	-- Step 94: Reach level 35
+	["Reach level 35"] = "角色达到 35 级",
+	-- {quest:6610} Clamlette Surprise
+	["{quest:6610} asks for level 35."] = "任务{quest:6610} 要求角色达到 35 级。",
+
+	-- Step 95: Get 12 Giant Eggs
 	-- plural, as words: Giant Eggs = {item:12207} Giant Egg
 	["Get 12 Giant Eggs"] = "获取 12 枚巨蛋",
 	-- {quest:6610} Clamlette Surprise · {skill:185} Cooking
 	["For {quest:6610}, which teaches Artisan {skill:185}."] = "用于任务{quest:6610}，完成后可学会专家级{skill:185}。",
 
-	-- Step 95: Get 10 Zesty Clam Meat
+	-- Step 96: Get 10 Zesty Clam Meat
 	-- {item:7974} Zesty Clam Meat
 	["Get 10 {item:7974}"] = "获取 10 份{item:7974}",
 
-	-- Step 96: Get 20 Alterac Swiss
+	-- Step 97: Get 20 Alterac Swiss
 	-- {item:8932} Alterac Swiss
 	["Get 20 {item:8932}"] = "获取 20 块{item:8932}",
-
-	-- Step 97: Reach level 35
-	["Reach level 35"] = "角色达到 35 级",
-	-- {quest:6610} Clamlette Surprise
-	["{quest:6610} asks for level 35."] = "任务{quest:6610} 要求角色达到 35 级。",
 
 	-- Step 98: Accept Clamlette Surprise
 	-- {quest:6610} Clamlette Surprise

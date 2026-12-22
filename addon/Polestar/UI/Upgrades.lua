@@ -271,15 +271,30 @@ end
 function UP.MenuItem()
 	local Gear = ns.Gear
 	if not (Gear and Gear.IsEnabled and Gear.IsEnabled() and Gear.RouteUpgrades) then return nil end
-	local list, meta = Gear.RouteUpgrades(false)
-	if meta and meta.noGuide then return nil end
+	if Gear.CanScore and not Gear.CanScore() then return nil end
+	local E = ns.Engine
+	if not (E and E.GetGuide and E.GetGuide()) then return nil end
+	local list, meta
+	if Gear.CachedRouteUpgrades then
+		list, meta = Gear.CachedRouteUpgrades(false)
+	else
+		list, meta = Gear.RouteUpgrades(false)
+	end
+	if not meta then
+		return {
+			text = L["Upgrades within reach"],
+			icon = "qol-upgrade",
+			onClick = function() UP.Show(false) end,
+		}
+	end
+	if meta.noGuide then return nil end
 	if list and #list > 0 then
 		return {
 			text = format(L["Upgrades within reach (%d)"], #list),
 			icon = "qol-upgrade",
 			onClick = function() UP.Show(false) end,
 		}
-	elseif meta and (meta.total or 0) > 0 then
+	elseif (meta.total or 0) > 0 then
 		return {
 			text = format(L["Upgrades on your route (%d)"], meta.total),
 			icon = "qol-upgrade",
@@ -295,5 +310,8 @@ ns.On("SHOW_UPGRADES", function() UP.Show(false) end)
 ns.On("GEAR_UPDATED", UP.Layout)
 ns.On("GUIDE_CHANGED", UP.Layout)
 ns.On("STEP_CHANGED", UP.Layout)
-ns.On("STEP_UPDATED", UP.Layout)
 ns.On("ITEMDB_LOADED", UP.Layout)
+-- A reward can disappear without changing the current step.
+ns.RegisterEvent("QUEST_TURNED_IN", UP.Layout)
+ns.On("PLAYER_SKIPPED_QUEST", UP.Layout)
+ns.On("PLAYER_UNSKIPPED_QUEST", UP.Layout)

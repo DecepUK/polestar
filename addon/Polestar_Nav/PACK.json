@@ -209,7 +209,7 @@
 		"Nav/Nav2991.lua": "b84ec59baae9ceb413d3027db21ae7335788fdbbb829faa771bad6c67ffe7cfc",
 		"Nav/Nav2991_1.lua": "bdecfae8c5df56ffffd06d53856429763e9435b0da6a49fb7c28a0cd7e1a3a71",
 		"Nav/Nav2991_2.lua": "52bd636b87631ced4ab50ff2270917941663428cd9f3e802a8804da64ba26a04",
-		"Nav/Chokepoints.lua": "7c932fcf3094f02d0771ca31ae1ea8bb2051786d3a72d2955b7f239b6eb0e55a"
+		"Nav/Chokepoints.lua": "c1c842c211b02b90de149e0d9122cb8de46a38ecd27119e966b2719213cdec27"
 	},
 	"loaders": {
 		"Nav/Nav.xml": "bc4b89221745debbec977f696dfa3d12a18e85bf8c417803915e86c233397c37",

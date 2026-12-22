@@ -175,11 +175,21 @@ fn name_of(data: &Data, kind: &str, id: &V) -> Option<String> {
 	}
 }
 
-/// Distance between two points on one map: yards when the map's size is known, else map percent.
-fn distance(data: &Data, map: &V, ax: f64, ay: f64, bx: f64, by: f64) -> f64 {
-	let size = data.map_size(map);
-	let dx = (ax - bx) * if size.truthy() { size.get("w").num() / 100.0 } else { 1.0 };
-	let dy = (ay - by) * if size.truthy() { size.get("h").num() / 100.0 } else { 1.0 };
+// Yard measurements must use the destination frame, even on maps with both sets of bounds.
+fn bounds(data: &Data, map: &V, f: &V) -> V {
+	let live = data.map_frames.get("forever").get(&map.to_js_string());
+	if f.as_str() != Some("e") && live.truthy() {
+		live
+	} else {
+		data.frame(map)
+	}
+}
+
+fn distance(data: &Data, map: &V, f: &V, ax: f64, ay: f64, bx: f64, by: f64) -> f64 {
+	let frame = bounds(data, map, f);
+	let (sx, sy) = if frame.truthy() { crate::cluster::scale_of(&frame) } else { (1., 1.) };
+	let dx = (ax - bx) * sx;
+	let dy = (ay - by) * sy;
 	(dx * dx + dy * dy).sqrt()
 }
 
@@ -260,7 +270,7 @@ pub fn pick_spawn(data: &Data, candidates: &[V], zone_map: &V, prev: &V, used_ma
 			let (bx, by) = (num(prev, "x"), num(prev, "y"));
 			for (cand, s) in &on {
 				for p in s.get("pts").items() {
-					let d = distance(data, m, px(&p), py(&p), bx, by);
+					let d = distance(data, m, &s.get("f"), px(&p), py(&p), bx, by);
 					if best.as_ref().is_none_or(|b| d < b.0) {
 						best = Some((d, cand.clone(), px(&p), py(&p), s.get("f")));
 					}
@@ -306,11 +316,19 @@ fn on_map(data: &Data, all: &[(V, Vec<V>)], map: &V, sides: Option<&V>, rares: b
 		elites = on.iter().filter(|o| includes(&el, &o.0)).cloned().collect();
 		on.retain(|o| includes(&normal, &o.0));
 	}
-	if let Some((near, _)) = level_split(data, &on.iter().map(|o| o.0.clone()).collect::<Vec<_>>(), qlvl) {
-		on.retain(|o| includes(&near, &o.0));
+	// The common dropper bar can admit mobs below half the best chance.
+	// Exclude higher camps before deciding which odds to use.
+	if let Some((_, above)) = level_split(data, &on.iter().map(|o| o.0.clone()).collect::<Vec<_>>(), qlvl, true) {
+		on.retain(|o| !includes(&above, &o.0));
 	}
 	if on.iter().any(|o| o.0.get("chance").is_num()) {
-		let best = js_max(on.iter().map(|o| chance_of(&o.0)));
+		// An isolated pet or named mob can drop every time (#7089). Set the bar from repeatable local sources.
+		let common = on.iter().filter(|(c, s)| {
+			let places = s.get("pts").len() + s.get("more").len();
+			let minimum = if chance_of(c) == 100.0 { 4 } else { 2 };
+			c.get("kind").as_str() == Some("npc") && places >= minimum && chance_of(c) >= COMMON_SOURCE_BAR
+		});
+		let best = common.map(|o| chance_of(&o.0)).reduce(f64::max).unwrap_or_else(|| js_max(on.iter().map(|o| chance_of(&o.0))));
 		let likely: Vec<(V, V)> = on.iter().filter(|o| chance_of(&o.0) >= best / 2.0 && (chance_of(&o.0) >= 1.0 || best < 1.0)).cloned().collect();
 		if !likely.is_empty() {
 			on = likely;
@@ -378,7 +396,7 @@ fn spot_npcs(data: &Data, goal: &V, sources: &[V], map: &V, f: &V, linked: Optio
 				.iter()
 				.enumerate()
 				.filter_map(|(i, (_, _, pts))| {
-					let n = pts.iter().filter(|p| distance(data, map, px(p), py(p), sx, sy) <= r + 1.0).count();
+					let n = pts.iter().filter(|p| distance(data, map, f, px(p), py(p), sx, sy) <= r + 1.0).count();
 					(n > 0).then_some((i, n))
 				})
 				.collect();
@@ -390,7 +408,7 @@ fn spot_npcs(data: &Data, goal: &V, sources: &[V], map: &V, f: &V, linked: Optio
 	let links: Vec<bool> = mobs.iter().map(|m| linked.is_none_or(|l| l.iter().any(|s| s.get("kind").as_str() == Some("npc") && s.get("id").strict_eq(&m.0)))).collect();
 	let pts: Vec<V> = mobs.iter().flat_map(|m| m.2.iter().cloned()).collect();
 	let owners: Vec<usize> = mobs.iter().enumerate().flat_map(|(i, m)| m.2.iter().map(move |_| i)).collect();
-	let areas = spawn_areas(&pts, &data.frame(map));
+	let areas = spawn_areas(&pts, &bounds(data, map, f));
 	let expanded: Vec<Vec<(usize, usize)>> = spots
 		.iter()
 		.enumerate()
@@ -398,7 +416,7 @@ fn spot_npcs(data: &Data, goal: &V, sources: &[V], map: &V, f: &V, linked: Optio
 			let (sx, sy, r) = (num(spot, "x"), num(spot, "y"), num(spot, "r"));
 			let mut counts = vec![0usize; mobs.len()];
 			for area in &areas {
-				if !area.iter().any(|&p| distance(data, map, px(&pts[p]), py(&pts[p]), sx, sy) <= r + 1.0) {
+				if !area.iter().any(|&p| distance(data, map, f, px(&pts[p]), py(&pts[p]), sx, sy) <= r + 1.0) {
 					continue;
 				}
 				for &p in area {
@@ -490,7 +508,7 @@ fn loop_npcs(data: &Data, goal: &V, drops: &V, map: &V, f: &V) {
 	let at = |mobs: &[(V, String, Vec<V>)], spot: &V| -> Vec<(V, String)> {
 		let (sx, sy, r) = (num(spot, "x"), num(spot, "y"), num(spot, "r"));
 		let mut here: Vec<(usize, &(V, String, Vec<V>))> =
-			mobs.iter().map(|m| (m.2.iter().filter(|p| distance(data, map, px(p), py(p), sx, sy) <= r + 1.0).count(), m)).filter(|(n, _)| *n > 0).collect();
+			mobs.iter().map(|m| (m.2.iter().filter(|p| distance(data, map, f, px(p), py(p), sx, sy) <= r + 1.0).count(), m)).filter(|(n, _)| *n > 0).collect();
 		here.sort_by_key(|h| std::cmp::Reverse(h.0));
 		here.into_iter().map(|(_, m)| (m.0.clone(), m.1.clone())).collect()
 	};
@@ -506,15 +524,28 @@ fn loop_npcs(data: &Data, goal: &V, drops: &V, map: &V, f: &V) {
 		})
 		.collect();
 	let mut list: Vec<(V, String)> = Vec::new();
-	for m in per.iter().flatten() {
-		if !list.iter().any(|n| n.0.strict_eq(&m.0)) {
-			list.push(m.clone());
+	let mut ids = Vec::new();
+	// Reserve the primary names and resolve empty stops before adding alternatives.
+	for alt in [false, true] {
+		let rows: Vec<_> = per.iter().zip(&spots).filter(|(_, s)| s.get("alt").truthy() == alt).map(|(row, _)| row).collect();
+		for m in rows.iter().flat_map(|row| row.iter()) {
+			if !list.iter().any(|n| n.0.strict_eq(&m.0)) {
+				list.push(m.clone());
+			}
+		}
+		if !alt && list.is_empty() {
+			for n in goal.get("fromNpcs").items() {
+				list.push((n.get("npc"), n.get("npcName").to_js_string()));
+			}
+		}
+		for row in rows {
+			let names = if !alt && row.is_empty() { &list } else { row };
+			ids.push(names.iter().map(|m| m.0.clone()).collect::<Vec<V>>());
 		}
 	}
 	if list.is_empty() {
 		return;
 	}
-	let ids: Vec<Vec<V>> = per.iter().map(|here| if here.is_empty() { list.iter().map(|n| n.0.clone()).collect() } else { here.iter().map(|n| n.0.clone()).collect() }).collect();
 	let names = |l: &[(V, String)]| -> Vec<V> { l.iter().map(|(id, name)| obj! { "npc" => id.clone(), "npcName" => name.clone() }.into()).collect() };
 	goal.as_obj().unwrap().delete("fromNpcsAt");
 	if list.len() <= MAX_SOURCE_NPCS && ids.iter().all(|l| l.len() == list.len()) {
@@ -666,7 +697,7 @@ fn point_sources(data: &Data, sources: &[V], map: &V, f: &V, x: f64, y: f64, nea
 	for src in sources {
 		let mut d = f64::INFINITY;
 		for p in spawn_points_of(data, std::slice::from_ref(src), map, f) {
-			d = d.min(distance(data, map, px(&p), py(&p), x, y));
+			d = d.min(distance(data, map, f, px(&p), py(&p), x, y));
 		}
 		if d <= near {
 			out.push((src.clone(), d));
@@ -692,7 +723,7 @@ fn elite_split(data: &Data, cands: &[V], sides: &V, rares: bool) -> Option<(Vec<
 
 /// Droppers near a quest's level crowded out by ones far above it, or named beside ones far above it (resolve.js
 /// levelSplit, #2744). -> (near, above) | None
-fn level_split(data: &Data, cands: &[V], qlvl: f64) -> Option<(Vec<V>, Vec<V>)> {
+fn level_split(data: &Data, cands: &[V], qlvl: f64, common: bool) -> Option<(Vec<V>, Vec<V>)> {
 	if !(qlvl > 0.0) || !cands.iter().any(|c| c.get("chance").is_num()) {
 		return None;
 	}
@@ -717,7 +748,7 @@ fn level_split(data: &Data, cands: &[V], qlvl: f64) -> Option<(Vec<V>, Vec<V>)> 
 	}
 	let all = likely(cands);
 	let near = likely(&rest);
-	if near.iter().any(|c| !includes(&all, c)) || above.iter().any(|c| includes(&all, c)) {
+	if common || near.iter().any(|c| !includes(&all, c)) || above.iter().any(|c| includes(&all, c)) {
 		Some((near, above))
 	} else {
 		None
@@ -808,11 +839,11 @@ fn tie(a: &V, b: &V) -> f64 {
 }
 
 /// Up to `cap` clusters spread evenly: from the one nearest (x, y), then the one farthest from every pick.
-fn evenly(data: &Data, map: &V, clusters: &[V], cap: usize, x: f64, y: f64) -> Vec<V> {
+fn evenly(data: &Data, map: &V, f: &V, clusters: &[V], cap: usize, x: f64, y: f64) -> Vec<V> {
 	if clusters.len() <= cap {
 		return clusters.to_vec();
 	}
-	let dist = |a: &V, bx: f64, by: f64| distance(data, map, num(a, "x"), num(a, "y"), bx, by);
+	let dist = |a: &V, bx: f64, by: f64| distance(data, map, f, num(a, "x"), num(a, "y"), bx, by);
 	let mut rest: Vec<V> = clusters.to_vec();
 	rest.sort_by(|a, b| ord(jor(dist(a, x, y) - dist(b, x, y), tie(a, b))));
 	let first = rest.remove(0);
@@ -837,14 +868,14 @@ fn evenly(data: &Data, map: &V, clusters: &[V], cap: usize, x: f64, y: f64) -> V
 }
 
 /// The spots as a walk from (x, y): each next one the nearest left.
-fn walk(data: &Data, map: &V, spots: &[V], x: f64, y: f64) -> Vec<V> {
+fn walk(data: &Data, map: &V, f: &V, spots: &[V], x: f64, y: f64) -> Vec<V> {
 	let mut left: Vec<V> = spots.to_vec();
 	let mut out = Vec::new();
 	let (mut atx, mut aty) = (x, y);
 	while !left.is_empty() {
 		let mut bi = 0;
 		for i in 1..left.len() {
-			let d = distance(data, map, num(&left[i], "x"), num(&left[i], "y"), atx, aty) - distance(data, map, num(&left[bi], "x"), num(&left[bi], "y"), atx, aty);
+			let d = distance(data, map, f, num(&left[i], "x"), num(&left[i], "y"), atx, aty) - distance(data, map, f, num(&left[bi], "x"), num(&left[bi], "y"), atx, aty);
 			let (li, lb) = (&left[i], &left[bi]);
 			if d < 0.0 || (d == 0.0 && (num(li, "n") > num(lb, "n") || (num(li, "n") == num(lb, "n") && jor(num(li, "x") - num(lb, "x"), num(li, "y") - num(lb, "y")) < 0.0))) {
 				bi = i;
@@ -927,9 +958,27 @@ fn spawn_points_of(data: &Data, sources: &[V], map: &V, f: &V) -> Vec<V> {
 	for src in sources {
 		for s in data.spawns(&src.get("kind").to_js_string(), &src.get("id")) {
 			let sf: V = if s.get("f").as_str() == Some("e") { "e".into() } else { V::Undef };
-			if s.get("map").strict_eq(map) && sf.strict_eq(f) {
-				pts.extend(s.get("pts").items());
-				pts.extend(s.get("more").items());
+			if !s.get("map").strict_eq(map) {
+				continue;
+			}
+			let places = s.get("pts").items().into_iter().chain(s.get("more").items());
+			if sf.strict_eq(f) {
+				pts.extend(places);
+				continue;
+			}
+			let era = data.era_frame(map);
+			let live = data.map_frames.get("forever").get(&map.to_js_string());
+			if !era.truthy() || !live.truthy() || !era.get("c").strict_eq(&live.get("c")) {
+				continue;
+			}
+			let (src, dst) = if sf.truthy() { (era, live) } else { (live, era) };
+			let project = |n: f64, a: &str, b: &str| ((num(&src, a) - num(&dst, a)) * 100. + n * (num(&src, b) - num(&src, a))) / (num(&dst, b) - num(&dst, a));
+			for p in places {
+				let x = project(px(&p), "left", "right");
+				let y = project(py(&p), "top", "bottom");
+				if x.is_finite() && y.is_finite() {
+					pts.push(vec![V::from(x), V::from(y)].into());
+				}
 			}
 		}
 	}
@@ -953,7 +1002,7 @@ fn spawn_spots(data: &Data, sources: &[V], map: &V, f: &V, mut x: f64, mut y: f6
 	if pts.len() < 2 {
 		return None;
 	}
-	let frame = data.frame(map);
+	let frame = bounds(data, map, f);
 	let spread = extent90(&pts, &frame) > SPREAD_YARDS;
 	let clusters: Vec<V> = if pts.len() <= SPOT_CAP {
 		crate::cluster::cluster_points(&pts, &frame, SPOT_CLUSTER_YARDS, f64::INFINITY, SPOT_MIN_RADIUS)
@@ -1004,7 +1053,7 @@ fn spawn_spots(data: &Data, sources: &[V], map: &V, f: &V, mut x: f64, mut y: f6
 		let mut ds: Vec<(V, f64)> = spots
 			.into_iter()
 			.map(|s| {
-				let d = distance(data, map, num(&s, "x"), num(&s, "y"), x, y);
+				let d = distance(data, map, f, num(&s, "x"), num(&s, "y"), x, y);
 				(s, d)
 			})
 			.collect();
@@ -1022,9 +1071,9 @@ fn spawn_spots(data: &Data, sources: &[V], map: &V, f: &V, mut x: f64, mut y: f6
 		out
 	};
 	let spots = if pts.len() <= SPOT_CAP {
-		with_rest(if spread { walk(data, map, &open, x, y) } else { nearest_first(open.clone()) })
+		with_rest(if spread { walk(data, map, f, &open, x, y) } else { nearest_first(open.clone()) })
 	} else if spread {
-		with_rest(walk(data, map, &evenly(data, map, &open, SPREAD_CAP, x, y), x, y))
+		with_rest(walk(data, map, f, &evenly(data, map, f, &open, SPREAD_CAP, x, y), x, y))
 	} else {
 		let camps: Vec<V> = if open.iter().any(|s| num(s, "n") > 1.0) { open.iter().filter(|s| num(s, "n") > 1.0).cloned().collect() } else { open.clone() };
 		let mut nf = nearest_first(camps);
@@ -1058,7 +1107,7 @@ fn exact_points(data: &Data, sources: &[V], map: &V, f: &V, x: f64, y: f64, elit
 	}
 	let object = kind.as_str() == Some("object");
 	let cap = if object { OBJECT_POINTS } else { NPC_POINTS };
-	let apart = |p: &V, q: &V| distance(data, map, px(p), py(p), px(q), py(q));
+	let apart = |p: &V, q: &V| distance(data, map, f, px(p), py(p), px(q), py(q));
 	let mut pts: Vec<V> = Vec::new();
 	for p in spawn_points_of(data, sources, map, f) {
 		if !pts.iter().any(|q| apart(q, &p) < POINT_SAME_YARDS) {
@@ -1084,7 +1133,7 @@ fn exact_points(data: &Data, sources: &[V], map: &V, f: &V, x: f64, y: f64, elit
 	// The points the arrow may take: outside elite camps, then not strays, each while any point is left.
 	let elite_pts = spawn_points_of(data, elites, map, f);
 	let in_camp = |p: &V| elite_pts.iter().filter(|&e| apart(e, p) <= SPOT_CLUSTER_YARDS).count() > 1;
-	let strays = stray_points(&pts, &data.frame(map));
+	let strays = stray_points(&pts, &bounds(data, map, f));
 	let keep = |open: Vec<bool>, out: &dyn Fn(&V) -> bool| -> Vec<bool> {
 		let rest: Vec<bool> = open.iter().zip(&pts).map(|(&o, p)| o && !out(p)).collect();
 		if rest.contains(&true) {
@@ -1100,7 +1149,7 @@ fn exact_points(data: &Data, sources: &[V], map: &V, f: &V, x: f64, y: f64, elit
 	if !strays.is_empty() {
 		open = keep(open, &|p: &V| strays.contains(&ptr_key(p)));
 	}
-	let from_goal = |i: usize| distance(data, map, px(&pts[i]), py(&pts[i]), x, y);
+	let from_goal = |i: usize| distance(data, map, f, px(&pts[i]), py(&pts[i]), x, y);
 	let nearest = |only_open: bool| (0..pts.len()).filter(|&i| !only_open || open[i]).min_by(|&a, &b| ord(from_goal(a) - from_goal(b)));
 	let at = match nearest(false) {
 		Some(i) if !open[i] => nearest(true).map(|j| (round2(px(&pts[j])), round2(py(&pts[j])))),
@@ -1128,7 +1177,7 @@ fn hand_spots(data: &Data, sources: &[V], map: &V, f: &V, x: f64, y: f64, near: 
 		return V::Undef;
 	}
 	let pts = spawn_points_of(data, sources, map, f);
-	if !pts.iter().any(|p| distance(data, map, px(p), py(p), x, y) <= near) {
+	if !pts.iter().any(|p| distance(data, map, f, px(p), py(p), x, y) <= near) {
 		return V::Undef;
 	}
 	let Some(sp) = spawn_spots(data, sources, map, f, x, y, &[]) else {
@@ -1138,7 +1187,7 @@ fn hand_spots(data: &Data, sources: &[V], map: &V, f: &V, x: f64, y: f64, near: 
 	let mut own_n = 0.0;
 	let mut alts: Vec<(V, f64)> = Vec::new();
 	for s in &sp.spots {
-		let d = distance(data, map, num(s, "x"), num(s, "y"), x, y);
+		let d = distance(data, map, f, num(s, "x"), num(s, "y"), x, y);
 		if d <= num(s, "r") + SPOT_MIN_RADIUS {
 			own_r = own_r.max((d + num(s, "r")).ceil());
 			own_n += num(s, "n");
@@ -1148,7 +1197,7 @@ fn hand_spots(data: &Data, sources: &[V], map: &V, f: &V, x: f64, y: f64, near: 
 	}
 	if let Some(asp) = alt_sources.filter(|a| !a.is_empty()).and_then(|a| spawn_spots(data, a, map, f, x, y, &[])) {
 		for s in &asp.spots {
-			let d = distance(data, map, num(s, "x"), num(s, "y"), x, y);
+			let d = distance(data, map, f, num(s, "x"), num(s, "y"), x, y);
 			if d > num(s, "r") + SPOT_MIN_RADIUS {
 				alts.push((obj! { "x" => s.get("x"), "y" => s.get("y"), "r" => s.get("r"), "n" => s.get("n"), "alt" => true }.into(), d));
 			}
@@ -1162,11 +1211,11 @@ fn hand_spots(data: &Data, sources: &[V], map: &V, f: &V, x: f64, y: f64, near: 
 }
 
 /// `spots` nearest (x, y) first (ties: by x, then y).
-fn nearest_first(data: &Data, map: &V, spots: Vec<V>, x: f64, y: f64) -> Vec<V> {
+fn nearest_first(data: &Data, map: &V, f: &V, spots: Vec<V>, x: f64, y: f64) -> Vec<V> {
 	let mut ds: Vec<(V, f64)> = spots
 		.into_iter()
 		.map(|s| {
-			let d = distance(data, map, num(&s, "x"), num(&s, "y"), x, y);
+			let d = distance(data, map, f, num(&s, "x"), num(&s, "y"), x, y);
 			(s, d)
 		})
 		.collect();
@@ -1185,7 +1234,7 @@ fn nearest_first(data: &Data, map: &V, spots: Vec<V>, x: f64, y: f64) -> Vec<V> 
 /// spawns in them) none of them bigger than it keeps those as open places: the camps within it are finer. Any
 /// other is an area of its own radius (at least SPOT_MIN_RADIUS), best-backed first up to the caps spawn areas
 /// have (SPREAD_CAP, searched spot by spot, when the places lie more than SPREAD_YARDS apart; else SPOT_CAP),
-/// the rest alternatives, and a spawn area it overlaps is gone (the recorded spot is where that place is).
+/// the rest alternatives. Overlapping spawn areas remain alternatives unless fully covered.
 /// The goal's other spawn areas stay as they were, and so does its point, unless its first open spawn area
 /// (the one the arrow starts with) went and the point lies more than RECORDED_MISS_YARDS outside the spots.
 /// Recorded spots outside the region that no place of the goal overlaps are alternatives: the objective is
@@ -1221,10 +1270,10 @@ fn recorded_areas(data: &Data, goal: &V, sources: &[V], known: &[V], map: &V, f:
 	}
 	let (x, y) = (goal.get("x").num(), goal.get("y").num());
 	let radius = |s: &Spot| math_round(s.r).max(SPOT_MIN_RADIUS);
-	let from = |s: &Spot, ax: f64, ay: f64| distance(data, map, s.x, s.y, ax, ay);
+	let from = |s: &Spot, ax: f64, ay: f64| distance(data, map, f, s.x, s.y, ax, ay);
 	let had = goal.get("spots").items();
 	let pts = spawn_points_of(data, sources, map, f);
-	let at_spawn = |ax: f64, ay: f64| pts.iter().any(|p| distance(data, map, px(p), py(p), ax, ay) <= SPOT_MIN_RADIUS);
+	let at_spawn = |ax: f64, ay: f64| pts.iter().any(|p| distance(data, map, f, px(p), py(p), ax, ay) <= SPOT_MIN_RADIUS);
 	let pointed = had.iter().all(|s| num(s, "r") == 0.0);
 	let points: Vec<(f64, f64)> = if had.is_empty() { vec![(x, y)] } else { had.iter().map(|s| (num(s, "x"), num(s, "y"))).collect() };
 	// A spot that holds a point: the best-backed one; for the author's point at a target standing at several
@@ -1234,14 +1283,14 @@ fn recorded_areas(data: &Data, goal: &V, sources: &[V], known: &[V], map: &V, f:
 	if pointed && points.iter().any(|&(ax, ay)| at_spawn(ax, ay) && rec.iter().any(|s| holds(s) && from(s, ax, ay) <= radius(s) + SPOT_MIN_RADIUS)) {
 		return None;
 	}
-	let spawns_in = |s: &Spot| pts.iter().filter(|p| distance(data, map, px(p), py(p), s.x, s.y) <= radius(s)).count();
+	let spawns_in = |s: &Spot| pts.iter().filter(|p| distance(data, map, f, px(p), py(p), s.x, s.y) <= radius(s)).count();
 	let overlaps = |r: &Spot, s: &V| from(r, num(s, "x"), num(s, "y")) <= radius(r) + num(s, "r");
 	let at_places = |r: &Spot| from(r, x, y) <= radius(r) + RECORDED_MISS_YARDS || had.iter().any(|s| !s.get("alt").truthy() && overlaps(r, s));
 	let local: Vec<usize> = (0..rec.len()).filter(|&i| at_places(&rec[i])).collect();
 	let elsewhere = local.is_empty();
 	let home = had.iter().position(|s| !s.get("alt").truthy());
 	let known_pts = spawn_points_of(data, known, map, f);
-	if elsewhere && (home.is_some() || at_spawn(x, y)) && rec.iter().any(|r| known_pts.iter().any(|p| distance(data, map, px(p), py(p), r.x, r.y) <= radius(r))) {
+	if elsewhere && (home.is_some() || at_spawn(x, y)) && rec.iter().any(|r| known_pts.iter().any(|p| distance(data, map, f, px(p), py(p), r.x, r.y) <= radius(r))) {
 		return None;
 	}
 	// The region: the spots at the goal's places (else the one nearest its point), grown spot by spot. The author's
@@ -1252,7 +1301,7 @@ fn recorded_areas(data: &Data, goal: &V, sources: &[V], known: &[V], map: &V, f:
 	// the middle of a camp, rarely on one spawn (#385's bears west of Tarren Mill, #340's Blackrock camp).
 	let edge = |s: &Spot| from(s, x, y) - radius(s);
 	let mut region: Vec<usize> = if elsewhere { (0..rec.len()).min_by(|&a, &b| ord(edge(&rec[a]) - edge(&rec[b]))).into_iter().collect() } else { local };
-	let at_place = pts.iter().any(|p| distance(data, map, px(p), py(p), x, y) <= SPAWN_CHECK_YARDS);
+	let at_place = pts.iter().any(|p| distance(data, map, f, px(p), py(p), x, y) <= SPAWN_CHECK_YARDS);
 	let placed = author && !elsewhere && pts.len() > 1 && at_place && region.iter().any(|&i| holds(&rec[i]) && from(&rec[i], x, y) <= radius(&rec[i]) + RECORDED_MISS_YARDS);
 	let mut k = 0;
 	while k < region.len() && !placed {
@@ -1282,14 +1331,17 @@ fn recorded_areas(data: &Data, goal: &V, sources: &[V], known: &[V], map: &V, f:
 			own.push(r);
 		}
 	}
-	// The goal's other spawn areas: gone under an area of a recorded spot, else as they were (alternatives when the
-	// recordings say the data has the target where nobody does it, or when they replace a goal's points).
-	let gone = |i: usize| !kept.contains(&i) && own.iter().any(|r| overlaps(r, &had[i]));
+	// A recording can replace the arrow's camp without covering the whole spawn cluster.
+	let replaced = |i: usize| !kept.contains(&i) && own.iter().any(|r| overlaps(r, &had[i]));
+	let uncovered = |s: &V| {
+		let real = num(s, "n") > 0.0 || num(s, "r") == 0.0;
+		real && !own.iter().any(|r| from(r, num(s, "x"), num(s, "y")) + num(s, "r") <= radius(r))
+	};
 	let rest_had: Vec<V> = (0..had.len())
-		.filter(|&i| !kept.contains(&i) && !gone(i))
+		.filter(|&i| !kept.contains(&i) && (!replaced(i) || uncovered(&had[i])))
 		.map(|i| {
 			let o = had[i].as_obj().unwrap().spread();
-			if elsewhere || pointed {
+			if elsewhere || pointed || replaced(i) {
 				o.set("alt", true);
 			}
 			V::from(o)
@@ -1305,7 +1357,7 @@ fn recorded_areas(data: &Data, goal: &V, sources: &[V], known: &[V], map: &V, f:
 		.collect();
 	// (The author's place is held as the place even when players' spot about it is wider than SPREAD_YARDS: #385's
 	// bears are killed over 350 yd of hills, and the step leads to its camp, not over them all.)
-	let spread = !placed && centres.len() > 1 && extent90(&centres, &data.frame(map)) > SPREAD_YARDS;
+	let spread = !placed && centres.len() > 1 && extent90(&centres, &bounds(data, map, f)) > SPREAD_YARDS;
 	let (areas, rest) = own.split_at(own.len().min(if spread { SPREAD_CAP } else { SPOT_CAP }));
 	let area = |s: &Spot, alt: bool| -> V {
 		let o = obj! { "x" => s.x, "y" => s.y, "r" => radius(s) };
@@ -1352,28 +1404,31 @@ fn recorded_areas(data: &Data, goal: &V, sources: &[V], known: &[V], map: &V, f:
 		w.truthy() && givers.iter().any(|&(gx, gy)| hypot(w.get("wx").num() - gx, w.get("wy").num() - gy) <= radius(r) + GIVER_YARDS)
 	};
 	let sourced =
-		|r: &Spot| goal.get("t").as_str() != Some("collect") || pts.is_empty() || pts.iter().any(|p| distance(data, map, px(p), py(p), r.x, r.y) <= radius(r) + RECORDED_MISS_YARDS) || !at_giver(r);
+		|r: &Spot| goal.get("t").as_str() != Some("collect") || pts.is_empty() || pts.iter().any(|p| distance(data, map, f, px(p), py(p), r.x, r.y) <= radius(r) + RECORDED_MISS_YARDS) || !at_giver(r);
 	for (i, r) in rec.iter().enumerate() {
 		if !region.contains(&i) && !had.iter().any(|s| overlaps(r, s)) && sourced(r) {
 			alts.push(area(r, true));
 		}
 	}
-	let place_gone = elsewhere || home.is_none_or(gone);
+	let place_gone = elsewhere || home.is_none_or(replaced);
 	let moved = if !place_gone || taken.iter().any(|s| from(s, x, y) <= radius(s) + RECORDED_MISS_YARDS) {
 		None
 	} else {
 		taken.iter().min_by(|a, b| ord(from(a, x, y) - from(b, x, y))).map(|s| (from(s, x, y), (*s).clone()))
 	};
 	// A point goal's spawn left behind is one more place the target spawns: an alternative, as spawn areas are.
-	if moved.is_some() && had.is_empty() && at_spawn(x, y) {
-		alts.push(obj! { "x" => x, "y" => y, "r" => SPOT_MIN_RADIUS, "n" => 1.0, "alt" => true }.into());
+	if had.is_empty() && pts.len() == 1 {
+		let (sx, sy) = (px(&pts[0]), py(&pts[0]));
+		if !open.iter().chain(&alts).any(|s| distance(data, map, f, sx, sy, num(s, "x"), num(s, "y")) <= num(s, "r")) {
+			alts.push(obj! { "x" => sx, "y" => sy, "r" => SPOT_MIN_RADIUS, "n" => 1.0, "alt" => true }.into());
+		}
 	}
 	let (gx, gy) = match moved {
-		Some((_, ref s)) => nearest_first(data, map, open.clone(), s.x, s.y).first().map_or((s.x, s.y), |p| (num(p, "x"), num(p, "y"))),
+		Some((_, ref s)) => nearest_first(data, map, f, open.clone(), s.x, s.y).first().map_or((s.x, s.y), |p| (num(p, "x"), num(p, "y"))),
 		None => (x, y),
 	};
-	let mut spots = if spread { walk(data, map, &open, gx, gy) } else { nearest_first(data, map, open, gx, gy) };
-	spots.extend(nearest_first(data, map, alts, gx, gy));
+	let mut spots = if spread { walk(data, map, f, &open, gx, gy) } else { nearest_first(data, map, f, open, gx, gy) };
+	spots.extend(nearest_first(data, map, f, alts, gx, gy));
 	goal.set("spots", spots);
 	if spread {
 		goal.set("spread", true);
@@ -1430,7 +1485,7 @@ fn spot_levels(data: &Data, goal: &V, sources: &[V], map: &V, f: &V) {
 		.iter()
 		.map(|spot| {
 			let (sx, sy, r) = (num(spot, "x"), num(spot, "y"), num(spot, "r"));
-			mobs.iter().filter(|(_, pts)| pts.iter().any(|p| distance(data, map, px(p), py(p), sx, sy) <= r + 1.0)).map(|(top, _)| *top).fold(0.0, f64::max)
+			mobs.iter().filter(|(_, pts)| pts.iter().any(|p| distance(data, map, f, px(p), py(p), sx, sy) <= r + 1.0)).map(|(top, _)| *top).fold(0.0, f64::max)
 		})
 		.collect();
 	// With a level for every area, the goal's `lvl` is the one most of them share (the lowest of a tie) and an
@@ -1512,6 +1567,7 @@ type ProfProgress = RefCell<Vec<(f64, V)>>;
 struct Ctx<'a> {
 	sides: V,
 	used_maps: &'a [V],
+	levels: Option<(f64, f64)>,
 	frame: (String, bool),
 	layers: Vec<V>,
 	prof: Option<&'a ProfProgress>,
@@ -1536,8 +1592,87 @@ fn only_of(c: &V) -> V {
 	}
 }
 
-/// A `loop` step: its `goto` points are the places to search for its objectives,
-/// or with none of those for the NPC of its accept, turnin and talk goals.
+// A pin can mark the easier of two camps even when both are below the quest level (#1575).
+// Keep higher droppers that share the farm (#7089), but not a separate, harder camp.
+fn farm_sources(data: &Data, goal: &V, mut verified: Vec<V>, levels: Option<(f64, f64)>, quest_level: f64) -> Vec<V> {
+	let (map, f) = (goal.get("map"), goal.get("f"));
+	let level = |s: &V| if s.get("kind").as_str() == Some("npc") { data.npc(&s.get("id")).get("level").num().max(0.0) } else { 0.0 };
+	let route = levels.map_or(quest_level, |(_, hi)| hi);
+	if route > 0.0 {
+		verified.retain(|s| level(s) < route + 4.0);
+	}
+	let local = point_sources(data, &verified, &map, &f, num(goal, "x"), num(goal, "y"), SPREAD_YARDS);
+	let top = local.iter().map(level).fold(0.0, f64::max);
+	if top == 0.0 {
+		return verified;
+	}
+	let pts = spawn_points_of(data, &local, &map, &f);
+	verified.retain(|s| {
+		level(s) <= top
+			|| levels.is_some_and(|(lo, _)| level(s) < lo)
+			|| spawn_points_of(data, std::slice::from_ref(s), &map, &f).iter().any(|p| pts.iter().any(|q| distance(data, &map, &f, px(p), py(p), px(q), py(q)) <= SPREAD_YARDS))
+	});
+	verified
+}
+
+// A summoned target belongs to the event site. Its bait is a separate farm.
+fn single_site(data: &Data, goal: &V) -> bool {
+	let q = goal.get("quest");
+	let collect = goal.get("t").as_str() == Some("collect");
+	let mechanics = data.mechanics.get(&q.to_js_string());
+	if collect && mechanics.get("params").items().iter().any(|p| p.get("kind").as_str() == Some("summon-by-item") && p.get("item").strict_eq(&goal.get("item"))) {
+		return false;
+	}
+	let kinds = mechanics.get("kinds").items();
+	let has = |kind: &str| kinds.iter().any(|k| k.get("kind").as_str() == Some(kind));
+	has("summon-by-item")
+		|| (has("event-start") && !has("object-click") && !has("use-item-on-mob"))
+		|| (collect && (has("vendor-buy") || has("item-from-other-quest") || data.quest(&q).get("sourceItem").strict_eq(&goal.get("item"))))
+}
+
+fn filter_towns(data: &Data, goal: &V, sides: &V) {
+	if goal.get("spots").truthy() {
+		let mut spots = goal.get("spots").items();
+		crate::towns::filter(&mut spots, &bounds(data, &goal.get("map"), &goal.get("f")), sides);
+		goal.set("spots", spots);
+	}
+}
+
+// Reuse the complete field on the same frame. Otherwise pick on the circuit's map and
+// cluster the original points there, before replacing the goal's coordinates.
+fn loop_field(data: &Data, goal: &V, first: &V) -> Vec<V> {
+	let field = goal.hidden("_field");
+	if !field.truthy() {
+		return vec![];
+	}
+	let (map, f) = (first.get("map"), first.get("f"));
+	let same_map = goal.get("map").strict_eq(&map);
+	let mut sources = field.get("sources").items();
+	if !same_map {
+		let all: Vec<_> = field
+			.get("all")
+			.items()
+			.into_iter()
+			.map(|c| {
+				let rows = data.spawns(&c.get("kind").to_js_string(), &c.get("id"));
+				(c, rows)
+			})
+			.collect();
+		let sides = field.get("sides");
+		sources = on_map(data, &all, &map, (goal.get("t").as_str() == Some("collect")).then_some(&sides), field.get("rares").truthy(), field.get("level").num()).0.into_iter().map(|o| o.0).collect();
+		if goal.hidden("_drops").truthy() {
+			goal.hidden("_drops").set("likely", sources.clone());
+		}
+	}
+	if same_map && goal.get("f").strict_eq(&f) && goal.get("spots").truthy() {
+		return goal.get("spots").items();
+	}
+	if let Some(sp) = spawn_spots(data, &sources, &map, &f, num(first, "x"), num(first, "y"), &[]) {
+		return sp.spots;
+	}
+	spawn_points_of(data, &sources, &map, &f).iter().map(|p| obj! { "x" => round2(px(p)), "y" => round2(py(p)), "r" => SPOT_MIN_RADIUS, "n" => 1.0 }.into()).collect()
+}
+
 fn apply_loop(step: &V, s: &V, r: &mut R) {
 	let data = r.data;
 	let ln = s.get("loop");
@@ -1561,7 +1696,7 @@ fn apply_loop(step: &V, s: &V, r: &mut R) {
 	}
 	let sgoals = s.get("goals");
 	let search = goals.iter().any(loop_target);
-	let mut targets = goals
+	let targets = goals
 		.iter()
 		.enumerate()
 		.filter_map(|(i, g)| {
@@ -1569,15 +1704,19 @@ fn apply_loop(step: &V, s: &V, r: &mut R) {
 			let source = sgoals.at(i);
 			(eligible && !source.get("explicitCoords").truthy() && !source.get("anywhere").truthy() && !g.get("candidates").truthy()).then_some(g)
 		})
-		.peekable();
-	if targets.peek().is_none() {
+		.collect::<Vec<_>>();
+	if targets.is_empty() {
 		return r.err(
 			&ln,
 			"`loop` needs an unpinned kill, collect, interact, skill or `use … quest Q.O` goal, or with none of those an accept, turnin or talk",
 			Some("a goal placed with `@x,y` keeps its point; drop `loop` to walk the gotos as a path"),
 		);
 	}
-	for goal in targets {
+	for &goal in &targets {
+		// A matching item use places the kill at the loop sites even without summon mechanics (#3046).
+		let triggered = goal.get("t").as_str() == Some("kill")
+			&& targets.iter().any(|g| g.get("t").as_str() == Some("use") && g.get("quest").strict_eq(&goal.get("quest")) && g.get("oi").strict_eq(&goal.get("oi")));
+		let field = if triggered { vec![] } else { loop_field(data, goal, &first) };
 		goal.set("map", first.get("map"));
 		goal.set("x", first.get("x"));
 		goal.set("y", first.get("y"));
@@ -1586,13 +1725,22 @@ fn apply_loop(step: &V, s: &V, r: &mut R) {
 		} else {
 			goal.as_obj().unwrap().delete("f");
 		}
-		let spots: Vec<V> = gotos
+		let mut spots: Vec<V> = gotos
 			.iter()
 			.map(|g| {
 				let rr = if !g.get("r").is_undef() { g.get("r") } else { LOOP_RADIUS.into() };
 				obj! { "x" => g.get("x"), "y" => g.get("y"), "r" => rr }.into()
 			})
 			.collect();
+		// Check towns before removing contained clusters. A safe spawn under a
+		// route stop still counts when deciding whether a town is the only site.
+		let primary = spots.clone();
+		for s in field {
+			spots.push(obj! { "x" => s.get("x"), "y" => s.get("y"), "r" => s.get("r"), "n" => s.get("n"), "alt" => true }.into());
+		}
+		let (map, f) = (first.get("map"), first.get("f"));
+		crate::towns::filter(&mut spots, &bounds(data, &map, &f), &goal.hidden("_field").get("sides"));
+		spots.retain(|s| !s.get("alt").truthy() || !primary.iter().any(|p| distance(data, &map, &f, num(p, "x"), num(p, "y"), num(s, "x"), num(s, "y")) + num(s, "r") <= num(p, "r")));
 		goal.set("spots", spots);
 		goal.set("spread", true);
 		// The loop's points are the author's, not the mobs' places: no level orders them (written order).
@@ -1603,7 +1751,14 @@ fn apply_loop(step: &V, s: &V, r: &mut R) {
 			set_if(&p, "z", crate::heights::spot_height(data, goal, &p).unwrap_or_default());
 		}
 		if goal.get("t").as_str() == Some("collect") && goal.hidden("_drops").truthy() {
-			loop_npcs(data, goal, &goal.hidden("_drops"), &first.get("map"), &first.get("f"));
+			if goal.hidden("_field").truthy() {
+				loop_npcs(data, goal, &goal.hidden("_drops"), &first.get("map"), &first.get("f"));
+			} else {
+				// A handover can also drop from a creature elsewhere (Cyrus's hoard).
+				for key in ["from", "fromId", "fromKind", "fromRank", "fromFaction", "fromAlso", "fromAlsoId", "fromMore", "fromNpcs"] {
+					goal.as_obj().unwrap().delete(key);
+				}
+			}
 		}
 	}
 	let kept: Vec<V> = goals.into_iter().filter(|g| g.get("t").as_str() != Some("goto")).collect();
@@ -2328,6 +2483,7 @@ pub fn resolve_guide(ast: &V, data: &Data, diag: &mut Diagnostics, pack: Option<
 			let ctx = Ctx {
 				sides,
 				used_maps: &um,
+				levels,
 				frame: if g.get("frame").truthy() { (g.get("frame").to_js_string(), true) } else { frame_default.clone() },
 				layers: vec![head_layer.clone(), sonly.clone(), gonly.clone()],
 				prof: Some(&prof_progress),
@@ -3683,7 +3839,7 @@ fn resolve_goal(g: &V, zone_map: &V, prev: &V, r: &mut R, ctx: &Ctx) -> V {
 						Some((n, _)) => n.clone(),
 						None => cands.to_vec(),
 					};
-					let named = match level_split(data, &normal, drop_level) {
+					let named = match level_split(data, &normal, drop_level, false) {
 						Some((near, _)) => near,
 						None => normal,
 					};
@@ -4093,7 +4249,10 @@ fn resolve_goal(g: &V, zone_map: &V, prev: &V, r: &mut R, ctx: &Ctx) -> V {
 							}
 						};
 						let rank = ranks.iter().find(|rk| rk.truthy() && rk.get("trainers").truthy() && rk.get("max").num() >= at).cloned().unwrap_or_default();
-						let by_side = if rank.truthy() {
+						// A rank's cap says who can learn the recipe, not who teaches it (#7123).
+						let by_side = if rc.get("trainers").is_obj() {
+							rc.get("trainers")
+						} else if rank.truthy() {
 							rank.get("trainers")
 						} else if prof.get("trainers").truthy() {
 							prof.get("trainers")
@@ -4385,6 +4544,11 @@ fn resolve_goal(g: &V, zone_map: &V, prev: &V, r: &mut R, ctx: &Ctx) -> V {
 	// Players' recorded spots of the goal's objective (recorded_areas); a `loop` step's goals take its gotos as their
 	// spots (apply_loop).
 	let recorded = matches!(v, "kill" | "collect" | "interact") && !goal.get("quest").is_undef() && !goal.get("oi").is_undef() && !ctx.loop_;
+	if v == "collect" && goal.get("quest").truthy() {
+		if let Some((_, hi)) = ctx.levels {
+			drop_level = drop_level.min(hi + 4.0 - ABOVE_QUEST_LEVELS);
+		}
+	}
 	let picked = pick_spawn(data, &candidates, &map, prev, ctx.used_maps, drop_sides, pass_rares, drop_level);
 	if picked.truthy() {
 		let c = picked.get("cand");
@@ -4429,11 +4593,7 @@ fn resolve_goal(g: &V, zone_map: &V, prev: &V, r: &mut R, ctx: &Ctx) -> V {
 					goal.set("y", ay);
 				}
 			} else if let Some(sp) = spawn_spots(data, &srcs, &pmap, &pf, at_x, at_y, &elites) {
-				// A grind keeps its mob's places the arrow picks, not the alternatives (other places it spawns, walked
-				// by hand for a quest target): any of the mob will do, and a grind's spots cost memory (#1392).
-				let grind = !goal.get("grind").is_undef();
-				let kept: Vec<V> = sp.spots.iter().filter(|s| !(grind && s.get("alt").truthy())).cloned().collect();
-				goal.set("spots", if kept.is_empty() { sp.spots } else { kept });
+				goal.set("spots", sp.spots);
 				if sp.spread && area {
 					goal.set("spread", true);
 				}
@@ -4442,8 +4602,14 @@ fn resolve_goal(g: &V, zone_map: &V, prev: &V, r: &mut R, ctx: &Ctx) -> V {
 					goal.set("y", ay);
 				}
 			}
+			if ctx.loop_ && points && !single_site(data, &goal) {
+				goal.set_hidden("_field", obj! { "sources" => srcs.clone(), "all" => candidates.clone(), "sides" => ctx.sides.clone(), "rares" => pass_rares, "level" => drop_level });
+			}
 			if recorded {
 				recorded_areas(data, &goal, &srcs, &srcs, &pmap, &pf, false);
+			}
+			if area && !ctx.loop_ {
+				filter_towns(data, &goal, &ctx.sides);
 			}
 			if v == "kill" || v == "collect" || !goal.get("grind").is_undef() {
 				spot_levels(data, &goal, &srcs, &pmap, &pf);
@@ -4461,17 +4627,27 @@ fn resolve_goal(g: &V, zone_map: &V, prev: &V, r: &mut R, ctx: &Ctx) -> V {
 		} else if explicit && !goal.get("x").is_undef() {
 			// No source with known odds (the data's droppers without a chance): the droppers that spawn at
 			// the author's point, with every place they spawn; not the other droppers, whose places the
-			// author chose against (the Savannah Lion Hide's Matriarchs by Ratchet, #273). With known odds
-			// (the release data) the point's own spot stays as it was, and the alternatives are still only
-			// the other places of the droppers at the point.
+			// author chose against (the Savannah Lion Hide's Matriarchs by Ratchet, #273).
 			let unknown_odds = area && !candidates.is_empty() && candidates.iter().all(|s| s.get("chance").is_num() && num(s, "chance") == 0.0);
 			let known: Vec<V> =
 				if area { candidates.iter().filter(|s| s.get("chance").is_undef() || num(s, "chance") > 0.0 || unknown_odds || gather_node(data, s)).cloned().collect() } else { vec![c.clone()] };
 			let all: Vec<(V, Vec<V>)> = known.iter().map(|k| (k.clone(), data.spawns(&k.get("kind").to_js_string(), &k.get("id")))).collect();
 			let gmap = goal.get("map");
 			let mut sources: Vec<V> = on_map(data, &all, &gmap, drop_sides, pass_rares, drop_level).0.into_iter().map(|o| o.0).collect();
+			// An explicit quest farm keeps every verified dropper, including ones beyond
+			// the local target radius. Unknown loot and single-site interactions stay local.
+			let verified: Vec<_> = all.iter().filter(|(c, rows)| chance_of(c) > 0. && rows.iter().any(|s| s.get("map").strict_eq(&gmap))).map(|(c, _)| c.clone()).collect();
+			let farm = v == "collect"
+				&& goal.get("quest").truthy()
+				&& verified.len() > 1
+				&& !single_site(data, &goal)
+				&& data.item(&goal.get("item")).get("vendors").items().is_empty()
+				&& !matches!(crate::group::group_of(&goal, &V::Undef, &ctx.sides, data).get("kind").as_str(), Some("dungeon" | "raid"));
 			let mut alt_sources: Option<Vec<V>> = None;
-			if area {
+			if farm {
+				sources = farm_sources(data, &goal, verified, ctx.levels, drop_level);
+			}
+			if area && !farm {
 				let at_pin: FxHashSet<usize> = point_sources(data, &sources, &gmap, &goal.get("f"), goal.get("x").num(), goal.get("y").num(), SPREAD_YARDS).iter().map(ptr_key).collect();
 				if unknown_odds {
 					sources.retain(|s| gather_node(data, s) || at_pin.contains(&ptr_key(s)));
@@ -4497,11 +4673,13 @@ fn resolve_goal(g: &V, zone_map: &V, prev: &V, r: &mut R, ctx: &Ctx) -> V {
 			// the author chose over them (the Auction House for cloth that mobs in the city drop): it keeps its own
 			// spot, and the points are its alternatives.
 			let pinned: &[V] = alt_sources.as_deref().unwrap_or(&sources);
-			let agrees = points && spawn_points_of(data, pinned, &gmap, &gf).iter().any(|p| distance(data, &gmap, px(p), py(p), ax, ay) <= near);
+			// A projected farm stays centred on the author's pin.
+			let projected = all.iter().any(|(_, rows)| rows.iter().any(|s| s.get("map").strict_eq(&gmap) && (s.get("f").as_str() == Some("e")) != gf.truthy()));
+			let agrees = points && !farm && !projected && spawn_points_of(data, pinned, &gmap, &gf).iter().any(|p| distance(data, &gmap, &gf, px(p), py(p), ax, ay) <= near);
 			let exact = if agrees { exact_points(data, pinned, &gmap, &gf, ax, ay, &[]) } else { None };
-			let hand = || hand_spots(data, &sources, &gmap, &gf, ax, ay, near, alt_sources.as_deref());
+			let hand = || hand_spots(data, &sources, &gmap, &gf, ax, ay, if farm { f64::INFINITY } else { near }, alt_sources.as_deref());
 			match exact {
-				Some((pts, _)) if pts.iter().any(|p| distance(data, &gmap, num(p, "x"), num(p, "y"), ax, ay) <= SPAWN_CHECK_YARDS) => goal.set("spots", pts),
+				Some((pts, _)) if pts.iter().any(|p| distance(data, &gmap, &gf, num(p, "x"), num(p, "y"), ax, ay) <= SPAWN_CHECK_YARDS) => goal.set("spots", pts),
 				Some((pts, _)) => {
 					let own = hand().at(0);
 					let own: V = if own.truthy() { own } else { obj! { "x" => ax, "y" => ay, "r" => SPOT_MIN_RADIUS, "n" => 0.0 }.into() };
@@ -4512,8 +4690,11 @@ fn resolve_goal(g: &V, zone_map: &V, prev: &V, r: &mut R, ctx: &Ctx) -> V {
 				}
 				None => set_if(&goal, "spots", hand()),
 			}
-			if recorded {
+			if recorded && !farm && !projected {
 				warn_moved(r, &ln, &goal, recorded_areas(data, &goal, &sources, &candidates, &gmap, &gf, true));
+			}
+			if area {
+				filter_towns(data, &goal, &ctx.sides);
 			}
 			let (gx, gy) = (goal.get("x").num(), goal.get("y").num());
 			if v == "kill" || v == "collect" {
@@ -4677,34 +4858,20 @@ fn placeholder_target(goal: &V, note: &V, r: &mut R, ln: &V) {
 fn check_near(data: &Data, kinds: &[V], map: &V, x: f64, y: f64, frame: &str, ln: &V, r: &mut R) {
 	let mut any = false;
 	let mut on_map = false;
-	let mut other_frame = false;
+	let f = if frame == "e" { V::from("e") } else { V::Undef };
 	for k in kinds {
-		for s in data.spawns(&k.get("kind").to_js_string(), &k.get("id")) {
-			any = true;
-			if !s.get("map").strict_eq(map) {
-				continue;
-			}
-			let sf = if s.get("f").as_str() == Some("l") { "l" } else { "e" };
-			if sf != frame {
-				other_frame = true;
-				continue;
-			}
-			on_map = true;
-			if !data.map_size(map).truthy() {
-				return;
-			}
-			for p in s.get("pts").items().iter().chain(s.get("more").items().iter()) {
-				if distance(data, map, px(p), py(p), x, y) <= SPAWN_CHECK_YARDS {
-					return;
-				}
-			}
-		}
+		let rows = data.spawns(&k.get("kind").to_js_string(), &k.get("id"));
+		any |= !rows.is_empty();
+		on_map |= rows.iter().any(|s| s.get("map").strict_eq(map));
 	}
 	if !any {
 		return;
 	}
-	if !on_map && other_frame {
-		return;
+	if on_map {
+		let pts = spawn_points_of(data, kinds, map, &f);
+		if pts.is_empty() || !data.map_size(map).truthy() || pts.iter().any(|p| distance(data, map, &f, px(p), py(p), x, y) <= SPAWN_CHECK_YARDS) {
+			return;
+		}
 	}
 	let (what, look) = if kinds.len() == 1 {
 		let (kk, ki) = (kinds[0].get("kind"), kinds[0].get("id"));

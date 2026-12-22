@@ -2903,3 +2903,92 @@ fn engine_applies_nil_goal_and_secret_here_unit_dead_do_not_error() {
 	"#);
 	assert_eq!(out, vec![json!({ "whenDead": "none", "whenSecretDead": "10:1 Kill Spider, 1 more 30", "nilGoalApplies": false, "errors": 0 })]);
 }
+
+#[test]
+fn early_cat_form_pickups_wait_for_the_applicable_level_goal_7040() {
+	for (quest, min, race, faction, npc) in [(98340, 18, "Tauren", "Horde", 3033), (98393, 20, "NightElf", "Alliance", 4217)] {
+		for level in [18, 19, 20] {
+			let guide = format!(
+				r#"
+w.level, w.race, w.class, w.faction = {level}, "{race}", "DRUID", "{faction}"
+Polestar.RegisterGuide({{
+	id = "test/here", pack = "test", title = "Cat Form", minLevel = 1, maxLevel = 40,
+	steps = {{
+		{{ title = "Live", goals = {{ {{ t = "kill", quest = 33, oi = 1, npc = 299, target = "Young Wolf", count = 8, map = 1429, x = 60, y = 60 }} }} }},
+		{{ title = "Cat Form", goals = {{
+			{{ t = "level", level = 21, only = {{ classes = {{ "MAGE" }} }} }},
+			{{ t = "level", level = 20 }},
+			{{ t = "accept", quest = {quest}, npc = {npc}, title = "The Great Cat Spirit", minLevel = {min}, qlvl = 20, map = 1429, x = 47.5, y = 45 }},
+		}} }},
+	}},
+}})
+"#
+			);
+			let script = format!(
+				r#"
+emit(cands())
+Polestar.Set("behavior.autoAccept", false)
+w.gossip({npc}, {{ available = {{ {{ questID = {quest} }} }} }})
+emit(E.WantsQuest("accept", {quest}))
+"#
+			);
+			let out = run_guide(&guide, "test/here", &script);
+			assert_eq!(out, vec![json!(if level == 20 { "2:3:take:0" } else { "" }), json!(level >= min)], "quest {quest} at {level}");
+		}
+	}
+}
+
+#[test]
+fn off_route_cave_work_keeps_the_floor_of_the_selected_point_6626() {
+	let guides = r#"
+w.level, w.faction = 36, "Alliance"
+w.addMap(1434, { name = "Stranglethorn Vale", c = 0, left = 2220.833, right = -4160.417, top = -11168.75, bottom = -15422.916 })
+w.moveTo(1434, 45.63, 8.27, 36)
+w.onQuest(97047, { { text = "Compound Cage Key", type = "item", required = 1, fulfilled = 0 } }, "The Cook in the Cage")
+Polestar.RegisterGuide({ id = "test/here", pack = "test", title = "Stranglethorn Vale", minLevel = 30, maxLevel = 40, steps = {
+	{ title = "Cage", goals = { { t = "accept", quest = 97047, title = "The Cook in the Cage", carriedTo = "test/later" } } },
+	{ title = "Camp", goals = { { t = "goto", map = 1434, x = 60, y = 60 } } },
+} })
+Polestar.RegisterGuide({ id = "test/later", pack = "test", title = "Return", minLevel = 40, maxLevel = 50, stepCount = 1, stepsSrc = [[return {
+	{ title = "Key", goals = {
+		{ t = "collect", quest = 97047, oi = 1, item = 216616, itemName = "Compound Cage Key", count = 1, map = 1434, f = "e", x = 46.77, y = 6.57, z = 11,
+			spotsPacked = "47.3,6.5,15.2,41,5;49.1,8.1,26.8,51,6" },
+		{ t = "turnin", quest = 97047, title = "The Cook in the Cage", map = 1434, x = 44.3, y = 7.9 },
+	} },
+}]] })
+Polestar.QuestDB = {
+	UsesOnly = function() return false end,
+	IsLoaded = function() return true end,
+	GetQuest = function(q) if q == 97047 then return { objectives = { { kind = "item", id = 216616 } } } end end,
+	GetItem = function() return { name = "Compound Cage Key", droppers = { { id = 939 } }, objects = {} } end,
+	GetNpc = function() return { id = 939, spawns = {
+		{ map = 1434, x = 49.1, y = 8.1, f = "e", z = 26.8 },
+		{ map = 1434, x = 47.3, y = 6.5, f = "e" },
+	} } end,
+}
+Polestar.Codex = {
+	IsLoaded = function() return true end,
+	Npc = function(id) if id == 939 then return { spawns = {
+		{ map = 1429, x = 47.3, y = 6.5, f = "e", z = 36 },
+		{ map = 1434, x = 47.3, y = 6.5, z = 36 },
+		{ map = 1434, x = 47.3, y = 6.5, f = "e", z = 15.2 },
+	} } end end,
+}
+"#;
+	let script = r#"
+Polestar.Set("nav.routeStyle", "fastest")
+Polestar.Set("behavior.whileHereRadius", 180)
+stub.advance(1)
+emit(cands())
+assert(E.AimWhileHere())
+local p = E.GetWaypoint()
+emit({ p.map, p.f, p.x, p.y, p.z })
+emit(p.spots[1].z)
+"#;
+	let out = run_guide(guides, "test/here", script);
+	assert_eq!(out, vec![json!("-4:9704701:work:1"), json!([1434, "e", 46.77, 6.57, 11]), json!(11)]);
+	// Another objective on that guide must leave this line to the spawn data.
+	let other = guides.replace("oi = 1", "oi = 2");
+	let out = run_guide(&other, "test/here", script);
+	assert_eq!(out, vec![json!("-4:9704701:work:1"), json!([1434, "e", 47.3, 6.5, 15.2]), json!(26.8)]);
+}

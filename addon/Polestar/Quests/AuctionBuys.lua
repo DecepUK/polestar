@@ -18,9 +18,9 @@
 -- where it runs); only items still short are listed.
 --
 -- An item is an auction house buy when it is all of:
---   1. Tradeable: the client says it is no Quest item (class 12) and binds
---      only on equip or use, if at all. An item the client has not loaded
---      yet is asked for and judged when it comes.
+--   1. Tradeable: the client says it is unbound or, outside the Quest class,
+--      binds only on equip or use. An item the client has not loaded yet is
+--      asked for and judged when it comes.
 --   2. Sold by no merchant: the guide has no `buy` goal for it (the route
 --      buys it there: QoL/Buy.lua, QoL/Restock.lua) and the quest database
 --      names no vendor for it, whoever's side or stock.
@@ -160,28 +160,28 @@ local codexWanted = false -- a judgement waits for the Codex (combat)
 -- true | false | nil (the client has not loaded it: asked for).
 local function tradeable(id)
 	local Cp = C()
-	if Cp.ItemKind(id) == QUEST_CLASS then return false end
 	local bind = Cp.ItemBinding(id)
 	if bind == nil then
+		if Cp.RequestItem(id) then return false end -- already cached, binding unknown
 		waiting[id] = true
-		Cp.RequestItem(id)
 		return nil
 	end
+	if Cp.ItemKind(id) == QUEST_CLASS then return bind == 0 end
 	return TRADEABLE_BIND[bind] == true
 end
 
--- Whether an auctioneer the Codex knows stands within AT_AUCTIONEER yards of
--- the goal's point.
-local function atAuctioneer(goal, X)
+-- Whether an auctioneer is near the goal. Lookup can restrict the search
+-- to the player's faction and include recorded pickups around the building.
+function AB.AtAuctioneer(goal, X, side, radius)
 	if not (goal and goal.map and goal.x and goal.y and X.WithRole) then return false end
 	local Cp = C()
 	local c, wx, wy = Cp.MapToWorld(goal.map, goal.x, goal.y, goal.f)
 	if not c then return false end
-	local reach = AB.AT_AUCTIONEER * AB.AT_AUCTIONEER
+	local reach = (radius or AB.AT_AUCTIONEER) ^ 2
 	for _, id in ipairs(X.WithRole("auctioneer")) do
 		local npc = X.Npc(id)
 		for _, s in ipairs(npc and npc.spawns or {}) do
-			if s.map == goal.map then
+			if s.map == goal.map and (not side or npc.faction == side) then
 				local sc, sx, sy = Cp.MapToWorld(s.map, s.x, s.y, s.f)
 				if sc == c and (sx - wx) ^ 2 + (sy - wy) ^ 2 <= reach then return true end
 			end
@@ -201,7 +201,7 @@ local function sourceless(id, goal)
 		end
 		if not (X.Load and X.Load()) then return false end
 	end
-	if atAuctioneer(goal, X) then return "ah" end
+	if AB.AtAuctioneer(goal, X) then return "ah" end
 	local item = X.Item(id)
 	local sources = item and item.sources or {}
 	for _, s in ipairs(sources) do
@@ -408,6 +408,17 @@ local function judge(scope)
 		end
 	end
 	return cands, pending
+end
+
+-- Return the cached list for `scope` without running judge() (nil when cold).
+function AB.CachedList(scope)
+	scope = scope == "guide" and "guide" or "all"
+	local hit = cache[scope]
+	if hit then
+		hit.probe = nil
+		return hit.list, hit.pending
+	end
+	return nil, nil
 end
 
 function AB.List(scope)

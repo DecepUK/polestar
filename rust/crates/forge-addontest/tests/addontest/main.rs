@@ -217,6 +217,8 @@ mod engine_tabs;
 mod engine_talk;
 #[path = "engine-training.rs"]
 mod engine_training;
+#[path = "engine-training-out-of-town.rs"]
+mod engine_training_out_of_town;
 #[path = "engine-travel-steps.rs"]
 mod engine_travel_steps;
 #[path = "engine-unavailable.rs"]

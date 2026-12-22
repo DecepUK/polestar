@@ -26,6 +26,27 @@ local FALL_DMG_YARDS = 50.0
 local HAZARD_EXEMPT_R2 = 40.0 * 40.0
 local HAZARD_Z_TOL = 15.0
 local HANG_TAN30 = 0.57735027
+local SLIDE_MULT = { fastest = 1.15, balanced = 1.4, roads = 3.5, safest = 3.5 }
+
+-- Use the surface normal, since a diagonal crossing can hide a steep face.
+local function steepSlide(tile, pid)
+	local pv = tile.p[pid]
+	local off, n = floor(pv / 32), pv % 8 + 3
+	local x, y, z = Spatial.VertXYZ(tile, tile.c[off + n] % 65536)
+	local nx, ny, nz = 0, 0, 0
+	for i = 1, n do
+		local X, Y, Z = Spatial.VertXYZ(tile, tile.c[off + i] % 65536)
+		nx = nx + (y - Y) * (z + Z)
+		ny = ny + (z - Z) * (x + X)
+		nz = nz + (x - X) * (y + Y)
+		x, y, z = X, Y, Z
+	end
+	return nx * nx + ny * ny > 3 * nz * nz -- tan(60 degrees) squared
+end
+
+local function slideStep(dz, contour)
+	return dz <= (contour and 1.1 or 4 * (4 / 15) + 1e-6)
+end
 
 local DESIRE_MULT = { [0] = 1.00, [1] = 0.96, [2] = 0.90, [3] = 0.84 }
 local DESIRE_OK = { [0] = true, [1] = false, [2] = true, [3] = false, [4] = true, [5] = true, [6] = false, [7] = false }
@@ -95,8 +116,9 @@ local function prepareCtx(a, st, opts, sx, sy, gx, gy, hasGoal, policyCheck)
 	end
 
 	local walkOnly = tOpts and (tOpts.walkOnly and true or false) or false
+	ctx.hardcore = isHardcoreActive(tOpts)
 	local noCrowd = walkOnly or styleName == "roads" or styleName == "safest"
-		or (tOpts and (tOpts.escort or tOpts.noCrowdDrop) and true or false) or isHardcoreActive(tOpts)
+		or (tOpts and (tOpts.escort or tOpts.noCrowdDrop) and true or false) or ctx.hardcore
 
 	local mMin = sMin
 	local effWater = ww and 1.0 or swim
@@ -245,8 +267,11 @@ local function polyWeight(ctx, tile, pid, px, py, pz)
 	local base = attr % 8
 	local isWater = (base == 6)
 	local w
+	local areaCode = floor(tile.p[pid] / 8) % 4
 
-	if isWater then
+	if areaCode == 3 then
+		w = SLIDE_MULT[ctx.style]
+	elseif isWater then
 		w = ctx.waterWalking and 1.0 or ctx.swimFactor
 	else
 		w = ctx.styleMult[base] or 1.0
@@ -274,7 +299,6 @@ local function polyWeight(ctx, tile, pid, px, py, pz)
 	end
 
 	-- Layer A desireTier bonus (off in fastest, clamped >= styleMin, dry non-road non-hostile).
-	local areaCode = floor(tile.p[pid] / 8) % 4
 	if ctx.style ~= "fastest" and not isHostile and not isWater and areaCode == 0 and DESIRE_OK[base] then
 		local tier = floor(attr / 64)
 		if tier > 0 then
@@ -414,6 +438,21 @@ end
 
 -- Relax a single neighbor transition into `vTile, vPoly`. Zero allocations, shallow stack!
 local function relaxNode(a, ctx, vTile, vPoly, vx, vy, vz, linkCode, stepLen, stepCost)
+	-- Area 3 occupies values 24..31 in the low five bits of a decoded poly.
+	-- Test both ends, including entry through a level portal from below.
+	local fromSlide, toSlide = ctx.uArea == 3, vTile.p[vPoly] % 32 >= 24
+	if fromSlide or toSlide then
+		-- Guard entry in the direction of travel. On the slide itself use
+		-- the portals, since an adjacent face can extend far uphill.
+		if (ctx.reverse and fromSlide and not toSlide) or (not ctx.reverse and not fromSlide) then
+			local _, _, aZ = Spatial.PolyCentroid(ctx.uTile, ctx.uPoly)
+			local _, _, bZ = Spatial.PolyCentroid(vTile, vPoly)
+			if not slideStep(ctx.reverse and aZ - bZ or bZ - aZ) then return end
+		end
+		if fromSlide and not slideStep(ctx.reverse and ctx.uz - vz or vz - ctx.uz, toSlide) then return end
+		if ctx.hardcore and ((ctx.uArea == 3 and steepSlide(ctx.uTile, ctx.uPoly))
+			or (vTile.p[vPoly] % 32 >= 24 and steepSlide(vTile, vPoly))) then return end
+	end
 	local cuts = ctx.st.cuts[ctx.uTile.key]
 	if cuts then
 		local x, y, z = Spatial.PolyCentroid(ctx.uTile, ctx.uPoly)
@@ -446,6 +485,7 @@ local function relaxNode(a, ctx, vTile, vPoly, vx, vy, vz, linkCode, stepLen, st
 	if ctx.hasGoal and vId == ctx.goalId then
 		local dx, dy, dz = ctx.gx - vx, ctx.gy - vy, ctx.gz - vz
 		local closeLen = sqrt(dx * dx + dy * dy + dz * dz)
+		if vTile.p[vPoly] % 32 >= 24 and not slideStep(dz) then return end
 		local gW = polyWeight(ctx, vTile, vPoly, vx, vy, vz)
 		local totC = newG + closeLen * gW
 		if totC >= ctx.bestGoalCost - 1e-4 then
@@ -607,10 +647,17 @@ local function expandOffMesh(a, ctx)
 						end
 					end
 
-					-- Roads/safest drop safety check for DROP (2) > 14.57 yd without COMFORT_FREE.
+					-- Keep the same fall limit when a protected walk changes terrain weights.
 					local dropH = fsz - fez
-					if moveType == 2 and (ctx.style == "roads" or ctx.style == "safest")
+					if moveType == 2 and ctx.noCrowdDrop
 						and (floor(flags / 4) % 2 == 0) and dropH > SAFE_FALL then
+						allowed = false
+					end
+					-- Stonesplinter Valley (#5790): the pool is under continuous terrain
+					-- (Forever 1.60.1.69893, Azeroth_37_43, MCNK 7,7 and 7,8).
+					-- Reject surface-to-pool DROP_WATER links, not descents inside the cave.
+					if moveType == 3 and st.map == 0 and fsz >= 425 and fez >= 398 and fez <= 400
+						and fex >= -6147 and fex <= -6134 and fey >= -2924 and fey <= -2911 then
 						allowed = false
 					end
 					-- DROP_CROWD forbidden when landing in a dangerous zone.
@@ -838,6 +885,10 @@ function Local.Search(st, sTile, sPoly, sx, sy, sz, gTile, gPoly, gx, gy, gz, op
 	if startId == goalId then
 		local dx, dy, dz = gx - sx, gy - sy, gz - sz
 		local closeLen = sqrt(dx * dx + dy * dy + dz * dz)
+		if sTile.p[sPoly] % 32 >= 24 and (not slideStep(dz) or (ctx.hardcore and steepSlide(sTile, sPoly))) then
+			Scratch.UnpinTiles(a)
+			return "unreachable", nil, 0, 0, nil, 1, nil
+		end
 		local gW = polyWeight(ctx, sTile, sPoly, sx, sy, sz)
 		a.tbTile[1], a.tbPoly[1] = sTile, sPoly
 		addExpansions(1)
@@ -901,7 +952,9 @@ function Local.Search(st, sTile, sPoly, sx, sy, sz, gTile, gPoly, gx, gy, gz, op
 				-- Track closest reachable surface within `to.reach` if exact goal is unreachable.
 				if reach2 then
 					local px, py, pz, d2 = Spatial.ClosestPointOnPoly(uTile, uPoly, gx, gy)
-					if d2 <= reach2 and abs(pz - gz) <= Spatial.ZTOL and d2 < bestNearD2 then
+					if d2 <= reach2 and abs(pz - gz) <= Spatial.ZTOL and d2 < bestNearD2
+						and (uTile.p[uPoly] % 32 < 24 or (slideStep(pz - a.ez[uSlot])
+							and not (ctx.hardcore and steepSlide(uTile, uPoly)))) then
 						bestNearD2 = d2
 						bestNearId = uId
 						bestNearX, bestNearY, bestNearZ = px, py, pz
@@ -1020,7 +1073,7 @@ function Local.Find(st, sTile, sPoly, sx, sy, sz, gTile, gPoly, gx, gy, gz, opts
 				end
 				return "unsafe", nil, nil, exp, nil
 			end
-			cost, yards, reached = c2, y2, r2
+			cost, yards, reached, clen = c2, y2, r2, cl2
 			gxEnd = reached and reached.x or gx
 			gyEnd = reached and reached.y or gy
 			gzEnd = reached and reached.z or gz
@@ -1048,6 +1101,16 @@ function Local.Find(st, sTile, sPoly, sx, sy, sz, gTile, gPoly, gx, gy, gz, opts
 		job.walkChecked = true
 	end
 
+	-- A long climb or winding cave with no road cannot be a road detour.
+	-- Macro refinement appends each corridor to the same point list.
+	if points and not points.hasRoad and type(opts) == "table" and opts.style == "roads" then
+		for i = 1, clen do
+			if a.tbTile[i].pa[a.tbPoly[i]] % 8 == 1 then
+				points.hasRoad = true
+				break
+			end
+		end
+	end
 	if job then
 		if reached then job.reached = reached end
 		job.yards = yards
@@ -1147,7 +1210,8 @@ function Local.DijkstraTargets(st, sTile, sPoly, sx, sy, sz, targets, opts, reve
 				local uW = polyWeight(ctx, uTile, uPoly, ux, uy, uz)
 				for b = 1, #bucket do
 					local t = bucket[b]
-					if outCosts[t.id] == nil then
+					if outCosts[t.id] == nil and (uTile.p[uPoly] % 32 < 24 or
+						(slideStep(reverse and uz - (t.z or uz) or (t.z or uz) - uz) and not (ctx.hardcore and steepSlide(uTile, uPoly)))) then
 						local dx, dy, dz = t.x - ux, t.y - uy, (t.z or uz) - uz
 						local cLen = sqrt(dx * dx + dy * dy + dz * dz)
 						outCosts[t.id] = uG + cLen * uW

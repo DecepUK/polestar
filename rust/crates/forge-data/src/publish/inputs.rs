@@ -544,6 +544,28 @@ pub struct BuildData {
 	pub spawnz: Value,
 }
 
+/// Optional name checks for the public build's exact client version. The server can add or
+/// rename items in ItemSparse hotfixes even when the base table has no row for them.
+pub(super) fn forever_item_names(sources: &Path, build: &str) -> Result<FxHashMap<i64, String>, String> {
+	if !crate::tables::is_build(build) {
+		return Ok(FxHashMap::default());
+	}
+	let read = |path: &Path| crate::tables::parse_csv(&std::fs::read_to_string(path).map_err(|e| format!("{}: {e}", path.display()))?);
+	let mut rows = Vec::new();
+	for cache in ["client-tables", "wago"] {
+		let path = sources.join(cache).join(build).join("ItemSparse.csv");
+		if path.is_file() {
+			rows = read(&path)?;
+			break;
+		}
+	}
+	let hot = sources.join("hotfix").join(build).join("ItemSparse.csv");
+	if hot.is_file() {
+		crate::gear::client::apply_hotfixes("ItemSparse", &mut rows, &read(&hot)?);
+	}
+	Ok(rows.into_iter().filter_map(|mut row| Some((row.get("ID")?.parse().ok()?, row.remove("Display_lang")?))).collect())
+}
+
 fn read_json(p: &Path) -> Result<Value, String> {
 	let b = std::fs::read(p).map_err(|x| format!("{}: {x}", p.display()))?;
 	serde_json::from_slice(&b).map_err(|x| format!("{}: {x}", p.display()))

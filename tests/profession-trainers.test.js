@@ -113,6 +113,21 @@ function trainSteps() {
 	return out;
 }
 
+test('Mining guides keep Junior trainers for Apprentice and leave them out of smelting lessons (#7123)', () => {
+	const { train, learn } = goals();
+	const juniors = [247226, 267325, 267328, 267331, 267334, 267337];
+	const apprentice = train.filter((g) => g.skill === 'Mining' && g.rank === 1).flatMap((g) => g.npcs);
+	for (const id of juniors) assert.ok(apprentice.includes(id), `Apprentice Mining includes ${id}`);
+	for (const spell of [3304, 2659]) {
+		const lessons = learn.filter((g) => g.spell === spell);
+		assert.ok(lessons.length, `the guides teach spell ${spell}`);
+		for (const { npcs } of lessons) {
+			assert.deepEqual(npcs.filter((id) => juniors.includes(id)), [], `spell ${spell}: no Junior trainers`);
+			assert.ok(npcs.includes(1681) && npcs.includes(3175), `spell ${spell}: a teacher for each faction`);
+		}
+	}
+});
+
 test("mutaka's report (#1608): Expert Leatherworking points only at Una and Telonis", () => {
 	const lw = trainSteps().Leatherworking;
 	assert.ok(lw?.[3], 'the leatherworking guide has its Expert train step');

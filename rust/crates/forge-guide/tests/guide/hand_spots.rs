@@ -1,6 +1,4 @@
-//! A pinned goal gets the other places the droppers at its point spawn (Stolen Books from Northshire's
-//! kobolds), not the places of droppers far from it (the Savannah Lion Hide's Matriarchs by Ratchet,
-//! #273), whether the data knows their drop chance (the release data) or not (the data's `null`).
+//! Verified droppers are alternatives across the map. Unknown loot stays local to the pin.
 
 use forge_guide::data::Data;
 use forge_guide::diag::Diagnostics;
@@ -52,12 +50,12 @@ fn a_pinned_goal_shows_the_other_places_its_unknown_chance_sources_spawn() {
 }
 
 #[test]
-fn a_pinned_goal_marks_only_the_places_of_the_droppers_at_its_point_when_their_odds_are_known() {
-	// The release data knows the odds (the Savannah Lion Hide: Patriarchs and Matriarchs both 40%): the
-	// author's point still says which droppers the step is for, so the far one's places are not marked.
+fn a_pinned_quest_farm_marks_distant_verified_droppers_as_alternatives() {
 	let d = data("40");
-	let s = spots(&d, " @46.9,35.7");
-	assert!(!s.is_empty(), "{s:?}");
-	assert!(!s[0].get("alt").truthy(), "{s:?}");
-	assert!(s.iter().all(|x| x.get("x").num() > 40.0), "{s:?}");
+	for pin in [" @46.9,35.7", " @75,80"] {
+		let s = spots(&d, pin);
+		assert!(!s[0].get("alt").truthy() && s[1..].iter().all(|x| x.get("alt").truthy()), "{s:?}");
+		assert!(s[1..].iter().any(|x| x.get("x").num() < 40.), "{s:?}");
+		assert_eq!(s.iter().map(|x| x.get("n").num()).sum::<f64>(), 7.);
+	}
 }

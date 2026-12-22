@@ -527,6 +527,7 @@ N.RegisterTravelData({
 		{area=2101,c=0,f="e",faction=1,map=1432,names={"Stoutlager Inn","Thelsamar"},npc=6734,wx=-5377.9,wy=-2973.8,x=35.53,y=48.4},
 		{area=16849,c=1,f="l",faction=3,map=2482,names={"Summit of Eternity"},npc=243815,wx=5111,wy=-3384.2,x=70.87,y=51.55},
 		{area=460,c=1,f="e",faction=2,map=1442,names={"Sun Rock Retreat"},npc=7731,wx=893.6,wy=927.7,x=47.47,y=62.13},
+		{area=3137,c=1,f="l",faction=1,map=1447,names={"Talrendis Point"},npc=240482,wx=2726.9,wy=-3911.4,x=12.51,y=77.33},
 		{area=272,c=0,f="e",faction=2,map=1424,names={"Tarren Mill"},npc=2388,wx=-6,wy=-942.3,x=62.78,y=19.03},
 		{area=380,c=1,f="e",faction=2,map=1413,names={"The Crossroads","Crossroads"},npc=3934,wx=-406.9,wy=-2645.4,x=51.99,y=29.89},
 		{area=228,c=0,f="e",faction=2,map=1421,names={"The Sepulcher"},npc=6739,wx=510.8,wy=1636.4,x=43.18,y=41.28},
@@ -1337,6 +1338,7 @@ N.RegisterCrossings({
 		{ id = "carbonite-desolace--stonetalon-mountains", a = { map = 1443, c = 1, wx = 286.6, wy = 1832.6, r = 30 }, b = { map = 1442, c = 1, wx = 454.6, wy = 1770.6, r = 30 } },
 		{ id = "carbonite-desolace--feralas", a = { map = 1443, c = 1, wx = -2267.6, wy = 2394.1, r = 30 }, b = { map = 1444, c = 1, wx = -2497.3, wy = 2282.9, r = 30 } },
 		{ id = "carbonite-feralas--thousand-needles", a = { map = 1444, c = 1, wx = -4272.8, wy = -750.8, r = 30 }, b = { map = 1441, c = 1, wx = -4287.3, wy = -784.5, r = 30 } },
+		{ id = "feralas--thousand-needles-thalanaar", a = { map = 1444, c = 1, wx = -4492, wy = -775.8, r = 15 }, b = { map = 1441, c = 1, wx = -4491.1, wy = -824.5, r = 15 } },
 		{ id = "carbonite-the-barrens--thousand-needles", a = { map = 1413, c = 1, wx = -4551.2, wy = -1850.9, z = 86, r = 30 }, b = { map = 1441, c = 1, wx = -4677.1, wy = -1837.8, z = -44, r = 30 } },
 		{ id = "carbonite-tanaris--thousand-needles", a = { map = 1446, c = 1, wx = -6992.3, wy = -3715.7, r = 30 }, b = { map = 1441, c = 1, wx = -6712.9, wy = -3699.9, r = 30 } },
 		{ id = "carbonite-tanaris--un-goro-crater", a = { map = 1446, c = 1, wx = -8506.2, wy = -2087.3, r = 30 }, b = { map = 1449, c = 1, wx = -7871.7, wy = -2109.9, r = 30 } },
@@ -1561,5 +1563,6 @@ N.RegisterCrossings({
 		{ id = "rohashi-spires", name = "Rohashi Spires", map = 2521, c = 2991, top = 3157.7, bottom = 2935.2, left = 448.7, right = -24.1, zmin = 1100, zmax = 1300, subzone = 16630 },
 		{ id = "misty-reed-strand-coast", name = "Misty Reed Strand", map = 1419, c = 0, top = -10566.7, bottom = -11158.5, left = -3586.7, right = -4591.7, openTo = 1435 },
 		{ id = "xylems-tower", name = "Xylem's Tower", map = 1447, c = 1, top = 4016.2, bottom = 3766, left = -4585.4, right = -4808.5, zmin = 200, zmax = 350, target = true },
+		{ id = "feathermoon-islands", name = "Feathermoon Stronghold", map = 1444, c = 1, top = -4081, bottom = -6351.3, left = 4051.7, right = 2904.9 },
 	},
 })

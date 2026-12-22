@@ -3959,6 +3959,21 @@ test("Horde Burning Steppes (#6695): Krom'Grul tip mentions both Dreadmaul Rock 
 	assert.match(tip, /75\.5,\s*48\.0/);
 });
 
+test('Un’Goro (#7009): warn about elites at Research Equipment, before the bones', () => {
+	const fixes = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'guide-fixes.json'), 'utf8')).fixes;
+	const fix = fixes.find((f) => f.at.guide === 'forever/horde/50-60/01-un-goro-crater' && f.at.quest === 3881 && f.at.goal === 'objective' && f.at.objective === 2);
+	assert.ok(fix, 'warn at the equipment, not the food crates or the hand-in');
+	assert.match(fix.tip, /elite/i);
+	assert.match(fix.tip, /Stegodon/i);
+	assert.match(fix.tip, /Elder Diemetradon/i);
+});
+
+test('Expedition Salvation (#7009) warns at the Research Equipment pickup', { skip }, () => {
+	const list = goals('forever/horde/50-60/01-un-goro-crater.guide');
+	const { step } = list.find(({ goal }) => goal.quest === 3881 && goal.item === 11112);
+	assert.match([step.note, step.tip].flat().join(" "), /elite Plated Stegodons/);
+});
+
 // #6633 (bron, 5.0.2 Beta): an Orc Hunter at 48 stood on Velarok Windblade's hand-in of Forging the Shaft (3443)
 // with Velarok gone. Another player's hand-in of Set Them Ablaze! (3463) at Squire Maltrake removes him for a
 // few minutes (the ForeverTDB's hand-in script), so each step that brings the player back to him with a

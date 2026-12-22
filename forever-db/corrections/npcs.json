@@ -493,6 +493,32 @@
 		],
 		"note": "Fahrad, the grand master rogue trainer at Ravenholdt Manor, serves both sides. The merged data had no faction for him, so he was left out of every `train class` candidate set and Core/ClassTrainers.lua (#1357 sweep)."
 	},
+	"9516": {
+		"set": {
+			"spawns": {
+				"1448": {
+					"f": "e",
+					"pts": [
+						[
+							35.93,
+							44.42
+						]
+					]
+				}
+			}
+		},
+		"source": [
+			{
+				"kind": "in-game-check",
+				"ref": "#7011"
+			},
+			{
+				"kind": "recording",
+				"ref": "Nine players handed in quest 7623 to NPC 9516 in Felwood (1448)."
+			}
+		],
+		"note": "Lord Banehollow stands in Shadow Hold. The Darkshore point is a second map entry for the same spawn. Keep the Felwood point for quests 7623, 7624 and 7625."
+	},
 	"9544": {
 		"set": {
 			"spawns": {

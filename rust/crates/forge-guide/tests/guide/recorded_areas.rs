@@ -125,8 +125,13 @@ fn trouble_in_the_valley_takes_the_47_yard_spot_players_loot_the_orders_in_not_t
 	let g = trouble(&d);
 	let spots = g.get("spots").items();
 	assert_eq!(spot(&spots[0]), (41.79, 15.43, 47.0, false), "{spots:?}");
-	// The camp's area, which holds the recorded one, is gone; nothing else is marked.
-	assert_eq!(spots.len(), 1, "{spots:?}");
+	assert_eq!(spots.len(), before.len() + 1);
+	for (alt, original) in spots[1..].iter().zip(before) {
+		assert!(alt.get("alt").truthy());
+		for key in ["x", "y", "r", "n"] {
+			assert_eq!(alt.get(key).num(), original.get(key).num());
+		}
+	}
 	// The author's point lies in it: it stays.
 	assert_eq!((g.get("x").num(), g.get("y").num()), (41.8, 15.6));
 	// One of Corporal Adamore's spawns lies in the area.
@@ -269,7 +274,7 @@ fn an_author_s_point_at_a_spawn_a_well_backed_recorded_spot_holds_stays_the_plac
 	recorded(&mut d, &[line(95705, 1413, r#""item""#, "trusted", &[(46.0, 40.0, 60.0, 12), (43.0, 40.0, 60.0, 10), (40.0, 40.0, 60.0, 5)])]);
 	let g = compiled(&d, "The Barrens", &step).0.remove(0);
 	assert!(g.get("spread").truthy(), "{:?}", g.get("spots"));
-	assert_eq!(g.get("spots").items().len(), 3, "{:?}", g.get("spots"));
+	assert_eq!(g.get("spots").items().iter().map(|s| s.get("alt").truthy()).collect::<Vec<_>>(), [false, false, false, true]);
 	// A creature at one spawn that players meet along its way (Hezrul Bloodmark on Lushwater's shore) is no place
 	// of several: however well the spot at its spawn is backed, every place players met it is searched.
 	recorded(&mut d, &[line(95703, 1413, r#""monster""#, "trusted", &[(46.0, 30.0, 60.0, 8), (43.0, 30.0, 50.0, 6), (40.2, 30.1, 40.0, 4)])]);

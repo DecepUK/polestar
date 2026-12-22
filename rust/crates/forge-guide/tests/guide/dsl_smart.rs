@@ -141,6 +141,25 @@ fn train_and_learn_point_only_at_trainers_who_train_at_that_skill_1708() {
 }
 
 #[test]
+fn learn_uses_the_recipes_teachers_even_within_the_apprentice_cap_7123() {
+	let data = data_with("recipe-trainers", |raw| {
+		raw.get_mut("npcs.json").unwrap()["247226"] = json!({
+			"id": 247226, "name": "Kelsey Fargo", "faction": "A", "spawns": { "1429": { "f": "l", "pts": [[47.05, 32.28]] } }
+		});
+		let mining = &mut raw.get_mut("professions.json").unwrap()["186"];
+		mining["ranks"][0]["trainers"]["Alliance"] = json!([1681, 247226]);
+		mining["recipes"] = json!([{
+			"spell": 3304, "name": "Smelt Tin", "source": "trainer", "learnedAt": 65,
+			"trainers": { "Alliance": [1681], "Horde": [3175] }
+		}]);
+	});
+	let (r, g) = goals(&text(head(None, &[]), &["step S", "  train Mining", "  learn 3304"]), Some(&data));
+	assert!(r.errors.is_empty(), "{}", r.text);
+	assert!(cands(&g[0], |c| c["npc"].clone()).contains(&json!(247226)));
+	assert_eq!(cands(&g[1], |c| json!([c["npc"], c["faction"]])), [json!([1681, "A"]), json!([3175, "H"])]);
+}
+
+#[test]
 fn train_profession_npc_id_keeps_the_trainer_errors_for_unknown_professions_and_coordinates() {
 	let g = goals(&text(head(Some("Alliance"), &[]), &["step S", "  train Mining npc 1681"]), None).1;
 	assert_eq!(g[0], json!({ "t": "train", "npc": 1681, "npcName": "Brock Stoneseeker", "skill": "Mining", "skillLine": 186, "rank": 1, "rankMax": 75, "map": 1426, "x": 37, "y": 47.8, "f": "e" }));

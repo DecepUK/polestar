@@ -205,6 +205,28 @@ fn northshire_abbey_takes_mcbrides_follow_ups_before_brother_paxton() {
 	assert_eq!(after.lines().count(), before.lines().count(), "lines move, none is added or dropped");
 }
 
+#[test]
+fn elwynn_binding_sends_the_warlock_down_to_the_circle_before_using_the_choker() {
+	let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../..");
+	let all = document("data/guide-fixes.json");
+	let records = json!({ "fixes": all["fixes"].as_array().unwrap().iter().filter(|r| r["issue"] == 5775).collect::<Vec<_>>() });
+	for (file, expected_steps) in [("forever/alliance/human/01-elwynn-forest.guide", 1), ("forever/alliance/02-westfall.guide", 2)] {
+		let seed = std::fs::read_to_string(root.join("forge/seed/guides").join(file)).unwrap();
+		let mut tree = BTreeMap::from([(file.to_string(), seed.clone())]);
+		apply(&mut tree, &[file.into()], &HashSet::from([1689]), Some("Alliance"), Records { guide_fixes: Some(&records), ..Records::default() }, None);
+		let out = &tree[file];
+		let steps = out.split("\nstep The Binding\n").skip(1);
+		assert_eq!(steps.clone().count(), expected_steps, "{file}");
+		for section in steps {
+			let step = section.split("\nstep ").next().unwrap();
+			let tip = step.lines().find(|line| line.trim_start().starts_with("tip ")).unwrap();
+			assert!(tip.contains("stairs behind Gakin") && tip.contains("left") && tip.contains("summoning circle"), "{file}: {tip}");
+			assert!(!tip.to_ascii_lowercase().contains("use the"), "{file}: tip repeats use row: {tip}");
+		}
+		assert_eq!(without_tips(out), without_tips(&seed));
+	}
+}
+
 // BigEasy (#6517): Supplies and Studies (97663) pointed at the Dustbelcher camp in the east of the Badlands
 // (62.0,70.2), which has the ogres but neither Etched Stone. The quest asks for ogres in the Dustbowl, where
 // both stones stand beside the ogre camp (players' recordings: 30.21,58.25, 31.68,60.9 and 28.85,60.4).

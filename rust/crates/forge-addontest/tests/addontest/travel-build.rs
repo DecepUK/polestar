@@ -447,6 +447,38 @@ fn the_committed_traveldata_lua_has_the_riverglades_inns_and_a_character_bound_a
 	assert_eq!(hearth("Alliance", "Powderfuse Port", 78.5, 54.4), json!(["hearth", 255894]));
 }
 
+// #6702: Talrendis Point's inn (Berdun Cliffbrew, 240482, Azshara) stands on the committed travel graph
+// with AreaTable area 3137, so an Alliance character bound there hearths straight back from Stormwind
+// instead of taking a cross-continent teleport and flight.
+#[test]
+fn the_committed_traveldata_lua_has_talrendis_point_inn_and_a_bound_character_hearths_there_6702() {
+	let out = emitted(&RunAddon {
+		stubs: vec!["stub_nav.lua"],
+		addons: vec![Addon::files("Polestar", &["Core/Init.lua", "Nav/Nav.xml"])],
+		login: true,
+		script: r#"
+			local nav = stub.nav
+			nav.era[1447] = { c = 1, top = 5341.667, bottom = 1960.417, left = -3277.083, right = -8347.916, name = "Azshara" }
+			local found
+			for _, inn in ipairs(Polestar.Nav.GetTravelData().inns) do
+				if inn.map == 1447 then found = { inn.npc, inn.names[1], inn.area or false, inn.faction or false, inn.f or false, inn.x, inn.y } end
+			end
+			nav.faction, nav.bind = "Alliance", "Talrendis Point"
+			nav.items[6948] = 1
+			nav.place(-8867, 673, 0) -- Stormwind City
+			Polestar.Nav.SetTarget(1447, 28.9, 59.8, "Spitelash Warrior", "e")
+			local legs, ci = Polestar.Nav.GetRoute()
+			local l = legs and legs[ci or 1]
+			emit({ found = found or false, kind = l and l.kind or false, npc = l and l.to and l.to.npc or false })"#
+			.into(),
+		..Default::default()
+	})
+	.remove(0);
+	assert_eq!(out["found"], json!([240482, "Talrendis Point", 3137, 1, "l", 12.51, 77.33]), "{out}");
+	assert_eq!(out["kind"], json!("hearth"), "{out}");
+	assert_eq!(out["npc"], json!(240482), "{out}");
+}
+
 // Zephras Isle's airships (Forever TaxiPaths 11398 and 11457): with nothing else off the isle, an Alliance Skyborne at
 // the Valanaar Skydocks bound for the Kirin Tor camp west of Dalaran rides the skycutter, and a Horde one bound for
 // northern Mulgore the airship. Before, the planner knew no way off the isle (and no Hearthstone here).

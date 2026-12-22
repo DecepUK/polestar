@@ -3,12 +3,13 @@
 All notable changes to this data set. The format follows Keep a Changelog
 (https://keepachangelog.com/en/1.1.0/); versions are CalVer (YYYY.MM.N).
 
-## [2026.12.2] - 2026-12-21
+## [2026.12.2] - 2026-12-22
 
 Compared with release 2026.12.1.
 
 ### Added
 
+- item_source: 14 rows
 - mechanic: 1 rows
 - object: 1 rows
 - quest: 2 rows
@@ -16,18 +17,18 @@ Compared with release 2026.12.1.
 - quest_objective: 2 rows
 - quest_prereq: 1 rows
 - quest_start: 2 rows
-- spawn: 1192 rows
+- spawn: 1268 rows
 
 ### Removed
 
 - npc: 1 rows
 - quest_objective: 1 rows
 - quest_prereq: 2 rows
-- spawn: 327 rows
+- spawn: 594 rows
 
 ### Changed
 
-- item.name: 1656 values
+- item.name: 65 values
 - item.quest_item: 2 values
 - npc.level_min: 1 values
 - object.name: 1 values
@@ -42,9 +43,9 @@ Compared with release 2026.12.1.
 - quest_objective.kind: 3 values
 - quest_objective.target: 1 values
 - quest_reward.count: 1 values
-- spawn.x: 11640 values
-- spawn.y: 11705 values
-- spawn.z: 299 values
+- spawn.x: 11598 values
+- spawn.y: 11656 values
+- spawn.z: 311 values
 
 ### Coverage
 
@@ -66,9 +67,9 @@ Compared with release 2026.12.1.
 - npcs published: 15309 of 15830 (96.7%)
 - npc faction_template: 10758 of 15830 (68.0%)
 - npc level: 12961 of 15830 (81.9%)
-- npcs with spawns (of npcs with a known spawn): 9447 of 9494 (99.5%)
+- npcs with spawns (of npcs with a known spawn): 9448 of 9494 (99.5%)
 - objects with spawns (of objects with a known spawn): 7116 of 7147 (99.6%)
-- items with drop sources (of items with a known dropper): 1771 of 10915 (16.2%)
+- items with drop sources (of items with a known dropper): 1772 of 10915 (16.2%)
 
 ### Not published (no independent source holds the value)
 

@@ -788,3 +788,37 @@ for _, s in ipairs(assert(D.PickupGuide(PAGE.key)).steps) do
 end`);
 	assert.equal(item, 6265);
 });
+
+test('outer mine work goes via the dungeon mouth once, before either drop (#5721)', () => {
+	const [both, one, inside, plain] = run(`
+PAGE.entrance = { map = 1420, x = 60, y = 50 }
+local function route(first, second, via, indoors)
+	PAGE.quests = {}
+	for _, id in ipairs({ first, second }) do
+		local q = pq(id, QUESTS[id].title)
+		q.viaEntrance = via
+		PAGE.quests[#PAGE.quests + 1] = q
+		w.onQuest(id, { 1 })
+	end
+	w.indoors = indoors
+	if indoors then w.moveTo(1420, 55, 45) end
+	local out = {}
+	for _, step in ipairs(assert(D.PickupGuide(INSIDE)).steps) do
+		for _, g in ipairs(step.goals) do
+			if g.t == "goto" then out[#out + 1] = g.run or g.x
+			elseif g.t == "collect" then out[#out + 1] = g.item end
+		end
+	end
+	return out
+end
+emit(route(447, 450, true, false))
+emit(route(450, nil, true, false))
+emit(route(450, 447, true, true))
+emit(route(450, 447, false, false))
+`);
+	assert.equal(both[0], 60);
+	assert.deepEqual(both.slice(1, -1).sort(), [3264, 3265]);
+	assert.equal(both.at(-1), 'ruins-of-lordaeron');
+	assert.deepEqual(one, [60, 3265, 'ruins-of-lordaeron']);
+	for (const list of [inside, plain]) assert.deepEqual(list.slice(0, -1).sort(), [3264, 3265]);
+});

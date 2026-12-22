@@ -21,3 +21,21 @@ test('pack: a quest record ends with its kind, log zone, seen mark, money and re
 	const solo = packed(quest({ kind: 'solo' }));
 	assert.ok(!/;[KZSMR]/.test(solo), 'solo, no log area, unknown money and reputation: no fields');
 });
+
+test('journal and packed rewards use corrected reputation by faction (#7047)', () => {
+	const { buildJournal } = require('../tools/lib/codex/journal');
+	const quests = {
+		93459: { web: { rep: [[2758, 1000], [72, -10]] }, rewards: { rep: [{ faction: 2758, count: 200 }] } },
+		93165: { web: { rep: [[2758, 1000]] } },
+		7882: { rewards: { rep: [{ faction: 909, count: 100 }] } },
+	};
+	const journalQuests = Object.keys(quests).map((id) => ({ instance: 'test', quest: Number(id) }));
+	const codex = { instances: { test: { name: 'Test' } }, quests: Object.fromEntries(journalQuests.map(({ quest: id }) => [id, quest({ id })])) };
+	const page = buildJournal({ forever: { quests }, journalQuests }, codex).dungeons.test;
+	const rep = (id) => page.quests.find((q) => q.id === id).rewards.rep.map(({ faction, value }) => [faction, value]);
+	assert.deepEqual(rep(93459), [[2758, 200], [72, -10]]);
+	assert.deepEqual(rep(93165), [[2758, 1000]]);
+	assert.deepEqual(rep(7882), [[909, 100]]);
+	const amount = packed(quest({ id: 93459, rep: rep(93459) })).match(/;R2758,(\d+),72,-10/);
+	assert.equal(Math.ceil(2900 / Number(amount[1])), 15);
+});

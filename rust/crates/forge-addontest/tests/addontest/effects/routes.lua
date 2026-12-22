@@ -90,6 +90,7 @@ return {
 			{ kind = "zeppelin", pts = { { 0, 160, -600 }, { 0, 260, -700 } } },
 			{ kind = "tram", pts = { { 0, 260, -700 }, { 0, 300, -760 } } },
 		} }
+		geom.legs[1].pts.markers = { { kind = "jump", i = 3, map = 0, x = 0, y = -200, along = 224 } }
 		N.GetRouteGeometry = function() return geom end
 		Polestar.Set("nav.travel", false)
 		nav.viewRadius = 400
@@ -132,6 +133,7 @@ return {
 		["nav.flightDash"] = function() return look().dashes end,
 		-- A walk that goes round a hostile town carries the stretch through it (the geometry leg's `danger`): drawn as a
 		-- stroke of its own with the option on, none without.
+		["nav.routeMarkers"] = function() return worldPin().markerCount end,
 		["nav.dangerLine"] = function()
 			geom.legs[1].danger = { { name = "Southshore", c = 0, x1 = 20, y1 = -150, x2 = 40, y2 = -170 } }
 			Polestar.Fire("NAV_ROUTE_GEOMETRY"); stub.advance(0.1)

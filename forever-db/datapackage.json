@@ -3,10 +3,10 @@
   "name": "polestar-data-forever",
   "title": "Polestar quest data for World of Warcraft: Forever",
   "version": "2026.12.2",
-  "created": "2026-12-21",
+  "created": "2026-12-22",
   "clientBuild": "1.60.1.71542",
   "schemaVersion": 1,
-  "producerCommit": "41ab473ec380369a461208876a50605488685b63",
+  "producerCommit": "8212b5991d55ca48a30d92846646946eae32226a",
   "licenses": [
     {
       "name": "GPL-3.0-only",
@@ -171,8 +171,8 @@
       "format": "jsonl",
       "mediatype": "application/x-ndjson",
       "encoding": "utf-8",
-      "bytes": 6885294,
-      "hash": "sha256:98cdc77e10158bfe4d9b1e35836639f97c8e04ef36c4f2b4c735b3fff041724e",
+      "bytes": 6873152,
+      "hash": "sha256:e84a93e7d3a2f495f2d91d2fd4893c35d7adb8eb1e409f1db6ca794a868a26fe",
       "schema": "schema/spawn.schema.json",
       "licenses": [
         {
@@ -189,8 +189,8 @@
       "format": "jsonl",
       "mediatype": "application/x-ndjson",
       "encoding": "utf-8",
-      "bytes": 1231784,
-      "hash": "sha256:e970b1a8d38d3735836e66c1d656775694fc6bee8f2240c3d08ca3569105ffb6",
+      "bytes": 1209944,
+      "hash": "sha256:16e61f66c11a48daed515431a9dc71f8b9b765e6d3a0fe92195c92cbc342ef43",
       "schema": "schema/item.schema.json",
       "licenses": [
         {
@@ -207,8 +207,8 @@
       "format": "jsonl",
       "mediatype": "application/x-ndjson",
       "encoding": "utf-8",
-      "bytes": 1777385,
-      "hash": "sha256:0ea1f056575da1f8e9f819a82e7f9b2adef627060cc0cbe6fd298b5dc14461a2",
+      "bytes": 1777930,
+      "hash": "sha256:794378726a4b76606a0aed4c50b268b3a3d551b9c5620452d204b9d56919cbb5",
       "schema": "schema/item_source.schema.json",
       "licenses": [
         {

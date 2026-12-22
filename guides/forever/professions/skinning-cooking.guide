@@ -574,7 +574,6 @@ step Use Recipe: Big Bear Steak
   use 3734
 
 step Train Expert Skinning
-  when !knows 3397
   only Alliance
   train Skinning Expert
 
@@ -708,7 +707,6 @@ step Use Recipe: Strider Stew
   use 5486
 
 step Train Journeyman Skinning
-  when !knows 6416
   only Horde
   train Skinning Journeyman
 
@@ -1290,7 +1288,6 @@ step Use Recipe: Roast Raptor
   use 12228
 
 step Train Artisan Skinning
-  when !knows 15855
   train Skinning Artisan
 
 step Go to a cooking fire
@@ -1363,6 +1360,10 @@ step Skin beasts for 55 Tender Wolf Meat
   area The Hinterlands "Aerie Peak" lvl 41 count 22 lap 614 yield 9.1 levels 41-41 only Alliance respawn 300 beasts 2923:22 at 20.4,58.4 22.4,55.7 24.4,51.7 22.1,46.6 18.9,46.4 17.1,47.2 14.4,54.5 14.5,56.2
   area Feralas "Sardor Isle" lvl 40 count 6 lap 386 yield 2.4 levels 40-40 only Horde respawn 300 beasts 5286:6 at 31.0,53.1 31.2,52.2 26.5,46.0 26.2,45.6 25.4,47.0
 
+step Reach level 35
+  tip Clamlette Surprise asks for level 35.
+  level 35
+
 step Get 12 Giant Eggs
   tip For Clamlette Surprise, which teaches Artisan Cooking.
   collect 12207 x12 nearest gather levels 41-58
@@ -1375,10 +1376,6 @@ step Get 10 Zesty Clam Meat
 step Get 20 Alterac Swiss
   tip For Clamlette Surprise, which teaches Artisan Cooking.
   buy 8932 x20 nearest
-
-step Reach level 35
-  tip Clamlette Surprise asks for level 35.
-  level 35
 
 step Accept Clamlette Surprise
   accept 6610

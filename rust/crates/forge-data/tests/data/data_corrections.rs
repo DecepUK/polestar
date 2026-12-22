@@ -7,6 +7,22 @@ use forge_data::{run, Options};
 use forge_guide::js::{parse_json, stringify, Obj, V};
 
 #[test]
+fn release_data_keeps_blood_tithe_line_numbers_and_only_the_story_is_optional() {
+	let root = common::scratch("optional-objectives");
+	let dir = root.join("data/forever");
+	let fixes = root.join("forever-db/corrections");
+	std::fs::create_dir_all(&dir).unwrap();
+	std::fs::create_dir_all(&fixes).unwrap();
+	let source = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../../forever-db/corrections/quests.json");
+	std::fs::copy(source, fixes.join("quests.json")).unwrap();
+	let quests = r#"{"92679":{"objectives":[{"type":"talk","id":252800},{"type":"talk","id":252448}]}}"#;
+	std::fs::write(dir.join("quests.json"), quests).unwrap();
+	let lines = forge_guide::data::load_data(&dir).unwrap().quests.get("92679").get("objectives");
+	assert!(lines.at(0).get("optional").is_undef());
+	assert!(matches!(lines.at(1).get("optional"), V::Bool(true)));
+}
+
+#[test]
 fn corrections_apply_without_questie() {
 	let g = common::golden("data");
 	let input = g.join("input");

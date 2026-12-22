@@ -54,6 +54,8 @@ pub struct Tables {
 }
 
 pub struct Inputs<'a> {
+	/// ItemSparse names used only to confirm a base name from QuestieDB.
+	pub item_names: &'a FxHashMap<i64, String>,
 	pub kb: Option<&'a Kb>,
 	pub factoruide: Option<&'a Factoruide>,
 	pub cm: Option<&'a Cm>,
@@ -64,9 +66,9 @@ pub struct Inputs<'a> {
 	pub drops: &'a BuildData,
 	/// The corrections (applied in build-only mode, for entries with an accepted source kind).
 	pub corrections: Option<&'a Value>,
-	/// The public corrections in both modes, for what neither the KB nor the public builds carry: a
-	/// quest's reputation rewards (`set.rewards.rep`).
-	pub reward_corrections: Option<&'a Value>,
+	/// Both modes read reputation rewards, added drops and NPC spawns directly from public
+	/// corrections. The KB's drop and spawn rows do not carry per-value sources.
+	pub public_corrections: Option<&'a Value>,
 	/// The rewritten quest notes (quest-notes.json: per quest its steps and notes): the release's
 	/// steps and notes come from it instead of the KB's steps when given.
 	pub notes: Option<&'a Value>,
@@ -379,6 +381,11 @@ impl Asm<'_> {
 
 /// The `set` of a correction entry whose `source` names an independent check, with that provenance.
 fn backed_set(corrections: Option<&Value>, table: &str, id: i64) -> Option<(Map<String, Value>, Prov)> {
+	let (e, p) = backed_correction(corrections, table, id)?;
+	Some((e.get("set")?.as_object()?.clone(), p))
+}
+
+fn backed_correction<'a>(corrections: Option<&'a Value>, table: &str, id: i64) -> Option<(&'a Value, Prov)> {
 	let e = corrections?.get(table)?.get(id.to_string())?;
 	// Every independent kind the entry names, as a tier label (a check in game counts as a recording).
 	let source = e.get("source")?;
@@ -394,7 +401,12 @@ fn backed_set(corrections: Option<&Value>, table: &str, id: i64) -> Option<(Map<
 	if labels.len() == 1 {
 		return None;
 	}
-	Some((e.get("set")?.as_object()?.clone(), Prov::of(&labels)))
+	Some((e, Prov::of(&labels)))
+}
+
+fn spawn_fix(corrections: Option<&Value>, id: i64) -> Option<(&Map<String, Value>, Prov)> {
+	let (entry, p) = backed_correction(corrections, "npcs", id)?;
+	Some((entry.get("set")?.get("spawns")?.as_object()?, p))
 }
 
 /// A quest's reputation rewards a backed public correction sets (`set.rewards.rep`: `[{ faction, count }]`).
@@ -740,7 +752,7 @@ pub fn assemble(inp: &Inputs) -> Result<Tables, String> {
 		} else {
 			Vec::new()
 		};
-		if let Some((reps, p)) = rep_fix(inp.reward_corrections, *id) {
+		if let Some((reps, p)) = rep_fix(inp.public_corrections, *id) {
 			rewards.retain(|r| r.0 != "rep");
 			rewards.extend(reps.into_iter().map(|(f, n)| ("rep", f, Some(n), p.clone())));
 		}
@@ -941,7 +953,20 @@ pub fn assemble(inp: &Inputs) -> Result<Tables, String> {
 		let mut prov = Vec::new();
 		let bname = bi.get("name").and_then(Value::as_str).filter(|s| !s.is_empty());
 		if let Some(n) = bname.filter(|_| bl.backed()) {
-			let mut s = bl.sources.clone();
+			// A renamed or new base can be absent from pfQuest. Keep only the prefix
+			// QuestieDB and a second source agree on, never a replacement client string.
+			let client = inp.item_names.get(&id).filter(|v| !v.is_empty());
+			let base = client.or(cm_n).filter(|b| bl.sources.iter().any(|s| s == "questie") && crate::merge::enchanted_name(n, b));
+			let (n, mut s) = match base {
+				Some(b) => {
+					let mut sources = vec!["questie".to_string()];
+					if client.is_some() {
+						sources.push("client".into());
+					}
+					(&n[..b.len()], sources)
+				}
+				None => (n, bl.sources.clone()),
+			};
 			if cm_n.is_some_and(|c| c == n) {
 				s.push("cmangos".into());
 			}
@@ -1000,6 +1025,24 @@ pub fn assemble(inp: &Inputs) -> Result<Tables, String> {
 			}
 		}
 	}
+	// addDrops identifies a source, never a chance. Keep any measured chance and its provenance.
+	for &item in &relevant_items {
+		if !item_ids.contains(&item) {
+			continue;
+		}
+		let Some((entry, p)) = backed_correction(inp.public_corrections, "items", item) else { continue };
+		let Some(add) = entry.get("addDrops") else { continue };
+		for kind in ["npc", "object"] {
+			for id in ids(add.get(kind)) {
+				let sources = &mut pairs.entry((item, kind, id)).or_default().0;
+				for label in &p.sources {
+					if !sources.contains(label) {
+						sources.push(label.clone());
+					}
+				}
+			}
+		}
+	}
 	for ((item, kind, e), (src, ch)) in pairs {
 		let present = match kind {
 			"npc" => npc_ids.contains(&e),
@@ -1039,20 +1082,26 @@ pub fn assemble(inp: &Inputs) -> Result<Tables, String> {
 			}
 			let mut pts: BTreeMap<i64, Vec<(f64, f64, Option<f64>, &Prov)>> = BTreeMap::new();
 			let cm_prov = Prov::of(&["cmangos"]);
-			if bl.backed() {
-				for (ui, sp) in row.get("spawns").and_then(Value::as_object).into_iter().flatten() {
+			// A backed set.spawns replaces every map. An empty set also suppresses the fallback.
+			let fix = if kind == "npc" { spawn_fix(inp.public_corrections, *id) } else { None };
+			let (spawns, source) = match &fix {
+				Some((spawns, p)) => (Some(*spawns), p),
+				None => (row.get("spawns").and_then(Value::as_object), &bl),
+			};
+			if source.backed() {
+				for (ui, sp) in spawns.into_iter().flatten() {
 					let Ok(ui) = ui.parse::<u32>() else { continue };
 					let f = sp.get("f").and_then(Value::as_str).unwrap_or("e");
 					for p in sp.get("pts").and_then(Value::as_array).into_iter().flatten() {
 						let (Some(x), Some(y)) = (p.get(0).and_then(Value::as_f64), p.get(1).and_then(Value::as_f64)) else { continue };
 						if let Some((m, wx, wy)) = world(&pr, ui, x, y, f) {
 							let z = cm_pts.get(&m).and_then(|l| l.iter().map(|c| ((c.0 - wx).hypot(c.1 - wy), c.2)).filter(|(d, _)| *d <= 3.0).min_by(|a, b| a.0.total_cmp(&b.0)).map(|x| x.1));
-							pts.entry(m).or_default().push((wx, wy, z, &bl));
+							pts.entry(m).or_default().push((wx, wy, z, source));
 						}
 					}
 				}
 			}
-			if pts.is_empty() {
+			if pts.is_empty() && fix.is_none() {
 				for (m, l) in &cm_pts {
 					for (x, y, z) in l {
 						pts.entry(*m).or_default().push((*x, *y, Some(*z), &cm_prov));

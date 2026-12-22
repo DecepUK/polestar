@@ -207,8 +207,8 @@ return {
 
 	-- Step 51: Craft 23 Bolts of Mageweave · keep them for the leggings at 185
 	["Craft 23 Bolts of Mageweave · keep them for the leggings at 185"] = "Stelle 23 Rollen Magiergewebe her · behalte sie für die Beinlinge bei 185",
-	-- {skill:197} Tailoring
-	["They take {skill:197} to about 150."] = "Sie bringen {skill:197} auf etwa 150.",
+	-- {item:4338} Mageweave Cloth
+	["Each extra bolt for skill takes 5 more {item:4338}."] = "",
 
 	-- Step 53: Buy 40 Red Dye
 	-- {item:2604} Red Dye
@@ -631,6 +631,7 @@ return {
 	-- ["Teaches {item:13863} (needs {skill:197} 230). Vendors sell it in limited stock that restocks."] = "Lehrt {item:13863} (erfordert {skill:197} 230). Händler verkaufen es in begrenzter Stückzahl, die wieder aufgefüllt wird.",
 	-- ["Teaches {item:254123} (needs {skill:197} 250)."] = "Lehrt {item:254123} (erfordert {skill:197} 250).",
 	-- ["Teaches {item:7053} (needs {skill:197} 140). Vendors sell it in limited stock that restocks."] = "Lehrt {item:7053} (erfordert {skill:197} 140). Händler verkaufen es in begrenzter Stückzahl, die wieder aufgefüllt wird.",
+	-- ["They take {skill:197} to about 150."] = "Sie bringen {skill:197} auf etwa 150.",
 	-- ["What 1-75 takes that the Auction House sells: 144 {item:2589}. The counts drop by what your bags, bank and mail hold."] = "Was du für 1-75 brauchst und das Auktionshaus verkauft: 144 {item:2589}. Die Zahlen sinken um das, was du schon in Taschen, Bank und Post hast.",
 	-- ["What 150-225 takes that the Auction House sells: 264 {item:4306} and 900 {item:4338}. The counts drop by what your bags, bank and mail hold."] = "Was du für 150-225 brauchst und das Auktionshaus verkauft: 264 {item:4306} und 900 {item:4338}. Die Zahlen sinken um das, was du schon in Taschen, Bank und Post hast.",
 	-- ["What 225-300 takes that the Auction House sells: 420 {item:8170}, 3195 {item:14047}, 124 {item:14227} and a {item:14504}. The counts drop by what your bags, bank and mail hold."] = "Was du für 225-300 brauchst und das Auktionshaus verkauft: 420 {item:8170}, 3195 {item:14047}, 124 {item:14227} und ein {item:14504}. Die Zahlen sinken um das, was du schon in Taschen, Bank und Post hast.",

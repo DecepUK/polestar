@@ -871,6 +871,7 @@
 {"chance":97.7,"id":3099,"item":769,"kind":"npc"}
 {"chance":82.4,"id":3100,"item":769,"kind":"npc"}
 {"chance":81.6,"id":3225,"item":769,"kind":"npc"}
+{"id":255851,"item":769,"kind":"npc"}
 {"chance":66,"id":40,"item":772,"kind":"npc"}
 {"chance":66,"id":327,"item":772,"kind":"npc"}
 {"chance":66,"id":475,"item":772,"kind":"npc"}
@@ -38103,3 +38104,16 @@
 {"chance":50,"id":15989,"item":23547,"kind":"npc"}
 {"chance":50,"id":15989,"item":23548,"kind":"npc"}
 {"chance":50,"id":15989,"item":23549,"kind":"npc"}
+{"id":4632,"item":254432,"kind":"npc"}
+{"id":4633,"item":254432,"kind":"npc"}
+{"id":4634,"item":254432,"kind":"npc"}
+{"id":4635,"item":254432,"kind":"npc"}
+{"id":4636,"item":254432,"kind":"npc"}
+{"id":4637,"item":254432,"kind":"npc"}
+{"id":4638,"item":254432,"kind":"npc"}
+{"id":4639,"item":254432,"kind":"npc"}
+{"id":4640,"item":254432,"kind":"npc"}
+{"id":4641,"item":254432,"kind":"npc"}
+{"id":4642,"item":254432,"kind":"npc"}
+{"id":4643,"item":254432,"kind":"npc"}
+{"id":4645,"item":254432,"kind":"npc"}

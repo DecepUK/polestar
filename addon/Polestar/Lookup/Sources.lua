@@ -772,7 +772,7 @@ builders.gift = function(src, p, from, direct)
 	return r
 end
 
-builders.drop = function(src, p, from, direct)
+builders.drop = function(src, p, from, direct, estimatedChance)
 	local C = Codex()
 	local r = newRow(src, "drop")
 	local npc = src.npc and C.Npc(src.npc)
@@ -781,7 +781,7 @@ builders.drop = function(src, p, from, direct)
 	r.label = npc and npc.name or L["Drop"]
 	local chance = src.chance
 	r.chance = chance
-	if not chance or chance <= 0 then chance = DEFAULT_DROP_CHANCE end
+	if not chance or chance <= 0 then chance = estimatedChance end
 	if chance > 100 then chance = 100 end
 	local kills = 100 / chance
 	if inst then
@@ -1122,16 +1122,31 @@ local function routedVendors(sources, p, from, direct)
 	return keep
 end
 
+-- Estimate an unmeasured drop no higher than the lowest supplied rate for
+-- this item. A generic 10% otherwise makes a missing rate look much better
+-- than a measured rare drop. The source row still displays no rate.
+local function estimateDropChance(sources)
+	local estimate = DEFAULT_DROP_CHANCE
+	for _, src in ipairs(sources) do
+		if src.type == "drop" and src.chance and src.chance > 0 then
+			estimate = math.min(estimate, src.chance)
+		end
+	end
+	return estimate
+end
+
 local function itemSources(id, p, from, direct)
 	local C = Codex()
 	local item = C.Item(id)
 	if not item then return {}, nil end
 	local list = {}
-	local routed = routedVendors(item.sources or {}, p, from, direct)
-	for _, src in ipairs(item.sources or {}) do
+	local sources = item.sources or {}
+	local routed = routedVendors(sources, p, from, direct)
+	local estimatedChance = estimateDropChance(sources)
+	for _, src in ipairs(sources) do
 		local build = builders[src.type]
 		if build then
-			local r = build(src, p, from, direct or (routed ~= nil and src.type == "vendor" and not routed[src]))
+			local r = build(src, p, from, direct or (routed ~= nil and src.type == "vendor" and not routed[src]), estimatedChance)
 			if r then list[#list + 1] = r end
 		end
 	end

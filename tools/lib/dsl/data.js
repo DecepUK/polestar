@@ -19,7 +19,7 @@ const { loadAreas } = require('../data/areas');
 const { checkPinnedTables } = require('../data/pinned');
 
 const FILES = ['quests', 'npcs', 'objects', 'items', 'zones', 'map-frames', 'meta'];
-const OPTIONAL = ['professions', 'factions', 'trainers', 'races', 'travel', 'spawnz'];
+const OPTIONAL = ['professions', 'factions', 'trainers', 'races', 'travel', 'spawnz', 'mechanics'];
 
 // Classic skill lines (game facts), so `skill <Profession> <N>` resolves even
 // without professions.json. Riding (762) is Forever's one riding skill: the
@@ -74,6 +74,18 @@ function loadData(dir) {
 	raw.instances = SOLO.loadInstances(path.join(dir, '..', 'sources'));
 	raw.areas = loadAreas(path.join(dir, '..', 'sources'));
 	const data = new Data(raw, { dir, missing });
+	// Playtests use release data, which can predate an optional flag. Match
+	// the same line and target before filling it in (events have no id).
+	const corrections = path.resolve(dir, '../../forever-db/corrections/quests.json');
+	if (fs.existsSync(corrections)) {
+		for (const [id, entry] of Object.entries(JSON.parse(fs.readFileSync(corrections, 'utf8')))) {
+			for (const [i, fix] of (entry.set?.objectives || []).entries()) {
+				if (fix.optional !== true) continue;
+				const line = data.quests[id]?.objectives?.[i];
+				if (line && line.optional === undefined && line.type === fix.type && line.id === fix.id && (line.id != null || line.text === fix.text)) line.optional = true;
+			}
+		}
+	}
 	// data/goal-heights.json beside the data folder (its own parent: data/forever may link elsewhere): heights.js pointHeight.
 	const heights = path.join(path.dirname(path.resolve(dir).replace(/[\\/]+$/, '')), 'goal-heights.json');
 	data.goalHeights = fs.existsSync(heights) ? JSON.parse(fs.readFileSync(heights, 'utf8')).points || null : null;
@@ -104,6 +116,7 @@ class Data {
 		this.trainersRaw = raw.trainers || {};
 		this.races = raw.races || {};
 		this.travel = raw.travel || {};
+		this.mechanics = raw.mechanics?.quests || {};
 		// Spawn heights (spawnz.json, CMaNGOS classic-db): { npc, object } ->
 		// id -> [[instance map, x, y, z]], or null without the file (heights.js).
 		this.spawnz = raw.spawnz && typeof raw.spawnz === 'object' && !this.missing.includes('spawnz.json') ? raw.spawnz : null;

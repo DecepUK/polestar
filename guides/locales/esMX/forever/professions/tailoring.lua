@@ -207,8 +207,8 @@ return {
 
 	-- Step 51: Craft 23 Bolts of Mageweave · keep them for the leggings at 185
 	["Craft 23 Bolts of Mageweave · keep them for the leggings at 185"] = "Fabrica 23 madejas de tejido mágico · guárdalas para los leotardos a 185",
-	-- {skill:197} Tailoring
-	["They take {skill:197} to about 150."] = "Llevan {skill:197} hasta unos 150.",
+	-- {item:4338} Mageweave Cloth
+	["Each extra bolt for skill takes 5 more {item:4338}."] = "",
 
 	-- Step 53: Buy 40 Red Dye
 	-- {item:2604} Red Dye
@@ -612,6 +612,7 @@ return {
 	-- ["Teaches {item:13863} (needs {skill:197} 230). Vendors sell it in limited stock that restocks."] = "Enseña {item:13863} (requiere {skill:197} 230). Los mercaderes lo venden en existencias limitadas que se reponen.",
 	-- ["Teaches {item:254123} (needs {skill:197} 250)."] = "Enseña {item:254123} (requiere {skill:197} 250).",
 	-- ["Teaches {item:7053} (needs {skill:197} 140). Vendors sell it in limited stock that restocks."] = "Enseña {item:7053} (requiere {skill:197} 140). Los mercaderes lo venden en existencias limitadas que se reponen.",
+	-- ["They take {skill:197} to about 150."] = "Llevan {skill:197} hasta unos 150.",
 	-- ["What 1-75 takes that the Auction House sells: 144 {item:2589}. The counts drop by what your bags, bank and mail hold."] = "Lo que vende la casa de subastas para 1-75: 144 {item:2589}. Las cantidades bajan según lo que tengas en tus bolsas, banco y correo.",
 	-- ["What 150-225 takes that the Auction House sells: 264 {item:4306} and 900 {item:4338}. The counts drop by what your bags, bank and mail hold."] = "Lo que vende la casa de subastas para 150-225: 264 {item:4306} y 900 {item:4338}. Las cantidades bajan según lo que tengas en tus bolsas, banco y correo.",
 	-- ["What 225-300 takes that the Auction House sells: 420 {item:8170}, 3195 {item:14047}, 124 {item:14227} and a {item:14504}. The counts drop by what your bags, bank and mail hold."] = "Lo que vende la casa de subastas para 225-300: 420 {item:8170}, 3195 {item:14047}, 124 {item:14227} y un {item:14504}. Las cantidades bajan según lo que tengas en tus bolsas, banco y correo.",

@@ -341,18 +341,33 @@ local function at(goal, p)
 	return goal
 end
 
+-- Only other droppers in this dungeon make the step's NPC ambiguous.
+local function hasOtherDropper(s)
+	local C = ns.Codex
+	local it = C and C.Item and C.Item(s.item.id)
+	for _, src in ipairs(it and it.sources or {}) do
+		if src.type == "drop" and src.npc and src.npc ~= s.npc.id then
+			local npc = C.Npc(src.npc)
+			if (src.instance or (npc and npc.instance)) == s.instance then return true end
+		end
+	end
+	return false
+end
+
 -- A drop or chest: one collect step at its source.
 local function itemStep(s, inside)
 	local where = s.npc or s.object
 	local p, instName = itemPoint(s, inside)
+	local multiDrop = instName and s.instance and s.kind == "drop" and s.npc and hasOtherDropper(s)
 	local goal = at({ t = "collect", item = s.item.id, itemName = s.item.name, count = 1 }, p)
-	if s.npc then goal.npc, goal.npcName = s.npc.id, s.npc.name end
+	if s.npc and not multiDrop then goal.npc, goal.npcName = s.npc.id, s.npc.name end
 	if s.object then goal.object, goal.objName = s.object.id, s.object.name end
 	if instName then goal.inside = true end
 	local step = { title = s.item.name or L["Item"], goals = { goal } }
 	if instName then
 		-- A chest the Codex names no object for (the Black Tome's table in Shadowfang Keep) is the item itself.
-		local text = s.npc and format(L["%s drops it inside %s."], where and where.name or "?", instName)
+		local text = multiDrop and format(L["Drops from creatures inside %s."], instName)
+			or s.npc and format(L["%s drops it inside %s."], where and where.name or "?", instName)
 			or format(L["%s: inside %s."], (where and where.name) or s.item.name or "?", instName)
 		step.goals[#step.goals + 1] = { t = "note", text = text }
 	end
@@ -409,7 +424,7 @@ local function questStops(a, st, p, from, inside)
 			local rec = C.Quest(s.id)
 			if rec then
 				local deps = {}
-				-- Prerequisites our list lacks come before it, in their order.
+				-- Add missing prerequisites first, in quest chain order.
 				local chain = Lk.QuestChain(s.id, p)
 				for c = 1, #chain - 1 do
 					local r = chain[c]

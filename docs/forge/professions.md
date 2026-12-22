@@ -6,7 +6,7 @@ Polestar's profession guides (`guides/forever/professions/`) are generated, neve
 |---|---|---|
 | Alchemy, Blacksmithing, Enchanting, Engineering, Leatherworking, Tailoring | `node tools/polestar.js profession draft <Profession> --out` | its route file, `tools/lib/professions/routes/<profession>.json`, through `route.js` (see "Route files") |
 | Mining, Herbalism, Skinning, Fishing, Lockpicking | `node tools/polestar.js profession gathering build` | their gathering route files, `tools/lib/professions/routes/<profession>.json`, through `gathering/steps.js` (see "Gathering route files"), with the areas (Fishing: the rounds) of `tools/lib/professions/gathering/` |
-| Cooking, First Aid | `node tools/polestar.js profession gathering build` | their route files through `route.js`, like the crafting professions |
+| Cooking, First Aid | `node tools/polestar.js profession gathering build` | route files through `route.js`, like the crafting professions |
 | Herbalism + Alchemy, Mining + Blacksmithing, Mining + Engineering, Skinning + Leatherworking, Skinning + Cooking, Fishing + Cooking, Tailoring + Enchanting | `node tools/polestar.js profession gathering build` | `tools/lib/professions/pairs.js` over the two above (Fishing + Cooking: `pair-fishing.js` over `gathering/fish-rounds.js`) |
 | Herbalism + Mining | `node tools/polestar.js profession gathering build` | `tools/lib/professions/gathering/pair-gathering.js`: bands of both skills, the areas over both kinds' nodes (`areas.js`), ranked by the time both skills take to their targets; one skill goal per profession sharing a step's areas (`tests/profession-herbalism-mining.test.js`) |
 
@@ -40,7 +40,7 @@ one, so no step could lead a player to it), a rank book or quest the data does n
 | `tools` | `{ item, at: "learn", vendors: { Alliance, Horde } }`: a tool bought on the first trainer visit; the vendors are the ones by each trainer (checked; the step itself takes the nearest seller). `{ item, at: "craft" }`: a tool the profession makes itself (Arclight Spanner, the runed rods); a band or make crafts it before the first recipe that needs it, or the build stops |
 | `recipes` | recipe item -> `{ Alliance: [vendors], Horde: [vendors], note? }`: patterns, formulas, schematics, cookbook recipes and manuals vendors sell (checked: each sells it and serves the side; both sides need one) |
 | `sections` | One per rank: `{ rank, from, to, level, cost?, teachers: { Alliance, Horde }, route }`. `teachers` are the trainers who teach that rank's recipes: the trainer a player starts with teaches only the first ones (Blacksmithing: up to 50), and a recipe may be taught by fewer trainers than its rank (Mithril Coif: Brikk Keencraft only). A rank from a book: `by: { book, vendors: { Alliance, Horde } }` (`level` is the route's: the data's is Classic's); from a quest: `by: { quest: { Alliance, Horde } }` (`level` is the quest's). A rank only a trainer inside a dungeon teaches: `dungeon: true` (or the dungeon's name), with `outside: { Alliance, Horde }` when someone outside trains it too; `dungeonTip` is the trainer step's heads-up (Annora appears once her room is cleared) |
-| band | `{ from, to, recipe, count, mats, keep?, note?, quests?, alternative? }`: craft `count` of `recipe` from `from` to `to`; `mats` is item -> count (checked); `keep` and `note` are its one-line tip (a kept band is done on its count, and when the route also gets its product, Light Leather, on its `to` skill too, #5401); `quests` hand over its plans (their items join the get); `alternative` is another recipe for the same points, kept for reference |
+| band | `{ from, to, recipe, count, mats, keep?, requireSkill?, note?, quests?, alternative? }`: craft `count` of `recipe` from `from` to `to`; `mats` is item -> count (checked); `keep` and `note` are its one-line tip (a kept band is done on its count, and when the route also gets its product or sets `requireSkill: true`, on its `to` skill too); `quests` hand over its plans (their items join the get); `alternative` is another recipe for the same points, kept for reference |
 | make | `{ make, count, mats, for }`: parts crafted for a later band (no skill points) |
 | fork | `{ fork, ways: [{ name, plans?, why?, route }] }`: from here the route goes one of several ways; a way with `plans` (world drops) is taken when the player buys them at the Auction House, the last way is the one that always works |
 | `materials` | item -> its ways in order: `gather` (the gathering guides' areas; a bar: its ore's; areas of one faction only gather for that faction, the other buys), `drop` (farm spots), `disenchant`, `vendor`, `auction`. A material listed here is got; when an earlier band crafted some (Light Leather 1-30), what the bags hold comes off the next gets |
@@ -73,7 +73,9 @@ pin lead to, or any station with the nearest pinned), how many, and what finishe
   it carries `label read-<rank>-<profession>`, and each Buy step `when !done` of it, so a character who knows the
   rank already is not sent to buy the book, #4969)
   and, on the same visit, the section's patterns the book's sellers also sell; from a
-  quest: **Get N <item>** for each item the quest asks, the feeder each side's trainer hands out (**Accept** and
+  quest: **Reach level N** where the quest asks a character level (asked once, before anything is got for
+  it: a player under the level cannot take the quest, #6122), **Get N <item>** for each item the quest asks,
+  the feeder each side's trainer hands out (**Accept** and
   **Hand in** it: the data shows the quest only after it), then **Accept**, **Complete** (an event or kill
   objective; `by.tip` is its heads-up) and **Hand in** the quest; inside a dungeon: **Go to <dungeon>** (its
   busiest entrance) and **Train <Rank> <Profession> · <trainer>** with a grouping heads-up, or, when someone
@@ -280,11 +282,13 @@ professions' ranks trained on one visit when both are due.
   cumulative within a crafting section, as the engine's section counts expect. The gathering skill
   reaches 300 before the last crafting stretch (a section the crafting skill has passed is done).
 - **Trainers.** A gathering rank or smelt that falls due is trained at the next crafting trainer visit
-  (one trip); otherwise it gets its own step where the gathering guide trains it. The smelts a bar needs
-  are learned before the stretch that smelts it. A bar is two actions: **Mine N <ore>** (its loops, or the
-  ore bought), then **Go to a forge** and **Smelt N <bars>**, one smelt a step (Copper and Tin before Bronze).
-  A skill-only step names what its loops are worked for: **Mine Copper until Mining 50**.
-- **Tailoring + Enchanting** flows the other way: both guides are built from their route files and kept as
+  (one trip); otherwise it gets its own step where the gathering guide trains it. Those steps are on the
+  visit's fork way, never under the crafting step's own gate: a player who knows the recipe already still
+  sees the rank trained (#5848). The smelts a bar needs are learned before the stretch that smelts it.
+  A bar is two actions: **Mine N <ore>** (its loops, or the ore bought), then **Go to a forge** and
+  **Smelt N <bars>**, one smelt a step (Copper and Tin before Bronze). A skill-only step names what its
+  loops are worked for: **Mine Copper until Mining 50**.
+- **Tailoring + Enchanting** flows the other way: both guides are built from separate route files and kept as
   their steps are; each rank bracket runs Tailoring's steps, then Enchanting's. Learn Enchanting comes with
   Learn Tailoring, an Enchanting rank with the Tailoring rank of the same bracket (one trip; Annora's keeps its
   own), Enchanting's disenchanting step stays after its rod, and Tailoring's last fork comes after

@@ -10,11 +10,62 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { quiet, polestar } = require('./helpers/cli');
 const { tmpdir } = require('./helpers/tmp');
-const { DATA_DIR } = require('./helpers/dsl');
+const { DATA_DIR, escortData, guideText } = require('./helpers/dsl');
+const { loadData } = require('../tools/lib/dsl/data');
 const cmd = require('../tools/commands/playtest');
-const { playtest, playGuide, SIMULATE, luaValue, chainDone, dungeonPicker } = require('../tools/lib/playtest');
+const { playtest, playGuide, buildSimPack, SIMULATE, luaValue, chainDone, dungeonPicker } = require('../tools/lib/playtest');
+const { playChain } = require('../tools/lib/playtest-honest');
 const { TEST_PACK, TEST_SOURCE } = require('./helpers/packs');
 const { PACKS, hasLua } = require('./helpers/playtest');
+
+test('release data picks up optional lines only at the corrected position and target (#7097)', () => {
+	const root = tmpdir();
+	const dir = path.join(root, 'data', 'forever');
+	const fixes = path.join(root, 'forever-db', 'corrections');
+	fs.mkdirSync(dir, { recursive: true });
+	fs.mkdirSync(fixes, { recursive: true });
+	const { 92679: blood, 96101: camp } = require('../forever-db/corrections/quests.json');
+	fs.writeFileSync(path.join(fixes, 'quests.json'), JSON.stringify({ 92679: blood, 96101: camp }));
+	const quests = {
+		92679: { objectives: [{ type: 'talk', id: 252800 }, { type: 'talk', id: 252448 }] },
+		96101: { objectives: [{ type: 'event', id: null, text: 'Sit near the campfire (Optional)' }, { type: 'event', id: null, text: 'Gain the Boosted Rest buff' }] },
+	};
+	const flags = () => {
+		fs.writeFileSync(path.join(dir, 'quests.json'), JSON.stringify(quests));
+		const { quests: loaded } = loadData(dir);
+		return [92679, 96101].map((id) => loaded[id].objectives.map((o) => o.optional));
+	};
+	assert.deepEqual(flags(), [[undefined, true], [true, undefined]]);
+	quests[92679].objectives.reverse();
+	quests[96101].objectives.reverse();
+	assert.deepEqual(flags(), [[undefined, undefined], [undefined, undefined]]);
+});
+
+test('a hand-in skips an optional data objective and still checks the next line (#7097)', { skip: !hasLua }, (t) => {
+	const data = escortData();
+	const quest = data.quests[9700];
+	quest.escort = false;
+	quest.objectives[0] = { type: 'talk', id: 196, count: 1, optional: true };
+	const who = { race: 'Human', faction: 'Alliance', cls: 'WARRIOR' };
+	for (const worked of [false, true]) {
+		const text = guideText(['guide forever/test/optional', 'title Optional', 'levels 1-10', 'zone Elwynn Forest',
+			'step Take', '  accept 9700',
+			...(worked ? ['step Hunt', '  kill 6 x3 quest 9700.2'] : []), 'step Return', '  turnin 9700']);
+		const pack = buildSimPack([{ file: 'optional.guide', text }], data);
+		t.after(pack.dispose);
+		assert.ok(!pack.diag.hasErrors(), JSON.stringify(pack.diag.list));
+		const [play] = playGuide(pack, pack.guides[0], who);
+		const missing = playChain(pack.guides, data, who).filter((f) => f.rule === 'R5');
+		if (worked) {
+			assert.ok(play.done, JSON.stringify(play.stuck));
+			assert.deepEqual(missing, []);
+		} else {
+			assert.match(play.stuck.why, /line 2 \(kill 6\),/);
+			assert.equal(missing.length, 1);
+			assert.match(missing[0].reason, /objective 2/);
+		}
+	}
+});
 
 test('looting a quest item puts it in bags and credits every held quest asking for it', { skip: !hasLua }, () => {
 	const collect = (quest, count) => ({ t: 'collect', item: 8392, itemName: 'Blasted Boar Lung', quest, oi: 1, count, map: 1429, x: 50, y: 50 });

@@ -369,24 +369,24 @@ return {
 	-- {item:5527} Goblin Deviled Clams
 	["Cook 28 {item:5527} until 175"] = "制作 28 份{item:5527} 至 175",
 
-	-- Step 99: Get 12 Giant Eggs
+	-- Step 99: Reach level 35
+	["Reach level 35"] = "角色达到 35 级",
+	-- {quest:6610} Clamlette Surprise
+	["{quest:6610} asks for level 35."] = "任务{quest:6610} 要求角色达到 35 级。",
+
+	-- Step 100: Get 12 Giant Eggs
 	-- plural, as words: Giant Eggs = {item:12207} Giant Egg
 	["Get 12 Giant Eggs"] = "获取 12 枚巨蛋",
 	-- {quest:6610} Clamlette Surprise · {skill:185} Cooking
 	["For {quest:6610}, which teaches Artisan {skill:185}."] = "用于任务{quest:6610}，完成后可学会专家级{skill:185}。",
 
-	-- Step 100: Get 10 Zesty Clam Meat
+	-- Step 101: Get 10 Zesty Clam Meat
 	-- {item:7974} Zesty Clam Meat
 	["Get 10 {item:7974}"] = "获取 10 份{item:7974}",
 
-	-- Step 101: Get 20 Alterac Swiss
+	-- Step 102: Get 20 Alterac Swiss
 	-- {item:8932} Alterac Swiss
 	["Get 20 {item:8932}"] = "获取 20 块{item:8932}",
-
-	-- Step 102: Reach level 35
-	["Reach level 35"] = "角色达到 35 级",
-	-- {quest:6610} Clamlette Surprise
-	["{quest:6610} asks for level 35."] = "任务{quest:6610} 要求角色达到 35 级。",
 
 	-- Step 103: Accept Clamlette Surprise
 	-- {quest:6610} Clamlette Surprise

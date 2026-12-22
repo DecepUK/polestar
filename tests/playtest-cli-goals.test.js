@@ -31,3 +31,10 @@ test('level goals inside a level play through: the player gets that share of the
 	assert.ok(results.length > 0);
 	for (const r of results) assert.equal(r.ok, true, JSON.stringify(r));
 });
+
+test('explore goals play through: the player discovers the area each names (a subzone, a zone, a name the data does not know), as an explore goal now needs (#6824, #6781)', { skip }, async () => {
+	const pack = commandPack({ pack: path.join(PACKS, 'explored') });
+	const { results } = await playtest({ dir: pack.dir, manifest: pack.manifest, classes: ['WARRIOR'], contextDir: pack.contextDir, contextDataDir: pack.contextDataDir });
+	assert.ok(results.length > 0);
+	for (const r of results) assert.equal(r.ok, true, JSON.stringify(r));
+});

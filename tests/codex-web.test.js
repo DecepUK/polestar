@@ -8,7 +8,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const { loadWeb, chanceOf, isWebCitation, isSourceCitation, citationText } = require('../tools/lib/codex/web');
-const { loadJournalQuests } = require('../tools/lib/codex/journal');
+const { buildJournal, loadJournalQuests } = require('../tools/lib/codex/journal');
 const { tmpdir } = require('./helpers/tmp');
 
 function writePage(sourcesDir, type, id, facts) {
@@ -111,4 +111,12 @@ test("the journal-quests table: class quests with inside work whose givers stand
 		assert.deepEqual(row(q).inside, inside);
 		assert.equal(row(q).source.kind, 'recording', `${q}: players' recordings`);
 	}
+});
+
+test('the Deadmines journal puts both outer mine quests behind the entrance (#5721)', () => {
+	const { dungeons } = buildJournal({}, {
+		instances: { deadmines: { map: 36, name: 'The Deadmines' } },
+		quests: { 167: { title: 'Oh Brother...' }, 168: { title: 'Collecting Memories' } },
+	});
+	assert.deepEqual(dungeons.deadmines.quests.filter((q) => q.viaEntrance).map((q) => q.id).sort(), [167, 168]);
 });

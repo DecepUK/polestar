@@ -1506,6 +1506,33 @@ fn a_goal_floor_no_walk_reaches_is_walked_to_without_its_height_a_policy_refusal
 	assert_eq!(out["policy"], true, "a policy refusal is not asked again without the height");
 }
 
+// #6581 (Test of Faith, Thousand Needles planks): when a goal's cliff height is unreachable on the mesh and the
+// heightless retry routes down the canyon floor and miles round (more than city.FLAT * straight + city.SLACK), the
+// detour is rejected so the arrow keeps the direct 19-yard bearing to the planks.
+#[test]
+fn outdoors_goal_whose_height_no_walk_reaches_rejects_cliff_detour_6581() {
+	let out = run(r#"
+		local r = {}
+		nav.place(0, 0)
+		local m, x, y = nav.mapPoint(0, -19)
+		N.SetTarget(m, x, y, "Complete Test of Faith", nil, nil, 100)
+		aim()
+		local job = fake.last()
+		r.askedZ = job.to.z
+		job.callback(nil, "no safe walking route", job)
+		local flat = fake.last()
+		r.flatZ = flat ~= job and (flat.to.z or "none") or "same"
+		-- Simulate heightless fallback dropping down to the canyon floor and walking 1,620 yd round Darkcloud Pinnacle.
+		flat.callback({ { map = flat.map, x = 0, y = 0 }, { map = flat.map, x = 800, y = 100 }, { map = flat.map, x = 0, y = -19 } }, nil, { yards = 1620 })
+		r.aim = aim()
+		r.unmapped = (N.walk.Unmapped())
+		emit(r)"#);
+	assert_eq!(out["askedZ"], 100, "first asked at the cliff height");
+	assert_eq!(out["flatZ"], "none", "retried once without the height");
+	assert_eq!(out["aim"], json!(["travel", 19, 0, -19]), "canyon-floor detour rejected: straight 19 yd to the planks");
+	assert_eq!(out["unmapped"], true, "marks the unmapped end");
+}
+
 #[test]
 fn nav_navrouting_off_the_straight_arrow_the_search_in_flight_cancelled() {
 	let out = run(r#"
@@ -1800,7 +1827,7 @@ fn a_building_or_cave_mouth_named_after_the_subzone_the_player_is_in_is_just_the
 		emit(out)"#);
 	assert_eq!(
 		out,
-		json!(["walk|Walk to the entrance", "walk|Walk to the cave mouth", "walk|Walk to the Westbrook Keep entrance", "walk|Target"]),
+		json!(["walk|Walk to the entrance", "walk|Walk to the entrance", "walk|Walk to the Westbrook Keep entrance", "walk|Target"]),
 		"the mouths in the player's own subzone say no name; another place's door keeps its name"
 	);
 }

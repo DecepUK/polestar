@@ -64,21 +64,29 @@ return {
 	-- {area:1763} Jaedenar · {area:1997} Bloodvenom Post · {zone:1448} Felwood · {area:1770} Shadow Hold · {item:18802} Shadowy Potion · {spell:23179} Taint of Shadow · {quest:7623} Lord Banehollow
 	["{area:1763} lies just south of {area:1997} in western {zone:1448}, west of the road; of its two caves, {area:1770} is the northern one, further up the hill. A {item:18802} makes the Shadow Council there treat you as one of their own for 20 minutes ({spell:23179}), and {quest:7623} talks only while it lasts. The oozes in the red pool and the succubus Rakaiah beyond them still attack. Banehollow, a great winged dreadlord, is at the back: past the second, red pool, up the ramp and across two bridges."] = "{area:1763}, {zone:1448} bölgesinin batısında, {area:1997}'un hemen güneyinde, yolun batısındadır; iki mağarasından kuzeyde, tepenin daha yukarısında olanı {area:1770}'dur. {item:18802} oradaki Shadow Council'in seni 20 dakika boyunca kendilerinden biri saymasını sağlar ({spell:23179}); {quest:7623} görevi için konuşma ancak bu etki sürerken mümkündür. Kırmızı havuzdaki balçıklar ve onların ötesindeki succubus Rakaiah yine de saldırır. Büyük, kanatlı bir dreadlord olan Banehollow en arkadadır: ikinci, kırmızı havuzu geç, rampadan çık ve iki köprüyü aş.",
 
-	-- Step 11: Ulathek the Traitor
-	-- {npc:14523} Ulathek · {spell:23179} Taint of Shadow · {npc:9516} Lord Banehollow
-	["{npc:14523} waits in a small side room up a bridge you passed on the way down. Speak to him and he and four guards attack (all level 57, none elite): let your voidwalker hold the guards and burn {npc:14523}, sacrificing it if you must. Or click off your {spell:23179} aura to start the fight, kill {npc:14523}, then drink another potion: the guards stop at once. Take his heart back to {npc:9516} with a potion active."] = "{npc:14523}, aşağı inerken geçtiğin bir köprünün yukarısındaki küçük bir yan odada bekler. Onunla konuşunca o ve dört muhafız saldırır (hepsi 57. seviye, hiçbiri elit değil): muhafızları voidwalker'ın tutsun, sen {npc:14523}'i hızla indir; gerekirse voidwalker'ı feda et. Ya da dövüşü başlatmak için {spell:23179} aurasına tıklayıp kaldır, {npc:14523}'i öldür, sonra yeni bir iksir iç: muhafızlar hemen durur. Kalbini, bir iksirin etkisi sürerken {npc:9516}'ya götür.",
+	-- Step 11: Into Shadow Hold
+	-- {area:1770} Shadow Hold
+	["Into {area:1770}"] = "",
+	-- {area:1770} Shadow Hold · {area:1763} Jaedenar
+	["{area:1770} is the northern of {area:1763}'s two caves, further up the hill; the work is deep inside."] = "",
 
-	-- Step 12: Xorothian Stardust
-	-- {npc:14522} Ur'dan · {quest:7623} Lord Banehollow · {item:18687} Xorothian Stardust · {item:18802} Shadowy Potion
-	["{npc:14522}, beside {quest:7623}, sells the {item:18687} for 150 gold. He deals with you only while a {item:18802} is active."] = "{quest:7623}'nun yanındaki {npc:14522}, {item:18687}'ı 150 altına satar. Seninle yalnızca bir {item:18802} etkisi sürerken alışveriş yapar.",
+	-- Step 12: Ulathek the Traitor
+	-- {npc:14523} Ulathek · {area:1770} Shadow Hold · {spell:23179} Taint of Shadow · {npc:9516} Lord Banehollow
+	-- was: ["{npc:14523} waits in a small side room up a bridge you passed on the way down. Speak to him and he and four guards attack (all level 57, none elite): let your voidwalker hold the guards and burn {npc:14523}, sacrificing it if you must. Or click off your {spell:23179} aura to start the fight, kill {npc:14523}, then drink another potion: the guards stop at once. Take his heart back to {npc:9516} with a potion active."] = "{npc:14523}, aşağı inerken geçtiğin bir köprünün yukarısındaki küçük bir yan odada bekler. Onunla konuşunca o ve dört muhafız saldırır (hepsi 57. seviye, hiçbiri elit değil): muhafızları voidwalker'ın tutsun, sen {npc:14523}'i hızla indir; gerekirse voidwalker'ı feda et. Ya da dövüşü başlatmak için {spell:23179} aurasına tıklayıp kaldır, {npc:14523}'i öldür, sonra yeni bir iksir iç: muhafızlar hemen durur. Kalbini, bir iksirin etkisi sürerken {npc:9516}'ya götür."
+	["{npc:14523} waits inside {area:1770}, in a small side room up a bridge you passed on the way down. Speak to him and he and four guards attack (all level 57, none elite): let your voidwalker hold the guards and burn {npc:14523}, sacrificing it if you must. Or click off your {spell:23179} aura to start the fight, kill {npc:14523}, then drink another potion: the guards stop at once. Take his heart back to {npc:9516} with a potion active."] = "",
+
+	-- Step 14: Xorothian Stardust
+	-- {npc:14522} Ur'dan · {quest:7623} Lord Banehollow · {area:1770} Shadow Hold · {item:18687} Xorothian Stardust · {item:18802} Shadowy Potion
+	-- was: ["{npc:14522}, beside {quest:7623}, sells the {item:18687} for 150 gold. He deals with you only while a {item:18802} is active."] = "{quest:7623}'nun yanındaki {npc:14522}, {item:18687}'ı 150 altına satar. Seninle yalnızca bir {item:18802} etkisi sürerken alışveriş yapar."
+	["{npc:14522}, beside {quest:7623} deep inside {area:1770}, sells the {item:18687} for 150 gold. He deals with you only while a {item:18802} is active."] = "",
 	-- {item:18687} Xorothian Stardust · {npc:14522} Ur'dan
 	["{item:18687}, from {npc:14522}"] = "{item:18687}, {npc:14522}'dan",
 
-	-- Step 13: Imp Delivery
+	-- Step 15: Imp Delivery
 	-- {npc:14437} Gorzeeki Wildeyes · {quest:7625} Xorothian Stardust · {npc:14522} Ur'dan · {quest:7623} Lord Banehollow · {zone:1448} Felwood · {quest:7630} Arcanite · {item:18688} Imp in a Jar · {area:2057} Scholomance
 	["Back to {npc:14437} with the {quest:7625} (buy it from {npc:14522} beside {quest:7623} in {zone:1448} if you haven't yet); with the {quest:7630} also done he gives you the {item:18688} for the {area:2057}. Put a group of five together now: a party, not a raid group."] = "",
 
-	-- Step 14: The Scholomance
+	-- Step 16: The Scholomance
 	-- {area:2057} Scholomance
 	["The {area:2057}"] = "{area:2057}",
 	-- {area:2057} Scholomance · {area:2298} Caer Darrow · {zone:1422} Western Plaguelands · {item:13704} Skeleton Key · {npc:10508} Ras Frostwhisper · {item:18688} Imp in a Jar · {npc:14500} J'eevee
@@ -86,7 +94,7 @@ return {
 	-- {item:18688} Imp in a Jar
 	["Use the {item:18688} at the alchemy lab inside"] = "İçerideki simya laboratuvarında {item:18688}'ı kullan",
 
-	-- Step 15: Dreadsteed of Xoroth
+	-- Step 17: Dreadsteed of Xoroth
 	-- {npc:14437} Gorzeeki Wildeyes · {npc:14436} Mor'zul Bloodbringer · {item:18663} J'eevee's Jar · {item:18629} Black Lodestone · {item:18670} Xorothian Glyphs
 	-- plural, as words: Soul Shards = {item:6265} Soul Shard
 	["Back to {npc:14437}, then {npc:14436} hands you his instructions. Buy {item:18663} (150 gold), the {item:18629} (50) and the {item:18670} (50) from {npc:14437}; a warlock friend who owns them can bring theirs instead. Every other warlock who will recharge the nodes needs a Lodestone of their own. Carry 15 or more Soul Shards."] = "{npc:14437}'a dön, ardından {npc:14436} sana talimatlarını verir. {npc:14437}'dan {item:18663} (150 altın), {item:18629} (50) ve {item:18670} (50) satın al; bunlara sahip bir Warlock arkadaşın onun yerine kendininkileri getirebilir. Düğümleri yeniden dolduracak diğer her Warlock'un kendi Lodestone'u olmalı. Yanında 15 veya daha fazla Soul Shard taşı.",
@@ -97,14 +105,14 @@ return {
 	-- {item:18670} Xorothian Glyphs
 	["{item:18670}, 50 gold"] = "{item:18670}, 50 altın",
 
-	-- Step 16: Into Dire Maul West
+	-- Step 18: Into Dire Maul West
 	["Into Dire Maul West"] = "Dire Maul West'e gir",
 	-- {area:2577} Dire Maul · {zone:1444} Feralas · {item:18249} Crescent Key · {npc:11496} Immol'thar
 	["{area:2577} stands in the ruins of central {zone:1444}: from the gate at the foot of the ruins, walk up through the outer courtyards to the west wing's door at the north end. That door and an inner door need the {item:18249} (it drops from Pusillin in Dire Maul East) or a rogue with 300 Lockpicking. Bring a party of five. Lower {npc:11496}'s shield by killing the guardians of the five pylons (two stand in his own room), then kill {npc:11496}: his dais is the summoning circle. Rest and rebuff before you start."] = "{area:2577}, {zone:1444} bölgesinin ortasındaki harabelerdedir: harabelerin eteğindeki kapıdan dış avlulardan geçerek yukarı, kuzey uçtaki batı kanadı kapısına yürü. Bu kapı ve içerideki bir kapı için {item:18249} (Dire Maul East'teki Pusillin düşürür) ya da 300 Lockpicking becerisine sahip bir Rogue gerekir. Beş kişilik bir grup getir. Beş pilonun bekçilerini öldürerek {npc:11496}'ın kalkanını indir (ikisi onun kendi odasındadır), sonra {npc:11496}'ı öldür: kürsüsü çağırma çemberidir. Başlamadan önce dinlen ve buff'larını tazele.",
 	-- {npc:11496} Immol'thar
 	["{npc:11496}, inside the west wing"] = "{npc:11496}, batı kanadının içinde",
 
-	-- Step 17: The ritual
+	-- Step 19: The ritual
 	["The ritual"] = "Ritüel",
 	-- {npc:11496} Immol'thar · {npc:14500} J'eevee · {item:6265} Soul Shard · {npc:14502} Xorothian Dreadsteed · {npc:14506} Lord Hel'nurath · {npc:14504} Dreadsteed Spirit
 	-- plural, as words: Dread Guards = {npc:14483} Dread Guard
@@ -118,5 +126,7 @@ return {
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Back to {npc:14437} with the stardust; with the {quest:7630} also done he gives you the {item:18688} for the {area:2057}. Put a group of five together now: a party, not a raid group."] = "Yıldız tozuyla {npc:14437}'a dön; {quest:7630} görevini de bitirdiysen sana {area:2057} için {item:18688} verir. Şimdi beş kişilik bir grup kur: raid grubu değil, normal bir grup.",
 	-- ["Stand on the dais and use {item:18663}: {npc:14500} sets out the Bell, the Wheel and the Candle. The Bell heals warlocks, the Wheel shields the party, the Candle burns the imps: ignore the imps and kill the Dread Guards (elite felguards, about ten, sometimes two at once); Banish or Enslave helps. Give one player each node to watch: when one sags, tilts and sounds, a warlock with a Lodestone recharges it, a 3-second cast that any hit breaks (a {item:6265} each), so keep attackers off them. If all three fail, the ritual ends and you start again; while one stands it survives even a wipe. After about six minutes nine symbols glow and a red vortex closes the circle: walk out and the remaining demons vanish at its edge. Rest, then use the {item:18670}. Kill the {npc:14502} (level 62, elite); at half health {npc:14506} joins, a hard hitter who knocks you back. Speak to the {npc:14504}: every warlock in the party who is on this quest can bind it."] = "Kürsüye çık ve {item:18663}'ı kullan: {npc:14500} zili, çarkı ve mumu yerleştirir. Zil Warlock'ları iyileştirir, çark grubu kalkanla korur, mum imp'leri yakar: imp'leri boş ver ve Dread Guards'ı öldür (elit felguard'lar, yaklaşık on tane, bazen ikisi birden); Banish ya da Enslave işe yarar. Her düğümü izlemesi için bir oyuncu görevlendir: biri sarkıp eğilir ve ses çıkarırsa, Lodestone'u olan bir Warlock onu yeniden doldurur; bu, herhangi bir vuruşun kestiği 3 saniyelik bir büyüdür (her biri bir {item:6265} harcar), o yüzden saldırganları onlardan uzak tut. Üçü de sönerse ritüel biter ve baştan başlarsın; biri ayakta kaldıkça ritüel, grup tamamen ölse (wipe) bile sürer. Yaklaşık altı dakika sonra dokuz sembol parlar ve kırmızı bir girdap çemberi kapatır: dışarı yürü, kalan iblisler girdabın kenarında yok olur. Dinlen, sonra {item:18670}'i kullan. {npc:14502}'i öldür (62. seviye, elit); canı yarıya inince {npc:14506} da katılır: sert vurur ve seni geri savurur. {npc:14504} ile konuş: grupta bu görevi yapan her Warlock onu bağlayabilir.",
+	-- ["{npc:14522}, beside {quest:7623}, sells the {item:18687} for 150 gold. He deals with you only while a {item:18802} is active."] = "{quest:7623}'nun yanındaki {npc:14522}, {item:18687}'ı 150 altına satar. Seninle yalnızca bir {item:18802} etkisi sürerken alışveriş yapar.",
+	-- ["{npc:14523} waits in a small side room up a bridge you passed on the way down. Speak to him and he and four guards attack (all level 57, none elite): let your voidwalker hold the guards and burn {npc:14523}, sacrificing it if you must. Or click off your {spell:23179} aura to start the fight, kill {npc:14523}, then drink another potion: the guards stop at once. Take his heart back to {npc:9516} with a potion active."] = "{npc:14523}, aşağı inerken geçtiğin bir köprünün yukarısındaki küçük bir yan odada bekler. Onunla konuşunca o ve dört muhafız saldırır (hepsi 57. seviye, hiçbiri elit değil): muhafızları voidwalker'ın tutsun, sen {npc:14523}'i hızla indir; gerekirse voidwalker'ı feda et. Ya da dövüşü başlatmak için {spell:23179} aurasına tıklayıp kaldır, {npc:14523}'i öldür, sonra yeni bir iksir iç: muhafızlar hemen durur. Kalbini, bir iksirin etkisi sürerken {npc:9516}'ya götür.",
 	-- ["{quest:7625}, from {npc:14522}"] = "{quest:7625} görevi, {npc:14522}'dan",
 }

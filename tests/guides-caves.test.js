@@ -107,6 +107,17 @@ const CASES = [
 		mouth: { map: 1424, x: 27.6, y: 59.6 }, // the mine's south-west mouth
 		tip: /inside the Azurelode Mine, below the hill: go in at its mouth/,
 	},
+	...[
+		(g) => g.t === 'collect' && g.item === 18719, // The Traitor's Heart, from Ulathek
+		(g) => g.t === 'buy' && g.item === 18687, // Xorothian Stardust, from Ur'dan
+	].map((target) => ({
+		// derylioN (#6834): resumed at Xorothian Stardust outside, the arrow pointed straight at Ur'dan, deep in Shadow Hold.
+		guide: 'forever/collectibles/mounts/neutral/warlock-dreadsteed.guide',
+		target,
+		subzone: 'Shadow Hold',
+		mouth: { map: 1448, x: 35.41, y: 58.65 }, // the reporter's suggested entrance; the guide's potion goal is there
+		tip: /inside Shadow Hold/,
+	})),
 	{
 		// ian-hawke1900 (#6813), Noah (#6837): with the Deadwood camps done, the arrow went straight for the Barkskin
 		// Matriarch and left them on the Cradle of Tranquility, about 260 yards above her floor in Deadwood Den.
@@ -137,6 +148,10 @@ for (const c of CASES) {
 		assert.ok(before, 'a located goal comes before the target');
 		const { t, map, x, y } = before.goal;
 		assert.deepEqual({ t, map, x, y }, { t: 'goto', ...c.mouth }, `the waypoint before "${goals[at].step.title}" is the mouth`);
+		if (c.subzone) {
+			const gates = before.step.when.map(({ k, name, neg }) => [k, name, neg]);
+			assert.deepEqual(gates, [['subzone', c.subzone, true]], 'only skip the approach in the target cave');
+		}
 		assert.match(goals[at].step.note || '', c.tip);
 	});
 }

@@ -221,13 +221,11 @@ function djPlace(p) {
 	};
 }
 
-// The reputation a quest gives: Forever's quest list row (quests.json
-// `web.rep`). QuestieDB's `reputation` is the standing a quest asks for
-// (Friendly is 3000), not what it gives.
+// Corrections replace a faction's listed reward or supply one missing from the list.
 function repOf(fq, factions) {
-	const r = fq && fq.web && fq.web.rep;
-	if (!Array.isArray(r)) return [];
-	return r.map(([faction, value]) => ({ faction, name: (factions[faction] && factions[faction].name) || null, value: value ?? null }));
+	const amounts = new Map(fq?.web?.rep || []);
+	for (const { faction, count } of fq?.rewards?.rep || []) amounts.set(faction, count);
+	return Array.from(amounts, ([faction, value]) => ({ faction, name: factions[faction]?.name || null, value }));
 }
 
 // count: how many of it (Forever's quest lists; omitted for one).
@@ -473,7 +471,11 @@ function buildPages(inputs, codex, warnings = []) {
 		}
 		const rec = codexQuest(r.quest);
 		if (!rec) warnings.push(`journal-quests.json: quest ${r.quest} is not in the Codex`);
-		else if (!onPage[r.instance].has(r.quest)) onPage[r.instance].set(r.quest, rec);
+		else {
+			const page = onPage[r.instance];
+			if (!page.has(r.quest)) page.set(r.quest, rec);
+			if (r.viaEntrance) page.set(r.quest, { ...page.get(r.quest), viaEntrance: true });
+		}
 	}
 	// 4. The rest of a page quest's story: a follow-up of the same name with no
 	//    objectives of its own, taken where that quest is turned in (Hidden
@@ -612,7 +614,8 @@ function loadJournalQuests(file = path.join(__dirname, '..', '..', '..', 'data',
 	const rows = JSON.parse(fs.readFileSync(file, 'utf8')).quests || [];
 	for (const r of rows) {
 		const cited = typeof r.source === 'string' ? /^https?:\/\//.test(r.source) : isWebCitation(r.source) || isSourceCitation(r.source);
-		if (!Number.isInteger(r.quest) || typeof r.instance !== 'string' || !cited) throw new Error(`journal-quests.json: bad row ${JSON.stringify(r)}`);
+		const viaOk = r.viaEntrance === undefined || (r.viaEntrance === true && r.exclude === undefined);
+		if (!Number.isInteger(r.quest) || typeof r.instance !== 'string' || !cited || !viaOk) throw new Error(`journal-quests.json: bad row ${JSON.stringify(r)}`);
 	}
 	return rows;
 }

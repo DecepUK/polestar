@@ -175,10 +175,9 @@ fn place_of(kind: &str, id: &V, codex: &Codex) -> V {
 }
 
 fn rep_of(fq: &V, factions: &V) -> V {
-	let r = if fq.truthy() && fq.get("web").truthy() { fq.get("web").get("rep") } else { V::Undef };
-	if !r.is_arr() {
+	let Some(r) = super::merge::reward_rep(fq) else {
 		return V::arr();
-	}
+	};
 	V::from(
 		r.items()
 			.iter()
@@ -1094,6 +1093,9 @@ fn build_pages(inp: &JournalInputs, codex: &Codex, warnings: &mut Vec<String>) -
 		// the data places outside stays, with a warning.
 		for r in inp.journal_quests.iter().filter(|r| r.get("instance").as_str() == Some(k.as_str())) {
 			let Some(q) = quests.iter().find(|q| q.get("id").strict_eq(&r.get("quest"))) else { continue };
+			if r.get("viaEntrance").truthy() {
+				q.set("viaEntrance", true);
+			}
 			for part in r.get("inside").items() {
 				let part = part.to_js_string();
 				let p = q.get(&part);
@@ -1342,8 +1344,10 @@ pub fn load_journal_quests(text: &str) -> Result<Vec<V>, String> {
 		let ins = r.get("inside");
 		let inside_ok = ins.is_undef() || (ins.is_arr() && !ins.items().is_empty() && ins.items().iter().all(|p| matches!(p.as_str(), Some("start" | "finish"))));
 		let ex = r.get("exclude");
+		let via = r.get("viaEntrance");
+		let via_ok = via.is_undef() || (matches!(via, V::Bool(true)) && ex.is_undef());
 		let exclude_ok = ex.is_undef() || (matches!(ex, V::Bool(true)) && ins.is_undef());
-		if !(q.is_num() && forge_guide::js::is_integer(q.num())) || !r.get("instance").is_str() || !cited || !inside_ok || !exclude_ok {
+		if !(q.is_num() && forge_guide::js::is_integer(q.num())) || !r.get("instance").is_str() || !cited || !inside_ok || !exclude_ok || !via_ok {
 			return Err(format!("journal-quests.json: bad row {}", forge_guide::js::stringify(r, None)));
 		}
 	}
@@ -1650,6 +1654,9 @@ mod tests {
 	fn a_rows_exclude_is_true_and_never_beside_inside() {
 		let with = |extra: &str| format!(r#"{{ "quests": [{{ "quest": 96609, "instance": "city-of-dalaran", "source": {{ "kind": "recording", "ref": "9 people" }}{extra}, "note": "n" }}] }}"#);
 		assert!(load_journal_quests(&with(r#", "exclude": true"#)).is_ok());
+		assert!(load_journal_quests(&with(r#", "viaEntrance": true"#)).is_ok());
+		assert!(load_journal_quests(&with(r#", "viaEntrance": true, "exclude": true"#)).is_err());
+		assert!(load_journal_quests(&with(r#", "viaEntrance": "yes""#)).is_err());
 		for bad in [r#", "exclude": false"#, r#", "exclude": 1"#, r#", "exclude": true, "inside": ["start"]"#] {
 			assert!(load_journal_quests(&with(bad)).is_err(), "{bad}");
 		}

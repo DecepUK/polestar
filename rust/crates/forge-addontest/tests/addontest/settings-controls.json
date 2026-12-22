@@ -6283,6 +6283,16 @@
    ]
   }
  ],
+ "0.5.2": [
+  {
+   "id": "nav.routeMarkers",
+   "kind": "toggle",
+   "label": "Route markers",
+   "at": [
+    "Route lines > Route > Route lines"
+   ]
+  }
+ ],
  "0.6.0": [
   {
    "id": "behavior.dungeons",

@@ -1036,7 +1036,7 @@ test('Fire Taboo (Alliance): the flint is hunted west of the Maddened Rotclaws, 
 		const list = goals(guide);
 		const { step, goal } = list[at(list, 'collect 2611', (g) => g.t === 'collect' && g.item === 2611)];
 		assert.ok(goal.x >= 42 && goal.x <= 47 && goal.y >= 31 && goal.y <= 36, `${guide}: the flint at the river camp, not ${goal.x},${goal.y}`);
-		assert.ok(goal.spots?.length >= 2 && goal.spots.every(({ x, y }) => x >= 43 && x <= 46 && y >= 32 && y <= 35), 'no Rotclaw or high-level gnoll camps among the map markers');
+		assert.ok(goal.spots.filter((s) => !s.alt).length >= 2 && goal.spots.every(({ x, y, alt }) => alt || x >= 43 && x <= 46 && y >= 32 && y <= 35), 'no Rotclaw or high-level gnoll camps on the route');
 		assert.match([step.note, step.tip].flat().filter(Boolean).join(' '), /Careful: Maddened Rotclaws/, `${guide}: the Rotclaws named`);
 	}
 });
@@ -3824,11 +3824,11 @@ test('Ashenvale: one sweep up the west on the first visit, Shael\'dryn on the se
 });
 
 
-for (const guide of DUN_MOROGHS) test(`${guide}: the Trogg Threat only marks the north valley camps`, { skip }, () => {
+for (const guide of DUN_MOROGHS) test(`${guide}: the Trogg Threat leads to the north valley camps`, { skip }, () => {
 	const list = goals(guide);
 	const { goal } = list[at(list, 'the Trogg Stone Tooth', (g) => g.t === 'collect' && g.item === 2536)];
-	assert.ok(goal.spots?.length >= 2, 'more than one camp to search');
-	assert.ok(goal.spots.every(({ x, y }) => x >= 29 && x <= 34 && y >= 70 && y <= 75), 'no high-level camps among the alternatives');
+	assert.ok(goal.spots.filter((s) => !s.alt).length >= 2, 'more than one camp to search');
+	assert.ok(goal.spots.every(({ x, y, alt }) => alt || x >= 29 && x <= 34 && y >= 70 && y <= 75), 'no high-level camps on the route');
 });
 
 

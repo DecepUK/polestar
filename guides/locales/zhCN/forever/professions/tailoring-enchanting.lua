@@ -265,8 +265,8 @@ return {
 
 	-- Step 62: Craft 23 Bolts of Mageweave · keep them for the leggings at 185
 	["Craft 23 Bolts of Mageweave · keep them for the leggings at 185"] = "制作 23 卷魔纹布卷 · 留到 185 点制作护腿",
-	-- {skill:197} Tailoring
-	["They take {skill:197} to about 150."] = "这一批可把{skill:197}练到约 150 点。",
+	-- {item:4338} Mageweave Cloth
+	["Each extra bolt for skill takes 5 more {item:4338}."] = "",
 
 	-- Step 63: Get 69 Strange Dust · Disenchant: Professions tab (K by default)
 	-- {item:10940} Strange Dust
@@ -1025,4 +1025,7 @@ return {
 	-- {item:254123} Runecloth Cuffs
 	["Craft 31 {item:254123} until 290"] = "制作{item:254123} ×31 至 290",
 	["Then only the two Auction House patterns reach 300."] = "接下来要靠拍卖行里的那两张图样才能练到 300 点。",
+
+	-- No longer in the guide (its English changed or it went away): reuse or delete.
+	-- ["They take {skill:197} to about 150."] = "这一批可把{skill:197}练到约 150 点。",
 }

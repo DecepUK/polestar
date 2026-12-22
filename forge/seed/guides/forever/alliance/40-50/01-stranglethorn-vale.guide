@@ -732,7 +732,8 @@ step The Drowned Reef: kill these as you meet them
   tip The two wrecks lie in the bay west of the cove. The charts and logs are inside them; the gems lie on the sea floor around them. Daggerspine naga (38-40) swim the whole bay.
   tip Careful: the charts and logs lie deep inside the wrecks: watch your breath bar and come up between them; a water breathing potion makes it easy.
   kill 2595 quest 664.1               -- Daggerspine Raider, underwater
-  collect 4492 quest 666              -- Elven Gem; underwater
+  equip 4491 optional
+  collect 4492 quest 666              -- Underwater. Wear the Goggles of Gem Hunting to see the gems on the minimap.
   kill 2596 quest 664.2               -- Daggerspine Sorceress, underwater
   collect 4489 quest 662.2            -- Maiden's Folly Log; underwater
   collect 4487 quest 662.1            -- Maiden's Folly Charts; underwater

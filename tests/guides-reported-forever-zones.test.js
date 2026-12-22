@@ -176,7 +176,7 @@ test('forever/40-50/shendralas.guide: the western pylon is repaired from its qui
 	assert.deepEqual(repair.spots.map(({ x, y }) => [x, y]), [[43.97, 35.59], [43.89, 35.64]], 'both repair targets are on the west face');
 	const crystal = steps.flatMap((s) => s.goals).find((g) => g.t === 'collect' && g.quest === 99257);
 	assert.equal(crystal.npc, 252711);
-	assert.deepEqual(crystal.spots.map(({ x, y }) => [x, y]), repair.spots.map(({ x, y }) => [x, y]), 'the heart uses the same west-side pulls');
+	assert.deepEqual(crystal.spots.filter((s) => !s.alt).map(({ x, y }) => [x, y]), repair.spots.map(({ x, y }) => [x, y]), 'the heart uses the same west-side pulls');
 	const tips = approach.note || '';
 	assert.match(tips, /one Decrepit Pylon Protector at a time/, 'the pull');
 	assert.match(tips, /Careful: stay off the pylon's east and north-east side/, 'the side to keep off');
@@ -184,7 +184,7 @@ test('forever/40-50/shendralas.guide: the western pylon is repaired from its qui
 	assert.match(tips, /Necrokhan/, 'names the Necrokhans');
 	const journalStep = steps.find((s) => s.goals.some(is('accept', 93644)));
 	const collect = journalStep.goals.find((g) => g.t === 'collect' && g.item === 260347);
-	assert.deepEqual(collect.spots.map(({ x, y }) => [x, y]), [[27.30, 23.95], [26.59, 27.52]]);
+	assert.deepEqual(collect.spots.filter((s) => !s.alt).map(({ x, y }) => [x, y]), [[27.30, 23.95], [26.59, 27.52]]);
 	assert.equal(collect.npc, 11559, 'target Outcasts, not Magram');
 	assert.match(journalStep.note, /Take it from the Outcast Necromancers and leave the Magram alone/, 'the journal keeps the Magram neutral');
 	const village = steps.find((s) => s.goals.some((g) => g.t === 'collect' && g.item === 255656)).note || '';
@@ -1547,6 +1547,17 @@ test('forever/riverglades: Ombassa adds use 271779 and tip records in data/guide
 	}
 });
 
+test('Mount Hyjal: summon Sunderbark at the Corrupted Tree before planting the seed (#5288)', { skip }, () => {
+	const list = goals('forever/50-60/mount-hyjal.guide');
+	const tree = at(list, 'Corrupted Tree', (g) => g.t === 'interact' && g.object === 659742);
+	const kill = at(list, 'Sunderbark', (g) => g.t === 'kill' && g.npc === 248709);
+	const seed = at(list, 'plant the seed', is('complete', 92959));
+	assert.ok(tree < kill && kill < seed);
+	assert.equal(list[tree].s, list[seed].s);
+	assert.ok(list[tree].step.when.some((w) => w.k === 'group' && !w.neg));
+	for (const { goal } of [list[tree], list[kill]]) assert.deepEqual([goal.map, goal.x, goal.y], [2482, 63.5, 73.9]);
+});
+
 // #5664 (Malifax, 0.4.4.2) and #6368 (Roji, 0.4.5.2): Darkwhisper Gorge into Mount Hyjal is lined with level 57-61
 // elite demons. Evie Whirlbrew (11188) in Everlook offers Shroud of the Winter Wilds (92859, minLevel 55; repeatable
 // 98462), rewarding 3x Potion of Winterspring Shrouding (281234, buff Winterspring Shroud 1310655). Both factions'
@@ -1618,4 +1629,39 @@ test('Alliance 01b-riverglades: Farmer Elbrim (What We Lost) comes before Claire
 	const claire = at(list, 'accept 95642 (Abominable Magics)', is('accept', 95642));
 	const fuzzle = at(list, 'accept 94961 (A Goblin\'s Worth)', is('accept', 94961));
 	assert.ok(elbrim < claire && claire < fuzzle, `Farmer Elbrim (${elbrim}) -> Claire's cave (${claire}) -> Fuzzle (${fuzzle})`);
+});
+
+// #7012: The Ashen workstations (quest 95316, The Experimental Method) previously listed four bare goto lines before
+// a single Slimy Pinecone (273323) use at the first workstation, forcing players to revisit every workstation. Each
+// workstation now has its own step prompting Slimy Pinecone at that workstation's coordinates, with the first three
+// gated on onquest 95316 and !complete 95316 and the last carrying complete 95316.
+test('Mount Hyjal (#7012): each Ashen workstation prompts Slimy Pinecone at its coordinates', () => {
+	const src = fs.readFileSync(path.join(OFFICIAL_DIR, 'forever/50-60/mount-hyjal.guide'), 'utf8');
+	const diag = new Diagnostics();
+	const parsed = parseGuide(src, 'forever/50-60/mount-hyjal.guide', diag);
+	assert.equal(diag.errors.length, 0, `parse errors: ${JSON.stringify(diag.errors)}`);
+	const steps = parsed.steps.filter((s) => /^The Ashen workstations: /.test(s.title || ''));
+	assert.equal(steps.length, 4, 'four workstation steps');
+
+	const expected = [
+		['Slime Workstation', 42.5, 73.1],
+		['Alchemy Workstation', 44.3, 68.3],
+		['Disease Workstation', 46.6, 68.0],
+		['Vessel Workstation', 49.6, 69.6],
+	];
+	for (let i = 0; i < expected.length; i++) {
+		const [name, x, y] = expected[i];
+		const step = steps[i];
+		const use = step.goals.find((g) => g.verb === 'use' && g.item === 273323);
+		assert.ok(use, `${name}: prompts use 273323 (Slimy Pinecone)`);
+		assert.ok(Math.abs((use.x || 0) - x) < 0.05 && Math.abs((use.y || 0) - y) < 0.05, `${name}: use at @${x},${y}`);
+		assert.equal(step.goals.some((g) => g.verb === 'goto'), false, `${name}: no bare goto before use`);
+		if (i < 3) {
+			const when = step.when || [];
+			assert.ok(when.some((p) => p.k === 'onquest' && !p.neg && Array.isArray(p.q) && p.q.includes(95316)), `${name}: gated on onquest 95316`);
+			assert.ok(when.some((p) => p.k === 'complete' && p.neg && p.q === 95316), `${name}: skips once 95316 is complete`);
+		} else {
+			assert.ok(step.goals.some((g) => g.verb === 'complete' && g.quest === 95316), `${name}: finishes with complete 95316`);
+		}
+	}
 });

@@ -506,8 +506,8 @@ return {
 	["The two wrecks lie in the bay west of the cove. The charts and logs are inside them; the gems lie on the sea floor around them. Daggerspine naga (38-40) swim the whole bay.\nCareful: the charts and logs lie deep inside the wrecks: watch your breath bar and come up between them; a water breathing potion makes it easy."] = "两艘沉船在小海湾以西的海域。海图和航海日志在船内，宝石散落在沉船周围的海底。整个海湾都有刺脊纳迦（38-40级）游弋。\n小心！海图和航海日志都在船舱深处，留意呼吸条，搜完一艘先浮上水面换气，再去另一艘。喝瓶水下呼吸饮剂会轻松很多。",
 	-- {npc:2595} Daggerspine Raider
 	["{npc:2595}, underwater"] = "{npc:2595}：在水下",
-	-- {item:4492} Elven Gem
-	["{item:4492}; underwater"] = "{item:4492}：在水下",
+	-- {item:4491} Goggles of Gem Hunting
+	["Underwater. Wear the {item:4491} to see the gems on the minimap."] = "",
 	-- {npc:2596} Daggerspine Sorceress
 	["{npc:2596}, underwater"] = "{npc:2596}：在水下",
 	-- {object:2709} Maiden's Folly Log
@@ -703,6 +703,7 @@ return {
 	-- ["keep it: the {area:43} camp's charts and Swashbucklers (41-43) wait for the level-48 {area:35} stop"] = "先留着：{area:43}营地的海图和血帆暴徒（41-43级）留到48级回{area:35}时再做",
 	-- ["{area:43}: kill these as you meet them"] = "{area:43}：沿途击杀以下目标",
 	-- ["{item:216617}, in the supply crate"] = "{item:216617}，在补给箱里",
+	-- ["{item:4492}; underwater"] = "{item:4492}：在水下",
 	-- ["{item:4611}; underwater"] = "{item:4611}：在水下",
 	-- ["{item:5938}, from the Silt Crawlers on the same shore"] = "{item:5938}，来自同一段海岸的淤泥蟹",
 	-- ["{npc:1356}: for {npc:1344} in {zone:1432}, keep it"] = "{npc:1356}：交给{zone:1432}的{npc:1344}，留着",

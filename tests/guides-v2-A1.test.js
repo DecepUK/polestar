@@ -5,6 +5,12 @@ const { describe, test } = require('node:test');
 const assert = require('node:assert/strict');
 const { skip, goals, at, is, levelFrom } = require('./helpers/guides-reported');
 
+function route(goal) {
+	const primary = goal.spots.filter((s) => !s.alt);
+	assert.ok(goal.spots.slice(primary.length).every((s) => s.alt && s.n > 0));
+	return primary;
+}
+
 describe('routes-v2 Band A1 (Alliance 1-32)', () => {
 	test('nightelf/01-teldrassil: players finish level 9-10 quests and Lake Al\'Ameth before level 12 bosses (486, 98392.3, 2518)', { skip }, () => {
 		const tel = goals('forever/alliance/nightelf/01-teldrassil.guide');
@@ -23,8 +29,8 @@ describe('routes-v2 Band A1 (Alliance 1-32)', () => {
 		const fangs = ds.filter(({ goal }) => goal.t === 'collect' && goal.quest === 1002);
 		assert.ok(fangs.length >= 2, 'Moonstalker fangs on along step and Buzzbox 323 step');
 		for (const { goal } of fangs) {
-			assert.ok(Array.isArray(goal.spots) && goal.spots.length >= 2, '1002 uses an explicit safe search loop');
-			assert.ok(goal.spots.every((s) => !s.alt), '1002 loop drops Moonstalker Sire alt spots');
+			assert.ok(route(goal).length >= 2, '1002 uses an explicit safe search loop');
+			assert.ok(goal.spots.some((s) => s.alt), '1002 also marks spawns beyond the loop');
 		}
 		const auberdine = at(ds, 'turnin 985', is('turnin', 985));
 		const anaya = at(ds, 'collect 963.1', (g) => g.t === 'collect' && g.quest === 963);
@@ -36,8 +42,8 @@ describe('routes-v2 Band A1 (Alliance 1-32)', () => {
 		for (const file of ['forever/alliance/dwarf/01-dun-morogh.guide', 'forever/alliance/gnome/01-dun-morogh.guide']) {
 			const list = goals(file);
 			const pouch = list[at(list, 'collect 94466.2', (g) => g.t === 'collect' && g.quest === 94466 && g.oi === 2)].goal;
-			assert.ok(Array.isArray(pouch.spots) && pouch.spots.length >= 2, `${file}: 94466.2 uses an explicit loop`);
-			assert.ok(pouch.spots.every((s) => !s.alt && s.y < 83), `${file}: 94466.2 stays north of south-end troggs`);
+			assert.ok(route(pouch).length >= 2, `${file}: 94466.2 uses an explicit loop`);
+			assert.ok(route(pouch).every((s) => s.y < 83), `${file}: 94466.2 stays north of south-end troggs`);
 		}
 	});
 
@@ -54,14 +60,14 @@ describe('routes-v2 Band A1 (Alliance 1-32)', () => {
 		const bauble = ds[at(ds, 'use 15877', (g) => g.t === 'use' && g.item === 15877)].goal;
 		assert.equal(bauble.map, undefined, 'use 15877 follows the Shrine goto without flagging neutral sanctuary NPCs');
 		const parch = ds[at(ds, 'collect 966.1', (g) => g.t === 'collect' && g.quest === 966)].goal;
-		assert.ok(Array.isArray(parch.spots) && parch.spots.length >= 2 && parch.spots.every((s) => !s.alt), '966.1 uses an explicit safe base-slope loop');
+		assert.ok(route(parch).length >= 2, '966.1 uses an explicit safe base-slope loop');
 	});
 
 	test('03-loch-modan: Banner of the Fallen Headsplitter loop stays north of the Badlands pass', { skip }, () => {
 		const lm = goals('forever/alliance/03-loch-modan.guide');
 		const kill = lm[at(lm, 'kill 86585.1', (g) => g.t === 'kill' && g.quest === 86585)].goal;
-		assert.ok(Array.isArray(kill.spots) && kill.spots.length >= 2, '86585.1 uses an explicit northern loop');
-		assert.ok(kill.spots.every((s) => !s.alt && s.y < 85), '86585.1 stays clear of the Badlands pass Cave Hunters');
+		assert.ok(route(kill).length >= 2, '86585.1 uses an explicit northern loop');
+		assert.ok(route(kill).every((s) => s.y < 85), '86585.1 stays clear of the Badlands pass Cave Hunters');
 	});
 
 	test('05-duskwood: Ghoul Ribs (58/133) and Proving Your Worth (323) loops compile on Duskwood (map 1431) and stay clear of Felstrom, Morbent Fel, and Mor\'Ladim', { skip }, () => {
@@ -70,11 +76,11 @@ describe('routes-v2 Band A1 (Alliance 1-32)', () => {
 		assert.equal(ribs.map, 1431, '133 Ghoul Ribs compiles on Duskwood (1431), not Westfall (1436)');
 		const spreader = dw[at(dw, 'kill 58.1', (g) => g.t === 'kill' && g.quest === 58)].goal;
 		assert.equal(spreader.map, 1431, '58.1 Plague Spreader compiles on Duskwood (1431), not Westfall (1436)');
-		assert.ok(Array.isArray(spreader.spots) && spreader.spots.length >= 2 && spreader.spots.every((s) => !s.alt && s.x >= 23), '58.1 stays on the north-eastern cemetery edge');
+		assert.ok(route(spreader).length >= 2 && route(spreader).every((s) => s.x >= 23), '58.1 stays on the north-eastern cemetery edge');
 		for (const npc of [1110, 787, 785]) {
 			const g = dw[at(dw, `kill 323 npc ${npc}`, (x) => x.t === 'kill' && x.quest === 323 && x.npc === npc)].goal;
 			assert.equal(g.map, 1431, `323 npc ${npc} compiles on Duskwood (1431), not Westfall (1436)`);
-			assert.ok(Array.isArray(g.spots) && g.spots.length >= 2 && g.spots.every((s) => !s.alt && s.y <= 30.2), `323 npc ${npc} stays on the northern graves`);
+			assert.ok(route(g).length >= 2 && route(g).every((s) => s.y <= 30.2), `323 npc ${npc} stays on the northern graves`);
 		}
 	});
 
@@ -82,7 +88,7 @@ describe('routes-v2 Band A1 (Alliance 1-32)', () => {
 		const wl = goals('forever/alliance/06-wetlands.guide');
 		for (const oi of [1, 2, 3, 4]) {
 			const g = wl[at(wl, `collect 299.${oi}`, (x) => x.t === 'collect' && x.quest === 299 && x.oi === oi)].goal;
-			assert.ok(Array.isArray(g.spots) && g.spots.length >= 2 && g.spots.every((s) => !s.alt), `299.${oi} uses outer dig loop`);
+			assert.ok(route(g).length >= 2, `299.${oi} uses outer dig loop`);
 		}
 	});
 

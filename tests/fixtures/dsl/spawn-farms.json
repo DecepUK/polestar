@@ -1,0 +1,11 @@
+[
+  ["50-60/mount-hyjal", "item", 273290, [260818]],
+  ["40-50/shendralas", "npc", 254566, [254566]],
+  ["alliance/30-40/01-hillsbrad-foothills", "item", 280331, [271334]],
+  ["50-60/mount-hyjal", "item", 281241, [7447, 7448, 7449]],
+  ["50-60/mount-hyjal", "item", 281242, [7455, 7456]],
+  ["horde/50-60/05-eastern-plaguelands", "item", 14619, [1783, 1784, 1785, 1787, 1788, 1789]],
+  ["alliance/gnome/01-dun-morogh", "npc", 276003, [276003]],
+  ["horde/undead/01-tirisfal-glades", "grind", 1547, [1547]],
+  ["alliance/40-50/01-stranglethorn-vale", "item", 1524, [667, 669, 670, 672, 696, 780, 781, 782, 783, 784]]
+]

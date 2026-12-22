@@ -511,8 +511,8 @@ return {
 	["The two wrecks lie in the bay west of the cove. The charts and logs are inside them; the gems lie on the sea floor around them. Daggerspine naga (38-40) swim the whole bay.\nCareful: the charts and logs lie deep inside the wrecks: watch your breath bar and come up between them; a water breathing potion makes it easy."] = "",
 	-- {npc:2595} Daggerspine Raider
 	["{npc:2595}, underwater"] = "",
-	-- {item:4492} Elven Gem
-	["{item:4492}; underwater"] = "",
+	-- {item:4491} Goggles of Gem Hunting
+	["Underwater. Wear the {item:4491} to see the gems on the minimap."] = "",
 	-- {npc:2596} Daggerspine Sorceress
 	["{npc:2596}, underwater"] = "",
 	-- {object:2709} Maiden's Folly Log

@@ -332,6 +332,7 @@ local function prepareMacroWeights(st, a, opts)
 		end
 	end
 
+	mCtx.hardcore = hc
 	mCtx.style = styleName
 	mCtx.styleId = styleId
 	mCtx.multMin = mMin
@@ -383,6 +384,10 @@ local function priceEdge(st, m, mCtx, eOff, srcZone, srcFlags, mW, srcNode)
 	end
 
 	local nextOff = pos - base
+	-- Bit 6 marks an area 3 slide steeper than 60 degrees.
+	if mCtx.hardcore and floor(eFlags / 64) % 2 == 1 then
+		return dstNode, nil, yards, nextOff
+	end
 	-- Gating: crowd drops, walkOnly drops, and noLifts.
 	if floor(eFlags / 4) % 2 == 1 and mCtx.noCrowdDrop then
 		return dstNode, nil, yards, nextOff

@@ -21,6 +21,32 @@ impl Sweep {
 		Self { start: a, dx, dy, len: dx.hypot(dy), rise: b[2] - a[2], fall }
 	}
 
+	/// A split edge can have exactly coincident endpoints. Sweep the
+	/// body footprint there rather than passing a zero-length chord.
+	pub fn stitch(mut a: Point, mut b: Point) -> [Self; 2] {
+		let (dx, dy) = (b[0] - a[0], b[1] - a[1]);
+		let len = dx.hypot(dy);
+		if len < 1e-6 {
+			a[0] -= RADIUS;
+			b[0] += RADIUS;
+		} else {
+			// Include a wall flush with either rim despite f32 endpoint rounding.
+			for (i, d) in [dx, dy].into_iter().enumerate() {
+				a[i] -= d / len * 0.002;
+				b[i] += d / len * 0.002;
+			}
+		}
+		[Self::new(a, b, false), Self::new(b, a, false)]
+	}
+
+	pub fn stitch_mask(&self, face: [Point; 3]) -> u8 {
+		if self.wall(face) {
+			3
+		} else {
+			self.blocked(face, RADIUS)
+		}
+	}
+
 	// Bits 0 and 1 mark blocked trajectories, first at normal speed and
 	// then with a low jump. A *single* trajectory must clear every face.
 	pub fn blocked(&self, face: [Point; 3], radius: f64) -> u8 {

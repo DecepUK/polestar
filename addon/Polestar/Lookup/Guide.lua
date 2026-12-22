@@ -317,11 +317,10 @@ end
 -- Expected travel + farm seconds for a placed item source when a travel estimate
 -- `travel` exists, keeping single-spawn bottlenecks costly when `need` exceeds
 -- the source's spawn count (#5229, #6446).
-local function sourceCost(kind, rec, srcChance, need, pLevel, travel)
+local function sourceCost(kind, rec, srcChance, need, pLevel, travel, spawns)
 	if not travel then return nil end
 	local chance = srcChance and srcChance > 0 and srcChance or (kind == "object" and DEFAULT_OBJECT_CHANCE or DEFAULT_DROP_CHANCE)
 	local per = kind == "npc" and (Lookup.KillSeconds and Lookup.KillSeconds(rec.level, pLevel, rec.elite) or 40) or OBJECT_SEC
-	local spawns = #rec.spawns
 	if need > spawns then
 		local respawn = (kind == "object" and OBJECT_SEARCH or NPC_RESPAWN) / spawns
 		if respawn > per then per = respawn end
@@ -359,8 +358,10 @@ local function itemSpot(itemId, from, inside, direct, need)
 		local chance = src.chance or 0
 		if rec and rec.spawns and #rec.spawns > 0 then
 			local s, travel = Lookup.Nearest(rec.spawns, from, true)
-			local cost = sourceCost(kind, rec, src.chance, need, pLevel, travel)
-			local yield = chance * math.min(#rec.spawns, need)
+			-- The count covers the whole NPC record. Only credit it to one point when there is no second camp (#5604).
+			local spawns = #rec.spawns == 1 and rec.spawnCount and rec.spawnCount > 0 and rec.spawnCount or #rec.spawns
+			local cost = sourceCost(kind, rec, src.chance, need, pLevel, travel, spawns)
+			local yield = chance * math.min(spawns, need)
 			for i = soloSource(kind, rec, src.chance) and 1 or 2, 2 do
 				local cur = best[i]
 				if not cur
@@ -491,6 +492,24 @@ local function itemFrom(goal, itemId, chosenId, chosenKind)
 	return goal
 end
 
+-- A quest can record the auction house where players acquired a material
+-- (#5427). The pickup can be by the mailbox across the square from the
+-- auctioneer. Keep the ordinary sources for Self-Found and other items.
+local function materialPickup(o)
+	if not (o.map and o.x and o.y and ns.AuctionBuys and ns.AuctionBuys.AtAuctioneer) then return false end
+	if ns.Materials and ns.Materials.SelfFound() then return false end
+	local C = Codex()
+	local material = ns.Compat.ItemKind(o.id) == 7
+	if not material then
+		local item = C.Item(o.id)
+		for _, src in ipairs(item and item.sources or {}) do
+			if src.type == "craft" and src.skillLine then material = true; break end
+		end
+	end
+	local side = material and Lookup.PlayerInfo().code
+	return side and ns.AuctionBuys.AtAuctioneer(o, C, side, 80)
+end
+
 -- The step's line for an item no mob or object gives where the data places
 -- them, made by a profession (Rough Dynamite, Engineering: A Dynamite Plan,
 -- #2363 and #2445): which profession makes it, and that the Auction House
@@ -565,7 +584,7 @@ local function spawnSpots(goal, spawns)
 		if s.map == map and frame(s.f) == f and s.x and s.y then
 			local c, wx, wy = toWorld(map, s.x, s.y, f)
 			if c ~= c0 then return goal end
-			pts[#pts + 1] = { x = s.x, y = s.y, wx = wx, wy = wy }
+			pts[#pts + 1] = { x = s.x, y = s.y, z = s.z, wx = wx, wy = wy }
 			sx, sy = sx + s.x, sy + s.y
 		end
 	end
@@ -608,7 +627,7 @@ local function spawnSpots(goal, spawns)
 	local cap = spread and SPOTS.SPREAD_CAP or SPOTS.CAMP_CAP
 	local spots = {}
 	for i, p in ipairs(order) do
-		spots[i] = { x = p.x, y = p.y, r = r, n = 1, alt = i > cap or nil }
+		spots[i] = { x = p.x, y = p.y, z = p.z, r = r, n = 1, alt = i > cap or nil }
 	end
 	goal.spots = spots
 	if spread then goal.spread = true end
@@ -1036,6 +1055,9 @@ local function questStep(q, from, isTarget, opts)
 				end
 				goals[#goals + 1] = spawnSpots(at(goal, s), npc and npc.spawns)
 			end
+		elseif o.type == "item" and o.id and not handIn and materialPickup(o) then
+			goals[#goals + 1] = at({ t = "collect", item = o.id, itemName = C.Name("item", o.id) or o.text or itemName(o.id),
+				quest = q.id, oi = oi, count = count, title = q.title }, o)
 		elseif o.type == "item" and o.id then
 			local name = (C.Name("item", o.id)) or o.text or itemName(o.id)
 			local s, source, spawns, dropper, spotId, spotKind = itemSpot(o.id, here, inside, direct, count)

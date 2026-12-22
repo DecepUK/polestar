@@ -53,7 +53,7 @@ local function newRun(c, src)
 	return {
 		c = c, kind = src.kind, later = src.later,
 		walkLive = src.walkLive, walkGen = src.walkGen, walkAlongOffset = src.walkAlongOffset,
-		xs = {}, ys = {}, cum = {}, n = 0, total = 0,
+		indoor = src.indoor and {}, xs = {}, ys = {}, cum = {}, n = 0, total = 0,
 	}
 end
 
@@ -84,7 +84,9 @@ function Sparkle.Paths(drawPaths, later)
 					if run and run.n >= 2 then out[#out + 1] = run end
 					run = newRun(c, src)
 				end
+				local before = run.n
 				add(run, src.x[i], src.y[i])
+				if run.indoor and before < run.n then run.indoor[run.n] = src.indoor[i] end
 			end
 			if run and run.n >= 2 then out[#out + 1] = run end
 		end
@@ -127,7 +129,7 @@ function Sparkle.PointAt(run, along)
 	local len = sqrt(dx * dx + dy * dy)
 	local nx, ny = 0, 0
 	if len > 0 then nx, ny = -dy / len, dx / len end
-	return ax + dx * t, ay + dy * t, nx, ny
+	return ax + dx * t, ay + dy * t, nx, ny, hi
 end
 
 -- Sparkle k sits (k + phase) * spacing yards along the run. phase only grows
@@ -153,7 +155,9 @@ function Sparkle.Emit(run, from, spacing, phase, limit, fn, lo, hi)
 		local tail = (total - along) / spacing
 		if tail < 1 and tail < fade then fade = tail end
 		if fade > 0 then
-			local x, y, nx, ny = Sparkle.PointAt(run, along)
+			local x, y, nx, ny, i = Sparkle.PointAt(run, along)
+			local entry = run.indoor and run.indoor[i]
+			if entry and from < entry then fade = fade * 0.58 end
 			count = count + 1
 			if fn(x, y, k, nx, ny, fade) == false then break end
 		end

@@ -943,6 +943,9 @@ fn check_corrections(ck: &mut Ck, c: &V) {
 					}
 					for (i, o) in v.items().iter().enumerate() {
 						let oa = format!("{a}[{i}]");
+						if o.has("optional") && !matches!(o.get("optional"), V::Bool(_)) {
+							ck.err(format!("{oa}.optional"), "optional must be a boolean");
+						}
 						let table = match o.get("type").as_str() {
 							Some("kill" | "talk") => "npcs",
 							Some("object") => "objects",
@@ -2467,6 +2470,14 @@ mod tests {
 		assert_eq!(findings(Some(&format!(r#"{{ "quests": {{ "10": {{ "set": {{ "skillLevel": 200 }}, {src} }} }} }}"#)), None, None), Vec::<String>::new());
 		let bad = findings(Some(&format!(r#"{{ "quests": {{ "10": {{ "set": {{ "skillLevel": "200" }}, {src} }}, "11": {{ "set": {{ "skillLevel": 2.5 }}, {src} }} }} }}"#)), None, None);
 		assert_eq!(bad.len(), 2, "{bad:?}");
+	}
+
+	#[test]
+	fn optional_objectives_take_a_boolean() {
+		let good = r#"{ "quests": { "10": { "set": { "objectives": [{ "type": "talk", "id": 20, "optional": true }] }, "source": { "kind": "recording", "ref": "players' recordings" }, "note": "The story is optional." } } }"#;
+		assert!(findings(Some(good), None, None).is_empty());
+		let bad = good.replace("true", r#""true""#);
+		assert!(findings(Some(&bad), None, None).iter().any(|f| f.contains("objectives[0].optional")));
 	}
 
 	#[test]

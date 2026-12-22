@@ -83,7 +83,7 @@ arcadeFrames = 0
 local createFrame = CreateFrame
 CreateFrame = function(...)
 	local info = debug.getinfo(2, "S")
-	if info and info.source:find("Maps/Arcade.lua", 1, true) then arcadeFrames = arcadeFrames + 1 end
+	if info and info.source:gsub("\\", "/"):find("Maps/Arcade.lua", 1, true) then arcadeFrames = arcadeFrames + 1 end
 	return createFrame(...)
 end
 "#;

@@ -265,8 +265,8 @@ return {
 
 	-- Step 62: Craft 23 Bolts of Mageweave · keep them for the leggings at 185
 	["Craft 23 Bolts of Mageweave · keep them for the leggings at 185"] = "Fabrica 23 madejas de tejido mágico · guárdalas para los leotardos a 185",
-	-- {skill:197} Tailoring
-	["They take {skill:197} to about 150."] = "Llevan {skill:197} hasta unos 150.",
+	-- {item:4338} Mageweave Cloth
+	["Each extra bolt for skill takes 5 more {item:4338}."] = "",
 
 	-- Step 63: Get 69 Strange Dust · Disenchant: Professions tab (K by default)
 	-- {item:10940} Strange Dust
@@ -1025,4 +1025,7 @@ return {
 	-- {item:254123} Runecloth Cuffs
 	["Craft 31 {item:254123} until 290"] = "Fabrica 31 {item:254123} hasta 290",
 	["Then only the two Auction House patterns reach 300."] = "Luego solo los dos patrones de la casa de subastas llegan a 300.",
+
+	-- No longer in the guide (its English changed or it went away): reuse or delete.
+	-- ["They take {skill:197} to about 150."] = "Llevan {skill:197} hasta unos 150.",
 }

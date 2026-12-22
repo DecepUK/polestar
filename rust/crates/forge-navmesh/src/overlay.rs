@@ -91,7 +91,7 @@ pub struct OverlayInputs<'a> {
 }
 
 /// Compute the plane slope angle (in degrees, `0..90`) of a convex 3D polygon via Newell's normal.
-fn poly_slope_deg(tile: &RawTile, orig_wx: f64, orig_wy: f64, pi: usize) -> f64 {
+pub(crate) fn poly_slope_deg(tile: &RawTile, orig_wx: f64, orig_wy: f64, pi: usize) -> f64 {
 	let p = &tile.polys[pi];
 	let n = p.verts.len();
 	let mut nx = 0.0;
@@ -519,7 +519,7 @@ pub fn apply_overlays(mesh: &mut WrngContinent, inputs: &OverlayInputs) -> Resul
 						// 4. Base class precedence matching Costs.lua.
 						let base = if p.area == wrng_area::WASSER {
 							attr::WATER
-						} else if p.area == wrng_area::HANG {
+						} else if matches!(p.area, wrng_area::HANG | wrng_area::RUTSCH) {
 							attr::STEEP
 						} else if is_city_wmo {
 							attr::CITY
@@ -538,7 +538,7 @@ pub fn apply_overlays(mesh: &mut WrngContinent, inputs: &OverlayInputs) -> Resul
 						//    - Capital city WMO streets (Orgrimmar, Stormwind, Darnassus, Ruins courtyard) get
 						//      COVERED_ROOF = 1 ONLY when a real ceiling/roof (`grid_has_ceil`) OR another
 						//      navmesh polygon sits overhead (`z_above > c[2] + 2.5`) — open-sky streets get 0!
-						let mut covered = base == attr::INDOOR;
+						let mut covered = base == attr::INDOOR || (p.area == wrng_area::RUTSCH && is_indoor);
 						if !covered && base == attr::CITY {
 							if grid_has_ceil {
 								covered = true;

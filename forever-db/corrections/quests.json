@@ -7250,13 +7250,14 @@
 					"type": "talk",
 					"id": 252448,
 					"count": 1,
-					"text": "Alvarion Windfield"
+					"text": "Alvarion Windfield",
+					"optional": true
 				}
 			]
 		},
 		"source": {
 			"kind": "recording",
-			"ref": "players' in-game recordings since launch: both lines tick as players talk to Aamelia and Alvarion, with no kill"
+			"ref": "players' recordings show both talks and hand-ins at Aamelia with only line 1 complete. The quest log marks Alvarion's story optional (#6318)."
 		},
 		"note": "Blood Tithe: finding Aamelia Windfield and the optional story from Alvarion Windfield are talks, which the data counted as kills."
 	},
@@ -9126,7 +9127,8 @@
 					"type": "event",
 					"id": null,
 					"count": 1,
-					"text": "Sit near the campfire (Optional)"
+					"text": "Sit near the campfire (Optional)",
+					"optional": true
 				},
 				{
 					"type": "event",
@@ -9199,7 +9201,8 @@
 					"type": "event",
 					"id": null,
 					"count": 1,
-					"text": "Sit near the campfire (Optional)"
+					"text": "Sit near the campfire (Optional)",
+					"optional": true
 				},
 				{
 					"type": "event",
@@ -9464,7 +9467,8 @@
 					"type": "event",
 					"id": null,
 					"count": 1,
-					"text": "Sit near the campfire (Optional)"
+					"text": "Sit near the campfire (Optional)",
+					"optional": true
 				},
 				{
 					"type": "event",
@@ -9504,7 +9508,8 @@
 					"type": "event",
 					"id": null,
 					"count": 1,
-					"text": "Sit near the campfire (Optional)"
+					"text": "Sit near the campfire (Optional)",
+					"optional": true
 				},
 				{
 					"type": "event",
@@ -9553,7 +9558,8 @@
 					"type": "event",
 					"id": null,
 					"count": 1,
-					"text": "Sit near the campfire (Optional)"
+					"text": "Sit near the campfire (Optional)",
+					"optional": true
 				},
 				{
 					"type": "event",
@@ -9608,7 +9614,8 @@
 					"type": "event",
 					"id": null,
 					"count": 1,
-					"text": "Sit near the campfire (Optional)"
+					"text": "Sit near the campfire (Optional)",
+					"optional": true
 				},
 				{
 					"type": "event",
@@ -9651,7 +9658,8 @@
 					"type": "event",
 					"id": null,
 					"count": 1,
-					"text": "Sit near the campfire (Optional)"
+					"text": "Sit near the campfire (Optional)",
+					"optional": true
 				},
 				{
 					"type": "event",

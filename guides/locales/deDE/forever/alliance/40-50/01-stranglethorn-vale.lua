@@ -507,8 +507,8 @@ return {
 	["The two wrecks lie in the bay west of the cove. The charts and logs are inside them; the gems lie on the sea floor around them. Daggerspine naga (38-40) swim the whole bay.\nCareful: the charts and logs lie deep inside the wrecks: watch your breath bar and come up between them; a water breathing potion makes it easy."] = "",
 	-- {npc:2595} Daggerspine Raider
 	["{npc:2595}, underwater"] = "{npc:2595}, unter Wasser",
-	-- {item:4492} Elven Gem
-	["{item:4492}; underwater"] = "{item:4492}; unter Wasser",
+	-- {item:4491} Goggles of Gem Hunting
+	["Underwater. Wear the {item:4491} to see the gems on the minimap."] = "",
 	-- {npc:2596} Daggerspine Sorceress
 	["{npc:2596}, underwater"] = "{npc:2596}, unter Wasser",
 	-- {object:2709} Maiden's Folly Log
@@ -694,6 +694,7 @@ return {
 	-- ["{area:43}: kill these as you meet them"] = "{area:43}: Töte diese, sobald sie dir begegnen",
 	-- ["{item:216617}, in the supply crate"] = "{item:216617}, in der Vorratskiste",
 	-- ["{item:3713}, for \"Swamp Eye\" Jarl"] = "{item:3713}, für Sumpfauge Jarl",
+	-- ["{item:4492}; underwater"] = "{item:4492}; unter Wasser",
 	-- ["{item:4611}; underwater"] = "{item:4611}; unter Wasser",
 	-- ["{item:5938}, from the Silt Crawlers on the same shore"] = "{item:5938}, von den Silt Crawlers am selben Ufer",
 	-- ["{npc:1356}: for {npc:1344} in {zone:1432}, keep it"] = "{npc:1356}: für {npc:1344} in {zone:1432}, behalte es",

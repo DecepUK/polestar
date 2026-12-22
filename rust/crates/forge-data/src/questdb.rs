@@ -77,7 +77,7 @@ const HORDE: u32 = 178;
 pub struct Options {
 	/// yards: points closer than this to a centroid join it
 	pub cluster_radius: f64,
-	/// NPC drop sources per item (best chance first)
+	/// NPC drop sources per item (best chance first), plus explicit additions from corrections.
 	pub max_droppers: usize,
 	/// object sources per item
 	pub max_object_sources: usize,
@@ -262,8 +262,8 @@ fn placed_creature(npcs: &V, id: f64) -> bool {
 }
 
 /// Sorted top-N sources from { "<id>": chance }, the ones `keep` takes: those `placed` holds before the others, then
-/// best chance first, ties by id.
-fn top_sources(drops: &V, cap: usize, keep: impl Fn(f64) -> bool, placed: impl Fn(f64) -> bool) -> Vec<(f64, f64)> {
+/// best chance first, ties by id. Explicit additions survive the cutoff in their original order.
+fn top_sources(drops: &V, cap: usize, added: &[f64], keep: impl Fn(f64) -> bool, placed: impl Fn(f64) -> bool) -> Vec<(f64, f64)> {
 	let mut out: Vec<(f64, f64, bool)> = if drops.is_object() {
 		drops.entries().into_iter().map(|(k, c)| (forge_guide::js::str_to_num(&k), round_chance(c.num()))).filter(|(id, _)| id.is_finite() && keep(*id)).map(|(id, c)| (id, c, placed(id))).collect()
 	} else {
@@ -279,8 +279,7 @@ fn top_sources(drops: &V, cap: usize, keep: impl Fn(f64) -> bool, placed: impl F
 		}
 		a.0.partial_cmp(&b.0).unwrap()
 	});
-	out.truncate(cap);
-	out.into_iter().map(|(id, c, _)| (id, c)).collect()
+	out.into_iter().enumerate().filter(|(i, (id, _, _))| *i < cap || added.contains(id)).map(|(_, (id, c, _))| (id, c)).collect()
 }
 
 /// What comes out of each box: box id -> its contents, ascending (items.json `containers` lists the boxes an item
@@ -501,6 +500,8 @@ pub fn build(data_dir: &Path, root: &Path, o: &Options) -> Result<Output, String
 	}
 
 	// --- items (their sources pull in more NPCs and objects)
+	let path = crate::corrections::locate(root);
+	let item_corrections = if path.exists() { crate::corrections::load(&path)?.get("items") } else { V::obj() };
 	let mut item_records = BTreeMap::new();
 	for id in want_item.clone() {
 		let it = items.get(&id.to_string());
@@ -508,8 +509,9 @@ pub fn build(data_dir: &Path, root: &Path, o: &Options) -> Result<Output, String
 			warnings.push(format!("item {id} referenced by a quest is missing from items.json"));
 			continue;
 		}
-		let droppers = top_sources(&field(&it, "drops", "npc"), o.max_droppers, |n| !test_creature(&npcs, n), |n| placed_creature(&npcs, n));
-		let obj_sources = top_sources(&field(&it, "drops", "object"), o.max_object_sources, |_| true, |_| true);
+		let added = list(&item_corrections.get(&id.to_string()).get("addDrops").get("npc"));
+		let droppers = top_sources(&field(&it, "drops", "npc"), o.max_droppers, &added, |n| !test_creature(&npcs, n), |n| placed_creature(&npcs, n));
+		let obj_sources = top_sources(&field(&it, "drops", "object"), o.max_object_sources, &[], |_| true, |_| true);
 		let mut vendors = list(&it.get("vendors"));
 		vendors.sort_by(|a, b| a.partial_cmp(b).unwrap());
 		vendors.truncate(o.max_vendors);

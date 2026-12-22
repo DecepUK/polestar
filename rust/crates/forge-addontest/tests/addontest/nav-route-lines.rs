@@ -789,10 +789,12 @@ fn nav_qa_k8_a_chokepoint_stop_wears_its_glyph_a_hand_made_stop_no_choke_keeps_t
 			{ kind = "walk", from = pt(0, 0), to = pt(0, -100), choke = { kind = "bridge", name = "Lakeshire bridge" }, label = "Cross the bridge" },
 			{ kind = "walk", from = pt(0, -100), to = pt(0, -200), choke = { kind = "tunnel" }, label = "Through the tunnel" },
 			{ kind = "walk", from = pt(0, -200), to = pt(0, -300), label = "Walk to the cave mouth" },
-			{ kind = "walk", from = pt(0, -300), to = pt(0, -400), label = "To the goal" },
+			{ kind = "walk", from = pt(0, -300), to = pt(0, -400), choke = { kind = "mine", name = "Azurelode Mine" }, label = "Walk to Azurelode Mine" },
+			{ kind = "walk", from = pt(0, -400), to = pt(0, -500), choke = { kind = "crypt", name = "Agamand Family Crypt" }, label = "Walk to Agamand Family Crypt" },
+			{ kind = "walk", from = pt(0, -500), to = pt(0, -600), label = "To the goal" },
 		}
 		N.GetRoute = function() return legs, 1 end
-		target(0, -400)
+		target(0, -600)
 		N.layers.Update()
 		local out = {}
 		for i, p in ipairs(Pins.GetLayer("nav.route") or {}) do
@@ -803,11 +805,14 @@ fn nav_qa_k8_a_chokepoint_stop_wears_its_glyph_a_hand_made_stop_no_choke_keeps_t
 		emit(out)"#,
 	);
 	let out = arr(&out);
-	assert_eq!(out.len(), 3);
+	assert_eq!(out.len(), 5);
 	assert_eq!(out[0]["icon"], "map:bridge");
 	assert!(out[0]["tip"].as_array().is_some_and(|a| a.iter().any(|l| l == "Lakeshire bridge")), "the chokepoint is named in the tooltip");
 	assert_eq!(out[1]["icon"], "map:cave", "a tunnel wears the cave glyph; no name, no extra line");
 	assert_eq!(out[2]["icon"], "map:stop", "no choke: the stop glyph");
+	assert_eq!(out[3]["icon"], "map:cave");
+	assert_eq!(out[4]["icon"], "map:portal");
+	assert!(out[4]["tip"].as_array().is_some_and(|a| a.iter().any(|l| l == "Agamand Family Crypt")));
 }
 
 #[test]

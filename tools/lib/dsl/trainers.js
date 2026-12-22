@@ -30,6 +30,13 @@ const ELWYNN = 1429;
 const DUN_MOROGH = 1426;
 const TELDRASSIL = 1438;
 const DUROTAR = 1411;
+const SWAMP_OF_SORROWS = 1435;
+const ASHENVALE = 1440;
+const FELWOOD = 1448;
+const DUSTWALLOW = 1445;
+const FERALAS = 1444;
+const LOCH_MODAN = 1432;
+const ALTERAC = 1416;
 const MULGORE = 1412;
 const TIRISFAL = 1420;
 const ZEPHRAS = 2521;
@@ -270,6 +277,21 @@ const CURATED = [
 	['DRUID', 'Xyton Silverwind', ZEPHRAS],
 	['DRUID', 'Lotheluum Starbreeze', ZEPHRAS],
 	['DRUID', 'Naeluna Swiftmend', ZEPHRAS],
+	// Out-of-town trainers: their ids were listed by hand for #1507 (training with them counts),
+	// so that a step and the reminder can name them too (#6115).
+	['WARRIOR', 'Malosh', SWAMP_OF_SORROWS],
+	['SHAMAN', 'Haromm', SWAMP_OF_SORROWS],
+	['HUNTER', 'Ogromm', SWAMP_OF_SORROWS],
+	['WARLOCK', 'Kartosh', SWAMP_OF_SORROWS],
+	['HUNTER', 'Danlaar Nightstride', ASHENVALE],
+	['HUNTER', 'Alenndaar Lapidaar', ASHENVALE],
+	['HUNTER', 'Kaerbrus', FELWOOD],
+	['DRUID', 'Golhine the Hooded', FELWOOD],
+	['PALADIN', 'Brother Karman', DUSTWALLOW],
+	['WARRIOR', 'Captain Evencane', DUSTWALLOW],
+	['DRUID', 'Jannos Lighthoof', FERALAS],
+	['HUNTER', 'Dargh Trueaim', LOCH_MODAN],
+	['DRUID', 'Alfina Nightgaze', ALTERAC],
 	// Trainers with no <… Trainer> tag, seen training in the game.
 	['WARLOCK', 'Strahad Farsan', BARRENS],
 	// Out-of-capital trainers.

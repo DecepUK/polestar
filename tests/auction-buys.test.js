@@ -471,3 +471,51 @@ test('a later bag count change after an idle BAG_UPDATE_DELAYED still fires AUCT
 	});
 	assert.deepEqual(emitted, [{ afterIdle: 0, afterGain: 1, need: 7 }]);
 });
+
+test('Gorilla Fang is a quest item the guide can suggest once the client confirms it is unbound (#7113)', () => {
+	const { emitted } = runAddon({
+		stubs: ['stub_world.lua', 'stub_quests.lua'], addons: ['Polestar'], login: true,
+		script: `
+			local w, E, Q, AB = stub.world, Polestar.Engine, Polestar.QuestDB, Polestar.AuctionBuys
+			local collect = { t = "collect", item = 2799, count = 10, status = "active" }
+			local step = { goals = { collect, { t = "turnin", quest = 349 } } }
+			E.GetGuide = function() return { steps = { step } } end
+			E.GetLiveStep = function() return 1 end
+			E.Applies = function() return true end
+			Q.IsLoaded = function() return true end
+			Q.ItemRecord = function() return { "Gorilla Fang", 1, 1511, 46.3, 0 } end
+			Q.QuestRecord = function() return { [Q.F.OBJ] = { 2, 2799, 10 } } end
+			Q.GetQuestTitle = function() return "Stranglethorn Fever" end
+			Q.HandsOver = function() return false end
+			w.itemInfo[2799] = { name = "Gorilla Fang", classID = 12, bind = 0, uncached = true }
+			w.addItem(2799, 3)
+			AB.Changed()
+			local list, pending = AB.List("guide")
+			emit({ #list, pending })
+			w.itemArrives(2799)
+			list, pending = AB.List("guide")
+			local entry = list[1] or {}
+			emit({ #list, pending, entry.need, entry.why, entry.kills, Polestar.UI.AuctionBuys.CanBuyGoal(collect) })
+		`,
+	});
+	assert.deepEqual(emitted, [[0, true], [1, false, 7, 'farm', 22, true]]);
+});
+
+test('quest items with a binding or a missing bind type stay off the shopping list (#7113)', () => {
+	runAddon({
+		stubs: ['stub_world.lua', 'stub_quests.lua'], addons: ['Polestar'], login: true,
+		script: `
+			local w, Q, AB = stub.world, Polestar.QuestDB, Polestar.AuctionBuys
+			Q.IsLoaded = function() return true end
+			Q.ItemRecord = function() return { "Quest Token", 1, 113, 1, 0 } end
+			w.itemInfo[9998] = { name = "Quest Token", classID = 12 }
+			for _, bind in ipairs({ 1, 2, 3, 4 }) do
+				w.itemInfo[9998].bind = bind
+				assert(AB.Judge(9998, 1) == false)
+			end
+			-- A cached name with no 14th return value is not evidence of an unbound item.
+			C_Item.GetItemInfo = function() return "Quest Token" end
+			assert(AB.Judge(9998, 1) == false)
+		`,
+	});
+});

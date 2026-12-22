@@ -27,6 +27,22 @@
 		],
 		"note": "The game's data names this invisible object \"Corrupted Moonwell Spell Focus (DND)\", an internal name, and the guides showed it as the source of the Filled Flasket for Well of Corruption (4505): \"Collect Filled Flasket from Corrupted Moonwell Spell Focus (DND)\". It is the spell focus of the moonwell players see at the same points (177276, \"Moonwell\"), so it shows as that (#2614)."
 	},
+	"667674": {
+		"set": {
+			"name": "Explorers' League Supplies"
+		},
+		"source": [
+			{
+				"kind": "in-game-check",
+				"ref": "#5794"
+			},
+			{
+				"kind": "recording",
+				"ref": "16 recorded looters found the mining helmet (278403) in object 667674."
+			}
+		],
+		"note": "Safety Checks (97617) sends players to the Explorers' League Supplies at Hammertoe's Digsite. The object was labelled Campfire."
+	},
 	"665289": {
 		"set": {
 			"name": "Discarded Fishing Toolbox"

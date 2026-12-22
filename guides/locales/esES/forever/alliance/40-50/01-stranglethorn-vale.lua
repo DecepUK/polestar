@@ -510,8 +510,8 @@ return {
 	["The two wrecks lie in the bay west of the cove. The charts and logs are inside them; the gems lie on the sea floor around them. Daggerspine naga (38-40) swim the whole bay.\nCareful: the charts and logs lie deep inside the wrecks: watch your breath bar and come up between them; a water breathing potion makes it easy."] = "",
 	-- {npc:2595} Daggerspine Raider
 	["{npc:2595}, underwater"] = "{npc:2595}, bajo el agua",
-	-- {item:4492} Elven Gem
-	["{item:4492}; underwater"] = "{item:4492}; bajo el agua",
+	-- {item:4491} Goggles of Gem Hunting
+	["Underwater. Wear the {item:4491} to see the gems on the minimap."] = "",
 	-- {npc:2596} Daggerspine Sorceress
 	["{npc:2596}, underwater"] = "{npc:2596}, bajo el agua",
 	-- {object:2709} Maiden's Folly Log
@@ -669,6 +669,7 @@ return {
 	-- ["for {npc:2616} in Theramore: keep it"] = "para {npc:2616}, en Theramore: guárdalo",
 	-- ["keep it: the {area:43} camp's charts and Swashbucklers (41-43) wait for the level-48 {area:35} stop"] = "guárdala: las cartas y los Espadachines (41-43) del campamento de {area:43} esperan a la parada de nivel 48 en {area:35}",
 	-- ["{item:216617}, in the supply crate"] = "{item:216617}, en la caja de suministros",
+	-- ["{item:4492}; underwater"] = "{item:4492}; bajo el agua",
 	-- ["{item:4611}; underwater"] = "{item:4611}; bajo el agua",
 	-- ["{npc:1356}: for {npc:1344} in {zone:1432}, keep it"] = "{npc:1356}: para {npc:1344}, en {zone:1432}; guárdalo",
 	-- ["{npc:217412}: {quest:93176}, from 30-40/05-arathi-highlands"] = "{npc:217412}: {quest:93176}, de 30-40/05-arathi-highlands",

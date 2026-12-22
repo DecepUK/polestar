@@ -128,3 +128,49 @@ emit(state())`);
 	assert.ok(!turned.titles.includes('Gnoll Trouble'), `the handed-in quest left the plan: ${turned.titles}`);
 	assert.equal(turned.titles.split(' | ').length, before.titles.split(' | ').length - 1);
 });
+
+for (const look of ['LookAt(2)', 'Next()']) {
+	test(`walking while looking ahead with ${look} waits for the live step before replanning (#7114)`, () => {
+		const [ahead, walked, live] = run(`
+Polestar.Set("free.pick", "near")
+stub.advance(1)
+E.${look}
+emit(state())
+-- Cross the 80 yard threshold and let both the movement timer and an unchanged log update run.
+w.moveTo(9001, 16, 16)
+stub.advance(3)
+stub.fire("QUEST_LOG_UPDATE")
+stub.advance(1)
+emit(state())
+E.LookAt(E.GetLiveStep())
+stub.advance(3)
+emit(state())`);
+		assert.equal(ahead.step, 2);
+		assert.equal(walked.step, ahead.step);
+		assert.equal(walked.titles, ahead.titles);
+		assert.equal(walked.reload, 0);
+		assert.equal(live.step, 1);
+		assert.equal(live.reload, 1);
+		assert.match(live.titles, /^Lurkers in the Marsh/);
+	});
+}
+
+test('looking ahead still refreshes the plan when a quest finishes or joins the log (#7114)', () => {
+	const [finished, accepted] = run(`
+E.Next()
+assert(E.GetStepIndex() > E.GetLiveStep())
+w.repeatable[7001] = true
+w.progress(7001, 1, 5)
+w.turnIn(7001)
+stub.advance(1)
+emit(state())
+E.Next()
+assert(E.GetStepIndex() > E.GetLiveStep())
+w.accept(7001, Q[7001], TITLE[7001])
+stub.advance(1)
+emit(state())`);
+	assert.equal(finished.reload, 1);
+	assert.doesNotMatch(finished.titles, /Gnoll Trouble/);
+	assert.equal(accepted.reload, 1);
+	assert.match(accepted.titles, /Gnoll Trouble/);
+});

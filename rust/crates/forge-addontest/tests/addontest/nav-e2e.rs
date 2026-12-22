@@ -587,7 +587,7 @@ fn a_polestars_world_frame_is_the_engines_known_unitposition_spots_and_guide_coo
 
 // The Jasperlode Mine's lower mouth in Polestar_Nav's Chokepoints.lua (a doorway: its indoor floor with outdoor
 // ground at its height beside it): the walk from Goldshire into the mine (the Kobold Geomancer chain's last stop,
-// Era 61.13,49.28) is split there (a named cave step), the walk to the mouth first, then the mine itself (Ruling 26
+// Era 61.13,49.28) is split there (a named mine step), the walk to the mouth first, then the mine itself (Ruling 26
 // of pathing v2: the format 2 path passes within the mouth's radius). This was the Fargodeep Mine's walk until maps
 // format 3: its "mouth" at -9842.4,135.3 lay 30 yd inside the mine on its bottom floor (Bernice's Necklace's chain
 // starts there, indoors, and gives no mouth since 8006432ed), and the guide's 39.5,82.4 (no height) now ends at the
@@ -675,7 +675,7 @@ fn b_e_f_the_arrow_aims_along_the_engine_path_ahead_of_the_player_the_route_line
 	assert!(f(&aim["off"]) < 2.0, "and on the path, a road's zigzag smoothed ({:.2} yd off)", f(&aim["off"]));
 	assert!(f(&path["endGap"]) < 10.0, "the path ends {:.1} yd from the target", f(&path["endGap"]));
 	// The walk is split at the mine's mouth: the first piece ends there.
-	assert_eq!(first["step"], "cave");
+	assert_eq!(first["step"], "mine");
 	assert_eq!(first["choke"], "Jasperlode Mine");
 	assert!(f(&first["mouth"]) <= MINE_MOUTH[2], "the first piece ends {:.1} yd from the mine's mouth", f(&first["mouth"]));
 	// The arrow's walk is the engine's path straightened once (Follow.Smooth): never longer, and what it measures and
@@ -1345,7 +1345,7 @@ fn k1_a_walk_into_a_cave_is_split_at_its_mouth_from_polestar_navs_chokepoints_lu
 		emit({ legs = list, caves = caves, points = finds[#finds] and finds[#finds].points and #finds[#finds].points })"#,
 		false,
 	);
-	assert!(f(&out["caves"]) > 50.0, "Chokepoints.lua loads with Polestar_Nav ({} caves on map 0)", out["caves"]);
+	assert_eq!(f(&out["caves"]), 29.0, "map 0 counts only caves after separating mines, crypts and other entrances");
 	let legs = out["legs"].as_array().unwrap();
 	let cave = legs.iter().find(|l| l["step"] == "cave").unwrap_or_else(|| panic!("a cave step: {}", out["legs"]));
 	assert_eq!(cave["choke"], "The Grizzled Den");
@@ -6953,6 +6953,45 @@ fn t_5154_outside_lordaeron_throne_room_leaves_through_the_ruins_not_down_and_up
 	assert!(legs.first().is_some_and(|l| l.starts_with("walk|Follow the path")), "lordaeron throne room: captured by the chain on the way out: {legs:?}");
 }
 
+/// #6703 (vimdiesel, 0.5.0.2): stepping off the Undercity south lift into the Ruins of Lordaeron (1458 @66.26,43.92)
+/// could plan while Walk.Floor still held the lower floor (-41) or unresolved candidate floors, and never replan once
+/// Walk.Floor settled on the upper Ruins gallery/hall height (73).
+#[test]
+fn t_6703_ruins_upper_floor_replans_out_instead_of_down_and_up_lift() {
+	skip_unless_ready!();
+	let out = run(
+		r#"
+		w.faction, w.level = "Horde", 40
+		IsIndoors = function() return nil end
+		local flags = Polestar.CharState().flags
+		flags.taxiSeen = { [0] = true, [1] = true }
+		flags.taxi = {}
+		local _, p = C_Map.GetWorldPosFromMapPos(1458, CreateVector2D(66.26 / 100, 43.92 / 100))
+		place(1458, p.x, p.y, nil)
+		local floorOverride, floorsOverride = -41, nil
+		local origFloor, origFloors = N.walk.Floor, N.walk.Floors
+		N.walk.Floor = function(...) if floorOverride ~= nil then return floorOverride end return origFloor(...) end
+		N.walk.Floors = function(...) if floorsOverride ~= nil then return floorsOverride end return origFloors(...) end
+		N.SetTarget(1445, 58.50, 60.00, "Nat Pagle")
+		for _ = 1, 20 do N.Sample(); stub.advance(0.05) end
+		local before = {}
+		local legs1, ci1 = N.GetRoute()
+		for i = ci1 or 1, #(legs1 or {}) do before[#before + 1] = legs1[i].kind .. "|" .. tostring(legs1[i].label) end
+		floorOverride, floorsOverride = 73, nil
+		for _ = 1, 40 do N.Sample(); stub.advance(0.05) end
+		local after = {}
+		local legs2, ci2 = N.GetRoute()
+		for i = ci2 or 1, #(legs2 or {}) do after[#after + 1] = legs2[i].kind .. "|" .. tostring(legs2[i].label) end
+		emit({ before = before, after = after })"#,
+		true,
+	);
+	let before = strs(&out["before"]);
+	let after = strs(&out["after"]);
+	assert!(before.iter().any(|l| l.starts_with("lift|")), "initial lower-floor route should take lift: {before:?}");
+	assert!(!after.iter().any(|l| l.starts_with("lift|") || l.contains("Undervator")), "settled Ruins floor (z 73) must replan out via Ruins, never down/up lift: {after:?}");
+	assert!(after.first().is_some_and(|l| l.starts_with("walk|Follow the path")), "replanned route should start with Follow the path out: {after:?}");
+}
+
 /// #5745 (Hawdyha, 0.4.4.2): Frosthowl (npc 271587, quest 98326) stands at the back of The Grizzled Den (1426 @
 /// 39.33,48.79 era) with no spawnz entry, so the walk from the hilltop above the cave (43.76,50.26 live) crossed the
 /// ridge above the cave (z 418) instead of going down to the cave mouth (42.42,54.45) and inside (z 347).
@@ -7081,4 +7120,40 @@ fn to_lua(v: &Value) -> String {
 		Value::Array(a) => format!("{{ {} }}", a.iter().map(to_lua).collect::<Vec<_>>().join(", ")),
 		Value::Object(o) => format!("{{ {} }}", o.iter().map(|(k, v)| format!("[{}] = {}", lua_string(k), to_lua(v))).collect::<Vec<_>>().join(", ")),
 	}
+}
+
+/// #6805: Back to Krom, approaching Thalanaar from Thousand Needles. The only crossing used to
+/// send the player north and back even within sight of the flight master.
+#[test]
+fn travel_6805_thalanaar_is_reached_without_the_northern_detour() {
+	skip_unless_ready!();
+	let out = run(
+		r#"
+		w.faction, w.class = "Alliance", "WARLOCK"
+		w.setLevel(34)
+		local flags = Polestar.CharState().flags
+		flags.taxi, flags.taxiSeen = { [7] = true, [6] = true }, { [0] = true }
+		N.travel.exploredTaxi[32] = true -- Theramore assumed, no Kalimdor flight map opened
+		w.moveTo(1441, 8.89, 17.88) -- on the approach, about 49 yd from Thyssiana
+		w.z = 0
+		N.SetTarget(1455, 74.38, 9.72, "Krom", "l")
+		N.travel.Replan()
+		for i = 1, 400 do stub.advance(0.05); aim() end
+		local legs, ci = N.GetRoute()
+		local seconds = 0
+		for i = ci or 1, #legs do
+			local leg = legs[i]
+			if leg.kind == "fly" then
+				emit({ from = leg.from.id, to = leg.to.id, seconds = seconds })
+				return
+			end
+			assert(leg.kind == "walk")
+			seconds = seconds + leg.seconds
+		end
+		error("expected the flight from Thalanaar")"#,
+		true,
+	);
+	assert_eq!(out["from"], 31);
+	assert_eq!(out["to"], 32);
+	assert!(out["seconds"].as_f64().unwrap() < 20.0, "short walk to the flight master: {out}");
 }

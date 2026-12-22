@@ -214,3 +214,48 @@ emit({
 	assert.deepEqual(out.blocked, { ours: false, shows: false, arrow: true });
 	assert.deepEqual(out.after, { ours: true, tracking: true, shows: true, arrow: false });
 });
+
+test('restricted marker alpha and tracking leave the arrow up and can recover', () => {
+	run(`
+local frame, ST = SuperTrackedFrame, C_SuperTrack
+local alpha = frame.SetTargetAlphaForState
+local function restricted() error("protected") end
+frame.SetTargetAlphaForState = restricted
+nav.setWaypoint(wp(0, 100, "Walk to Brill"))
+Polestar.Set("nav.gameMarker", true)
+N.LightMarker()
+N.Refresh()
+assert(not N.GameMarkerShows() and A.frame:IsShown())
+frame.SetTargetAlphaForState = alpha
+stub.fire("PLAYER_ENTERING_WORLD")
+assert(markerAlpha[0] == 1 and N.GameMarkerShows())
+local token = {}
+Polestar.Compat.Readable = function(v) if v ~= token then return v end end
+ST.IsSuperTrackingUserWaypoint = function() return token end
+assert(not N.bridges.MarkerShowing())
+ST.IsSuperTrackingUserWaypoint = restricted
+assert(not N.bridges.MarkerShowing())
+ST.IsSuperTrackingUserWaypoint = function() return true end
+assert(N.bridges.MarkerShowing())
+Polestar.Set("nav.gameMarker", false)
+assert(markerAlpha[0] == 0 and #Polestar.Errors() == 0)`);
+});
+
+test('refused waypoint and tracking writes leave the arrow up', () => {
+	run(`
+local function restricted() error("protected") end
+local set = C_Map.SetUserWaypoint
+C_Map.SetUserWaypoint = restricted
+nav.setWaypoint(wp(0, 100, "Walk to Brill"))
+Polestar.Set("nav.gameMarker", true)
+N.Refresh()
+assert(not N.GameMarkerShows() and A.frame:IsShown())
+C_Map.SetUserWaypoint = set
+C_SuperTrack.SetSuperTrackedUserWaypoint = restricted
+nav.setWaypoint(wp(100, 0, "Walk to Brill"))
+N.Refresh()
+assert(not N.GameMarkerShows() and A.frame:IsShown())
+C_Map.ClearUserWaypoint = restricted
+Polestar.Set("nav.gameMarker", false)
+assert(#Polestar.Errors() == 0)`);
+});

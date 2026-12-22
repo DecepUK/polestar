@@ -1,0 +1,24 @@
+# Fixture: `explore` goals (tests/playtest-cli-goals.test.js). An explore goal
+# is done only when the game discovers its area (#6824), the area its text
+# names (#6781): a subzone (Goldshire), a zone (Durotar's Orgrimmar, a map of
+# its own) and a name the data does not know. The simulated player discovers
+# each, so every step plays through.
+guide explored/elwynn
+title Explored Fixture
+faction Alliance
+race Human
+levels 1-6
+zone Elwynn Forest
+
+step Goldshire
+  explore 42.1,65.9 "Goldshire"
+
+step Somewhere new
+  explore 30,30 "A Glade Nobody Named"
+
+step Orgrimmar
+  zone Durotar
+  explore 46.9,5.2 "Orgrimmar"
+
+step Then
+  task "Go on"

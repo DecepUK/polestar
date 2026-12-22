@@ -187,6 +187,27 @@ fn standing_of(value: f64) -> f64 {
 	s
 }
 
+// Keep list order and unrelated factions. A correction can also supply a missing reward.
+pub(super) fn reward_rep(q: &V) -> Option<V> {
+	let listed = q.get("web").get("rep");
+	let corrected = q.get("rewards").get("rep");
+	if !listed.is_arr() && !corrected.is_arr() {
+		return None;
+	}
+	let mut rep: Vec<V> = listed.items().iter().filter_map(|p| Some(nums(&[int(&p.at(0))?, int(&p.at(1))?]))).collect();
+	for r in corrected.items() {
+		if let (Some(id), Some(count)) = (whole_id(&r.get("faction")), int(&r.get("count"))) {
+			let pair = nums(&[id, count]);
+			if let Some(old) = rep.iter_mut().find(|p| p.at(0).num() == id) {
+				*old = pair;
+			} else {
+				rep.push(pair);
+			}
+		}
+	}
+	Some(V::from(rep))
+}
+
 // Carry the pickup threshold separately from the combined reward gate.
 fn quest_accept_rep(q: &V) -> Option<Obj> {
 	let min = q.get("minRep");
@@ -333,8 +354,8 @@ fn sort_from_cands<'a>(srcs: impl Iterator<Item = &'a Cand>) -> Vec<String> {
 	sort_from(u.iter().map(|s| s.to_string()).collect())
 }
 
-/// `finalizeSources(cands, npcLevel, isBoss, onCut)`; onCut gets each cut source's type and npc.
-fn finalize_sources(cands: &[&Cand], npc_level: &dyn Fn(&V) -> Option<(f64, f64)>, is_boss: &dyn Fn(&V) -> bool, on_cut: &mut dyn FnMut(&str, &V)) -> Vec<Obj> {
+/// Keep explicitly added droppers and instance bosses even below the usual chance cutoff.
+fn finalize_sources(cands: &[&Cand], npc_level: &dyn Fn(&V) -> Option<(f64, f64)>, is_boss: &dyn Fn(&V) -> bool, added: &[f64], on_cut: &mut dyn FnMut(&str, &V)) -> Vec<Obj> {
 	// `${c.type}|${c[kf]}`: numbers by value (a string spelling one is the same key).
 	#[derive(PartialEq, Eq, Hash)]
 	enum K {
@@ -430,7 +451,7 @@ fn finalize_sources(cands: &[&Cand], npc_level: &dyn Fn(&V) -> Option<(f64, f64)
 	for (.., s) in keyed {
 		let n = seen.entry(s.ty).or_insert(0);
 		*n += 1;
-		let keep = cap(s.ty).is_none_or(|c| *n <= c) || (s.ty == "drop" && s.get("instance").truthy() && is_boss(&s.get("npc")));
+		let keep = cap(s.ty).is_none_or(|c| *n <= c) || (s.ty == "drop" && (added.contains(&s.get("npc").num()) || (s.get("instance").truthy() && is_boss(&s.get("npc")))));
 		if !keep {
 			on_cut(s.ty, &s.get("npc"));
 			continue;
@@ -2038,6 +2059,7 @@ pub fn merge_codex(inputs: &Inputs) -> Merged {
 	}
 	let mut no_pvp: Vec<f64> = Vec::new();
 	let cut_drop = Obj::new();
+	let item_corrections = inputs.learned.corrections.get("items");
 	let cut_rare = Obj::new();
 	let cut_treasure = Obj::new();
 	let mut all_ids: BTreeSet<i64> = BTreeSet::new();
@@ -2154,7 +2176,8 @@ pub fn merge_codex(inputs: &Inputs) -> Merged {
 			}
 		}
 		let all: Vec<&Cand> = base.iter().chain(list.iter()).collect();
-		let sources = finalize_sources(&all, &npc_level, &|npc: &V| boss_instance.get(&kstr(npc)).truthy(), &mut |ty: &str, npc: &V| {
+		let added = crate::jsv::num_list(&item_corrections.get(&ids).get("addDrops").get("npc"));
+		let sources = finalize_sources(&all, &npc_level, &|npc: &V| boss_instance.get(&kstr(npc)).truthy(), &added, &mut |ty: &str, npc: &V| {
 			if ty == "drop" {
 				let l = cut_drop.get(&ids);
 				let l = if l.is_arr() {
@@ -2649,15 +2672,13 @@ pub fn merge_codex(inputs: &Inputs) -> Merged {
 			if let Some(item) = whole_id(&q.get("endItem")) {
 				o.set("endItem", item);
 			}
-			// What it pays, as Forever's web quest lists give it (quests.json `web`): `money` in copper and `rep`
-			// [[faction, amount], ...]. Each absent when unknown (no list has the quest), never none.
+			// Money in copper, reputation as [faction, amount] pairs. Omit unknown rewards.
 			let web = q.get("web");
 			if let Some(m) = int(&web.get("money")) {
 				o.set("money", m);
 			}
-			if web.get("rep").is_arr() {
-				let rep: Vec<V> = web.get("rep").items().iter().filter_map(|p| Some(nums(&[int(&p.at(0))?, int(&p.at(1))?]))).collect();
-				o.set("rep", V::from(rep));
+			if let Some(rep) = reward_rep(&q) {
+				o.set("rep", rep);
 			}
 			if int(&q.get("xp")).is_some_and(|x| x > 0.0) {
 				o.set("xp", int(&q.get("xp")).unwrap());
@@ -2982,6 +3003,25 @@ mod tests {
 	}
 
 	#[test]
+	fn corrected_rep_survives_the_codex_merge_7047() {
+		let mut quests = serde_json::json!({
+			"93459": {"id":93459,"web":{"rep":[[2758,1000],[72,-10]]},"rewards":{"rep":[{"faction":2758,"count":200}]}},
+			"93165": {"id":93165,"web":{"rep":[[2758,1000]]}}
+		});
+		let swept = [7882, 7890, 7891, 7892, 7897];
+		for id in swept {
+			quests[id.to_string()] = serde_json::json!({"id":id,"rewards":{"rep":[{"faction":909,"count":100}]}});
+		}
+		let out = merge_codex(&inputs(&quests.to_string(), "{}")).quests;
+		let rep = |id: &str| forge_guide::js::stringify(&out.get(id).get("rep"), None);
+		assert_eq!(rep("93459"), "[[2758,200],[72,-10]]");
+		assert_eq!(rep("93165"), "[[2758,1000]]");
+		for id in swept {
+			assert_eq!(rep(&id.to_string()), "[[909,100]]");
+		}
+	}
+
+	#[test]
 	fn companion_pet_without_a_spell_is_a_pet() {
 		let mut tables = Tables::default();
 		tables.insert("Item", parse_csv("ID,ClassID,SubclassID,InventoryType\n1,15,2,0\n2,15,2,0\n3,15,2,0\n").unwrap());
@@ -3189,6 +3229,24 @@ mod tests {
 		assert_eq!(made("3528").items().iter().map(V::num).collect::<Vec<_>>(), vec![10663.0], "the Essence, not the Egg");
 		assert!(made("88007").is_nullish(), "cards no quest needs");
 		assert!(made("88008").is_nullish(), "the params are for another item");
+	}
+
+	#[test]
+	fn corrected_droppers_survive_the_codex_cutoff_7099() {
+		let mut i = inputs("{}", "{}");
+		i.learned.corrections.set("items", parse_json(include_str!("../../../../../forever-db/corrections/items.json")).unwrap());
+		i.forever.items = parse_json(r#"{"769":{"id":769,"name":"Chunk of Boar Meat","drops":{"npc":{"255851":null}}}}"#).unwrap();
+		i.forever.npcs.set("255851", parse_json(r#"{"name":"Mature Paletusk"}"#).unwrap());
+		// Eleven higher chances put the corrected drop outside the usual ten.
+		let drops = i.forever.items.get("769").get("drops").get("npc");
+		for id in ["3099", "3100", "1190", "1192", "524", "119", "454", "547", "1191", "157", "113"] {
+			i.forever.npcs.set(id, parse_json(r#"{"name":"Boar"}"#).unwrap());
+			drops.set(id, 75);
+		}
+		let codex = merge_codex(&i);
+		let sources = codex.items.get("769").get("sources").items();
+		assert!(sources.iter().any(|s| s.get("npc").as_num() == Some(255851.0)));
+		assert_eq!(codex.cut_drop.get("769").len(), 1, "the ordinary drop limit still applies");
 	}
 
 	// #2719: Red Dye has 101 sellers in the data; the Codex kept the ten lowest ids (none in Ironforge) and Lookup

@@ -47,7 +47,8 @@ fn poly_normal(pts: &[[f64; 3]]) -> [f64; 3] {
 /// Try merging `pa` (along edge `ea`: `u -> v`) and `pb` (along edge `eb`: `v -> u`).
 /// Returns `Some((merged_verts, merged_ext_links, compactness))` if strictly convex, coplanar, and `<= max_verts`.
 fn try_merge_pair(tile: &RawTile, orig_wx: f64, orig_wy: f64, pa: &RawPoly, ea: usize, pb: &RawPoly, eb: usize, z_tol: f64, max_verts: usize) -> Option<(Vec<u16>, Vec<ExtLink>, f64)> {
-	if pa.area != pb.area || pa.attr != pb.attr || pa.wmo_area != pb.wmo_area {
+	// Preserve the span and centroid heights used to validate slide edges.
+	if pa.area == crate::cost::wrng_area::RUTSCH || pa.area != pb.area || pa.attr != pb.attr || pa.wmo_area != pb.wmo_area {
 		return None;
 	}
 	let na = pa.verts.len();

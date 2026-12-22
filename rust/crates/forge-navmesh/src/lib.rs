@@ -3,8 +3,8 @@
 //! Pipeline:
 //! 0. `verify`: SHA-256 + byte-length verification of `.wrng` inputs + clean-directory guard
 //! 1. `wrng`: streaming WRNG v1 ingest, Recast->WoW transform, voxel quantization, CCW enforce, strip all `art == 1`
-//! 2. `prune`: drop `area == 11` slides + playable-component pruning (`V4` / `V5`) bridged by lifts & overrides
-//! 3. `overlay`: clean Polestar roads, hubs, WMO areas, indoor/city, `16x16` MCNK `D.zone`, optional telemetry `desireTier`
+//! 2. `overlay`: clean Polestar roads, hubs, WMO areas, indoor/city, `16x16` MCNK `D.zone`, optional telemetry `desireTier`
+//! 3. `prune`: select bounded slides and playable components bridged by lifts and overrides
 //! 4. `merge`: optional compactness-ordered coplanar convex polygon merger (`zTol = 0.4 yd`, `<= 6` verts)
 //! 5. `codec::canonicalize_continent_bfs`: canonical `VXL2+` BFS polygon ordering (locks final `1..=np` indices!)
 //! 6. `offmesh`: 100% Polestar-owned 42-byte off-mesh links (lifts, curated overrides, safe drops, telemetry)
@@ -33,7 +33,7 @@ use crate::macro_graph::build_macro_graph;
 use crate::merge::{merge_continent, DEFAULT_Z_TOL, MAX_MERGED_VERTS};
 use crate::offmesh::{build_offmesh, collect_prune_bridges};
 use crate::overlay::{apply_overlays, newest_area_table, recount_overlay_stats, OverlayInputs};
-use crate::prune::{collect_seeds, prune_continent, strip_buried_under_city, PruneTier};
+use crate::prune::{collect_seeds, prune_continent_indexed, strip_buried_under_city_indexed, Islands, PruneTier};
 use crate::telemetry::{encode_floor_priors, encode_hazards, TelemetryOverlayFile};
 use crate::verify::verify_mesh_file;
 use crate::wrng::read_wrng;
@@ -88,18 +88,25 @@ pub fn compile_continent(opts: &PackMeshOpts, map_id: u32, telemetry_doc: Option
 		t0.elapsed().as_secs_f64()
 	));
 
-	// Stage 2: Prune area==11 and unreachable components (bridged by lifts & curated overrides).
+	// Stage 2: Prepare the walkable anchors and classify indoor ramp endpoints.
 	offmesh::preserve_steps(&mut mesh, opts.root, opts.overrides_path, opts.grid_dir)?;
 	let bridges = collect_prune_bridges(opts.root, opts.grid_dir, area_table_path, opts.overrides_path, map_id);
 	let seeds = collect_seeds(opts.root, map_id, &bridges, tel)?;
-	let prune_stats = prune_continent(&mut mesh, &seeds, &bridges, opts.tier);
+
+	let mut overlays = apply_overlays(&mut mesh, &OverlayInputs { root: opts.root, layers_dir: opts.layers_dir, grid_dir: opts.grid_dir, area_table: area_table_path, telemetry: tel })?;
+
+	// Stage 3: Prune unsafe slides and unreachable components.
+	let mut islands = Islands::default();
+	let grid = opts.grid_dir.map(|dir| Grid::open(dir, 8)).transpose().map_err(|e| e.to_string())?;
+	let prune_stats = prune_continent_indexed(&mut mesh, &seeds, &bridges, opts.tier, &mut islands, grid.as_ref());
 	log(&format!(
-		"map {map_id}: prune ({:?}) kept {} polys in {} tiles (dropped {} rutsch, {} unseeded; {}/{} comps kept, {} seeds, {} bridges) [{:.1}s]",
+		"map {map_id}: prune ({:?}) kept {} polys in {} tiles (dropped {} rutsch, {} unseeded, {} buried shells; {}/{} comps kept, {} seeds, {} bridges) [{:.1}s]",
 		opts.tier,
 		prune_stats.kept_polys,
 		prune_stats.kept_tiles,
 		prune_stats.dropped_rutsch,
 		prune_stats.dropped_unseeded,
+		prune_stats.buried_shells,
 		prune_stats.kept_components,
 		prune_stats.total_components,
 		prune_stats.seeds_matched,
@@ -107,13 +114,10 @@ pub fn compile_continent(opts: &PackMeshOpts, map_id: u32, telemetry_doc: Option
 		t0.elapsed().as_secs_f64()
 	));
 
-	// Stage 3: Clean Polestar overlays (roads, hubs, WMO areas, indoor/city, 16x16 D.zone, desireTier).
-	let mut overlays = apply_overlays(&mut mesh, &OverlayInputs { root: opts.root, layers_dir: opts.layers_dir, grid_dir: opts.grid_dir, area_table: area_table_path, telemetry: tel })?;
-
 	// Stage 3.5: Strip buried ADT terrain slabs underneath capital city WMOs + re-prune orphaned fragments.
-	let strip_stats = strip_buried_under_city(&mut mesh, &seeds, &bridges, opts.tier);
+	let strip_stats = strip_buried_under_city_indexed(&mut mesh, &seeds, &bridges, opts.tier, &mut islands, grid.as_ref());
+	recount_overlay_stats(&mesh, &mut overlays);
 	if strip_stats.stripped_buried > 0 || strip_stats.stripped_orphans > 0 {
-		recount_overlay_stats(&mesh, &mut overlays);
 		log(&format!(
 			"map {map_id}: stripped {} buried under-city terrain polys (+{} orphans) -> {} polys in {} tiles [{:.1}s]",
 			strip_stats.stripped_buried,
@@ -155,15 +159,16 @@ pub fn compile_continent(opts: &PackMeshOpts, map_id: u32, telemetry_doc: Option
 	let chokes = build_continent_chokepoints(opts.root, opts.grid_dir, area_table_path, map_id);
 
 	// Stage 5: Synthesize 100% Polestar-owned 42-byte off-mesh links.
-	let (offmesh_links, offmesh_stats) = build_offmesh(&mut mesh, opts.root, opts.grid_dir, area_table_path, opts.overrides_path, &chokes, tel, opts.synthesize_drops, opts.clearance)?;
+	let (offmesh_links, offmesh_stats) = build_offmesh(&mut mesh, opts.root, opts.grid_dir, area_table_path, opts.overrides_path, &chokes, tel, opts.synthesize_drops, opts.clearance, &islands)?;
 	log(&format!(
-		"map {map_id}: off-mesh {} total (lifts={}, overrides={}, dryDrops={}, waterDrops={}, telStitches={}, telDrops={}) [{:.1}s]",
+		"map {map_id}: off-mesh {} total (lifts={}, overrides={}, dryDrops={}, waterDrops={}, telStitches={}, indoorStitches={}, telDrops={}) [{:.1}s]",
 		offmesh_stats.total,
 		offmesh_stats.lifts,
 		offmesh_stats.overrides,
 		offmesh_stats.dry_drops,
 		offmesh_stats.water_drops,
 		offmesh_stats.telemetry_stitches,
+		offmesh_stats.indoor_stitches,
 		offmesh_stats.telemetry_drops,
 		t0.elapsed().as_secs_f64()
 	));
@@ -345,6 +350,7 @@ mod tests {
 		let portals0 = load_portal_pairs(&root, 0);
 		assert!(!portals0.is_empty(), "expected Stormwind Mage Tower portal in map 0 portal guard");
 		let ov = offmesh::OverridesFile::read(&root.join("data/navmesh-overrides.json")).expect("parse data/navmesh-overrides.json");
+		assert!(ov.overrides.iter().any(|e| e.id == "stoutlager-inn-stairs" && e.map == 0 && e.bidir && e.kind == "stitch" && (e.to[2] - e.from[2] - 8.3).abs() < 0.1));
 		assert!(ov.overrides.iter().any(|e| e.id == "timbermaw-felwood-gate"));
 		assert!(ov.overrides.iter().any(|e| e.id == "banethil-upper-chamber"));
 		assert!(ov.overrides.iter().any(|e| e.id == "barrens-bruuz-dive"));
@@ -365,11 +371,7 @@ mod tests {
 			return;
 		}
 		let mut mesh = read_wrng(&sefu.join("karte_2991_alle.wrng"), 2991).unwrap();
-		for t in &mut mesh.tiles {
-			t.polys.retain(|p| p.area != cost::wrng_area::RUTSCH);
-			t.compact_verts();
-		}
-		mesh.tiles.retain(|t| !t.polys.is_empty());
+		prune::prune_continent(&mut mesh, &[], &[], PruneTier::V4);
 		let ms = merge::merge_continent(&mut mesh, merge::DEFAULT_Z_TOL, merge::MAX_MERGED_VERTS);
 		assert!(ms.merges > 1000, "expected coplanar merges on Zephras, got {}", ms.merges);
 		assert!(ms.after_polys < ms.before_polys);
@@ -479,13 +481,7 @@ mod tests {
 			}
 		}
 
-		// Filter area == 11 (VXL2+ carries 63, 20, 10) and canonicalize BFS on ALL 2,042 tiles.
-		for t in &mut mesh.tiles {
-			t.polys.retain(|p| p.area != cost::wrng_area::RUTSCH);
-			t.compact_verts();
-		}
-		mesh.tiles.retain(|t| !t.polys.is_empty());
-		mesh.by_key = mesh.tiles.iter().enumerate().map(|(i, t)| (t.key(), i)).collect();
+		// Exercise all four area codes on the unpruned tiles.
 		canonicalize_continent_bfs(&mut mesh);
 		let border_ex = compute_border_exceptions(&mesh);
 

@@ -30,7 +30,7 @@
 //       enders; a step titled with an NPC's name has a goal at that NPC; a
 //       quest with several givers and no `npc` must resolve to the one near
 //       the player.
-//   R5  turn-in: the quest is in the log and every objective was credited by
+//   R5  turn-in: the quest is in the log and each required objective was credited by
 //       an earlier line (a kill, collect, use, talk or interact tied to it, or
 //       the mobs and items it names); with the local knowledge base, its
 //       required steps (use an item, combine, summon, escort, buy, loot an
@@ -636,6 +636,7 @@ function turnin(w, g, x, gi, find) {
 	const e = w.log.get(x.quest);
 	if (q) {
 		(q.objectives || []).forEach((o, i) => {
+			if (o.optional === true) return;
 			const need = o.count || 1;
 			const got = o.type === 'item' ? Math.max(w.bags.get(o.id) || 0, e.credit[i] || 0) : e.credit[i] || 0;
 			if (got < need) {

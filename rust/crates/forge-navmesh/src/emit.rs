@@ -357,6 +357,7 @@ pub fn emit_addon_pack(continents: &[CompiledContinent], opts: &crate::PackMeshO
 				"dryDrops": c.offmesh_stats.dry_drops,
 				"waterDrops": c.offmesh_stats.water_drops,
 				"telemetryStitches": c.offmesh_stats.telemetry_stitches,
+				"indoorStitches": c.offmesh_stats.indoor_stitches,
 				"telemetryDrops": c.offmesh_stats.telemetry_drops,
 			}),
 		);

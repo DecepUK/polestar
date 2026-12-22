@@ -83,8 +83,9 @@ end
 
 local closePopup = QoL.ClosePopup
 
-local function inCombat(unit)
-	return UnitAffectingCombat and UnitAffectingCombat(unit) and true or false
+local function outOfCombat(unit)
+	-- Only a readable false can clear the combat check.
+	return UnitAffectingCombat and readable(UnitAffectingCombat(unit)) == false
 end
 
 local function hardcore()
@@ -97,7 +98,7 @@ end
 
 function Social.TakeSummon()
 	if not QoL.On("acceptSummon") or QoL.Shift() then return false end
-	if inCombat("player") then return false end
+	if not outOfCombat("player") then return false end
 	if PlayerCanTeleport and not PlayerCanTeleport() then return false end
 	return true
 end
@@ -130,7 +131,7 @@ end
 function Social.TakeResurrect(caster)
 	if not QoL.On("acceptResurrect") or QoL.Shift() then return false end
 	if hardcore() then return false end
-	if caster and inCombat(caster) then return false end
+	if not caster or not outOfCombat(caster) then return false end
 	return true
 end
 
@@ -190,7 +191,10 @@ end
 
 function Social.OnPartyInvite(_, name, isTank, isHealer, isDamage, _, _, guid)
 	name = readable(name)
-	local answer = Social.PartyAnswer(name, guid, (isTank or isHealer or isDamage) and true or false)
+	local secret = ns.Compat.IsSecret
+	if secret(isTank) or secret(isHealer) or secret(isDamage) then return end
+	local roleCheck = isTank or isHealer or isDamage
+	local answer = Social.PartyAnswer(name, guid, roleCheck)
 	if answer == "accept" and AcceptGroup then
 		AcceptGroup()
 		closePopup("PARTY_INVITE", "inviteAccepted")

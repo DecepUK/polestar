@@ -1,7 +1,7 @@
 'use strict';
 // Compiled spot-safety regressions for restricted safe loops across 1-60 leveling guides:
-// ensures every loop-restricted objective emits only its verified safe loop points (with no
-// lingering elite/over-level auto or alt spots), that every loop pin sits near its actual
+// checks that only the verified route points steer the arrow, every alternative contains a spawn,
+// and every loop pin sits near its actual
 // target spawns (pts + more), and that forge/seed mirrors stay byte-identical.
 
 const { test } = require('node:test');
@@ -53,12 +53,13 @@ function goalsOf(guide, pred) {
 	return out;
 }
 
-function assertOnlySpots(goal, expectedPts, label) {
-	const actual = (goal.spots || []).map((s) => [s.x, s.y, !!s.alt]);
+function assertRoute(goal, expectedPts, label) {
+	assert.ok(goal.spots.slice(expectedPts.length).every((s) => s.alt && s.n > 0), label);
+	const actual = goal.spots.slice(0, expectedPts.length).map((s) => [s.x, s.y, !!s.alt]);
 	assert.deepEqual(
 		actual,
 		expectedPts.map(([x, y]) => [x, y, false]),
-		`${label}: compiled spots must match only the verified safe loop points`,
+		`${label}: the arrow must follow the verified loop points`,
 	);
 }
 
@@ -93,7 +94,8 @@ function assertNearSource(goal, { npcIds = [], objIds = [], itemId = null, maxYd
 		assert.ok(pw, `${label}: spot ${sp.x},${sp.y} converts to world`);
 		let dmin = Infinity;
 		for (const sw of spawns) if (sw.c === pw.c) dmin = Math.min(dmin, Math.hypot(sw.x - pw.x, sw.y - pw.y));
-		assert.ok(dmin <= maxYd, `${label}: spot ${sp.x},${sp.y} is ${dmin.toFixed(1)} yd from nearest target spawn (cap ${maxYd} yd)`);
+		const limit = sp.alt ? sp.r + 1 : maxYd;
+		assert.ok(dmin <= limit, `${label}: spot ${sp.x},${sp.y} is ${dmin.toFixed(1)} yd from nearest target spawn (cap ${limit} yd)`);
 	}
 }
 
@@ -102,7 +104,7 @@ test('Horde 86784.1 Dry Branches stays on Brill west-side loop with no Harvest G
 	const hits = goalsOf(g, (gl) => gl.t === 'collect' && gl.quest === 86784 && gl.oi === 1);
 	assert.equal(hits.length, 1);
 	assert.equal(hits[0].goal.f, 'e');
-	assertOnlySpots(hits[0].goal, [
+	assertRoute(hits[0].goal, [
 		[57.31, 52.28], [57.66, 51.18], [56.53, 50.61],
 		[56.2, 50.61], [55.66, 50.76], [55.31, 50.94],
 	], 'Horde 86784.1');
@@ -120,25 +122,25 @@ test('Riverglades crawlers (95121.2), Shore Crawlers (95988.1), murlocs (95118/9
 		const g = compileGuide(rel);
 		const crawlers = goalsOf(g, (gl) => gl.t === 'collect' && gl.quest === 95121 && gl.oi === 2);
 		assert.equal(crawlers.length, 1, `${rel}: 95121.2 present`);
-		assertOnlySpots(crawlers[0].goal, swCrawlerPts, `${rel} 95121.2`);
+		assertRoute(crawlers[0].goal, swCrawlerPts, `${rel} 95121.2`);
 		assertNearSource(crawlers[0].goal, { itemId: 268345, maxYd: 25 }, `${rel} 95121.2`);
 
 		const trapclaw = goalsOf(g, (gl) => gl.t === 'collect' && gl.quest === 95254 && gl.oi === 1);
 		assert.equal(trapclaw.length, 1, `${rel}: 95254.1 present`);
-		assertOnlySpots(trapclaw[0].goal, trapclawPts, `${rel} 95254.1`);
+		assertRoute(trapclaw[0].goal, trapclawPts, `${rel} 95254.1`);
 		assertNearSource(trapclaw[0].goal, { npcIds: [260235], maxYd: 10 }, `${rel} 95254.1`);
 
 		const entrails = goalsOf(g, (gl) => gl.t === 'collect' && gl.quest === 95261 && gl.oi === 1);
 		assert.equal(entrails.length, 2, `${rel}: 95261.1 background + finish steps`);
 		for (const e of entrails) {
-			assertOnlySpots(e.goal, entrailsPts, `${rel} 95261.1 (${e.step.title})`);
+			assertRoute(e.goal, entrailsPts, `${rel} 95261.1 (${e.step.title})`);
 			assertNearSource(e.goal, { itemId: 268632, maxYd: 20 }, `${rel} 95261.1 (${e.step.title})`);
 		}
 
 		for (const [t, q, oi, nid] of [['collect', 95121, 1, null], ['kill', 95118, 1, 256801], ['kill', 95118, 2, 255898]]) {
 			const m = goalsOf(g, (gl) => gl.t === t && gl.quest === q && gl.oi === oi);
 			assert.equal(m.length, 1, `${rel}: ${q}.${oi} present`);
-			assertOnlySpots(m[0].goal, swMurlocPts, `${rel} ${q}.${oi}`);
+			assertRoute(m[0].goal, swMurlocPts, `${rel} ${q}.${oi}`);
 			assertNearSource(m[0].goal, nid ? { npcIds: [nid], maxYd: 25 } : { itemId: 268344, maxYd: 25 }, `${rel} ${q}.${oi}`);
 		}
 	}
@@ -146,7 +148,7 @@ test('Riverglades crawlers (95121.2), Shore Crawlers (95988.1), murlocs (95118/9
 	const hg = compileGuide('forever/horde/40-50/01b-riverglades.guide');
 	const lions = goalsOf(hg, (gl) => gl.t === 'collect' && gl.quest === 96109 && gl.oi === 1);
 	assert.equal(lions.length, 1);
-	assertOnlySpots(lions[0].goal, [[63.71, 49.94], [64.08, 51.85], [63.82, 54.1], [63.21, 56.25]], 'Horde 96109.1');
+	assertRoute(lions[0].goal, [[63.71, 49.94], [64.08, 51.85], [63.82, 54.1], [63.21, 56.25]], 'Horde 96109.1');
 	assertNearSource(lions[0].goal, { itemId: 266888, maxYd: 10 }, 'Horde 96109.1');
 
 	const ag = compileGuide('forever/alliance/40-50/01b-riverglades.guide');
@@ -156,13 +158,13 @@ test('Riverglades crawlers (95121.2), Shore Crawlers (95988.1), murlocs (95118/9
 	const turn95988 = goalsOf(ag, (gl) => gl.t === 'turnin' && gl.quest === 95988);
 	assert.equal(spittle.length, 1, 'Alliance 95988.1 present');
 	assert.ok(backPort[0].si < spittle[0].si && spittle[0].si < turn95988[0].si, 'Alliance 95988.1 runs after first port return and before 95988 turn-in');
-	assertOnlySpots(spittle[0].goal, shoreCrawlerPts, 'Alliance 95988.1');
+	assertRoute(spittle[0].goal, shoreCrawlerPts, 'Alliance 95988.1');
 	assertNearSource(spittle[0].goal, { npcIds: [256807], maxYd: 10 }, 'Alliance 95988.1');
 
 	// Alliance 94842.1 southern trio only (no 62.6,41.4 Kaijo outlier).
 	const crawfish = goalsOf(ag, (gl) => gl.t === 'collect' && gl.quest === 94842 && gl.oi === 1);
 	assert.equal(crawfish.length, 1);
-	assertOnlySpots(crawfish[0].goal, [[51.1, 75.8], [48.9, 69.4], [53.7, 66.1]], 'Alliance 94842.1');
+	assertRoute(crawfish[0].goal, [[51.1, 75.8], [48.9, 69.4], [53.7, 66.1]], 'Alliance 94842.1');
 	assertNearSource(crawfish[0].goal, { itemId: 266157, maxYd: 20 }, 'Alliance 94842.1');
 });
 
@@ -174,7 +176,7 @@ test('high-risk secondary spots in Un\'Goro, Blasted Lands, Stonetalon, STV, Sea
 	const soil3764 = goalsOf(aWs, (gl) => gl.t === 'collect' && gl.quest === 3764)[0];
 	const tar = goalsOf(aWs, (gl) => gl.t === 'collect' && gl.quest === 4504)[0];
 	assert.ok(pylon.si < soil4496.si && soil4496.si < soil3764.si && soil3764.si < tar.si, 'Alliance Un\'Goro: both soil loops run beside Eastern Pylon before Tar Pits');
-	assertOnlySpots(soil3764.goal, [[58.9, 48.4], [64.1, 41], [71.9, 32.4]], 'Alliance 3764.1');
+	assertRoute(soil3764.goal, [[58.9, 48.4], [64.1, 41], [71.9, 32.4]], 'Alliance 3764.1');
 	assertNearSource(soil3764.goal, { itemId: 11018, maxYd: 10 }, 'Alliance 3764.1');
 
 	// Horde Blasted Lands: Scorpok Pincers (8393) on western flats, Snickerfang Jowls (8391) on Hyena 5985 loop, Boar Lungs (8392) with boars (no npc 5985).
@@ -182,13 +184,13 @@ test('high-risk secondary spots in Un\'Goro, Blasted Lands, Stonetalon, STV, Sea
 	for (const q of [2581, 2583, 2585]) {
 		const hit = goalsOf(hAz, (gl) => gl.t === 'collect' && gl.quest === q && gl.item === 8393);
 		assert.equal(hit.length, 1, `Horde ${q} Scorpok`);
-		assertOnlySpots(hit[0].goal, [[44.2, 19.8], [46.2, 22.6], [48.8, 23.8]], `Horde ${q} Scorpok`);
+		assertRoute(hit[0].goal, [[44.2, 19.8], [46.2, 22.6], [48.8, 23.8]], `Horde ${q} Scorpok`);
 		assertNearSource(hit[0].goal, { itemId: 8393, maxYd: 10 }, `Horde ${q} Scorpok`);
 	}
 	for (const [q, oi] of [[2581, 1], [2603, 2]]) {
 		const jowl = goalsOf(hAz, (gl) => gl.t === 'collect' && gl.quest === q && gl.oi === oi && gl.item === 8391);
 		assert.equal(jowl.length, 1, `Horde ${q}.${oi} Jowl 8391`);
-		assertOnlySpots(jowl[0].goal, [[49.1, 36.56], [51.03, 36.46]], `Horde ${q}.${oi} Jowl 8391`);
+		assertRoute(jowl[0].goal, [[49.1, 36.56], [51.03, 36.46]], `Horde ${q}.${oi} Jowl 8391`);
 		assertNearSource(jowl[0].goal, { npcIds: [5985], maxYd: 10 }, `Horde ${q}.${oi} Jowl 8391`);
 	}
 	for (const [q, oi] of [[2583, 1], [2585, 3], [2581, 2]]) {
@@ -200,7 +202,7 @@ test('high-risk secondary spots in Un\'Goro, Blasted Lands, Stonetalon, STV, Sea
 	// Horde 6461.2 Deepmoss Venomspitters: clear of Besseleth (52.9,74.8)
 	const hBar = compileGuide('forever/horde/02-the-barrens.guide');
 	const spitter = goalsOf(hBar, (gl) => gl.t === 'kill' && gl.quest === 6461 && gl.oi === 2)[0].goal;
-	assertOnlySpots(spitter, [[61.18, 57.25], [60.99, 66.39], [53.97, 61.45], [53.24, 55.43]], 'Horde 6461.2');
+	assertRoute(spitter, [[61.18, 57.25], [60.99, 66.39], [53.97, 61.45], [53.24, 55.43]], 'Horde 6461.2');
 	assertNearSource(spitter, { npcIds: [4007], maxYd: 10 }, 'Horde 6461.2');
 
 	// Horde 581.1 Bloodscalp Tusks, 635 Pendant of Myzrael AFTER 581, 189 Ears overlapped with 97329 Zimmix key on the safe eastern Zul'Kunda rim
@@ -215,9 +217,9 @@ test('high-risk secondary spots in Un\'Goro, Blasted Lands, Stonetalon, STV, Sea
 	assert.ok(supplies.si < shard.si && shard.si < ears.si, 'Horde STV: Supplies (97328) and Basilisks (605) run before Zul\'Kunda Ears/Zimmix step');
 	assert.equal(ears.si, zimmixKey.si, 'Horde STV: Bloodscalp Ears (189) overlaps on the same Zul\'Kunda step as Where\'s the Key? (97329)');
 	assert.equal(ears.goal.npc, 699, 'Horde STV: Bloodscalp Ears (189) targets safe rim Beastmasters (699), clear of Berserkers/Headhunters');
-	assertOnlySpots(tusk.goal, [[25.56, 13.21], [26.31, 11.32], [29.82, 19.1]], 'Horde 581.1');
+	assertRoute(tusk.goal, [[25.56, 13.21], [26.31, 11.32], [29.82, 19.1]], 'Horde 581.1');
 	assertNearSource(tusk.goal, { itemId: 3901, maxYd: 10 }, 'Horde 581.1');
-	assertOnlySpots(shard.goal, [[23.71, 16.98], [24.52, 16.84], [25.11, 17.68], [27.09, 18.55]], 'Horde 605.1');
+	assertRoute(shard.goal, [[23.71, 16.98], [24.52, 16.84], [25.11, 17.68], [27.09, 18.55]], 'Horde 605.1');
 	assertNearSource(shard.goal, { itemId: 3918, maxYd: 10 }, 'Horde 605.1');
 
 	// Searing Gorge: 4-point upper Cauldron rim Heavy War Golems (7723.1 + 3442.2) separate from Hearts of Flame elementals (3442.1 only) on both sides
@@ -231,16 +233,16 @@ test('high-risk secondary spots in Un\'Goro, Blasted Lands, Stonetalon, STV, Sea
 		assert.equal(golems.length, 1, `${rel}: single 4-point upper rim Heavy War Golem step (no unreachable floor duplicate)`);
 		assert.equal(oils.length, 1, `${rel}: Golem Oil stays on the Heavy War Golem loop only (not duplicated on Blazing Elementals)`);
 		assert.equal(hearts.length, 1, `${rel}: single Hearts of Flame elemental loop`);
-		assertOnlySpots(golems[0].goal, rimPts, `${rel} 7723.1 rim`);
-		assertOnlySpots(oils[0].goal, rimPts, `${rel} 3442.2 oil`);
-		assertOnlySpots(hearts[0].goal, elemPts, `${rel} 3442.1 hearts`);
+		assertRoute(golems[0].goal, rimPts, `${rel} 7723.1 rim`);
+		assertRoute(oils[0].goal, rimPts, `${rel} 3442.2 oil`);
+		assertRoute(hearts[0].goal, elemPts, `${rel} 3442.1 hearts`);
 		assertNearSource(golems[0].goal, { npcIds: [5854], maxYd: 10 }, `${rel} 7723.1 rim`);
 		assertNearSource(oils[0].goal, { itemId: 10511, maxYd: 10 }, `${rel} 3442.2 oil`);
 		assertNearSource(hearts[0].goal, { itemId: 10509, maxYd: 10 }, `${rel} 3442.1 hearts`);
 	}
 	const aSg = compileGuide('forever/alliance/40-50/06-searing-gorge.guide');
 	const spider = goalsOf(aSg, (gl) => gl.t === 'kill' && gl.quest === 7724)[0].goal;
-	assertOnlySpots(spider, [[26.04, 69.17], [22.84, 74.89], [22.03, 77.29]], 'Alliance 7724.1');
+	assertRoute(spider, [[26.04, 69.17], [22.84, 74.89], [22.03, 77.29]], 'Alliance 7724.1');
 	assertNearSource(spider, { npcIds: [5858], maxYd: 10 }, 'Alliance 7724.1');
 
 	// Horde Hinterlands 7844: early partial at Shaol'watha (upto 15/8 so unfinished players progress cleanly) + finish at Agol'watha (both 4466 & 4467 within 20 yd)
@@ -256,32 +258,32 @@ test('high-risk secondary spots in Un\'Goro, Blasted Lands, Stonetalon, STV, Sea
 	assert.ok(scalpers[0].si < scalpers[1].si && sooths[0].si < sooths[1].si, 'Shaol\'watha partial precedes Agol\'watha finish');
 	const shaolPts = [[65.69, 44.56], [66.47, 43.95], [66.52, 44.24]];
 	const agolPts = [[53.67, 38.88], [53.1, 39.67], [52.79, 39.67]];
-	assertOnlySpots(scalpers[0].goal, shaolPts, 'Horde 7844.1 Shaol\'watha');
-	assertOnlySpots(sooths[0].goal, shaolPts, 'Horde 7844.2 Shaol\'watha');
-	assertOnlySpots(scalpers[1].goal, agolPts, 'Horde 7844.1 Agol\'watha');
-	assertOnlySpots(sooths[1].goal, agolPts, 'Horde 7844.2 Agol\'watha');
+	assertRoute(scalpers[0].goal, shaolPts, 'Horde 7844.1 Shaol\'watha');
+	assertRoute(sooths[0].goal, shaolPts, 'Horde 7844.2 Shaol\'watha');
+	assertRoute(scalpers[1].goal, agolPts, 'Horde 7844.1 Agol\'watha');
+	assertRoute(sooths[1].goal, agolPts, 'Horde 7844.2 Agol\'watha');
 	for (const hit of scalpers) assertNearSource(hit.goal, { npcIds: [4466], maxYd: 20 }, `Horde 7844.1 (${hit.step.title})`);
 	for (const hit of sooths) assertNearSource(hit.goal, { npcIds: [4467], maxYd: 20 }, `Horde 7844.2 (${hit.step.title})`);
 
 	// Alliance 2880.1 Troll Tribal Necklaces: Zun'watha loop clear of Altar of Zul elites
 	const aHin = compileGuide('forever/alliance/40-50/05-the-hinterlands.guide');
 	const neck = goalsOf(aHin, (gl) => gl.t === 'collect' && gl.quest === 2880)[0].goal;
-	assertOnlySpots(neck, [[21.75, 57.54], [22.85, 55.16], [23.69, 56.62]], 'Alliance 2880.1');
+	assertRoute(neck, [[21.75, 57.54], [22.85, 55.16], [23.69, 56.62]], 'Alliance 2880.1');
 	assertNearSource(neck, { itemId: 9259, maxYd: 10 }, 'Alliance 2880.1');
 
 	// Wetlands 98072.1 & 98283.1: tight northern loops away from Dragonmaw patrols, Nightveiled Rotheap, Balgaras, and Modr
 	const whelpPts = [[61.3, 33.87], [61.99, 33.13], [62.8, 34.07], [62.04, 34.76]];
 	const aWet = compileGuide('forever/alliance/06-wetlands.guide');
 	const w1 = goalsOf(aWet, (gl) => gl.t === 'collect' && gl.quest === 98072)[0].goal;
-	assertOnlySpots(w1, whelpPts, 'Alliance 06-wetlands 98072.1');
+	assertRoute(w1, whelpPts, 'Alliance 06-wetlands 98072.1');
 	assertNearSource(w1, { itemId: 279385, maxYd: 10 }, 'Alliance 06-wetlands 98072.1');
 
 	const aHil = compileGuide('forever/alliance/30-40/01-hillsbrad-foothills.guide');
 	const w2 = goalsOf(aHil, (gl) => gl.t === 'collect' && gl.quest === 98072)[0].goal;
-	assertOnlySpots(w2, whelpPts, 'Alliance 30-40/01 98072.1');
+	assertRoute(w2, whelpPts, 'Alliance 30-40/01 98072.1');
 	assertNearSource(w2, { itemId: 279385, maxYd: 10 }, 'Alliance 30-40/01 98072.1');
 	const rot = goalsOf(aHil, (gl) => gl.t === 'collect' && gl.quest === 98283 && gl.oi === 1)[0].goal;
-	assertOnlySpots(rot, [[60.89, 33.28], [60.52, 34.59], [61.39, 34.45], [65.54, 36.97]], 'Alliance 30-40/01 98283.1');
+	assertRoute(rot, [[60.89, 33.28], [60.52, 34.59], [61.39, 34.45], [65.54, 36.97]], 'Alliance 30-40/01 98283.1');
 	assertNearSource(rot, { itemId: 280331, maxYd: 10 }, 'Alliance 30-40/01 98283.1');
 });
 

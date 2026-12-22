@@ -54,9 +54,10 @@ test('Band S: Mount Hyjal consolidates Felblood Scar before the level-58 warlock
 	const aExp = idxOf(list, 'accept 95316', is('accept', 95316));
 	const tDying = idxOf(list, 'turnin 96321', is('turnin', 96321));
 	const warlocks = idxOf(list, 'kill 95379.1', (g) => g.t === 'kill' && g.quest === 95379);
+	const firstStation = idxOf(list, 'use 273323', (g) => g.t === 'use' && g.item === 273323);
 	const stations = idxOf(list, 'complete 95316', is('complete', 95316));
 	assert.ok(tOoze < warlocks && tPine < warlocks && aExp < warlocks && tDying < warlocks, 'pinecones, slime ooze, and Velician turn in before the warlocks');
-	assert.ok(stations > warlocks && list[stations].s === list[warlocks].s + 1, 'Ashen workstations run right after the warlocks in the same camp pass');
+	assert.ok(firstStation > warlocks && list[firstStation].s === list[warlocks].s + 1 && list[stations].s === list[warlocks].s + 4, 'Ashen workstations run right after the warlocks in the same camp pass');
 });
 
 test('Band S: Mount Hyjal runs Malorne\'s Retreat (92064) on the second Barkskin Burrow pass with cliff-fall warnings', { skip }, () => {
@@ -93,7 +94,7 @@ test('Band S: Mount Hyjal Mourning\'s Rest and Blind Vengeance pins stay >40 yd 
 		['92592.1', (g) => g.t === 'collect' && g.quest === 92592 && g.oi === 1],
 	]) {
 		const { goal } = list[idxOf(list, label, pred)];
-		const pts = [{ x: goal.x, y: goal.y }, ...(goal.spots || [])];
+		const pts = [{ x: goal.x, y: goal.y }, ...(goal.spots || []).filter((s) => !s.alt)];
 		for (const p of pts) {
 			const w = toW(p.x, p.y);
 			const minDW = Math.min(...wailers.map((t) => dist(w, t)));

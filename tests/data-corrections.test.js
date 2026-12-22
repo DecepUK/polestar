@@ -929,7 +929,7 @@ test("The Drowned City's follow-ups come with the dungeon quests' hand-ins, so t
 
 // Strange Pylons (Shen'dralas, QuestieDB 1.0.16): the quest log lists one line per pylon, the western one first;
 // the merged data had only the temple's, as line 1, so a goal tied to line 1 would count the western pylon.
-test("Strange Pylons keeps the quest log's three pylon lines in their order (Shen'dralas)", () => {
+test("Strange Pylons lists the three pylons in quest log order (Shen'dralas)", () => {
 	const entry = corrections.quests[92914];
 	assert.ok(entry, 'a correction for 92914');
 	const lines = entry.set.objectives;
@@ -1612,6 +1612,13 @@ test('Return to Rageroar (86797) requires both Master Feardred (86777) and Thinn
 	assert.deepEqual(corrections.quests[86797].set.preAny, []);
 });
 
+test('#5288: The Dying Ancients links the Corrupted Tree to Sunderbark', () => {
+	const q = require('../data/mechanics-public.json').quests[92959];
+	assert.ok(q.params.some(p => p.kind === 'object-click' && p.object === 659742 && p.npc === 248709));
+	assert.deepEqual(q.steps[0].target, { type: 'object', id: 659742 });
+	assert.match(q.steps[0].fact, /Sunderbark/);
+});
+
 test('#6520: Felflick shares the Mount Hyjal guide location with Free mode', () => {
 	const guide = fs.readFileSync(path.join(__dirname, '../guides/forever/50-60/mount-hyjal.guide'), 'utf8');
 	assert.match(guide, /turnin 95379 @49\.3,77\.1/);
@@ -1680,4 +1687,12 @@ test('Special Deliveries (100362 Alliance, 100363 Horde) records its giver, hand
 test('Great Goretusk (547) is level 16-17 so Skinning 1-75 does not send players at skill 50 (#6867)', () => {
 	assert.equal(corrections.npcs[547]?.set?.level, 16);
 	assert.equal(corrections.npcs[547]?.set?.levelMax, 17);
+});
+
+test('Lord Banehollow keeps only the Felwood point for quests 7623, 7624 and 7625 (#7011)', () => {
+	assert.deepEqual(corrections.npcs[9516]?.set?.spawns, { 1448: { f: 'e', pts: [[35.93, 44.42]] } });
+});
+
+test("Safety Checks names the helmet's supplies without moving them (#5794)", () => {
+	assert.deepEqual(corrections.objects[667674]?.set, { name: "Explorers' League Supplies" });
 });

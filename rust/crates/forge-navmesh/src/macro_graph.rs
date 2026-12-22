@@ -488,6 +488,16 @@ impl Ord for IntHeapItem {
 	}
 }
 
+// The macro graph has no polygon geometry at runtime. Carry the Hardcore
+// veto in a spare edge flag without changing the length of a format 6 edge.
+fn slide_flag(t: &crate::wrng::RawTile, pi: usize) -> u8 {
+	if t.polys[pi].area == wrng_area::RUTSCH && crate::overlay::poly_slope_deg(t, 0.0, 0.0, pi) > 60.0 {
+		macro_edge_flags::STEEP_SLIDE
+	} else {
+		0
+	}
+}
+
 /// Map a polygon's `attr` byte to one of the 8 macro distance slots (`0..=7`).
 #[inline]
 fn poly_macro_slot(attr_byte: u8) -> (usize, u8) {
@@ -971,8 +981,34 @@ pub fn build_macro_graph(mesh: &WrngContinent, overlays: &ContinentOverlays, off
 			let (slot_b, ef_b) = poly_macro_slot(mesh.tiles[ti_b].polys[pb0 as usize].attr);
 			let za = node_seeds[na].zone_id;
 			let zb = node_seeds[nb].zone_id;
-			bridges.push(RawBridge { u_ti: ti_a, u_poly0: pa0, v_ti: ti_b, v_poly0: pb0, yards: d3, slot: slot_a, edge_flags: ef_a, extra_cost_half: 0, zone2: if zb == za { 0 } else { zb } });
-			bridges.push(RawBridge { u_ti: ti_b, u_poly0: pb0, v_ti: ti_a, v_poly0: pa0, yards: d3, slot: slot_b, edge_flags: ef_b, extra_cost_half: 0, zone2: if za == zb { 0 } else { za } });
+			let slide = mesh.tiles[ti_a].polys[pa0 as usize].area == wrng_area::RUTSCH || mesh.tiles[ti_b].polys[pb0 as usize].area == wrng_area::RUTSCH;
+			let veto = slide_flag(&mesh.tiles[ti_a], pa0 as usize) | slide_flag(&mesh.tiles[ti_b], pb0 as usize);
+			if !slide || crate::cost::slide_step(pb_pos[2] - pa_pos[2]) {
+				bridges.push(RawBridge {
+					u_ti: ti_a,
+					u_poly0: pa0,
+					v_ti: ti_b,
+					v_poly0: pb0,
+					yards: d3,
+					slot: slot_a,
+					edge_flags: ef_a | veto,
+					extra_cost_half: 0,
+					zone2: if zb == za { 0 } else { zb },
+				});
+			}
+			if !slide || crate::cost::slide_step(pa_pos[2] - pb_pos[2]) {
+				bridges.push(RawBridge {
+					u_ti: ti_b,
+					u_poly0: pb0,
+					v_ti: ti_a,
+					v_poly0: pa0,
+					yards: d3,
+					slot: slot_b,
+					edge_flags: ef_b | veto,
+					extra_cost_half: 0,
+					zone2: if za == zb { 0 } else { za },
+				});
+			}
 		}
 	}
 
@@ -1094,6 +1130,7 @@ pub fn build_macro_graph(mesh: &WrngContinent, overlays: &ContinentOverlays, off
 			// Per local poly: centroid, attr, area, zoneId.
 			let mut p_pos = vec![[0.0f64; 3]; total_p];
 			let mut p_attr = vec![0u8; total_p];
+			let mut slide_flags = vec![0u8; total_p];
 			let mut p_area = vec![0u8; total_p];
 			let mut p_zone = vec![0u16; total_p];
 			for &ti in tiles_in_chunk {
@@ -1104,6 +1141,7 @@ pub fn build_macro_graph(mesh: &WrngContinent, overlays: &ContinentOverlays, off
 					p_pos[base + pi] = c;
 					p_attr[base + pi] = p.attr;
 					p_area[base + pi] = p.area;
+					slide_flags[base + pi] = slide_flag(t, pi);
 					p_zone[base + pi] = overlays.zone_at(c[0], c[1]);
 				}
 			}
@@ -1182,7 +1220,11 @@ pub fn build_macro_graph(mesh: &WrngContinent, overlays: &ContinentOverlays, off
 			}
 
 			for (u, edges) in adj.iter_mut().enumerate() {
-				edges.retain(|e| !crate::cuts::blocked(&cuts, p_pos[u], p_pos[e.dst as usize]));
+				edges.retain(|e| {
+					let v = e.dst as usize;
+					let slide = p_area[u] == wrng_area::RUTSCH || p_area[v] == wrng_area::RUTSCH;
+					(!slide || crate::cost::slide_step(p_pos[v][2] - p_pos[u][2])) && !crate::cuts::blocked(&cuts, p_pos[u], p_pos[v])
+				});
 			}
 			// Local portal targets inside this chunk.
 			let chunk_nodes: Vec<(u16, u32)> = (n_start..n_end)
@@ -1203,6 +1245,7 @@ pub fn build_macro_graph(mesh: &WrngContinent, overlays: &ContinentOverlays, off
 			let mut heap: BinaryHeap<HeapItem> = BinaryHeap::new();
 			let mut path_steps: Vec<(u32, u16, u32)> = Vec::new();
 
+			let has_steep_slide = slide_flags.contains(&macro_edge_flags::STEEP_SLIDE);
 			// For each source portal in this chunk, run 6 extremal Dijkstras and keep Pareto-undominated edges!
 			for &(u_id, u_local) in &chunk_nodes {
 				let mut per_target: FxHashMap<u16, Vec<MacroEdge>> = FxHashMap::default();
@@ -1210,8 +1253,8 @@ pub fn build_macro_graph(mesh: &WrngContinent, overlays: &ContinentOverlays, off
 
 				// Keep a balanced walking alternative when the other searches
 				// would all price a fall through this cell.
-				let walking =
-					chunk_offmesh.get(&ck).filter(|ls| ls.iter().any(|l| matches!(l.move_type, move_type::DROP | move_type::DROP_WATER | move_type::DROP_CROWD))).map(|_| &PARETO_EXTREMES[5]);
+				let walking = (has_steep_slide || chunk_offmesh.get(&ck).is_some_and(|ls| ls.iter().any(|l| matches!(l.move_type, move_type::DROP | move_type::DROP_WATER | move_type::DROP_CROWD))))
+					.then_some(&PARETO_EXTREMES[5]);
 				for (ext_i, weights) in PARETO_EXTREMES.iter().chain(walking).enumerate() {
 					let allow_crowd = ext_i == 0 || ext_i == 1 || ext_i == 5;
 					dist_arr.fill(f64::INFINITY);
@@ -1226,7 +1269,9 @@ pub fn build_macro_graph(mesh: &WrngContinent, overlays: &ContinentOverlays, off
 							continue;
 						}
 						for (si, st) in adj[ui].iter().enumerate() {
-							if ext_i == PARETO_EXTREMES.len() && matches!(st.mt, move_type::DROP | move_type::DROP_WATER | move_type::DROP_CROWD) {
+							if ext_i == PARETO_EXTREMES.len()
+								&& (slide_flags[ui] != 0 || slide_flags[st.dst as usize] != 0 || matches!(st.mt, move_type::DROP | move_type::DROP_WATER | move_type::DROP_CROWD))
+							{
 								continue;
 							}
 							if st.mt == move_type::DROP_CROWD && !allow_crowd {
@@ -1236,6 +1281,14 @@ pub fn build_macro_graph(mesh: &WrngContinent, overlays: &ContinentOverlays, off
 							let step_cost = if st.mt == 0 {
 								let (slot, _) = poly_macro_slot(p_attr[ui]);
 								let mut m = weights[slot];
+								if p_area[ui] == wrng_area::RUTSCH && slot == 3 {
+									let style = match ext_i {
+										0 | 1 => 0,
+										2 => 2,
+										_ => 1,
+									};
+									m = crate::cost::RUTSCH_DOWN_MULT[style];
+								}
 								if p_area[ui] == wrng_area::HANG && st.dz > 0.0 {
 									let dxy = (st.dist * st.dist - st.dz * st.dz).max(0.0).sqrt();
 									if st.dz > HANG_UPHILL_TAN * dxy {
@@ -1286,7 +1339,7 @@ pub fn build_macro_graph(mesh: &WrngContinent, overlays: &ContinentOverlays, off
 						let mut slot_yd = [0.0f64; 8];
 						let mut total_yd = 0.0f64;
 						let mut extra_yd = 0.0f64;
-						let mut eflags = 0u8;
+						let mut eflags = slide_flags[u_local as usize];
 						let mut zone_yd: FxHashMap<u16, f64> = FxHashMap::default();
 						let mut cur_pt = p_pos[u_local as usize];
 						let v_pos = p_pos[v_local as usize];
@@ -1294,6 +1347,7 @@ pub fn build_macro_graph(mesh: &WrngContinent, overlays: &ContinentOverlays, off
 						for &(par, sidx, dst_local) in &path_steps {
 							let st = adj[par as usize][sidx as usize];
 							let ui = par as usize;
+							eflags |= slide_flags[dst_local as usize];
 							if st.mt == 0 {
 								let next_pt = project_entry(cur_pt, st.pa, st.pb, v_pos);
 								let seg = ((next_pt[0] - cur_pt[0]).powi(2) + (next_pt[1] - cur_pt[1]).powi(2) + (next_pt[2] - cur_pt[2]).powi(2)).sqrt();
@@ -1395,7 +1449,7 @@ pub fn build_macro_graph(mesh: &WrngContinent, overlays: &ContinentOverlays, off
 						let drops = macro_edge_flags::IS_DROP | macro_edge_flags::IS_CROWD_DROP;
 						let list = per_target.entry(v_id).or_default();
 						let dominated = list.iter().any(|old| {
-							if old.edge_flags & drops != 0 && cand.edge_flags & drops == 0 {
+							if old.edge_flags & macro_edge_flags::STEEP_SLIDE != cand.edge_flags & macro_edge_flags::STEEP_SLIDE || (old.edge_flags & drops != 0 && cand.edge_flags & drops == 0) {
 								return false;
 							}
 							PARETO_EXTREMES.iter().all(|w| {
@@ -1407,7 +1461,7 @@ pub fn build_macro_graph(mesh: &WrngContinent, overlays: &ContinentOverlays, off
 						if !dominated {
 							// Remove any older edge strictly dominated by `cand`.
 							list.retain(|old| {
-								if cand.edge_flags & drops != 0 && old.edge_flags & drops == 0 {
+								if old.edge_flags & macro_edge_flags::STEEP_SLIDE != cand.edge_flags & macro_edge_flags::STEEP_SLIDE || (cand.edge_flags & drops != 0 && old.edge_flags & drops == 0) {
 									return true;
 								}
 								!PARETO_EXTREMES.iter().all(|w| {
@@ -1452,7 +1506,7 @@ pub fn build_macro_graph(mesh: &WrngContinent, overlays: &ContinentOverlays, off
 				let mut order: Vec<usize> = (0..n_e).collect();
 				order.sort_by(|&a, &b| out_edges[b].1.yards_half.cmp(&out_edges[a].1.yards_half).then(a.cmp(&b)));
 
-				let forbid_mask = macro_edge_flags::SPECIAL_MASK | macro_edge_flags::ALLY_HUB | macro_edge_flags::HORDE_HUB;
+				let forbid_mask = macro_edge_flags::SPECIAL_MASK | macro_edge_flags::STEEP_SLIDE | macro_edge_flags::ALLY_HUB | macro_edge_flags::HORDE_HUB;
 				for idx in order {
 					let (u_id, ref e) = out_edges[idx];
 					if (e.edge_flags & macro_edge_flags::SPECIAL_MASK) != 0 || e.zone2 != 0 {

@@ -1,6 +1,6 @@
 //! Chokepoints of each continent for the journey's named walk steps (port of
-//! tools/lib/nav/chokepoints.js): lift landings, gates, bridges, tunnels, cave and building mouths
-//! and passes, found on the grid and the arrow's aids; no place is named by hand.
+//! tools/lib/nav/chokepoints.js): lift landings, gates, bridges, tunnels, indoor entrances
+//! and passes, found on the grid and the arrow's aids.
 //!
 //! Rules (decided 2026-10-15):
 //! - lift: both landings of every lift of the grid (lifts.json), one entry per landing (landings
@@ -94,8 +94,8 @@ const SHAFT: f64 = 12.0;
 enum Mouth {
 	/// It never does.
 	None,
-	/// The doorway there: (wx, wy, z, r).
-	Door((f64, f64, f64, f64)),
+	/// The centred doorway (wx, wy, z, r) and the original indoor sample.
+	Door((f64, f64, f64, f64), (f64, f64, f64)),
 	/// Indoors from its first step, or down a shaft: it passes no doorway.
 	NoDoorway,
 }
@@ -189,7 +189,7 @@ fn indoor_mouth(snap: &dyn Fn(f64, f64, Option<f64>, f64) -> Option<(f64, u8)>, 
 			let Some((at_z, at_flags)) = snap(wx, wy, z, 3.0) else { continue };
 			if at_flags & flag::INDOOR != 0 {
 				return match z {
-					Some(z) if z - at_z <= SHAFT => Mouth::Door(mouth_around(snap, wx, wy, at_z)),
+					Some(z) if z - at_z <= SHAFT => Mouth::Door(mouth_around(snap, wx, wy, at_z), (wx, wy, at_z)),
 					_ => Mouth::NoDoorway,
 				};
 			}
@@ -240,6 +240,140 @@ fn mouth_around(snap: &dyn Fn(f64, f64, Option<f64>, f64) -> Option<(f64, u8)>, 
 	let my = edge.iter().fold(0.0, |s, p| s + p.1) / edge.len() as f64;
 	let far = edge.iter().map(|&(x, y)| js_hypot(x - mx, y - my)).fold(f64::NEG_INFINITY, f64::max);
 	(mx, my, round1(z), R_MAX.min(MOUTH_R.max((far + MOUTH_STEP).ceil())))
+}
+
+/// The grid stores a WMOAreaTable row per floor, not per terrain cell. Read the
+/// first indoor floor on the approach, before centring the pin on the threshold
+/// (which can put it back outdoors). Older grids have neither sidecar.
+fn indoor_area(cx: &Ctx, names: &Value, x: f64, y: f64, z: f64) -> Option<AreaName> {
+	let s = cx.snap(x, y, Some(z), 3.0)?;
+	if s.flags & flag::INDOOR == 0 {
+		return None;
+	}
+	let path = cx.nav.grid.dir.join(format!("tiles/{}/{}_{}.area.gz", s.c, s.col, s.row));
+	let data = crate::grid::gunzip(&std::fs::read(path).ok()?).ok()?;
+	let offset = s.entry as usize * 4;
+	let row = u32::from_le_bytes(data.get(offset..offset + 4)?.try_into().ok()?);
+	let wmo = names.get(row.to_string())?;
+	let area = cx.areas.names(u32::try_from(wmo[1].as_u64()?).ok()?)?;
+	// Some WMO names are rooms within one city-wide AreaTable row. Never
+	// attach a city's translation id to the name of a room.
+	(wmo[0].as_str()? == area.name).then_some(area)
+}
+
+fn structure(name: &str) -> Option<&'static str> {
+	if name.ends_with("Town Hall") {
+		return Some("building");
+	}
+	name.split_ascii_whitespace().find_map(|word| match word {
+		"Crypt" | "Crypts" | "Catacombs" => Some("crypt"),
+		"Tomb" | "Tombs" | "Sepulcher" | "Mausoleum" => Some("tomb"),
+		"Mine" | "Mines" | "Quarry" => Some("mine"),
+		"Barrow" | "Barrows" => Some("barrow"),
+		"Tower" | "Towers" | "Lighthouse" | "Spire" => Some("tower"),
+		"Fortress" | "Keep" | "Bastion" | "Stronghold" | "Hall" | "Armory" | "Castle" | "Citadel" | "Garrison" => Some("keep"),
+		"Tunnel" => Some("tunnel"),
+		"Gate" | "Gates" => Some("gate"),
+		"Cave" | "Caves" | "Cavern" | "Caverns" | "Grotto" => Some("cave"),
+		_ => None,
+	})
+}
+
+/// A chain caption describes the approach. Its destination may be named after
+/// an item or NPC, so only use specific reviewed chains to disambiguate doors.
+fn entrance_kind(place: &str, room: &str, aid: &str, hint: &str) -> &'static str {
+	match aid {
+		"westfall-klaven-mortwakes-journal"
+		| "western-plaguelands-cavalier-durgen"
+		| "stranglethorn-vale-zeppelin-to-orgrimmar"
+		| "the-barrens-theramore-medal"
+		| "the-barrens-cannoneer-smythe"
+		| "dustwallow-marsh-archmage-tervosh" => return "tower",
+		"westfall-the-deadmines-defias-pirates" => return "mine",
+		"silverpine-forest-morbin-lightbane" => return "tunnel", // Undercity sewers
+		"darnassus-erion-shadewhisper" => return "barrow",
+		"darkshore-grizzled-scalp" => return "cave",
+		_ => {}
+	}
+	// A named room wins over a broader outdoor landmark, e.g. the Tower
+	// of Arathor within Stromgarde Keep.
+	if let Some(kind) = structure(room) {
+		return kind;
+	}
+	match place {
+		"Gates of Ironforge" => "gate",
+		"Raven Hill Cemetery" | "Shadowvale" | "Agamand Mills" | "Sorrow Hill" => "crypt",
+		"Whispering Forest" if aid.starts_with("tirisfal-glades-bottle-of-whispering-elixir") => "crypt",
+		"Aerie Peak" | "Frostmane Hold" | "Shadow Hold" | "Dun Garok" | "Bael Modan" | "Jaedenar" => "keep",
+		"Thondroril River" | "Terrordale" if hint == "cave" => "tunnel",
+		"Drywhisker Gorge" | "Windshear Crag" => "mine",
+		// Reviewed cave approaches whose names describe the surrounding
+		// terrain or inhabitants. A house in the same area stays a house.
+		"Beren's Peril"
+		| "Blackwood Den"
+		| "Bloodfen Burrow"
+		| "Boulder'gor"
+		| "Cliffspring Falls"
+		| "Coldridge Valley"
+		| "Crushridge Hold"
+		| "Darkshore"
+		| "Darrow Hill"
+		| "Dreadmaul Rock"
+		| "Dunemaul Compound"
+		| "Duskwood"
+		| "Feral Scar Vale"
+		| "Fire Plume Ridge"
+		| "Firewatch Ridge"
+		| "Flame Crest"
+		| "Fungal Rock"
+		| "Gelkis Village"
+		| "Gordunni Outpost"
+		| "Hive'Regal"
+		| "Hive'Zora"
+		| "Ice Thistle Hills"
+		| "Irontree Woods"
+		| "Isle of Dread"
+		| "Jintha'Alor"
+		| "Kurzen's Compound"
+		| "Marshal's Refuge"
+		| "Misty Valley"
+		| "Mosh'Ogg Ogre Mound"
+		| "Night Web's Hollow"
+		| "Owl Wing Thicket"
+		| "Rage Scar Hold"
+		| "Raptor Ridge"
+		| "Serpent's Coil"
+		| "Shadowglen"
+		| "Skulk Rock"
+		| "Skull Rock"
+		| "Slither Rock"
+		| "Splithoof Crag"
+		| "Stagalbog"
+		| "Teldrassil"
+		| "The Cauldron"
+		| "The Den of Flame"
+		| "The Gaping Chasm"
+		| "The Grizzled Den"
+		| "The Noxious Lair"
+		| "The Screeching Canyon"
+		| "The Slithering Scar"
+		| "The Writhing Deep"
+		| "Thelgen Rock"
+		| "Thistlefur Village"
+		| "Thorn Hill"
+		| "Valley of Spears"
+		| "Valley of Trials"
+		| "Vul'Gol Ogre Mound"
+		| "Witherbark Village"
+		| "Woodpaw Den"
+		| "Wyrmbog"
+			if hint == "cave" =>
+		{
+			"cave"
+		}
+		// Older anonymous chains have only their author-supplied caption.
+		_ => structure(place).unwrap_or(if aid.is_empty() && hint == "cave" { "cave" } else { "building" }),
+	}
 }
 
 fn caption_kind(caption: &str) -> Option<&'static str> {
@@ -495,22 +629,31 @@ pub fn chokepoints(nav: &Nav, c: u32, aids: &Value, lifts: &[Value], rides: &FxH
 	}
 	let near = |list: &[Choke], wx: f64, wy: f64, kind: &str| list.iter().position(|x| x.kind == kind && js_hypot(x.wx - wx, x.wy - wy) <= MERGE);
 	let world = |p: &Value| -> Option<(u32, f64, f64)> { frames.to_world(p["map"].as_f64()? as u32, p["x"].as_f64()?, p["y"].as_f64()?) };
+	let wmo = std::fs::read(nav.grid.dir.join("areas.json")).ok().and_then(|b| serde_json::from_slice(&b).ok()).unwrap_or(Value::Null);
+	let mut entrances = Vec::new();
 	for ch in aids["chains"].as_array().into_iter().flatten() {
 		let n0 = &ch["nodes"][0];
 		let Some(kind) = caption_kind(n0["caption"].as_str().unwrap_or("")) else { continue };
 		let Some(w) = world(n0).filter(|w| w.0 == c) else { continue };
 		let radius = n0["radius"].as_f64().filter(|r| *r != 0.0).unwrap_or(R_MIN);
 		let mut at = (w.1, w.2, cx.z_of(w.1, w.2), R_MIN.max(R_MAX.min(radius)));
+		let mut inside = None;
 		if kind == "cave" || kind == "building" {
 			let pts: Vec<(f64, f64)> = ch["nodes"].as_array().into_iter().flatten().filter_map(world).filter(|p| p.0 == c).map(|p| (p.1, p.2)).collect();
 			match indoor_mouth(&|x, y, z, r| cx.surface(x, y, z, r), &pts) {
 				Mouth::NoDoorway => continue,
-				Mouth::Door(m) => at = (m.0, m.1, Some(m.2), m.3),
+				Mouth::Door(m, sample) => {
+					at = (m.0, m.1, Some(m.2), m.3);
+					inside = Some(sample);
+				}
 				Mouth::None => {}
 			}
 		}
 		if near(&list, at.0, at.1, kind).is_some() {
 			continue;
+		}
+		if kind == "cave" || kind == "building" {
+			entrances.push((list.len(), inside, ch["id"].as_str().unwrap_or_default()));
 		}
 		list.push(cx.entry(round1(at.0), round1(at.1), at.2, at.3, kind, (at.0, at.1)));
 	}
@@ -577,6 +720,33 @@ pub fn chokepoints(nav: &Nav, c: u32, aids: &Value, lifts: &[Value], rides: &FxH
 			list.push(g);
 		}
 	}
+	// Preserve the original proximity and crossing merges. Only the captions change.
+	for (index, sample, aid) in entrances {
+		let x = &mut list[index];
+		// These chains cross a nameless threshold. The WMO rows farther
+		// along the approach identify the interior or the city it leads to.
+		let room = match aid {
+			"silverpine-forest-morbin-lightbane" => areas.names(1497),           // Undercity
+			"tirisfal-glades-bottle-of-whispering-elixir" => areas.names(16881), // Shadowvale
+			"tirisfal-glades-agamand-family-sword" => areas.names(158),          // Agamand Family Crypt
+			_ => sample.and_then(|(a, b, z)| indoor_area(&cx, &wmo, a, b, z)),
+		};
+		let name = room.as_ref().map_or("", |a| a.name.as_str());
+		x.kind = entrance_kind(&x.name, name, aid, &x.kind).into();
+		if let Some(a) = room {
+			// Keep the familiar approach for the cemetery crypt and Aerie Peak.
+			// Inns are identified by their innkeeper at runtime.
+			if !matches!(x.name.as_str(), "Raven Hill Cemetery" | "Aerie Peak" | "Stagalbog")
+				&& (structure(&a.name).is_some()
+					|| matches!(
+						a.name.as_str(),
+						"Shadow Hold" | "Shadowvale" | "Ravenholdt Manor" | "Uldaman" | "Fel Rock" | "Roland's Doom" | "The Slag Pit" | "Undercity" | "Alterac Valley" | "The Pools of Vision"
+					)) {
+				x.name = a.name;
+				x.area = Some(a.area);
+			}
+		}
+	}
 	for x in list.iter_mut() {
 		if x.name.is_empty() {
 			if !x.zone.is_empty() {
@@ -634,7 +804,7 @@ pub fn chokepoints_lua(by_map: &[(u32, Vec<Choke>)], gen: &str) -> String {
 		"-- Chokepoints a walk passes, for its named steps (tools/lib/nav/chokepoints.js; Nav/Walk.lua reads them).".into(),
 		"-- Per continent: { wx, wy, z, r, kind, name, area?, zone, zoneArea?, sides?, liftEnd?, lift?, liftObject?, pair? } in UnitPosition's frame".into(),
 		"-- (area, zoneArea: AreaTable ids of name and zone, for their names in the client's language; liftObject: the lift's GameObject)".into(),
-		"-- (wx north, wy west), yards; kind lift | gate | bridge | tunnel | cave | building | pass; pair indexes this list.".into(),
+		"-- (wx north, wy west), yards; kind lift | gate | bridge | tunnel | pass | cave | building | crypt | tomb | mine | barrow | tower | keep; pair indexes this list.".into(),
 		format!("{global} = {global} or {{}}"),
 	];
 	let mut maps: Vec<&(u32, Vec<Choke>)> = by_map.iter().collect();
@@ -696,6 +866,31 @@ pub fn chokepoints_lua(by_map: &[(u32, Vec<Choke>)], gen: &str) -> String {
 mod tests {
 	use super::*;
 
+	#[test]
+	fn indoor_names_follow_the_room_and_approach() {
+		for (outside, room, expected) in [
+			("Raven Hill Cemetery", "Dawning Wood Catacombs", "crypt"),
+			("Raven Hill Cemetery", "", "crypt"),
+			("Aerie Peak", "Wildhammer Keep", "keep"),
+			("Angor Fortress", "", "keep"),
+			("Garrison Armory", "", "keep"),
+			("Gates of Ironforge", "Ironforge", "gate"),
+			("Stromgarde Keep", "The Tower of Arathor", "tower"),
+			("Terrordale", "Terrorweb Tunnel", "tunnel"),
+			("Gol'Bolar Quarry", "", "mine"),
+			("Windshear Crag", "Windshear Mine", "mine"),
+			("The Sepulcher", "", "tomb"),
+			("Ban'ethil Barrow Den", "", "barrow"),
+			("Skulk Rock", "", "cave"),
+			("Brill", "Brill Town Hall", "building"),
+			("Unknown", "", "building"),
+		] {
+			assert_eq!(entrance_kind(outside, room, "chain", "cave"), expected, "{outside}");
+		}
+		assert_eq!(entrance_kind("Terrordale", "", "chain", "building"), "building");
+		assert_eq!(entrance_kind("Westfall", "", "westfall-klaven-mortwakes-journal", "building"), "tower");
+	}
+
 	/// A lift's ride with its wait, from its car's keyframes (the client's TransportAnimation rows for the Undercity's
 	/// lift 20652 and Thunder Bluff's 4171): the Undercity's 16.7 s loop rides 3.4 s and waits 4.2 s on average, Thunder
 	/// Bluff's 30 s loop rides 10 s and waits 10.4 s. A transport whose height never changes (a boat) is no lift.
@@ -747,7 +942,7 @@ mod tests {
 
 	#[test]
 	fn a_chain_into_a_hut_at_ground_level_has_its_mouth_at_the_door() {
-		let Mouth::Door((wx, wy, z, r)) = indoor_mouth(&snap, &[(60.0, 120.0), (120.0, 120.0)]) else { panic!("the hut's doorway") };
+		let Mouth::Door((wx, wy, z, r), _) = indoor_mouth(&snap, &[(60.0, 120.0), (120.0, 120.0)]) else { panic!("the hut's doorway") };
 		assert_eq!((wx, wy), (100.0, 120.0), "centred on the hut's open side");
 		assert_eq!(z, 0.2, "at ground level");
 		assert_eq!(r, 22.0, "reaching across the whole doorway");

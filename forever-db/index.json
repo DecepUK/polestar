@@ -3,7 +3,7 @@
   "clientBuild": "1.60.1.71542",
   "schemaVersion": 1,
   "version": "2026.12.2",
-  "producerCommit": "41ab473ec380369a461208876a50605488685b63",
+  "producerCommit": "8212b5991d55ca48a30d92846646946eae32226a",
   "counts": {
     "quest": 6067,
     "quest_start": 6055,
@@ -13,9 +13,9 @@
     "quest_reward": 6058,
     "npc": 15309,
     "object": 10918,
-    "spawn": 100610,
+    "spawn": 100419,
     "item": 26039,
-    "item_source": 38105,
+    "item_source": 38119,
     "ui_map": 59,
     "mechanic": 3291,
     "step": 2345,
@@ -115,7 +115,7 @@
     {
       "of": 9494,
       "what": "npcs with spawns (of npcs with a known spawn)",
-      "with": 9447
+      "with": 9448
     },
     {
       "of": 7147,
@@ -125,7 +125,7 @@
     {
       "of": 10915,
       "what": "items with drop sources (of items with a known dropper)",
-      "with": 1771
+      "with": 1772
     }
   ]
 }

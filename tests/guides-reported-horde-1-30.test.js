@@ -1127,7 +1127,7 @@ test(`${STONETALON_HORDE}: #246: Kadrak's goals are on the Barrens' map, and the
 // in the Dry Hills and from the Matriarchs by Ratchet, but the Sprung Traps
 // the same step needs are all in the Dry Hills. The hide arrow stays there;
 // the alternatives (alt) are only marked on the map, never picked by the arrow
-// (a lone Patriarch spawns by Ratchet too), and never the Matriarchs.
+// including the Matriarchs by Ratchet.
 test('forever/horde/02-the-barrens.guide: Fitz\'s report (#273): the Savannah Lion Hide arrow stays in the Dry Hills with the traps, never by Ratchet', { skip }, () => {
 	const list = goals('forever/horde/02-the-barrens.guide');
 	for (const quest of [95494, 95507]) {
@@ -1138,7 +1138,7 @@ test('forever/horde/02-the-barrens.guide: Fitz\'s report (#273): the Savannah Li
 			assert.ok(Math.hypot(p.x - 60, p.y - 33) > 10, `${where} is not near Ratchet's Matriarchs (60,33)`);
 		}
 		const matriarchs = (goal.spots || []).filter((s) => s.n > 1 && Math.hypot(s.x - 60, s.y - 33) <= 10);
-		assert.deepEqual(matriarchs, [], `${goal.itemName}: no mark at the Matriarchs' camp`);
+		assert.ok(matriarchs.every((s) => s.alt), `${goal.itemName}: the Matriarchs are alternatives only`);
 	}
 });
 
